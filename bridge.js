@@ -1,5 +1,5 @@
 // Stands in for window.claude (claude.ai) on our own address, backed by Supabase.
-// panel.html stays unchanged. Capabilities without a server version yet (mcp, sample) return null.
+// panel.html stays unchanged. Gmail bank import goes through a server function; capabilities without a server version yet (sample) return null.
 (() => {
   const URL_ = 'https://iktdtvkcvxstjqcpoqyl.supabase.co';
   const KEY = 'sb_publishable_ULCRgGyDSeNnMSBAeDee0Q_D03eyXQz'; // public by design; RLS protects the data
@@ -66,11 +66,24 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   } };
 
+  // Gmail: only the two read calls the panel's bank import needs, served by the tahsilat-gmail function.
+  async function gmail(body) {
+    const { data, error } = await sb.functions.invoke('tahsilat-gmail', { body });
+    if (error || !data) throw { code: 'unavailable' };
+    if (data.code) throw { code: data.code };
+    return data;
+  }
+  const mcp = { callTool: async (server, tool, args) => {
+    if (server === 'Gmail' && tool === 'search_threads') return { payload: { threads: (await gmail({ action: 'list' })).messages.map((m) => ({ messages: [m] })) } };
+    if (server === 'Gmail' && tool === 'get_message') return { payload: await gmail({ action: 'get', id: args.messageId }) };
+    throw { code: 'capability_disabled' }; // sending mail is not available here
+  } };
+
   let me = null, signedIn;
   const ready = new Promise((r) => { signedIn = r; });
   // canEdit shows Giderler / Kasa: owner and accounting both see them
   const user = { canEdit: async () => !!me, id: async () => me && me.user_id, isOwner: async () => !!me && me.rol === 'yonetici' };
-  window.claude = { use: async (n) => { await ready; return { db, user, downloads }[n] || null; } };
+  window.claude = { use: async (n) => { await ready; return { db, user, downloads, mcp }[n] || null; } };
 
   // ---- login screen ----
   const box = document.createElement('div');
