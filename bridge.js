@@ -1,5 +1,5 @@
 // Stands in for window.claude (claude.ai) on our own address, backed by Supabase.
-// panel.html stays unchanged. Gmail bank import goes through a server function; capabilities without a server version yet (sample) return null.
+// panel.html stays unchanged. Gmail bank import and reminder e-mails go through server functions; capabilities without a server version yet (sample) return null.
 (() => {
   const URL_ = 'https://iktdtvkcvxstjqcpoqyl.supabase.co';
   const KEY = 'sb_publishable_ULCRgGyDSeNnMSBAeDee0Q_D03eyXQz'; // public by design; RLS protects the data
@@ -66,9 +66,9 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   } };
 
-  // Gmail: only the two read calls the panel's bank import needs, served by the tahsilat-gmail function.
-  async function gmail(body) {
-    const { data, error } = await sb.functions.invoke('tahsilat-gmail', { body });
+  // Gmail: the bank import's two read calls (tahsilat-gmail) and sending a reminder (tahsilat-mail).
+  async function gmail(body, fn = 'tahsilat-gmail') {
+    const { data, error } = await sb.functions.invoke(fn, { body });
     if (error || !data) throw { code: 'unavailable' };
     if (data.code) throw { code: data.code };
     return data;
@@ -76,7 +76,8 @@
   const mcp = { callTool: async (server, tool, args) => {
     if (server === 'Gmail' && tool === 'search_threads') return { payload: { threads: (await gmail({ action: 'list' })).messages.map((m) => ({ messages: [m] })) } };
     if (server === 'Gmail' && tool === 'get_message') return { payload: await gmail({ action: 'get', id: args.messageId }) };
-    throw { code: 'capability_disabled' }; // sending mail is not available here
+    if (server === 'Gmail' && tool === 'send_message') return { payload: await gmail(args, 'tahsilat-mail') };
+    throw { code: 'capability_disabled' };
   } };
 
   let me = null, signedIn;
