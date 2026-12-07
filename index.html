@@ -823,6 +823,7 @@ details.gd-hbek>summary h3{color:var(--warn)}
 .yb button.yb-h,.yb button.yb-ac{border-radius:6px;padding:4px 8px!important}
 .yb button.yb-ac{margin-left:-8px}
 .yb button.yb-h:hover,.yb button.yb-h:focus-visible,.yb button.yb-ac:hover,.yb button.yb-ac:focus-visible{background:var(--gecis)!important;color:var(--gecis-fg)!important;border-bottom-color:transparent!important}
+.bk-r{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:10px 0} .bk-r b{display:block;font-size:14px} .bk-r small{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere} .bk-d{display:flex;gap:8px}
 /* Üst çubuk: kurlar + tutarları gizle + gece/gündüz + ayarlar (tüm ekranlarda sağ üstte) */
 .mhead{display:flex;align-items:center;gap:8px}
 .mhead #gizle2,.mhead #tema2,.mhead #ayar2{display:flex;margin-left:0}
@@ -2309,7 +2310,7 @@ async function gdBasla(){ if(gdBasladi) return; gdBasladi=true;
       if(x.id==='ayar'){ gdAyarVar=true; GDA_ham=Object.assign({},v); GDA={kalemler:v.kalemler||null,kurallar:v.kurallar||null,devir:v.devir||null,planlar:v.planlar||[],altSinir:v.altSinir>0?v.altSinir:200000,supheli:v.supheli||[],iyzicoBek:v.iyzicoBek||[],gecmis:v.gecmis||{}}; }
       else if(x.id==='kayit') GDK=v.l||[]; else if(x.id==='gmail') GDG={al:v.al||{},son:v.son||''}; else if(x.id.startsWith('h-')) GDH[x.id.slice(2)]=Object.assign({},v); });
     if(!gdAyarVar){ GDA={kalemler:null,kurallar:null,devir:null,planlar:[],altSinir:200000}; GDA_ham={}; }
-    gdYuklu=true; gdCiz(); gelCiz(); istGidCiz(); }, e=>{ clearTimeout(tm); gdHata=(e&&e.code)||'hata'; gdCiz(); });
+    gdYuklu=true; gdCiz(); gelCiz(); istGidCiz(); bkPlan(); }, e=>{ clearTimeout(tm); gdHata=(e&&e.code)||'hata'; gdCiz(); });
 }
 
 function gdKlSec(sel,bos){ const K=gdKalemler(), G=[]; GD_BSS.forEach(b=>K.filter(k=>k.b===b).forEach(k=>{ const ad=GD_BSL[b]+' – '+k.alt; let g=G.find(x=>x.ad===ad); if(!g) G.push(g={ad,L:[]}); g.L.push(k); }));
@@ -2929,6 +2930,40 @@ function gdCizButce(ic){ const bas=ybBas(), bu=gdBugunYm(), dv=GDA.devir, A=[];
   ic.innerHTML=h;
   const kay=ic.querySelector('.yb'); kay.addEventListener('click',e=>{ const a=e.target.closest('[data-yba]'); if(a){ const k=a.dataset.yba, x=kay.scrollLeft; ybAcik.has(k)?ybAcik.delete(k):ybAcik.add(k); gdCizButce(ic); ic.querySelector('.yb').scrollLeft=x; return; }
     const d=e.target.closest('[data-ybk]'); if(d) ybDokum(d.dataset.ybk,d.dataset.ybm); }); }
+
+// ----- Banka ödemesi → müşteri borcu -----
+// Yalnız son Paraşüt borç güncellemesinden SONRA yatan tahsilatlar bakılır (öncekiler borca zaten yansımıştır).
+// Ad tek bir firmayla eşleşir ve tutar borca eşitse kendiliğinden işlenir; tutar farklıysa ya da ad birden çok firmaya uyuyorsa onaya düşer.
+let bkZaman=0, bkAtla={}, bkAtlaOkundu=false; const bkIslenen=new Set();
+const bkAnahtar=ad=>{ const w=String(ad||'').trim().split(/\s+/); const a=nz(w.slice(0,2).join(' ')); return a.length>=8?a:''; };
+function bkAdaylar(){ const ms=all().filter(m=>!m.barter), ay=gdBugunYm(), kullanilan=new Set(), dakika=new Set();
+  Object.values(LOG).forEach(v=>Object.values((v&&v.od)||{}).forEach(e=>{ if(!e) return; if(e.br) kullanilan.add(e.br); if(e.k==='banka') dakika.add(e.id+'|'+String(e.t).slice(0,16)); }));
+  const A=ms.map(m=>({m,k:bkAnahtar(m.ad)})).filter(x=>x.k), oto=[], onay=[];
+  [gdAyEkle(ay,-1),ay].forEach(y=>{ if(!GDH[y]) return; gdSatirlar(y).forEach(r=>{ if(r.k!=='deniz') return; gdParca(r).forEach(p=>{ const rid=r.id+(p.pi!=null?'-'+p.pi:'');
+    if(p.kl!=='tahsilat'||!(p.tu>0)||!(p.t>borcGuncel)||kullanilan.has(rid)||bkAtla[rid]||bkIslenen.has(rid)) return;
+    const a=nz(p.a), L=A.filter(x=>a.startsWith(x.k)).map(x=>x.m); if(!L.length||L.some(m=>dakika.has(m.id+'|'+String(p.t).slice(0,16)))) return;
+    const borclu=L.filter(m=>Number(m.borc)>0); if(!borclu.length) return;
+    const x={rid,t:p.t,tutar:Math.round(p.tu*100)/100,m:borclu[0],aciklama:p.a};
+    (L.length===1&&Math.abs(Number(x.m.borc)-x.tutar)<1&&!oto.some(o=>o.m.id===x.m.id)?oto:onay).push(x); }); }); });
+  return {oto,onay}; }
+function bkIsle(x){ const m=find(x.m.id); if(!m||!db) return false; const borc=Number(m.borc)||0; if(!(borc>0)) return false; bkIslenen.add(x.rid);
+  const kalan=Math.max(0,Math.round((borc-x.tutar)*100)/100), fazla=Math.max(0,Math.round((x.tutar-borc)*100)/100), tam=kalan<1, ts=x.t.length===16?x.t+':00':x.t;
+  const did='log-'+ts.slice(0,7), eid='b'+x.rid, ev={t:ts,id:m.id,ad:m.ad,tutar:x.tutar,k:'banka',yontem:'eft',kismi:!tam,br:x.rid}, ref=db.doc('crm/'+did), p={od:{[eid]:ev}};
+  (LOG[did]?ref.update(p):ref.set(p)).catch(()=>ref.update(p).catch(()=>{}));
+  const hd=hatD(m), hat=tam&&(hd==='kesildi'||hd==='kesilecek'||hd==='kapandi')?{hat:{d:'acilacak',t:ts,o:hd}}:{};
+  write(m.cid,{m:{[m.id]:Object.assign({borc:tam?0:kalan,odeme:{t:ts,tutar:x.tutar,yontem:'eft',kismi:!tam,fazla,kaynak:'banka',ev:{did,eid}}},fazla>0?{alacak:Math.round(((Number(m.alacak)||0)+fazla)*100)/100}:{},hat)}});
+  return true; }
+function bkCiz(onay){ let k=$('bkKart'); if(!k){ k=document.createElement('section'); k.id='bkKart'; k.className='kart'; $('vOzet').prepend(k);
+    k.addEventListener('click',e=>{ const b=e.target.closest('[data-bk]'); if(!b) return; const x=bkAdaylar().onay.find(o=>o.rid===b.dataset.rid); if(!x) return bkPlan();
+      if(b.dataset.bk==='isle'){ if(bkIsle(x)) toast(x.m.ad.slice(0,40)+': '+tl(x.tutar)+' TL banka ödemesi işlendi.'); } else { bkAtla[x.rid]=1; db.doc('crm/banka').set({atla:bkAtla}).catch(()=>toast('Kaydedilemedi.')); }
+      bkPlan(); }); }
+  k.hidden=!onay.length; if(!onay.length) return;
+  k.innerHTML='<h3>Banka Ödemeleri · Onayınızı Bekliyor<small>Firma adı eşleşti, tutar borca eşit değil ya da ad birden çok firmaya uyuyor.</small></h3>'+onay.map(x=>'<div class="bk-r"><div><b>'+esc(x.m.ad)+'</b><small>'+gdTr(x.t)+' · yatan '+tl(x.tutar)+' TL · borç '+tl(Number(x.m.borc))+' TL</small><small>'+esc(String(x.aciklama).slice(0,90))+'</small></div><div class="bk-d"><button type="button" class="primary" data-bk="isle" data-rid="'+esc(x.rid)+'">Ödendi İşle</button><button type="button" data-bk="atla" data-rid="'+esc(x.rid)+'">Bu Değil</button></div></div>').join(''); }
+async function bkCalis(){ if(!db||!loaded||!gdYuklu||!borcGuncel) return;
+  if(!bkAtlaOkundu){ try{ const s=await db.doc('crm/banka').get(); bkAtla=(s&&s.exists&&s.data().atla)||{}; bkAtlaOkundu=true; }catch(e){ return; } }
+  const {oto,onay}=bkAdaylar(); const n=oto.filter(bkIsle).length; if(n) toast(n+' firmanın banka ödemesi işlendi.'); bkCiz(onay); }
+function bkPlan(){ if(!loaded) return; if(!gdBasladi) gdBasla(); clearTimeout(bkZaman); bkZaman=setTimeout(bkCalis,1500); }
+{ const _rb=render; render=function(){ _rb(); bkPlan(); }; }
 // ----- Üst çubuk: Ayarlar kısayolu + dolar / euro kuru -----
 { const a=$('ayar2'), s=$('btnSablon'); if(a&&s) a.onclick=()=>s.click(); }
 // Kur: piyasa kuru (TCMB değil), saatte bir yenilenir; alınamazsa çubuk gizli kalır. Bilgi amaçlı.
