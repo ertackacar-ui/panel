@@ -3084,7 +3084,9 @@ function psCiz(onay){ let k=$('psKart'); if(!k){ k=document.createElement('secti
   k.hidden=!onay.length; if(!onay.length) return;
   k.innerHTML='<h3>Kart Ödemeleri · Onayınızı Bekliyor<small>Paraşüt postasındaki tutar borca eşit değil, firma bulunamadı ya da ad birden çok firmaya uyuyor.</small></h3>'+onay.map(x=>'<div class="bk-r"><div><b>'+esc(x.m?x.m.ad:x.unvan)+'</b><small>'+gdTr(x.t)+' · ödenen '+tl(x.tutar)+' TL · '+(x.m?'borç '+tl(Number(x.m.borc))+' TL':'firma panelde bulunamadı')+'</small></div><div class="bk-d">'+(x.m?'<button type="button" class="primary" data-ps="isle" data-id="'+esc(x.id)+'">Ödendi İşle</button>':'')+'<button type="button" data-ps="atla" data-id="'+esc(x.id)+'">'+(x.m?'Bu Değil':'Gizle')+'</button></div></div>').join(''); }
 async function psAl(){ const M=await gdMcp(); const r=await M.callTool('Gmail','search_threads',{query:PS_SORGU,pageSize:50,view:'THREAD_VIEW_METADATA_ONLY'});
-  const ids=[]; ((r.payload||{}).threads||[]).forEach(t=>(t.messages||[]).forEach(m=>{ if(m&&m.id) ids.push(m.id); }));
+  // listedeki tarih, elle işlenen ya da borca yansımış postaları hiç indirmeden elemeye yeter
+  const eski=d=>{ const x=d?new Date(d):null; if(!x||isNaN(x)) return false; const t=x.toLocaleString('sv-SE'); return t<PS_BASLANGIC||!(t>borcGuncel); };
+  const ids=[]; ((r.payload||{}).threads||[]).forEach(t=>(t.messages||[]).forEach(m=>{ if(m&&m.id&&!eski(m.date)) ids.push(m.id); }));
   const yazili=new Set(); Object.values(LOG).forEach(v=>Object.values((v&&v.od)||{}).forEach(e=>{ if(e&&e.br) yazili.add(e.br); }));
   for(const id of ids){ if(psPostalar.has(id)||psAtla[id]||yazili.has('ps'+id)) continue;
     const g=await M.callTool('Gmail','get_message',{messageId:id,messageFormat:'RAW'}); const raw=gdRawBul(g,0); if(!raw) continue;
