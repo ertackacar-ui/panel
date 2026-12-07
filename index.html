@@ -1762,10 +1762,13 @@ function sonHedef(m,s){ const k=s.k||'', tel=m.tel||{};
 const smsNolar=m=>{ const s=[]; for(const k of ['g1','y','wa','g2','g3']){ const n=telNorm(m.tel&&m.tel[k]); if(n.length===12&&n.startsWith('905')&&!s.includes(n)) s.push(n); } return s; };
 const smsNo=m=>smsNolar(m)[0]||'';
 let SMSQ={}, smsVar=false;
-function smsEkle(m,txt,tur){ if(!db||!m||m.barter) return 0; const nolar=smsNolar(m); if(!nolar.length||!txt) return 0;
-  const t=new Date().toLocaleString('sv-SE'), q={};
-  nolar.forEach(no=>{ const eid='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); q[eid]={t,id:m.id,ad:m.ad,no,metin:txt,tur:tur||'tekli',durum:'bekliyor'}; SMSQ[eid]=q[eid]; });
-  const ref=db.doc('crm/sms'), p={q}; (smsVar?ref.update(p):ref.set(p)).catch(()=>ref.update(p).catch(()=>toast('SMS kuyruğa yazılamadı.'))); smsVar=true; return nolar.length; }
+// Aynı numaraya aynı bekleyen mesaj ikinci kez eklenmez. Toplu gönderimde kuyruk firma firma değil tek seferde yazılır.
+let smsBek=null;
+function smsYaz(){ const p={q:smsBek}; smsBek=null; const ref=db.doc('crm/sms'); (smsVar?ref.update(p):ref.set(p)).catch(()=>ref.update(p).catch(()=>toast('SMS kuyruğa yazılamadı.'))); smsVar=true; }
+function smsEkle(m,txt,tur){ if(!db||!m||m.barter) return 0; const nolar=[...new Set(smsNolar(m))]; if(!nolar.length||!txt) return 0;
+  const t=new Date().toLocaleString('sv-SE'), var_=new Set(Object.values(SMSQ).filter(v=>v&&v.durum==='bekliyor').map(v=>v.no+'|'+v.metin)); let n=0;
+  nolar.forEach(no=>{ if(var_.has(no+'|'+txt)) return; const eid='s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); if(!smsBek){ smsBek={}; setTimeout(smsYaz,0); } smsBek[eid]=SMSQ[eid]={t,id:m.id,ad:m.ad,no,metin:txt,tur:tur||'tekli',durum:'bekliyor'}; n++; });
+  return n; }
 function smsIptal(eid){ if(!db||!SMSQ[eid]) return; SMSQ[eid]=Object.assign({},SMSQ[eid],{durum:'iptal'}); db.doc('crm/sms').update({q:{[eid]:{durum:'iptal'}}}).catch(()=>toast('Çıkarılamadı.')); render(); }
 function smsCiz(){ const b=Object.entries(SMSQ).filter(([,v])=>v&&v.durum==='bekliyor').sort((a,b)=>String(a[1].t).localeCompare(String(b[1].t))), g=Object.values(SMSQ).filter(v=>v&&v.durum==='gonderildi').length;
   if(!$('smsN')) return; $('smsN').textContent=b.length+' SMS gönderilmeyi bekliyor'+(g?' · '+g+' gönderildi':'');
@@ -1825,7 +1828,7 @@ $('tKal').addEventListener('click',e=>{ const b=e.target.closest('[data-tgeri]')
 $('tList').addEventListener('click',e=>{ const b=e.target.closest('[data-tkal]'); if(!b||!TOP) return; e.preventDefault(); e.stopPropagation(); const x=TOP.hed[+b.dataset.tkal]; if(!x) return; const t=new Date().toLocaleString('sv-SE');
   write(x.m.cid,{m:{[x.m.id]:TOP.tur==='tsk'?{tsk:bugun(),tskAtla:bugun()}:{asama:{[TOP.ay]:{[TOP.sid]:{t,k:'atla'}}}}}}); setTimeout(topKalCiz,300);
   const r=b.closest('label'); const c=r.querySelector('input'); c.checked=false; c.disabled=true; r.style.display='none'; topSay(); toast(x.m.ad.slice(0,40)+': listeden kaldırıldı, bu mesaj gönderilmeyecek.'); });
-function isaretle(x,k){ const t=new Date().toLocaleString('sv-SE'), n=k==='wa-toplu'?x.tel:k==='sms-toplu'?smsNolar(x.m).join(','):k==='mail-toplu'?[].concat(x.mail||[]).join(','):''; const d=TOP.tur==='tsk'?{tsk:bugun(),son:{t,k,n}}:{asama:{[TOP.ay]:{[TOP.sid]:{t,k}}},son:{t,k,n}}; return write(x.m.cid,{m:{[x.m.id]:d}}); }
+function isaretle(x,k,topla){ const t=new Date().toLocaleString('sv-SE'), n=k==='wa-toplu'?x.tel:k==='sms-toplu'?smsNolar(x.m).join(','):k==='mail-toplu'?[].concat(x.mail||[]).join(','):''; const d=TOP.tur==='tsk'?{tsk:bugun(),son:{t,k,n}}:{asama:{[TOP.ay]:{[TOP.sid]:{t,k}}},son:{t,k,n}}; if(!topla) return write(x.m.cid,{m:{[x.m.id]:d}}); (topla[x.m.cid]=topla[x.m.cid]||{})[x.m.id]=d; }
 $('tMail').onclick=async()=>{ const s=secili().filter(x=>x.mail.length); if(!s.length) return; durdur=false; $('tMail').disabled=true; $('tKapat').textContent='Durdur';
   const D=$('tDur'); D.hidden=false; let ok=0, hata=0, son='';
   for(let i=0;i<s.length&&!durdur;i++){ const x=s[i]; D.textContent='Gönderiliyor '+(i+1)+'/'+s.length+': '+x.m.ad;
@@ -1835,7 +1838,8 @@ $('tMail').onclick=async()=>{ const s=secili().filter(x=>x.mail.length); if(!s.l
   D.textContent=ok+' e-posta gönderildi'+(hata?', '+hata+' gönderilemedi. '+son:'.')+(durdur?' Durduruldu.':'')+(hata?' Gönderilip gönderilmediğini Gmail "Gönderilmiş" klasöründen kontrol edin.':'');
   $('tKapat').textContent='Kapat'; durdur=false; setTimeout(()=>{ if($('dTop').open) topAc(TOP.tur); $('tDur').hidden=false; $('tDur').textContent=D.textContent; },600); };
 $('tSms').onclick=()=>{ const s=secili().filter(x=>!x.m.barter&&smsNolar(x.m).length); let n=0;
-  let f=0; s.forEach(x=>{ const k=smsEkle(x.m,doldur(TOP.tpl,x.m,tutarOf(x)),TOP.tur==='adim'?TOP.sid:TOP.tur); if(k){ n+=k; f++; isaretle(x,'sms-toplu'); } });
+  let f=0; const topla={}; s.forEach(x=>{ const k=smsEkle(x.m,doldur(TOP.tpl,x.m,tutarOf(x)),TOP.tur==='adim'?TOP.sid:TOP.tur); if(k){ n+=k; f++; isaretle(x,'sms-toplu',topla); } });
+  Object.entries(topla).forEach(([cid,m])=>write(cid,{m}));
   toast(f+' firmanın '+n+' numarasına SMS kuyruğa eklendi.'); setTimeout(()=>{ if($('dTop').open) topAc(TOP.tur,TOP.tur==='adim'?TOP.sid:undefined); },600); };
 $('tWa').addEventListener('click',e=>{ const el=$('tWa'); if(el.getAttribute('href')==='#'||el.getAttribute('aria-disabled')==='true'){ e.preventDefault(); return; } const s=secili().filter(x=>x.tel); const x=s[TOP.waI]; if(!x){ e.preventDefault(); return; } isaretle(x,'wa-toplu'); TOP.waI++; setTimeout(topSay,400); });
 $('tKapat').onclick=()=>{ if($('tKapat').textContent==='Durdur'){ durdur=true; return; } $('dTop').close(); };
