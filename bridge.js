@@ -73,9 +73,15 @@
     if (data.code) throw { code: data.code };
     return data;
   }
+  const kinds = new Map(); // message id -> which fixed server search it came from
   const mcp = { callTool: async (server, tool, args) => {
-    if (server === 'Gmail' && tool === 'search_threads') return { payload: { threads: (await gmail({ action: 'list' })).messages.map((m) => ({ messages: [m] })) } };
-    if (server === 'Gmail' && tool === 'get_message') return { payload: await gmail({ action: 'get', id: args.messageId }) };
+    if (server === 'Gmail' && tool === 'search_threads') {
+      const kind = /parasut\.com/.test(args && args.query || '') ? 'parasut' : 'bank';
+      const { messages } = await gmail({ action: 'list', kind });
+      messages.forEach((m) => kinds.set(m.id, kind));
+      return { payload: { threads: messages.map((m) => ({ messages: [m] })) } };
+    }
+    if (server === 'Gmail' && tool === 'get_message') return { payload: await gmail({ action: 'get', id: args.messageId, kind: kinds.get(args.messageId) }) };
     if (server === 'Gmail' && tool === 'send_message') return { payload: await gmail(args, 'tahsilat-mail') };
     throw { code: 'capability_disabled' };
   } };
