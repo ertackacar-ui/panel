@@ -981,8 +981,8 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
   <h2 class="bolum">Elle Gönderilenler</h2>
   <div class="adimlar">
     <div class="adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></b><span>Fatura sonrası</span></div>
-      <div class="ic"><div class="bs"><b>Fatura Bildirimi</b><span class="pill p-yok">Siz başlatırsınız</span></div>
-        <div class="ac">Paraşüt'te faturaları kestikten ve borçları güncelledikten sonra gönderin. Ödeme linki, kredi kartı ve havale bilgisi içerir.</div>
+      <div class="ic"><div class="bs"><b>Ödeme Bildirimi</b><span class="pill p-yok">Siz başlatırsınız</span></div>
+        <div class="ac">Borçları güncelledikten sonra gönderin. Ödeme linki, kredi kartı ve havale bilgisi içerir.</div>
         <div class="sy" id="tkFbN"></div></div>
       <div class="bt"><button id="tkFb" class="primary">Gönder</button><button data-onz="fb">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="fb" hidden></pre></div>
@@ -1205,7 +1205,7 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
   <label>2. Hatırlatma · vade + 14 gün · müşteri satırındaki tekli WhatsApp ve e-posta da bu metni kullanır<textarea id="sText" rows="7"></textarea></label>
   <label>E-posta Konusu (2. Hatırlatma ve tekli e-posta)<input id="sKonu"></label>
   <label>Ciddi Uyarı · vade + 21 gün<textarea id="kU" rows="6"></textarea></label>
-  <label>Fatura Bildirimi · faturalar kesildikten sonra<textarea id="kFb" rows="7"></textarea></label>
+  <label>Ödeme Bildirimi · borçlar güncellendikten sonra<textarea id="kFb" rows="7"></textarea></label>
   <label>Ödeme Teşekkürü · {TUTAR} ödenen tutardır<textarea id="sTsk" rows="5"></textarea></label>
   <label>Hat Kesim Uyarısı (müşteriye) · {FIRMA} {TUTAR} {LINK}<textarea id="sUyari" rows="5"></textarea></label>
   <label>Hattınız Kısıtlandı (müşteriye) · {FIRMA} {TUTAR} {LINK}<textarea id="sKisit" rows="5"></textarea></label>
@@ -1652,12 +1652,12 @@ document.addEventListener('click',e=>{ const el=e.target.closest&&e.target.close
 const IBAN='🏦 Ödeme Bilgileri (DenizBank):\nAlıcı: Dijital Santral Ticaret Ltd. Şti.\nIBAN: TR85 0013 4000 0182 2812 3000 01';
 let TK={fat:1,vad:7,lim:20,
   h1:'Sayın {FIRMA},\n\nDijital Santral olarak hizmetlerimizi kesintisiz sürdürebilmek adına küçük bir hatırlatma yapmak istedik: hesabınızda son ödeme tarihi geçmiş {TUTAR} TL tutarında bir bakiye görünüyor.\n\nÖdemenizi yaptıysanız bu mesajı dikkate almayınız. Herhangi bir sorunuz olursa bize bu numaradan ulaşabilirsiniz.\n\nİyi çalışmalar dileriz.\nDijital Santral',
-  k20:'Sayın {FIRMA},\n\nHesabınızda {TUTAR} TL tutarında ödenmemiş bir bakiye bulunuyor. Bir sonraki faturanızın da son ödeme tarihi geçerse, sistemimiz gereği hizmetlerinizde kısıtlama uygulanabilir. Böyle bir aksaklık yaşamamanız için ödemenizi en kısa sürede tamamlamanızı rica ederiz.\n\n💳 Hemen ödeme yapmak için tıklayın:\n{LINK}\n\n'+IBAN+'\n\nÖdemenizi yaptıysanız bu mesajı dikkate almayınız.\nDijital Santral',
+  k20:'Sayın {FIRMA},\n\nHesabınızda {TUTAR} TL tutarında ödenmemiş bir bakiye bulunuyor. Bir sonraki ödemenizin de son tarihi geçerse, sistemimiz gereği hizmetlerinizde kısıtlama uygulanabilir. Böyle bir aksaklık yaşamamanız için ödemenizi en kısa sürede tamamlamanızı rica ederiz.\n\n💳 Hemen ödeme yapmak için tıklayın:\n{LINK}\n\n'+IBAN+'\n\nÖdemenizi yaptıysanız bu mesajı dikkate almayınız.\nDijital Santral',
   h2:null,
-  fb:'Sayın {FIRMA},\n\nDijital Santral hizmetlerinize ait bu ayın faturası oluşturulmuştur. Güncel borç tutarınız: {TUTAR} TL.\n\nFaturanızı görüntülemek ve kredi kartıyla ödemek için:\n💳 Hemen ödeme yapmak için tıklayın:\n{LINK}\n\nHavale / EFT ile ödemek için:\n'+IBAN+'\n\nHavale açıklamasına firma adınızı yazmanızı rica ederiz.\n\nİyi çalışmalar dileriz.\nDijital Santral',
+  fb:'Sayın {FIRMA},\n\nDijital Santral hizmetlerinize ait bir ödemeniz bulunmaktadır. Güncel tutar: {TUTAR} TL.\n\n💳 Ödeme detayını görmek ve kredi kartıyla ödemek için tıklayın:\n{LINK}\n\nHavale / EFT ile ödemek için:\n'+IBAN+'\n\nHavale açıklamasına firma adınızı yazmanızı rica ederiz.\n\nİyi çalışmalar dileriz.\nDijital Santral',
   u:'Sayın {FIRMA},\n\nBugüne kadar bizi tercih ettiğiniz ve faaliyetlerimize katkıda bulunduğunuz için teşekkür ederiz. Hizmetlerimizi aksatmadan sürdürebilmemiz, ödemelerin zamanında yapılmasına bağlı.\n\nHesabınızda vadesi üç haftayı aşan {TUTAR} TL tutarında bir bakiye bulunuyor. Ödemenizi bu hafta içinde tamamlamanızı rica ederiz; aksi halde sistemimiz gereği hizmetlerinizde kısıtlama uygulanabilir.\n\n💳 Hemen ödeme yapmak için tıklayın:\n{LINK}\n\n'+IBAN+'\n\nÖdemenizi yaptıysanız teşekkür eder, bu mesajı dikkate almamanızı rica ederiz.\nDijital Santral'};
 const ADIM=[['h1','1. Hatırlatma','Dijital Santral - Ödeme Hatırlatması'],['k20','Ayın 20\'si Bilgilendirmesi','Dijital Santral - Hizmet Bilgilendirmesi'],['h2','2. Hatırlatma','Dijital Santral - Güncel Borç Hatırlatması'],['u','Ciddi Uyarı','Dijital Santral - Önemli: Vadesi Geçmiş Bakiye']];
-function takvimAl(v){ for(const k of ['fat','vad','lim','h1','k20','h2','u','fb']) if(v[k]!==undefined&&v[k]!==null&&v[k]!=='') TK[k]=v[k]; }
+function takvimAl(v){ for(const k of ['fat','vad','lim','h1','k20','h2','u','fb']) if(v[k]!==undefined&&v[k]!==null&&v[k]!==''&&!/faturası oluşturulmuştur|sonraki faturanızın/.test(v[k])) TK[k]=v[k]; }
 const metin=sid=>sid==='h2'?sablon:TK[sid];
 function adimGun(sid){ const v=Number(TK.fat)+Number(TK.vad); return sid==='h1'?v+7:sid==='k20'?20:sid==='h2'?v+14:v+21; }
 function ayAdimlari(){ const d=new Date(), son=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(), ay=d.toLocaleDateString('sv-SE').slice(0,7);
@@ -1748,7 +1748,7 @@ function sonSatir(m){ const s=m.son; if(!s||!s.t) return '<div class="sonl yok">
   const t=String(s.t), g=t.slice(0,10), saat=t.slice(11,16), bug=bugun(), dun=new Date(Date.now()-864e5).toLocaleDateString('sv-SE');
   const gun=g===bug?'Bugün':g===dun?'Dün':new Date(g+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
   const kn=KANAD[s.k]||['',s.k||''], ik=IK[kn[0]]||'', hed=sonHedef(m,s);
-  let adim=''; const as=m.asama||{}; for(const ay of Object.keys(as)) for(const [sid,v] of Object.entries(as[ay]||{})) if(v&&v.t===s.t){ const a=(typeof ADIM!=='undefined'?ADIM:[]).find(x=>x[0]===sid); adim=a?a[1]:sid==='fb'?'Fatura Bildirimi':''; }
+  let adim=''; const as=m.asama||{}; for(const ay of Object.keys(as)) for(const [sid,v] of Object.entries(as[ay]||{})) if(v&&v.t===s.t){ const a=(typeof ADIM!=='undefined'?ADIM:[]).find(x=>x[0]===sid); adim=a?a[1]:sid==='fb'?'Ödeme Bildirimi':''; }
   if(!adim&&m.tsk&&String(m.tsk)===g&&/tsk|Teşekkür/.test(s.k||'')) adim='Teşekkür';
   return '<div class="sonl">'+ik+'<span>Son Mesaj: <b>'+esc(gun)+(saat?', '+esc(saat):'')+'</b> · '+esc(kn[1])+(hed?' <span class="hed"'+(hed[1]?' title="'+esc(hed[1])+'"':'')+'>→ '+esc(hed[0])+'</span>':'')+(adim?' · '+esc(adim):'')+'</span></div>'; }
 const telGoster=n=>{ n=String(n||''); return /^90\d{10}$/.test(n)?'+90 '+n.slice(2,5)+' '+n.slice(5,8)+' '+n.slice(8,10)+' '+n.slice(10):n; };
@@ -1800,7 +1800,7 @@ function takvimCiz(ms){ const {A,akt,sonraki}=aktifAdim(); const fmt=g=>g+' '+ne
 let TOP=null, durdur=false;
 function topAc(tur,sidOver){ const ms=all(); ms.forEach(m=>{ const o=m.odeme&&Number(m.odeme.tutar)>0; m.od=o?String(m.odeme.t||'').slice(0,10):''; });
   const {A,akt}=aktifAdim(); let hed, tpl, kn, ad, sid;
-  if(tur==='fb'){ hed=fbHedef(ms,A.ay); tpl=TK.fb; kn='Dijital Santral - Faturanız Oluşturuldu'; ad='Toplu Fatura Bildirimi · '+new Date().toLocaleDateString('tr-TR',{month:'long',year:'numeric'}); sid='fb'; }
+  if(tur==='fb'){ hed=fbHedef(ms,A.ay); tpl=TK.fb; kn='Dijital Santral - Ödeme Bilgilendirmesi'; ad='Toplu Ödeme Bildirimi · '+new Date().toLocaleDateString('tr-TR',{month:'long',year:'numeric'}); sid='fb'; }
   else if(tur==='tsk'){ hed=tskHedef(ms); tpl=tesekkur; kn=konuT; ad='Toplu Teşekkür · Bugün ödeyenler'; sid='tsk'; }
   else { const x=sidOver?A.liste.find(y=>y.sid===sidOver):akt; if(!x) return toast('Bu ay henüz hatırlatma zamanı gelmedi.'); hed=adimHedef(ms,x.sid,A.ay); tpl=metin(x.sid); kn=x.kn; ad='Toplu Hatırlatma · '+x.ad; sid=x.sid; }
   hed.sort((a,b)=>b.m.borc-a.m.borc);
@@ -1985,7 +1985,7 @@ function asOzetCiz(){ const el=$('asOzet'); if(!el||gorunum!=='asistan') return;
     (gunNo>15?(Z.carpi.length?'<li><b>Ayın 15\'ini Geçenler.</b> '+Z.carpi.length+' borçlu firma bu ay hâlâ ödemedi; toplam '+asTl(Z.carpi.reduce((s,r)=>s+r.borc,0))+' TL. En yüksek borçlular: '+ad3(Z.carpi)+'.</li>':'<li><b>Ayın 15\'ini Geçen Yok.</b> Borçlu firmaların hepsi bu ay ödeme yaptı.</li>'):'<li><b>Ayın 15\'i Sınır.</b> Bugün ayın '+gunNo+'\'i; şu an '+Z.carpi.length+' borçlu firma bu ay henüz ödemedi. 15\'inden sonra ödemeyenler ayrı listede işaretlenir.</li>')+
     (Z.talimat.length?'<li><b>Kredi Kartı Ödeme Talimatı Alın.</b> '+Z.talimat.length+' firma son '+N+' ayda en az bir ayı ödemeden geçirdi; aylık ödemelerinin toplamı '+asTl(tT)+' TL. Ay içinde ödeyenler bu listede yok. Talimatı önce en çok ay atlayanlardan isteyin: '+ad3(Z.talimat)+'.</li>':'')+
     (Z.ilk10L.length?'<li><b>İlk 10 Günde Ödeyenleri Kaçırmayın.</b> '+Z.ilk10L.length+' firma ödemesini genelde ayın ilk 10 gününde yapıyor; aylık toplamları '+asTl(iT)+' TL. Bu ay '+iOd.length+' tanesi ödedi ('+asTl(iOd.reduce((s,r)=>s+r.bu[1],0))+' TL), '+iBek.length+' tanesi henüz ödemedi (beklenen '+asTl(iBek.reduce((s,r)=>s+r.ort,0))+' TL). '+(gunNo>10?'10\'u geçti; ödemeyenler bu ay alışkanlığının dışına çıktı, önce onları arayın.':'10\'una kadar ödemeyenleri 11\'inde arayın.')+'</li>':'')+
-    '<li><b>Hatırlatma Zamanı.</b> Son '+N+' ayda '+Z.odemeSay+' ödemenin %'+Z.ilk10+'\'i ayın ilk 10 gününde geldi. '+(Z.ilk10>=60?'Fatura bildirimi ayın ilk günlerinde gitmeli; 10\'undan sonra ödemeyenler ayrı takip edilmeli.':'Ödemeler aya yayılıyor; hatırlatmaları ayın ortasında sıklaştırın.')+'</li>'+
+    '<li><b>Hatırlatma Zamanı.</b> Son '+N+' ayda '+Z.odemeSay+' ödemenin %'+Z.ilk10+'\'i ayın ilk 10 gününde geldi. '+(Z.ilk10>=60?'Ödeme bildirimi ayın ilk günlerinde gitmeli; 10\'undan sonra ödemeyenler ayrı takip edilmeli.':'Ödemeler aya yayılıyor; hatırlatmaları ayın ortasında sıklaştırın.')+'</li>'+
     (Z.toplu.length?'<li><b>Yıllık ya da Toplu Ödeyenler.</b> '+Z.toplu.length+' firma yıllık ya da birkaç ayı tek seferde ödüyor; aylık listelerde sayılmadılar; bunlara aylık hatırlatma yerine dönem başında tek teklif gönderin.</li>':'')+'</ol></section>';
   let acikL=[]; try{ acikL=JSON.parse(localStorage.getItem('asAcik')||'[]'); }catch(e){}
   const bol=(bas,alt,L,alan,bos,top)=>'<details class="kart as-bol gd-acil gd-ac" data-ask="'+esc(bas)+'"'+(acikL.includes(bas)?' open':'')+'><summary><h3>'+bas+' <em class="as-say">'+L.length+'</em><small>'+alt+'</small></h3>'+(top?'<b class="v">'+top+'</b>':'')+'<span class="ok" aria-hidden="true"></span></summary>'+asListe(L,alan,bos)+'</details>';
@@ -2045,7 +2045,7 @@ function asVeri(){ const ms=all(), t=bugun(), hb=haftaBasK(); ms.forEach(m=>{ m.
    'BUGÜN MESAJ AÇILAN FİRMALAR ('+mesB.length+'):\n'+L(mesB,m=>'- '+m.ad+' | '+(KAN[m.son.k]||m.son.k)+' | '+String(m.son.t).slice(11,16)+' | borç '+tlR(m.borc)+' TL')+'\n\n'+
    'BU HAFTA MESAJ AÇILAN FİRMA SAYISI: '+mesH.length+'\n\n'+
    'HATIRLATMA TAKVİMİ (bu ay): aktif adım '+(akt?akt.ad:'yok')+', sıradaki '+(sonraki?sonraki.ad+' ('+sonraki.gun+'. gün)':'yok')+'\n'+adimlar+'\n'+
-   'Fatura bildirimi: gönderilen '+ms.filter(m=>m.asama&&m.asama[A.ay]&&m.asama[A.ay].fb).length+', bekleyen '+fbHedef(ms,A.ay).filter(y=>!y.neden).length+'\n\n'+
+   'Ödeme bildirimi: gönderilen '+ms.filter(m=>m.asama&&m.asama[A.ay]&&m.asama[A.ay].fb).length+', bekleyen '+fbHedef(ms,A.ay).filter(y=>!y.neden).length+'\n\n'+
    'EN YÜKSEK BORÇLU 25 FİRMA (barter hariç):\n'+L(ilk,m=>'- '+m.ad+' | '+tlR(m.borc)+' TL | '+(m.kritik?'KRİTİK | ':'')+DL[m.d]+' | son mesaj: '+(m.son?String(m.son.t).slice(0,16)+' '+(KAN[m.son.k]||m.son.k):'hiç')+(m.not?' | not: '+m.not:''))+'\n\n'+
    'KRİTİK: '+(krit.map(m=>m.ad+' ('+tlR(m.borc)+' TL)').join('; ')||'yok')+'\nBARTER (mesaj gönderilmez): '+(bar.map(m=>m.ad+' ('+tlR(m.borc)+' TL)').join('; ')||'yok')+'\n'+
    'NUMARASI EKSİK BORÇLULAR: '+(br.filter(m=>m.d==='numara'&&!m.kritik&&!m.barter).map(m=>m.ad+' ('+tlR(m.borc)+')').join('; ')||'yok')+'\n'+
