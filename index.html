@@ -2319,6 +2319,9 @@ const gdKuralPuan=k=>(k.tu!=null||k.ta!=null?4:0)+(k.k2?2:0)+(k.i?1:0)+(k.k?1:0)
 function gdKuralBul(r){ const a=gdNz(r.a), i=gdNz(r.i), L=gdKurallar().map((k,j)=>[k,j]).sort((x,y)=>gdKuralPuan(y[0])-gdKuralPuan(x[0])||x[1]-y[1]).map(x=>x[0]); for(const k of L){ if(gdKuralUyar(k,r,a,i)&&gdKl(k.kl)) return k.kl; } return ''; }
 const gdKuralYazi=k=>[k.k?'"'+k.k.split('|').join('" ya da "')+'"':'',k.k2?'ve "'+k.k2+'"':'',k.i?'işlem: '+k.i:'',k.tu!=null?'tutar '+tlR(Math.abs(k.tu))+' TL':'',k.ta!=null?'tutar '+tlR(k.ta)+' TL':'',k.y?(k.y==='+'?'giriş':'çıkış'):''].filter(Boolean).join(' · ');
 function gdSatirlar(ym){ const r=(GDH[ym]&&GDH[ym].r)||{}; return Object.entries(r).filter(([,v])=>v&&typeof v==='object').map(([id,v])=>Object.assign({id,ym},v)); }
+// Aynı işlem (dekont no + saat + tutar) bakiye farklı da olsa bir kez sayılır: satır kimliği bakiyeyi içerir, e-postada aynı dakikadaki sıra değişince kimlik değişiyordu
+function gdDKey(r){ return r&&r.d?r.t+'|'+Number(r.tu).toFixed(2)+'|'+r.d:''; }
+function gdDekontAnahtarlari(){ const S=new Set(); gdTum().forEach(r=>{ const k=gdDKey(r); if(k) S.add(k); }); return S; }
 function gdTum(){ return Object.keys(GDH).sort().flatMap(gdSatirlar); }
 // Bölünmüş hareket: r.p=[{tu,kl,a}] parçaları; hesaplarda her parça ayrı satır gibi sayılır, kasa toplamı aynı kalır.
 const gdParca=r=>Array.isArray(r.p)&&r.p.length?r.p.map((x,i)=>Object.assign({},r,{tu:+x.tu,kl:x.kl||'',a:x.a||r.a,pi:i})):[r];
@@ -2607,7 +2610,7 @@ async function gdGmailAl(){ let M; try{ M=await gdMcp(); }catch(e){ return toast
   if(!S.length){ return gdDlg('<h3>Gmail\'den Alınamadı</h3><p class="gd-not">'+yeni.length+' e-posta bulundu ama ekleri panelde açılamadı. E-postayı açıp Excel ekini indirin, sonra "Excel Dosyası Seç" ile yükleyin.</p><div class="gl">'+hata.map(h=>'<div class="r"><span class="a">'+esc(h.tarih?String(h.tarih).slice(0,10):'DenizBank e-postası')+'</span><span class="s">'+esc(h.neden)+'</span>'+(h.url&&/^https:\/\//.test(h.url)?'<a class="btn" href="'+esc(h.url)+'" target="_blank" rel="noopener">E-postayı Aç</a>':'')+'</div>').join('')+'</div><div class="foot"><button type="button" data-ga="dlg-kapat">Kapat</button></div>'); }
   // birleştir: aynı satır birden çok dosyada olabilir
   S.sort((a,b)=>String(a.son&&a.son.t).localeCompare(String(b.son&&b.son.t))); const G={ad:S.length+' e-posta (Gmail)',aralik:S.map(s=>s.aralik).filter(Boolean).join(' · '),n:0,once:0,tekrar:0,yeni:[],ayrSay:{},zincirVar:true,zincirHata:0,devir:null,msgIds:S.map(s=>s.msgId).concat(hata.filter(h=>h.neden==='Excel eki yok').map(h=>h.id))}, gor=new Set();
-  S.forEach(s=>{ G.n+=s.n; G.once+=s.once; G.tekrar+=s.tekrar; G.zincirVar=G.zincirVar&&s.zincirVar; G.zincirHata+=s.zincirHata; if(s.devir&&(!G.devir||s.devir.emin&&!G.devir.emin)) G.devir=s.devir; s.yeni.forEach(r=>{ if(gor.has(r.id)){ G.tekrar++; return; } gor.add(r.id); G.yeni.push(r); const ym=r.t.slice(0,7); G.ayrSay[ym]=(G.ayrSay[ym]||0)+1; }); });
+  S.forEach(s=>{ G.n+=s.n; G.once+=s.once; G.tekrar+=s.tekrar; G.zincirVar=G.zincirVar&&s.zincirVar; G.zincirHata+=s.zincirHata; if(s.devir&&(!G.devir||s.devir.emin&&!G.devir.emin)) G.devir=s.devir; s.yeni.forEach(r=>{ const k=gdDKey(r); if(gor.has(r.id)||(k&&gor.has(k))){ G.tekrar++; return; } gor.add(r.id); if(k) gor.add(k); G.yeni.push(r); const ym=r.t.slice(0,7); G.ayrSay[ym]=(G.ayrSay[ym]||0)+1; }); });
   if(hata.length) toast(hata.length+' e-posta okunamadı; okunanlar gösteriliyor');
   gdOnizle(G); }
 async function gdGmailIsaret(ids){ const al=Object.assign({},GDG.al); const t=new Date().toISOString(); ids.forEach(id=>{ al[id]=t; }); GDG={al,son:t}; try{ const d=await gdDb(); await d.doc('gider/gmail').set(GDG); }catch(e){} }
@@ -2637,8 +2640,8 @@ async function gdOku(fl){ let X; try{ X=await xlsYukle(); }catch(e){ throw new E
   if(zincirVar) for(let j=0;j<rows.length-1;j++) if(Math.abs((rows[j].b-rows[j+1].b)-rows[j].tu)>0.011) zincirHata++;
   rows.forEach((r,j)=>{ r.q=rows.length-j; r.id='d'+gdHash([r.t,r.tu.toFixed(2),r.a,r.d,r.b==null?'':r.b.toFixed(2)].join('|')); r.k='deniz'; r.kl=gdKuralBul(r); });
   const krono=rows.slice().reverse(), once=krono.filter(r=>r.t<GD_BAS), sonra=krono.filter(r=>r.t>=GD_BAS);
-  const ayrSay={}; let yeni=[], tekrar=0; const gor=new Set();
-  sonra.forEach(r=>{ const ym=r.t.slice(0,7); if((GDH[ym]&&GDH[ym].r[r.id])||gor.has(r.id)){ tekrar++; return; } gor.add(r.id); yeni.push(r); ayrSay[ym]=(ayrSay[ym]||0)+1; });
+  const ayrSay={}; let yeni=[], tekrar=0; const gor=new Set(), dk=gdDekontAnahtarlari();
+  sonra.forEach(r=>{ const ym=r.t.slice(0,7), k=gdDKey(r); if((GDH[ym]&&GDH[ym].r[r.id])||gor.has(r.id)||(k&&dk.has(k))){ tekrar++; return; } gor.add(r.id); if(k) dk.add(k); yeni.push(r); ayrSay[ym]=(ayrSay[ym]||0)+1; });
   // devir önerisi: 1 Aralık öncesi son bakiye (yoksa ilk Aralık satırından geri hesap) ve Kaptan'da bekleyen
   const dv0=GDA.devir||{}; let devir=null; if(dv0.kaynak!=='dosya'&&!(+dv0.banka)&&!(+dv0.kaptan)&&sonra.length&&zincirVar){ let banka, emin=true, kaptan=0;
     if(once.length) banka=once[once.length-1].b; else { const f=sonra[0]; banka=f.b-f.tu; emin=false; }
