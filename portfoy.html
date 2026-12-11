@@ -939,6 +939,18 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
 .pf-cx{display:flex;gap:8px;font-size:11px;color:var(--muted)} .pf-cx span{flex:1;text-align:center}
 .pf-geri{align-self:flex-start;border:none;background:none;color:var(--muted);cursor:pointer;font:inherit;padding:4px 0} .pf-geri:hover{color:var(--fg)}
 @media (max-width:900px){.pf-fg{grid-template-columns:1fr}.pf-fh h1{font-size:20px}}
+.pf-is{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pf-is .bas{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.pf-is .bas b{font-size:15px} .pf-is .bas a{color:var(--muted);cursor:pointer;text-decoration:underline}
+.pf-adl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.pf-ad{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0;position:relative}
+.pf-ad .no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--idle-soft);font-size:12px;font-weight:700;flex:none}
+.pf-ad .ub{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px} .pf-ad small{font-size:12px;color:var(--muted)}
+.pf-ad.tamam{border-color:var(--good)} .pf-ad.tamam .no{background:var(--good);color:#fff}
+.pf-ad.atlandi{opacity:.6} .pf-ad.kilit{opacity:.55;border-style:dashed}
+.pf-ad.aktif{border-color:var(--send);background:var(--send-soft)} .pf-ad.aktif .no{background:var(--send);color:var(--send-fg)}
+.pf-ad .dg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px} .pf-ad .dg button{padding:5px 10px;font-size:12px}
+.pf-adr{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(130px,170px) auto;gap:6px;align-items:center;font-size:13px}
 .pf-sat{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--line)}
 .pf-x{border:none;background:none;color:var(--bad);cursor:pointer;font:inherit}
 .pf-eks{color:var(--bad);font-size:12px}
@@ -969,6 +981,7 @@ dialog.pf-genis{width:min(860px,calc(100vw - 24px))}
     <button class="nv" data-v="musteri"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg><span>Müşteriler</span><em id="nvM"></em><span class="ok" aria-hidden="true"></span></button>
     <div class="sb-f" id="sbF"></div>
     <div class="sb-grp" aria-hidden="true">Takip</div>
+    <button class="nv" data-v="isler"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span>İşler</span><em id="nvI"></em></button>
     <button class="nv" data-v="firsat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Fırsatlar</span></button>
     <button class="nv" data-v="dakika"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Paket Kullanımı</span></button>
     <div class="sb-grp" aria-hidden="true">Envanter</div>
@@ -1038,7 +1051,7 @@ const tr = (s) => String(s ?? '').toLocaleLowerCase('tr');
 const mac = (s) => { const h = String(s || '').toUpperCase().replace(/[^0-9A-F]/g, ''); return h.length === 12 ? h.match(/../g).join(':') : null; };
 
 const S = { rol: null, ad: '', v: 'ozet', q: '', sek: '', hz: '', dr: '', fhz: 'vpn', fl: 'teklif', ck: '', ek: '',
-  musteri: [], kisi: [], iletisim: [], hizmet: [], tutar: [], cihaz: [], ctutar: [], hareket: [], numara: [], kullanim: [], rapor: [], bek: [], kd: '', kf: 'asan', notlar: [] };
+  musteri: [], kisi: [], iletisim: [], hizmet: [], tutar: [], cihaz: [], ctutar: [], hareket: [], numara: [], kullanim: [], rapor: [], bek: [], kd: '', kf: 'asan', is: [], adim: [], itutar: [], isf: 'bana', isk: '', notlar: [] };
 const para = () => S.rol === 'yonetici' || S.rol === 'muhasebe';
 const yon = () => S.rol === 'yonetici';
 const of = (rows, id) => rows.filter((r) => r.musteri_id === id);
@@ -1058,9 +1071,9 @@ function uyar(t, iyi) { const n = $('#note'); n.textContent = t; n.hidden = !t; 
 const hata = (e) => uyar(e?.code === '42501' || /yetki/i.test(e?.message || '') ? 'Bu işlem için yetkiniz yok.' : (e?.message || 'Kaydedilemedi.'));
 
 async function yukle() {
-  const [k, musteri, kisi, iletisim, hizmet, tutar, cihaz, ctutar, hareket, numara, kullanim, rapor, notlar] = await Promise.all([api.ben(),
-    ...['portfoy_musteri','portfoy_kisi','portfoy_iletisim','portfoy_hizmet','portfoy_hizmet_tutar','portfoy_cihaz','portfoy_cihaz_tutar','portfoy_cihaz_hareket','portfoy_numara','portfoy_kullanim','portfoy_rapor_adi','portfoy_not'].map((t) => api.hepsi(t))]);
-  Object.assign(S, { rol: k?.rol || null, ad: k?.ad || '', musteri: musteri.sort((a, b) => a.ad.localeCompare(b.ad, 'tr')), kisi, iletisim, hizmet, tutar, cihaz, ctutar, hareket, numara, kullanim, rapor, notlar });
+  const [k, musteri, kisi, iletisim, hizmet, tutar, cihaz, ctutar, hareket, numara, kullanim, rapor, is, adim, itutar, notlar] = await Promise.all([api.ben(),
+    ...['portfoy_musteri','portfoy_kisi','portfoy_iletisim','portfoy_hizmet','portfoy_hizmet_tutar','portfoy_cihaz','portfoy_cihaz_tutar','portfoy_cihaz_hareket','portfoy_numara','portfoy_kullanim','portfoy_rapor_adi','portfoy_is','portfoy_is_adim','portfoy_is_tutar','portfoy_not'].map((t) => api.hepsi(t))]);
+  Object.assign(S, { rol: k?.rol || null, ad: k?.ad || '', musteri: musteri.sort((a, b) => a.ad.localeCompare(b.ad, 'tr')), kisi, iletisim, hizmet, tutar, cihaz, ctutar, hareket, numara, kullanim, rapor, is, adim, itutar, notlar });
 }
 
 function ciz() {
@@ -1071,9 +1084,10 @@ function ciz() {
   $('#app').classList.toggle('fAcik', S.v === 'musteri');
   $('#sbF').innerHTML = [['', 'Hepsi', S.musteri.length], ...Object.entries(SK).map(([k, l]) => [k, l, S.musteri.filter((m) => m.sektor === k).length]), ['pasif', 'Pasif', S.musteri.length - aktif().length]]
     .map(([k, l, n]) => `<button class="sf" data-sek="${k}" aria-pressed="${S.v === 'musteri' && S.sek === k}"><span>${l}</span><em>${n}</em></button>`).join('');
+  $('#nvI').textContent = banaDusen().length || '';
   $('#nvAktar').hidden = !yon(); $('#btnYeni').hidden = !yon(); $('#btnExcel').hidden = !yon();
   if (!S.rol) { $('#v').innerHTML = '<div class="note">Bu hesaba Portföy yetkisi verilmemiş. Yöneticiden yetki isteyin.</div>'; return; }
-  $('#v').innerHTML = ({ ozet, musteri: liste, firsat, dakika, cihaz: cihazlar, eksik, aktar, firma })[S.v]();
+  $('#v').innerHTML = ({ ozet, musteri: liste, isler, firsat, dakika, cihaz: cihazlar, eksik, aktar, firma })[S.v]();
 }
 
 const eskimis = (m) => !m.son_zam || gun(m.son_zam) < -365;
@@ -1092,6 +1106,13 @@ function ozet() {
       <div class="leg">${sek.map(([s, l, n, i]) => `<div data-git='${esc(JSON.stringify({ v: 'musteri', sek: s, hz: '' }))}' role="button" tabindex="0" style="cursor:pointer"><i class="pf-s${i}"></i><span>${l}</span><b>${n}</b><em>%${yuzde(n, a.length)}</em></div>`).join('')}</div></div>
     <div class="pf-kart"><b>En Çok Müşteri Olan İller</b>${iller.map(([il, n]) => `<div class="pf-il"><span>${esc(il)}</span><i style="width:${yuzde(n, iller[0][1])}%"></i><b>${n}</b></div>`).join('')}</div>
   </div>
+
+  <div class="pf-bolum"><h2 class="bolum">Bekleyen İşler<small>Sıralı adımlı iş kartları</small></h2>
+    <section class="kpi pf-4">
+      ${k('Bana Düşen Adım', banaDusen().length, 'sırası gelmiş', { v: 'isler', isf: 'bana', isk: '' })}
+      ${k('Açık İş', acikIsler().length, 'devam eden', { v: 'isler', isf: 'acik', isk: '' })}
+      ${Object.entries(KY).slice(1, 3).map(([q, l]) => k(l, acikIsler().filter((i) => aktifAdim(i.id)?.kuyruk === q).length, 'sırada bekleyen', { v: 'isler', isf: 'acik', isk: q })).join('')}
+    </section></div>
 
   <div class="pf-bolum"><h2 class="bolum">Kimde Ne Var?<small>Satıra tıklayınca o hizmeti alan firmalar açılır</small></h2>
     <div class="pf-kart"><div class="pf-leg"><span><i class="pf-d var"></i>Var</span><span><i class="pf-d dusunuyor"></i>Düşünüyor</span><span><i class="pf-d baska"></i>Başka Sağlayıcı</span><span><i class="pf-d yok"></i>Yok</span><span><i class="pf-d"></i>Bilinmiyor</span></div>
@@ -1272,6 +1293,82 @@ function aktar() {
     <input type="file" id="aDosya" accept=".json,application/json"><div id="aSonuc"></div></div>`;
 }
 
+// ---- jobs: ordered steps on a firm; a step opens only when every earlier one is done (the server enforces it) ----
+const KY = { satis_finans: 'Satış ve Finans', teknik_santral: 'Teknik Santral', vpn_altyapi: 'VPN ve Altyapı', entegrasyon_veri: 'Entegrasyon ve Veri' };
+const KR = { yonetici: Object.keys(KY), muhasebe: ['satis_finans'], teknik: ['teknik_santral', 'entegrasyon_veri'], vpn: ['vpn_altyapi'] };
+const ITR = { kurulum: 'Kurulum', degisiklik: 'Değişiklik', ariza: 'Arıza', vpn: 'VPN', entegrasyon: 'Entegrasyon', diger: 'Diğer' }, PR = { tek: 'Tek Sefer', aylik: 'Aylık', yillik: 'Yıllık' };
+const SABLON = [
+  ['Yeni Müşteri Kurulumu', 'kurulum', 'resmi', [['Yazılı Teklif ve Ücret Onayı', 'satis_finans'], ['Altyapı, IP ve VPN Erişimi', 'vpn_altyapi'], ['Santral Kurulumu ve Geçiş', 'teknik_santral'], ['Eğitim ve Teslim', 'teknik_santral'], ['İlk Fatura', 'satis_finans']]],
+  ['VPN Kurulumu', 'vpn', 'resmi', [['Ücret Onayı', 'satis_finans'], ['VPN Kurulumu ve Erişim Testi', 'vpn_altyapi']]],
+  ['Entegrasyon', 'entegrasyon', 'resmi', [['Yazılı Teklif ve Ücret Onayı', 'satis_finans'], ['Veritabanı ve IP Yetkisi', 'vpn_altyapi'], ['Entegrasyon Kurulumu', 'entegrasyon_veri'], ['Faturalama Periyodu Tanımı', 'satis_finans']]],
+  ['Santral Arızası', 'ariza', 'anlik', [['Arızayı Gider', 'teknik_santral']]],
+  ['VPN Arızası', 'ariza', 'anlik', [['Erişim Sorununu Gider', 'vpn_altyapi']]],
+  ['Dahili ya da Anons Değişikliği', 'degisiklik', 'anlik', [['Değişikliği Yap', 'teknik_santral']]],
+  ['Özel', 'diger', 'anlik', [['', 'satis_finans']]],
+];
+const kuyrugum = (k) => (KR[S.rol] || []).includes(k);
+const adimlar = (id) => S.adim.filter((a) => a.is_id === id).sort((a, b) => a.sira - b.sira);
+const aktifAdim = (id) => adimlar(id).find((a) => a.durum === 'bekliyor');
+const acikIsler = () => S.is.filter((i) => i.durum === 'acik');
+const banaDusen = () => acikIsler().filter((i) => { const a = aktifAdim(i.id); return a && kuyrugum(a.kuyruk); });
+
+function isKart(i, firmaGoster) {
+  const m = S.musteri.find((x) => x.id === i.musteri_id), ad = adimlar(i.id), ak = i.durum === 'acik' ? aktifAdim(i.id) : null, t = S.itutar.find((x) => x.is_id === i.id);
+  return `<div class="pf-is"><div class="bas"><span><b>${esc(i.baslik)}</b>${firmaGoster && m ? ` · <a data-m="${m.id}">${esc(m.ad)}</a>` : ''}</span>
+      <span class="et" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="pf-et">${ITR[i.tur]}</span><span class="pf-et ${i.iletisim_modu === 'resmi' ? 'mor' : ''}">${i.iletisim_modu === 'resmi' ? 'Resmi · E-posta İzli' : 'Anlık · WhatsApp ve Uzaktan'}</span>${para() && t ? `<span class="pf-et iyi">${tl(t.tutar)} · ${PR[t.periyot]}</span>` : ''}
+        <span class="pf-et ${i.durum === 'tamam' ? 'iyi' : i.durum === 'iptal' ? 'kotu' : 'uyari'}">${i.durum === 'tamam' ? 'Tamamlandı' : i.durum === 'iptal' ? 'İptal' : `${ad.filter((a) => a.durum !== 'bekliyor').length} / ${ad.length} Adım`}</span>
+        <span style="color:var(--muted);font-size:12px">${tarih(i.olusturma)}</span>${yon() && i.durum === 'acik' ? `<button class="pf-x" data-iiptal="${i.id}">İptal Et</button>` : ''}</span></div>
+    ${i.aciklama ? `<span style="color:var(--muted);font-size:13px">${esc(i.aciklama)}</span>` : ''}
+    <div class="pf-adl">${ad.map((a) => { const d = a.durum !== 'bekliyor' ? a.durum : ak && ak.id === a.id ? 'aktif' : 'kilit';
+      return `<div class="pf-ad ${d}"><div class="ub"><span class="no">${a.durum === 'tamam' ? '✓' : a.sira}</span><span>${esc(a.baslik)}</span></div><small>${KY[a.kuyruk]}</small>
+        <small>${d === 'tamam' ? 'Tamamlandı · ' + tarih(a.tamamlanma) : d === 'atlandi' ? 'Atlandı' : d === 'aktif' ? 'Sırada' : i.durum === 'iptal' ? 'İptal' : 'Ön Koşul Bekliyor'}</small>
+        ${d === 'aktif' && kuyrugum(a.kuyruk) ? `<div class="dg"><button class="pf-btn ana primary" data-atamam="${a.id}">Tamamla</button>${yon() ? `<button class="pf-btn" data-aatla="${a.id}">Atla</button>` : ''}</div>` : ''}</div>`; }).join('')}</div></div>`;
+}
+
+function isler() {
+  const acik = acikIsler(), bana = banaDusen(), f = { bana: () => bana, acik: () => acik, tamam: () => S.is.filter((i) => i.durum !== 'acik') };
+  if (!f[S.isf]) S.isf = 'bana';
+  const r = f[S.isf]().filter((i) => !S.isk || aktifAdim(i.id)?.kuyruk === S.isk || (S.isf === 'tamam' && adimlar(i.id).some((a) => a.kuyruk === S.isk))).sort((a, b) => b.olusturma.localeCompare(a.olusturma));
+  return `<div class="lsum"><span class="lf">İşler</span><div class="lv"><small>Bana Düşen</small><b>${bana.length}</b></div><div class="lv"><small>Açık İş</small><b>${acik.length}</b></div><div class="lv"><small>Tamamlanan</small><b>${S.is.filter((i) => i.durum === 'tamam').length}</b></div>${S.rol !== 'vpn' ? '<button type="button" class="xls" data-isac="">İş Aç</button>' : ''}</div>
+  <div class="bar">${[['bana', 'Bana Düşenler', bana.length], ['acik', 'Tüm Açık İşler', acik.length], ['tamam', 'Kapananlar', S.is.length - acik.length]].map(([k, l, n]) => `<button class="pf-btn chip ${S.isf === k ? 'ana' : ''}" data-isf="${k}">${l} · ${n}</button>`).join('')}
+    <select class="pf-in" id="fIsk" style="width:auto"><option value="">Tüm Kuyruklar</option>${Object.entries(KY).map(([k, l]) => `<option value="${k}" ${S.isk === k ? 'selected' : ''}>${l} · ${acik.filter((i) => aktifAdim(i.id)?.kuyruk === k).length}</option>`).join('')}</select></div>
+  ${r.map((i) => isKart(i, true)).join('') || `<div class="note" style="background:var(--idle-soft);color:var(--muted)">${S.isf === 'bana' ? 'Şu an size düşen bir adım yok.' : 'Bu listede iş yok.'}</div>`}`;
+}
+
+function isAc(musteriId) {
+  const d = $('#dlg'); let ad = SABLON[0][3].map((x) => [...x]);
+  const satir = () => ad.map(([b, k], n) => `<div class="pf-adr"><span class="no" style="font-weight:700">${n + 1}</span><input class="pf-in" data-ab="${n}" value="${esc(b)}" placeholder="Adımın Adı"><select class="pf-in" data-ak="${n}">${Object.entries(KY).map(([x, l]) => `<option value="${x}" ${k === x ? 'selected' : ''}>${l}</option>`).join('')}</select><button type="button" class="pf-x" data-as="${n}">Sil</button></div>`).join('');
+  const oku = () => { ad = ad.map((x, n) => [$(`[data-ab="${n}"]`, d).value, $(`[data-ak="${n}"]`, d).value]); };
+  d.innerHTML = `<form class="dlg" id="fIs"><h3>İş Aç</h3>
+    <label>Firma<select name="musteri_id" required><option value="">Firma Seçin</option>${S.musteri.map((m) => `<option value="${m.id}" ${musteriId === m.id ? 'selected' : ''}>${esc(m.ad)}</option>`).join('')}</select></label>
+    <div class="pf-g3"><label>Hazır Şablon<select id="isSab">${SABLON.map(([l], n) => `<option value="${n}">${l}</option>`).join('')}</select></label>
+      <label>İletişim Şekli<select name="iletisim_modu"><option value="resmi">Resmi · E-posta İzli</option><option value="anlik">Anlık · WhatsApp ve Uzaktan</option></select></label>
+      <label>Türü<select name="tur">${Object.entries(ITR).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label></div>
+    <label>İşin Adı<input name="baslik" required value="${esc(SABLON[0][0])}"></label>
+    <h4>Adımlar<small style="font-weight:400;color:var(--muted)"> · sırayla yapılır; önceki bitmeden sonraki açılmaz</small></h4><div id="isAd" style="display:flex;flex-direction:column;gap:6px">${satir()}</div>
+    <button type="button" class="pf-btn" id="isEkle" style="align-self:flex-start">Adım Ekle</button>
+    ${para() ? `<div class="pf-g2"><label>Onaylanan Tutar (Varsa)<input name="tutar" type="number" step="0.01" min="0"></label><label>Ücretlendirme<select name="periyot">${Object.entries(PR).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label></div>` : ''}
+    <label>Açıklama<input name="aciklama"></label>
+    <div class="note" id="kHata" hidden></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="pf-btn" id="kKapat">Kapat</button><button class="pf-btn ana primary">İşi Aç</button></div></form>`;
+  const ciz2 = () => { $('#isAd').innerHTML = satir(); };
+  $('#kKapat').onclick = () => d.close();
+  $('#isSab').onchange = (e) => { const [l, tur, mod, a] = SABLON[e.target.value]; ad = a.map((x) => [...x]); $('[name=baslik]', d).value = l === 'Özel' ? '' : l; $('[name=tur]', d).value = tur; $('[name=iletisim_modu]', d).value = mod; ciz2(); };
+  $('#isEkle').onclick = () => { oku(); ad.push(['', ad[ad.length - 1]?.[1] || 'satis_finans']); ciz2(); };
+  $('#isAd').onclick = (e) => { const b = e.target.closest('[data-as]'); if (!b) return; oku(); if (ad.length > 1) ad.splice(Number(b.dataset.as), 1); ciz2(); };
+  $('#fIs').onsubmit = async (ev) => { ev.preventDefault(); const n = $('#kHata');
+    try { oku(); const f = Object.fromEntries(new FormData(ev.target));
+      if (ad.some(([b]) => !b.trim())) throw new Error('Her adımın adını yazın.');
+      await api.rpc('portfoy_is_ac', { p: { ...f, adimlar: ad.map(([baslik, kuyruk]) => ({ baslik: baslik.trim(), kuyruk })) } });
+      await yukle(); ciz(); d.close(); uyar('İş açıldı.', true);
+    } catch (e) { n.textContent = e?.code === '42501' ? 'Bu işlem için yetkiniz yok.' : (e?.message || 'Kaydedilemedi.'); n.hidden = false; } };
+  if (!d.open) d.showModal();
+}
+async function adimKapat(id, durum) {
+  try { const r = await api.degistir('portfoy_is_adim', { id }, { durum }); if (!r) throw Object.assign(new Error('x'), { code: '42501' }); await yukle(); ciz(); uyar(durum === 'tamam' ? 'Adım tamamlandı.' : 'Adım atlandı.', true); }
+  catch (e) { uyar(/Ön koşul/.test(e?.message || '') ? 'Önceki adım bitmeden bu adım kapatılamaz.' : e?.code === '42501' ? 'Bu adım sizin kuyruğunuzda değil.' : (e?.message || 'Kaydedilemedi.')); }
+}
+
 // ---- firm page: everything about one firm, read at a glance; "Düzenle" opens the edit window ----
 const AY = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 function firma() {
@@ -1289,6 +1386,7 @@ function firma() {
   if (durum(id, 'vpn') === 'dusunuyor') uy.push(['mor', 'VPN Düşünüyor']); else if (durum(id, 'vpn') !== 'var') uy.push(['mor', 'VPN Teklif Adayı']);
   if (m.sektor === 'eksper' && !m.yazilim) uy.push(['mor', 'Dijital Eksper Adayı']);
   if (ek.length) uy.push(['uyari', `${ek.length} Bilgi Eksik`]);
+  const bekIs = S.is.filter((i) => i.musteri_id === id && i.durum === 'acik').length; if (bekIs) uy.unshift(['uyari', `${bekIs} Açık İş`]);
   if (!uy.length) uy.push(['iyi', 'Her Şey Yolunda']);
   const yok = '<span class="pf-eks">Eksik</span>', v = (x) => x == null || x === '' ? yok : esc(x), k = (l, b, e) => `<div class="k"><span>${l}</span><b>${b}</b><em>${e || ''}</em></div>`;
   const enCok = Math.max(...kul.map((x) => Number(x.dakika)), ses?.adet || 0, 1), cz = yon() || S.rol === 'teknik';
@@ -1337,6 +1435,10 @@ function firma() {
     <div class="pf-kart"><h3>Cihazlar<small>${cihaz.length} adet · ${cihaz.filter((c) => c.kiralik).length} kiralık</small></h3>
       ${cihaz.map((c) => `<div class="pf-kis" ${cz ? `data-c="${c.id}" style="cursor:pointer"` : ''}><span><b>${esc(c.model)}</b>${c.dahili_no ? ' · Dahili ' + esc(c.dahili_no) : ''}</span><span style="color:var(--muted)">${esc(c.mac || 'MAC yok')}${c.kiralik ? ' · <span class="pf-et mor">Kiralık</span>' : ''}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Bu firmada kayıtlı cihaz yok.</span>'}
       ${cz ? `<button class="pf-btn" data-cekle="${id}" style="align-self:flex-start">Cihaz Ekle</button>` : ''}</div>
+
+    <div class="pf-kart gen"><h3>İşler<small>${S.is.filter((i) => i.musteri_id === id && i.durum === 'acik').length} açık · ${S.is.filter((i) => i.musteri_id === id && i.durum === 'tamam').length} tamamlanan</small></h3>
+      ${S.is.filter((i) => i.musteri_id === id).sort((a, b) => (a.durum !== 'acik') - (b.durum !== 'acik') || b.olusturma.localeCompare(a.olusturma)).map((i) => isKart(i, false)).join('') || '<span style="color:var(--muted);font-size:13px">Bu firma için açılmış iş yok.</span>'}
+      ${S.rol !== 'vpn' ? `<button class="pf-btn" data-isac="${id}" style="align-self:flex-start">İş Aç</button>` : ''}</div>
 
     <div class="pf-kart gen"><h3>Notlar</h3>
       ${S.rol !== 'vpn' ? `<div class="bar"><input class="pf-in" id="fNot" placeholder="Bu Firma İçin Not Yazın" style="flex:1 1 240px;width:auto"><button class="pf-btn" data-notekle="${id}">Not Ekle</button></div>` : ''}
@@ -1466,7 +1568,7 @@ function excel() {
 
 // ---- events ----
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-duz],[data-cekle],[data-notekle],[data-sek],#lsXls,[data-v],[data-git],[data-m],[data-c],[data-ck],[data-ek],[data-kf],[data-bes],[data-bat],#cYeni,#btnYeni'); if (!t || t.closest('dialog')) return;
+  const t = e.target.closest('[data-isac],[data-isf],[data-atamam],[data-aatla],[data-iiptal],[data-duz],[data-cekle],[data-notekle],[data-sek],#lsXls,[data-v],[data-git],[data-m],[data-c],[data-ck],[data-ek],[data-kf],[data-bes],[data-bat],#cYeni,#btnYeni'); if (!t || t.closest('dialog')) return;
   if (t.id === 'lsXls') return excel();
   if (t.dataset.sek != null) { Object.assign(S, { v: 'musteri', sek: t.dataset.sek, hz: '', q: '' }); menu(false); return ciz(); }
   if (t.id === 'cYeni') return cihazKart(null);
@@ -1474,6 +1576,11 @@ document.addEventListener('click', (e) => {
   if (t.dataset.bat != null) return bekleyen(Number(t.dataset.bat), true).catch(hata);
   if (t.dataset.kf) { S.kf = t.dataset.kf; return ciz(); }
   if (t.id === 'btnYeni') return kart(null);
+  if (t.dataset.isac != null) return isAc(t.dataset.isac || null);
+  if (t.dataset.atamam) return adimKapat(t.dataset.atamam, 'tamam');
+  if (t.dataset.aatla) return adimKapat(t.dataset.aatla, 'atlandi');
+  if (t.dataset.iiptal) return confirm('Bu iş iptal edilsin mi?') && api.degistir('portfoy_is', { id: t.dataset.iiptal }, { durum: 'iptal' }).then(yukle).then(ciz).catch(hata);
+  if (t.dataset.isf) { S.isf = t.dataset.isf; return ciz(); }
   if (t.dataset.duz) return kart(t.dataset.duz);
   if (t.dataset.cekle) return cihazKart(null, t.dataset.cekle);
   if (t.dataset.notekle) { const x = $('#fNot').value.trim(); if (!x) return uyar('Önce notu yazın.');
@@ -1487,7 +1594,7 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('input', (e) => { if (e.target.id !== 'q') return; S.q = e.target.value; const p = e.target.selectionStart; ciz(); const q = $('#q'); q.focus(); q.setSelectionRange(p, p); });
 document.addEventListener('change', async (e) => {
-  const m = { fSek: 'sek', fHz: 'hz', fDr: 'dr', fFhz: 'fhz', fFl: 'fl', fKd: 'kd' }[e.target.id];
+  const m = { fSek: 'sek', fHz: 'hz', fDr: 'dr', fFhz: 'fhz', fFl: 'fl', fKd: 'kd', fIsk: 'isk' }[e.target.id];
   if (m) { S[m] = e.target.value; if (m === 'hz') S.dr = 'var'; return ciz(); }
   if (e.target.id === 'dDosya' && e.target.files[0]) {
     const s = $('#dSonuc'); s.textContent = 'Rapor okunuyor…';
