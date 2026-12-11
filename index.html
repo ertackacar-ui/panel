@@ -868,6 +868,18 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
 .sb-grp:has(+ .nv[hidden]){display:none}
 .app.dar .sb-grp{font-size:0;margin:8px 14px;border-top:1px solid var(--line)}
 @media (max-width:899px){ .sb-grp{font-size:0;margin:8px 10px;border-top:1px solid var(--line)} .app.mAcik .sb-grp{font-size:11px;border-top:0;margin:12px 10px 4px} }
+/* Tahsilat ekranı: müşteri arama */
+#araKart input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+#araS:not(:empty){background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-top:8px;padding:0 14px}
+.ara-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;font-size:14px}
+.ara-r+.ara-r{border-top:1px solid var(--line)}
+.ara-r button{text-align:left;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ara-r small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.ara-r>span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ara-r a{text-decoration:none;white-space:nowrap;border-radius:8px;padding:7px 12px;font-size:13px}
+.ara-r em{color:var(--muted);font-size:12px;font-style:normal}
+.ara-yok{color:var(--muted);font-size:13px;margin:0;padding:10px 0}
+@media(max-width:640px){.ara-r{grid-template-columns:minmax(0,1fr) auto}.ara-r>div{grid-column:1/-1}.ara-r a,.ara-r em{justify-self:end}}
 /*GD-CSS-END*/
 /* Üst bant (Numara Taşıma karar 194 ile aynı): bölüm adı tam ortada, sağdaki simgeler sol menüyle aynı; logo ortada, ds ile aynı harf yüksekliği */
 .mhead{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 16px;margin-bottom:0!important;min-height:46px}
@@ -2364,10 +2376,11 @@ const gdGunYaz=g=>g?(/^\d/.test(g)?'ayın '+g:g):'';
 const gdOdemeEtiket=p=>gdKartmi(p)?'kart-odeme':p.kl;
 // Bu ay kasadan çıkacaklar: plan tutarı (değişkende tahmin) − bu ay o etiketle bankadan/nakitten ödenen
 function gdAyPlani(ym){ const bek={}, P=GDA.planlar.map(p=>{ const tah=p.tur==='degisken'?gdTahmin(p,ym):null, v=tah?tah.v:gdPlanTutar(p,ym); const e=gdOdemeEtiket(p); if(v>0&&e) bek[e]=(bek[e]||0)+v; return {p,v,tah,e}; }).filter(x=>x.v>0||x.p.tur==='degisken');
-  const od={}; gdSatirlarP(ym).forEach(r=>{ if((r.k==='deniz'||r.k==='nakit')&&r.tu<0&&r.kl) od[r.kl]=(od[r.kl]||0)-r.tu; });
+  // Açıklamasında banka adı geçen kart ödemesi yalnız o bankanın kartına yazılır; fazlası başka karta kaymaz
+  const od={}, adli={}; gdSatirlarP(ym).forEach(r=>{ if(!((r.k==='deniz'||r.k==='nakit')&&r.tu<0&&r.kl)) return; const x=r.kl==='kart-odeme'&&P.find(x=>x.e===r.kl&&x.p.kaynak&&x.p.kaynak!=='deniz'&&gdNz(r.a).includes(x.p.kaynak)); if(x) adli[x.p.id]=(adli[x.p.id]||0)-r.tu; else od[r.kl]=(od[r.kl]||0)-r.tu; });
   // Ödenen, aynı etiketli planlara sırayla dağıtılır; fazlası son satırda görünür. Eksik kalan "bekliyor" sayılır.
-  const hav=Object.assign({},od); P.forEach((x,i)=>{ const son=!P.slice(i+1).some(y=>y.e===x.e), a=x.e?(son?(hav[x.e]||0):Math.min(x.v,hav[x.e]||0)):0; if(x.e) hav[x.e]=(hav[x.e]||0)-a; x.od=a; x.odendi=x.v>0&&a>=x.v*0.98; });
-  let kalan=0, kalanTah=0; Object.entries(bek).forEach(([e,v])=>{ const k=Math.max(0,v-(od[e]||0)); const tahminli=P.some(x=>x.e===e&&x.tah); if(tahminli) kalanTah+=k; else kalan+=k; });
+  const hav=Object.assign({},od); P.forEach((x,i)=>{ const son=!P.slice(i+1).some(y=>y.e===x.e), ad=adli[x.p.id]||0, a=x.e?(son?(hav[x.e]||0):Math.min(Math.max(0,x.v-ad),hav[x.e]||0)):0; if(x.e) hav[x.e]=(hav[x.e]||0)-a; x.od=a+ad; x.odendi=x.v>0&&x.od>=x.v*0.98; });
+  let kalan=0, kalanTah=0; Object.entries(bek).forEach(([e,v])=>{ const k=e==='kart-odeme'?P.filter(x=>x.e===e).reduce((s,x)=>s+Math.max(0,x.v-x.od),0):Math.max(0,v-(od[e]||0)); const tahminli=P.some(x=>x.e===e&&x.tah); if(tahminli) kalanTah+=k; else kalan+=k; });
   return {P,kalan,kalanTah,bek:Object.values(bek).reduce((a,b)=>a+b,0)}; }
 function gdLog(o){ GDK=[{t:new Date().toISOString(),u:gdKullanici,o}].concat(GDK).slice(0,300); gdDb().then(d=>d&&d.doc('gider/kayit').set({l:GDK})).catch(()=>{}); }
 async function gdAyarYaz(p){ const d=await gdDb(); if(!d) throw new Error('db'); const ref=d.doc('gider/ayar'); if(gdAyarVar) await ref.update(p); else await ref.set(Object.assign({},GDA_ham,p)); gdAyarVar=true; Object.assign(GDA_ham,p); Object.assign(GDA,p); }
@@ -3176,6 +3189,16 @@ if(typeof window!=='undefined'&&window.dsParasutBorc){ const k=$('bCheck'), g=do
     try{ const L=await window.dsParasutBorc(); $('bText').value=psBorcDokumu(L); $('bCheck').click(); }
     catch(e){ s.hidden=false; s.textContent='Getirilemedi. '+(PS_HATA[e&&e.code]||'Biraz sonra yeniden deneyin.'); }
     g.disabled=false; g.textContent='Paraşüt\'ten Getir'; }; }
+// ----- Tahsilat ekranının üstünde müşteri arama (firma, yetkili ya da telefon) -----
+function araBul(q){ const k=nz(q), r=q.replace(/\D/g,'').replace(/^0/,''); if(k.length<2) return [];
+  return all().filter(m=>[m.ad,m.yad,m.pa].some(x=>nz(x).includes(k))||(r.length>=4&&Object.values(m.tel||{}).some(t=>String(t||'').replace(/\D/g,'').includes(r))))
+    .sort((a,b)=>Number(b.borc||0)-Number(a.borc||0)); }
+function araCiz(){ const q=$('araQ').value.trim(), L=araBul(q);
+  $('araS').innerHTML=nz(q).length<2?'':!L.length?'<p class="ara-yok">Müşteri bulunamadı.</p>':L.slice(0,8).map(m=>{ const s=telNorm((m.tel||{}).s), no=kanalNo(m)||(s.length===12?s:'');
+    return '<div class="ara-r"><div><button type="button" class="link" data-araf="'+esc(m.id)+'">'+esc(m.ad)+'</button><small>'+esc([m.yad,no&&'+'+no].filter(Boolean).join(' · '))+'</small></div><span>'+tl(Number(m.borc||0))+' TL</span>'+(no?'<a class="btn primary" href="tel:+'+no+'">Telefonla Ara</a>':'<em>Numara Yok</em>')+'</div>'; }).join('')+(L.length>8?'<p class="ara-yok">'+(L.length-8)+' sonuç daha var; aramayı daraltın.</p>':''); }
+{ const k=document.createElement('section'); k.id='araKart'; k.innerHTML='<input type="search" id="araQ" placeholder="Müşteri Ara: Firma, Kişi ya da Telefon" aria-label="Müşteri Ara" autocomplete="off"><div id="araS"></div>';
+  $('vOzet').prepend(k); $('araQ').addEventListener('input',araCiz);
+  k.addEventListener('click',e=>{ const b=e.target.closest('[data-araf]'); if(b) asFirmaAc(b.dataset.araf); }); }
 /*GD-JS-END*/
 /*OT-JS*/
 /* Ödeme Talimatları (Modül 7). Durum: talimat/durum {dur, f:{firmaId:{d,gun,dt,kt,s4,banka,atla,hata,ht}}}; çekimler: talimat/cekim-YYYY-MM {l:{k:{f,t,tu,d,n}}}.
