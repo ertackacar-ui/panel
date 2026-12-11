@@ -86,6 +86,9 @@
     throw { code: 'capability_disabled' };
   } };
 
+  // Paraşüt customer balances (read-only), used by the "Paraşüt'ten Getir" button.
+  window.dsParasutBorc = async () => (await gmail({}, 'tahsilat-parasut')).musteriler;
+
   let me = null, signedIn;
   const ready = new Promise((r) => { signedIn = r; });
   // canEdit shows Giderler / Kasa: owner and accounting both see them

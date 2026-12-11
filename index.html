@@ -3167,6 +3167,15 @@ async function psCalis(){ if(psCalisiyor||!db||!loaded||!borcGuncel) return; psC
   finally{ psCalisiyor=false; } }
 function psPlan(){ if(!loaded) return; clearTimeout(psZaman); psZaman=setTimeout(psCalis,2000); }
 { const _rp=render; render=function(){ _rp(); psPlan(); }; }
+
+// ----- Borçları Paraşüt'ten getir: listeyi yapıştırma kutusuna doldurur, gerisi aynı "Kontrol Et → Borçları Yaz" yolu -----
+const PS_HATA={server_not_connected:'Paraşüt bağlantısı kurulmamış.',needs_reauth:'Paraşüt izni sona ermiş; yeniden bağlanması gerekiyor.',forbidden:'Paraşüt yetki vermedi ("Uygulama Entegrasyonları" yetkisini kontrol edin).',unauthorized:'Oturumunuz düşmüş; çıkış yapıp yeniden girin.'};
+function psBorcDokumu(L){ return 'İsim\tTL Bakiye\n'+L.map(m=>String(m.ad).replace(/["\t\r\n]+/g,' ').trim()+'\t'+Number(m.bakiye).toFixed(2).replace('.',',')).join('\n'); }
+if(typeof window!=='undefined'&&window.dsParasutBorc){ const k=$('bCheck'), g=document.createElement('button'); g.type='button'; g.id='bParasut'; g.textContent='Paraşüt\'ten Getir'; k.parentNode.insertBefore(g,k);
+  g.onclick=async()=>{ g.disabled=true; g.textContent='Getiriliyor… (yaklaşık 1 dakika)'; const s=$('bSonuc'); $('bApply').disabled=true; borcPlan=null;
+    try{ const L=await window.dsParasutBorc(); $('bText').value=psBorcDokumu(L); $('bCheck').click(); }
+    catch(e){ s.hidden=false; s.textContent='Getirilemedi. '+(PS_HATA[e&&e.code]||'Biraz sonra yeniden deneyin.'); }
+    g.disabled=false; g.textContent='Paraşüt\'ten Getir'; }; }
 /*GD-JS-END*/
 /*OT-JS*/
 /* Ödeme Talimatları (Modül 7). Durum: talimat/durum {dur, f:{firmaId:{d,gun,dt,kt,s4,banka,atla,hata,ht}}}; çekimler: talimat/cekim-YYYY-MM {l:{k:{f,t,tu,d,n}}}.
