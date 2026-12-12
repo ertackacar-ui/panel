@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<title>Portföy · Dijital Santral</title>
+<title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -951,6 +951,20 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
 .pf-ad.aktif{border-color:var(--send);background:var(--send-soft)} .pf-ad.aktif .no{background:var(--send);color:var(--send-fg)}
 .pf-ad .dg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px} .pf-ad .dg button{padding:5px 10px;font-size:12px}
 .pf-adr{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(130px,170px) auto;gap:6px;align-items:center;font-size:13px}
+.pf-av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;letter-spacing:.02em}
+.pf-av.buyuk{width:64px;height:64px;font-size:22px;border-radius:16px}
+.pf-kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pf-kc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pf-kc .ust{display:flex;gap:12px;align-items:center;min-width:0} .pf-kc .ad{font-weight:700;font-size:14px;overflow-wrap:anywhere} .pf-kc .gv{font-size:12px;color:var(--muted)}
+.pf-kc .tel{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.pf-kc.ana{border-color:var(--send)}
+.pf-il2{display:grid;grid-template-columns:28px minmax(70px,96px) minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px} .pf-il2:last-child{border-bottom:none}
+.pf-il2 .ik{width:28px;height:28px;border-radius:8px;background:var(--idle-soft);display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
+.pf-il2 .dg{font-weight:600;overflow-wrap:anywhere}
+.pf-mini{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;text-decoration:none;color:var(--fg);background:var(--surface);white-space:nowrap}
+.pf-mini:hover{border-color:var(--send);color:var(--send)}
+.pf-kart h3 .bi{display:inline-flex;align-items:center;gap:8px}
+.pf-kart h3 .bi i{width:8px;height:8px;border-radius:50%;background:var(--grad);display:inline-block}
 .pf-sat{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--line)}
 .pf-x{border:none;background:none;color:var(--bad);cursor:pointer;font:inherit}
 .pf-eks{color:var(--bad);font-size:12px}
@@ -999,7 +1013,7 @@ dialog.pf-genis{width:min(860px,calc(100vw - 24px))}
   </div>
 </aside>
 <main class="wrap">
-  <div class="mhead"><button type="button" class="tog" id="mMenu" aria-label="Menüyü Aç" title="Menü"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span></span><div class="mod" id="modAd">Portföy</div><div class="sag"><span class="kur"><span id="ustSay"></span></span><button type="button" class="tog" id="ustTema" title="Gece / Gündüz" aria-label="Gece veya gündüz görünümüne geç"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></div>
+  <div class="mhead"><button type="button" class="tog" id="mMenu" aria-label="Menüyü Aç" title="Menü"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><span></span><div class="mod" id="modAd">Portföy</div><div class="sag"><div class="kur" id="kur" hidden><span id="kurUsd">$ <b>–</b></span><span id="kurEur">€ <b>–</b></span></div><button type="button" class="tog goz" id="gizle2" title="Tutarları gizle / göster" aria-label="Tutarları gizle"><span class="g-ac"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="g-kap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></span></button><button type="button" class="tog tema" id="tema2" title="Gece / gündüz" aria-label="Gece veya gündüz görünümüne geç"><span class="t-gun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="t-gece"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg></span></button><button type="button" class="tog" id="ayar2" title="Ayarlar" aria-label="Ayarlar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
   <div class="note" id="note" hidden></div>
   <div id="v"></div>
 </main>
@@ -1037,6 +1051,11 @@ const HZ = [['santral','Santral','San'],['ses','Ses Paketi','Ses'],['vpn','VPN',
 const DR = { var: 'Var', yok: 'Yok', baska: 'Başka Sağlayıcı', dusunuyor: 'Düşünüyor', bilinmiyor: 'Bilinmiyor' };
 const SK = { eksper: 'Eksper', sigorta: 'Sigorta', diger: 'Diğer Sektör', ai: 'AI' };
 const KN = { depo: 'Depoda', musteri: 'Müşteride', servis: 'Serviste', hurda: 'Hurda' };
+const OPR = ['NAC Telekom', 'Can Telekom', 'Soft Telekom', 'Türk Telekom', 'TürkNet', 'Diğer'];
+const bas = (ad) => String(ad || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toLocaleUpperCase('tr');
+const telYaz = (n) => { const d = String(n || ''); return d.length === 12 ? `0${d.slice(2, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)} ${d.slice(10)}` : '+' + d; };
+const IK = { cep: '<path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2"/>', sabit: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>', whatsapp: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/>', eposta: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' };
+const ikon = (t) => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[t]}</svg>`;
 const ST = { makdos: 'Makdos', ncvav: 'NCVAV', ai: 'AI', diger: 'Diğer' }, NT = { sabit: 'Sabit', '0850': '0850', '444': '444', gsm: 'GSM' };
 const NTL = ['sabit', '0850', '444', 'gsm'];
 const AL = { ad: 'Firma Adı', unvan: 'Fatura Unvanı', sektor: 'Sektör', durum: 'Durum', il: 'İl', ilce: 'İlçe', adres: 'Adres', vergi_dairesi: 'Vergi Dairesi', vergi_no: 'Vergi / TC No', dahili: 'Dahili Sayısı', yazilim: 'Kullandığı Program', santral_turu: 'Santral Türü', mesai: 'Mesai Saatleri', anons: 'Anons', taahhut_bitis: 'Taahhüt Bitişi', son_zam: 'Son Fiyat Güncelleme', getiren: 'Kim Getirdi', ayrilma_nedeni: 'Ayrılma Nedeni', baslangic: 'Müşteri Olduğu Tarih', aylik: 'Aylık Tutar', maliyet: 'Maliyet', adet: 'Adet', konum: 'Nerede', model: 'Model', mac: 'MAC', seri_no: 'Seri No', kiralik: 'Kiralık', dahili_no: 'Bağlı Dahili', gorev: 'Görevi', ana: 'Ana Yetkili', deger: 'Değer', tur: 'Tür', operator: 'Operatör', numara: 'Numara', parasut_url: 'Paraşüt Bağlantısı' };
@@ -1045,7 +1064,8 @@ const IL = { cep: 'Cep', sabit: 'Sabit', whatsapp: 'WhatsApp', eposta: 'E-posta'
 const ALAN = [['unvan','Fatura Unvanı'],['vergi_no','Vergi / TC No'],['vergi_dairesi','Vergi Dairesi'],['adres','Adres'],['ilce','İlçe'],['il','İl'],['dahili','Dahili Sayısı'],['yazilim','Kullandığı Program']];
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const tl = (n) => n == null || n === '' ? '–' : Number(n).toLocaleString('tr-TR', { maximumFractionDigits: 0 }) + ' ₺';
+let gizli = false; try { gizli = localStorage.getItem('gizli') === '1'; } catch {}
+const tl = (n) => n == null || n === '' ? '–' : gizli ? '••••••' : Number(n).toLocaleString('tr-TR', { maximumFractionDigits: 0 }) + ' ₺';
 const no = (m) => 'DS-' + m.musteri_no;
 const tr = (s) => String(s ?? '').toLocaleLowerCase('tr');
 const mac = (s) => { const h = String(s || '').toUpperCase().replace(/[^0-9A-F]/g, ''); return h.length === 12 ? h.match(/../g).join(':') : null; };
@@ -1067,6 +1087,11 @@ const eksikler = (m) => { const e = ALAN.filter(([k]) => m[k] == null || m[k] ==
   if (!of(S.kisi, m.id).length) e.push('Yetkili'); if (!of(S.iletisim, m.id).some((i) => i.tur !== 'eposta')) e.push('Telefon');
   if (!of(S.iletisim, m.id).some((i) => i.tur === 'eposta')) e.push('E-posta'); return e; };
 
+// Hook for other modules that live in this page (Satış): register a view and the module name shown in the top band.
+//   Portfoy.gorunumEkle('satis-teklif', () => '<div>…</div>', 'Satış');  then a menu button with data-v="satis-teklif".
+const EK = {}, MOD = {};
+window.Portfoy = { S, get api() { return api; }, ciz: () => ciz(), yukle: () => yukle(), gorunumEkle: (ad, fn, modul) => { EK[ad] = fn; MOD[ad] = modul || 'Portföy'; } };
+
 function uyar(t, iyi) { const n = $('#note'); n.textContent = t; n.hidden = !t; n.style.background = iyi ? 'var(--send-soft)' : ''; n.style.color = iyi ? 'var(--send)' : ''; if (t) setTimeout(() => { if (n.textContent === t) n.hidden = true; }, 6000); }
 const hata = (e) => uyar(e?.code === '42501' || /yetki/i.test(e?.message || '') ? 'Bu işlem için yetkiniz yok.' : (e?.message || 'Kaydedilemedi.'));
 
@@ -1080,14 +1105,14 @@ function ciz() {
   $$('.nv[data-v]').forEach((b) => b.setAttribute('aria-current', b.dataset.v === (S.v === 'firma' ? 'musteri' : S.v)));
   $('#sub').textContent = S.ad; $('#nvM').textContent = aktif().length || ''; $('#nvC').textContent = S.cihaz.length || '';
   $('#nvE').textContent = aktif().filter((m) => eksikler(m).length).length || '';
-  $('#ustSay').innerHTML = S.rol ? `<b>${aktif().length}</b> Aktif Müşteri` : '';
+  $('#modAd').textContent = MOD[S.v] || 'Portföy';
   $('#app').classList.toggle('fAcik', S.v === 'musteri');
   $('#sbF').innerHTML = [['', 'Hepsi', S.musteri.length], ...Object.entries(SK).map(([k, l]) => [k, l, S.musteri.filter((m) => m.sektor === k).length]), ['pasif', 'Pasif', S.musteri.length - aktif().length]]
     .map(([k, l, n]) => `<button class="sf" data-sek="${k}" aria-pressed="${S.v === 'musteri' && S.sek === k}"><span>${l}</span><em>${n}</em></button>`).join('');
   $('#nvI').textContent = banaDusen().length || '';
   $('#nvAktar').hidden = !yon(); $('#btnYeni').hidden = !yon(); $('#btnExcel').hidden = !yon();
   if (!S.rol) { $('#v').innerHTML = '<div class="note">Bu hesaba Portföy yetkisi verilmemiş. Yöneticiden yetki isteyin.</div>'; return; }
-  $('#v').innerHTML = ({ ozet, musteri: liste, isler, firsat, dakika, cihaz: cihazlar, eksik, aktar, firma })[S.v]();
+  $('#v').innerHTML = ({ ozet, musteri: liste, isler, firsat, dakika, cihaz: cihazlar, eksik, aktar, firma, ...EK })[S.v]();
 }
 
 const eskimis = (m) => !m.son_zam || gun(m.son_zam) < -365;
@@ -1104,7 +1129,8 @@ function ozet() {
     <div class="hero"><div class="top"><b>${a.length}</b><span>Aktif Müşteri · ${S.musteri.length - a.length} Pasif${para() ? ` · Aylık ${tl(gelir)}` : ''}</span></div>
       <div class="pf-yig">${sek.map(([, l, n, i]) => `<i class="pf-s${i}" style="width:${yuzde(n, a.length)}%" title="${l}: ${n}"></i>`).join('')}</div>
       <div class="leg">${sek.map(([s, l, n, i]) => `<div data-git='${esc(JSON.stringify({ v: 'musteri', sek: s, hz: '' }))}' role="button" tabindex="0" style="cursor:pointer"><i class="pf-s${i}"></i><span>${l}</span><b>${n}</b><em>%${yuzde(n, a.length)}</em></div>`).join('')}</div></div>
-    <div class="pf-kart"><b>En Çok Müşteri Olan İller</b>${iller.map(([il, n]) => `<div class="pf-il"><span>${esc(il)}</span><i style="width:${yuzde(n, iller[0][1])}%"></i><b>${n}</b></div>`).join('')}</div>
+    <div class="pf-kart"><b>En Çok Müşteri Olan İller</b>${iller.map(([il, n]) => `<div class="pf-il"><span>${esc(il)}</span><i style="width:${yuzde(n, iller[0][1])}%"></i><b>${n}</b></div>`).join('')}
+      <b style="margin-top:6px">Operatör</b>${Object.entries(a.reduce((o, m) => (o[m.operator || 'Yazılmadı'] = (o[m.operator || 'Yazılmadı'] || 0) + 1, o), {})).sort((x, y) => y[1] - x[1]).map(([o, n], i, r) => `<div class="pf-il"><span>${esc(o)}</span><i style="width:${yuzde(n, r[0][1])}%;background:var(--send)"></i><b>${n}</b></div>`).join('')}</div>
   </div>
 
   <div class="pf-bolum"><h2 class="bolum">Bekleyen İşler<small>Sıralı adımlı iş kartları</small></h2>
@@ -1150,7 +1176,7 @@ function ozet() {
 function suz() {
   const q = tr(S.q).trim(), qn = q.replace(/\D/g, '');
   return S.musteri.filter((m) => (!S.sek || (S.sek === 'pasif' ? m.durum === 'pasif' : m.sektor === S.sek)) && (!S.hz || durum(m.id, S.hz) === (S.dr || 'var')) &&
-    (!q || tr(m.ad).includes(q) || no(m).toLowerCase().includes(q) || tr(m.il).includes(q) || of(S.kisi, m.id).some((k) => tr(k.ad).includes(q)) ||
+    (!q || tr(m.ad).includes(q) || no(m).toLowerCase().includes(q) || tr(m.il).includes(q) || tr(m.operator).includes(q) || of(S.kisi, m.id).some((k) => tr(k.ad).includes(q)) ||
       (qn.length > 3 && (of(S.iletisim, m.id).some((i) => i.deger.includes(qn)) || of(S.numara, m.id).some((n) => n.numara.includes(qn))))));
 }
 function liste() {
@@ -1163,8 +1189,8 @@ function liste() {
     <select class="pf-in" id="fDr" style="width:auto" ${S.hz ? '' : 'disabled'}>${Object.entries(DR).map(([k, l]) => `<option value="${k}" ${(S.dr || 'var') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
 </div>
   <div class="pf-leg"><span><i class="pf-d var"></i>Var</span><span><i class="pf-d dusunuyor"></i>Düşünüyor</span><span><i class="pf-d baska"></i>Başka Sağlayıcı</span><span><i class="pf-d yok"></i>Yok</span><span><i class="pf-d"></i>Bilinmiyor</span></div>
-  <div class="pf-tw"><table class="tbl"><thead><tr><th>No</th><th>Firma</th><th>Sektör</th><th>İl</th><th class="n">Dahili</th>${HZ.map(([, l, k]) => `<th title="${l}">${k}</th>`).join('')}${para() ? '<th class="n">Aylık</th>' : ''}</tr></thead>
-  <tbody>${r.map((m) => `<tr data-m="${m.id}"><td>${no(m)}</td><td style="white-space:normal;min-width:240px"><b>${esc(m.ad)}</b>${m.durum === 'pasif' ? ' <span class="pill">Pasif</span>' : ''}<span class="pf-alt">${esc((of(S.kisi, m.id).find((x) => x.ana) || of(S.kisi, m.id)[0])?.ad || 'Yetkili Yok')}${(() => { const t = of(S.iletisim, m.id).find((i) => i.tur === 'cep') || of(S.iletisim, m.id).find((i) => i.tur !== 'eposta'); return t ? ' · +' + esc(t.deger) : ''; })()}</span></td><td>${SK[m.sektor]}</td><td>${esc(m.il || '')}</td><td class="n">${m.dahili ?? ''}</td>
+  <div class="pf-tw"><table class="tbl"><thead><tr><th>No</th><th>Firma</th><th>Sektör</th><th>İl</th><th>Operatör</th><th class="n">Dahili</th>${HZ.map(([, l, k]) => `<th title="${l}">${k}</th>`).join('')}${para() ? '<th class="n">Aylık</th>' : ''}</tr></thead>
+  <tbody>${r.map((m) => `<tr data-m="${m.id}"><td>${no(m)}</td><td style="white-space:normal;min-width:240px"><b>${esc(m.ad)}</b>${m.durum === 'pasif' ? ' <span class="pill">Pasif</span>' : ''}<span class="pf-alt">${esc((of(S.kisi, m.id).find((x) => x.ana) || of(S.kisi, m.id)[0])?.ad || 'Yetkili Yok')}${(() => { const t = of(S.iletisim, m.id).find((i) => i.tur === 'cep') || of(S.iletisim, m.id).find((i) => i.tur !== 'eposta'); return t ? ' · +' + esc(t.deger) : ''; })()}</span></td><td>${SK[m.sektor]}</td><td>${esc(m.il || '')}</td><td>${esc(m.operator || '')}</td><td class="n">${m.dahili ?? ''}</td>
     ${HZ.map(([t, l]) => { const d = durum(m.id, t); return `<td title="${l}: ${DR[d]}"><i class="pf-d ${d}"></i></td>`; }).join('')}
     ${para() ? `<td class="n">${tl(of(S.tutar, m.id).reduce((x, t) => x + Number(t.aylik), 0) || null)}</td>` : ''}</tr>`).join('') || `<tr><td colspan="20" class="empty">Kayıt yok.</td></tr>`}</tbody></table></div>`;
 }
@@ -1391,56 +1417,66 @@ function firma() {
   const yok = '<span class="pf-eks">Eksik</span>', v = (x) => x == null || x === '' ? yok : esc(x), k = (l, b, e) => `<div class="k"><span>${l}</span><b>${b}</b><em>${e || ''}</em></div>`;
   const enCok = Math.max(...kul.map((x) => Number(x.dakika)), ses?.adet || 0, 1), cz = yon() || S.rol === 'teknik';
   return `<button class="pf-geri link" data-v="${S.geri || 'musteri'}">← Listeye Dön</button>
-  <div class="pf-fh"><div class="ust"><div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+  <div class="pf-fh"><div class="ust"><div style="display:flex;gap:16px;align-items:flex-start;min-width:0"><span class="pf-av buyuk">${esc(bas(m.ad))}</span><div style="display:flex;flex-direction:column;gap:8px;min-width:0">
       <div class="et"><span class="pf-et mor">${no(m)}</span><span class="pf-et">${SK[m.sektor]}</span><span class="pf-et ${m.durum === 'aktif' ? 'iyi' : 'kotu'}">${m.durum === 'aktif' ? 'Aktif' : 'Pasif'}</span>${m.il ? `<span class="pf-et">${esc(m.il)}${m.ilce ? ' / ' + esc(m.ilce) : ''}</span>` : ''}${yil != null ? `<span class="pf-et">${yil < 1 ? 'Bu Yıl Müşteri Oldu' : yil + ' Yıllık Müşteri'}</span>` : ''}</div>
       <h1>${esc(m.ad)}</h1>
-      <div class="kim">${kisiler[0] ? `<span><b>${esc(kisiler[0].ad)}</b>${kisiler[0].gorev ? ' · ' + esc(kisiler[0].gorev) : ''}</span>` : `<span>${yok} Yetkili</span>`}${cep ? `<span>+${esc(cep.deger)}</span>` : ''}${mail ? `<span>${esc(mail.deger)}</span>` : ''}</div></div>
+      <div class="kim">${kisiler[0] ? `<span><b>${esc(kisiler[0].ad)}</b>${kisiler[0].gorev ? ' · ' + esc(kisiler[0].gorev) : ''}</span>` : `<span>${yok} Yetkili</span>`}${cep ? `<span>${telYaz(cep.deger)}</span>` : ''}${mail ? `<span>${esc(mail.deger)}</span>` : ''}</div></div></div>
     <div class="pf-ak">${cep ? `<a class="pf-btn" href="tel:+${esc(cep.deger)}">Ara</a>` : ''}${wa ? `<a class="pf-btn" href="https://wa.me/${esc(wa.deger)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${mail ? `<a class="pf-btn" href="mailto:${esc(mail.deger)}">E-posta</a>` : ''}${para() && /^https:\/\//.test(m.parasut_url || '') ? `<a class="pf-btn" href="${esc(m.parasut_url)}" target="_blank" rel="noopener">Paraşüt</a>` : ''}${S.rol !== 'vpn' ? `<button class="pf-btn ana primary" data-duz="${id}">Düzenle</button>` : ''}</div></div>
     <div class="et">${uy.map(([c, x]) => `<span class="pf-et ${c}">${esc(x)}</span>`).join('')}</div></div>
 
   <section class="kpi pf-4">
-    ${para() ? k('Aylık Tutar', tl(gelir || null), maliyetli(id) ? `Kâr ${tl(gelir - mal)}` : 'maliyet girilmedi') : k('Santral Türü', ST[m.santral_turu] || '–', m.mesai || 'mesai yazılmadı')}
+    ${para() ? k('Aylık Tutar', tl(gelir || null), maliyetli(id) ? `Kâr ${tl(gelir - mal)}` : 'maliyet girilmedi') : k('Santral Türü', ST[m.santral_turu] || '–', m.operator || 'operatör yazılmadı')}
     ${k('Dahili', m.dahili ?? '–', `${cihaz.length} cihaz · ${num.length} numara`)}
     ${k('Ses Paketi', ses?.adet ? ses.adet.toLocaleString('tr-TR') + ' dk' : '–', sonK ? `${donemAd(sonK.donem)}: ${Math.round(sonK.dakika).toLocaleString('tr-TR')} dk` : 'kullanım raporu yok')}
     ${k('Aldığı Hizmet', HZ.filter(([t]) => durum(id, t) === 'var').length, `${HZ.length} hizmetten`)}
   </section>
 
   <div class="pf-fg">
-    <div class="pf-kart gen"><h3>Hizmetler<small>Yeşil: bizden alıyor · Sarı: düşünüyor · Mor: başka sağlayıcı</small></h3>
+    <div class="pf-kart gen"><h3><span class="bi"><i></i>Hizmetler</span><small>Yeşil: bizden alıyor · Sarı: düşünüyor · Mor: başka sağlayıcı</small></h3>
       <div class="pf-hzg">${HZ.map(([t, l]) => { const h = hz(id, t), d = h?.durum || 'bilinmiyor', a = S.tutar.find((x) => x.musteri_id === id && x.tur === t);
         return `<div class="pf-hzt ${d}"><span>${l}</span><b>${DR[d]}</b><em>${[h?.adet ? h.adet.toLocaleString('tr-TR') + (t === 'ses' ? ' dk' : ' adet') : '', para() && a ? tl(a.aylik) : ''].filter(Boolean).join(' · ') || '&nbsp;'}</em></div>`; }).join('')}</div></div>
 
-    <div class="pf-kart"><h3>Paket Kullanımı<small>${ses?.adet ? 'Paket ' + ses.adet.toLocaleString('tr-TR') + ' dk' : 'Paket yazılı değil'}</small></h3>
+    <div class="pf-kart"><h3><span class="bi"><i></i>Paket Kullanımı</span><small>${ses?.adet ? 'Paket ' + ses.adet.toLocaleString('tr-TR') + ' dk' : 'Paket yazılı değil'}</small></h3>
       ${kul.length ? `<div class="pf-cb">${kul.map((x) => `<div title="${donemAd(x.donem)}: ${Math.round(x.dakika)} dk"><small>${Math.round(x.dakika).toLocaleString('tr-TR')}</small><i class="${ses?.adet && Number(x.dakika) > ses.adet ? 'as' : ''}" style="height:${Math.max(3, Math.round(Number(x.dakika) / enCok * 78))}%"></i></div>`).join('')}</div>
         <div class="pf-cx">${kul.map((x) => `<span>${AY[Number(x.donem.slice(5)) - 1]} ${x.donem.slice(2, 4)}</span>`).join('')}</div>` : '<span style="color:var(--muted);font-size:13px">Bu firma için henüz operatör raporu yüklenmedi.</span>'}</div>
 
-    <div class="pf-kart"><h3>Sözleşme ve Fiyat</h3><dl class="pf-dl">
+    <div class="pf-kart"><h3><span class="bi"><i></i>${para() ? 'Sözleşme ve Fiyat' : 'Sözleşme'}</span></h3><dl class="pf-dl">
       <dt>Müşteri Olduğu Tarih</dt><dd>${m.baslangic ? tarih(m.baslangic) : yok}</dd>
       <dt>Taahhüt Bitişi</dt><dd>${m.taahhut_bitis ? tarih(m.taahhut_bitis) : '–'}</dd>
       ${para() ? `<dt>Son Fiyat Güncelleme</dt><dd>${m.son_zam ? tarih(m.son_zam) : yok}</dd><dt>Aylık Maliyet</dt><dd>${maliyetli(id) ? tl(mal) : '–'}</dd>` : ''}
       <dt>Kim Getirdi</dt><dd>${m.getiren ? esc(m.getiren) : '–'}</dd></dl></div>
 
-    <div class="pf-kart"><h3>Yetkililer ve İletişim</h3>
-      ${kisiler.map((x) => `<div class="pf-kis"><span><b>${esc(x.ad)}</b>${x.gorev ? ' · ' + esc(x.gorev) : ''}</span>${x.ana ? '<span class="pf-et iyi">Ana Yetkili</span>' : ''}</div>`).join('') || `<div class="pf-kis">${yok}</div>`}
-      ${il.map((i) => `<div class="pf-kis"><span style="color:var(--muted)">${IL[i.tur]}</span><span>${i.tur === 'eposta' ? `<a href="mailto:${esc(i.deger)}">${esc(i.deger)}</a>` : `<a href="tel:+${esc(i.deger)}">+${esc(i.deger)}</a>`}</span></div>`).join('')}</div>
+    <div class="pf-kart gen"><h3><span class="bi"><i></i>Yetkililer</span><small>${kisiler.length} kişi</small></h3>
+      <div class="pf-kg">${kisiler.map((x) => { const tel = il.filter((i) => i.kisi_id === x.id && i.tur !== 'eposta'), em = il.find((i) => i.kisi_id === x.id && i.tur === 'eposta');
+        return `<div class="pf-kc ${x.ana ? 'ana' : ''}"><div class="ust"><span class="pf-av">${esc(bas(x.ad))}</span><div style="min-width:0"><div class="ad">${esc(x.ad)}</div><div class="gv">${esc(x.gorev || (x.ana ? 'Ana Yetkili' : 'Yetkili'))}${x.ana && x.gorev ? ' · Ana Yetkili' : ''}</div></div></div>
+          ${tel.map((i) => `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><span class="tel">${telYaz(i.deger)}</span><span style="display:flex;gap:6px"><a class="pf-mini" href="tel:+${esc(i.deger)}">${ikon('sabit')}Ara</a><a class="pf-mini" href="https://wa.me/${esc(i.deger)}" target="_blank" rel="noopener">${ikon('whatsapp')}WhatsApp</a></span></div>`).join('') || '<span class="pf-eks">Telefonu kayıtlı değil</span>'}
+          ${em ? `<a class="pf-mini" href="mailto:${esc(em.deger)}" style="align-self:flex-start">${ikon('eposta')}${esc(em.deger)}</a>` : ''}</div>`; }).join('') || `<span class="pf-eks">Yetkili kayıtlı değil</span>`}</div></div>
 
-    <div class="pf-kart"><h3>Kimlik ve Fatura</h3><dl class="pf-dl">
+    <div class="pf-kart"><h3><span class="bi"><i></i>Firma İletişimi</span><small>Kişiye bağlı olmayan hatlar</small></h3>
+      ${il.filter((i) => !i.kisi_id).sort((a, b) => ['sabit', 'whatsapp', 'eposta', 'cep'].indexOf(a.tur) - ['sabit', 'whatsapp', 'eposta', 'cep'].indexOf(b.tur)).map((i) => `<div class="pf-il2"><span class="ik">${ikon(i.tur)}</span><span style="color:var(--muted)">${IL[i.tur]}</span><span class="dg">${i.tur === 'eposta' ? esc(i.deger) : telYaz(i.deger)}</span>
+        ${i.tur === 'eposta' ? `<a class="pf-mini" href="mailto:${esc(i.deger)}">Yaz</a>` : i.tur === 'whatsapp' ? `<a class="pf-mini" href="https://wa.me/${esc(i.deger)}" target="_blank" rel="noopener">Mesaj</a>` : `<a class="pf-mini" href="tel:+${esc(i.deger)}">Ara</a>`}</div>`).join('') || '<span style="color:var(--muted);font-size:13px">Firmaya ait ayrı bir hat kayıtlı değil.</span>'}</div>
+
+    <div class="pf-kart"><h3><span class="bi"><i></i>Kimlik ve Fatura</span></h3><dl class="pf-dl">
       <dt>Fatura Unvanı</dt><dd>${v(m.unvan)}</dd><dt>Vergi Dairesi</dt><dd>${v(m.vergi_dairesi)}</dd><dt>Vergi / TC No</dt><dd>${v(m.vergi_no)}</dd>
       <dt>Adres</dt><dd>${v(m.adres)}</dd><dt>İl / İlçe</dt><dd>${v(m.il)} / ${v(m.ilce)}</dd><dt>Kullandığı Program</dt><dd>${v(m.yazilim)}</dd></dl></div>
 
-    <div class="pf-kart"><h3>Teknik<small>Santral adresi burada tutulmaz</small></h3><dl class="pf-dl">
-      <dt>Santral Türü</dt><dd>${ST[m.santral_turu] || '–'}</dd><dt>Dahili Sayısı</dt><dd>${m.dahili ?? yok}</dd><dt>Mesai Saatleri</dt><dd>${m.mesai ? esc(m.mesai) : '–'}</dd><dt>Anons</dt><dd>${m.anons == null ? '–' : m.anons ? 'Var' : 'Yok'}</dd>
-      <dt>Numaralar</dt><dd>${num.map((n) => `<div>${NT[n.tur]} · +${esc(n.numara)}${n.operator ? ' · ' + esc(n.operator) : ''}</div>`).join('') || '–'}</dd></dl></div>
+    <div class="pf-kart"><h3><span class="bi"><i></i>Teknik</span></h3><dl class="pf-dl">
+      <dt>Santral Türü</dt><dd>${ST[m.santral_turu] || yok}</dd><dt>Operatör</dt><dd>${m.operator ? esc(m.operator) : yok}</dd><dt>Dahili Sayısı</dt><dd>${m.dahili ?? yok}</dd><dt>Anons</dt><dd>${m.anons == null ? '–' : m.anons ? 'Var' : 'Yok'}</dd>
+      <dt>Santral Adresi</dt><dd style="color:var(--muted)">Henüz tanımlanmadı</dd></dl></div>
 
-    <div class="pf-kart"><h3>Cihazlar<small>${cihaz.length} adet · ${cihaz.filter((c) => c.kiralik).length} kiralık</small></h3>
+    <div class="pf-kart gen"><h3><span class="bi"><i></i>Numaralar</span><small>${num.length} numara · ${num.filter((n) => n.ds_ait).length} tanesi Dijital Santral adına</small></h3>
+      ${num.length ? `<div class="pf-tw" style="border:none"><table class="tbl"><thead><tr><th>Numara</th><th>Tür</th><th>Operatör</th><th>Hat Kimin Adına</th><th>Taşıma İşlemi</th><th>Durum</th></tr></thead><tbody>${[...num].sort((a, b) => a.numara.localeCompare(b.numara)).map((n) => `<tr style="cursor:default"><td><b>${telYaz(n.numara)}</b></td><td>${NT[n.tur]}</td><td>${esc(n.operator || '–')}</td>
+        <td>${n.ds_ait == null ? '–' : n.ds_ait ? '<span class="pf-et mor">Dijital Santral</span>' : `<span class="pf-et">Müşteri</span>`}</td><td>${esc(n.islem || '–')}</td><td style="white-space:normal">${esc(n.tasima_durumu || '–')}</td></tr>`).join('')}</tbody></table></div>` : '<span style="color:var(--muted);font-size:13px">Bu firma için kayıtlı numara yok.</span>'}</div>
+
+    <div class="pf-kart"><h3><span class="bi"><i></i>Cihazlar</span><small>${cihaz.length} adet · ${cihaz.filter((c) => c.kiralik).length} kiralık</small></h3>
       ${cihaz.map((c) => `<div class="pf-kis" ${cz ? `data-c="${c.id}" style="cursor:pointer"` : ''}><span><b>${esc(c.model)}</b>${c.dahili_no ? ' · Dahili ' + esc(c.dahili_no) : ''}</span><span style="color:var(--muted)">${esc(c.mac || 'MAC yok')}${c.kiralik ? ' · <span class="pf-et mor">Kiralık</span>' : ''}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Bu firmada kayıtlı cihaz yok.</span>'}
       ${cz ? `<button class="pf-btn" data-cekle="${id}" style="align-self:flex-start">Cihaz Ekle</button>` : ''}</div>
 
-    <div class="pf-kart gen"><h3>İşler<small>${S.is.filter((i) => i.musteri_id === id && i.durum === 'acik').length} açık · ${S.is.filter((i) => i.musteri_id === id && i.durum === 'tamam').length} tamamlanan</small></h3>
+    <div class="pf-kart gen"><h3><span class="bi"><i></i>İşler</span><small>${S.is.filter((i) => i.musteri_id === id && i.durum === 'acik').length} açık · ${S.is.filter((i) => i.musteri_id === id && i.durum === 'tamam').length} tamamlanan</small></h3>
       ${S.is.filter((i) => i.musteri_id === id).sort((a, b) => (a.durum !== 'acik') - (b.durum !== 'acik') || b.olusturma.localeCompare(a.olusturma)).map((i) => isKart(i, false)).join('') || '<span style="color:var(--muted);font-size:13px">Bu firma için açılmış iş yok.</span>'}
       ${S.rol !== 'vpn' ? `<button class="pf-btn" data-isac="${id}" style="align-self:flex-start">İş Aç</button>` : ''}</div>
 
-    <div class="pf-kart gen"><h3>Notlar</h3>
+    <div class="pf-kart gen"><h3><span class="bi"><i></i>Notlar</span></h3>
       ${S.rol !== 'vpn' ? `<div class="bar"><input class="pf-in" id="fNot" placeholder="Bu Firma İçin Not Yazın" style="flex:1 1 240px;width:auto"><button class="pf-btn" data-notekle="${id}">Not Ekle</button></div>` : ''}
       ${of(S.notlar, id).sort((a, b) => b.zaman.localeCompare(a.zaman)).map((n) => `<div class="pf-kis"><span>${esc(n.metin)}</span><span style="color:var(--muted);white-space:nowrap">${tarih(n.zaman)}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Henüz not yok.</span>'}</div>
   </div>`;
@@ -1449,7 +1485,7 @@ function firma() {
 // ---- firm card ----
 function kart(id) {
   const m = S.musteri.find((x) => x.id === id), yeni = !m, d = $('#dlg');
-  const kilit = (k) => yeni ? !yon() : !(yon() || (S.rol === 'muhasebe' && ['adres', 'il', 'ilce', 'unvan', 'vergi_dairesi', 'vergi_no'].includes(k)) || (S.rol === 'teknik' && ['dahili', 'santral_turu', 'mesai', 'anons'].includes(k)));
+  const kilit = (k) => yeni ? !yon() : !(yon() || (S.rol === 'muhasebe' && ['adres', 'il', 'ilce', 'unvan', 'vergi_dairesi', 'vergi_no'].includes(k)) || (S.rol === 'teknik' && ['dahili', 'santral_turu', 'operator', 'anons'].includes(k)));
   const inp = (k, l, t = 'text') => `<label>${l}<input name="${k}" type="${t}" value="${esc(m?.[k] ?? '')}" ${kilit(k) ? 'disabled' : ''}></label>`;
   const kp = yon() || S.rol === 'muhasebe', cz = yon() || S.rol === 'teknik';
   d.innerHTML = `<form class="dlg" id="fKart"><h3>${yeni ? 'Yeni Müşteri' : esc(m.ad) + ' · ' + no(m)}</h3>
@@ -1460,16 +1496,17 @@ function kart(id) {
     <div class="pf-g3">${inp('il', 'İl')}${inp('ilce', 'İlçe')}${inp('baslangic', 'Müşteri Olduğu Tarih', 'date')}</div>
     ${inp('adres', 'Adres')}
     <div class="pf-g3"><label>Santral Türü<select name="santral_turu" ${kilit('santral_turu') ? 'disabled' : ''}><option value="">–</option>${Object.entries(ST).map(([k, l]) => `<option value="${k}" ${m?.santral_turu === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-      ${inp('mesai', 'Mesai Saatleri')}<label>Anons<select name="anons" ${kilit('anons') ? 'disabled' : ''}><option value="">–</option><option value="1" ${m?.anons === true ? 'selected' : ''}>Var</option><option value="0" ${m?.anons === false ? 'selected' : ''}>Yok</option></select></label></div>
+      <label>Operatör<select name="operator" ${kilit('operator') ? 'disabled' : ''}><option value="">–</option>${[...new Set([...OPR, m?.operator].filter(Boolean))].map((o) => `<option ${m?.operator === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label><label>Anons<select name="anons" ${kilit('anons') ? 'disabled' : ''}><option value="">–</option><option value="1" ${m?.anons === true ? 'selected' : ''}>Var</option><option value="0" ${m?.anons === false ? 'selected' : ''}>Yok</option></select></label></div>
     ${m?.durum === 'pasif' || m?.ayrilma_nedeni ? inp('ayrilma_nedeni', 'Ayrılma Nedeni') : ''}
     <div class="pf-g3">${inp('taahhut_bitis', 'Taahhüt Bitişi', 'date')}${inp('son_zam', 'Son Fiyat Güncelleme', 'date')}${inp('getiren', 'Kim Getirdi')}</div>
     ${yeni ? '' : `
     <h4>Yetkililer</h4><div>${of(S.kisi, id).map((k) => `<div class="pf-sat"><span>${esc(k.ad)}${k.gorev ? ' · ' + esc(k.gorev) : ''}${k.ana ? ' <span class="pill">Ana Yetkili</span>' : ''}</span>${kp ? `<button type="button" class="pf-x" data-sil="portfoy_kisi" data-id="${k.id}">Sil</button>` : ''}</div>`).join('') || '<span class="pf-eks">Yetkili yok</span>'}</div>
     ${kp ? `<div class="pf-g3"><input class="pf-in" id="kAd" placeholder="Ad Soyad"><input class="pf-in" id="kGorev" placeholder="Görevi"><button type="button" class="pf-btn" id="kEkle">Yetkili Ekle</button></div>` : ''}
-    <h4>Telefon ve E-posta</h4><div>${of(S.iletisim, id).map((i) => `<div class="pf-sat"><span>${IL[i.tur]} · ${i.tur === 'eposta' ? esc(i.deger) : `<a href="tel:+${esc(i.deger)}">+${esc(i.deger)}</a>`}</span>${kp ? `<button type="button" class="pf-x" data-sil="portfoy_iletisim" data-id="${i.id}">Sil</button>` : ''}</div>`).join('') || '<span class="pf-eks">İletişim bilgisi yok</span>'}</div>
-    ${kp ? `<div class="pf-g3"><select class="pf-in" id="iTur">${Object.entries(IL).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><input class="pf-in" id="iDeger" placeholder="Numara ya da E-posta"><button type="button" class="pf-btn" id="iEkle">Ekle</button></div>` : ''}
-    <h4>Numaralar</h4><div>${of(S.numara, id).map((n) => `<div class="pf-sat"><span>${NT[n.tur]} · +${esc(n.numara)}${n.operator ? ' · ' + esc(n.operator) : ''}</span>${cz ? `<button type="button" class="pf-x" data-sil="portfoy_numara" data-id="${n.id}">Sil</button>` : ''}</div>`).join('') || '<span style="color:var(--muted);font-size:13px">Kayıtlı numara yok</span>'}</div>
-    ${cz ? `<div class="pf-g3"><select class="pf-in" id="nTur">${NTL.map((k) => `<option value="${k}">${NT[k]}</option>`).join('')}</select><input class="pf-in" id="nNo" placeholder="Numara"><button type="button" class="pf-btn" id="nNoEkle">Numara Ekle</button></div>` : ''}
+    <h4>Telefon ve E-posta</h4><div>${of(S.iletisim, id).map((i) => `<div class="pf-sat"><span>${IL[i.tur]} · ${i.tur === 'eposta' ? esc(i.deger) : telYaz(i.deger)}${i.kisi_id ? ' · <b>' + esc(S.kisi.find((k) => k.id === i.kisi_id)?.ad || '') + '</b>' : ''}</span>${kp ? `<button type="button" class="pf-x" data-sil="portfoy_iletisim" data-id="${i.id}">Sil</button>` : ''}</div>`).join('') || '<span class="pf-eks">İletişim bilgisi yok</span>'}</div>
+    ${kp ? `<div class="pf-g3"><select class="pf-in" id="iTur">${Object.entries(IL).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select><input class="pf-in" id="iDeger" placeholder="Numara ya da E-posta"><select class="pf-in" id="iKisi"><option value="">Firmanın Hattı</option>${of(S.kisi, id).map((k) => `<option value="${k.id}">${esc(k.ad)}</option>`).join('')}</select></div><button type="button" class="pf-btn" id="iEkle" style="align-self:flex-start">Telefon ya da E-posta Ekle</button>` : ''}
+    <h4>Numaralar</h4><div>${of(S.numara, id).map((n) => `<div class="pf-sat"><span>${NT[n.tur]} · ${telYaz(n.numara)}${n.operator ? ' · ' + esc(n.operator) : ''}${n.ds_ait ? ' · Dijital Santral Adına' : ''}</span>${cz ? `<button type="button" class="pf-x" data-sil="portfoy_numara" data-id="${n.id}">Sil</button>` : ''}</div>`).join('') || '<span style="color:var(--muted);font-size:13px">Kayıtlı numara yok</span>'}</div>
+    ${cz ? `<div class="pf-g3"><select class="pf-in" id="nTur">${NTL.map((k) => `<option value="${k}">${NT[k]}</option>`).join('')}</select><input class="pf-in" id="nNo" placeholder="Numara"><select class="pf-in" id="nOp"><option value="">Operatör</option>${OPR.map((o) => `<option>${o}</option>`).join('')}</select></div>
+      <div class="pf-g2"><select class="pf-in" id="nSahip"><option value="">Hat Kimin Adına: Bilinmiyor</option><option value="1">Dijital Santral Adına</option><option value="0">Müşteri Adına</option></select><button type="button" class="pf-btn" id="nNoEkle">Numara Ekle</button></div>` : ''}
     <h4>Hizmetler</h4><div class="pf-hz ${para() ? 'pf-hz5' : ''}"><b>Hizmet</b><b>Durum</b><b>Adet / Dakika</b>${para() ? '<b>Aylık Tutar</b><b>Maliyet</b>' : '<span></span>'}
       ${HZ.map(([t, l]) => { const h = hz(id, t), tt = S.tutar.find((x) => x.musteri_id === id && x.tur === t), a = tt?.aylik; return `<span>${l}</span>
         <select data-hz="${t}" data-a="durum" ${yon() ? '' : 'disabled'}>${Object.entries(DR).map(([k, x]) => `<option value="${k}" ${(h?.durum || 'bilinmiyor') === k ? 'selected' : ''}>${x}</option>`).join('')}</select>
@@ -1492,13 +1529,13 @@ function kart(id) {
     if ($('#iEkle')) $('#iEkle').onclick = dene(() => { const t = $('#iTur').value, v = $('#iDeger').value.trim(); let deger = v.toLowerCase();
       if (t !== 'eposta') { let n = v.replace(/\D/g, ''); if (n.length === 10) n = '90' + n; else if (n.length === 11 && n[0] === '0') n = '90' + n.slice(1); if (n.length !== 12) throw new Error('Numarayı 10 haneli yazın (örnek: 532 000 00 00).'); deger = n; }
       else if (!/^\S+@\S+\.\S+$/.test(deger)) throw new Error('Geçerli bir e-posta yazın.');
-      return api.ekle('portfoy_iletisim', { musteri_id: id, tur: t, deger }); });
+      return api.ekle('portfoy_iletisim', { musteri_id: id, tur: t, deger, kisi_id: $('#iKisi').value || null }); });
     if ($('#nEkle')) $('#nEkle').onclick = dene(() => api.ekle('portfoy_not', { musteri_id: id, metin: $('#nMetin').value.trim(), yazan_rol: S.rol }));
     if ($('#kCihaz')) $('#kCihaz').onclick = () => cihazKart(null, id);
     if ($('#nNoEkle')) $('#nNoEkle').onclick = dene(() => { let n = $('#nNo').value.replace(/\D/g, ''); const t = $('#nTur').value;
       if (t === '444') { if (n.length !== 7) throw new Error('444 numarasını 7 haneli yazın (örnek: 444 0 000).'); }
       else { if (n.length === 11 && n[0] === '0') n = n.slice(1); if (n.length === 10) n = '90' + n; if (n.length !== 12) throw new Error('Numarayı alan koduyla 10 haneli yazın (örnek: 212 000 00 00).'); }
-      return api.ekle('portfoy_numara', { musteri_id: id, numara: n, tur: t }); });
+      return api.ekle('portfoy_numara', { musteri_id: id, numara: n, tur: t, operator: $('#nOp').value || null, ds_ait: $('#nSahip').value === '' ? null : $('#nSahip').value === '1' }); });
     if ($('#gGoster')) $('#gGoster').onclick = async () => { try { const r = await api.bul('portfoy_gecmis', { musteri_id: id }, 'zaman', 30), gizle = ['surum', 'guncelleme', 'id', 'musteri_id', 'olusturma'];
       $('#kGecmis').innerHTML = r.map((g) => { const son = g.yeni || g.eski || {}, k = g.islem === 'UPDATE' ? Object.keys(g.yeni || {}).filter((x) => !gizle.includes(x) && JSON.stringify(g.eski?.[x]) !== JSON.stringify(g.yeni[x])).map((x) => `${esc(AL[x] || x)}: ${esc(g.eski?.[x] ?? 'boş')} → ${esc(g.yeni[x] ?? 'boş')}`).join(' · ') : esc(son.ad || son.deger || son.numara || son.tur || '');
         return `<div class="pf-sat"><span><b>${TB[g.tablo] || esc(g.tablo)} ${IS[g.islem] || ''}</b> · ${k}</span><span style="color:var(--muted);white-space:nowrap">${new Date(g.zaman).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' })}</span></div>`; }).join('') || '<span style="color:var(--muted);font-size:13px">Kayıt yok</span>'; } catch (e) { kh(e); } };
@@ -1555,9 +1592,9 @@ function cihazKart(cid, mid) {
 }
 
 function excel() {
-  const h = ['Müşteri No', 'Firma', 'Fatura Unvanı', 'Sektör', 'Durum', 'İl', 'İlçe', 'Dahili', 'Santral Türü', 'Numaralar', 'Yetkili', 'Telefon', 'E-posta', ...HZ.map(([, l]) => l), 'Aylık Toplam', 'Taahhüt Bitişi', 'Son Fiyat Güncelleme', 'Eksikler'];
+  const h = ['Müşteri No', 'Firma', 'Fatura Unvanı', 'Sektör', 'Durum', 'İl', 'İlçe', 'Dahili', 'Santral Türü', 'Operatör', 'Numaralar', 'Yetkili', 'Telefon', 'E-posta', ...HZ.map(([, l]) => l), 'Aylık Toplam', 'Taahhüt Bitişi', 'Son Fiyat Güncelleme', 'Eksikler'];
   const rows = suz().map((m) => { const k = of(S.kisi, m.id).find((x) => x.ana) || of(S.kisi, m.id)[0], il = of(S.iletisim, m.id);
-    return [no(m), m.ad, m.unvan, SK[m.sektor], m.durum === 'aktif' ? 'Aktif' : 'Pasif', m.il, m.ilce, m.dahili, ST[m.santral_turu], of(S.numara, m.id).map((n) => n.numara).join(', '), k?.ad, (il.find((i) => i.tur === 'cep') || il.find((i) => i.tur !== 'eposta'))?.deger, il.find((i) => i.tur === 'eposta')?.deger,
+    return [no(m), m.ad, m.unvan, SK[m.sektor], m.durum === 'aktif' ? 'Aktif' : 'Pasif', m.il, m.ilce, m.dahili, ST[m.santral_turu], m.operator, of(S.numara, m.id).map((n) => n.numara).join(', '), k?.ad, (il.find((i) => i.tur === 'cep') || il.find((i) => i.tur !== 'eposta'))?.deger, il.find((i) => i.tur === 'eposta')?.deger,
       ...HZ.map(([t]) => DR[durum(m.id, t)]), aylik(m.id) || '', tarih(m.taahhut_bitis), tarih(m.son_zam), eksikler(m).join(', ')]; });
   // Semicolons and a BOM so Excel opens it with Turkish letters; a leading = + - @ is defused so no cell runs as a formula.
   const hucre = (v) => { let x = String(v ?? ''); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
@@ -1610,8 +1647,39 @@ document.addEventListener('change', async (e) => {
     } catch (x) { s.innerHTML = `<div class="note">${esc(x?.code === '42501' ? 'Yalnız yönetici içe aktarabilir.' : x?.message || 'Aktarılamadı.')}</div>`; }
   }
 });
-$('#ustTema').onclick = $('#pfTema').onclick = () => { const r = document.documentElement, k = r.dataset.theme === 'dark' || (!r.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); r.dataset.theme = k ? 'light' : 'dark'; localStorage.setItem('ds-tema', r.dataset.theme); };
-if (localStorage.getItem('ds-tema')) document.documentElement.dataset.theme = localStorage.getItem('ds-tema');
+// Top band: the same saved choices as the Tahsilat panel (keys 'tema', 'gizli', 'kur'), so both screens stay in step.
+const mq = matchMedia('(prefers-color-scheme: dark)'), koyuMu = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : mq.matches; };
+const temaIsaret = () => { const k = koyuMu(); document.documentElement.toggleAttribute('data-koyu', k); $('#tema2').title = k ? 'Gündüz Görünümüne Geç' : 'Gece Görünümüne Geç'; };
+try { const t = localStorage.getItem('tema'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}
+temaIsaret(); mq.addEventListener('change', temaIsaret);
+$('#tema2').onclick = $('#pfTema').onclick = () => { const y = koyuMu() ? 'light' : 'dark'; document.documentElement.dataset.theme = y; try { localStorage.setItem('tema', y); } catch {} temaIsaret(); };
+const gizleIsaret = () => { document.documentElement.toggleAttribute('data-gizli', gizli); $('#gizle2').title = gizli ? 'Tutarları Göster' : 'Tutarları Gizle'; };
+gizleIsaret(); $('#gizle2').onclick = () => { gizli = !gizli; try { localStorage.setItem('gizli', gizli ? '1' : '0'); } catch {} gizleIsaret(); if (S.rol) ciz(); };
+// Rate: market rate for information (not TCMB), refreshed hourly; the pill stays hidden when it cannot be read.
+const KUR_KAYNAK = [['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/try.json', (j) => ({ usd: 1 / j.try.usd, eur: 1 / j.try.eur, tarih: j.date })],
+  ['https://latest.currency-api.pages.dev/v1/currencies/try.json', (j) => ({ usd: 1 / j.try.usd, eur: 1 / j.try.eur, tarih: j.date })],
+  ['https://open.er-api.com/v6/latest/USD', (j) => ({ usd: j.rates.TRY, eur: j.rates.TRY / j.rates.EUR, tarih: String(j.time_last_update_utc || '').slice(5, 16) })]];
+function kurYaz(k) { const w = $('#kur'); if (!k || !(k.usd > 0) || !(k.eur > 0)) { w.hidden = true; return; }
+  const f = (v) => v.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  $('#kurUsd b').textContent = f(k.usd); $('#kurEur b').textContent = f(k.eur);
+  const t = 'Piyasa kuru (bilgi amaçlı, TCMB değil)' + (k.tarih ? ' · ' + k.tarih : '');
+  $('#kurUsd').title = '1 Dolar = ' + f(k.usd) + ' TL · ' + t; $('#kurEur').title = '1 Euro = ' + f(k.eur) + ' TL · ' + t; w.hidden = false; }
+async function kurAl() { let k = null; try { k = JSON.parse(localStorage.getItem('kur') || 'null'); } catch {}
+  if (k) kurYaz(k); if (k && Date.now() - k.t < 3600e3) return;
+  for (const [u, c] of KUR_KAYNAK) { try { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 8000); const r = await fetch(u, { signal: ac.signal, cache: 'no-store' }); clearTimeout(tm); if (!r.ok) continue;
+    const v = c(await r.json()); if (v.usd > 0 && v.eur > 0) { v.t = Date.now(); try { localStorage.setItem('kur', JSON.stringify(v)); } catch {} kurYaz(v); return; } } catch {} } }
+kurAl(); setInterval(kurAl, 3600e3);
+const ROL = { yonetici: 'Yönetici', muhasebe: 'Muhasebe', teknik: 'Teknik', vpn: 'VPN' };
+$('#ayar2').onclick = async () => { const d = $('#dlg'); let kisiler = []; try { if (yon()) kisiler = await api.hepsi('portfoy_kullanicilar'); } catch {}
+  d.innerHTML = `<div class="dlg"><h3>Ayarlar</h3>
+    <h4>Hesabım</h4><div class="pf-sat"><span>${esc(S.ad || '–')}</span><span class="pf-et mor">${ROL[S.rol] || 'Yetki Yok'}</span></div>
+    ${yon() ? `<h4>Portföy'ü Görebilenler</h4><div>${kisiler.map((k) => `<div class="pf-sat"><span>${esc(k.ad)}${k.aktif ? '' : ' · Pasif'}</span><span class="pf-et">${ROL[k.rol]}</span></div>`).join('')}</div>
+      <span style="color:var(--muted);font-size:13px">Yeni kişi eklemek için önce panelde hesabı açılır, sonra rolü burada tanımlanır.</span>` : ''}
+    <h4>Görünüm</h4><span style="color:var(--muted);font-size:13px">Gece / gündüz ve tutarları gizleme seçimi Tahsilat ekranıyla ortaktır.</span>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">${yon() ? '<button class="pf-btn" data-v="aktar" id="ayAktar">İçe Aktar</button>' : ''}<button class="pf-btn" id="ayCikis">Çıkış Yap</button><button class="pf-btn ana primary" id="kKapat">Kapat</button></div></div>`;
+  $('#kKapat').onclick = () => d.close(); $('#ayCikis').onclick = () => $('#cikis').click();
+  if ($('#ayAktar')) $('#ayAktar').onclick = () => { d.close(); S.v = 'aktar'; ciz(); };
+  if (!d.open) d.showModal(); };
 const menu = (a) => { $('#app').classList.toggle('mAcik', a); $('#mBack').hidden = !a; };
 $('#mMenu').onclick = () => menu(true); $('.sb-brand').onclick = (e) => { if (innerWidth < 900 && !$('#app').classList.contains('mAcik') && !e.target.closest('#mKapat')) menu(true); }; $('#mKapat').onclick = $('#mBack').onclick = () => menu(false);
 $('#btnExcel').onclick = excel;
