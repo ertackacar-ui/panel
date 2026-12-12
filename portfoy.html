@@ -2026,10 +2026,14 @@ th{background:#D0B0F0;color:#101A33;text-align:left;padding:7px 8px;font-weight:
   function teklifYaz({ aday_id, musteri_id, onceki }) {
     const o = onceki && D.satis_teklif.find((x) => x.id === onceki);
     let st = { aday_id: o?.aday_id || aday_id || null, musteri_id: o?.musteri_id || musteri_id || null, otomatik_odeme: o?.otomatik_odeme ?? true, kur: o?.kur || piyasaKuru(), gecerlilik: gun15(), sablon: o ? o.sablon : 'Yeni Müşteri Kurulumu', not_metni: o?.not_metni || '',
-      kalem: o ? satirlar(o).map((k) => ({ urun_id: k.urun_id, adet: k.adet, indirim: k.indirim })) : [],
+      kalem: o ? satirlar(o).map((k) => ({ urun_id: k.urun_id, adet: k.adet, indirim: k.indirim, ek: !!k.ek })) : [],
       // Lines carried over from the previous version keep its price (the server does the same).
       eski: o ? Object.fromEntries(satirlar(o).filter((k) => k.fiyat != null).map((k) => [k.urun_id, k.fiyat])) : {} };
     const birim = (id) => st.eski[id] ?? fiyat(id)?.fiyat;
+    // "Mevcuda Ek" is offered only for a service the chosen customer already takes; otherwise the line simply sets the service.
+    const HZK = ['santral', 'ses', 'vpn', 'internet', 'metro', 'ngn', 'cagri_merkezi', 'entegrasyon'];
+    const ekOlur = (k) => { const u = D.satis_urun.find((x) => x.id === k.urun_id), tur = u.kategori === 'metro' ? 'internet' : u.kategori;
+      return !!st.musteri_id && HZK.includes(u.kategori) && P.S.hizmet.some((h) => h.musteri_id === st.musteri_id && h.tur === tur && h.durum === 'var'); };
     const satilik = D.satis_urun.filter((u) => u.aktif && fiyat(u.id)?.fiyat != null);
     const firmaSec = () => `<select id="tFirma" required><option value="">Firma Seçin</option>
       <optgroup label="Adaylar">${D.satis_aday.filter(acik).map((a) => `<option value="a:${a.id}" ${st.aday_id === a.id ? 'selected' : ''}>${esc(a.ad)}</option>`).join('')}</optgroup>
@@ -2041,7 +2045,8 @@ th{background:#D0B0F0;color:#101A33;text-align:left;padding:7px 8px;font-weight:
       $('#tSat').innerHTML = ks.map((k, i) => `<tr><td style="white-space:normal">${esc(k.ad)}<br><small style="color:var(--muted)">${PER[k.periyot]} · ${KDV[k.kdv]}${k.para === 'USD' ? ' · Dolar' : ''}</small></td>
         <td><input class="pf-in" type="number" min="1" step="1" data-tadet="${i}" value="${k.adet}" style="width:64px"></td>
         <td><input class="pf-in" type="number" min="0" max="100" step="0.5" data-tind="${i}" value="${k.indirim || 0}" style="width:64px"></td>
-        <td class="n">${k.hesap ? tl(k.hesap.toplamDahil) : '–'}</td><td><button type="button" class="pf-x" data-tsil="${i}">Sil</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">Ürün ekleyin.</td></tr>';
+        <td>${ekOlur(k) ? `<select class="pf-in" data-tek="${i}"><option value="">Mevcudun Yerine</option><option value="1" ${k.ek ? 'selected' : ''}>Mevcuda Ek</option></select>` : ''}</td>
+        <td class="n">${k.hesap ? tl(k.hesap.toplamDahil) : '–'}</td><td><button type="button" class="pf-x" data-tsil="${i}">Sil</button></td></tr>`).join('') || '<tr><td colspan="6" class="empty">Ürün ekleyin.</td></tr>';
       $('#lKur').hidden = !usd;
       $('#tTop').innerHTML = top ? ['aylik', 'yillik', 'tek'].filter((p) => top[p].dahil).map((p) => `<div class="pf-sat"><span>${PER[p]}</span><span>${tl(top[p].haric)} + KDV · <b>${tl(top[p].dahil)}</b></span></div>`).join('') || '' : `<div class="note">${esc(h || '')}</div>`; };
     pencere(`<form class="dlg" id="fTeklif" style="max-width:860px"><h3>${o ? `Yeni Sürüm · ${esc(o.no)}` : 'Teklif Hazırla'}</h3>
@@ -2050,12 +2055,12 @@ th{background:#D0B0F0;color:#101A33;text-align:left;padding:7px 8px;font-weight:
         <label>Otomatik Ödeme İndirimi (%10)<select name="otomatik_odeme"><option value="1" ${st.otomatik_odeme ? 'selected' : ''}>Var</option><option value="" ${st.otomatik_odeme ? '' : 'selected'}>Yok</option></select></label>
         <label id="lKur" hidden>Dolar Kuru (1 USD)<input name="kur" inputmode="decimal" value="${st.kur ?? ''}"></label></div>
       <label>Ürün Ekle<select id="tUrun"><option value="">Ürün Seçin</option>${Object.entries(KAT).map(([k, l]) => { const x = satilik.filter((u) => u.kategori === k); return x.length ? `<optgroup label="${l}">${x.map((u) => `<option value="${u.id}">${esc(u.ad)} · ${para(fiyat(u.id).fiyat, u.para)}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></label>
-      <div class="pf-tw"><table class="tbl"><thead><tr><th>Kalem</th><th>Adet</th><th>İndirim %</th><th class="n">Toplam (KDV Dahil)</th><th></th></tr></thead><tbody id="tSat"></tbody></table></div>
+      <div class="pf-tw"><table class="tbl"><thead><tr><th>Kalem</th><th>Adet</th><th>İndirim %</th><th>Müşterinin Hizmetine</th><th class="n">Toplam (KDV Dahil)</th><th></th></tr></thead><tbody id="tSat"></tbody></table></div>
       <div id="tTop"></div>
       <label>Hitap Edilecek Kişi (Boşsa Yetkili)<input name="not_metni" value="${esc(st.not_metni)}"></label>
       ${alt.replace('>Kaydet<', '>Teklifi Kaydet<')}</form>`, (d) => {
       ciz2();
-      $('#tFirma', d).onchange = (e) => { const [k, id] = e.target.value.split(':'); st.aday_id = k === 'a' ? id : null; st.musteri_id = k === 'm' ? id : null; };
+      $('#tFirma', d).onchange = (e) => { const [k, id] = e.target.value.split(':'); st.aday_id = k === 'a' ? id : null; st.musteri_id = k === 'm' ? id : null; ciz2(); };
       $('#tUrun', d).onchange = (e) => { if (!e.target.value) return; const v = e.target.value, var_ = st.kalem.find((k) => k.urun_id === v); if (var_) var_.adet += 1; else st.kalem.push({ urun_id: v, adet: 1, indirim: 0 }); e.target.value = ''; ciz2(); };
       d.oninput = (e) => { const t = e.target;
         if (t.dataset.tadet != null) st.kalem[t.dataset.tadet].adet = Math.max(1, parseInt(t.value, 10) || 1);
@@ -2063,7 +2068,7 @@ th{background:#D0B0F0;color:#101A33;text-align:left;padding:7px 8px;font-weight:
         else if (t.name === 'kur') st.kur = sayi(t.value); else if (t.name === 'otomatik_odeme') st.otomatik_odeme = !!t.value; else return;
         const { ks, top } = hesapla(); $$('#tSat [data-tadet]').forEach((x, i) => { x.closest('tr').querySelector('.n').textContent = ks[i].hesap ? tl(ks[i].hesap.toplamDahil) : '–'; });
         $('#tTop').innerHTML = top ? ['aylik', 'yillik', 'tek'].filter((p) => top[p].dahil).map((p) => `<div class="pf-sat"><span>${PER[p]}</span><span>${tl(top[p].haric)} + KDV · <b>${tl(top[p].dahil)}</b></span></div>`).join('') : '<div class="note">Kur Girilmedi</div>'; };
-      d.onchange = (e) => { if (e.target.name === 'otomatik_odeme') { st.otomatik_odeme = !!e.target.value; ciz2(); } };
+      d.onchange = (e) => { if (e.target.name === 'otomatik_odeme') { st.otomatik_odeme = !!e.target.value; ciz2(); } else if (e.target.dataset.tek != null) st.kalem[e.target.dataset.tek].ek = !!e.target.value; };
       d.onclick = (e) => { const b = e.target.closest('[data-tsil]'); if (b) { st.kalem.splice(Number(b.dataset.tsil), 1); ciz2(); } };
       $('#fTeklif').onsubmit = async (ev) => { ev.preventDefault(); const n = $('#kHata'), v = Object.fromEntries(new FormData(ev.target));
         try {
@@ -2073,7 +2078,7 @@ th{background:#D0B0F0;color:#101A33;text-align:left;padding:7px 8px;font-weight:
           const { top, hata: h } = hesapla(); if (!top) throw new Error(h || 'Hesaplanamadı.');
           // One server call saves the quote with all its lines and prices, or nothing.
           const t = await P.api.rpc('satis_teklif_kaydet', { p: { aday_id: st.aday_id, musteri_id: st.musteri_id, onceki_id: o?.id || null, otomatik_odeme: !!v.otomatik_odeme, kur: st.kur,
-            gecerlilik: v.gecerlilik || null, sablon: v.sablon || null, not_metni: v.not_metni || null, kalemler: st.kalem.map((k) => ({ urun_id: k.urun_id, adet: k.adet, indirim: k.indirim || 0 })) } });
+            gecerlilik: v.gecerlilik || null, sablon: v.sablon || null, not_metni: v.not_metni || null, kalemler: st.kalem.map((k) => ({ urun_id: k.urun_id, adet: k.adet, indirim: k.indirim || 0, ek: !!k.ek && ekOlur(k) })) } });
           await tazele(); uyar('Teklif kaydedildi.', true); teklifKart(t.id);
         } catch (e) { n.textContent = hataMetni(e); n.hidden = false; } };
     });
@@ -2093,7 +2098,7 @@ th{background:#D0B0F0;color:#101A33;text-align:left;padding:7px 8px;font-weight:
     pencere(`<div class="dlg" style="max-width:820px"><h3>${esc(t.no)} · ${esc(teklifAdi(t))}</h3>
       <div class="pf-sat"><span>Durum: <span class="pf-et ${t.durum === 'onaylandi' ? 'mor' : ''}">${TDUR[d0]}</span>${yeni ? ' · <span class="pf-eks">Yeni sürümü var</span>' : ''}</span><span>${tarih(t.olusturma)}${t.gecerlilik ? ` · Geçerlilik ${tarih(t.gecerlilik)}` : ''}</span></div>
       <div class="pf-tw"><table class="tbl"><thead><tr><th>Kalem</th><th>Ödeme</th><th class="n">Adet</th>${parali() ? '<th class="n">Birim</th><th class="n">İndirim</th><th class="n">Toplam (KDV Dahil)</th>' : ''}</tr></thead>
-      <tbody>${ss.map((k) => `<tr><td style="white-space:normal">${esc(k.ad)}</td><td>${PER[k.periyot]}</td><td class="n">${k.adet}</td>${parali() ? `<td class="n">${para(k.fiyat, k.para)}</td><td class="n">${k.indirim ? '%' + k.indirim : ''}</td><td class="n">${tl(k.hesap?.toplamDahil)}</td>` : ''}</tr>`).join('')}</tbody></table></div>
+      <tbody>${ss.map((k) => `<tr><td style="white-space:normal">${esc(k.ad)}${k.ek ? ' <span class="pf-et">Mevcuda Ek</span>' : ''}</td><td>${PER[k.periyot]}</td><td class="n">${k.adet}</td>${parali() ? `<td class="n">${para(k.fiyat, k.para)}</td><td class="n">${k.indirim ? '%' + k.indirim : ''}</td><td class="n">${tl(k.hesap?.toplamDahil)}</td>` : ''}</tr>`).join('')}</tbody></table></div>
       ${top ? ['aylik', 'yillik', 'tek'].filter((p) => top[p].dahil).map((p) => `<div class="pf-sat"><span>${PER[p]}</span><span>${tl(top[p].haric)} + KDV · <b>${tl(top[p].dahil)}</b></span></div>`).join('') : ''}
       ${t.otomatik_odeme ? '<span style="color:var(--muted);font-size:13px">Aylık kalemlerde %10 otomatik ödeme indirimi uygulandı.</span>' : ''}
       ${t.kur ? `<span style="color:var(--muted);font-size:13px">Dolar kuru: 1 USD = ${Number(t.kur).toLocaleString('tr-TR')} TL</span>` : ''}
