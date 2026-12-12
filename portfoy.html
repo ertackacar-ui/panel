@@ -1071,7 +1071,8 @@ const tr = (s) => String(s ?? '').toLocaleLowerCase('tr');
 const mac = (s) => { const h = String(s || '').toUpperCase().replace(/[^0-9A-F]/g, ''); return h.length === 12 ? h.match(/../g).join(':') : null; };
 
 const S = { rol: null, ad: '', v: 'ozet', q: '', sek: '', hz: '', dr: '', fhz: 'vpn', fl: 'teklif', ck: '', ek: '',
-  musteri: [], kisi: [], iletisim: [], hizmet: [], tutar: [], cihaz: [], ctutar: [], hareket: [], numara: [], kullanim: [], rapor: [], bek: [], kd: '', kf: 'asan', is: [], adim: [], itutar: [], isf: 'bana', isk: '', notlar: [] };
+  musteri: [], kisi: [], iletisim: [], hizmet: [], tutar: [], cihaz: [], ctutar: [], hareket: [], numara: [], kullanim: [], rapor: [], bek: [], kd: '', kf: 'asan', is: [], adim: [], itutar: [], isf: 'bana', isk: '', santral: new Set(), notlar: [] };
+const santralGorur = () => ['yonetici', 'teknik', 'vpn'].includes(S.rol), santralYazar = () => ['yonetici', 'teknik'].includes(S.rol);
 const para = () => S.rol === 'yonetici' || S.rol === 'muhasebe';
 const yon = () => S.rol === 'yonetici';
 const of = (rows, id) => rows.filter((r) => r.musteri_id === id);
@@ -1099,6 +1100,8 @@ async function yukle() {
   const [k, musteri, kisi, iletisim, hizmet, tutar, cihaz, ctutar, hareket, numara, kullanim, rapor, is, adim, itutar, notlar] = await Promise.all([api.ben(),
     ...['portfoy_musteri','portfoy_kisi','portfoy_iletisim','portfoy_hizmet','portfoy_hizmet_tutar','portfoy_cihaz','portfoy_cihaz_tutar','portfoy_cihaz_hareket','portfoy_numara','portfoy_kullanim','portfoy_rapor_adi','portfoy_is','portfoy_is_adim','portfoy_is_tutar','portfoy_not'].map((t) => api.hepsi(t))]);
   Object.assign(S, { rol: k?.rol || null, ad: k?.ad || '', musteri: musteri.sort((a, b) => a.ad.localeCompare(b.ad, 'tr')), kisi, iletisim, hizmet, tutar, cihaz, ctutar, hareket, numara, kullanim, rapor, is, adim, itutar, notlar });
+  // Only which firms have a PBX address is kept in memory; the address itself is fetched one firm at a time, on request.
+  try { S.santral = new Set(santralGorur() ? await api.rpc('portfoy_santral_olanlar', {}) : []); } catch { S.santral = new Set(); }
 }
 
 function ciz() {
@@ -1462,7 +1465,7 @@ function firma() {
 
     <div class="pf-kart"><h3><span class="bi"><i></i>Teknik</span></h3><dl class="pf-dl">
       <dt>Santral Türü</dt><dd>${ST[m.santral_turu] || yok}</dd><dt>Operatör</dt><dd>${m.operator ? esc(m.operator) : yok}</dd><dt>Dahili Sayısı</dt><dd>${m.dahili ?? yok}</dd><dt>Anons</dt><dd>${m.anons == null ? '–' : m.anons ? 'Var' : 'Yok'}</dd>
-      <dt>Santral Adresi</dt><dd style="color:var(--muted)">Henüz tanımlanmadı</dd></dl></div>
+      <dt>Santral Adresi</dt><dd id="snAlan">${!santralGorur() ? '<span style="color:var(--muted)">Yalnız yönetici, teknik ve VPN görür</span>' : S.santral.has(id) ? `<button class="pf-mini" data-sngoster="${id}">Göster</button> <span style="color:var(--muted);font-size:12px">Bakışınız kaydedilir</span>` : `<span style="color:var(--muted)">Kayıtlı değil</span>${santralYazar() ? ` <button class="pf-mini" data-snduz="${id}">Ekle</button>` : ''}`}</dd></dl></div>
 
     <div class="pf-kart gen"><h3><span class="bi"><i></i>Numaralar</span><small>${num.length} numara · ${num.filter((n) => n.ds_ait).length} tanesi Dijital Santral adına</small></h3>
       ${num.length ? `<div class="pf-tw" style="border:none"><table class="tbl"><thead><tr><th>Numara</th><th>Tür</th><th>Operatör</th><th>Hat Kimin Adına</th><th>Taşıma İşlemi</th><th>Durum</th></tr></thead><tbody>${[...num].sort((a, b) => a.numara.localeCompare(b.numara)).map((n) => `<tr style="cursor:default"><td><b>${telYaz(n.numara)}</b></td><td>${NT[n.tur]}</td><td>${esc(n.operator || '–')}</td>
@@ -1480,6 +1483,33 @@ function firma() {
       ${S.rol !== 'vpn' ? `<div class="bar"><input class="pf-in" id="fNot" placeholder="Bu Firma İçin Not Yazın" style="flex:1 1 240px;width:auto"><button class="pf-btn" data-notekle="${id}">Not Ekle</button></div>` : ''}
       ${of(S.notlar, id).sort((a, b) => b.zaman.localeCompare(a.zaman)).map((n) => `<div class="pf-kis"><span>${esc(n.metin)}</span><span style="color:var(--muted);white-space:nowrap">${tarih(n.zaman)}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Henüz not yok.</span>'}</div>
   </div>`;
+}
+
+// ---- PBX address: shown on request only, hidden again after a minute, every look recorded on the server ----
+let snSayac = null;
+async function santralGoster(id) {
+  const a = $('#snAlan'); if (!a) return;
+  try { const r = await api.rpc('portfoy_santral_goster', { p_musteri: id }); if (!r) { a.innerHTML = '<span style="color:var(--muted)">Kayıtlı değil</span>'; return; }
+    const adres = r.ip + (r.port ? ':' + r.port : '');
+    a.innerHTML = `<b style="font-variant-numeric:tabular-nums;letter-spacing:.02em">${esc(r.ip)}</b>${r.port ? ` <span style="color:var(--muted)">Port</span> <b>${esc(r.port)}</b>` : ''} <button class="pf-mini" id="snKopya">Kopyala</button>${santralYazar() ? ` <button class="pf-mini" data-snduz="${id}">Değiştir</button>` : ''} <button class="pf-mini" id="snGizle">Gizle</button>${r.aciklama ? `<div style="color:var(--muted);font-size:12px">${esc(r.aciklama)}</div>` : ''}`;
+    const gizle = () => { clearTimeout(snSayac); if (S.v === 'firma' && S.fid === id) ciz(); };
+    $('#snKopya').onclick = () => navigator.clipboard?.writeText(adres).then(() => uyar('Adres kopyalandı.', true));
+    $('#snGizle').onclick = gizle; clearTimeout(snSayac); snSayac = setTimeout(gizle, 60000);
+  } catch (e) { uyar(e?.code === '42501' ? 'Santral adresini görme yetkiniz yok.' : (e?.message || 'Adres okunamadı.')); }
+}
+async function santralDuzenle(id) {
+  const d = $('#dlg'); let r = null; try { if (S.santral.has(id)) r = await api.rpc('portfoy_santral_goster', { p_musteri: id }); } catch {}
+  d.innerHTML = `<form class="dlg" id="fSn"><h3>Santral Adresi</h3><span style="color:var(--muted);font-size:13px">Yalnız yönetici, teknik ve VPN rolü görür. Santral şifresi buraya yazılmaz.</span>
+    <div class="pf-g2"><label>IP Adresi ya da Alan Adı<input name="ip" value="${esc(r?.ip || '')}" autocomplete="off"></label><label>Port<input name="port" value="${esc(r?.port || '')}" inputmode="numeric" autocomplete="off"></label></div>
+    <label>Açıklama<input name="aciklama" value="${esc(r?.aciklama || '')}"></label><div class="note" id="kHata" hidden></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="pf-btn" id="kKapat">Kapat</button><button class="pf-btn ana primary">Kaydet</button></div></form>`;
+  $('#kKapat').onclick = () => d.close();
+  $('#fSn').onsubmit = async (ev) => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target)), n = $('#kHata');
+    try { if (/parola|sifre|şifre|password/i.test(f.aciklama)) throw new Error('Açıklamaya şifre yazmayın.');
+      if (f.port && !/^\d{1,5}$/.test(f.port.trim())) throw new Error('Port yalnız rakam olmalı.');
+      await api.rpc('portfoy_santral_yaz', { p_musteri: id, p_ip: f.ip, p_port: f.port, p_aciklama: f.aciklama }); await yukle(); ciz(); d.close(); uyar(f.ip.trim() ? 'Santral adresi kaydedildi.' : 'Santral adresi kaldırıldı.', true);
+    } catch (e) { n.textContent = e?.code === '42501' ? 'Bu işlem için yetkiniz yok.' : (e?.message || 'Kaydedilemedi.'); n.hidden = false; } };
+  if (!d.open) d.showModal();
 }
 
 // ---- firm card ----
@@ -1605,7 +1635,7 @@ function excel() {
 
 // ---- events ----
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-isac],[data-isf],[data-atamam],[data-aatla],[data-iiptal],[data-duz],[data-cekle],[data-notekle],[data-sek],#lsXls,[data-v],[data-git],[data-m],[data-c],[data-ck],[data-ek],[data-kf],[data-bes],[data-bat],#cYeni,#btnYeni'); if (!t || t.closest('dialog')) return;
+  const t = e.target.closest('[data-sngoster],[data-snduz],[data-isac],[data-isf],[data-atamam],[data-aatla],[data-iiptal],[data-duz],[data-cekle],[data-notekle],[data-sek],#lsXls,[data-v],[data-git],[data-m],[data-c],[data-ck],[data-ek],[data-kf],[data-bes],[data-bat],#cYeni,#btnYeni'); if (!t || t.closest('dialog')) return;
   if (t.id === 'lsXls') return excel();
   if (t.dataset.sek != null) { Object.assign(S, { v: 'musteri', sek: t.dataset.sek, hz: '', q: '' }); menu(false); return ciz(); }
   if (t.id === 'cYeni') return cihazKart(null);
@@ -1613,6 +1643,8 @@ document.addEventListener('click', (e) => {
   if (t.dataset.bat != null) return bekleyen(Number(t.dataset.bat), true).catch(hata);
   if (t.dataset.kf) { S.kf = t.dataset.kf; return ciz(); }
   if (t.id === 'btnYeni') return kart(null);
+  if (t.dataset.sngoster) return santralGoster(t.dataset.sngoster);
+  if (t.dataset.snduz) return santralDuzenle(t.dataset.snduz);
   if (t.dataset.isac != null) return isAc(t.dataset.isac || null);
   if (t.dataset.atamam) return adimKapat(t.dataset.atamam, 'tamam');
   if (t.dataset.aatla) return adimKapat(t.dataset.aatla, 'atlandi');
@@ -1670,11 +1702,12 @@ async function kurAl() { let k = null; try { k = JSON.parse(localStorage.getItem
     const v = c(await r.json()); if (v.usd > 0 && v.eur > 0) { v.t = Date.now(); try { localStorage.setItem('kur', JSON.stringify(v)); } catch {} kurYaz(v); return; } } catch {} } }
 kurAl(); setInterval(kurAl, 3600e3);
 const ROL = { yonetici: 'Yönetici', muhasebe: 'Muhasebe', teknik: 'Teknik', vpn: 'VPN' };
-$('#ayar2').onclick = async () => { const d = $('#dlg'); let kisiler = []; try { if (yon()) kisiler = await api.hepsi('portfoy_kullanicilar'); } catch {}
+$('#ayar2').onclick = async () => { const d = $('#dlg'); let kisiler = [], bakis = []; try { if (yon()) { kisiler = await api.hepsi('portfoy_kullanicilar'); bakis = await api.bul('portfoy_santral_bakis', {}, 'zaman', 15); } } catch {}
   d.innerHTML = `<div class="dlg"><h3>Ayarlar</h3>
     <h4>Hesabım</h4><div class="pf-sat"><span>${esc(S.ad || '–')}</span><span class="pf-et mor">${ROL[S.rol] || 'Yetki Yok'}</span></div>
     ${yon() ? `<h4>Portföy'ü Görebilenler</h4><div>${kisiler.map((k) => `<div class="pf-sat"><span>${esc(k.ad)}${k.aktif ? '' : ' · Pasif'}</span><span class="pf-et">${ROL[k.rol]}</span></div>`).join('')}</div>
       <span style="color:var(--muted);font-size:13px">Yeni kişi eklemek için önce panelde hesabı açılır, sonra rolü burada tanımlanır.</span>` : ''}
+    ${yon() ? `<h4>Santral Adresine Son Bakanlar</h4><div>${bakis.map((b) => `<div class="pf-sat"><span>${esc(S.musteri.find((m) => m.id === b.musteri_id)?.ad || '–')} · ${esc(kisiler.find((k) => k.user_id === b.user_id)?.ad || ROL[b.rol] || '')}</span><span style="color:var(--muted);white-space:nowrap">${new Date(b.zaman).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' })}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Henüz kimse bakmadı.</span>'}</div>` : ''}
     <h4>Görünüm</h4><span style="color:var(--muted);font-size:13px">Gece / gündüz ve tutarları gizleme seçimi Tahsilat ekranıyla ortaktır.</span>
     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">${yon() ? '<button class="pf-btn" data-v="aktar" id="ayAktar">İçe Aktar</button>' : ''}<button class="pf-btn" id="ayCikis">Çıkış Yap</button><button class="pf-btn ana primary" id="kKapat">Kapat</button></div></div>`;
   $('#kKapat').onclick = () => d.close(); $('#ayCikis').onclick = () => $('#cikis').click();
