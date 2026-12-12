@@ -1057,7 +1057,7 @@ const HZ = [['santral','Santral','San'],['ses','Ses Paketi','Ses'],['vpn','VPN',
 const DR = { var: 'Var', yok: 'Yok', baska: 'Başka Sağlayıcı', dusunuyor: 'Düşünüyor', bilinmiyor: 'Bilinmiyor' };
 const SK = { eksper: 'Eksper', sigorta: 'Sigorta', diger: 'Diğer Sektör', ai: 'AI' };
 const KN = { depo: 'Depoda', musteri: 'Müşteride', yolda: 'Yolda', servis: 'Serviste', hurda: 'Hurda' };
-const OPR = ['NAC Telekom', 'Can Telekom', 'Soft Telekom', 'Türk Telekom', 'TürkNet', 'Diğer'];
+const OPR = ['NAC Telekom', 'Can Telekom', 'NAC + Can', 'Soft Telekom', 'Türk Telekom', 'TürkNet', 'Yalnız VPN (Hat Yok)', 'Diğer'];
 const bas = (ad) => String(ad || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toLocaleUpperCase('tr');
 const telYaz = (n) => { const d = String(n || ''); return d.length === 12 ? `0${d.slice(2, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)} ${d.slice(10)}` : '+' + d; };
 const IK = { cep: '<path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2"/>', sabit: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>', whatsapp: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/>', eposta: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>' };
@@ -1133,7 +1133,6 @@ function ozet() {
   const a = aktif(), say = (f) => a.filter(f).length, yuzde = (n, t) => t ? Math.round(n / t * 100) : 0;
   const k = (l, b, e, d, ilk) => `<div class="k" ${d ? `data-git='${esc(JSON.stringify(d))}' role="button" tabindex="0" title="Firmaları Gör"` : ''}><span>${l}</span><b>${b}</b><em>${e || ''}</em></div>`;
   const gelir = a.reduce((x, m) => x + aylik(m.id), 0), sek = Object.entries(SK).map(([s, l], i) => [s, l, say((m) => m.sektor === s), i]);
-  const iller = Object.entries(a.reduce((o, m) => (o[m.il || 'İl Yok'] = (o[m.il || 'İl Yok'] || 0) + 1, o), {})).sort((x, y) => y[1] - x[1]).slice(0, 6);
   const son = donemler()[0], asan = son ? kullanimlar(son).filter((x) => x.oran > 1).length : null;
   const ek = aktif().flatMap((m) => eksikler(m)), enEk = Object.entries(ek.reduce((o, x) => (o[x] = (o[x] || 0) + 1, o), {})).sort((x, y) => y[1] - x[1]).slice(0, 5);
   const zarar = a.filter((m) => maliyetli(m.id) && aylik(m.id) < maliyet(m.id)).length;
@@ -1141,8 +1140,7 @@ function ozet() {
     <div class="hero"><div class="top"><b>${a.length}</b><span>Aktif Müşteri · ${S.musteri.length - a.length} Pasif${para() ? ` · Aylık ${tl(gelir)}` : ''}</span></div>
       <div class="pf-yig">${sek.map(([, l, n, i]) => `<i class="pf-s${i}" style="width:${yuzde(n, a.length)}%" title="${l}: ${n}"></i>`).join('')}</div>
       <div class="leg">${sek.map(([s, l, n, i]) => `<div data-git='${esc(JSON.stringify({ v: 'musteri', sek: s, hz: '' }))}' role="button" tabindex="0" style="cursor:pointer"><i class="pf-s${i}"></i><span>${l}</span><b>${n}</b><em>%${yuzde(n, a.length)}</em></div>`).join('')}</div></div>
-    <div class="pf-kart"><b>En Çok Müşteri Olan İller</b>${iller.map(([il, n]) => `<div class="pf-il"><span>${esc(il)}</span><i style="width:${yuzde(n, iller[0][1])}%"></i><b>${n}</b></div>`).join('')}
-      <b style="margin-top:6px">Operatör</b>${Object.entries(a.reduce((o, m) => (o[m.operator || 'Yazılmadı'] = (o[m.operator || 'Yazılmadı'] || 0) + 1, o), {})).sort((x, y) => y[1] - x[1]).map(([o, n], i, r) => `<div class="pf-il"><span>${esc(o)}</span><i style="width:${yuzde(n, r[0][1])}%;background:var(--send)"></i><b>${n}</b></div>`).join('')}</div>
+    <div class="pf-kart"><b>Operatör</b>${Object.entries(a.reduce((o, m) => (o[m.operator || 'Yazılmadı'] = (o[m.operator || 'Yazılmadı'] || 0) + 1, o), {})).sort((x, y) => y[1] - x[1]).map(([o, n], i, r) => `<div class="pf-il"><span>${esc(o)}</span><i style="width:${yuzde(n, r[0][1])}%;background:var(--send)"></i><b>${n}</b></div>`).join('')}</div>
   </div>
 
   <div class="pf-bolum"><h2 class="bolum">Bekleyen İşler<small>Sıralı adımlı iş kartları</small></h2>
