@@ -1003,6 +1003,12 @@ dialog.pf-genis{width:min(860px,calc(100vw - 24px))}
     <div class="sb-grp" aria-hidden="true">Veri</div>
     <button class="nv" data-v="eksik"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>Eksik Bilgi</span><em id="nvE"></em></button>
     <button class="nv" data-v="aktar" id="nvAktar" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>İçe Aktar</span></button>
+  <div class="sb-grp" id="sbSatis" aria-hidden="true">Satış</div>
+    <button class="nv" data-v="satis-ozet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Satış Özeti</span></button>
+    <button class="nv" data-v="satis-aday"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg><span>Adaylar</span></button>
+    <button class="nv" data-v="satis-teklif"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Teklifler</span></button>
+    <button class="nv" data-v="satis-sevkiyat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>Sevkiyat</span></button>
+    <button class="nv" data-v="satis-urun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-8 8-9-9V4h7z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Ürünler ve Fiyatlar</span></button>
   </nav>
   <div class="sb-act">
     <a class="nv" href="./" style="text-decoration:none" title="Tahsilat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4z"/><path d="M4 8l2-4h12l2 4"/><circle cx="12" cy="13.5" r="2"/></svg><span>Tahsilat</span></a>
@@ -1730,5 +1736,502 @@ async function basla() {
   try { await yukle(); ciz(); } catch (e) { $('#v').innerHTML = `<div class="note">Veri okunamadı: ${esc(e?.message || '')}</div>`; }
 }
 basla();
+
+</script>
+
+<script>
+// Satış price arithmetic. Pure functions, no dependencies: used by the page (window.SatisHesap) and by node --test.
+// kdv: 'haric' = price before VAT, 'dahil' = VAT included, 'vergi_dahil' = all taxes included (shown as is, not split).
+const SatisHesap = (() => {
+  const KDV = 0.2;
+  const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+
+  const kalem = ({ fiyat, kdv, periyot, adet = 1, indirim = 0, para = 'TRY', kur, otomatikOdeme = false }) => {
+    let f = Number(fiyat);
+    if (para === 'USD') { if (!(kur > 0)) throw new Error('Kur Girilmedi'); f *= kur; }
+    f *= 1 - (Number(indirim) || 0) / 100;
+    if (otomatikOdeme && periyot === 'aylik') f *= 0.9;
+    let birimHaric, birimDahil;
+    if (kdv === 'haric') { birimHaric = r2(f); birimDahil = r2(birimHaric * (1 + KDV)); }
+    else if (kdv === 'dahil') { birimDahil = r2(f); birimHaric = r2(birimDahil / (1 + KDV)); }
+    else { birimDahil = birimHaric = r2(f); }
+    return { birimHaric, birimDahil, toplamHaric: r2(birimHaric * adet), toplamDahil: r2(birimDahil * adet) };
+  };
+
+  const teklif = (kalemler, { otomatikOdeme = false, kur } = {}) => {
+    const t = { aylik: { haric: 0, dahil: 0 }, yillik: { haric: 0, dahil: 0 }, tek: { haric: 0, dahil: 0 } };
+    for (const k of kalemler) {
+      const s = kalem({ ...k, otomatikOdeme, kur: k.kur ?? kur });
+      const b = t[k.periyot];
+      b.haric = r2(b.haric + s.toplamHaric); b.dahil = r2(b.dahil + s.toplamDahil);
+    }
+    t.kdv = r2(['aylik', 'yillik', 'tek'].reduce((a, p) => a + t[p].dahil - t[p].haric, 0));
+    return t;
+  };
+
+  // Firm-name and phone keys for the "is this firm already here?" check.
+  const EK = new Set(['ltd', 'şti', 'sti', 'limited', 'şirketi', 'sirketi', 'a', 'ş', 'aş', 'as', 'tic', 'san', 've']);
+  const adNormal = (s) => String(s ?? '').toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/[^\p{L}\p{N}]+/gu, ' ').split(' ').filter((w) => w && !EK.has(w)).join(' ');
+  const tel10 = (s) => String(s ?? '').replace(/\D/g, '').slice(-10);
+
+  return { kalem, teklif, adNormal, tel10 };
+})();
+if (typeof module !== 'undefined') module.exports = SatisHesap;
+else window.SatisHesap = SatisHesap;
+
+// Quote as a printable A4 page in the brand colours. Opened in a new window; the browser's print dialog saves it as PDF.
+// Prices always print (the PDF is for the customer), even when amounts are hidden on screen.
+window.TeklifPdf = (() => {
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const tl = (n) => Number(n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
+  const tarih = (d) => new Date(d).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const PER = { aylik: 'Aylık', yillik: 'Yıllık', tek: 'Tek Seferlik' };
+  const ADIM = ['Teklif Onayı', 'Numara Taşıma Başvurusu', 'Cihaz Gönderimi', 'Santral Kurulumu', 'Eğitim ve Teslim'];
+
+  // t: quote row · satirlar: [{ad, kategori, periyot, adet, kdv, para, fiyat, indirim, hesap:{birimHaric,birimDahil,toplamHaric,toplamDahil}}]
+  // toplam: SatisHesap.teklif result · firma: {ad, yetkili, ihtiyac} · logo: image src or ''
+  const html = ({ t, satirlar, toplam, firma, logo, kategoriAdi }) => {
+    const gruplar = [...new Set(satirlar.map((s) => s.kategori))];
+    const ozetSatir = (l, b) => b.dahil ? `<tr><td>${l}</td><td class="n">${tl(b.haric)}</td><td class="n"><b>${tl(b.dahil)}</b></td></tr>` : '';
+    const usd = satirlar.some((s) => s.para === 'USD');
+    return `<!doctype html><html lang="tr"><meta charset="utf-8"><title>${esc(t.no)} · ${esc(firma.ad)}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'Google Sans',Arial,sans-serif;color:#101A33;background:#F8F7F4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sayfa{width:210mm;min-height:297mm;padding:18mm 16mm;margin:0 auto;background:#F8F7F4;page-break-after:always;position:relative}
+.serit{height:6px;background:linear-gradient(90deg,#5470FE,#FF66C4);border-radius:3px}
+.kapak{background:#101A33;color:#FAEAEA;display:flex;flex-direction:column;justify-content:space-between}
+.kapak h1{font-size:34px;margin:0 0 8px}.kapak .alt{color:#c9cbe0}.kapak img{height:44px;width:auto}
+h2{font-size:18px;margin:22px 0 10px;color:#183880}p{line-height:1.55;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;page-break-inside:auto}tr{page-break-inside:avoid}
+th{background:#D0B0F0;color:#101A33;text-align:left;padding:7px 8px;font-weight:700}td{padding:7px 8px;border-bottom:1px solid #e4e1ea}.n{text-align:right;white-space:nowrap}
+.kutu{background:#fff;border-radius:10px;padding:12px 14px;margin:8px 0}.adimlar{display:flex;gap:8px;flex-wrap:wrap}.adimlar div{flex:1 1 30%;background:#fff;border-left:4px solid #60C8A8;border-radius:8px;padding:8px 10px;font-size:13px}
+.not{font-size:11px;color:#5b5f73}.yazdir{position:fixed;top:12px;right:12px;padding:10px 16px;border:0;border-radius:8px;background:#5470FE;color:#fff;font:600 14px 'Google Sans',Arial;cursor:pointer}
+@media print{.yazdir{display:none}body{background:#F8F7F4}}
+</style>
+<button class="yazdir" onclick="print()">Yazdır / PDF Olarak Kaydet</button>
+<section class="sayfa kapak"><div>${logo ? `<img src="${esc(logo)}" alt="Dijital Santral">` : '<b style="font-size:22px">Dijital Santral</b>'}</div>
+  <div><div class="serit" style="width:120px;margin-bottom:18px"></div><h1>${esc(firma.ad)}</h1><div style="font-size:20px">İletişim Çözümü Teklifi</div></div>
+  <div class="alt">Teklif No: ${esc(t.no)}${t.surum > 1 ? ` (Sürüm ${t.surum})` : ''} · Tarih: ${tarih(t.olusturma || Date.now())}${t.gecerlilik ? ` · Geçerlilik: ${tarih(t.gecerlilik)}` : ''}</div></section>
+<section class="sayfa"><div class="serit"></div>
+  <h2>Kısa Özet</h2><p>${firma.yetkili ? `Sayın ${esc(firma.yetkili)},` : 'Merhaba,'}</p>
+  <p>Görüşmemiz için teşekkür ederiz. ${firma.ihtiyac ? `İhtiyacınıza (${esc(firma.ihtiyac)}) göre` : 'İhtiyacınıza göre'} hazırladığımız teklif aşağıdadır. Kurulumu biz yapıyoruz; sizin teknik bir şey yapmanıza gerek yok.</p>
+  ${t.otomatik_odeme ? '<p>Otomatik ödeme talimatı verdiğiniz için aylık hizmetlerde <b>%10 indirim</b> uygulanmıştır.</p>' : ''}
+  <h2>Çözüm</h2><div class="kutu">${gruplar.map((g) => `<p><b>${esc(kategoriAdi[g] || g)}:</b> ${satirlar.filter((s) => s.kategori === g).map((s) => `${esc(s.ad)}${s.adet > 1 ? ` × ${s.adet}` : ''}`).join(', ')}</p>`).join('')}</div>
+  <h2>Fiyat Tablosu</h2><table><thead><tr><th>Kalem</th><th>Ödeme</th><th class="n">Adet</th><th class="n">Birim (KDV Hariç)</th><th class="n">Toplam (KDV Hariç)</th><th class="n">Toplam (KDV Dahil)</th></tr></thead>
+  <tbody>${satirlar.map((s) => `<tr><td>${esc(s.ad)}${s.indirim ? ` <span class="not">(%${s.indirim} indirim)</span>` : ''}</td><td>${PER[s.periyot]}</td><td class="n">${s.adet}</td><td class="n">${tl(s.hesap.birimHaric)}</td><td class="n">${tl(s.hesap.toplamHaric)}</td><td class="n">${tl(s.hesap.toplamDahil)}</td></tr>`).join('')}</tbody></table>
+  <h2>Maliyet Özeti</h2><table><thead><tr><th>Ödeme</th><th class="n">KDV Hariç</th><th class="n">KDV Dahil</th></tr></thead><tbody>
+  ${ozetSatir('Aylık', toplam.aylik)}${ozetSatir('Yıllık', toplam.yillik)}${ozetSatir('Tek Seferlik', toplam.tek)}</tbody></table>
+  ${usd ? `<p class="not">Dolar ile fiyatlanan kalemler teklif günündeki 1 USD = ${Number(t.kur).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 4 })} TL kuruyla çevrilmiştir.</p>` : ''}
+  <p class="not">Tüm vergiler dahil yazılan kalemlerde ayrıca KDV eklenmez.</p>
+  <h2>Kurulum Süreci</h2><div class="adimlar">${ADIM.map((a, i) => `<div><b>${i + 1}.</b> ${a}</div>`).join('')}</div>
+  <h2>Destek</h2><div class="kutu"><p><b>Hafta içi 09:00–18:00, 2 saat içinde dönüş.</b></p><p>Tek muhatap: Dijital Santral.</p></div>
+</section></html>`;
+  };
+
+  const ac = (veri) => { const w = window.open('', '_blank'); if (!w) throw new Error('Tarayıcı yeni pencereyi engelledi; açılır pencerelere izin verin.'); w.document.open(); w.document.write(html(veri)); w.document.close(); return w; };
+  return { html, ac };
+})();
+
+// Satış screens inside the Portföy page. Registers views through Portföy's hook and reads / writes only satis_* tables
+// through Portfoy.api; Portföy's own data (firms, devices) is read from Portfoy.S. Wrapped so no name clashes with portfoy.js.
+(() => {
+  const P = window.Portfoy;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const gizli = () => document.documentElement.hasAttribute('data-gizli');
+  const tl = (n, kesir = 2) => n == null || n === '' ? '–' : gizli() ? '••••••' : Number(n).toLocaleString('tr-TR', { minimumFractionDigits: kesir, maximumFractionDigits: kesir }) + ' ₺';
+  const para = (n, p) => n == null ? '–' : gizli() ? '••••••' : Number(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (p === 'USD' ? ' $' : ' ₺');
+  const tr = (s) => String(s ?? '').toLocaleLowerCase('tr');
+  const rol = () => P.S.rol, yon = () => rol() === 'yonetici', parali = () => ['yonetici', 'muhasebe'].includes(rol());
+  const TABLO = ['satis_urun', 'satis_urun_fiyat', 'satis_aday', 'satis_teklif', 'satis_teklif_kalem', 'satis_teklif_tutar', 'satis_sevkiyat', 'satis_sevkiyat_cihaz', 'satis_sevkiyat_tutar'];
+  const KAT = { santral: 'Santral', ses: 'Ses Paketi', vpn: 'VPN', internet: 'İnternet', metro: 'Metro Ethernet', ngn: '444 (NGN)', cagri_merkezi: 'Çağrı Merkezi', cihaz: 'Cihaz', kurulum: 'Kurulum', entegrasyon: 'Entegrasyon', diger: 'Diğer' };
+  const PER = { aylik: 'Aylık', yillik: 'Yıllık', tek: 'Tek Seferlik' };
+  const KDV = { haric: 'KDV Hariç', dahil: 'KDV Dahil', vergi_dahil: 'Tüm Vergiler Dahil' };
+
+  const D = Object.fromEntries(TABLO.map((t) => [t, []]));
+  let yuklu = false, yukleniyor = null;
+  const yukle = () => (yukleniyor ||= Promise.all(TABLO.map((t) => P.api.hepsi(t))).then((r) => { TABLO.forEach((t, i) => { D[t] = r[i]; }); yuklu = true; }).finally(() => { yukleniyor = null; }));
+  const tazele = async () => { await yukle(); P.ciz(); };
+  const fiyat = (urunId) => D.satis_urun_fiyat.find((f) => f.urun_id === urunId);
+  const bekle = (fn) => () => { if (!yuklu) { yukle().then(() => P.ciz()).catch(hata); return '<div class="pf-kart">Yükleniyor…</div>'; } return fn(); };
+  const uyar = (t, iyi) => { const n = $('#note'); n.textContent = t; n.hidden = !t; n.style.background = iyi ? 'var(--send-soft)' : ''; n.style.color = iyi ? 'var(--send)' : ''; if (t) setTimeout(() => { if (n.textContent === t) n.hidden = true; }, 6000); };
+  const hataMetni = (e) => e?.code === '42501' && !/[ğüşıöç]/i.test(e?.message || '') ? 'Bu işlem için yetkiniz yok.' : (e?.message || 'Kaydedilemedi.');
+  const hata = (e) => uyar(hataMetni(e));
+  const pencere = (html, kur) => { const d = $('#dlg'); d.onclick = d.oninput = d.onchange = null; d.innerHTML = html; kur(d); const k = $('#kKapat', d); if (k) k.onclick = () => d.close(); if (!d.open) d.showModal(); return d; };
+  const kaydet = (form, is) => async (ev) => { ev.preventDefault(); const n = $('#kHata');
+    try { await is(Object.fromEntries(new FormData(ev.target))); await tazele(); $('#dlg').close(); } catch (e) { n.textContent = hataMetni(e); n.hidden = false; } };
+  const alt = '<div class="note" id="kHata" hidden></div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="pf-btn" id="kKapat">Kapat</button><button class="pf-btn ana primary">Kaydet</button></div>';
+  const sayi = (v) => v === '' || v == null ? null : Number(String(v).replace(',', '.'));
+
+  // Menu: vpn sees no Satış, teknik only Sevkiyat, muhasebe reads everything.
+  const menuGoster = () => { const r = rol();
+    document.querySelectorAll('[data-v^="satis-"]').forEach((b) => { b.hidden = r === 'vpn' || !r || (r === 'teknik' && b.dataset.v !== 'satis-sevkiyat'); });
+    const g = document.getElementById('sbSatis'); if (g) g.hidden = r === 'vpn' || !r; };
+  // Portföy redraws #v on every change (and may already have drawn before this file ran), so follow that.
+  new MutationObserver(menuGoster).observe(document.getElementById('v'), { childList: true }); menuGoster();
+
+  // ---- Ürünler ve Fiyatlar ----
+  function urunler() {
+    const q = tr(P.S.q).trim(), r = D.satis_urun.filter((u) => !q || tr(u.ad).includes(q) || tr(KAT[u.kategori]).includes(q));
+    const bekleyen = D.satis_urun.filter((u) => u.aktif && fiyat(u.id)?.fiyat == null).length;
+    const gruplar = Object.keys(KAT).map((k) => [k, r.filter((u) => u.kategori === k).sort((a, b) => (a.sira ?? 999) - (b.sira ?? 999) || a.ad.localeCompare(b.ad, 'tr'))]).filter(([, x]) => x.length);
+    return `<div class="bar"><input type="search" id="q" placeholder="Ürün ya da Kategori Ara" value="${esc(P.S.q)}">
+      ${yon() ? '<button class="pf-btn ana primary" data-surun="">Ürün Ekle</button>' : ''}</div>
+      ${parali() && bekleyen ? `<div class="pf-leg"><span class="pf-eks"><b>${bekleyen}</b> üründe fiyat bekleniyor; bu ürünler teklife eklenemez.</span></div>` : ''}
+      ${gruplar.map(([k, x]) => `<div class="pf-bolum"><h2 class="bolum">${KAT[k]}<small>${x.length} ürün</small></h2><div class="pf-tw"><table class="tbl"><thead><tr><th>Ürün</th><th>Birim</th><th>Ödeme</th><th>Vergi</th>${parali() ? '<th class="n">Satış Fiyatı</th><th class="n">Alış Maliyeti</th>' : ''}<th>Durum</th></tr></thead>
+        <tbody>${x.map((u) => { const f = fiyat(u.id); return `<tr ${yon() ? `data-surun="${u.id}" style="cursor:pointer"` : ''}><td style="white-space:normal">${esc(u.ad)}</td><td>${esc(u.birim || '')}</td><td>${PER[u.periyot]}</td><td>${KDV[u.kdv]}</td>
+          ${parali() ? `<td class="n">${f?.fiyat == null ? '<span class="pf-et">Fiyat Bekliyor</span>' : para(f.fiyat, u.para)}</td><td class="n">${f?.maliyet == null ? '–' : para(f.maliyet, u.para)}</td>` : ''}<td>${u.aktif ? 'Satışta' : '<span class="pf-et">Satışta Değil</span>'}</td></tr>`; }).join('')}</tbody></table></div></div>`).join('')
+      || '<div class="pf-kart">Henüz ürün yok. Fiyat listesi yüklenince burada görünür.</div>'}`;
+  }
+  function urunKart(id) {
+    const u = D.satis_urun.find((x) => x.id === id), f = u ? fiyat(id) : null;
+    const sec = (ad, o, v) => `<select name="${ad}">${Object.entries(o).map(([k, l]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+    pencere(`<form class="dlg" id="fUrun"><h3>${u ? 'Ürünü Düzenle' : 'Ürün Ekle'}</h3>
+      <label>Ürün Adı<input name="ad" required value="${esc(u?.ad || '')}"></label>
+      <div class="pf-g3"><label>Kategori${sec('kategori', KAT, u?.kategori || 'santral')}</label><label>Birim<input name="birim" value="${esc(u?.birim || '')}" placeholder="5 dahili, 1 adet…"></label><label>Ödeme${sec('periyot', PER, u?.periyot || 'aylik')}</label></div>
+      <div class="pf-g3"><label>Vergi${sec('kdv', KDV, u?.kdv || 'dahil')}</label><label>Para Birimi${sec('para', { TRY: 'TL', USD: 'Dolar' }, u?.para || 'TRY')}</label><label>Durum${sec('aktif', { 1: 'Satışta', 0: 'Satışta Değil' }, u ? (u.aktif ? '1' : '0') : '1')}</label></div>
+      <div class="pf-g2"><label>Satış Fiyatı (Boşsa Fiyat Bekliyor)<input name="fiyat" inputmode="decimal" value="${f?.fiyat ?? ''}"></label><label>Alış Maliyeti<input name="maliyet" inputmode="decimal" value="${f?.maliyet ?? ''}"></label></div>
+      ${alt}</form>`, () => {
+      $('#fUrun').onsubmit = kaydet('fUrun', async (v) => {
+        const row = { ad: v.ad.trim(), kategori: v.kategori, birim: v.birim.trim() || null, periyot: v.periyot, kdv: v.kdv, para: v.para, aktif: v.aktif === '1' };
+        const fy = sayi(v.fiyat), ml = sayi(v.maliyet);
+        if ((fy != null && !(fy >= 0)) || (ml != null && !(ml >= 0))) throw new Error('Fiyat ve maliyet sıfır ya da daha büyük bir sayı olmalı.');
+        const uid = u ? (await P.api.degistir('satis_urun', { id }, row), id) : (await P.api.ekle('satis_urun', row)).id;
+        await P.api.yaz('satis_urun_fiyat', { urun_id: uid, fiyat: fy, maliyet: ml }, 'urun_id');
+        uyar('Ürün kaydedildi.', true);
+      });
+    });
+  }
+
+  // ---- Adaylar ----
+  const ASAMA = { yeni: 'Yeni', gorusuldu: 'Görüşüldü', teklif: 'Teklif Verildi', kazanildi: 'Kazanıldı', kaybedildi: 'Kaybedildi' };
+  const KAYNAK = { telefon: 'Telefon', tavsiye: 'Tavsiye', web: 'Web Sitesi', whatsapp: 'WhatsApp', eposta: 'E-posta', saha: 'Saha', diger: 'Diğer' };
+  const KAYIP = { fiyat: 'Fiyat', rakip: 'Rakip', vazgecti: 'Vazgeçti', ulasilamadi: 'Ulaşılamadı', diger: 'Diğer' };
+  const SEKTOR = { eksper: 'Eksper', sigorta: 'Sigorta', diger: 'Diğer Sektör', ai: 'AI' };
+  const bugun = () => new Date().toISOString().slice(0, 10);
+  const tarih = (d) => d ? new Date(d).toLocaleDateString('tr-TR') : '';
+  const acik = (a) => !['kazanildi', 'kaybedildi'].includes(a.asama);
+  const aranacak = (a) => acik(a) && a.sonraki_tarih && a.sonraki_tarih <= bugun();
+  const buAy = (d) => d && String(d).slice(0, 7) === bugun().slice(0, 7);
+  const git = (o) => `data-git='${esc(JSON.stringify(o))}' role="button" tabindex="0" style="cursor:pointer"`;
+  const sec = (ad, o, v, bos) => `<select name="${ad}">${bos != null ? `<option value="">${bos}</option>` : ''}${Object.entries(o).map(([k, l]) => `<option value="${k}" ${v === k ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+
+  // Is this firm already a customer or a lead? Name without company suffixes, last 10 phone digits, tax no.
+  const mukerrer = ({ ad, telefon, vergiNo }, haric) => {
+    const H = window.SatisHesap, n = H.adNormal(ad), t = H.tel10(telefon), out = [];
+    for (const m of P.S.musteri) if ((n && H.adNormal(m.ad) === n) || (vergiNo && m.vergi_no === vergiNo) || (t.length === 10 && P.S.iletisim.some((i) => i.musteri_id === m.id && H.tel10(i.deger) === t))) out.push({ kaynak: 'musteri', id: m.id, ad: m.ad });
+    for (const a of D.satis_aday) if (a.id !== haric && ((n && H.adNormal(a.ad) === n) || (t.length === 10 && H.tel10(a.telefon) === t))) out.push({ kaynak: 'aday', id: a.id, ad: a.ad });
+    return out;
+  };
+
+  // Quote totals from its lines and their (role-visible) prices.
+  const teklifKalem = (t) => D.satis_teklif_kalem.filter((k) => k.teklif_id === t.id).sort((a, b) => (a.sira ?? 0) - (b.sira ?? 0));
+  const teklifToplam = (t) => { const ks = teklifKalem(t).map((k) => { const f = D.satis_teklif_tutar.find((x) => x.kalem_id === k.id); return f && { ...k, fiyat: f.birim_fiyat, indirim: f.indirim }; });
+    if (ks.some((k) => !k)) return null; try { return window.SatisHesap.teklif(ks, { otomatikOdeme: t.otomatik_odeme, kur: t.kur }); } catch { return null; } };
+  const teklifAdi = (t) => t.musteri_id ? (P.S.musteri.find((m) => m.id === t.musteri_id)?.ad || 'Müşteri') : (D.satis_aday.find((a) => a.id === t.aday_id)?.ad || 'Aday');
+  const gunOnce = (d) => Math.floor((Date.now() - new Date(d)) / 864e5);
+
+  function adaylar() {
+    const f = P.S.s_af || 'acik', q = tr(P.S.q).trim();
+    const SZ = { acik: ['Açık', acik], bugun: ['Bugün Aranacak', aranacak], kazanildi: ['Kazanılan', (a) => a.asama === 'kazanildi'], kaybedildi: ['Kaybedilen', (a) => a.asama === 'kaybedildi'], hepsi: ['Hepsi', () => true] };
+    const r = D.satis_aday.filter(SZ[f]?.[1] || acik).filter((a) => !q || [a.ad, a.yetkili, a.il, a.telefon].some((x) => tr(x).includes(q)))
+      .sort((a, b) => String(a.sonraki_tarih || '9999').localeCompare(String(b.sonraki_tarih || '9999')) || a.ad.localeCompare(b.ad, 'tr'));
+    return `<div class="bar"><input type="search" id="q" placeholder="Firma, Yetkili, İl ya da Telefon Ara" value="${esc(P.S.q)}">
+      ${Object.entries(SZ).map(([k, [l, fn]]) => `<button class="pf-btn chip ${f === k ? 'ana' : ''}" ${git({ v: 'satis-aday', s_af: k })}>${l} · ${D.satis_aday.filter(fn).length}</button>`).join('')}
+      ${yon() ? '<button class="pf-btn ana primary" data-saday="">Aday Ekle</button>' : ''}</div>
+      <div class="pf-tw"><table class="tbl"><thead><tr><th>Firma</th><th>Yetkili</th><th>İl</th><th>Kaynak</th><th>Aşama</th><th>Sonraki Adım</th><th>Tarih</th></tr></thead>
+      <tbody>${r.map((a) => `<tr data-saday="${a.id}" style="cursor:pointer"><td style="white-space:normal"><b>${esc(a.ad)}</b></td><td>${esc(a.yetkili || '')}</td><td>${esc(a.il || '')}</td><td>${KAYNAK[a.kaynak] || ''}</td>
+        <td><span class="pf-et ${a.asama === 'kazanildi' ? 'mor' : ''}">${ASAMA[a.asama]}${a.asama === 'kaybedildi' && a.kayip_nedeni ? ' · ' + KAYIP[a.kayip_nedeni] : ''}</span></td><td style="white-space:normal">${esc(a.sonraki_adim || '')}</td>
+        <td ${aranacak(a) ? 'class="pf-eks"' : ''}>${tarih(a.sonraki_tarih)}${aranacak(a) ? ' · Bugün' : ''}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">Bu süzgeçte aday yok.</td></tr>'}</tbody></table></div>`;
+  }
+  function adayKart(id) {
+    const a = D.satis_aday.find((x) => x.id === id), yaz = yon();
+    const ts = a ? D.satis_teklif.filter((t) => t.aday_id === a.id) : [];
+    let onay = false;
+    pencere(`<form class="dlg" id="fAday"><h3>${a ? esc(a.ad) : 'Aday Ekle'}</h3><fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px" ${yaz ? '' : 'disabled'}>
+      <div class="pf-g2"><label>Firma Adı<input name="ad" required value="${esc(a?.ad || '')}"></label><label>Yetkili<input name="yetkili" value="${esc(a?.yetkili || '')}"></label></div>
+      <div class="pf-g3"><label>Telefon<input name="telefon" inputmode="tel" value="${esc(a?.telefon || '')}"></label><label>E-posta<input name="eposta" type="email" value="${esc(a?.eposta || '')}"></label><label>İl<input name="il" value="${esc(a?.il || '')}"></label></div>
+      <div class="pf-g3"><label>Sektör${sec('sektor', SEKTOR, a?.sektor || 'eksper')}</label><label>Dahili Sayısı<input name="dahili" type="number" min="0" value="${a?.dahili ?? ''}"></label><label>Kaynak${sec('kaynak', KAYNAK, a?.kaynak || 'telefon')}</label></div>
+      <div class="pf-g2"><label>Kim Getirdi<input name="getiren" value="${esc(a?.getiren || '')}"></label><label>Aşama${sec('asama', ASAMA, a?.asama || 'yeni')}</label></div>
+      <label id="lKayip" ${a?.asama === 'kaybedildi' ? '' : 'hidden'}>Kaybedilme Nedeni${sec('kayip_nedeni', KAYIP, a?.kayip_nedeni || '', 'Seçin')}</label>
+      <label>İhtiyaç Notu<input name="ihtiyac" value="${esc(a?.ihtiyac || '')}" placeholder="Kaç dahili, ne istiyor, nerede kullanacak"></label>
+      <div class="pf-g2"><label>Sonraki Adım<input name="sonraki_adim" value="${esc(a?.sonraki_adim || '')}" placeholder="Ara, teklif gönder, ziyaret et…"></label><label>Sonraki Adım Tarihi<input name="sonraki_tarih" type="date" value="${esc(a?.sonraki_tarih || '')}"></label></div></fieldset>
+      ${ts.length ? `<h4>Teklifler</h4><div>${ts.map((t) => `<div class="pf-sat"><span>${esc(t.no)} · ${TDUR[durumu(t)]}</span><span>${parali() ? tl(teklifToplam(t)?.aylik.dahil) + ' / ay' : ''}</span></div>`).join('')}</div>` : ''}
+      <div class="note" id="kHata" hidden></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="pf-btn" id="kKapat">Kapat</button>
+        ${a && yaz && acik(a) ? `<button type="button" class="pf-btn" data-steklifyeni='${esc(JSON.stringify({ aday_id: a.id }))}'>Teklif Hazırla</button>` : ''}
+        ${yaz ? '<button class="pf-btn ana primary" id="kKaydet">Kaydet</button>' : ''}</div></form>`, (d) => {
+      $('[name=asama]', d).onchange = (e) => { $('#lKayip', d).hidden = e.target.value !== 'kaybedildi'; };
+      $('#fAday').onsubmit = async (ev) => { ev.preventDefault(); const n = $('#kHata'), v = Object.fromEntries(new FormData(ev.target));
+        try {
+          if (v.asama === 'kaybedildi' && !v.kayip_nedeni) throw new Error('Kaybedilme nedenini seçin.');
+          const benzer = mukerrer({ ad: v.ad, telefon: v.telefon }, a?.id);
+          if (!a && benzer.length && !onay) { onay = true; $('#kKaydet').textContent = 'Yine de Ekle';
+            n.innerHTML = 'Bu firma zaten var mı? ' + benzer.map((b) => `<b>${esc(b.ad)}</b> (${b.kaynak === 'musteri' ? 'Müşteri' : 'Aday'})`).join(', '); n.hidden = false; return; }
+          const bos = (x) => (x ?? '').trim() || null;
+          const row = { ad: v.ad.trim(), yetkili: bos(v.yetkili), telefon: bos(v.telefon), eposta: bos(v.eposta), il: bos(v.il), sektor: v.sektor, dahili: v.dahili === '' ? null : Number(v.dahili), kaynak: v.kaynak, getiren: bos(v.getiren),
+            asama: v.asama, kayip_nedeni: v.asama === 'kaybedildi' ? v.kayip_nedeni : null, ihtiyac: bos(v.ihtiyac), sonraki_adim: bos(v.sonraki_adim), sonraki_tarih: v.sonraki_tarih || null };
+          if (a) await P.api.degistir('satis_aday', { id }, row); else await P.api.ekle('satis_aday', row);
+          await tazele(); $('#dlg').close(); uyar('Aday kaydedildi.', true);
+        } catch (e) { n.textContent = hataMetni(e); n.hidden = false; } };
+    });
+  }
+
+  // ---- Satış Özeti ----
+  const TDUR = { taslak: 'Taslak', gonderildi: 'Gönderildi', onaylandi: 'Onaylandı', reddedildi: 'Reddedildi', suresi_doldu: 'Süresi Doldu' };
+  const durumu = (t) => t.durum === 'gonderildi' && t.gecerlilik && t.gecerlilik < bugun() ? 'suresi_doldu' : t.durum;
+  function ozet() {
+    const k = (l, b, e, d) => `<div class="k" ${d ? git(d) : ''}><span>${l}</span><b>${b}</b><em>${e || ''}</em></div>`;
+    const bekleyen = D.satis_teklif.filter((t) => durumu(t) === 'gonderildi'), eski = bekleyen.filter((t) => gunOnce(t.olusturma) > 7).length;
+    const kazan = D.satis_teklif.filter((t) => t.durum === 'onaylandi' && buAy(t.onay_zaman)), kayip = D.satis_aday.filter((a) => a.asama === 'kaybedildi' && buAy(a.guncelleme));
+    const aylik = kazan.reduce((x, t) => x + (teklifToplam(t)?.aylik.dahil || 0), 0), gond = D.satis_sevkiyat.filter((s) => s.durum === 'hazirlaniyor');
+    const kay = Object.entries(KAYNAK).map(([kk, l]) => [l, D.satis_aday.filter((a) => a.kaynak === kk && acik(a)).length]).filter(([, n]) => n);
+    return `<div class="pf-bolum"><h2 class="bolum">Bugün<small>Her sayıya tıklayınca listesi açılır</small></h2><section class="kpi pf-4">
+      ${k('Bugün Aranacaklar', D.satis_aday.filter(aranacak).length, 'sonraki adımı bugün ya da geçmiş', { v: 'satis-aday', s_af: 'bugun' })}
+      ${k('Bekleyen Teklifler', bekleyen.length, eski ? `${eski} tanesi 7 günü geçti` : 'cevap bekleniyor', { v: 'satis-teklif', s_tf: 'gonderildi' })}
+      ${k('Bu Ay Kazanılan', kazan.length, parali() ? `aylık ${tl(aylik, 0)}` : '', { v: 'satis-teklif', s_tf: 'onaylandi' })}
+      ${k('Bu Ay Kaybedilen', kayip.length, 'aday', { v: 'satis-aday', s_af: 'kaybedildi' })}
+      ${k('Gönderilecek Cihazlar', gond.length, 'sevkiyat hazırlanıyor', { v: 'satis-sevkiyat', s_sf: 'hazirlaniyor' })}
+      ${k('Açık Aday', D.satis_aday.filter(acik).length, 'takipte', { v: 'satis-aday', s_af: 'acik' })}</section></div>
+      <div class="pf-iki"><div class="pf-kart"><b>Açık Adaylar Nereden Geldi?</b>${kay.map(([l, n]) => `<div class="pf-il"><span>${l}</span><i style="width:${Math.round(n / Math.max(...kay.map((x) => x[1])) * 100)}%"></i><b>${n}</b></div>`).join('') || '<span style="color:var(--muted)">Açık aday yok.</span>'}</div>
+      <div class="pf-kart"><b>Bugün Aranacaklar</b>${D.satis_aday.filter(aranacak).slice(0, 8).map((a) => `<div class="pf-sat" data-saday="${a.id}" style="cursor:pointer"><span>${esc(a.ad)}</span><span style="color:var(--muted)">${esc(a.sonraki_adim || '')}</span></div>`).join('') || '<span style="color:var(--muted)">Bugün aranacak aday yok.</span>'}</div></div>`;
+  }
+
+  // ---- Teklifler ----
+  const SABLON = ['Yeni Müşteri Kurulumu', 'VPN Kurulumu', 'Entegrasyon'];
+  const yeniSurumVar = (t) => D.satis_teklif.some((x) => x.onceki_id === t.id);
+  const satirlar = (t) => teklifKalem(t).map((k) => { const f = D.satis_teklif_tutar.find((x) => x.kalem_id === k.id), u = D.satis_urun.find((x) => x.id === k.urun_id);
+    const r = { ...k, kategori: u?.kategori || 'diger', fiyat: f?.birim_fiyat, indirim: Number(f?.indirim || 0) };
+    try { r.hesap = f ? window.SatisHesap.kalem({ ...r, kur: t.kur, otomatikOdeme: t.otomatik_odeme }) : null; } catch { r.hesap = null; } return r; });
+  const piyasaKuru = () => { try { return JSON.parse(localStorage.getItem('kur') || 'null')?.usd || null; } catch { return null; } };
+  const gun15 = () => new Date(Date.now() + 15 * 864e5).toISOString().slice(0, 10);
+
+  function teklifler() {
+    const f = P.S.s_tf || 'acik', q = tr(P.S.q).trim(), son = D.satis_teklif.filter((t) => !yeniSurumVar(t));
+    const SZ = { acik: ['Açık', (t) => ['taslak', 'gonderildi'].includes(durumu(t))], taslak: ['Taslak', (t) => durumu(t) === 'taslak'], gonderildi: ['Gönderildi', (t) => durumu(t) === 'gonderildi'],
+      onaylandi: ['Onaylandı', (t) => t.durum === 'onaylandi'], reddedildi: ['Reddedildi', (t) => t.durum === 'reddedildi'], suresi_doldu: ['Süresi Doldu', (t) => durumu(t) === 'suresi_doldu'], hepsi: ['Hepsi', () => true] };
+    const r = son.filter(SZ[f]?.[1] || SZ.acik[1]).filter((t) => !q || tr(teklifAdi(t)).includes(q) || tr(t.no).includes(q)).sort((a, b) => String(b.olusturma).localeCompare(String(a.olusturma)));
+    return `<div class="bar"><input type="search" id="q" placeholder="Firma ya da Teklif No Ara" value="${esc(P.S.q)}">
+      ${Object.entries(SZ).map(([k, [l, fn]]) => `<button class="pf-btn chip ${f === k ? 'ana' : ''}" ${git({ v: 'satis-teklif', s_tf: k })}>${l} · ${son.filter(fn).length}</button>`).join('')}
+      ${yon() ? `<button class="pf-btn ana primary" data-steklifyeni='{}'>Teklif Hazırla</button>` : ''}</div>
+      <div class="pf-tw"><table class="tbl"><thead><tr><th>Teklif No</th><th>Firma</th><th>Durum</th>${parali() ? '<th class="n">Aylık</th><th class="n">Tek Seferlik</th>' : ''}<th>Tarih</th></tr></thead>
+      <tbody>${r.map((t) => { const top = parali() ? teklifToplam(t) : null, eski = durumu(t) === 'gonderildi' && gunOnce(t.olusturma) > 7;
+        return `<tr data-steklif="${t.id}" style="cursor:pointer"><td>${esc(t.no)}</td><td style="white-space:normal"><b>${esc(teklifAdi(t))}</b>${t.musteri_id ? ' <span class="pf-et">Müşteri</span>' : ''}</td>
+        <td><span class="pf-et ${t.durum === 'onaylandi' ? 'mor' : ''}">${TDUR[durumu(t)]}</span>${eski ? ' <span class="pf-eks">7 Günü Geçti</span>' : ''}</td>
+        ${parali() ? `<td class="n">${tl(top?.aylik.dahil)}</td><td class="n">${tl(top?.tek.dahil)}</td>` : ''}<td>${tarih(t.olusturma)}</td></tr>`; }).join('') || '<tr><td colspan="6" class="empty">Bu süzgeçte teklif yok.</td></tr>'}</tbody></table></div>`;
+  }
+
+  // Editor for a new quote (or a new version of an existing one). Lines can be changed only here, before saving.
+  function teklifYaz({ aday_id, musteri_id, onceki }) {
+    const o = onceki && D.satis_teklif.find((x) => x.id === onceki);
+    let st = { aday_id: o?.aday_id || aday_id || null, musteri_id: o?.musteri_id || musteri_id || null, otomatik_odeme: o?.otomatik_odeme ?? true, kur: o?.kur || piyasaKuru(), gecerlilik: gun15(), sablon: o ? o.sablon : 'Yeni Müşteri Kurulumu', not_metni: o?.not_metni || '',
+      kalem: o ? satirlar(o).map((k) => ({ urun_id: k.urun_id, adet: k.adet, indirim: k.indirim })) : [],
+      // Lines carried over from the previous version keep its price (the server does the same).
+      eski: o ? Object.fromEntries(satirlar(o).filter((k) => k.fiyat != null).map((k) => [k.urun_id, k.fiyat])) : {} };
+    const birim = (id) => st.eski[id] ?? fiyat(id)?.fiyat;
+    const satilik = D.satis_urun.filter((u) => u.aktif && fiyat(u.id)?.fiyat != null);
+    const firmaSec = () => `<select id="tFirma" required><option value="">Firma Seçin</option>
+      <optgroup label="Adaylar">${D.satis_aday.filter(acik).map((a) => `<option value="a:${a.id}" ${st.aday_id === a.id ? 'selected' : ''}>${esc(a.ad)}</option>`).join('')}</optgroup>
+      <optgroup label="Müşteriler">${P.S.musteri.filter((m) => m.durum === 'aktif').map((m) => `<option value="m:${m.id}" ${st.musteri_id === m.id ? 'selected' : ''}>${esc(m.ad)} · DS-${m.musteri_no}</option>`).join('')}</optgroup></select>`;
+    const hesapla = () => { const ks = st.kalem.map((k) => { const u = D.satis_urun.find((x) => x.id === k.urun_id); return { ...k, ad: u.ad, kategori: u.kategori, periyot: u.periyot, kdv: u.kdv, para: u.para, fiyat: birim(u.id) }; });
+      try { return { ks: ks.map((k) => ({ ...k, hesap: window.SatisHesap.kalem({ ...k, kur: st.kur, otomatikOdeme: st.otomatik_odeme }) })), top: window.SatisHesap.teklif(ks, { otomatikOdeme: st.otomatik_odeme, kur: st.kur }) }; }
+      catch (e) { return { ks: ks.map((k) => ({ ...k, hesap: null })), top: null, hata: e.message }; } };
+    const ciz2 = () => { const { ks, top, hata: h } = hesapla(), usd = ks.some((k) => k.para === 'USD');
+      $('#tSat').innerHTML = ks.map((k, i) => `<tr><td style="white-space:normal">${esc(k.ad)}<br><small style="color:var(--muted)">${PER[k.periyot]} · ${KDV[k.kdv]}${k.para === 'USD' ? ' · Dolar' : ''}</small></td>
+        <td><input class="pf-in" type="number" min="1" step="1" data-tadet="${i}" value="${k.adet}" style="width:64px"></td>
+        <td><input class="pf-in" type="number" min="0" max="100" step="0.5" data-tind="${i}" value="${k.indirim || 0}" style="width:64px"></td>
+        <td class="n">${k.hesap ? tl(k.hesap.toplamDahil) : '–'}</td><td><button type="button" class="pf-x" data-tsil="${i}">Sil</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">Ürün ekleyin.</td></tr>';
+      $('#lKur').hidden = !usd;
+      $('#tTop').innerHTML = top ? ['aylik', 'yillik', 'tek'].filter((p) => top[p].dahil).map((p) => `<div class="pf-sat"><span>${PER[p]}</span><span>${tl(top[p].haric)} + KDV · <b>${tl(top[p].dahil)}</b></span></div>`).join('') || '' : `<div class="note">${esc(h || '')}</div>`; };
+    pencere(`<form class="dlg" id="fTeklif" style="max-width:860px"><h3>${o ? `Yeni Sürüm · ${esc(o.no)}` : 'Teklif Hazırla'}</h3>
+      <div class="pf-g2"><label>Firma${firmaSec()}</label><label>Kurulum İşi${sec('sablon', Object.fromEntries(SABLON.map((x) => [x, x])), st.sablon || '', 'Kurulum İşi Açılmasın')}</label></div>
+      <div class="pf-g3"><label>Geçerlilik<input type="date" name="gecerlilik" value="${st.gecerlilik}"></label>
+        <label>Otomatik Ödeme İndirimi (%10)<select name="otomatik_odeme"><option value="1" ${st.otomatik_odeme ? 'selected' : ''}>Var</option><option value="" ${st.otomatik_odeme ? '' : 'selected'}>Yok</option></select></label>
+        <label id="lKur" hidden>Dolar Kuru (1 USD)<input name="kur" inputmode="decimal" value="${st.kur ?? ''}"></label></div>
+      <label>Ürün Ekle<select id="tUrun"><option value="">Ürün Seçin</option>${Object.entries(KAT).map(([k, l]) => { const x = satilik.filter((u) => u.kategori === k); return x.length ? `<optgroup label="${l}">${x.map((u) => `<option value="${u.id}">${esc(u.ad)} · ${para(fiyat(u.id).fiyat, u.para)}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></label>
+      <div class="pf-tw"><table class="tbl"><thead><tr><th>Kalem</th><th>Adet</th><th>İndirim %</th><th class="n">Toplam (KDV Dahil)</th><th></th></tr></thead><tbody id="tSat"></tbody></table></div>
+      <div id="tTop"></div>
+      <label>Hitap Edilecek Kişi (Boşsa Yetkili)<input name="not_metni" value="${esc(st.not_metni)}"></label>
+      ${alt.replace('>Kaydet<', '>Teklifi Kaydet<')}</form>`, (d) => {
+      ciz2();
+      $('#tFirma', d).onchange = (e) => { const [k, id] = e.target.value.split(':'); st.aday_id = k === 'a' ? id : null; st.musteri_id = k === 'm' ? id : null; };
+      $('#tUrun', d).onchange = (e) => { if (!e.target.value) return; const v = e.target.value, var_ = st.kalem.find((k) => k.urun_id === v); if (var_) var_.adet += 1; else st.kalem.push({ urun_id: v, adet: 1, indirim: 0 }); e.target.value = ''; ciz2(); };
+      d.oninput = (e) => { const t = e.target;
+        if (t.dataset.tadet != null) st.kalem[t.dataset.tadet].adet = Math.max(1, parseInt(t.value, 10) || 1);
+        else if (t.dataset.tind != null) st.kalem[t.dataset.tind].indirim = Math.min(100, Math.max(0, Number(t.value) || 0));
+        else if (t.name === 'kur') st.kur = sayi(t.value); else if (t.name === 'otomatik_odeme') st.otomatik_odeme = !!t.value; else return;
+        const { ks, top } = hesapla(); $$('#tSat [data-tadet]').forEach((x, i) => { x.closest('tr').querySelector('.n').textContent = ks[i].hesap ? tl(ks[i].hesap.toplamDahil) : '–'; });
+        $('#tTop').innerHTML = top ? ['aylik', 'yillik', 'tek'].filter((p) => top[p].dahil).map((p) => `<div class="pf-sat"><span>${PER[p]}</span><span>${tl(top[p].haric)} + KDV · <b>${tl(top[p].dahil)}</b></span></div>`).join('') : '<div class="note">Kur Girilmedi</div>'; };
+      d.onchange = (e) => { if (e.target.name === 'otomatik_odeme') { st.otomatik_odeme = !!e.target.value; ciz2(); } };
+      d.onclick = (e) => { const b = e.target.closest('[data-tsil]'); if (b) { st.kalem.splice(Number(b.dataset.tsil), 1); ciz2(); } };
+      $('#fTeklif').onsubmit = async (ev) => { ev.preventDefault(); const n = $('#kHata'), v = Object.fromEntries(new FormData(ev.target));
+        try {
+          if (!st.aday_id && !st.musteri_id) throw new Error('Firmayı seçin.');
+          if (!st.kalem.length) throw new Error('En az bir ürün ekleyin.');
+          const fiyatsiz = st.kalem.find((k) => birim(k.urun_id) == null); if (fiyatsiz) throw new Error('Fiyatı olmayan ürün teklife eklenemez: ' + D.satis_urun.find((u) => u.id === fiyatsiz.urun_id).ad);
+          const { top, hata: h } = hesapla(); if (!top) throw new Error(h || 'Hesaplanamadı.');
+          // One server call saves the quote with all its lines and prices, or nothing.
+          const t = await P.api.rpc('satis_teklif_kaydet', { p: { aday_id: st.aday_id, musteri_id: st.musteri_id, onceki_id: o?.id || null, otomatik_odeme: !!v.otomatik_odeme, kur: st.kur,
+            gecerlilik: v.gecerlilik || null, sablon: v.sablon || null, not_metni: v.not_metni || null, kalemler: st.kalem.map((k) => ({ urun_id: k.urun_id, adet: k.adet, indirim: k.indirim || 0 })) } });
+          await tazele(); uyar('Teklif kaydedildi.', true); teklifKart(t.id);
+        } catch (e) { n.textContent = hataMetni(e); n.hidden = false; } };
+    });
+  }
+
+  function pdfAc(t) {
+    const a = D.satis_aday.find((x) => x.id === t.aday_id), m = P.S.musteri.find((x) => x.id === t.musteri_id);
+    const ana = m && P.S.kisi.find((k) => k.musteri_id === m.id && k.ana);
+    window.TeklifPdf.ac({ t, satirlar: satirlar(t), toplam: teklifToplam(t), kategoriAdi: KAT, logo: (document.querySelector('.sb-brand img.lg.d') || document.querySelector('.sb-brand img'))?.src || '',
+      firma: { ad: teklifAdi(t), yetkili: t.not_metni || a?.yetkili || ana?.ad || '', ihtiyac: a?.ihtiyac || '' } });
+  }
+
+  // Read-only view with the actions a saved quote allows.
+  function teklifKart(id) {
+    const t = D.satis_teklif.find((x) => x.id === id); if (!t) return;
+    const ss = satirlar(t), top = parali() ? teklifToplam(t) : null, d0 = durumu(t), yeni = yeniSurumVar(t);
+    pencere(`<div class="dlg" style="max-width:820px"><h3>${esc(t.no)} · ${esc(teklifAdi(t))}</h3>
+      <div class="pf-sat"><span>Durum: <span class="pf-et ${t.durum === 'onaylandi' ? 'mor' : ''}">${TDUR[d0]}</span>${yeni ? ' · <span class="pf-eks">Yeni sürümü var</span>' : ''}</span><span>${tarih(t.olusturma)}${t.gecerlilik ? ` · Geçerlilik ${tarih(t.gecerlilik)}` : ''}</span></div>
+      <div class="pf-tw"><table class="tbl"><thead><tr><th>Kalem</th><th>Ödeme</th><th class="n">Adet</th>${parali() ? '<th class="n">Birim</th><th class="n">İndirim</th><th class="n">Toplam (KDV Dahil)</th>' : ''}</tr></thead>
+      <tbody>${ss.map((k) => `<tr><td style="white-space:normal">${esc(k.ad)}</td><td>${PER[k.periyot]}</td><td class="n">${k.adet}</td>${parali() ? `<td class="n">${para(k.fiyat, k.para)}</td><td class="n">${k.indirim ? '%' + k.indirim : ''}</td><td class="n">${tl(k.hesap?.toplamDahil)}</td>` : ''}</tr>`).join('')}</tbody></table></div>
+      ${top ? ['aylik', 'yillik', 'tek'].filter((p) => top[p].dahil).map((p) => `<div class="pf-sat"><span>${PER[p]}</span><span>${tl(top[p].haric)} + KDV · <b>${tl(top[p].dahil)}</b></span></div>`).join('') : ''}
+      ${t.otomatik_odeme ? '<span style="color:var(--muted);font-size:13px">Aylık kalemlerde %10 otomatik ödeme indirimi uygulandı.</span>' : ''}
+      ${t.kur ? `<span style="color:var(--muted);font-size:13px">Dolar kuru: 1 USD = ${Number(t.kur).toLocaleString('tr-TR')} TL</span>` : ''}
+      ${t.sablon ? `<span style="color:var(--muted);font-size:13px">Onaylanınca açılacak iş: ${esc(t.sablon)}</span>` : ''}
+      <div class="note" id="kHata" hidden></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="pf-btn" id="kKapat">Kapat</button>
+        ${parali() ? '<button type="button" class="pf-btn" id="tPdf">PDF</button>' : ''}
+        ${yon() && !yeni && t.durum !== 'onaylandi' ? '<button type="button" class="pf-btn" id="tSurum">Yeni Sürüm</button>' : ''}
+        ${yon() && t.durum === 'taslak' ? '<button type="button" class="pf-btn" data-tdur="gonderildi">Gönderildi</button>' : ''}
+        ${yon() && ['taslak', 'gonderildi'].includes(t.durum) && !yeni ? '<button type="button" class="pf-btn" data-tdur="reddedildi">Reddedildi</button>' : ''}
+        ${yon() && ['taslak', 'gonderildi'].includes(t.durum) && !yeni && window.SatisOnay ? '<button type="button" class="pf-btn ana primary" id="tOnay">Onaylandı</button>' : ''}</div></div>`, (d) => {
+      if ($('#tPdf', d)) $('#tPdf', d).onclick = () => { try { pdfAc(t); } catch (e) { $('#kHata').textContent = e.message; $('#kHata').hidden = false; } };
+      if ($('#tSurum', d)) $('#tSurum', d).onclick = () => teklifYaz({ onceki: t.id });
+      if ($('#tOnay', d)) $('#tOnay', d).onclick = () => window.SatisOnay(t);
+      d.onclick = async (e) => { const b = e.target.closest('[data-tdur]'); if (!b) return;
+        try { await P.api.degistir('satis_teklif', { id: t.id }, { durum: b.dataset.tdur });
+          const a = t.aday_id && D.satis_aday.find((x) => x.id === t.aday_id);
+          if (a && b.dataset.tdur === 'gonderildi' && ['yeni', 'gorusuldu'].includes(a.asama)) await P.api.degistir('satis_aday', { id: a.id }, { asama: 'teklif' });
+          await tazele(); teklifKart(t.id); uyar('Teklif güncellendi.', true);
+        } catch (x) { $('#kHata').textContent = hataMetni(x); $('#kHata').hidden = false; } };
+    });
+  }
+
+  // ---- Onay: one button; the server does customer card, setup job and shipment in one go ----
+  const onayda = new Map();
+  window.SatisOnay = (t) => {
+    const a = t.aday_id && D.satis_aday.find((x) => x.id === t.aday_id), cihaz = satirlar(t).filter((k) => k.kategori === 'cihaz').reduce((x, k) => x + k.adet, 0);
+    const yeniKart = !t.musteri_id && !a?.musteri_id;
+    pencere(`<div class="dlg"><h3>Teklif Onaylansın mı?</h3><p>${esc(t.no)} · ${esc(teklifAdi(t))}</p>
+      <div class="pf-sat"><span>${yeniKart ? 'Portföy\'de yeni müşteri kartı açılacak' : 'Müşterinin kartına hizmetler işlenecek'}</span></div>
+      ${t.sablon ? `<div class="pf-sat"><span>"${esc(t.sablon)}" işi açılacak; ilk adım tamamlanmış olarak gelecek</span></div>` : ''}
+      ${cihaz ? `<div class="pf-sat"><span>${cihaz} cihaz Sevkiyat listesine düşecek</span></div>` : ''}
+      <span style="color:var(--muted);font-size:13px">Onaylanan teklif bir daha değiştirilemez. Müşteriye mesaj gitmez.</span>
+      <div class="note" id="kHata" hidden></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="pf-btn" id="kKapat">Vazgeç</button><button type="button" class="pf-btn ana primary" id="oEvet">Evet, Onayla</button></div></div>`, (d) => {
+      $('#oEvet', d).onclick = async (e) => { e.target.disabled = true; const n = $('#kHata');
+        try {
+          if (!onayda.has(t.id)) onayda.set(t.id, P.api.rpc('satis_teklif_onayla', { p_teklif: t.id }).finally(() => onayda.delete(t.id)));
+          const r = await onayda.get(t.id);
+          await P.yukle(); await yukle(); d.close();
+          Object.assign(P.S, { v: 'firma', fid: r.musteri_id }); P.ciz(); scrollTo(0, 0);
+          uyar(`Teklif onaylandı${r.yeni_musteri ? ', müşteri kartı açıldı' : ''}${r.is_id ? ', kurulum işi başladı' : ''}${r.sevkiyat_id ? ', cihazlar sevkiyata düştü' : ''}.`, true);
+        } catch (x) { e.target.disabled = false; n.textContent = hataMetni(x); n.hidden = false; } };
+    });
+  };
+
+  // ---- Sevkiyat: devices come from Portföy's stock (portfoy_cihaz); no second stock list ----
+  const SDUR = { hazirlaniyor: 'Hazırlanıyor', kargoda: 'Kargoda', teslim: 'Teslim Edildi', yerinde: 'Yerinde Kuruldu', iptal: 'İptal' };
+  const STUR = { ilk: 'İlk Kurulum', ek: 'Ek Cihaz', degisim: 'Değişim', iade: 'İade' };
+  const sevkYazar = () => ['yonetici', 'teknik'].includes(rol());
+  const firmaAdi = (id) => P.S.musteri.find((m) => m.id === id)?.ad || '–';
+  const sevkCihaz = (sv) => D.satis_sevkiyat_cihaz.filter((x) => x.sevkiyat_id === sv.id).map((x) => P.S.cihaz.find((c) => c.id === x.cihaz_id)).filter(Boolean);
+  const cihazYaz = (c) => `${esc(c.model)}${c.seri_no ? ' · ' + esc(c.seri_no) : ''}${c.mac ? ' · ' + esc(c.mac) : ''}`;
+
+  function sevkiyat() {
+    const f = P.S.s_sf || 'hazirlaniyor', q = tr(P.S.q).trim();
+    const SZ = { hazirlaniyor: ['Hazırlanıyor', (x) => x.durum === 'hazirlaniyor'], kargoda: ['Kargoda', (x) => x.durum === 'kargoda'], teslim: ['Teslim Edildi', (x) => ['teslim', 'yerinde'].includes(x.durum)], iptal: ['İptal', (x) => x.durum === 'iptal'], hepsi: ['Hepsi', () => true] };
+    const r = D.satis_sevkiyat.filter(SZ[f]?.[1] || SZ.hazirlaniyor[1]).filter((x) => !q || tr(firmaAdi(x.musteri_id)).includes(q) || tr(x.takip_no).includes(q) || sevkCihaz(x).some((c) => tr(c.mac).includes(q) || tr(c.seri_no).includes(q)))
+      .sort((a, b) => String(b.olusturma).localeCompare(String(a.olusturma)));
+    const ucret = parali();
+    return `<div class="bar"><input type="search" id="q" placeholder="Firma, Takip No, Seri No ya da MAC Ara" value="${esc(P.S.q)}">
+      ${Object.entries(SZ).map(([k, [l, fn]]) => `<button class="pf-btn chip ${f === k ? 'ana' : ''}" ${git({ v: 'satis-sevkiyat', s_sf: k })}>${l} · ${D.satis_sevkiyat.filter(fn).length}</button>`).join('')}
+      ${yon() ? `<button class="pf-btn ana primary" data-ssevk='{}'>Sevkiyat Aç</button>` : ''}</div>
+      <div class="pf-tw"><table class="tbl"><thead><tr><th>Firma</th><th>Tür</th><th>İstenen</th><th>Atanan Cihazlar</th><th>Kargo</th><th>Durum</th><th>Tarih</th>${ucret ? '<th class="n">Kargo Ücreti</th>' : ''}</tr></thead>
+      <tbody>${r.map((x) => { const cs = sevkCihaz(x); return `<tr data-ssv="${x.id}" style="cursor:pointer"><td style="white-space:normal"><b>${esc(firmaAdi(x.musteri_id))}</b></td><td>${STUR[x.tur]}</td><td style="white-space:normal">${esc(x.model_istek || '')}</td>
+        <td style="white-space:normal">${cs.map(cihazYaz).join('<br>') || '<span class="pf-eks">Atanmadı</span>'}</td><td>${esc([x.kargo_firma, x.takip_no].filter(Boolean).join(' · '))}</td><td><span class="pf-et">${SDUR[x.durum]}</span></td><td>${tarih(x.olusturma)}</td>
+        ${ucret ? `<td class="n">${tl(D.satis_sevkiyat_tutar.find((u) => u.sevkiyat_id === x.id)?.kargo_ucreti)}</td>` : ''}</tr>`; }).join('') || '<tr><td colspan="8" class="empty">Bu süzgeçte sevkiyat yok.</td></tr>'}</tbody></table></div>`;
+  }
+
+  // Device moves happen first, the shipment status after, so a refused device move leaves the shipment as it was.
+  const tasi = async (cs, konum, musteri_id) => { for (const c of cs) await P.api.degistir('portfoy_cihaz', { id: c.id }, { konum, musteri_id }); };
+  function sevkKart(id) {
+    const x = D.satis_sevkiyat.find((y) => y.id === id); if (!x) return;
+    const cs = sevkCihaz(x), iade = x.tur === 'iade', yaz = sevkYazar(), acikMi = ['hazirlaniyor', 'kargoda'].includes(x.durum);
+    const aday = iade ? P.S.cihaz.filter((c) => c.musteri_id === x.musteri_id && c.konum === 'musteri') : P.S.cihaz.filter((c) => c.konum === 'depo');
+    const secili = new Set(cs.map((c) => c.id)), uygun = aday.filter((c) => !secili.has(c.id)), u = D.satis_sevkiyat_tutar.find((t) => t.sevkiyat_id === x.id);
+    pencere(`<div class="dlg" style="max-width:720px"><h3>${STUR[x.tur]} · ${esc(firmaAdi(x.musteri_id))}</h3>
+      <div class="pf-sat"><span>Durum: <span class="pf-et">${SDUR[x.durum]}</span></span><span>${tarih(x.olusturma)}</span></div>
+      ${x.model_istek ? `<div class="pf-sat"><span>İstenen: <b>${esc(x.model_istek)}</b></span></div>` : ''}
+      <h4>Cihazlar</h4><div>${cs.map((c) => `<div class="pf-sat"><span>${cihazYaz(c)}</span>${yaz && x.durum === 'hazirlaniyor' ? `<button type="button" class="pf-x" data-scikar="${c.id}">Çıkar</button>` : ''}</div>`).join('') || '<span class="pf-eks">Henüz cihaz atanmadı.</span>'}</div>
+      ${yaz && x.durum === 'hazirlaniyor' ? `<label>${iade ? 'Müşterideki Cihazdan Seç' : 'Depodan Cihaz Ata'}<select id="sCihaz"><option value="">${uygun.length ? 'Cihaz Seçin' : (iade ? 'Müşteride kayıtlı cihaz yok' : 'Stokta Yok')}</option>${uygun.map((c) => `<option value="${c.id}">${cihazYaz(c)}</option>`).join('')}</select></label>` : ''}
+      ${yaz && x.durum === 'hazirlaniyor' ? `<div class="pf-g2"><label>Kargo Firması<input id="sFirma" value="${esc(x.kargo_firma || '')}"></label><label>Takip No<input id="sTakip" value="${esc(x.takip_no || '')}"></label></div>` : x.kargo_firma || x.takip_no ? `<div class="pf-sat"><span>Kargo: ${esc(x.kargo_firma || '')} · ${esc(x.takip_no || '')}</span></div>` : ''}
+      ${yon() ? `<label>Kargo Ücreti<input id="sUcret" inputmode="decimal" value="${u?.kargo_ucreti ?? ''}"></label>` : ''}
+      <div class="note" id="kHata" hidden></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="pf-btn" id="kKapat">Kapat</button>
+        ${yon() ? '<button type="button" class="pf-btn" data-sis="ucret">Ücreti Kaydet</button>' : ''}
+        ${yaz && acikMi ? '<button type="button" class="pf-btn" data-sis="iptal">İptal Et</button>' : ''}
+        ${yaz && x.durum === 'hazirlaniyor' && !iade ? '<button type="button" class="pf-btn" data-sis="yerinde">Yerinde Kuruldu</button>' : ''}
+        ${yaz && x.durum === 'hazirlaniyor' ? '<button type="button" class="pf-btn ana primary" data-sis="kargoda">Kargoya Verildi</button>' : ''}
+        ${yaz && x.durum === 'kargoda' ? `<button type="button" class="pf-btn ana primary" data-sis="teslim">${iade ? 'Depoya Ulaştı' : 'Teslim Edildi'}</button>` : ''}</div></div>`, (d) => {
+      d.onchange = async (e) => { if (e.target.id !== 'sCihaz' || !e.target.value) return;
+        try { await P.api.ekle('satis_sevkiyat_cihaz', { sevkiyat_id: x.id, cihaz_id: e.target.value }); await tazele(); sevkKart(x.id); } catch (z) { $('#kHata').textContent = hataMetni(z); $('#kHata').hidden = false; } };
+      d.onclick = async (e) => { const c = e.target.closest('[data-scikar]');
+        if (c) { try { await P.api.sil('satis_sevkiyat_cihaz', { sevkiyat_id: x.id, cihaz_id: c.dataset.scikar }); await tazele(); return sevkKart(x.id); } catch (z) { $('#kHata').textContent = hataMetni(z); $('#kHata').hidden = false; return; } }
+        const b = e.target.closest('[data-sis]'); if (!b) return; const n = $('#kHata'), is = b.dataset.sis;
+        try {
+          if (is === 'ucret') { await P.api.yaz('satis_sevkiyat_tutar', { sevkiyat_id: x.id, kargo_ucreti: sayi($('#sUcret').value) }, 'sevkiyat_id'); await tazele(); uyar('Kargo ücreti kaydedildi.', true); return sevkKart(x.id); }
+          if (is === 'kargoda') { const kf = $('#sFirma').value.trim(), tk = $('#sTakip').value.trim();
+            if (!cs.length) throw new Error('Önce cihaz atayın.'); if (!kf || !tk) throw new Error('Kargo firmasını ve takip numarasını yazın.');
+            await tasi(cs, 'yolda', x.musteri_id); await P.api.degistir('satis_sevkiyat', { id: x.id }, { durum: 'kargoda', kargo_firma: kf, takip_no: tk }); }
+          if (is === 'yerinde') { if (!cs.length) throw new Error('Önce cihaz atayın.'); await tasi(cs, 'musteri', x.musteri_id); await P.api.degistir('satis_sevkiyat', { id: x.id }, { durum: 'yerinde' }); }
+          if (is === 'teslim') { await tasi(cs, iade ? 'depo' : 'musteri', iade ? null : x.musteri_id); await P.api.degistir('satis_sevkiyat', { id: x.id }, { durum: 'teslim' }); }
+          if (is === 'iptal') { if (!confirm('Sevkiyat iptal edilsin mi? Atanan cihazlar ' + (iade ? 'müşteride' : 'depoda') + ' görünecek.')) return;
+            await tasi(cs, iade ? 'musteri' : 'depo', iade ? x.musteri_id : null); await P.api.degistir('satis_sevkiyat', { id: x.id }, { durum: 'iptal' }); }
+          await P.yukle(); await tazele(); d.close(); uyar('Sevkiyat güncellendi.', true);
+        } catch (z) { n.textContent = /konum|check/i.test(z?.message || '') ? 'Cihaz konumu kaydedilemedi (Portföy "yolda" konumunu henüz tanımıyor olabilir).' : hataMetni(z); n.hidden = false; } };
+    });
+  }
+  // A shipment without a quote: extra device, replacement, or a device coming back. Opened by yönetici.
+  function sevkAc({ musteri_id, tur }) {
+    pencere(`<form class="dlg" id="fSevk"><h3>Sevkiyat Aç</h3>
+      <label>Firma<select name="musteri_id" required><option value="">Firma Seçin</option>${P.S.musteri.filter((m) => m.durum === 'aktif').map((m) => `<option value="${m.id}" ${musteri_id === m.id ? 'selected' : ''}>${esc(m.ad)} · DS-${m.musteri_no}</option>`).join('')}</select></label>
+      <div class="pf-g2"><label>Tür${sec('tur', { ek: 'Ek Cihaz', degisim: 'Değişim', iade: 'İade' }, tur || 'degisim')}</label><label>İstenen / Açıklama<input name="model_istek" placeholder="1 × Yealink T31P"></label></div>
+      ${alt.replace('>Kaydet<', '>Sevkiyatı Aç<')}</form>`, () => {
+      $('#fSevk').onsubmit = kaydet('fSevk', async (v) => { await P.api.ekle('satis_sevkiyat', { musteri_id: v.musteri_id, tur: v.tur, model_istek: v.model_istek.trim() || null }); uyar('Sevkiyat açıldı.', true); });
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const y = e.target.closest('[data-steklifyeni]'); if (y && yon()) return teklifYaz(JSON.parse(y.dataset.steklifyeni || '{}'));
+    const sa = e.target.closest('[data-ssevk]'); if (sa && yon()) return sevkAc(JSON.parse(sa.dataset.ssevk || '{}'));
+    const t = e.target.closest('[data-surun],[data-saday],[data-steklif],[data-ssv]'); if (!t || t.closest('dialog')) return;
+    if (t.dataset.ssv) return sevkKart(t.dataset.ssv);
+    if (t.dataset.steklif) return teklifKart(t.dataset.steklif);
+    if (t.dataset.surun != null && yon()) return urunKart(t.dataset.surun || null);
+    if (t.dataset.saday != null) return adayKart(t.dataset.saday || null);
+  });
+
+  // Buttons on Portföy's firm card (hook from Portföy; absent in older builds).
+  P.kartDugmeEkle?.((m) => !yon() || m.durum !== 'aktif' ? '' : `<button type="button" class="pf-btn" data-steklifyeni='${esc(JSON.stringify({ musteri_id: m.id }))}'>Teklif Hazırla</button>
+    <button type="button" class="pf-btn" data-ssevk='${esc(JSON.stringify({ musteri_id: m.id, tur: 'degisim' }))}'>Değişim Gönder</button>
+    <button type="button" class="pf-btn" data-ssevk='${esc(JSON.stringify({ musteri_id: m.id, tur: 'iade' }))}'>İade Bekleniyor</button>`);
+  P.gorunumEkle('satis-urun', bekle(urunler), 'Satış');
+  P.gorunumEkle('satis-aday', bekle(adaylar), 'Satış');
+  P.gorunumEkle('satis-ozet', bekle(ozet), 'Satış');
+  P.gorunumEkle('satis-teklif', bekle(teklifler), 'Satış');
+  P.gorunumEkle('satis-sevkiyat', bekle(sevkiyat), 'Satış');
+  window.Satis = { D, satirlar, teklifKart, teklifYaz, mukerrer, teklifToplam, teklifKalem, teklifAdi, durumu, TDUR, ASAMA, bugun, tarih, git, sec, gunOnce, yukle, tazele, tl, para, esc, KAT, PER, KDV, fiyat, yon, parali, rol, uyar, hata, hataMetni, pencere, kaydet, alt, sayi, bekle, menuGoster };
+})();
 
 </script>
