@@ -987,12 +987,12 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
   <div id="vOzet" style="display:flex;flex-direction:column;gap:16px">
   <section class="kpi">
     <div class="k" data-kpi="top" role="button" tabindex="0" title="Firmaları gör"><span>Toplam Alacak</span><b id="sTop">–</b><em id="sTopN"></em></div>
-    <div class="k" data-kpi="net" role="button" tabindex="0" title="Firmaları gör"><span>Tahsil Edilebilir</span><b id="kNet">–</b><em>kritik ve barter hariç</em></div>
+    <div class="k" style="display:none" data-kpi="net" role="button" tabindex="0" title="Firmaları gör"><span>Tahsil Edilebilir</span><b id="kNet">–</b><em>kritik ve barter hariç</em></div>
     <div class="k" data-kpi="odB" role="button" tabindex="0" title="Firmaları gör"><span>Bugün Tahsil Edilen</span><b id="sOdB">–</b><em id="sOdBN"></em></div>
     <div class="k" data-kpi="odH" role="button" tabindex="0" title="Firmaları gör"><span>Bu Hafta Tahsil Edilen</span><b id="sOdH">–</b><em id="sOdHN"></em></div>
-    <div class="k" data-kpi="mes" role="button" tabindex="0" title="Firmaları gör"><span>Bugün Mesaj Açılan</span><b id="kMes">–</b><em id="kMesN">firma</em></div>
+    <div class="k" style="display:none" data-kpi="mes" role="button" tabindex="0" title="Firmaları gör"><span>Bugün Mesaj Açılan</span><b id="kMes">–</b><em id="kMesN">firma</em></div>
     <div class="k" data-kpi="bek" role="button" tabindex="0" title="Firmaları gör"><span>Bekleyen Hatırlatma</span><b id="kBek">–</b><em id="kBekN"></em></div>
-    <div class="k" data-kpi="kis" role="button" tabindex="0" title="Hattı kısıtlı firmaları gör"><span>Kısıtlı</span><b id="kKis">–</b><em id="kKisN"></em></div>
+    <div class="k" style="display:none" data-kpi="kis" role="button" tabindex="0" title="Hattı kısıtlı firmaları gör"><span>Kısıtlı</span><b id="kKis">–</b><em id="kKisN"></em></div>
   </section>
 
   <div class="gb3">
@@ -1006,6 +1006,7 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
         <div data-kpi="kritik" role="button" tabindex="0" title="Firmaları gör"><i class="c-krit"></i>Kritik<b id="sKr">–</b><em id="sKrN"></em></div>
         <div data-kpi="barter" role="button" tabindex="0" title="Firmaları gör"><i class="c-bar"></i>Barter<b id="sBa">–</b><em id="sBaN"></em></div>
       </div>
+      <div hidden><span id="gbYapT"></span><div id="gbYap"></div></div>
     </div>
     <div class="kart" id="gbHat">
       <h3>Hatırlatma<small id="gbGun"></small></h3>
@@ -1015,17 +1016,16 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
       <div style="margin-top:auto"><button class="primary" id="gbHatGit">Hatırlatmaya Git</button></div>
     </div>
 
-    <div class="kart"><h3>Bugün Yapılacaklar<small id="gbYapT">Sistemin bulduğu bekleyen işler</small></h3><div class="gl" id="gbYap"></div></div>
-    <div class="kart"><h3>Son Ödemeler<small>En son ödendi işaretlenenler</small></h3><div class="gl" id="gbOd"></div></div>
-    <div class="kart"><h3>Son Gönderilen Mesajlar<small id="gbSonT"></small></h3><div class="gl" id="gbSon"></div></div>
+    <div class="kart" style="grid-column:1/-1"><h3>Son Ödemeler<small>En son ödendi işaretlenenler</small></h3><div class="gl" id="gbOd"></div></div>
+    <div class="kart" style="display:none"><h3>Son Gönderilen Mesajlar<small id="gbSonT"></small></h3><div class="gl" id="gbSon"></div></div>
   </div>
 
-  <div class="gb3" id="istBas">
+  <div class="gb3" id="istBas" style="grid-template-columns:1fr">
     <div class="kart s2"><h3>Toplam Alacağın Seyri<small>Her gün için kaydedilen toplam alacak (TL)</small></h3><div id="gTrend"></div></div>
-    <div class="kart"><h3>Son 14 Günde Tahsilat<small id="gTahT">Ödendi işaretlenen tutarlar (TL)</small></h3><div id="gTah"></div></div>
+    <div class="kart" style="display:none"><h3>Son 14 Günde Tahsilat<small id="gTahT">Ödendi işaretlenen tutarlar (TL)</small></h3><div id="gTah"></div></div>
     <div class="kart"><h3>En Yüksek Borçlu 10 Firma<small id="gTopT"></small></h3><div class="bl" id="gTop"></div></div>
-    <div class="kart"><h3>Borç Dilimleri<small>Borçlu firmaların tutara göre dağılımı</small></h3><div class="bl" id="gDil"></div></div>
-    <div class="kart"><h3>Ulaşılabilirlik<small>Borçlu firmalarda hangi iletişim bilgisi var</small></h3><div class="bl" id="gKan"></div></div>
+    <div class="kart" style="display:none"><h3>Borç Dilimleri<small>Borçlu firmaların tutara göre dağılımı</small></h3><div class="bl" id="gDil"></div></div>
+    <div class="kart" style="display:none"><h3>Ulaşılabilirlik<small>Borçlu firmalarda hangi iletişim bilgisi var</small></h3><div class="bl" id="gKan"></div></div>
   </div>
   </div>
 
