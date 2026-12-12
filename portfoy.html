@@ -1136,11 +1136,10 @@ function ozet() {
   const son = donemler()[0], asan = son ? kullanimlar(son).filter((x) => x.oran > 1).length : null;
   const ek = aktif().flatMap((m) => eksikler(m)), enEk = Object.entries(ek.reduce((o, x) => (o[x] = (o[x] || 0) + 1, o), {})).sort((x, y) => y[1] - x[1]).slice(0, 5);
   const zarar = a.filter((m) => maliyetli(m.id) && aylik(m.id) < maliyet(m.id)).length;
-  return `<div class="pf-iki">
+  return `<div>
     <div class="hero"><div class="top"><b>${a.length}</b><span>Aktif Müşteri · ${S.musteri.length - a.length} Pasif${para() ? ` · Aylık ${tl(gelir)}` : ''}</span></div>
       <div class="pf-yig">${sek.map(([, l, n, i]) => `<i class="pf-s${i}" style="width:${yuzde(n, a.length)}%" title="${l}: ${n}"></i>`).join('')}</div>
       <div class="leg">${sek.map(([s, l, n, i]) => `<div data-git='${esc(JSON.stringify({ v: 'musteri', sek: s, hz: '' }))}' role="button" tabindex="0" style="cursor:pointer"><i class="pf-s${i}"></i><span>${l}</span><b>${n}</b><em>%${yuzde(n, a.length)}</em></div>`).join('')}</div></div>
-    <div class="pf-kart"><b>Operatör</b>${Object.entries(a.reduce((o, m) => (o[m.operator || 'Yazılmadı'] = (o[m.operator || 'Yazılmadı'] || 0) + 1, o), {})).sort((x, y) => y[1] - x[1]).map(([o, n], i, r) => `<div class="pf-il"><span>${esc(o)}</span><i style="width:${yuzde(n, r[0][1])}%;background:var(--send)"></i><b>${n}</b></div>`).join('')}</div>
   </div>
 
   <div class="pf-bolum"><h2 class="bolum">Bekleyen İşler<small>Sıralı adımlı iş kartları</small></h2>
