@@ -2325,7 +2325,7 @@ th{background:#D0B0F0;color:#101A33;text-align:left;padding:7px 8px;font-weight:
   const tl = (n, kesir = 2) => n == null || n === '' ? '–' : gizli() ? '••••••' : Number(n).toLocaleString('tr-TR', { minimumFractionDigits: kesir, maximumFractionDigits: kesir }) + ' ₺';
   const para = (n, p) => n == null ? '–' : gizli() ? '••••••' : Number(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (p === 'USD' ? ' $' : ' ₺');
   const tr = (s) => String(s ?? '').toLocaleLowerCase('tr');
-  const rol = () => P.S.rol, yon = () => rol() === 'yonetici', parali = () => ['yonetici', 'muhasebe'].includes(rol());
+  const rol = () => P.S.rol, yon = () => rol() === 'yonetici', parali = () => rol() === 'yonetici';   // amounts: owner only (muhasebe does not see Satış, decision 492)
   const TABLO = ['satis_urun', 'satis_urun_fiyat', 'satis_aday', 'satis_teklif', 'satis_teklif_kalem', 'satis_teklif_tutar', 'satis_sevkiyat', 'satis_sevkiyat_cihaz', 'satis_sevkiyat_tutar'];
   const KAT = { santral: 'Santral', ses: 'Ses Paketi', vpn: 'VPN', internet: 'İnternet', metro: 'Metro Ethernet', ngn: '444 (NGN)', cagri_merkezi: 'Çağrı Merkezi', cihaz: 'Cihaz', kurulum: 'Kurulum', entegrasyon: 'Entegrasyon', diger: 'Diğer' };
   const PER = { aylik: 'Aylık', yillik: 'Yıllık', tek: 'Tek Seferlik' };
@@ -2336,7 +2336,7 @@ th{background:#D0B0F0;color:#101A33;text-align:left;padding:7px 8px;font-weight:
   const yukle = () => (yukleniyor ||= Promise.all(TABLO.map((t) => P.api.hepsi(t))).then((r) => { TABLO.forEach((t, i) => { D[t] = r[i]; }); yuklu = true; }).finally(() => { yukleniyor = null; }));
   const tazele = async () => { await yukle(); P.ciz(); };
   const fiyat = (urunId) => D.satis_urun_fiyat.find((f) => f.urun_id === urunId);
-  const bekle = (fn) => () => { if (!yuklu) { yukle().then(() => P.ciz()).catch(hata); return '<div class="pf-kart">Yükleniyor…</div>'; } return fn(); };
+  const bekle = (fn) => () => { if (!['yonetici', 'teknik'].includes(rol())) return '<div class="note">Bu bölümü görme yetkiniz yok.</div>'; if (!yuklu) { yukle().then(() => P.ciz()).catch(hata); return '<div class="pf-kart">Yükleniyor…</div>'; } return fn(); };
   const uyar = (t, iyi) => { const n = $('#note'); n.textContent = t; n.hidden = !t; n.style.background = iyi ? 'var(--send-soft)' : ''; n.style.color = iyi ? 'var(--send)' : ''; if (t) setTimeout(() => { if (n.textContent === t) n.hidden = true; }, 6000); };
   const hataMetni = (e) => e?.code === '42501' && !/[ğüşıöç]/i.test(e?.message || '') ? 'Bu işlem için yetkiniz yok.' : (e?.message || 'Kaydedilemedi.');
   const hata = (e) => uyar(hataMetni(e));
@@ -2346,10 +2346,10 @@ th{background:#D0B0F0;color:#101A33;text-align:left;padding:7px 8px;font-weight:
   const alt = '<div class="note" id="kHata" hidden></div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="pf-btn" id="kKapat">Kapat</button><button class="pf-btn ana primary">Kaydet</button></div>';
   const sayi = (v) => v === '' || v == null ? null : Number(String(v).replace(',', '.'));
 
-  // Menu: vpn sees no Satış, teknik only Sevkiyat, muhasebe reads everything.
-  const menuGoster = () => { const r = rol();
-    document.querySelectorAll('[data-v^="satis-"]').forEach((b) => { b.hidden = r === 'vpn' || !r || (r === 'teknik' && b.dataset.v !== 'satis-sevkiyat'); });
-    const g = document.getElementById('sbSatis'); if (g) g.hidden = r === 'vpn' || !r; };
+  // Menu: only yönetici sees Satış; teknik sees Sevkiyat alone; muhasebe and vpn see nothing.
+  const menuGoster = () => { const r = rol(), yok = !['yonetici', 'teknik'].includes(r);
+    document.querySelectorAll('[data-v^="satis-"]').forEach((b) => { b.hidden = yok || (r === 'teknik' && b.dataset.v !== 'satis-sevkiyat'); });
+    const g = document.getElementById('sbSatis'); if (g) g.hidden = yok; };
   // Portföy redraws #v on every change (and may already have drawn before this file ran), so follow that.
   new MutationObserver(menuGoster).observe(document.getElementById('v'), { childList: true }); menuGoster();
 
