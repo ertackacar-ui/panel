@@ -1702,7 +1702,6 @@ const Isler = (() => {
   const ITR = { kurulum: 'Kurulum', degisiklik: 'Değişiklik', ariza: 'Arıza', vpn: 'VPN', entegrasyon: 'Entegrasyon', diger: 'Diğer' }, PR = { tek: 'Tek Sefer', aylik: 'Aylık', yillik: 'Yıllık' };
   // Hand-made step lists for the "İş Aç" window (any role that opens jobs). Server templates (S.sablon) are the owner's ready flows.
   const SABLON = [
-    ['Yeni Müşteri Kurulumu', 'kurulum', 'resmi', [['Yazılı Teklif ve Ücret Onayı', 'satis_finans'], ['Altyapı, IP ve VPN Erişimi', 'vpn_altyapi'], ['Santral Kurulumu ve Geçiş', 'teknik_santral'], ['Eğitim ve Teslim', 'teknik_santral'], ['İlk Fatura', 'satis_finans']]],
     ['VPN Kurulumu', 'vpn', 'resmi', [['Ücret Onayı', 'satis_finans'], ['VPN Kurulumu ve Erişim Testi', 'vpn_altyapi']]],
     ['Entegrasyon', 'entegrasyon', 'resmi', [['Yazılı Teklif ve Ücret Onayı', 'satis_finans'], ['Veritabanı ve IP Yetkisi', 'vpn_altyapi'], ['Entegrasyon Kurulumu', 'entegrasyon_veri'], ['Faturalama Periyodu Tanımı', 'satis_finans']]],
     ['Santral Arızası', 'ariza', 'anlik', [['Arızayı Gider', 'teknik_santral']]],
