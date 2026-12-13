@@ -991,6 +991,7 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
 dialog.pf-genis{width:min(860px,calc(100vw - 24px))}
 .app.mAcik #btnExcel:not([hidden]),.app.mAcik #pfTema,.app.mAcik #cikis{display:flex}
 @media (max-width:700px){.pf-g2,.pf-g3{grid-template-columns:1fr}.pf-hz,.pf-hz5{grid-template-columns:1fr 1fr}}
+[data-rol="muhasebe"] #sbSatis,[data-rol="muhasebe"] .nv[data-v^="satis-"]{display:none!important}
 </style>
 
 <div id="giris" class="pf-giris" hidden>
@@ -999,6 +1000,7 @@ dialog.pf-genis{width:min(860px,calc(100vw - 24px))}
   <form id="fGiris" style="display:flex;flex-direction:column;gap:10px">
     <input id="gE" type="email" placeholder="E-posta" autocomplete="username" required>
     <input id="gP" type="password" placeholder="Parola" autocomplete="current-password" required>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer"><input id="gPG" type="checkbox" style="width:auto"> Parolayı Göster</label>
     <button class="pf-btn ana primary">Giriş Yap</button>
     <div class="note" id="gHata" hidden></div>
   </form>
@@ -1139,6 +1141,8 @@ async function yukle() {
 }
 
 function ciz() {
+  document.documentElement.dataset.rol = S.rol || '';
+  if (S.rol === 'muhasebe' && String(S.v).startsWith('satis-')) S.v = 'ozet';   // accounting sees no Satış (owner, 13 Dec 2026)
   $$('.nv[data-v]').forEach((b) => b.setAttribute('aria-current', b.dataset.v === (S.v === 'firma' ? 'musteri' : S.v)));
   $('#sub').textContent = S.ad; $('#nvM').textContent = aktif().length || ''; $('#nvC').textContent = S.cihaz.length || '';
   $('#nvE').textContent = aktif().filter((m) => eksikler(m).length).length || '';
@@ -1380,7 +1384,7 @@ function firma() {
       <div class="et"><span class="pf-et mor">${no(m)}</span><span class="pf-et">${SK[m.sektor]}</span><span class="pf-et ${m.durum === 'aktif' ? 'iyi' : 'kotu'}">${m.durum === 'aktif' ? 'Aktif' : 'Pasif'}</span>${m.il ? `<span class="pf-et">${esc(m.il)}${m.ilce ? ' / ' + esc(m.ilce) : ''}</span>` : ''}${yil != null ? `<span class="pf-et">${yil < 1 ? 'Bu Yıl Müşteri Oldu' : yil + ' Yıllık Müşteri'}</span>` : ''}</div>
       <h1>${esc(m.ad)}</h1>
       <div class="kim">${kisiler[0] ? `<span><b>${esc(kisiler[0].ad)}</b>${kisiler[0].gorev ? ' · ' + esc(kisiler[0].gorev) : ''}</span>` : `<span>${yok} Yetkili</span>`}${cep ? `<span>${telYaz(cep.deger)}</span>` : ''}${mail ? `<span>${esc(mail.deger)}</span>` : ''}</div></div></div>
-    <div class="pf-ak">${cep ? `<a class="pf-btn" href="tel:+${esc(cep.deger)}">Ara</a>` : ''}${wa ? `<a class="pf-btn" href="https://wa.me/${esc(wa.deger)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${mail ? `<a class="pf-btn" href="mailto:${esc(mail.deger)}">E-posta</a>` : ''}${para() && /^https:\/\//.test(m.parasut_url || '') ? `<a class="pf-btn" href="${esc(m.parasut_url)}" target="_blank" rel="noopener">Paraşüt</a>` : ''}${KD.map((fn) => { try { return fn(m) || ''; } catch { return ''; } }).join('')}${S.rol !== 'vpn' ? `<button class="pf-btn ana primary" data-duz="${id}">Düzenle</button>` : ''}</div></div>
+    <div class="pf-ak">${cep ? `<a class="pf-btn" href="tel:+${esc(cep.deger)}">Ara</a>` : ''}${wa ? `<a class="pf-btn" href="https://wa.me/${esc(wa.deger)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${mail ? `<a class="pf-btn" href="mailto:${esc(mail.deger)}">E-posta</a>` : ''}${para() && /^https:\/\//.test(m.parasut_url || '') ? `<a class="pf-btn" href="${esc(m.parasut_url)}" target="_blank" rel="noopener">Paraşüt</a>` : ''}${(S.rol === 'muhasebe' ? [] : KD).map((fn) => { try { return fn(m) || ''; } catch { return ''; } }).join('')}${S.rol !== 'vpn' ? `<button class="pf-btn ana primary" data-duz="${id}">Düzenle</button>` : ''}</div></div>
     <div class="et">${uy.map(([c, x]) => `<span class="pf-et ${c}">${esc(x)}</span>`).join('')}</div></div>
 
   <section class="kpi pf-4">
@@ -1684,6 +1688,7 @@ const menu = (a) => { $('#app').classList.toggle('mAcik', a); $('#mBack').hidden
 $('#mMenu').onclick = () => menu(true); $('.sb-brand').onclick = (e) => { if (innerWidth < 900 && !$('#app').classList.contains('mAcik') && !e.target.closest('#mKapat')) menu(true); }; $('#mKapat').onclick = $('#mBack').onclick = () => menu(false);
 $('#btnExcel').onclick = excel;
 $('#cikis').onclick = async () => { await api.cikis(); location.reload(); };
+$('#gPG').onchange = (e) => { $('#gP').type = e.target.checked ? 'text' : 'password'; };
 $('#fGiris').onsubmit = async (e) => { e.preventDefault(); const h = $('#gHata'); h.hidden = true;
   try { await api.giris($('#gE').value.trim(), $('#gP').value); basla(); } catch { h.textContent = 'E-posta ya da parola hatalı.'; h.hidden = false; } };
 
