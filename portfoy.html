@@ -1003,6 +1003,15 @@ dialog.pf-genis{width:min(860px,calc(100vw - 24px))}
     <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer"><input id="gPG" type="checkbox" style="width:auto"> Parolayı Göster</label>
     <button class="pf-btn ana primary">Giriş Yap</button>
     <div class="note" id="gHata" hidden></div>
+    <button type="button" id="gUnut" style="background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;align-self:center">Parolamı Unuttum</button>
+  </form>
+  <form id="fSifre" hidden style="display:flex;flex-direction:column;gap:10px">
+    <span style="font-size:14px">Yeni parolanızı belirleyin (en az 8 karakter).</span>
+    <input id="sP1" type="password" placeholder="Yeni Parola" autocomplete="new-password" minlength="8" required>
+    <input id="sP2" type="password" placeholder="Yeni Parola (Tekrar)" autocomplete="new-password" minlength="8" required>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer"><input id="sPG" type="checkbox" style="width:auto"> Parolayı Göster</label>
+    <button class="pf-btn ana primary">Parolayı Kaydet</button>
+    <div class="note" id="sHata" hidden></div>
   </form>
 </div>
 
@@ -1051,6 +1060,8 @@ dialog.pf-genis{width:min(860px,calc(100vw - 24px))}
 <script>
 // Real server: the same Supabase project and the same login as the Tahsilat panel (shared session on the same address).
 const api = (() => {
+  // A link from a "set your password" e-mail (invite or reset) carries its kind in the address; note it before the client consumes it.
+  const baglanti = /type=(recovery|invite)/.exec(location.hash + location.search)?.[1] || null;
   const sb = window.supabase.createClient('https://iktdtvkcvxstjqcpoqyl.supabase.co', 'sb_publishable_ULCRgGyDSeNnMSBAeDee0Q_D03eyXQz'); // public by design; RLS protects the data
   const ok = ({ data, error }) => { if (error) throw error; return data; };
   const eq = (q, m) => Object.entries(m).reduce((x, [k, v]) => x.eq(k, v), q);
@@ -1058,6 +1069,9 @@ const api = (() => {
     oturum: async () => !!(await sb.auth.getSession()).data.session,
     giris: async (email, password) => ok(await sb.auth.signInWithPassword({ email, password })),
     cikis: () => sb.auth.signOut(),
+    sifreBaglantisi: () => baglanti,
+    sifreIste: async (email) => ok(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname })),
+    sifreBelirle: async (password) => { ok(await sb.auth.updateUser({ password })); history.replaceState(null, '', location.pathname); },
     ben: async () => { const u = (await sb.auth.getUser()).data.user; if (!u) return null;
       const k = ok(await sb.from('portfoy_kullanicilar').select('ad,rol').eq('user_id', u.id).eq('aktif', true).maybeSingle()); return k && { ...k, user_id: u.id }; },
     // The server returns at most 1000 rows per request, so read in pages.
@@ -1690,10 +1704,25 @@ $('#btnExcel').onclick = excel;
 $('#cikis').onclick = async () => { await api.cikis(); location.reload(); };
 $('#gPG').onchange = (e) => { $('#gP').type = e.target.checked ? 'text' : 'password'; };
 $('#fGiris').onsubmit = async (e) => { e.preventDefault(); const h = $('#gHata'); h.hidden = true;
-  try { await api.giris($('#gE').value.trim(), $('#gP').value); basla(); } catch { h.textContent = 'E-posta ya da parola hatalı.'; h.hidden = false; } };
+  try { await api.giris($('#gE').value.trim(), $('#gP').value);
+    if ((await api.ben())?.rol === 'muhasebe' && !/deneme/.test(location.pathname)) { location.href = './'; return; }   // accounting starts in Tahsilat (owner, 13 Dec 2026)
+    basla(); } catch { h.textContent = 'E-posta ya da parola hatalı.'; h.hidden = false; } };
+
+$('#sPG').onchange = (e) => { $('#sP1').type = $('#sP2').type = e.target.checked ? 'text' : 'password'; };
+$('#gUnut').onclick = async () => { const h = $('#gHata'), e = $('#gE').value.trim(); h.hidden = false;
+  if (!e) { h.textContent = 'Önce e-posta adresinizi yazın.'; return; }
+  try { await api.sifreIste(e); h.textContent = 'Parola belirleme bağlantısı e-posta adresinize gönderildi.'; } catch { h.textContent = 'Bağlantı gönderilemedi. Biraz sonra yeniden deneyin.'; } };
+let sifreModu = !!api.sifreBaglantisi();   // came from an invite or reset e-mail: set a password before anything else
+$('#fSifre').onsubmit = async (e) => { e.preventDefault(); const h = $('#sHata'); h.hidden = true;
+  if ($('#sP1').value !== $('#sP2').value) { h.textContent = 'İki parola aynı değil.'; h.hidden = false; return; }
+  try { await api.sifreBelirle($('#sP1').value); sifreModu = false; $('#fSifre').hidden = true; $('#fGiris').hidden = false; basla(); }
+  catch (x) { h.textContent = /expired|invalid|session/i.test(x?.message || '') ? 'Bağlantının süresi dolmuş. Giriş ekranından Parolamı Unuttum ile yenisini isteyin.' : 'Parola kaydedilemedi: en az 8 karakter olmalı.'; h.hidden = false; } };
 
 async function basla() {
   const var_ = await api.oturum();
+  if (sifreModu) { $('#giris').hidden = false; $('#app').hidden = true; $('#fGiris').hidden = true; $('#fSifre').hidden = false;
+    if (!var_) { $('#sHata').textContent = 'Bağlantı geçersiz ya da süresi dolmuş. Giriş ekranından Parolamı Unuttum ile yenisini isteyin.'; $('#sHata').hidden = false; }
+    return; }
   $('#giris').hidden = var_; $('#app').hidden = !var_;
   if (!var_) return;
   try { await yukle(); ciz(); } catch (e) { $('#v').innerHTML = `<div class="note">Veri okunamadı: ${esc(e?.message || '')}</div>`; }
