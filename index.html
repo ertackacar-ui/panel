@@ -880,6 +880,16 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
 .ara-r em{color:var(--muted);font-size:12px;font-style:normal}
 .ara-yok{color:var(--muted);font-size:13px;margin:0;padding:10px 0}
 @media(max-width:640px){.ara-r{grid-template-columns:minmax(0,1fr) auto}.ara-r>div{grid-column:1/-1}.ara-r a,.ara-r em{justify-self:end}}
+
+/* Daraltılmış menü: simgenin üstüne gelince açılan bilgi penceresi */
+#fy{position:fixed;z-index:40;min-width:190px;max-width:260px;max-height:calc(100vh - 16px);overflow:auto;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:8px}
+#fy[hidden]{display:none}
+#fy .fy-b{display:block;font-size:14px;font-weight:700;padding:6px 10px 6px}
+#fy .fy-g{display:block;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:10px 10px 3px}
+#fy .fy-r{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;background:none;color:var(--muted);font-size:13px;text-align:left;padding:7px 10px;border-radius:8px;cursor:pointer}
+#fy .fy-r:hover{background:var(--idle-soft);color:var(--fg)}
+#fy .fy-r.on{color:var(--fg);font-weight:700}
+#fy .fy-r em{font-style:normal;font-variant-numeric:tabular-nums}
 /*GD-CSS-END*/
 /* Üst bant (Numara Taşıma karar 194 ile aynı): bölüm adı tam ortada, sağdaki simgeler sol menüyle aynı; logo ortada, ds ile aynı harf yüksekliği */
 .mhead{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 16px;margin-bottom:0!important;min-height:46px}
@@ -3199,6 +3209,22 @@ function araCiz(){ const q=$('araQ').value.trim(), L=araBul(q);
 { const k=document.createElement('section'); k.id='araKart'; k.innerHTML='<input type="search" id="araQ" placeholder="Müşteri Ara: Firma, Kişi ya da Telefon" aria-label="Müşteri Ara" autocomplete="off"><div id="araS"></div>';
   $('vOzet').prepend(k); $('araQ').addEventListener('input',araCiz);
   k.addEventListener('click',e=>{ const b=e.target.closest('[data-araf]'); if(b) asFirmaAc(b.dataset.araf); }); }
+/* Daraltılmış menüde bir simgenin üstüne gelince açılan küçük bilgi penceresi (alt başlıklar burada tıklanır) */
+{ const SUB={musteri:'sbF',gelir:'sbGl',gider:'sbGd',hareket:'sbHr'}; let fy=null, kpt=0, kaynak=null;
+  const masa=()=>window.matchMedia('(min-width:900px)').matches&&$('app').classList.contains('dar');
+  function ac(nv){ if(!masa()) return; clearTimeout(kpt); if(kaynak&&kaynak!==nv&&kaynak.dataset.t){ kaynak.title=kaynak.dataset.t; }
+    kaynak=nv; if(nv.title){ nv.dataset.t=nv.title; nv.removeAttribute('title'); }
+    const ad=nv.dataset.t||(nv.querySelector('span')||{}).textContent||'', kap=SUB[nv.dataset.v]&&$(SUB[nv.dataset.v]); let h='<b class="fy-b">'+esc(ad)+'</b>';
+    if(kap){ const r=(b)=>{ const e=(b.querySelector('em')||{}).textContent||''; return '<button type="button" class="fy-r'+(b.getAttribute('aria-pressed')==='true'?' on':'')+'" data-fi="'+KP.push(b)+'"><span>'+esc((b.querySelector('span')||b).textContent)+'</span>'+(e?'<em>'+esc(e)+'</em>':'')+'</button>'; }; KP.length=0;
+      [...kap.querySelectorAll('.sf')].forEach(b=>{ if(b.classList.contains('sf-g')) h+='<i class="fy-g">'+esc((b.querySelector('span')||b).textContent)+'</i>'; else h+=r(b); }); }
+    if(!fy){ fy=document.createElement('div'); fy.id='fy'; document.body.appendChild(fy); fy.addEventListener('mouseenter',()=>clearTimeout(kpt)); fy.addEventListener('mouseleave',kapat);
+      fy.addEventListener('click',e=>{ const b=e.target.closest('[data-fi]'); if(!b) return; const o=KP[b.dataset.fi-1]; fy.hidden=true; if(o) o.click(); }); }
+    fy.innerHTML=h; fy.hidden=false; const R=nv.getBoundingClientRect(); fy.style.left=(R.right+8)+'px'; fy.style.top='0px';
+    const H=fy.offsetHeight; fy.style.top=Math.max(8,Math.min(R.top+R.height/2-22,innerHeight-H-8))+'px'; }
+  const KP=[];
+  function kapat(){ clearTimeout(kpt); kpt=setTimeout(()=>{ if(fy) fy.hidden=true; if(kaynak&&kaynak.dataset.t) kaynak.title=kaynak.dataset.t; },180); }
+  document.querySelectorAll('.side .nv').forEach(n=>{ n.addEventListener('mouseenter',()=>ac(n)); n.addEventListener('focus',()=>ac(n)); n.addEventListener('mouseleave',kapat); n.addEventListener('blur',kapat); n.addEventListener('click',()=>{ if(fy) fy.hidden=true; }); });
+}
 /*GD-JS-END*/
 /*OT-JS*/
 /* Ödeme Talimatları (Modül 7). Durum: talimat/durum {dur, f:{firmaId:{d,gun,dt,kt,s4,banka,atla,hata,ht}}}; çekimler: talimat/cekim-YYYY-MM {l:{k:{f,t,tu,d,n}}}.
