@@ -65,8 +65,8 @@
   #asisGit { border: 0; border-radius: 12px; padding: 0 20px; color: #fff; font-weight: 700; background: linear-gradient(90deg, #896eef, #cb6ad8); }
   #asisGit:disabled { opacity: .5; cursor: default; }
   /* Bugün: everything that happened in the company, from every module, as one activity feed (owner, 14 Dec 2026) */
-  :root { --m-tah: #0b7c86; --m-tas: #12805c; --m-por: #6a4fd6; --m-sat: #a8296f; }
-  :root[data-koyu] { --m-tah: #4fd1d9; --m-tas: #5fd0a2; --m-por: #b3a1f7; --m-sat: #ff8fc0; }
+  :root { --m-tah: #0b7c86; --m-tas: #12805c; --m-por: #6a4fd6; --m-sat: #a8296f; --m-gid: #a3541a; --m-stk: #2f66ad; }
+  :root[data-koyu] { --m-tah: #4fd1d9; --m-tas: #5fd0a2; --m-por: #b3a1f7; --m-sat: #ff8fc0; --m-gid: #f0b27a; --m-stk: #8ab4f0; }
   #bugun { position: fixed; top: 0; right: 0; bottom: 0; left: var(--sol, 296px); z-index: 10; overflow-y: auto; display: none;
            background: var(--zemin); color: var(--a-yazi); font: 15px/1.5 "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
            scrollbar-color: var(--a-cizgi) transparent; }
@@ -84,7 +84,7 @@
   .b-sec button { border: 0; background: none; padding: 7px 16px; border-radius: 9px; font: inherit; font-size: 14px; font-weight: 500; color: var(--a-soluk); cursor: pointer; }
   .b-sec button:hover { color: var(--a-yazi); }
   .b-sec button[aria-pressed=true] { background: var(--a-yuz); color: var(--a-yazi); font-weight: 700; box-shadow: 0 1px 3px rgba(16, 26, 51, .14); }
-  .b-govde { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
+  .b-govde { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; }
   .b-suz { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
   .b-suz button { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--a-cizgi); background: var(--a-yuz); color: var(--a-yazi);
                   border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
@@ -109,7 +109,39 @@
   .b-r .t { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .b-yok { padding: 44px 24px; text-align: center; color: var(--a-soluk); }
   .b-yok b { display: block; color: var(--a-yazi); font-size: 17px; margin-bottom: 4px; }
-  .b-yan { position: sticky; top: 28px; display: grid; gap: 22px; }
+  .b-yan { display: grid; gap: 26px; }
+  .b-sol { display: grid; gap: 26px; min-width: 0; }
+  .b-sol h2 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+  .b-plan form { display: flex; gap: 8px; margin-bottom: 10px; }
+  .b-plan input[type=text] { flex: 1; min-width: 0; font: inherit; color: var(--a-yazi); background: var(--a-yuz); border: 1px solid var(--a-cizgi); border-radius: 10px; padding: 10px 14px; }
+  .b-plan input[type=text]::placeholder { color: var(--a-soluk); }
+  .b-plan input[type=text]:focus { outline: none; border-color: #896eef; }
+  .b-plan form button { border: 0; border-radius: 10px; padding: 0 18px; font: inherit; font-weight: 700; color: #fff; background: linear-gradient(90deg, #896eef, #cb6ad8); cursor: pointer; }
+  .b-pl { margin: 0; padding: 0; list-style: none; background: var(--a-yuz); border: 1px solid var(--a-cizgi); border-radius: 14px; overflow: hidden; }
+  .b-pl li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 16px; border-top: 1px solid var(--a-cizgi); }
+  .b-pl li:first-child { border-top: 0; }
+  .b-pl input[type=checkbox] { width: 18px; height: 18px; accent-color: #896eef; cursor: pointer; margin: 0; }
+  .b-pl li.bitti span { color: var(--a-soluk); text-decoration: line-through; }
+  .b-pl li span { overflow-wrap: anywhere; }
+  .b-pl li small { color: var(--a-soluk); font-size: 13px; white-space: nowrap; }
+  .b-pl li.oto { grid-template-columns: 22px minmax(0, 1fr) auto; cursor: pointer; }
+  .b-pl li.oto:hover { background: var(--a-yumusak); }
+  .b-pl li.oto i { width: 8px; height: 8px; border-radius: 50%; background: var(--renk); justify-self: center; }
+  .b-pl .sil { border: 0; background: none; color: var(--a-soluk); font: inherit; font-size: 13px; cursor: pointer; padding: 2px 4px; }
+  .b-pl .sil:hover { color: var(--a-yazi); text-decoration: underline; }
+  .b-pl .bos { display: block; padding: 18px 16px; color: var(--a-soluk); }
+  .b-para { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--a-cizgi); }
+  .b-para div { padding: 12px 2px; border-bottom: 1px solid var(--a-cizgi); }
+  .b-para div:nth-child(odd) { padding-right: 12px; }
+  .b-para span { display: block; font-size: 14px; color: var(--a-soluk); }
+  .b-para b { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .b-para .tam { grid-column: 1 / -1; }
+  .b-lis { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--a-cizgi); }
+  .b-lis li { padding: 10px 2px; border-bottom: 1px solid var(--a-cizgi); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
+  .b-lis li b { font-weight: 600; overflow-wrap: anywhere; } .b-lis li small { grid-column: 1; color: var(--a-soluk); font-size: 14px; overflow-wrap: anywhere; }
+  .b-lis li em { font-style: normal; color: var(--a-soluk); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .b-lis li em.gec { color: var(--m-sat); font-weight: 600; }
+  .b-not { margin: 0; padding: 10px 2px; border-top: 1px solid var(--a-cizgi); border-bottom: 1px solid var(--a-cizgi); color: var(--a-soluk); font-size: 14px; }
   .b-yan h2 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
   .b-oz { margin: 0; border-top: 1px solid var(--a-cizgi); }
   .b-oz button { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 4px 10px; align-items: baseline; width: 100%; padding: 12px 2px; border: 0; border-bottom: 1px solid var(--a-cizgi);
@@ -123,7 +155,7 @@
   .b-ekip { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--a-cizgi); }
   .b-ekip li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--a-cizgi); }
   .b-ekip li span { color: var(--a-soluk); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  @media (max-width: 1099px) { .b-govde { grid-template-columns: minmax(0, 1fr); } .b-yan { position: static; order: -1; } }
+  @media (max-width: 1099px) { .b-govde { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 899px) { .b-ic { padding: 18px 14px 36px; } .b-ust h1 { font-size: 24px; } .b-cumle { font-size: 16px; }
     .b-r { grid-template-columns: 34px minmax(0, 1fr) auto; padding: 12px 14px; gap: 12px; } .b-r time { grid-column: 2; grid-row: 2; font-size: 13px; } .b-r .b-ik { grid-row: 1 / span 2; } .b-r .t { grid-row: 1 / span 2; } }
   @media (prefers-reduced-motion: reduce) { iframe, #cubuk, #asis, #asisArka { transition: none !important; } }
@@ -151,7 +183,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 18;
+  const SURUM = 19;
   fetch('surum.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => {
     if (j.s > SURUM && sessionStorage.getItem('dsSurum') !== String(j.s)) { sessionStorage.setItem('dsSurum', String(j.s)); location.reload(); }
   }).catch(() => {});
@@ -296,7 +328,7 @@
   // ---- Bugün: the day's events from every module (server function panel_olaylar, read with the user's own rights) ----
   const SUPA = 'https://iktdtvkcvxstjqcpoqyl.supabase.co', ANAH = 'sb_publishable_ULCRgGyDSeNnMSBAeDee0Q_D03eyXQz';
   const jeton = () => { const k = Object.keys(localStorage).find((x) => /^sb-.*-auth-token$/.test(x)); try { return k && JSON.parse(localStorage.getItem(k)).access_token; } catch { return null; } };
-  const MODKEY = { 'Tahsilat': 'tahsilat', 'Portföy': 'portfoy', 'Satış': 'satis', 'Numara Taşıma': 'tasima' };
+  const MODKEY = { 'Tahsilat': 'tahsilat', 'Giderler': 'tahsilat', 'Portföy': 'portfoy', 'Stok': 'portfoy', 'Satış': 'satis', 'Numara Taşıma': 'tasima' };
   const tl = (n) => Number(n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
   const gunAd = (d) => d.toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', weekday: 'long' });
   let aralik = 'bugun';
@@ -313,18 +345,22 @@
     edv: '<path d="M12 3l7 3v5c0 4.4-3 7.9-7 10-4-2.1-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/>', adim: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
     is_acildi: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>', is_bitti: '<path d="M5 21V4h11l-2 4 2 4H5"/>',
     teklif: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>', teklif_onay: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 15l2 2 4-4"/>',
+    gider: '<path d="M7 17L17 7M9 7h8v8"/>', stok_giris: '<path d="M3 9l9-5 9 5v8l-9 5-9-5z"/><path d="M12 9v7M9 13l3 3 3-3"/>', stok_cikis: '<path d="M3 9l9-5 9 5v8l-9 5-9-5z"/><path d="M12 16V9M9 12l3-3 3 3"/>',
     aday: '<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.3-5.5 6.5-5.5 1.200 0 2.300.3 3.200.8M18 14v6M15 17h6"/>', sevkiyat: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>' };
-  const RENK = { 'Tahsilat': 'var(--m-tah)', 'Numara Taşıma': 'var(--m-tas)', 'Portföy': 'var(--m-por)', 'Satış': 'var(--m-sat)' };
-  let olaylar = null, suz = '';
+  const RENK = { 'Tahsilat': 'var(--m-tah)', 'Giderler': 'var(--m-gid)', 'Numara Taşıma': 'var(--m-tas)', 'Portföy': 'var(--m-por)', 'Satış': 'var(--m-sat)', 'Stok': 'var(--m-stk)' };
+  let olaylar = null, suz = '', durum = null, planlar = null;
   const cumleKur = (o) => {
     const p = [];
     if (o.od.length) p.push('<b>' + o.od.length + ' ödeme</b> ile <b>' + tl(o.odTop) + '</b> tahsil edildi');
+    if (o.gid.length) p.push('<b>' + tl(o.gidTop) + '</b> gider ödendi');
     if (o.tas.length) p.push('<b>' + o.tas.length + ' firmanın</b> numarası taşındı');
     if (o.edv.length) p.push('<b>' + o.edv.length + '</b> e-Devlet onayı geldi');
     if (o.adim.length) p.push('<b>' + o.adim.length + ' iş adımı</b> tamamlandı');
     if (o.tek.length) p.push('<b>' + o.tek.length + ' teklif</b> hazırlandı');
     if (o.onay.length) p.push('<b>' + o.onay.length + ' teklif</b> onaylandı');
     if (o.aday.length) p.push('<b>' + o.aday.length + ' yeni aday</b> eklendi');
+    if (o.stG.length) p.push('<b>' + o.stG.length + ' cihaz</b> depoya girdi');
+    if (o.stC.length) p.push('<b>' + o.stC.length + ' cihaz</b> depodan çıktı');
     const on = { bugun: 'Bugün', dun: 'Dün', hafta: 'Bu hafta' }[aralik];
     if (!p.length) return { bugun: 'Bugün henüz kayıtlı bir hareket yok. Gün içinde ödemeler, taşımalar ve tamamlanan işler burada görünecek.', dun: 'Dün kayıtlı bir hareket olmadı.', hafta: 'Bu hafta kayıtlı bir hareket olmadı.' }[aralik];
     return on + ' ' + (p.length > 1 ? p.slice(0, -1).join(', ') + ' ve ' + p[p.length - 1] : p[0]) + '.';
@@ -333,8 +369,9 @@
     const ic = $a('bugunIc'), [b1, b2] = sinir(), rows = olaylar || [];
     const f = (m, t) => rows.filter((x) => x.modul === m && t.includes(x.tur));
     const o = { od: f('Tahsilat', ['odeme']), tas: f('Numara Taşıma', ['tas']), edv: f('Numara Taşıma', ['edv']), adim: f('Portföy', ['adim']), yeniIs: f('Portföy', ['is_acildi']), bitenIs: f('Portföy', ['is_bitti']),
-      tek: f('Satış', ['teklif']), onay: f('Satış', ['teklif_onay']), aday: f('Satış', ['aday']), sev: f('Satış', ['sevkiyat']) };
-    o.odTop = o.od.reduce((s, x) => s + Number(x.tutar || 0), 0);
+      tek: f('Satış', ['teklif']), onay: f('Satış', ['teklif_onay']), aday: f('Satış', ['aday']), sev: f('Satış', ['sevkiyat']),
+      gid: f('Giderler', ['gider']), stG: f('Stok', ['stok_giris']), stC: f('Stok', ['stok_cikis']) };
+    o.odTop = o.od.reduce((s, x) => s + Number(x.tutar || 0), 0); o.gidTop = o.gid.reduce((s, x) => s + Number(x.tutar || 0), 0);
     const tarih = aralik === 'hafta' ? gunAd(b1) + ' – ' + gunAd(new Date(b2 - 1)) : gunAd(b1);
     const ust = '<div class="b-ust"><div><h1>' + ({ bugun: 'Bugün', dun: 'Dün', hafta: 'Bu Hafta' }[aralik]) + ' <span>· ' + esc(tarih) + '</span></h1>' +
       '<p class="b-cumle">' + (olaylar ? cumleKur(o) : 'Günün hareketleri okunuyor…') + '</p></div><span class="bos"></span>' +
@@ -356,12 +393,49 @@
     const cok = (a) => a.filter(Boolean).join(' · ');
     const ozet = '<section><h2>Günün Özeti</h2><div class="b-oz">' +
       (o.od.length ? oz('Tahsilat', RENK['Tahsilat'], 'tahsilat', tl(o.odTop), o.od.length + ' ödeme alındı') : oz('Tahsilat', RENK['Tahsilat'], 'tahsilat', 'Ödeme alınmadı', null)) +
+      (o.gid.length ? oz('Giderler', RENK['Giderler'], 'tahsilat', tl(o.gidTop), o.gid.length + ' ödeme yapıldı') : oz('Giderler', RENK['Giderler'], 'tahsilat', 'Gider ödenmedi', null)) +
       (o.tas.length || o.edv.length ? oz('Numara Taşıma', RENK['Numara Taşıma'], 'tasima', o.tas.length ? o.tas.length + ' firmanın numarası taşındı' : 'Taşınan numara yok', o.edv.length ? o.edv.length + ' e-Devlet onayı geldi' : '') : oz('Numara Taşıma', RENK['Numara Taşıma'], 'tasima', 'Taşınan numara yok', null)) +
       (o.adim.length || o.yeniIs.length || o.bitenIs.length ? oz('İşler', RENK['Portföy'], 'portfoy', o.adim.length ? o.adim.length + ' adım tamamlandı' : 'Tamamlanan adım yok', cok([o.yeniIs.length && o.yeniIs.length + ' yeni iş açıldı', o.bitenIs.length && o.bitenIs.length + ' iş kapandı'])) : oz('İşler', RENK['Portföy'], 'portfoy', 'Tamamlanan adım yok', null)) +
-      (o.tek.length || o.onay.length || o.aday.length || o.sev.length ? oz('Satış', RENK['Satış'], 'satis', o.tek.length ? o.tek.length + ' teklif hazırlandı' : 'Yeni teklif yok', cok([o.onay.length && o.onay.length + ' teklif onaylandı', o.aday.length && o.aday.length + ' yeni aday', o.sev.length && o.sev.length + ' sevkiyat'])) : oz('Satış', RENK['Satış'], 'satis', 'Yeni teklif ya da aday yok', null)) + '</div></section>';
+      (o.tek.length || o.onay.length || o.aday.length || o.sev.length ? oz('Satış', RENK['Satış'], 'satis', o.tek.length ? o.tek.length + ' teklif hazırlandı' : 'Yeni teklif yok', cok([o.onay.length && o.onay.length + ' teklif onaylandı', o.aday.length && o.aday.length + ' yeni aday', o.sev.length && o.sev.length + ' sevkiyat'])) : oz('Satış', RENK['Satış'], 'satis', 'Yeni teklif ya da aday yok', null)) +
+      (o.stG.length || o.stC.length ? oz('Stok', RENK['Stok'], 'portfoy', cok([o.stG.length && o.stG.length + ' cihaz girdi', o.stC.length && o.stC.length + ' cihaz çıktı']), '') : oz('Stok', RENK['Stok'], 'portfoy', 'Cihaz hareketi yok', null)) + '</div></section>';
     const kisi = {}; o.adim.forEach((x) => { if (x.kisi) kisi[x.kisi] = (kisi[x.kisi] || 0) + 1; });
     const ekip = Object.keys(kisi).length ? '<section><h2>Ekip</h2><ul class="b-ekip">' + Object.entries(kisi).sort((a, b) => b[1] - a[1]).map(([a, n]) => '<li>' + esc(a) + '<span>' + n + ' adım</span></li>').join('') + '</ul></section>' : '';
-    ic.innerHTML = ust + '<div class="b-govde"><div>' + suzgec + '<div class="b-akis">' + (liste || bos) + '</div></div><aside class="b-yan">' + ozet + ekip + '</aside></div>';
+    const d = durum || {}, gunStr = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+    const kacGun = (iso) => Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 864e5));
+    // the day's plan: the person's own lines first, then what the system knows is due today
+    let plan = '';
+    if (aralik === 'bugun') {
+      const oto = [];
+      (d.bekleyen || []).filter((x) => x.benim).forEach((x) => oto.push(['portfoy', RENK['Portföy'], (x.firma ? x.firma + ': ' : '') + x.adim, 'Sıra Sizde' + (x.gun ? ' · ' + x.gun + ' gündür' : '')]));
+      (d.aranacak || []).forEach((x) => oto.push(['satis', RENK['Satış'], x.ad + (x.adim ? ': ' + x.adim : ''), x.tarih < gunStr ? 'Gecikti' : 'Bugün Aranacak']));
+      (d.teklifler || []).filter((x) => x.gecerlilik && x.gecerlilik <= gunStr).forEach((x) => oto.push(['satis', RENK['Satış'], (x.firma || 'Teklif') + ' teklifinin geçerliliği bitiyor', x.no || '']));
+      const kendi = (planlar || []).map((x) => '<li class="' + (x.bitti ? 'bitti' : '') + '"><input type="checkbox" data-plan="' + x.id + '"' + (x.bitti ? ' checked' : '') + ' aria-label="Tamamlandı"><span>' + esc(x.metin) + '</span>' +
+        '<small>' + (x.tarih < gunStr && !x.bitti ? 'Dünden Kalan · ' : '') + '<button type="button" class="sil" data-plansil="' + x.id + '">Sil</button></small></li>').join('');
+      const otoL = oto.map(([m, renk, a, b]) => '<li class="oto" data-git="' + m + '" style="--renk:' + renk + '"><i></i><span>' + esc(a) + '</span><small>' + esc(b) + '</small></li>').join('');
+      plan = '<section class="b-plan"><h2>Bugünün Planı</h2><form id="planForm"><input type="text" id="planYeni" maxlength="300" placeholder="Bugün ne yapacaksınız? Yazıp Enter\'a basın" aria-label="Yeni plan"><button>Ekle</button></form>' +
+        '<ul class="b-pl">' + (kendi + otoL || '<li class="bos" style="display:block">Bugün için yazılmış bir plan yok. Yukarıya yazarak başlayın; sırası size gelen işler ve aranacak adaylar da burada görünür.</li>') + '</ul></section>';
+    }
+    const pr = d.para || {};
+    const para = pr.alacak == null && pr.ay_tahsilat == null ? '' : '<section><h2>Para</h2><div class="b-para">' +
+      '<div><span>' + ({ bugun: 'Bugün Giren', dun: 'Dün Giren', hafta: 'Bu Hafta Giren' }[aralik]) + '</span><b>' + tl(o.odTop) + '</b></div><div><span>' + ({ bugun: 'Bugün Çıkan', dun: 'Dün Çıkan', hafta: 'Bu Hafta Çıkan' }[aralik]) + '</span><b>' + tl(o.gidTop) + '</b></div>' +
+      '<div><span>Bu Ay Tahsilat</span><b>' + tl(pr.ay_tahsilat) + '</b></div><div><span>Bu Ay Gider</span><b>' + tl(pr.ay_gider) + '</b></div>' +
+      '<div class="tam"><span>Kalan Alacak</span><b>' + tl(pr.alacak) + '</b> <span style="display:inline">· ' + (pr.borclu || 0) + ' borçlu firma</span></div></div></section>';
+    const bk = d.bekleyen || [], kisiB = {}; bk.forEach((x) => { (kisiB[x.kisi] = kisiB[x.kisi] || []).push(x); });
+    const bekleyen = '<section><h2>Bekleyen İşler</h2>' + (bk.length ? '<ul class="b-lis">' + Object.entries(kisiB).sort((a, b) => b[1].length - a[1].length).map(([k, l]) =>
+      '<li><b>' + esc(k) + '</b><em>' + l.length + ' iş</em><small>' + esc(l.slice(0, 2).map((x) => (x.firma ? x.firma + ': ' : '') + x.adim).join(' · ')) + (l.length > 2 ? ' ve ' + (l.length - 2) + ' iş daha' : '') + '</small></li>').join('') + '</ul>' : '<p class="b-not">Sırası bekleyen açık iş yok.</p>') + '</section>';
+    const tk = d.teklifler || [];
+    const teklif = '<section><h2>Açık Teklifler</h2>' + (tk.length ? '<ul class="b-lis">' + tk.slice(0, 8).map((x) => '<li><b>' + esc(x.firma || 'Teklif') + '</b><em class="' + (x.gecerlilik && x.gecerlilik < gunStr ? 'gec' : '') + '">' + kacGun(x.olusturma) + ' gündür</em>' +
+      '<small>' + esc((x.no ? x.no + ' · ' : '') + (x.durum === 'taslak' ? 'Taslak' : 'Gönderildi') + (x.gecerlilik ? ' · ' + new Date(x.gecerlilik).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }) + "'a kadar geçerli" : '')) + '</small></li>').join('') + '</ul>' : '<p class="b-not">Cevap bekleyen teklif yok. Teklifler Satış ekranında hazırlanınca burada listelenir.</p>') + '</section>';
+    const st = d.stok || {};
+    const stok = '<section><h2>Stok</h2>' + (st.toplam ? '<div class="b-para"><div><span>Depoda</span><b>' + st.depo + '</b></div><div><span>Müşteride</span><b>' + st.musteri + '</b></div><div><span>Yolda</span><b>' + st.yolda + '</b></div><div><span>Serviste</span><b>' + st.servis + '</b></div></div>'
+      : '<p class="b-not">Sistemde kayıtlı cihaz yok. Cihazlar Portföy › Cihazlar ve Stok ekranına girilince giren ve çıkanlar burada görünür.</p>') + '</section>';
+    ic.innerHTML = ust + '<div class="b-govde"><div class="b-sol">' + plan + '<section><h2>' + ({ bugun: 'Bugün Olanlar', dun: 'Dün Olanlar', hafta: 'Bu Hafta Olanlar' }[aralik]) + '</h2>' + suzgec + '<div class="b-akis">' + (liste || bos) + '</div></section></div>' +
+      '<aside class="b-yan">' + para + ozet + bekleyen + teklif + stok + ekip + '</aside></div>';
+  };
+  const planIstek = (yol, o) => fetch(SUPA + '/rest/v1/panel_plan' + yol, { ...o, headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + jeton(), prefer: 'return=minimal' } });
+  const planOku = async () => {
+    const g = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+    try { const r = await planIstek('?select=id,metin,bitti,tarih&or=(tarih.eq.' + g + ',bitti.eq.false)&order=bitti,olusturma', {}); planlar = r.ok ? await r.json() : []; } catch { planlar = []; }
   };
   const bugunCiz = async () => {
     const [b1, b2] = sinir(); olaylar = null; suz = ''; bugunBoya();
@@ -370,6 +444,10 @@
       const r = await fetch(SUPA + '/rest/v1/rpc/panel_olaylar', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + tok },
         body: JSON.stringify({ p_bas: b1.toISOString(), p_bit: b2.toISOString() }) });
       if (!r.ok) throw 0; olaylar = await r.json(); bugunBoya();
+      const h = { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + tok };
+      const [dr, pr2] = await Promise.all([fetch(SUPA + '/rest/v1/rpc/panel_durum', { method: 'POST', headers: h, body: '{}' }), planOku()]);
+      if (dr.ok) durum = await dr.json();
+      bugunBoya();
     } catch { $a('bugunIc').querySelector('.b-cumle').textContent = 'Hareketler okunamadı. Sayfayı yenileyip yeniden deneyin.'; }
   };
   // the screen sits to the right of the active module's side menu, whatever its width (wide, narrow, phone rail)
@@ -387,7 +465,20 @@
   $a('bugunIc').addEventListener('click', (e) => {
     const a = e.target.closest('[data-ar]'); if (a) { aralik = a.dataset.ar; bugunCiz(); return; }
     const z = e.target.closest('[data-suz]'); if (z) { suz = z.dataset.suz; bugunBoya(); return; }
+    const ps = e.target.closest('[data-plansil]'); if (ps) { planIstek('?id=eq.' + ps.dataset.plansil, { method: 'DELETE' }).then(planOku).then(bugunBoya); return; }
+    if (e.target.closest('[data-plan], #planForm')) return;
     const g = e.target.closest('[data-git]'); if (g) { window.dsBugun(false); window.dsGec(g.dataset.git); }
+  });
+  $a('bugunIc').addEventListener('change', (e) => {
+    const c = e.target.closest('[data-plan]'); if (!c) return;
+    planIstek('?id=eq.' + c.dataset.plan, { method: 'PATCH', body: JSON.stringify({ bitti: c.checked, bitis: c.checked ? new Date().toISOString() : null }) }).then(planOku).then(bugunBoya);
+  });
+  $a('bugunIc').addEventListener('submit', async (e) => {
+    if (e.target.id !== 'planForm') return; e.preventDefault();
+    const m = $a('planYeni').value.trim(); if (!m) return;
+    const r = await planIstek('', { method: 'POST', body: JSON.stringify({ metin: m }) });
+    if (!r.ok) { $a('planYeni').value = ''; $a('planYeni').placeholder = 'Plan kaydedilemedi. Biraz sonra yeniden deneyin.'; return; }
+    await planOku(); bugunBoya(); const y = $a('planYeni'); if (y) y.focus();
   });
   addEventListener('resize', () => { if (document.body.classList.contains('bugunAcik')) solAyarla(); });
 
