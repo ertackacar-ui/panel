@@ -1093,7 +1093,7 @@ const api = (() => {
 </script>
 <script>
 // Portföy screen for the shared panel. Talks to the server only through `api` (real: Supabase, deneme: in-memory).
-const HZ = [['santral','Santral','San'],['ses','Ses Paketi','Ses'],['vpn','VPN','VPN'],['internet','İnternet','İnt'],['sms','SMS','SMS'],
+const HZ = [['santral','Dahili','Dah'],['ses','Ses Paketi','Ses'],['vpn','VPN','VPN'],['internet','İnternet','İnt'],['sms','SMS','SMS'],
   ['numara_0850','0850 Numara','0850'],['numara_444','444 Numara','444'],['ngn','NGN','NGN'],['sunucu','Sunucu','Sun'],
   ['entegrasyon','Entegrasyon','Ent'],['cagri_merkezi','Çağrı Merkezi','ÇM'],['agent','Dijital Agent','Agt'],['crm','Dijital CRM','CRM']];
 const DR = { var: 'Var', yok: 'Yok', baska: 'Başka Sağlayıcı', dusunuyor: 'Düşünüyor', bilinmiyor: 'Bilinmiyor' };
@@ -1115,6 +1115,7 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 let gizli = false; try { gizli = localStorage.getItem('gizli') === '1'; } catch {}
 // Extension packages we sell: the package is the smallest one that covers the extensions in use (owner, 14 Dec 2026: 1 → 2, 3 → 5, 11 → 20).
 const PAKET = [2, 5, 10, 20, 35, 50];
+const kullanilan = (id) => { const a = hz(id, 'santral')?.adet; return a > 0 ? Number(a) : null; };   // used extensions (technical); portfoy_musteri.dahili is the billed package
 const paket = (n) => { n = Number(n); return n > 0 ? (PAKET.find((p) => p >= n) ?? null) : null; };
 const paketYaz = (n) => { const p = paket(n); return !(Number(n) > 0) ? '' : p ? `Paket ${p}` : 'Paket 50 Üstü'; };
 const tl = (n) => n == null || n === '' ? '–' : gizli ? '••••••' : Number(n).toLocaleString('tr-TR', { maximumFractionDigits: 0 }) + ' ₺';
@@ -1408,7 +1409,7 @@ function firma() {
 
   <section class="kpi pf-4">
     ${para() ? k('Aylık Tutar', tl(gelir || null), maliyetli(id) ? `Kâr ${tl(gelir - mal)}` : 'maliyet girilmedi') : k('Santral Türü', ST[m.santral_turu] || '–', m.operator || 'operatör yazılmadı')}
-    ${k('Dahili', m.dahili ?? '–', [paketYaz(m.dahili), `${cihaz.length} cihaz · ${num.length} numara`].filter(Boolean).join(' · '))}
+    ${S.rol === 'teknik' || S.rol === 'vpn' ? k('Dahili', kullanilan(id) ?? m.dahili ?? '–', [paketYaz(m.dahili), `${cihaz.length} cihaz · ${num.length} numara`].filter(Boolean).join(' · ')) : k('Dahili Paketi', m.dahili ?? '–', [kullanilan(id) ? `Kullanılan ${kullanilan(id)}` : 'Kullanılan girilmedi', `${cihaz.length} cihaz · ${num.length} numara`].join(' · '))}
     ${k('Ses Paketi', ses?.adet ? ses.adet.toLocaleString('tr-TR') + ' dk' : '–', sonK ? `${donemAd(sonK.donem)}: ${Math.round(sonK.dakika).toLocaleString('tr-TR')} dk` : 'kullanım raporu yok')}
     ${k('Aldığı Hizmet', HZ.filter(([t]) => durum(id, t) === 'var').length, `${HZ.length} hizmetten`)}
   </section>
@@ -1416,7 +1417,7 @@ function firma() {
   <div class="pf-fg">
     <div class="pf-kart gen"><h3><span class="bi"><i></i>Hizmetler</span><small>Yeşil: bizden alıyor · Sarı: düşünüyor · Mor: başka sağlayıcı</small></h3>
       <div class="pf-hzg">${HZ.map(([t, l]) => { const h = hz(id, t), d = h?.durum || 'bilinmiyor', a = S.tutar.find((x) => x.musteri_id === id && x.tur === t);
-        return `<div class="pf-hzt ${d}"><span>${l}</span><b>${DR[d]}</b><em>${[h?.adet ? h.adet.toLocaleString('tr-TR') + (t === 'ses' ? ' dk' : ' adet') : '', para() && a ? tl(a.aylik) : ''].filter(Boolean).join(' · ') || '&nbsp;'}</em></div>`; }).join('')}</div></div>
+        return `<div class="pf-hzt ${d}"><span>${l}</span><b>${DR[d]}</b><em>${[h?.adet ? h.adet.toLocaleString('tr-TR') + (t === 'ses' ? ' dk' : t === 'santral' ? ' dahili' : ' adet') + (t === 'santral' && paketYaz(h.adet) ? ' kullanılan · ' + paketYaz(h.adet) : '') : '', para() && a ? tl(a.aylik) : ''].filter(Boolean).join(' · ') || '&nbsp;'}</em></div>`; }).join('')}</div></div>
 
     <div class="pf-kart"><h3><span class="bi"><i></i>Paket Kullanımı</span><small>${ses?.adet ? 'Paket ' + ses.adet.toLocaleString('tr-TR') + ' dk' : 'Paket yazılı değil'}</small></h3>
       ${kul.length ? `<div class="pf-cb">${kul.map((x) => `<div title="${donemAd(x.donem)}: ${Math.round(x.dakika)} dk"><small>${Math.round(x.dakika).toLocaleString('tr-TR')}</small><i class="${ses?.adet && Number(x.dakika) > ses.adet ? 'as' : ''}" style="height:${Math.max(3, Math.round(Number(x.dakika) / enCok * 78))}%"></i></div>`).join('')}</div>
@@ -1443,7 +1444,7 @@ function firma() {
       <dt>Adres</dt><dd>${v(m.adres)}</dd><dt>İl / İlçe</dt><dd>${v(m.il)} / ${v(m.ilce)}</dd><dt>Kullandığı Program</dt><dd>${v(m.yazilim)}</dd></dl></div>
 
     <div class="pf-kart"><h3><span class="bi"><i></i>Teknik</span></h3><dl class="pf-dl">
-      <dt>Santral Türü</dt><dd>${ST[m.santral_turu] || yok}</dd><dt>Operatör</dt><dd>${m.operator ? esc(m.operator) : yok}</dd><dt>Dahili Sayısı</dt><dd>${m.dahili == null ? yok : `${m.dahili}${paketYaz(m.dahili) ? ` · <b>${paketYaz(m.dahili)}</b>` : ''}`}</dd><dt>Anons</dt><dd>${m.anons == null ? '–' : m.anons ? 'Var' : 'Yok'}</dd>
+      <dt>Santral Türü</dt><dd>${ST[m.santral_turu] || yok}</dd><dt>Operatör</dt><dd>${m.operator ? esc(m.operator) : yok}</dd><dt>Dahili Sayısı</dt><dd>${m.dahili == null && !kullanilan(id) ? yok : `${kullanilan(id) ? `Kullanılan ${kullanilan(id)}` : 'Kullanılan girilmedi'}${paketYaz(m.dahili) ? ` · <b>${paketYaz(m.dahili)}</b>` : ''}`}</dd><dt>Anons</dt><dd>${m.anons == null ? '–' : m.anons ? 'Var' : 'Yok'}</dd>
       <dt>Santral Adresi</dt><dd id="snAlan">${!santralGorur() ? '<span style="color:var(--muted)">Yalnız yönetici, teknik ve VPN görür</span>' : S.santral.has(id) ? `<button class="pf-mini" data-sngoster="${id}">Göster</button> <span style="color:var(--muted);font-size:12px">Bakışınız kaydedilir</span>` : `<span style="color:var(--muted)">Kayıtlı değil</span>${santralYazar() ? ` <button class="pf-mini" data-snduz="${id}">Ekle</button>` : ''}`}</dd></dl></div>
 
     <div class="pf-kart gen"><h3><span class="bi"><i></i>Numaralar</span><small>${num.length} numara · ${num.filter((n) => n.ds_ait).length} tanesi Dijital Santral adına</small></h3>
@@ -1568,6 +1569,8 @@ function kart(id) {
         if ((ay != null || ml != null) && (!es || Number(es.aylik) !== (ay ?? 0) || (es.maliyet == null ? null : Number(es.maliyet)) !== ml)) await api.yaz('portfoy_hizmet_tutar', { musteri_id: id, tur: t, aylik: ay ?? 0, maliyet: ml }, 'musteri_id,tur');
         if (ay == null && ml == null && es) await api.sil('portfoy_hizmet_tutar', { musteri_id: id, tur: t });
       }
+      const ys = $('[data-hz="santral"][data-a="adet"]')?.value; const yeniKul = ys === undefined || ys === '' ? null : Number(ys);
+      if (yeniKul > 0 && paket(yeniKul) && paket(yeniKul) !== m.dahili) await api.degistir('portfoy_musteri', { id }, { dahili: paket(yeniKul) });   // billed package follows the used count
       await yukle(); ciz(); d.close(); uyar('Kaydedildi.', true);
     } catch (e) { kh(e); } };
   if (!d.open) d.showModal();
@@ -1858,7 +1861,8 @@ const Isler = (() => {
     const kg = kd.kargo, kargo = kg?.takip_no ? `Kargo: ${esc(kg.kargo_firma || '')} ${esc(kg.takip_no)}`.replace('  ', ' ') : 'Kargo: –';
     // Installation fields only on jobs whose steps need them (the new-installation template); the vpn role cannot read devices.
     const kurIs = ad.some((a) => (a.gerekli || []).some((k) => k === 'kurulum_sekli' || k === 'teslim_adresi'));
-    const ozet = [m?.santral_turu ? ST_[m.santral_turu] || esc(m.santral_turu) : 'Santral Türü: –', m?.dahili != null ? `${m.dahili} Dahili` : 'Dahili: –',
+    const kulD = (S.hizmet.find((h) => h.musteri_id === i.musteri_id && h.tur === 'santral')?.adet) || null;
+    const ozet = [m?.santral_turu ? ST_[m.santral_turu] || esc(m.santral_turu) : 'Santral Türü: –', m?.dahili != null || kulD ? `${kulD ? kulD + ' Dahili' : 'Dahili girilmedi'}${m?.dahili != null ? ' (Paket ' + m.dahili + ')' : ''}` : 'Dahili: –',
       S.rol === 'vpn' ? 'Cihaz: –' : `${cih.length} Cihaz (${macli} MAC'li)`, kurIs ? (i.kurulum_sekli ? KS[i.kurulum_sekli] || esc(i.kurulum_sekli) : 'Kurulum Şekli: –') : '', kargo,
       `VPN: ${vpnD}${vpnIs ? ` → <a data-iskart="${vpnIs.id}">VPN İşi</a>` : ''}${ust ? ` · <a data-iskart="${ust.id}">Ana İş</a>` : ''}`].filter(Boolean);
     const ekler = (kd.eksik || []).filter(([, e]) => e && e.length);
