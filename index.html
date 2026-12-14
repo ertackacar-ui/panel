@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Dijital Santral">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0f1535">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -22,9 +23,57 @@
   #cubuk { position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: 9; background: #7c6cf0;
            transition: width 600ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease; opacity: 0; }
   #cubuk.yuk { width: 70%; opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { iframe, #cubuk { transition: none; } }
+  /* Asistan: one wide panel that slides in from the right over any module (owner, 14 Dec 2026) */
+  :root { --a-yuz: #fff; --a-yazi: #101A33; --a-soluk: #4A5672; --a-cizgi: #EDE5D3; --a-yumusak: #F8F1E1; }
+  :root[data-koyu] { --a-yuz: #16253b; --a-yazi: #fbf6ee; --a-soluk: #c0cbdd; --a-cizgi: #2f4263; --a-yumusak: #1d2c44; }
+  #asisArka { position: fixed; inset: 0; z-index: 20; background: rgba(10, 16, 32, .35); opacity: 0; visibility: hidden;
+              transition: opacity 220ms ease, visibility 0s linear 220ms; }
+  #asis { position: fixed; top: 0; right: 0; bottom: 0; z-index: 21; width: min(760px, 100vw); display: flex; flex-direction: column;
+          background: var(--zemin); color: var(--a-yazi); border-left: 1px solid var(--a-cizgi); box-shadow: -18px 0 48px rgba(10, 16, 32, .18);
+          font: 15px/1.5 "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+          transform: translateX(100%); visibility: hidden; transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 300ms; }
+  body.asisAcik #asis { transform: none; visibility: visible; transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1); }
+  body.asisAcik #asisArka { opacity: 1; visibility: visible; transition: opacity 220ms ease; }
+  #asis header { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--a-cizgi); }
+  #asis header b { font-size: 18px; }
+  #asis header small { color: var(--a-soluk); font-size: 13px; }
+  #asis header .bos { flex: 1; }
+  #asis button { font: inherit; cursor: pointer; }
+  .a-dug { border: 1px solid var(--a-cizgi); background: var(--a-yuz); color: var(--a-yazi); border-radius: 8px; padding: 6px 12px; font-size: 13px; }
+  .a-dug:hover { border-color: #896eef; }
+  #asisKapat { border: 0; background: none; color: var(--a-soluk); font-size: 22px; line-height: 1; padding: 4px 8px; border-radius: 8px; }
+  #asisKapat:hover { color: var(--a-yazi); background: var(--a-yumusak); }
+  #asisAkis { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .a-bos { margin: auto 0; display: grid; gap: 14px; }
+  .a-bos p { margin: 0; color: var(--a-soluk); }
+  .a-oneri { display: flex; flex-wrap: wrap; gap: 8px; }
+  .a-oneri button { border: 1px solid #b9a6f5; background: var(--a-yuz); color: var(--a-yazi); border-radius: 999px; padding: 7px 14px; font-size: 14px; }
+  .a-oneri button:hover { background: var(--a-yumusak); }
+  .a-m { max-width: 92%; padding: 12px 16px; border-radius: 14px; white-space: normal; overflow-wrap: anywhere; }
+  .a-m.k { align-self: flex-end; background: linear-gradient(90deg, #896eef, #cb6ad8); color: #fff; border-bottom-right-radius: 4px; }
+  .a-m.a { align-self: flex-start; background: var(--a-yuz); border: 1px solid var(--a-cizgi); border-bottom-left-radius: 4px; }
+  .a-m.a.bekle { color: var(--a-soluk); }
+  .a-m.a.hata { color: #b0307e; }
+  .a-m p { margin: 0 0 8px; } .a-m p:last-child { margin: 0; }
+  .a-m ul { margin: 4px 0 8px; padding-left: 20px; }
+  .a-m table { border-collapse: collapse; margin: 6px 0; font-size: 14px; }
+  .a-m td, .a-m th { border: 1px solid var(--a-cizgi); padding: 4px 8px; text-align: left; }
+  #asisForm { display: flex; gap: 10px; padding: 14px 20px 18px; border-top: 1px solid var(--a-cizgi); }
+  #asisSoru { flex: 1; resize: none; min-height: 48px; max-height: 160px; font: inherit; color: var(--a-yazi); background: var(--a-yuz);
+              border: 1px solid var(--a-cizgi); border-radius: 12px; padding: 12px 14px; }
+  #asisSoru:focus { outline: none; border-color: #896eef; }
+  #asisGit { border: 0; border-radius: 12px; padding: 0 20px; color: #fff; font-weight: 700; background: linear-gradient(90deg, #896eef, #cb6ad8); }
+  #asisGit:disabled { opacity: .5; cursor: default; }
+  @media (prefers-reduced-motion: reduce) { iframe, #cubuk, #asis, #asisArka { transition: none !important; } }
 </style>
 <div id="cubuk"></div>
+<div id="asisArka"></div>
+<aside id="asis" aria-label="Asistan" aria-hidden="true">
+  <header><div><b>Asistan</b><br><small>Bütün modülleri görür: Tahsilat, Portföy, Satış, Numara Taşıma</small></div><span class="bos"></span>
+    <button class="a-dug" id="asisYeni" type="button">Yeni Sohbet</button><button id="asisKapat" type="button" title="Kapat" aria-label="Kapat">×</button></header>
+  <div id="asisAkis"></div>
+  <form id="asisForm"><textarea id="asisSoru" rows="1" placeholder="Bir soru yazın, örneğin: Bu ay kimler ödemedi ve numara taşıması bekleyenler hangileri?"></textarea><button id="asisGit">Sor</button></form>
+</aside>
 <script>
 (() => {
   // Opened inside a module frame (e.g. a module sent the user to "./"): hand over to the real shell and stop.
@@ -39,7 +88,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 15;
+  const SURUM = 16;
   fetch('surum.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => {
     if (j.s > SURUM && sessionStorage.getItem('dsSurum') !== String(j.s)) { sessionStorage.setItem('dsSurum', String(j.s)); location.reload(); }
   }).catch(() => {});
@@ -120,6 +169,68 @@
     }
   });
   mq.addEventListener && mq.addEventListener('change', temaKoy);
-  window.dsGec((location.hash.slice(1) in MOD) ? location.hash.slice(1) : 'tahsilat');
+  // ---- Asistan panel: asks the panel-asistan server function, which reads every module's data as the signed-in user ----
+  const $a = (id) => document.getElementById(id), akis = $a('asisAkis'), soruK = $a('asisSoru');
+  const ONERI = ['Bugün neye öncelik vermeliyim?', 'Borcu en yüksek 10 firma hangileri?', 'Numara taşımada e-Devlet onayı bekleyenler kimler?',
+    'Açık teklifler ve aranacak adaylar neler?', 'Bekleyen işler kimde, ne kadar?', 'Bu ay gelir ve gider durumu nasıl?'];
+  let gecmis = []; try { gecmis = JSON.parse(sessionStorage.getItem('dsAsis') || '[]'); } catch {}
+  const kaydet = () => { try { sessionStorage.setItem('dsAsis', JSON.stringify(gecmis.slice(-30))); } catch {} };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // small Markdown: paragraphs, "- " lists, | tables |, **bold**
+  const md = (s) => {
+    const sat = esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split('\n'); let o = '', liste = false, tablo = false;
+    for (const l of sat) {
+      const tl = l.trim();
+      if (/^\|.*\|$/.test(tl)) { if (/^\|[\s:|-]+\|$/.test(tl)) continue; if (!tablo) { o += '<table>'; tablo = true; } o += '<tr>' + tl.slice(1, -1).split('|').map((c) => '<td>' + c.trim() + '</td>').join('') + '</tr>'; continue; }
+      if (tablo) { o += '</table>'; tablo = false; }
+      if (/^[-*•] /.test(tl)) { if (!liste) { o += '<ul>'; liste = true; } o += '<li>' + tl.slice(2) + '</li>'; continue; }
+      if (liste) { o += '</ul>'; liste = false; }
+      if (tl) o += '<p>' + tl + '</p>';
+    }
+    return o + (liste ? '</ul>' : '') + (tablo ? '</table>' : '');
+  };
+  const ciz = () => {
+    akis.innerHTML = gecmis.length ? gecmis.map((g) => '<div class="a-m ' + (g.rol === 'user' ? 'k' : 'a') + (g.hata ? ' hata' : '') + '">' + (g.rol === 'user' ? esc(g.metin) : md(g.metin)) + '</div>').join('')
+      : '<div class="a-bos"><p>Panelin bütün modüllerine bakarak cevap veririm. Hiçbir şeyi değiştirmem, yalnız okurum.</p><div class="a-oneri">' + ONERI.map((x) => '<button type="button">' + esc(x) + '</button>').join('') + '</div></div>';
+    akis.scrollTop = akis.scrollHeight;
+  };
+  const MESAJ = { not_connected: 'Asistan henüz bağlı değil: sunucuya Claude anahtarının girilmesi gerekiyor.', rate_limited: 'Kısa sürede çok soru soruldu. Biraz sonra yeniden deneyin.',
+    unauthorized: 'Oturum doğrulanamadı. Sayfayı yenileyip yeniden giriş yapın.', needs_reauth: 'Claude anahtarı geçersiz. Sunucudaki anahtarın yenilenmesi gerekiyor.',
+    refused: 'Bu soruya cevap verilemedi. Soruyu farklı sorabilir misiniz?', unavailable: 'Asistana şu an ulaşılamıyor. Biraz sonra yeniden deneyin.' };
+  const sor = async (soru) => {
+    soru = String(soru || '').trim(); if (!soru || $a('asisGit').disabled) return;
+    const onceki = gecmis.filter((g) => !g.hata).map(({ rol, metin }) => ({ rol, metin }));
+    gecmis.push({ rol: 'user', metin: soru }); soruK.value = ''; ciz();
+    const bek = document.createElement('div'); bek.className = 'a-m a bekle'; bek.textContent = 'Modüllerin verisine bakıyorum…'; akis.append(bek); akis.scrollTop = akis.scrollHeight;
+    $a('asisGit').disabled = true;
+    let cevap, hata = false;
+    try {
+      const k = Object.keys(localStorage).find((x) => /^sb-.*-auth-token$/.test(x));
+      let tok = null; try { tok = k && JSON.parse(localStorage.getItem(k)).access_token; } catch {}
+      if (!tok) throw { code: 'unauthorized' };
+      const r = await fetch('https://iktdtvkcvxstjqcpoqyl.supabase.co/functions/v1/panel-asistan', { method: 'POST',
+        headers: { 'content-type': 'application/json', apikey: 'sb_publishable_ULCRgGyDSeNnMSBAeDee0Q_D03eyXQz', authorization: 'Bearer ' + tok },
+        body: JSON.stringify({ soru, gecmis: onceki, ekran: (MOD[location.hash.slice(1)] || [, ''])[1] }) });
+      const j = await r.json().catch(() => ({ code: 'unavailable' }));
+      if (j.cevap) cevap = j.cevap; else throw { code: j.code || 'unavailable' };
+    } catch (e) { cevap = MESAJ[e && e.code] || MESAJ.unavailable; hata = true; }
+    gecmis.push({ rol: 'assistant', metin: cevap, hata }); kaydet(); $a('asisGit').disabled = false; ciz(); soruK.focus();
+  };
+  window.dsAsistan = (ac) => {
+    const acilsin = ac === undefined ? !document.body.classList.contains('asisAcik') : ac;
+    document.body.classList.toggle('asisAcik', acilsin); $a('asis').setAttribute('aria-hidden', String(!acilsin));
+    if (acilsin) { ciz(); setTimeout(() => soruK.focus(), 50); }
+  };
+  $a('asisKapat').onclick = () => window.dsAsistan(false);
+  $a('asisArka').onclick = () => window.dsAsistan(false);
+  $a('asisYeni').onclick = () => { gecmis = []; kaydet(); ciz(); soruK.focus(); };
+  $a('asisForm').onsubmit = (e) => { e.preventDefault(); sor(soruK.value); };
+  soruK.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sor(soruK.value); } });
+  akis.addEventListener('click', (e) => { const b = e.target.closest('.a-oneri button'); if (b) sor(b.textContent); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('asisAcik')) window.dsAsistan(false); });
+
+  const ilk = location.hash.slice(1);
+  window.dsGec(ilk in MOD && ilk !== 'asistan' ? ilk : 'tahsilat');
+  if (ilk === 'asistan') window.dsAsistan(true);
 })();
 </script>

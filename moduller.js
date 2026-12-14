@@ -42,6 +42,7 @@
     const m = a.dataset.md && MOD[a.dataset.md], k = m ? m.k : SAYFA[u.pathname.split('/').pop()];
     if (!k) return;
     e.preventDefault();
+    if (k === 'asistan' && kabuk.dsAsistan) { kabuk.dsAsistan(); return; } // the Asistan panel opens over the current module
     if (m && m.sayfa === sayfa) { window.dsModulAc(k); return; }
     kabuk.dsGec(k);
   }, true);
@@ -230,6 +231,7 @@
     const act = document.querySelector('.sb-act'), cik = document.getElementById('dsCikisBtn');
     if (act && cik && cik.parentElement !== act) act.append(cik);
   };
+  if (kabuk) document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && kabuk.document.body.classList.contains('asisAcik')) kabuk.dsAsistan(false); });
   const basla = () => { kur(); gorunum(); altYazi(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();
