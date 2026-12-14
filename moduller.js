@@ -50,5 +50,29 @@
       if (m && m.v && m.sayfa === sayfa && ac(m.v)) e.preventDefault();
     });
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
+  // One look for every module (owner, 14 Dec 2026): the website's colours (dijital-santral-web src/styles/tokens.css), clearer small text at night, one text-size scale.
+  // ponytail: applied here, over each page's own stylesheet, so the three pages cannot drift apart;
+  // move these values into the pages' stylesheets if the pages are ever merged into one.
+  const GUN = '--bg:#F6F8FC;--surface:#FFFFFF;--line:#E3E7F0;--fg:#101A33;--muted:#4A5672;--idle-soft:#EDF0F8';
+  const GECE = '--bg:#0B1328;--surface:#141E3E;--line:#2E3A63;--fg:#EEF1FB;--muted:#B9C1DE;--idle-soft:#1B2750';
+  const BOY = { 9: 12, 10: 12, 11: 12, 11.5: 12, 12.5: 13, 13.5: 14, 14.5: 15, 16.5: 16, 17: 18, 19: 20, 21: 22, 25: 24, 28: 30 };
+  const gorunum = () => {
+    const boy = (kurallar) => { for (const k of kurallar) {
+      if (k.cssRules && !k.style) { boy(k.cssRules); continue; }
+      const m = k.style && /^([\d.]+)px$/.exec(k.style.fontSize);
+      if (m && BOY[m[1]]) k.style.fontSize = BOY[m[1]] + 'px';
+      if (k.cssRules && k.cssRules.length) boy(k.cssRules);
+    } };
+    for (const s of document.styleSheets) try { boy(s.cssRules); } catch {} // a font stylesheet from another site cannot be read: skip it
+    const st = document.createElement('style');
+    st.textContent = '@media (prefers-color-scheme: light){:root:root:not([data-theme="dark"]){' + GUN + '}}:root:root[data-theme="light"]{' + GUN + '}' +
+      '@media (prefers-color-scheme: dark){:root:root:not([data-theme="light"]){' + GECE + '}}:root:root[data-theme="dark"]{' + GECE + '}' +
+      'body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}' +
+      // the menu group labels, for the page whose stylesheet has no .sb-grp (Numara Taşıma)
+      (sayfa !== 'tasima' ? '' : '.md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}' +
+        '@media (min-width:900px){.md-grp .sb-grp{margin:12px 10px 4px;border:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);overflow:hidden;white-space:nowrap}}');
+    document.body.append(st);
+  };
+  const basla = () => { kur(); gorunum(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();
