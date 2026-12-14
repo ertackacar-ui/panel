@@ -2,6 +2,15 @@
 // Loaded by tahsilat.html, portfoy.html (Portföy + Satış) and tasima.html (Numara Taşıma). To add a module, add a row to MOD.
 // Inside the shell (index.html, one frame per module) a click asks the shell to switch frames; opened alone, links navigate.
 (() => {
+  // Opened on its own instead of inside the shell (an old bookmark, or a browser still holding the old start page, which was
+  // the Tahsilat page itself): go to the shell, asking for a fresh copy. Not for e-mail links (set password) or local test pages.
+  let icte = false; try { icte = window.parent !== window && !!window.parent.dsGec; } catch {}
+  const dosya = location.pathname.split('/').pop();
+  if (!icte && window.top === window && !/deneme/.test(dosya) && !/access_token=|type=(recovery|invite|signup|magiclink)|[?&]code=|error_description=/.test(location.hash + location.search)) {
+    const k = { 'portfoy.html': 'portfoy', 'tasima.html': 'tasima' }[dosya] || 'tahsilat';
+    let n = 0; try { n = +sessionStorage.getItem('dsKabuk') || 0; sessionStorage.setItem('dsKabuk', n + 1); } catch {}
+    if (n < 2) { location.replace('index.html?y=' + Date.now() + '#' + k); return; } // at most twice per tab, never a loop
+  }
   const ic = (d) => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   const sayfa = /portfoy\.html$/.test(location.pathname) ? 'portfoy' : /tasima\.html$/.test(location.pathname) ? 'tasima' : 'tahsilat';
   const MOD = [
