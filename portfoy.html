@@ -1516,7 +1516,7 @@ function firma() {
       ${cihaz.map((c) => `<div class="pf-kis" ${cz ? `data-c="${c.id}" style="cursor:pointer"` : ''}><span><b>${esc(c.model)}</b>${c.dahili_no ? ' · Dahili ' + esc(c.dahili_no) : ''}</span><span style="color:var(--muted)">${esc(c.mac || 'MAC yok')}${c.kiralik ? ' · <span class="pf-et mor">Kiralık</span>' : ''}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Bu firmada kayıtlı cihaz yok.</span>'}
       ${cz ? `<button class="pf-btn" data-cekle="${id}" style="align-self:flex-start">Cihaz Ekle</button>` : ''}</div>
 
-    <div class="pf-kart gen"><h3><span class="bi"><i></i>Senaryo ve Anonslar</span><small>Santralin çağrı akışı; yönetici ve teknik doldurur</small></h3>
+    <div class="pf-kart gen"><h3><span class="bi"><i></i>Senaryo ve Anonslar</span><small>Santralin çağrı akışı; Omnichannel'daki Anons Formu'ndan gelir</small></h3>
       ${Isler.senaryoBolumu(id)}</div>
 
     <div class="pf-kart gen"><h3><span class="bi"><i></i>İşler</span><small>${S.is.filter((i) => i.musteri_id === id && i.durum === 'acik').length} açık · ${S.is.filter((i) => i.musteri_id === id && i.durum === 'tamam').length} tamamlanan</small></h3>
@@ -2022,53 +2022,24 @@ const Isler = (() => {
       catch (e) { b.disabled = false; not(kartHata(e)); } };
     if (!d.open) d.showModal();
   }
-  // ---- scenario form (one per firm, portfoy_senaryo.veri; keys as in sunucu/010 §2.2 / plan Task 4). Owner and technician write; others read.
-  const snYazar = () => ['yonetici', 'teknik'].includes(S.rol);
-  const GUN = [['pzt', 'Pzt'], ['sal', 'Sal'], ['car', 'Çar'], ['per', 'Per'], ['cum', 'Cum'], ['cmt', 'Cmt'], ['paz', 'Paz']];
-  const CY = [['masa', 'Masa Telefonu'], ['cep', 'Cep Uygulaması'], ['bilgisayar', 'Bilgisayar']];
+  // ---- announcement summary (read only). The data is entered in Omnichannel's Anons Formu and stored in portfoy_musteri.anons_ayar (sunucu/013);
+  // the old portfoy_senaryo row, when a firm has one, is shown as it was. Owner, 15 Dec 2026: one place to fill, no second form here.
   const senaryo = (mid) => (S.senaryo || []).find((x) => x.musteri_id === mid);
-  const dhSatir = (d, dis) => `<div class="pf-adr" data-dh="" style="grid-template-columns:minmax(70px,100px) minmax(0,1fr) minmax(110px,160px) auto"><input class="pf-in" name="dh_no" value="${esc(d.no || '')}" placeholder="Dahili No" aria-label="Dahili No" ${dis}>
-    <input class="pf-in" name="dh_kisi" value="${esc(d.kisi || '')}" placeholder="Kişi" aria-label="Kişi" ${dis}><input class="pf-in" name="dh_cep" value="${esc(d.cep || '')}" placeholder="Cep" aria-label="Cep" ${dis}>
-    ${dis ? '' : '<button type="button" class="pf-x" data-dhsil="">Sil</button>'}</div>`;
+  const OMNI = () => { try { parent.dsGec('omni'); } catch { uyar('Omnichannel menüsünden Firma Kartı → Anons Formu\'nu açın.'); } };
   function senaryoFormu(mid) {
-    const s = senaryo(mid), v = s?.veri || {}, me = v.mesai && typeof v.mesai === 'object' ? v.mesai : {}, dis = snYazar() ? '' : 'disabled';
-    const nums = S.numara.filter((n) => n.musteri_id === mid).map((n) => telYaz(n.numara)).join(', ');
-    const g = (l, x) => `<label class="pf-lb">${l}${x}</label>`, inp = (n, ph = '') => `<input class="pf-in" name="${n}" value="${esc(v[n] || '')}" placeholder="${esc(ph)}" ${dis}>`;
-    const ta = (n, ph = '') => `<textarea class="pf-in" name="${n}" rows="2" placeholder="${esc(ph)}" ${dis}>${esc(v[n] || '')}</textarea>`;
-    const kutu = (n, val, l, on) => `<label style="display:inline-flex;flex-direction:row;gap:6px;align-items:center;font-weight:400"><input type="checkbox" name="${n}" value="${val}" style="width:auto;margin:0" ${on ? 'checked' : ''} ${dis}>${l}</label>`;
-    return `<div class="pf-sn" data-snf="${mid}" style="display:flex;flex-direction:column;gap:10px">
-      ${g('Sabit Numaralar', ta('numaralar', nums || 'Örnek: 0212 000 00 00'))}
-      <div class="pf-lb">Dahililer<div data-dhl="" style="display:flex;flex-direction:column;gap:6px">${(Array.isArray(v.dahililer) ? v.dahililer : []).map((d) => dhSatir(d, dis)).join('')}</div>
-        ${dis ? '' : '<button type="button" class="pf-btn" data-dhekle="" style="align-self:flex-start">Dahili Ekle</button>'}</div>
-      <div class="pf-lb">Cihaz Yöntemi<div style="display:flex;gap:14px;flex-wrap:wrap">${CY.map(([k, l]) => kutu('cihaz_yontemi', k, l, (v.cihaz_yontemi || []).includes(k))).join('')}</div></div>
-      <div class="pf-g2">${g('Gelen Aramayı Karşılayan', inp('karsilayan', 'Örnek: Sekreter, dahili 101'))}${g('Çalma Sırası', inp('sira', 'Örnek: 101 → 102 ya da hepsi aynı anda'))}</div>
-      ${g('Kimse Açmazsa', inp('kimse_acmazsa', 'Örnek: sesli mesaja düşsün'))}
-      ${g('Karşılama Anonsu', ta('karsilama', 'Arayanın ilk duyacağı metin'))}
-      ${kutu('tuslamali', '1', 'Tuşlamalı', !!v.tuslamali)}
-      <div class="pf-lb">Mesai Saatleri<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">${GUN.map(([k, l]) => kutu('gun', k, l, (me.gunler || []).includes(k))).join('')}
-        <input class="pf-in" type="time" name="mesai_baslangic" value="${esc(me.baslangic || '')}" aria-label="Mesai Başlangıcı" style="width:auto" ${dis}>–<input class="pf-in" type="time" name="mesai_bitis" value="${esc(me.bitis || '')}" aria-label="Mesai Bitişi" style="width:auto" ${dis}></div></div>
-      <div class="pf-g2">${g('Mesai Dışı Anonsu', ta('mesai_disi'))}${g('Tatil Anonsu', ta('tatil'))}</div>
-      ${g('Operatör Dahilisi', inp('operator_dahili', 'Tuşlamasız operatöre düşen dahili'))}
-      ${g('Anons Metni', ta('anons_metni', 'Anons dosyası yoksa seslendirilecek metin'))}
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${dis ? '<span style="color:var(--muted);font-size:13px">Senaryo formunu yalnız yönetici ve teknik değiştirebilir.</span>' : `<button type="button" class="pf-btn ana primary" data-snkaydet="${mid}">Senaryoyu Kaydet</button>`}
-        ${s?.guncelleme ? `<span style="color:var(--muted);font-size:12px">Son Değişiklik: ${esc(kisi(s.guncelleyen) || '')} · ${saat(s.guncelleme)}</span>` : ''}</div></div>`;
+    const m = S.musteri.find((x) => x.id === mid), a = m?.anons_ayar && typeof m.anons_ayar === 'object' ? m.anons_ayar : null, s = senaryo(mid), v = s?.veri || {};
+    const sat = (l, x) => x ? `<div class="pf-kis"><span style="color:var(--muted)">${l}</span><span style="text-align:right">${esc(x)}</span></div>` : '';
+    const tus = a?.tus && typeof a.tus === 'object' ? Object.entries(a.tus).map(([k, d]) => `${k}: ${Array.isArray(d) ? d.join(' — ') : d}`).join(' · ') : '';
+    const me = v.mesai && typeof v.mesai === 'object' ? `${(v.mesai.gunler || []).join(', ')} ${v.mesai.baslangic || ''}–${v.mesai.bitis || ''}` : '';
+    const yeni = a ? [sat('Firma', a.firma), sat('Anons Metni Adı', a.oku), sat('Mesai Saatleri', a.hi), sat('Öğle Arası', a.ogle), sat('Operatör', a.op), sat('Tuşlama', tus), sat('WhatsApp', a.wa), sat('E-posta', a.mail)].join('') : '';
+    const eski = s ? [sat('Sabit Numaralar', v.numaralar), sat('Dahililer', (v.dahililer || []).map((d) => [d.no, d.kisi].filter(Boolean).join(' ')).join(', ')), sat('Karşılayan', v.karsilayan), sat('Karşılama Anonsu', v.karsilama), sat('Mesai', me), sat('Mesai Dışı Anonsu', v.mesai_disi)].join('') : '';
+    return `<div style="display:flex;flex-direction:column;gap:6px">
+      ${yeni || eski ? '' : '<span style="color:var(--muted);font-size:13px">Anons bilgisi henüz girilmemiş. Omnichannel\'daki Anons Formu\'ndan doldurulur.</span>'}
+      ${yeni}${eski ? `<h4 style="margin:6px 0 0">Eski Senaryo Kaydı</h4>${eski}` : ''}
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${snYazar() ? '<button type="button" class="pf-btn" data-omni="">Anons Formunu Aç</button>' : ''}
+        ${a?.guncelleme ? `<span style="color:var(--muted);font-size:12px">Son Değişiklik: ${esc(String(a.guncelleme).slice(0, 10).split('-').reverse().join('.'))}</span>` : ''}</div></div>`;
   }
-  function senaryoOku(f) {
-    const v = (n) => (f.querySelector(`[name="${n}"]`)?.value || '').trim(), hep = (n) => [...f.querySelectorAll(`[name="${n}"]:checked`)].map((x) => x.value);
-    const dahililer = [...f.querySelectorAll('[data-dh]')].map((r) => ({ no: (r.querySelector('[name="dh_no"]').value || '').trim(), kisi: (r.querySelector('[name="dh_kisi"]').value || '').trim(), cep: (r.querySelector('[name="dh_cep"]').value || '').trim() })).filter((d) => d.no || d.kisi || d.cep);
-    const gunler = hep('gun'), baslangic = v('mesai_baslangic'), bitis = v('mesai_bitis');
-    // An empty schedule is stored as null, so the server's missing-info check still asks for it.
-    return { numaralar: v('numaralar'), dahililer, cihaz_yontemi: hep('cihaz_yontemi'), karsilayan: v('karsilayan'), sira: v('sira'), kimse_acmazsa: v('kimse_acmazsa'), karsilama: v('karsilama'),
-      tuslamali: !!f.querySelector('[name="tuslamali"]')?.checked, mesai: gunler.length || baslangic || bitis ? { gunler, baslangic, bitis } : null,
-      mesai_disi: v('mesai_disi'), tatil: v('tatil'), operator_dahili: v('operator_dahili'), anons_metni: v('anons_metni') };
-  }
-  async function senaryoKaydet(mid) {
-    const f = $(`[data-snf="${mid}"]`); if (!f) return;
-    try { const r = await api.yaz('portfoy_senaryo', { musteri_id: mid, veri: senaryoOku(f) }, 'musteri_id');
-      S.senaryo = [...(S.senaryo || []).filter((x) => x.musteri_id !== mid), r];
-      if (S.v === 'is') await kartYukle(); ciz(); uyar('Senaryo kaydedildi.', true); }
-    catch (e) { uyar(kartHata(e)); }
-  }
+  const snYazar = () => ['yonetici', 'teknik'].includes(S.rol);
 
   // ---- files: upload to the private bucket first, then the portfoy_dosya row; a failed row removes the upload again (best effort).
   const MB15 = 15 * 1024 * 1024;
@@ -2282,11 +2253,9 @@ const Isler = (() => {
       if (k.dataset.knotkaydet != null) { const x = $('#kNot').value.trim(), i = S.is.find((y) => y.id === S.kid); if (!x) return uyar('Önce notu yazın.');
         return api.ekle('portfoy_not', { musteri_id: i.musteri_id, metin: x, is_id: i.id, yazan_rol: S.rol }).then(() => { S.kk.notAcik = false; return yenile(); }).then(() => uyar('Not eklendi.', true)).catch(hata); }
     }
-    const f = e.target.closest('[data-snkaydet],[data-dhekle],[data-dhsil],[data-dac],[data-danons],[data-cbagla],[data-teslim]');
+    const f = e.target.closest('[data-omni],[data-dac],[data-danons],[data-cbagla],[data-teslim]');
     if (f && !f.closest('dialog')) {
-      if (f.dataset.snkaydet) return senaryoKaydet(f.dataset.snkaydet);
-      if (f.dataset.dhekle != null) return f.closest('[data-snf]').querySelector('[data-dhl]').insertAdjacentHTML('beforeend', dhSatir({}, ''));
-      if (f.dataset.dhsil != null) return f.closest('[data-dh]').remove();
+      if (f.dataset.omni != null) return OMNI();
       if (f.dataset.dac) return dosyaAc(f.dataset.dac);
       if (f.dataset.danons != null) return dosyaEkle(f.dataset.danons || null, 'anons', { musteriId: f.dataset.dm });
       if (f.dataset.cbagla) return cihazBagla(f.dataset.cbagla);
