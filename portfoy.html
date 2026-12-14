@@ -374,6 +374,7 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
 .fd-h{display:flex;align-items:baseline;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600}
 .fd-h span{color:var(--muted);font-weight:400;font-size:12px}
 .fd-h a{margin-left:auto;font-weight:400;font-size:12px}
+.fd-o{padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)} .fd-o b{color:var(--fg);font-size:15px}
 .fd-r{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:9px 12px;border-bottom:1px solid var(--line)}
 .fd-r:last-of-type{border-bottom:0}
 .fd-r b{font-size:13.5px}
@@ -872,6 +873,24 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
 .ara-r em{color:var(--muted);font-size:12px;font-style:normal}
 .ara-yok{color:var(--muted);font-size:13px;margin:0;padding:10px 0}
 @media(max-width:640px){.ara-r{grid-template-columns:minmax(0,1fr) auto}.ara-r>div{grid-column:1/-1}.ara-r a,.ara-r em{justify-self:end}}
+
+/* Daraltılmış menü: simgenin üstüne gelince açılan bilgi penceresi */
+#fy{position:fixed;z-index:40;min-width:190px;max-width:260px;max-height:calc(100vh - 16px);overflow:auto;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:8px}
+#fy[hidden]{display:none}
+#fy .fy-b{display:block;font-size:14px;font-weight:700;padding:6px 10px 6px}
+#fy .fy-g{display:block;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:10px 10px 3px}
+#fy .fy-r{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;background:none;color:var(--muted);font-size:13px;text-align:left;padding:7px 10px;border-radius:8px;cursor:pointer}
+#fy .fy-r:hover{background:var(--idle-soft);color:var(--fg)}
+#fy .fy-r.on{color:var(--fg);font-weight:700}
+#fy .fy-r em{font-style:normal;font-variant-numeric:tabular-nums}
+
+/* Fatura kategorisi renkleri: Aylık kırmızı, Yıllık yeşil, Tek Seferlik sarı, Ek Gelir mavi */
+:root{--kc-ay:#c0392b;--kc-yil:#12805c;--kc-tek:#8a5a00;--kc-ek:#2f5fc4;--kb-ay:#fbe3e0;--kb-yil:#dcf3ea;--kb-tek:#fbf0d6;--kb-ek:#e1eafc}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--kc-ay:#ff7b7b;--kc-yil:#46d19a;--kc-tek:#f2c260;--kc-ek:#8ab4ff;--kb-ay:#43212b;--kb-yil:#14392f;--kb-tek:#3a2f18;--kb-ek:#1f2f55} }
+:root[data-theme="dark"]{--kc-ay:#ff7b7b;--kc-yil:#46d19a;--kc-tek:#f2c260;--kc-ek:#8ab4ff;--kb-ay:#43212b;--kb-yil:#14392f;--kb-tek:#3a2f18;--kb-ek:#1f2f55}
+.kc-ay{color:var(--kc-ay)!important} .kc-yil{color:var(--kc-yil)!important} .kc-tek{color:var(--kc-tek)!important} .kc-ek{color:var(--kc-ek)!important}
+.pill.kp-ay{background:var(--kb-ay);color:var(--kc-ay)} .pill.kp-yil{background:var(--kb-yil);color:var(--kc-yil)} .pill.kp-tek{background:var(--kb-tek);color:var(--kc-tek)} .pill.kp-ek{background:var(--kb-ek);color:var(--kc-ek)}
+.fd-o b.kc-top{color:var(--fg)} .fd-o .kc-ay,.fd-o .kc-yil,.fd-o .kc-tek,.fd-o .kc-ek{font-weight:600}
 /*GD-CSS-END*/
 /* Üst bant (Numara Taşıma karar 194 ile aynı): bölüm adı tam ortada, sağdaki simgeler sol menüyle aynı; logo ortada, ds ile aynı harf yüksekliği */
 .mhead{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 16px;margin-bottom:0!important;min-height:46px}
@@ -926,7 +945,11 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
 .pf-et.iyi{background:var(--send-soft);color:var(--send)} .pf-et.uyari{background:var(--warn-soft);color:var(--warn)} .pf-et.kotu{background:var(--bad-soft);color:var(--bad)} .pf-et.mor{background:var(--bar-soft);color:var(--bar)}
 .pf-fh .kim{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:13px} .pf-fh .kim b{color:var(--fg);font-weight:600}
 .pf-ak{display:flex;flex-wrap:wrap;gap:8px} .pf-ak a,.pf-ak button{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
-.pf-fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start} .pf-fg .gen{grid-column:1/-1}
+.pf-fg{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start} .pf-fg .gen{grid-column:1/-1}
+/* firm card sections: stacked, closed until clicked (owner, 15 Dec 2026) */
+.pf-fg .pf-kart>h3{cursor:pointer;user-select:none;align-items:center} .pf-fg .pf-kart>h3::after{content:'';width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 3px 8px;flex:none;transition:transform .15s}
+.pf-fg .pf-kart:not(.kapali)>h3::after{transform:rotate(-135deg);margin-top:5px} .pf-fg .pf-kart>h3 small{margin-left:auto}
+.pf-fg .pf-kart.kapali{gap:0;padding-top:12px;padding-bottom:12px} .pf-fg .pf-kart.kapali>.bkg{display:none} .bkg{display:flex;flex-direction:column;gap:10px;min-width:0}
 .pf-kart h3{margin:0;font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px} .pf-kart h3 small{font-weight:400;font-size:12px;color:var(--muted)}
 .pf-dl{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:7px 12px;font-size:13px;margin:0} .pf-dl dt{color:var(--muted)} .pf-dl dd{margin:0;overflow-wrap:anywhere}
 .pf-hzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
@@ -1197,7 +1220,22 @@ function ciz() {
   if (!S.rol) { $('#v').innerHTML = '<div class="note">Bu hesaba Portföy yetkisi verilmemiş. Yöneticiden yetki isteyin.</div>'; return; }
   const gorunum = ({ ozet, musteri: liste, firsat, dakika, cihaz: cihazlar, eksik, aktar, firma, ...EK })[S.v];
   $('#v').innerHTML = gorunum ? gorunum() : '<div class="note" style="background:var(--idle-soft);color:var(--muted)">Bu bölüm henüz hazır değil.</div>';
+  bolumler();
 }
+
+// Firm card sections are accordions: closed by default, open ones are remembered across redraws (owner, 15 Dec 2026).
+S.bol = new Set();
+function bolumler() {
+  $$('#v .pf-fg > .pf-kart').forEach((c) => {
+    const h = c.querySelector(':scope > h3'); if (!h) return;
+    const kg = document.createElement('div'); kg.className = 'bkg'; while (h.nextSibling) kg.appendChild(h.nextSibling); c.appendChild(kg);
+    c.dataset.bol = (h.querySelector('.bi')?.textContent || '').trim(); c.classList.toggle('kapali', !S.bol.has(c.dataset.bol));
+  });
+}
+document.addEventListener('click', (e) => {
+  const h = e.target.closest('.pf-fg > .pf-kart > h3'); if (!h || e.target.closest('button,a,input,select,textarea')) return;
+  const c = h.parentElement, ad = c.dataset.bol; c.classList.toggle('kapali'); if (c.classList.contains('kapali')) S.bol.delete(ad); else S.bol.add(ad);
+});
 
 const eskimis = (m) => !m.son_zam || gun(m.son_zam) < -365;
 const biten = (m) => m.taahhut_bitis && gun(m.taahhut_bitis) <= 60;
