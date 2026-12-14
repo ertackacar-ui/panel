@@ -383,6 +383,7 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
 .fd-h{display:flex;align-items:baseline;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600}
 .fd-h span{color:var(--muted);font-weight:400;font-size:12px}
 .fd-h a{margin-left:auto;font-weight:400;font-size:12px}
+.fd-o{padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)} .fd-o b{color:var(--fg);font-size:15px}
 .fd-r{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:9px 12px;border-bottom:1px solid var(--line)}
 .fd-r:last-of-type{border-bottom:0}
 .fd-r b{font-size:13.5px}
@@ -1421,14 +1422,17 @@ const gunAd=d=>new Date(d+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',mo
 function sozPill(m,ac){ const d=sozT(m); if(!d) return ''; const t=bugun(), c=d<t?'p-numara':d===t?'p-sent':'p-hazir', z=m.soz; return '<span class="pill '+c+'" title="Firmanın ödeyeceğini söylediği gün">'+(d<t?'Söz Geçti':d===t?'Söz Bugün':'Ödeme Sözü')+' · '+gunAd(d)+(Number(z.tutar)>0?' · '+tl(z.tutar)+' TL':'')+(ac&&z.k?' · Alındı '+esc(gunAd(String(z.k).slice(0,10))):'')+'</span>'; }
 let FD={}; const fdTum=new Set();
 const AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const fdKat=k=>/ARR|Yıllık/i.test(k||'')?'Yıllık':/MRR|Aylık/i.test(k||'')?'Aylık':/Tek Seferlik/i.test(k||'')?'Tek Seferlik':/Ek Gelir/i.test(k||'')?'Ek Gelir':'';
 function fdListe(m){ const d=FD[m.cid]; return (d&&d.f&&d.f[m.id])||[]; }
 function fatDetay(m){ const L=fdListe(m); if(!L.length) return ''; const yuk=FD[m.cid].t||'', odendi=Number(m.borc)<=0, tum=fdTum.has(m.id), G=tum?L:L.slice(0,6);
   const sat=G.map(f=>{ const ay=f.t?AYLAR[Number(f.t.slice(5,7))-1]+' '+f.t.slice(0,4):'', kal=Math.max(0,Number(f.top)-Number(f.od||0)), iade=/iade/i.test(f.tur||'');
     const dr=iade?['p-hazir','İade']:(odendi||kal<1)?['p-hazir','Ödendi']:Number(f.od)>0?['p-sent','Kısmi · '+tl(kal)+' TL Kaldı']:(f.v&&f.v<bugun())?['p-numara','Açık · Vadesi Geçti']:['p-yok','Açık'];
     const u=(f.u||[]).map(x=>esc(x[0])+(Number(x[1])>1?' × '+x[1]:'')).join(' · ');
-    return '<div class="fd-r"><div><b>'+esc(ay)+'</b><span class="pill '+dr[0]+'">'+dr[1]+'</span></div><div class="fd-t">'+tl(f.top)+' TL</div>'+
-      '<div class="fd-u">'+(u||esc(f.k||''))+(f.n?' · <span class="mono">No '+esc(f.n)+'</span>':'')+'</div><div class="fd-v">'+(f.t?'Kesim '+esc(gunAd(f.t)):'')+(f.v?' · Vade '+esc(gunAd(f.v)):'')+'</div></div>'; }).join('');
-  return '<div class="fd"><div class="fd-h">Faturalar <span>'+L.length+' fatura · Paraşüt dökümü '+esc(String(yuk).slice(0,10)?gunAd(String(yuk).slice(0,10)):'')+'</span>'+(m.link?'<a href="'+esc(m.link)+'" target="_blank" rel="noopener">Paraşüt\'te Aç</a>':'')+'</div>'+sat+
+    const kt=fdKat(f.k);
+    return '<div class="fd-r"><div><b>'+esc(ay)+'</b><span class="pill '+dr[0]+'">'+dr[1]+'</span></div><div class="fd-t">'+tl(!iade&&!odendi&&kal>=1?kal:f.top)+' TL</div>'+
+      '<div class="fd-u">'+(kt?'<b>'+kt+'</b> · ':'')+(u||esc(f.k||''))+(f.n?' · <span class="mono">No '+esc(f.n)+'</span>':'')+'</div><div class="fd-v">'+(f.t?'Kesim '+esc(gunAd(f.t)):'')+(f.v?' · Vade '+esc(gunAd(f.v)):'')+'</div></div>'; }).join('');
+  const AC=odendi?[]:L.filter(f=>!/iade/i.test(f.tur||'')&&Number(f.top)-Number(f.od||0)>=1), akt={}; AC.forEach(f=>{ const a=fdKat(f.k)||'Kategorisiz'; akt[a]=(akt[a]||0)+Number(f.top)-Number(f.od||0); }); const ozet=AC.length?'<div class="fd-o"><b>Açık Borç '+tl(AC.reduce((n,f)=>n+Number(f.top)-Number(f.od||0),0))+' TL</b>'+Object.entries(akt).map(([a,v])=>' · '+esc(a)+' '+tl(v)+' TL').join('')+'</div>':'';
+  return '<div class="fd"><div class="fd-h">Faturalar <span>'+L.length+' fatura · Paraşüt dökümü '+esc(String(yuk).slice(0,10)?gunAd(String(yuk).slice(0,10)):'')+'</span>'+(m.link?'<a href="'+esc(m.link)+'" target="_blank" rel="noopener">Paraşüt\'te Aç</a>':'')+'</div>'+ozet+sat+
     (L.length>6?'<div class="fd-m">'+(tum?'Tüm faturalar gösteriliyor':(L.length-6)+' eski fatura daha')+'<button type="button" data-fdtum="'+esc(m.id)+'">'+(tum?'Son 6\'yı Göster':'Tümünü Göster')+'</button></div>':'')+'</div>'; }
 function rozet(m,ac){ const fa=fatAcik(m), ps=[]; { const sp=sozPill(m,ac); if(sp) ps.push(sp); }
   if(m.barter) ps.push('<span class="pill p-bar">Barter · Mesaj Gönderilmez</span>');
@@ -1437,7 +1441,7 @@ function rozet(m,ac){ const fa=fatAcik(m), ps=[]; { const sp=sozPill(m,ac); if(s
   if(HATP[hatD(m)]) ps.push(HATP[hatD(m)]);
   if(m.kritik) ps.push('<span class="pill p-krit">Kritik</span>');
   if(fa) ps.push('<span class="pill '+(fa>=2?'p-sent':'p-yok')+'" title="Paraşüt satış faturaları · '+esc(m.fatura.t||'')+' · '+tl(m.fatura.tutar)+' TL">'+(ac?fa+' Açık Fatura · '+tl(m.fatura.tutar)+' TL · En Eski '+fatEski(m)+' Gün':fa+' Fatura · '+fatEski(m)+' Gün')+'</span>');
-  if(m.gelirTur&&m.gelirTur.tur&&Number(m.borc)>0){ const gt=m.gelirTur, ad={aylik:'Aylık Gelir',yillik:'Yıllık Gelir',tek:'Tek Seferlik',ek:'Ek Gelir',karisik:'Karışık'}[gt.tur]; if(ad){ const sy=gt.say||{}; ps.push('<span class="pill p-yok" title="Paraşüt fatura kategorisi (açık faturalar) · Aylık '+(sy.aylik||0)+' · Yıllık '+(sy.yillik||0)+' · Tek Seferlik '+(sy.tek||0)+' · Ek Gelir '+(sy.ek||0)+'">'+ad+'</span>'); } }
+  if(m.gelirTur&&m.gelirTur.tur&&Number(m.borc)>0){ const gt=m.gelirTur, sy=gt.say||{}, N={aylik:'Aylık Gelir',yillik:'Yıllık Gelir',tek:'Tek Seferlik',ek:'Ek Gelir'}, ad=Object.keys(N).filter(k=>sy[k]>0).map(k=>N[k]).join(' + ')||N[gt.tur]||''; if(ad) ps.push('<span class="pill p-yok" title="Paraşüt fatura kategorisi (açık faturalar) · Aylık '+(sy.aylik||0)+' · Yıllık '+(sy.yillik||0)+' · Tek Seferlik '+(sy.tek||0)+' · Ek Gelir '+(sy.ek||0)+'">'+ad+'</span>'); }
   if(m.d==='numara'||m.d==='link') ps.push('<span class="pill p-'+m.d+'">'+DL[m.d]+'</span>');
   let x;
   if(ac){ x=ps.join('')+(m.d==='hazir'||m.d==='yok'?'<span class="pill p-'+m.d+'">'+DL[m.d]+'</span>':'')+(!linkOk(m.link)&&m.d!=='link'?'<span class="pill p-link">Paraşüt Linki Eksik</span>':'')+'<span class="pill p-yok">Sektör: '+esc(sekOf(m))+'</span>'+'<span class="vkn">Adres: '+(m.adres?'<b>'+esc(trUp(m.adres))+'</b>':'<b style="color:var(--bad)">Eksik</b>')+(m.ilce||m.il?' · '+esc(trUp([m.ilce,m.il].filter(Boolean).join(' / '))):'')+'</span>'+(telNorm(m.tel&&m.tel.s).length===12?'<span class="vkn">Sabit Telefon: <b>+'+esc(telNorm(m.tel.s))+'</b></span>':'')+(m.yad?'<span class="vkn">Yetkili: <b>'+esc(trUp(m.yad))+'</b></span>':'<span class="vkn">Yetkili: <b style="color:var(--bad)">Eksik</b></span>')+'<span class="vkn">'+(bireysel(m)?'Bireysel · TC Kimlik No: <b>'+esc(vNo(m))+'</b>'+(m.vd?' · Vergi Dairesi: <b>'+esc(m.vd)+'</b>':''):'Vergi Dairesi: '+(m.vd?'<b>'+esc(m.vd)+(m.vdIl?' / '+esc(trUp(m.vdIl)):'')+'</b>':'<b style="color:var(--bad)">Eksik</b>')+' · Vergi No: '+(vNo(m)?'<b>'+esc(vNo(m))+'</b>':'<b style="color:var(--bad)">Eksik</b>'))+'</span>'; }
