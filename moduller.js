@@ -7,12 +7,12 @@
   let icte = false; try { icte = window.parent !== window && !!window.parent.dsGec; } catch {}
   const dosya = location.pathname.split('/').pop();
   if (!icte && window.top === window && !/deneme/.test(dosya) && !/access_token=|type=(recovery|invite|signup|magiclink)|[?&]code=|error_description=/.test(location.hash + location.search)) {
-    const k = { 'portfoy.html': 'portfoy', 'tasima.html': 'tasima' }[dosya] || 'tahsilat';
+    const k = { 'portfoy.html': 'portfoy', 'tasima.html': 'tasima', 'omnichannel.html': 'omni' }[dosya] || 'tahsilat';
     let n = 0; try { n = +sessionStorage.getItem('dsKabuk') || 0; sessionStorage.setItem('dsKabuk', n + 1); } catch {}
     if (n < 2) { location.replace('index.html?y=' + Date.now() + '#' + k); return; } // at most twice per tab, never a loop
   }
   const ic = (d) => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
-  const sayfa = /portfoy\.html$/.test(location.pathname) ? 'portfoy' : /tasima\.html$/.test(location.pathname) ? 'tasima' : 'tahsilat';
+  const sayfa = /portfoy\.html$/.test(location.pathname) ? 'portfoy' : /tasima\.html$/.test(location.pathname) ? 'tasima' : /omnichannel\.html$/.test(location.pathname) ? 'omni' : 'tahsilat';
   const MOD = [
     { ad: 'Bugün', k: 'bugun', href: 'index.html#bugun', i: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/>' },
     // One Asistan for every module (owner, 14 Dec 2026). shortcut: today it opens Tahsilat's assistant screen, the only one
@@ -22,7 +22,7 @@
     { ad: 'Satış', k: 'satis', sayfa: 'portfoy', href: 'portfoy.html#v=satis-ozet', v: 'satis-ozet', i: '<path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.5L19 8"/>' },
     { ad: 'Tahsilat', k: 'tahsilat', sayfa: 'tahsilat', href: 'tahsilat.html', i: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/>' },
     { ad: 'Numara Taşıma', k: 'tasima', sayfa: 'tasima', href: 'tasima.html', i: '<path d="M7 4L3 8l4 4"/><path d="M3 8h14"/><path d="M17 12l4 4-4 4"/><path d="M21 16H7"/>' },
-    { ad: 'Omnichannel', yakinda: true, i: '<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.5A8 8 0 1 1 21 12z"/>' },
+    { ad: 'Omnichannel', k: 'omni', sayfa: 'omni', href: 'omnichannel.html', i: '<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.5A8 8 0 1 1 21 12z"/>' },
   ];
   // the page's own Asistan row is hidden (one Asistan at the top) but still opens its screen
   const ac = (v) => { const b = document.querySelector('.nv[data-v="' + v + '"]'); if (b && (b.offsetParent || v === 'asistan')) { b.click(); return true; } };
@@ -30,7 +30,7 @@
   window.dsAc = ac2; // the shell opens a screen of this page (Satış) through this
   let kabuk = null; try { if (window.parent !== window && window.parent.dsGec) kabuk = window.parent; } catch {}
   // Pages reached by a link: which module key each one is, for the shell.
-  const SAYFA = { '': 'tahsilat', 'index.html': 'tahsilat', 'tahsilat.html': 'tahsilat', 'portfoy.html': 'portfoy', 'tasima.html': 'tasima' };
+  const SAYFA = { '': 'tahsilat', 'index.html': 'tahsilat', 'tahsilat.html': 'tahsilat', 'portfoy.html': 'portfoy', 'tasima.html': 'tasima', 'omnichannel.html': 'omni' };
   // portfoy.html#v=<screen> opens that screen once the page is signed in and drawn.
   const hedef = (location.hash.match(/^#v=([\w-]+)$/) || [])[1];
   if (hedef) ac2(hedef);
@@ -59,7 +59,7 @@
       m.yakinda
         ? '<span class="nv" style="opacity:.55;cursor:default" title="' + m.ad + ': hazırlanıyor">' + ic(m.i) + '<span>' + m.ad + '</span><em>Yakında</em></span>'
         : '<a class="nv" data-md="' + k + '" href="' + m.href + '" title="' + m.ad + '" style="text-decoration:none' + '' + '"' + (m.yeni ? ' target="_blank" rel="noopener"' : '') + '>' + ic(m.i) + '<span>' + m.ad + '</span></a>').join('') +
-      '<div class="sb-grp" aria-hidden="true">' + ({ portfoy: 'Portföy', tasima: 'Numara Taşıma' }[sayfa] || 'Tahsilat') + '</div>';
+      '<div class="sb-grp" aria-hidden="true">' + ({ portfoy: 'Portföy', tasima: 'Numara Taşıma', omni: 'Omnichannel' }[sayfa] || 'Tahsilat') + '</div>';
     nav.prepend(kutu);
     // A link to a screen of the page we are already on switches the screen instead of reloading.
     kutu.addEventListener('click', (e) => {
@@ -209,7 +209,7 @@
     if (sayfa === 'portfoy' && v.startsWith('satis-')) return 'satis';
     return sayfa;
   };
-  const AD = { bugun: 'Bugün', asistan: 'Asistan', satis: 'Satış', portfoy: 'Portföy', tahsilat: 'Tahsilat', tasima: 'Numara Taşıma' };
+  const AD = { bugun: 'Bugün', asistan: 'Asistan', satis: 'Satış', portfoy: 'Portföy', tahsilat: 'Tahsilat', tasima: 'Numara Taşıma', omni: 'Omnichannel' };
   let bugunAcik = false;
   window.dsBugunIsaret = (a) => { bugunAcik = a; isaretle(); };
   const isaretle = () => {
@@ -224,8 +224,8 @@
   };
   // Open a module inside this page: when another module's screen is showing here (Satış in Portföy, Asistan in Tahsilat),
   // go to the module's first screen.
-  const ILK = { asistan: 'asistan', satis: 'satis-ozet', portfoy: 'ozet', tahsilat: 'ozet', tasima: 'ozet' };
-  window.dsModulAc = (k) => { if (simdiki() !== k) ac2(ILK[k]); };
+  const ILK = { asistan: 'asistan', satis: 'satis-ozet', portfoy: 'ozet', tahsilat: 'ozet', tasima: 'ozet', omni: '' };
+  window.dsModulAc = (k) => { if (simdiki() !== k && ILK[k]) ac2(ILK[k]); };
   const izle = () => {
     isaretle();
     new MutationObserver(isaretle).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'class'], childList: true, characterData: true });
