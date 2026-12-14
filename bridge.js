@@ -73,15 +73,41 @@
     if (data.code) throw { code: data.code };
     return data;
   }
+  // Plain text of a raw e-mail (base64 of the whole message): text/plain part, else text/html without tags.
+  function mimeText(b64) {
+    const bin = atob(b64 || ''), utf8 = (str) => { try { return new TextDecoder('utf-8').decode(Uint8Array.from(str, (c) => c.charCodeAt(0))); } catch (e) { return str; } };
+    const parts = [];
+    (function walk(msg) {
+      const i = msg.search(/\r?\n\r?\n/); if (i < 0) return;
+      const head = msg.slice(0, i).replace(/\r?\n[ \t]+/g, ' '), body = msg.slice(i).replace(/^\r?\n\r?\n/, '');
+      const type = (head.match(/^content-type:\s*([^;\s]+)/im) || [, 'text/plain'])[1].toLowerCase();
+      const bd = head.match(/boundary="?([^";\r\n]+)"?/i);
+      if (type.startsWith('multipart/') && bd) { body.split('--' + bd[1]).slice(1).forEach((p) => { if (!/^--/.test(p)) walk(p.replace(/^\r?\n/, '')); }); return; }
+      if (!type.startsWith('text/')) return;
+      const enc = (head.match(/^content-transfer-encoding:\s*(\S+)/im) || [, ''])[1].toLowerCase();
+      let t = body;
+      if (enc === 'base64') { try { t = atob(body.replace(/\s+/g, '')); } catch (e) {} }
+      else if (enc === 'quoted-printable') t = body.replace(/=\r?\n/g, '').replace(/=([0-9A-F]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
+      parts.push({ type, text: utf8(t) });
+    })(bin);
+    const p = parts.find((x) => x.type === 'text/plain') || parts.find((x) => x.type === 'text/html');
+    if (!p) return '';
+    return p.type === 'text/html' ? p.text.replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)) : p.text;
+  }
   const kinds = new Map(); // message id -> which fixed server search it came from
   const mcp = { callTool: async (server, tool, args) => {
     if (server === 'Gmail' && tool === 'search_threads') {
-      // Numara Taşıma's NAC mail reading has no server version yet: say so instead of returning bank mail.
-      if (/nac\.com\.tr/.test(args && args.query || '')) throw { code: 'capability_disabled' };
-      const kind = /parasut\.com/.test(args && args.query || '') ? 'parasut' : 'bank';
+      const q = args && args.query || '';
+      const kind = /nac\.com\.tr/.test(q) ? 'nac' : /parasut\.com/.test(q) ? 'parasut' : 'bank';
       const { messages } = await gmail({ action: 'list', kind });
       messages.forEach((m) => kinds.set(m.id, kind));
+      // NAC (Numara Taşıma): one "thread" per message, so the page can skip mails it has already handled
+      if (kind === 'nac') return { payload: { threads: messages.map((m) => ({ id: m.id, tek: true })) } };
       return { payload: { threads: messages.map((m) => ({ messages: [m] })) } };
+    }
+    if (server === 'Gmail' && tool === 'get_thread' && kinds.get(args && args.threadId) === 'nac') {
+      const r = await gmail({ action: 'get', id: args.threadId, kind: 'nac' });
+      return { payload: { messages: [{ id: args.threadId, date: r.date, plaintextBody: mimeText(r.raw) }] } };
     }
     if (server === 'Gmail' && tool === 'get_message') return { payload: await gmail({ action: 'get', id: args.messageId, kind: kinds.get(args.messageId) }) };
     if (server === 'Gmail' && tool === 'send_message') return { payload: await gmail(args, 'tahsilat-mail') };
@@ -90,7 +116,6 @@
 
   // Paraşüt customer balances (read-only), used by the "Paraşüt'ten Getir" button.
   window.dsParasutBorc = async () => (await gmail({}, 'tahsilat-parasut')).musteriler;
-
   let me = null, signedIn;
   const ready = new Promise((r) => { signedIn = r; });
   // canEdit shows Giderler / Kasa: owner and accounting both see them

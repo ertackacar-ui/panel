@@ -12,8 +12,8 @@
 <!-- claude.ai's page wrapper supplies these base styles; the panel relies on them -->
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="bridge.js"></script>
-<script src="moduller.js?v=20"></script>
+<script src="bridge.js?v=21"></script>
+<script src="moduller.js?v=21"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
@@ -1721,7 +1721,7 @@ async function nacYaz(id,kay){ NAC[id]=kay; try{ await db.doc('tasima/nac').upda
 async function nacKontrol(elle){ if(nacCalisiyor||!db||!loaded) return; nacCalisiyor=true; nacDurum='Gmail kontrol ediliyor…'; nacCiz();
   let yeni=0;
   try{ const M=await nacMcp(); const r=nacPl(await M.callTool('Gmail','search_threads',{query:NAC_SORGU,pageSize:50,view:'THREAD_VIEW_IDS_ONLY'}));
-    for(const th of (r.threads||[])){ const g=nacPl(await M.callTool('Gmail','get_thread',{threadId:th.id,messageFormat:'PLAIN_TEXT'}));
+    for(const th of (r.threads||[])){ if(th.tek&&NAC[th.id]) continue; const g=nacPl(await M.callTool('Gmail','get_thread',{threadId:th.id,messageFormat:'PLAIN_TEXT'}));
       for(const m of (g.messages||[])){ if(m&&m.id&&!NAC[m.id]){ const c=nacCoz(m), ky=nacAnahtar(c.tur,c.nolar,c.zaman); const msTs=String(m.date||m.internalDate||''); if(c.tur!=='yok'&&Object.values(NAC).some(k=>k&&k.d&&nacAnahtar(k.tur,(k.d.length?k.d:k.k||[]).map(x=>x.no),k.zaman)===ky&&(c.tur!=='edv'||(k.ts&&k.ts===msTs)))){ await nacYaz(m.id,{t:nacTarih(m),tur:c.tur,ad:c.ad||'',d:[],k:[],durum:'yok',tekrar:true}); continue; } } const o=m&&NAC[m.id]; if(!m||!m.id||(o&&!(o.durum==='kontrol'&&!(o.d||[]).length&&(o.k||[]).some(x=>x.neden==='Postada numara bulunamadı')))) continue; await nacYaz(m.id,nacUygula(m,nacCoz(m))); yeni++; } }
     nacSon=Date.now(); nacDurum=yeni?yeni+' yeni NAC postası işlendi':'Yeni NAC postası yok';
   }catch(e){ const k=e&&e.code||'hata'; nacDurum=k==='not_granted'||k==='capability_disabled'?'Gmail izni yok: panelin izinler menüsünden Gmail\'e izin verin':'Gmail okunamadı ('+k+')'; }
