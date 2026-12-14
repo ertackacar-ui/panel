@@ -1290,6 +1290,7 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
     <label>Gönderen Gmail / Workspace Hesabı<input id="sGon" type="email" placeholder="info@dijitalsantral.com"></label>
     <label>WhatsApp Günlük Sınırı (toplu)<input id="kLim" type="number" min="1" max="200"></label>
     <label>Teknik Destek WhatsApp Numarası<input id="sTek" type="tel" placeholder="05xx xxx xx xx"></label>
+    <label>VPN Sorumlusu (Hasan Alper) WhatsApp Numarası<input id="sVpn" type="tel" placeholder="05xx xxx xx xx"></label>
   </div>
   <div class="foot" style="justify-content:flex-start"><button type="button" id="sTest">Kendime Deneme E-postası Gönder</button><span class="grow">Gönderen hesabı doğrulamak için: e-posta yukarıdaki adrese gider, "Kimden" satırına bakın.</span></div>
 
@@ -1636,15 +1637,15 @@ $('fdDosya').onchange=async e=>{ const f=e.target.files[0]; fdPlan=null; $('fdAp
 $('fdApply').onclick=()=>{ if(!db||!fdPlan) return; const t=new Date().toLocaleString('sv-SE'); const ps=Object.keys(chunks).map(cid=>db.doc('crm/fd-'+cid).set({t,f:fdPlan[cid]||{}}));
   Promise.all(ps).then(()=>toast('Faturalar yazıldı; firma kartlarında görünüyor'),()=>toast('Faturalar yazılamadı')); fdPlan=null; $('fdApply').disabled=true; $('fdDosya').value=''; $('fdSonuc').hidden=true; $('dBorc').close(); };
 
-function ayarAc(bolum){ $('sText').value=sablon; $('sTsk').value=tesekkur; $('sUyari').value=uyariT; $('sAcildi').value=acildiT; $('sKisit').value=kisitT; $('sDur').value=durT; $('sWa').value=waMod; $('sGon').value=gonderen; $('sTek').value=teknikTel; $('sKonu').value=konu;
+function ayarAc(bolum){ $('sText').value=sablon; $('sTsk').value=tesekkur; $('sUyari').value=uyariT; $('sAcildi').value=acildiT; $('sKisit').value=kisitT; $('sDur').value=durT; $('sWa').value=waMod; $('sGon').value=gonderen; $('sTek').value=teknikTel; $('sVpn').value=vpnTel; $('sKonu').value=konu;
   $('kFat').value=TK.fat; $('kVad').value=TK.vad; $('kLim').value=TK.lim; $('kH1').value=TK.h1; $('kK20').value=TK.k20; $('kU').value=TK.u; $('kFb').value=TK.fb; takTarih();
   $('dSablon').showModal(); if(bolum) setTimeout(()=>$(bolum).scrollIntoView({block:'start'}),30); }
 $('btnSablon').onclick=()=>ayarAc();
 $('sCancel').onclick=()=>$('dSablon').close();
 $('sSave').onclick=()=>{ waMod=$('sWa').value; try{ localStorage.setItem('waMod2',waMod); }catch(e){}
-  const a={sablon:$('sText').value||sablon,tesekkur:$('sTsk').value||tesekkur,gonderen:$('sGon').value.trim(),konu:$('sKonu').value.trim()||konu,teknikTel:$('sTek').value.trim(),uyari:$('sUyari').value||uyariT,acildi:$('sAcildi').value||acildiT,kisit:$('sKisit').value||kisitT,dur:$('sDur').value||durT};
+  const a={sablon:$('sText').value||sablon,tesekkur:$('sTsk').value||tesekkur,gonderen:$('sGon').value.trim(),konu:$('sKonu').value.trim()||konu,teknikTel:$('sTek').value.trim(),vpnTel:$('sVpn').value.trim(),uyari:$('sUyari').value||uyariT,acildi:$('sAcildi').value||acildiT,kisit:$('sKisit').value||kisitT,dur:$('sDur').value||durT};
   const t={fat:Number($('kFat').value)||1,vad:Number($('kVad').value)||0,lim:Number($('kLim').value)||20,h1:$('kH1').value,k20:$('kK20').value,h2:'',u:$('kU').value,fb:$('kFb').value};
-  sablon=a.sablon; tesekkur=a.tesekkur; gonderen=a.gonderen; konu=a.konu; teknikTel=a.teknikTel; uyariT=a.uyari; acildiT=a.acildi; kisitT=a.kisit; durT=a.dur; takvimAl(t); render();
+  sablon=a.sablon; tesekkur=a.tesekkur; gonderen=a.gonderen; konu=a.konu; teknikTel=a.teknikTel; vpnTel=a.vpnTel; uyariT=a.uyari; acildiT=a.acildi; kisitT=a.kisit; durT=a.dur; takvimAl(t); render();
   if(!db){ $('dSablon').close(); return toast('Veri deposuna ulaşılamıyor; değişiklikler kaydedilmedi.'); }
   Promise.all([db.doc('crm/ayar').set(a),db.doc('crm/takvim').set(t)]).then(()=>toast('Ayarlar kaydedildi')).catch(e=>toast('Kaydedilemedi: '+(e&&e.code||'hata'))); $('dSablon').close(); };
 
@@ -3240,6 +3241,49 @@ function araCiz(){ const q=$('araQ').value.trim(), L=araBul(q);
   function kapat(){ clearTimeout(kpt); kpt=setTimeout(()=>{ if(fy) fy.hidden=true; if(kaynak&&kaynak.dataset.t) kaynak.title=kaynak.dataset.t; },180); }
   document.querySelectorAll('.side .nv').forEach(n=>{ n.addEventListener('mouseenter',()=>ac(n)); n.addEventListener('focus',()=>ac(n)); n.addEventListener('mouseleave',kapat); n.addEventListener('blur',kapat); n.addEventListener('click',()=>{ if(fy) fy.hidden=true; }); });
 }
+/* VPN kısıtlama: firma sahibi firmaları listeye alır, seçili firmalar tek WhatsApp mesajıyla VPN sorumlusuna (Ayarlar: vpnTel) gider.
+   Veri kartta: m.vpn = { d: 'kisilacak' | 'kisildi' | 'acilacak' | '', t, y: { d, t } }  (y = VPN sorumlusuna gönderildi). Ödeme gelince (borç 0) kısıtlanacak/kısıtlanan firma Açılacaklar'a düşer. */
+let vpnTel=''; const VSEL={}; let VPEND=null;
+const vpnD=m=>{ const d=(m.vpn&&m.vpn.d)||''; return (d==='kisilacak'||d==='kisildi')&&Number(m.borc)<=0?'acilacak':d; };
+const vpnBil=m=>!!(m.vpn&&m.vpn.y&&m.vpn.y.d===vpnD(m));
+const vpnListe=d=>all().filter(m=>vpnD(m)===d).sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr'));
+const vpnSecili=d=>vpnListe(d).filter(m=>m.id in VSEL?VSEL[m.id]:!vpnBil(m));
+function vpnYaz(m,d){ write(m.cid,{m:{[m.id]:{vpn:{d,t:new Date().toLocaleString('sv-SE'),y:null}}}}); }
+function vpnMesaj(d){ const L=vpnSecili(d), tar=new Date().toLocaleDateString('tr-TR');
+  const bas=d==='kisilacak'?'Merhaba Hasan Abi, aşağıdaki firmaların VPN\'i ödeme yapılmadığı için kısıtlanacak ('+tar+'):':'Merhaba Hasan Abi, aşağıdaki firmalar ödeme yaptı ('+tar+'). VPN\'i kısıtladıysan açar mısın, henüz kısıtlamadıysan kısıtlamayalım:';
+  const son=d==='kisilacak'?'Kısıtladıktan sonra Tahsilat\'a (0216 213 00 05) haber verir misin?':'Açtıktan sonra Tahsilat\'a (0216 213 00 05) haber verir misin?';
+  return bas+'\n\n'+L.map((m,i)=>(i+1)+'. '+m.ad).join('\n')+'\n\nToplam: '+L.length+' firma\n'+son; }
+{ const hk=$('hatLst')&&$('hatLst').closest('.adm');
+  if(hk) hk.insertAdjacentHTML('afterend','<div class="adm" id="vpnCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></b><span>VPN</span></div>'+
+    '<div class="ic"><div class="bs"><b>VPN Kısıtlanacak Firmalar</b><span class="pill p-yok">Hasan Alper\'e Tek Mesaj</span></div>'+
+    '<div class="ac">VPN\'i kısıtlanacak firmaları aşağıdan listeye alın. İşaretli firmalar tek mesajla Hasan Alper\'e gider (yalnızca firma adları); daha önce gönderilenler işaretsiz gelir. Ödeme gelince firma "Açılacaklar" listesine kendiliğinden geçer. Numara Ayarlar\'da.</div>'+
+    '<div class="sy" id="vpnN"></div></div>'+
+    '<div class="bt"><a id="vpnK" class="btn primary hl" target="_blank" rel="noopener" href="#">Gönder</a><a id="vpnA" class="btn hl" target="_blank" rel="noopener" href="#">Gönder</a><button id="vpnGor" type="button">Mesajı Gör</button></div>'+
+    '<pre class="prev" id="vpnPrev" hidden></pre><div id="vpnLst" class="hl-wrap"></div></div>'); }
+function vpnLink(id,d,n){ const el=$(id), tel=telNorm(vpnTel), ok=n&&tel&&tel!=='X'; el.setAttribute('aria-disabled',n?'false':'true'); el.setAttribute('href',ok?waUrl(tel,encodeURIComponent(vpnMesaj(d))):'#'); el.setAttribute('target',ok?'_blank':''); el.dataset.d=d; }
+function vpnCiz(){ if(!$('vpnLst')) return; const fm=s=>s?new Date(String(s).replace(' ','T')).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+  const ks=vpnSecili('kisilacak').length, as=vpnSecili('acilacak').length;
+  $('vpnN').textContent='Kısıtlanacak: '+vpnListe('kisilacak').length+' · Kısıtlanan: '+vpnListe('kisildi').length+' · Açılacak: '+vpnListe('acilacak').length+' firma'+(telNorm(vpnTel)&&telNorm(vpnTel)!=='X'?'':' · Ayarlar\'da numara yok');
+  vpnLink('vpnK','kisilacak',ks); vpnLink('vpnA','acilacak',as); $('vpnK').textContent='Kısıtlanacaklar ('+ks+')'; $('vpnA').textContent='Açılacaklar ('+as+')';
+  $('vpnPrev').textContent=[ks?vpnMesaj('kisilacak'):'',as?vpnMesaj('acilacak'):''].filter(Boolean).join('\n\n────────\n\n')||'Gönderilecek firma seçili değil.';
+  const G=[['kisilacak','Kısıtlanacaklar',[['kisildi','Kısıtlandı'],['','Listeden Çıkar']],1],['kisildi','Kısıtlananlar',[['acilacak','Açılacağa Al'],['','Listeden Çıkar']],0],['acilacak','Açılacaklar',[['','VPN Açıldı']],1]];
+  $('vpnLst').innerHTML=(VPEND?'<div class="hl-onay"><b>WhatsApp\'ta mesajı gönderdiniz mi?</b> '+VPEND.ids.length+' firma ('+(VPEND.d==='kisilacak'?'Kısıtlanacaklar':'Açılacaklar')+')<span><button type="button" class="primary" data-vpok="1">Evet, Gönderdim</button><button type="button" data-vpno="1">Hayır, Gönderilmedi</button></span></div>':'')+G.map(([d,ad,bt,sec])=>{ const L=vpnListe(d);
+    return '<details class="hl-g" open><summary><h4>'+ad+' <small>'+L.length+' firma'+(sec&&L.length?' · '+L.filter(m=>!vpnBil(m)).length+' gönderilmedi':'')+'</small><i class="ok" aria-hidden="true"></i></h4></summary>'+(L.length?L.map(m=>{ const on=m.id in VSEL?VSEL[m.id]:!vpnBil(m);
+      return '<div class="hl-r">'+(sec?'<label><input type="checkbox" data-vsel="'+esc(m.id)+'"'+(on?' checked':'')+'><span>'+esc(m.ad)+'</span></label>':'<label style="cursor:default"><span>'+esc(m.ad)+'</span></label>')+
+        '<span class="amt2">'+tl(m.borc)+' TL</span>'+(sec?'<span class="dur'+(vpnBil(m)?' ok2':'')+'">'+(vpnBil(m)?'Hasan Alper\'e Gönderildi '+fm(m.vpn.y.t):'Gönderilmedi')+'</span>':'')+
+        bt.map(([nd,lb])=>'<button type="button" data-vl="'+esc(m.id)+'" data-vd="'+nd+'">'+lb+'</button>').join('')+'</div>'; }).join(''):'<div class="hl-bos">Liste boş.</div>')+
+      (d==='kisilacak'?'<div class="hl-add"><input list="hatFirmalar" data-vadd="kisilacak" placeholder="Firma ekle: adını yazıp listeden seçin"></div>':'')+'</details>'; }).join(''); }
+if($('vpnLst')){
+  $('vpnGor').onclick=()=>{ const P=$('vpnPrev'); P.hidden=!P.hidden; $('vpnGor').textContent=P.hidden?'Mesajı Gör':'Gizle'; };
+  ['vpnK','vpnA'].forEach(id=>$(id).addEventListener('click',e=>{ const d=$(id).dataset.d, L=vpnSecili(d); if(!L.length){ e.preventDefault(); return toast('Liste boş.'); }
+    const tel=telNorm(vpnTel); if(!tel||tel==='X'){ e.preventDefault(); const txt=vpnMesaj(d); (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Ayarlar\'da VPN numarası yok; mesaj kopyalandı.')).catch(()=>toast('Ayarlar\'a VPN sorumlusunun WhatsApp numarasını girin.')); return; }
+    VPEND={d,ids:L.map(m=>m.id)}; setTimeout(vpnCiz,300); }));
+  $('vpnLst').addEventListener('change',e=>{ const c=e.target.closest('[data-vsel]'); if(c){ VSEL[c.dataset.vsel]=c.checked; vpnCiz(); return; }
+    const a=e.target.closest('[data-vadd]'); if(a){ const v=a.value.trim(); if(!v) return; const m=all().find(x=>x.ad===v); if(!m) return toast('Firma bulunamadı; listeden seçin.'); vpnYaz(m,'kisilacak'); toast(m.ad.slice(0,40)+': VPN kısıtlanacaklar listesine eklendi.'); a.value=''; } });
+  $('vpnLst').addEventListener('click',e=>{ if(e.target.closest('[data-vpok]')){ const t=new Date().toLocaleString('sv-SE'), d=VPEND.d; let n=0; VPEND.ids.forEach(id=>{ const m=find(id); if(m&&vpnD(m)===d){ write(m.cid,{m:{[m.id]:{vpn:{y:{d,t}}}}}); delete VSEL[id]; n++; } }); VPEND=null; toast(n+' firma Hasan Alper\'e gönderildi olarak işaretlendi.'); vpnCiz(); return; }
+    if(e.target.closest('[data-vpno]')){ VPEND=null; vpnCiz(); return; }
+    const b=e.target.closest('[data-vl]'); if(!b) return; const m=find(b.dataset.vl); if(!m) return; const d=b.dataset.vd; delete VSEL[m.id]; vpnYaz(m,d); toast(m.ad.slice(0,40)+': '+(d==='kisildi'?'VPN kısıtlandı olarak işaretlendi':d==='acilacak'?'açılacaklara alındı':'listeden çıkarıldı')+'.'); });
+  const _hc=hatCiz; hatCiz=function(){ _hc.apply(this,arguments); vpnCiz(); }; vpnCiz(); }
 /*GD-JS-END*/
 /*OT-JS*/
 /* Ödeme Talimatları (Modül 7). Durum: talimat/durum {dur, f:{firmaId:{d,gun,dt,kt,s4,banka,atla,hata,ht}}}; çekimler: talimat/cekim-YYYY-MM {l:{k:{f,t,tu,d,n}}}.
@@ -3327,7 +3371,7 @@ function note(s){ const n=$('note'); n.textContent=s||''; n.hidden=!s; }
   if(!db){ $('list').innerHTML='<div class="empty">Müşteri verisine ulaşılamıyor. Sayfayı claude.ai hesabınızla açtığınızdan emin olun.</div>'; return; }
   const timer=setTimeout(()=>note(loaded?'Veri güncel olmayabilir; bağlantı bekleniyor.':'Veriye henüz ulaşılamadı; bağlantı bekleniyor.'),10000);
   db.collection('crm').onSnapshot(snap=>{
-    const c={}; snap.docs.forEach(d=>{ const v=d.data()||{}; if(d.id.startsWith('log-')){ LOG[d.id]=v; } else if(d.id==='sms'){ SMSQ=Object.assign({},v.q||{}); smsVar=true; } else if(d.id==='meta'){ if(v.borc) borcGuncel=v.borc; } else if(d.id==='ayar'){ if(v.sablon) sablon=v.sablon; if(v.tesekkur) tesekkur=v.tesekkur; if(v.uyari) uyariT=v.uyari; if(v.acildi) acildiT=v.acildi; if(v.kisit) kisitT=v.kisit; if(v.dur) durT=v.dur; if(typeof v.gonderen==='string') gonderen=v.gonderen; if(typeof v.teknikTel==='string') teknikTel=v.teknikTel; if(v.konu) konu=v.konu; } else if(d.id.startsWith('fd-')){ FD[d.id.slice(3)]=v; } else if(d.id==='oh'){ OH=v; } else if(d.id==='es'){ ES={b:v.b||{},a:v.a||{}}; } else if(d.id==='takvim'){ takvimAl(v); } else if(d.id==='gunluk'){ gunluk=v.g||{}; } else c[d.id]=v; });
+    const c={}; snap.docs.forEach(d=>{ const v=d.data()||{}; if(d.id.startsWith('log-')){ LOG[d.id]=v; } else if(d.id==='sms'){ SMSQ=Object.assign({},v.q||{}); smsVar=true; } else if(d.id==='meta'){ if(v.borc) borcGuncel=v.borc; } else if(d.id==='ayar'){ if(v.sablon) sablon=v.sablon; if(v.tesekkur) tesekkur=v.tesekkur; if(v.uyari) uyariT=v.uyari; if(v.acildi) acildiT=v.acildi; if(v.kisit) kisitT=v.kisit; if(v.dur) durT=v.dur; if(typeof v.gonderen==='string') gonderen=v.gonderen; if(typeof v.teknikTel==='string') teknikTel=v.teknikTel; if(typeof v.vpnTel==='string') vpnTel=v.vpnTel; if(v.konu) konu=v.konu; } else if(d.id.startsWith('fd-')){ FD[d.id.slice(3)]=v; } else if(d.id==='oh'){ OH=v; } else if(d.id==='es'){ ES={b:v.b||{},a:v.a||{}}; } else if(d.id==='takvim'){ takvimAl(v); } else if(d.id==='gunluk'){ gunluk=v.g||{}; } else c[d.id]=v; });
     chunks=c; loaded=true; if(!snap.metadata.fromCache){ taze=true; clearTimeout(timer); note(''); } render();
   },e=>{ clearTimeout(timer); note('Veri bağlantısı kesildi ('+(e&&e.code||'hata')+'). Sayfayı yeniden açın.'); });
 })();
