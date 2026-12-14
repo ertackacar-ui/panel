@@ -1113,6 +1113,10 @@ const ALAN = [['unvan','Fatura Unvanı'],['vergi_no','Vergi / TC No'],['vergi_da
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 let gizli = false; try { gizli = localStorage.getItem('gizli') === '1'; } catch {}
+// Extension packages we sell: the package is the smallest one that covers the extensions in use (owner, 14 Dec 2026: 1 → 2, 3 → 5, 11 → 20).
+const PAKET = [2, 5, 10, 20, 35, 50];
+const paket = (n) => { n = Number(n); return n > 0 ? (PAKET.find((p) => p >= n) ?? null) : null; };
+const paketYaz = (n) => { const p = paket(n); return !(Number(n) > 0) ? '' : p ? `Paket ${p}` : 'Paket 50 Üstü'; };
 const tl = (n) => n == null || n === '' ? '–' : gizli ? '••••••' : Number(n).toLocaleString('tr-TR', { maximumFractionDigits: 0 }) + ' ₺';
 const no = (m) => 'DS-' + m.musteri_no;
 const tr = (s) => String(s ?? '').toLocaleLowerCase('tr');
@@ -1404,7 +1408,7 @@ function firma() {
 
   <section class="kpi pf-4">
     ${para() ? k('Aylık Tutar', tl(gelir || null), maliyetli(id) ? `Kâr ${tl(gelir - mal)}` : 'maliyet girilmedi') : k('Santral Türü', ST[m.santral_turu] || '–', m.operator || 'operatör yazılmadı')}
-    ${k('Dahili', m.dahili ?? '–', `${cihaz.length} cihaz · ${num.length} numara`)}
+    ${k('Dahili', m.dahili ?? '–', [paketYaz(m.dahili), `${cihaz.length} cihaz · ${num.length} numara`].filter(Boolean).join(' · '))}
     ${k('Ses Paketi', ses?.adet ? ses.adet.toLocaleString('tr-TR') + ' dk' : '–', sonK ? `${donemAd(sonK.donem)}: ${Math.round(sonK.dakika).toLocaleString('tr-TR')} dk` : 'kullanım raporu yok')}
     ${k('Aldığı Hizmet', HZ.filter(([t]) => durum(id, t) === 'var').length, `${HZ.length} hizmetten`)}
   </section>
@@ -1439,7 +1443,7 @@ function firma() {
       <dt>Adres</dt><dd>${v(m.adres)}</dd><dt>İl / İlçe</dt><dd>${v(m.il)} / ${v(m.ilce)}</dd><dt>Kullandığı Program</dt><dd>${v(m.yazilim)}</dd></dl></div>
 
     <div class="pf-kart"><h3><span class="bi"><i></i>Teknik</span></h3><dl class="pf-dl">
-      <dt>Santral Türü</dt><dd>${ST[m.santral_turu] || yok}</dd><dt>Operatör</dt><dd>${m.operator ? esc(m.operator) : yok}</dd><dt>Dahili Sayısı</dt><dd>${m.dahili ?? yok}</dd><dt>Anons</dt><dd>${m.anons == null ? '–' : m.anons ? 'Var' : 'Yok'}</dd>
+      <dt>Santral Türü</dt><dd>${ST[m.santral_turu] || yok}</dd><dt>Operatör</dt><dd>${m.operator ? esc(m.operator) : yok}</dd><dt>Dahili Sayısı</dt><dd>${m.dahili == null ? yok : `${m.dahili}${paketYaz(m.dahili) ? ` · <b>${paketYaz(m.dahili)}</b>` : ''}`}</dd><dt>Anons</dt><dd>${m.anons == null ? '–' : m.anons ? 'Var' : 'Yok'}</dd>
       <dt>Santral Adresi</dt><dd id="snAlan">${!santralGorur() ? '<span style="color:var(--muted)">Yalnız yönetici, teknik ve VPN görür</span>' : S.santral.has(id) ? `<button class="pf-mini" data-sngoster="${id}">Göster</button> <span style="color:var(--muted);font-size:12px">Bakışınız kaydedilir</span>` : `<span style="color:var(--muted)">Kayıtlı değil</span>${santralYazar() ? ` <button class="pf-mini" data-snduz="${id}">Ekle</button>` : ''}`}</dd></dl></div>
 
     <div class="pf-kart gen"><h3><span class="bi"><i></i>Numaralar</span><small>${num.length} numara · ${num.filter((n) => n.ds_ait).length} tanesi Dijital Santral adına</small></h3>
