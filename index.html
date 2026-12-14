@@ -64,33 +64,68 @@
   #asisSoru:focus { outline: none; border-color: #896eef; }
   #asisGit { border: 0; border-radius: 12px; padding: 0 20px; color: #fff; font-weight: 700; background: linear-gradient(90deg, #896eef, #cb6ad8); }
   #asisGit:disabled { opacity: .5; cursor: default; }
-  /* Bugün: everything that happened in the company, from every module, on one screen (owner, 14 Dec 2026) */
+  /* Bugün: everything that happened in the company, from every module, as one activity feed (owner, 14 Dec 2026) */
+  :root { --m-tah: #0b7c86; --m-tas: #12805c; --m-por: #6a4fd6; --m-sat: #a8296f; }
+  :root[data-koyu] { --m-tah: #4fd1d9; --m-tas: #5fd0a2; --m-por: #b3a1f7; --m-sat: #ff8fc0; }
   #bugun { position: fixed; top: 0; right: 0; bottom: 0; left: var(--sol, 296px); z-index: 10; overflow-y: auto; display: none;
-           background: var(--zemin); color: var(--a-yazi); font: 15px/1.5 "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+           background: var(--zemin); color: var(--a-yazi); font: 15px/1.5 "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+           scrollbar-color: var(--a-cizgi) transparent; }
+  #bugun ::selection, #asis ::selection { background: #896eef; color: #fff; }
+  #bugun :focus-visible, #asis :focus-visible { outline: 2px solid #896eef; outline-offset: 2px; }
   body.bugunAcik #bugun { display: block; }
-  .b-ic { max-width: 1100px; margin: 0 auto; padding: 22px 24px 40px; }
-  .b-ust { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-  .b-ust h1 { margin: 0; font-size: 24px; }
-  .b-ust small { color: var(--a-soluk); font-size: 14px; }
+  .b-ic { max-width: 1180px; margin: 0 auto; padding: 28px 28px 48px; }
+  .b-ust { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+  .b-ust h1 { margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+  .b-ust h1 span { font-weight: 400; color: var(--a-soluk); }
+  .b-cumle { margin: 10px 0 0; font-size: 17px; line-height: 1.5; max-width: 62ch; }
+  .b-cumle b { font-weight: 700; }
   .b-ust .bos { flex: 1; }
-  .b-sec { display: inline-flex; border: 1px solid var(--a-cizgi); border-radius: 10px; overflow: hidden; background: var(--a-yuz); }
-  .b-sec button { border: 0; background: none; padding: 7px 14px; font: inherit; font-size: 14px; color: var(--a-soluk); cursor: pointer; }
-  .b-sec button[aria-pressed=true] { background: linear-gradient(90deg, #896eef, #cb6ad8); color: #fff; }
-  .b-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 22px; }
-  .b-k { background: var(--a-yuz); border: 1px solid var(--a-cizgi); border-radius: 10px; padding: 12px 14px; cursor: pointer; text-align: left; font: inherit; color: inherit; }
-  .b-k:hover { border-color: #896eef; }
-  .b-k span { font-size: 13px; color: var(--a-soluk); } .b-k b { display: block; font-size: 24px; margin: 2px 0; } .b-k small { font-size: 13px; color: var(--a-soluk); }
-  .b-akis { background: var(--a-yuz); border: 1px solid var(--a-cizgi); border-radius: 10px; }
-  .b-gun { padding: 10px 16px; font-size: 13px; font-weight: 700; color: var(--a-soluk); border-bottom: 1px solid var(--a-cizgi); text-transform: uppercase; letter-spacing: .04em; }
-  .b-r { display: grid; grid-template-columns: 54px 120px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 10px 16px; border-bottom: 1px solid var(--a-cizgi); cursor: pointer; }
-  .b-r:last-child { border-bottom: 0; } .b-r:hover { background: var(--a-yumusak); }
-  .b-r time { color: var(--a-soluk); font-variant-numeric: tabular-nums; font-size: 14px; }
-  .b-r .m { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 9px; justify-self: start; background: var(--a-yumusak); }
-  .b-r .m.Tahsilat { color: #0e8f9a; } .b-r .m.Portföy { color: #7a5ce6; } .b-r .m.Satış { color: #b0307e; } .b-r .m[class*="Numara"] { color: #12805c; }
-  .b-r p { margin: 0; } .b-r p small { display: block; color: var(--a-soluk); font-size: 13px; }
+  .b-sec { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--a-yumusak); }
+  .b-sec button { border: 0; background: none; padding: 7px 16px; border-radius: 9px; font: inherit; font-size: 14px; font-weight: 500; color: var(--a-soluk); cursor: pointer; }
+  .b-sec button:hover { color: var(--a-yazi); }
+  .b-sec button[aria-pressed=true] { background: var(--a-yuz); color: var(--a-yazi); font-weight: 700; box-shadow: 0 1px 3px rgba(16, 26, 51, .14); }
+  .b-govde { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
+  .b-suz { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .b-suz button { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--a-cizgi); background: var(--a-yuz); color: var(--a-yazi);
+                  border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  .b-suz button i { width: 8px; height: 8px; border-radius: 50%; background: var(--renk, var(--a-soluk)); }
+  .b-suz button em { font-style: normal; font-size: 13px; color: var(--a-soluk); font-variant-numeric: tabular-nums; }
+  .b-suz button:hover { border-color: var(--renk, #896eef); }
+  .b-suz button[aria-pressed=true] { border-color: var(--a-yazi); background: var(--a-yazi); color: var(--zemin); }
+  .b-suz button[aria-pressed=true] em { color: inherit; opacity: .75; }
+  .b-suz button:disabled { opacity: .5; cursor: default; border-color: var(--a-cizgi); }
+  .b-akis { background: var(--a-yuz); border: 1px solid var(--a-cizgi); border-radius: 14px; overflow: hidden; }
+  .b-gun { padding: 14px 20px 8px; font-size: 14px; font-weight: 700; }
+  .b-gun + .b-r { border-top: 0; }
+  .b-r { position: relative; display: grid; grid-template-columns: 46px 34px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 20px; border-top: 1px solid var(--a-cizgi);
+         width: 100%; border-left: 0; border-right: 0; border-bottom: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .b-akis > .b-r:first-child { border-top: 0; }
+  .b-r:hover { background: var(--a-yumusak); }
+  .b-r time { color: var(--a-soluk); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .b-ik { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--renk); background: color-mix(in srgb, var(--renk) 13%, transparent); }
+  .b-r p { margin: 0; min-width: 0; }
+  .b-r p b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+  .b-r p small { display: block; color: var(--a-soluk); font-size: 14px; overflow-wrap: anywhere; }
   .b-r .t { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .b-yok { padding: 30px 16px; text-align: center; color: var(--a-soluk); }
-  @media (max-width: 899px) { .b-ic { padding: 16px 14px 32px; } .b-r { grid-template-columns: 44px minmax(0, 1fr) auto; } .b-r .m { display: none; } }
+  .b-yok { padding: 44px 24px; text-align: center; color: var(--a-soluk); }
+  .b-yok b { display: block; color: var(--a-yazi); font-size: 17px; margin-bottom: 4px; }
+  .b-yan { position: sticky; top: 28px; display: grid; gap: 22px; }
+  .b-yan h2 { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+  .b-oz { margin: 0; border-top: 1px solid var(--a-cizgi); }
+  .b-oz button { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 4px 10px; align-items: baseline; width: 100%; padding: 12px 2px; border: 0; border-bottom: 1px solid var(--a-cizgi);
+                 background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .b-oz button:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .b-oz i { width: 8px; height: 8px; border-radius: 50%; background: var(--renk); align-self: center; }
+  .b-oz span { font-size: 14px; color: var(--a-soluk); }
+  .b-oz b { grid-column: 2; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .b-oz small { grid-column: 2; font-size: 14px; color: var(--a-soluk); }
+  .b-oz .bosluk b { font-weight: 400; color: var(--a-soluk); }
+  .b-ekip { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--a-cizgi); }
+  .b-ekip li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--a-cizgi); }
+  .b-ekip li span { color: var(--a-soluk); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 1099px) { .b-govde { grid-template-columns: minmax(0, 1fr); } .b-yan { position: static; order: -1; } }
+  @media (max-width: 899px) { .b-ic { padding: 18px 14px 36px; } .b-ust h1 { font-size: 24px; } .b-cumle { font-size: 16px; }
+    .b-r { grid-template-columns: 34px minmax(0, 1fr) auto; padding: 12px 14px; gap: 12px; } .b-r time { grid-column: 2; grid-row: 2; font-size: 13px; } .b-r .b-ik { grid-row: 1 / span 2; } .b-r .t { grid-row: 1 / span 2; } }
   @media (prefers-reduced-motion: reduce) { iframe, #cubuk, #asis, #asisArka { transition: none !important; } }
 </style>
 <div id="cubuk"></div>
@@ -116,7 +151,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 17;
+  const SURUM = 18;
   fetch('surum.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => {
     if (j.s > SURUM && sessionStorage.getItem('dsSurum') !== String(j.s)) { sessionStorage.setItem('dsSurum', String(j.s)); location.reload(); }
   }).catch(() => {});
@@ -273,37 +308,69 @@
     if (aralik === 'hafta') return [new Date(b.getTime() - 6 * 864e5), new Date(b.getTime() + 864e5)];
     return [b, new Date(b.getTime() + 864e5)];
   };
+  const svg = (d) => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const IKON = { odeme: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', tas: '<path d="M7 4L3 8l4 4"/><path d="M3 8h14"/><path d="M17 12l4 4-4 4"/><path d="M21 16H7"/>',
+    edv: '<path d="M12 3l7 3v5c0 4.4-3 7.9-7 10-4-2.1-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/>', adim: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+    is_acildi: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>', is_bitti: '<path d="M5 21V4h11l-2 4 2 4H5"/>',
+    teklif: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>', teklif_onay: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 15l2 2 4-4"/>',
+    aday: '<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.3-5.5 6.5-5.5 1.200 0 2.300.3 3.200.8M18 14v6M15 17h6"/>', sevkiyat: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>' };
+  const RENK = { 'Tahsilat': 'var(--m-tah)', 'Numara Taşıma': 'var(--m-tas)', 'Portföy': 'var(--m-por)', 'Satış': 'var(--m-sat)' };
+  let olaylar = null, suz = '';
+  const cumleKur = (o) => {
+    const p = [];
+    if (o.od.length) p.push('<b>' + o.od.length + ' ödeme</b> ile <b>' + tl(o.odTop) + '</b> tahsil edildi');
+    if (o.tas.length) p.push('<b>' + o.tas.length + ' firmanın</b> numarası taşındı');
+    if (o.edv.length) p.push('<b>' + o.edv.length + '</b> e-Devlet onayı geldi');
+    if (o.adim.length) p.push('<b>' + o.adim.length + ' iş adımı</b> tamamlandı');
+    if (o.tek.length) p.push('<b>' + o.tek.length + ' teklif</b> hazırlandı');
+    if (o.onay.length) p.push('<b>' + o.onay.length + ' teklif</b> onaylandı');
+    if (o.aday.length) p.push('<b>' + o.aday.length + ' yeni aday</b> eklendi');
+    const on = { bugun: 'Bugün', dun: 'Dün', hafta: 'Bu hafta' }[aralik];
+    if (!p.length) return { bugun: 'Bugün henüz kayıtlı bir hareket yok. Gün içinde ödemeler, taşımalar ve tamamlanan işler burada görünecek.', dun: 'Dün kayıtlı bir hareket olmadı.', hafta: 'Bu hafta kayıtlı bir hareket olmadı.' }[aralik];
+    return on + ' ' + (p.length > 1 ? p.slice(0, -1).join(', ') + ' ve ' + p[p.length - 1] : p[0]) + '.';
+  };
+  const bugunBoya = () => {
+    const ic = $a('bugunIc'), [b1, b2] = sinir(), rows = olaylar || [];
+    const f = (m, t) => rows.filter((x) => x.modul === m && t.includes(x.tur));
+    const o = { od: f('Tahsilat', ['odeme']), tas: f('Numara Taşıma', ['tas']), edv: f('Numara Taşıma', ['edv']), adim: f('Portföy', ['adim']), yeniIs: f('Portföy', ['is_acildi']), bitenIs: f('Portföy', ['is_bitti']),
+      tek: f('Satış', ['teklif']), onay: f('Satış', ['teklif_onay']), aday: f('Satış', ['aday']), sev: f('Satış', ['sevkiyat']) };
+    o.odTop = o.od.reduce((s, x) => s + Number(x.tutar || 0), 0);
+    const tarih = aralik === 'hafta' ? gunAd(b1) + ' – ' + gunAd(new Date(b2 - 1)) : gunAd(b1);
+    const ust = '<div class="b-ust"><div><h1>' + ({ bugun: 'Bugün', dun: 'Dün', hafta: 'Bu Hafta' }[aralik]) + ' <span>· ' + esc(tarih) + '</span></h1>' +
+      '<p class="b-cumle">' + (olaylar ? cumleKur(o) : 'Günün hareketleri okunuyor…') + '</p></div><span class="bos"></span>' +
+      '<div class="b-sec" role="group" aria-label="Dönem">' + [['bugun', 'Bugün'], ['dun', 'Dün'], ['hafta', 'Bu Hafta']].map(([k, a]) => '<button type="button" data-ar="' + k + '" aria-pressed="' + (k === aralik) + '">' + a + '</button>').join('') + '</div></div>';
+    if (!olaylar) { ic.innerHTML = ust; return; }
+    const say = (m) => rows.filter((x) => x.modul === m).length;
+    const suzgec = '<div class="b-suz" role="group" aria-label="Modül">' + [['', 'Tümü', rows.length]].concat(Object.keys(RENK).map((m) => [m, m, say(m)])).map(([k, a, n]) =>
+      '<button type="button" data-suz="' + esc(k) + '" aria-pressed="' + (k === suz) + '"' + (k && !n ? ' disabled' : '') + ' style="--renk:' + (RENK[k] || 'var(--a-soluk)') + '">' + (k ? '<i></i>' : '') + esc(a) + '<em>' + n + '</em></button>').join('') + '</div>';
+    let liste = '', gun = '';
+    for (const x of rows) {
+      if (suz && x.modul !== suz) continue;
+      const z = new Date(x.zaman), g = gunAd(z);
+      if (aralik === 'hafta' && g !== gun) { liste += '<div class="b-gun">' + esc(g) + '</div>'; gun = g; }
+      liste += '<button type="button" class="b-r" data-git="' + (MODKEY[x.modul] || 'tahsilat') + '" style="--renk:' + (RENK[x.modul] || 'var(--a-soluk)') + '"><time>' + z.toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' }) + '</time>' +
+        '<span class="b-ik" title="' + esc(x.modul) + '">' + svg(IKON[x.tur] || IKON.adim) + '</span><p><b>' + esc(x.baslik || '') + '</b><small>' + esc(x.ayrinti || '') + (x.kisi ? ' · ' + esc(x.kisi) : '') + '</small></p><span class="t">' + (x.tutar != null ? tl(x.tutar) : '') + '</span></button>';
+    }
+    const bos = '<div class="b-yok"><b>' + (suz ? esc(suz) + ' tarafında hareket yok' : 'Henüz hareket yok') + '</b>' + (suz ? 'Bu dönemde bu modülde kayıtlı bir olay olmadı.' : 'Bu dönemde kayıtlı bir olay olmadı.') + '</div>';
+    const oz = (ad, renk, mod, deger, alt) => '<button type="button" data-git="' + mod + '" style="--renk:' + renk + '"' + (alt === null ? ' class="bosluk"' : '') + '><i></i><span>' + ad + '</span><b>' + deger + '</b>' + (alt ? '<small>' + alt + '</small>' : '') + '</button>';
+    const cok = (a) => a.filter(Boolean).join(' · ');
+    const ozet = '<section><h2>Günün Özeti</h2><div class="b-oz">' +
+      (o.od.length ? oz('Tahsilat', RENK['Tahsilat'], 'tahsilat', tl(o.odTop), o.od.length + ' ödeme alındı') : oz('Tahsilat', RENK['Tahsilat'], 'tahsilat', 'Ödeme alınmadı', null)) +
+      (o.tas.length || o.edv.length ? oz('Numara Taşıma', RENK['Numara Taşıma'], 'tasima', o.tas.length ? o.tas.length + ' firmanın numarası taşındı' : 'Taşınan numara yok', o.edv.length ? o.edv.length + ' e-Devlet onayı geldi' : '') : oz('Numara Taşıma', RENK['Numara Taşıma'], 'tasima', 'Taşınan numara yok', null)) +
+      (o.adim.length || o.yeniIs.length || o.bitenIs.length ? oz('İşler', RENK['Portföy'], 'portfoy', o.adim.length ? o.adim.length + ' adım tamamlandı' : 'Tamamlanan adım yok', cok([o.yeniIs.length && o.yeniIs.length + ' yeni iş açıldı', o.bitenIs.length && o.bitenIs.length + ' iş kapandı'])) : oz('İşler', RENK['Portföy'], 'portfoy', 'Tamamlanan adım yok', null)) +
+      (o.tek.length || o.onay.length || o.aday.length || o.sev.length ? oz('Satış', RENK['Satış'], 'satis', o.tek.length ? o.tek.length + ' teklif hazırlandı' : 'Yeni teklif yok', cok([o.onay.length && o.onay.length + ' teklif onaylandı', o.aday.length && o.aday.length + ' yeni aday', o.sev.length && o.sev.length + ' sevkiyat'])) : oz('Satış', RENK['Satış'], 'satis', 'Yeni teklif ya da aday yok', null)) + '</div></section>';
+    const kisi = {}; o.adim.forEach((x) => { if (x.kisi) kisi[x.kisi] = (kisi[x.kisi] || 0) + 1; });
+    const ekip = Object.keys(kisi).length ? '<section><h2>Ekip</h2><ul class="b-ekip">' + Object.entries(kisi).sort((a, b) => b[1] - a[1]).map(([a, n]) => '<li>' + esc(a) + '<span>' + n + ' adım</span></li>').join('') + '</ul></section>' : '';
+    ic.innerHTML = ust + '<div class="b-govde"><div>' + suzgec + '<div class="b-akis">' + (liste || bos) + '</div></div><aside class="b-yan">' + ozet + ekip + '</aside></div>';
+  };
   const bugunCiz = async () => {
-    const ic = $a('bugunIc'), [b1, b2] = sinir();
-    const bas = '<div class="b-ust"><div><h1>' + ({ bugun: 'Bugün', dun: 'Dün', hafta: 'Bu Hafta' }[aralik]) + '</h1><small>' + (aralik === 'hafta' ? gunAd(b1) + ' – ' + gunAd(new Date(b2 - 1)) : gunAd(b1)) + ' · Bütün modüller</small></div><span class="bos"></span>' +
-      '<div class="b-sec">' + [['bugun', 'Bugün'], ['dun', 'Dün'], ['hafta', 'Bu Hafta']].map(([k, a]) => '<button type="button" data-ar="' + k + '" aria-pressed="' + (k === aralik) + '">' + a + '</button>').join('') + '</div></div>';
-    ic.innerHTML = bas + '<div class="b-yok">Yükleniyor…</div>';
-    let rows;
+    const [b1, b2] = sinir(); olaylar = null; suz = ''; bugunBoya();
     try {
       const tok = jeton(); if (!tok) throw 0;
       const r = await fetch(SUPA + '/rest/v1/rpc/panel_olaylar', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + tok },
         body: JSON.stringify({ p_bas: b1.toISOString(), p_bit: b2.toISOString() }) });
-      if (!r.ok) throw 0; rows = await r.json();
-    } catch { ic.innerHTML = bas + '<div class="b-yok">Olaylar okunamadı. Sayfayı yenileyip yeniden deneyin.</div>'; return; }
-    const say = (m, t) => rows.filter((x) => x.modul === m && (!t || t.includes(x.tur)));
-    const od = say('Tahsilat', ['odeme']), tas = say('Numara Taşıma', ['tas']), edv = say('Numara Taşıma', ['edv']), adim = say('Portföy', ['adim']),
-      isl = say('Portföy', ['is_acildi', 'is_bitti']), tek = say('Satış', ['teklif', 'teklif_onay']), ady = say('Satış', ['aday', 'sevkiyat']);
-    const kisiler = {}; adim.forEach((x) => { if (x.kisi) kisiler[x.kisi] = (kisiler[x.kisi] || 0) + 1; });
-    const k = (ad, sayi, alt, mod) => '<button type="button" class="b-k" data-git="' + mod + '"><span>' + ad + '</span><b>' + sayi + '</b><small>' + alt + '</small></button>';
-    const kpi = '<div class="b-kpi">' +
-      k('Tahsilat', od.length + ' ödeme', tl(od.reduce((s, x) => s + Number(x.tutar || 0), 0)), 'tahsilat') +
-      k('Numara Taşıma', tas.length + ' taşıma', edv.length + ' e-Devlet onayı', 'tasima') +
-      k('Biten İş Adımı', adim.length, Object.entries(kisiler).map(([a, n]) => a.split(' ')[0] + ': ' + n).join(' · ') || 'kimse adım kapatmadı', 'portfoy') +
-      k('İşler', isl.filter((x) => x.tur === 'is_acildi').length + ' yeni', isl.filter((x) => x.tur === 'is_bitti').length + ' kapandı', 'portfoy') +
-      k('Satış', tek.filter((x) => x.tur === 'teklif').length + ' teklif', tek.filter((x) => x.tur === 'teklif_onay').length + ' onay · ' + ady.filter((x) => x.tur === 'aday').length + ' aday · ' + ady.filter((x) => x.tur === 'sevkiyat').length + ' sevkiyat', 'satis') + '</div>';
-    let liste = '', gun = '';
-    for (const x of rows) {
-      const z = new Date(x.zaman), g = gunAd(z);
-      if (aralik === 'hafta' && g !== gun) { liste += '<div class="b-gun">' + esc(g) + '</div>'; gun = g; }
-      liste += '<div class="b-r" data-git="' + (MODKEY[x.modul] || 'tahsilat') + '"><time>' + z.toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' }) + '</time><span class="m ' + esc(x.modul) + '">' + esc(x.modul) + '</span>' +
-        '<p>' + esc(x.baslik || '') + '<small>' + esc(x.ayrinti || '') + (x.kisi ? ' · ' + esc(x.kisi) : '') + '</small></p><span class="t">' + (x.tutar != null ? tl(x.tutar) : '') + '</span></div>';
-    }
-    ic.innerHTML = bas + kpi + '<div class="b-akis">' + (liste || '<div class="b-yok">Bu aralıkta kayıtlı bir olay yok.</div>') + '</div>';
+      if (!r.ok) throw 0; olaylar = await r.json(); bugunBoya();
+    } catch { $a('bugunIc').querySelector('.b-cumle').textContent = 'Hareketler okunamadı. Sayfayı yenileyip yeniden deneyin.'; }
   };
   // the screen sits to the right of the active module's side menu, whatever its width (wide, narrow, phone rail)
   const solAyarla = () => { try { const s = acik && acik.contentDocument.querySelector('.side'); document.body.style.setProperty('--sol', (s ? Math.round(s.getBoundingClientRect().width) : 0) + 'px'); } catch {} };
@@ -319,6 +386,7 @@
   };
   $a('bugunIc').addEventListener('click', (e) => {
     const a = e.target.closest('[data-ar]'); if (a) { aralik = a.dataset.ar; bugunCiz(); return; }
+    const z = e.target.closest('[data-suz]'); if (z) { suz = z.dataset.suz; bugunBoya(); return; }
     const g = e.target.closest('[data-git]'); if (g) { window.dsBugun(false); window.dsGec(g.dataset.git); }
   });
   addEventListener('resize', () => { if (document.body.classList.contains('bugunAcik')) solAyarla(); });
