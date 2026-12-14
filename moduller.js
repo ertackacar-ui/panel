@@ -92,7 +92,7 @@
       '.sb-nav>.nv[data-v="asistan"]{visibility:hidden;height:0;min-height:0;padding:0;margin:0;border:0;overflow:hidden}' +
       // the menu group labels, for the page whose stylesheet has no .sb-grp (Numara Taşıma)
       (sayfa !== 'tasima' ? '' : '.md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}' +
-        '@media (min-width:900px){.md-grp .sb-grp{margin:12px 10px 4px;border:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);overflow:hidden;white-space:nowrap}}');
+        '@media (min-width:900px){.md-grp .sb-grp{margin:12px 10px 4px;border:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);overflow:hidden;white-space:nowrap}.app.dar .md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}}');  // narrow menu: a thin line, like the other pages
     document.body.append(st);
   };
   // Under the logo every module says "CRM" (owner, 14 Dec 2026). The page's own subtitle stays in the page, hidden
