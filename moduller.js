@@ -89,6 +89,7 @@
       'body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}' +
       // the modules' own Asistan rows: kept in the page (the one above opens Tahsilat's through it) but out of sight
       '.sb-brand .sb-t:not(.ds-crm){display:none!important}.sb-brand .sb-t.ds-crm{display:block!important}.app.dar .sb-brand .sb-t.ds-crm{display:none!important}' +
+      '.ds-geri{grid-column:1/-1;justify-self:start;align-self:flex-start;border:none!important;background:none!important;box-shadow:none!important;color:var(--muted);cursor:pointer;font:inherit;font-size:13px;padding:4px 0!important;width:auto}.ds-geri:hover{color:var(--fg)}' +
       '.sb-nav>.nv[data-v="asistan"]{visibility:hidden;height:0;min-height:0;padding:0;margin:0;border:0;overflow:hidden}' +
       // the menu group labels, for the page whose stylesheet has no .sb-grp (Numara Taşıma)
       (sayfa !== 'tasima' ? '' : '.md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}' +
@@ -121,6 +122,23 @@
     }
     addEventListener('storage', (e) => { if (e.key === 'menuDar') uygula(); });
   };
-  const basla = () => { kur(); gorunum(); altYazi(); menuDar(); };
+  // An open firm card always has a "← Geri" button at its top, as Portföy's cards do (owner, 14 Dec 2026).
+  // Tahsilat and Numara Taşıma open a card in place (.row.acik) and redraw their lists, so the button is put back after every redraw.
+  const kartGeri = () => {
+    const koy = () => { for (const r of document.querySelectorAll('.row.acik')) {
+      if (r.querySelector(':scope > .ds-geri') || !r.querySelector('[data-ac]')) continue;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ds-geri'; b.textContent = '← Geri'; b.title = 'Kartı Kapat';
+      r.prepend(b);
+    } };
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest && e.target.closest('.ds-geri'); if (!b) return;
+      e.stopPropagation();
+      const r = b.closest('.row'), bas = r && r.querySelector('[data-ac]');
+      if (bas) { bas.click(); r.scrollIntoView({ block: 'nearest' }); }
+    }, true);
+    koy(); new MutationObserver(koy).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  };
+  const basla = () => { kur(); gorunum(); altYazi(); menuDar(); if (sayfa !== 'portfoy') kartGeri(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();
