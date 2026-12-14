@@ -23,7 +23,8 @@
     { ad: 'Numara Taşıma', k: 'tasima', sayfa: 'tasima', href: 'tasima.html', i: '<path d="M7 4L3 8l4 4"/><path d="M3 8h14"/><path d="M17 12l4 4-4 4"/><path d="M21 16H7"/>' },
     { ad: 'Omnichannel', yakinda: true, i: '<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.5A8 8 0 1 1 21 12z"/>' },
   ];
-  const ac = (v) => { const b = document.querySelector('.nv[data-v="' + v + '"]'); if (b && b.offsetParent) { b.click(); return true; } };
+  // the page's own Asistan row is hidden (one Asistan at the top) but still opens its screen
+  const ac = (v) => { const b = document.querySelector('.nv[data-v="' + v + '"]'); if (b && (b.offsetParent || v === 'asistan')) { b.click(); return true; } };
   const ac2 = (v) => { if (ac(v)) return; let n = 0; const t = setInterval(() => { if (ac(v) || ++n > 60) clearInterval(t); }, 250); };
   window.dsAc = ac2; // the shell opens a screen of this page (Satış) through this
   let kabuk = null; try { if (window.parent !== window && window.parent.dsGec) kabuk = window.parent; } catch {}
@@ -41,7 +42,7 @@
     const m = a.dataset.md && MOD[a.dataset.md], k = m ? m.k : SAYFA[u.pathname.split('/').pop()];
     if (!k) return;
     e.preventDefault();
-    if (m && m.v && m.sayfa === sayfa) { ac2(m.v); kabuk.history.replaceState(null, '', '#' + k); return; }
+    if (m && m.sayfa === sayfa) { window.dsModulAc(k); return; }
     kabuk.dsGec(k);
   }, true);
 
@@ -53,7 +54,7 @@
     kutu.innerHTML = '<div class="sb-grp" aria-hidden="true">Modüller</div>' + MOD.map((m, k) =>
       m.yakinda
         ? '<span class="nv" style="opacity:.55;cursor:default" title="' + m.ad + ': hazırlanıyor">' + ic(m.i) + '<span>' + m.ad + '</span><em>Yakında</em></span>'
-        : '<a class="nv" data-md="' + k + '" href="' + m.href + '" title="' + m.ad + '" style="text-decoration:none' + (m.sayfa === sayfa && !m.v ? ';color:var(--fg);font-weight:600' : '') + '"' + (m.yeni ? ' target="_blank" rel="noopener"' : '') + '>' + ic(m.i) + '<span>' + m.ad + '</span></a>').join('') +
+        : '<a class="nv" data-md="' + k + '" href="' + m.href + '" title="' + m.ad + '" style="text-decoration:none' + '' + '"' + (m.yeni ? ' target="_blank" rel="noopener"' : '') + '>' + ic(m.i) + '<span>' + m.ad + '</span></a>').join('') +
       '<div class="sb-grp" aria-hidden="true">' + ({ portfoy: 'Portföy', tasima: 'Numara Taşıma' }[sayfa] || 'Tahsilat') + '</div>';
     nav.prepend(kutu);
     // A link to a screen of the page we are already on switches the screen instead of reloading.
@@ -93,7 +94,10 @@
       '.ds-geri{grid-column:1/-1;justify-self:start;align-self:flex-start;border:none!important;background:none!important;box-shadow:none!important;color:var(--muted);cursor:pointer;font:inherit;font-size:13px;padding:4px 0!important;width:auto}.ds-geri:hover{color:var(--fg)}' +
       // the selected menu row reads white on the gradient, the same as a hovered one, day and night (owner, 14 Dec 2026)
       '.side .nv[aria-current=true],.side .nv[aria-current=true]>span,.side .nv[aria-current=true]>svg,.side a.nv:hover,.side button.nv:hover{color:#fff!important}' +
-      '.sb-nav>.nv[data-v="asistan"]{visibility:hidden;height:0;min-height:0;padding:0;margin:0;border:0;overflow:hidden}' +
+      '.md-grp a.nv.ds-on{color:var(--fg)!important;font-weight:700;background:var(--idle-soft)}' +
+      '.sb-act #tema,.sb-act #gizle,.sb-act #btnSablon,.sb-act #btnAyar,.sb-act #pfTema,.sb-act a.nv[href="./"]{display:none!important}' +
+      '.kpi .k{text-align:left}' +
+      '.sb-nav>.nv[data-v="asistan"]{display:none!important}' +
       // the menu group labels, for the page whose stylesheet has no .sb-grp (Numara Taşıma)
       (sayfa !== 'tasima' ? '' : '.md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}' +
         '@media (min-width:900px){.md-grp .sb-grp{margin:12px 10px 4px;border:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);overflow:hidden;white-space:nowrap}.app.dar .md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}}');  // narrow menu: a thin line, like the other pages
@@ -150,7 +154,7 @@
     const ekran = document.getElementById('vAsis'); if (!ekran || !kabuk) return;
     const belge = (s) => { const f = kabuk.document.querySelector('iframe[src^="' + s + '"]'); return f && f.dataset.hazir ? f.contentDocument : null; };
     const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
-    const kutular = (d) => [...d.querySelectorAll('.kpi .k')].filter((k) => !k.closest('.ds-ozet')).map((k) => {
+    const kutular = (d) => [...d.querySelectorAll('.kpi .k')].filter((k) => !k.closest('.ds-ozet') && !/sırası gelmiş adım/.test(k.textContent)).map((k) => {
       const c = document.importNode(k, true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id')); return c; });
     // Satış's tiles exist only while its screen is drawn: draw it in the hidden Portföy frame, copy, and put the old screen back.
     const satis = async (d) => {
@@ -193,6 +197,39 @@
     // the other modules finish loading a little after this page: try again for a while
     let n = 0; const t = setInterval(() => { if (tamam || ++n > 12) return clearInterval(t); ciz(); }, 2500); ciz();
   };
-  const basla = () => { kur(); gorunum(); altYazi(); menuDar(); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
+  // Which module is on screen: Satış and Asistan live inside other pages, so read it from the page's selected screen.
+  // The "Modüller" row of that module is marked, the top title says it, and the shell's tab title and address follow.
+  const simdiki = () => {
+    const v = (document.querySelector('.sb-nav .nv[aria-current=true]') || {}).dataset?.v || '';
+    if (sayfa === 'tahsilat' && v === 'asistan') return 'asistan';
+    if (sayfa === 'portfoy' && v.startsWith('satis-')) return 'satis';
+    return sayfa;
+  };
+  const AD = { asistan: 'Asistan', satis: 'Satış', portfoy: 'Portföy', tahsilat: 'Tahsilat', tasima: 'Numara Taşıma' };
+  const isaretle = () => {
+    const k = simdiki();
+    document.querySelectorAll('.md-grp a[data-md]').forEach((a) => a.classList.toggle('ds-on', MOD[a.dataset.md].k === k));
+    const mod = document.querySelector('.mhead .mod');
+    if (mod && (k === 'asistan' || (sayfa === 'tahsilat' && mod.textContent === 'Asistan'))) { const ad = AD[k]; if (mod.textContent !== ad) mod.textContent = ad; }
+    if (kabuk && window.frameElement && window.frameElement.classList.contains('acik')) {
+      if (kabuk.location.hash !== '#' + k) kabuk.history.replaceState(null, '', '#' + k);
+      kabuk.document.title = AD[k] + ' · Dijital Santral';
+    }
+  };
+  // Open a module inside this page: when another module's screen is showing here (Satış in Portföy, Asistan in Tahsilat),
+  // go to the module's first screen.
+  const ILK = { asistan: 'asistan', satis: 'satis-ozet', portfoy: 'ozet', tahsilat: 'ozet', tasima: 'ozet' };
+  window.dsModulAc = (k) => { if (simdiki() !== k) ac2(ILK[k]); };
+  const izle = () => {
+    isaretle();
+    new MutationObserver(isaretle).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'class'], childList: true, characterData: true });
+  };
+  // One place for the closing buttons: Gece / Gündüz, Tutarları Gizle and Ayarlar are in the top bar of every module, so their
+  // copies in the side menu are hidden (still there: the top-bar buttons click them); Çıkış Yap is always the last row.
+  const altButonlar = () => {
+    const act = document.querySelector('.sb-act'), cik = document.getElementById('dsCikisBtn');
+    if (act && cik && cik.parentElement !== act) act.append(cik);
+  };
+  const basla = () => { kur(); gorunum(); altYazi(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();
