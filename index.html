@@ -15,7 +15,7 @@
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--zemin); }
   :root { --zemin: #FFF8EA; }
-  :root[data-koyu] { --zemin: #0B1328; }
+  :root[data-koyu] { --zemin: #0f1c2e; }
   iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--zemin);
            visibility: hidden; opacity: 0; transition: opacity 140ms cubic-bezier(0.23, 1, 0.32, 1); }
   iframe.acik { visibility: visible; opacity: 1; }
@@ -39,7 +39,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 11;
+  const SURUM = 12;
   fetch('surum.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => {
     if (j.s > SURUM && sessionStorage.getItem('dsSurum') !== String(j.s)) { sessionStorage.setItem('dsSurum', String(j.s)); location.reload(); }
   }).catch(() => {});

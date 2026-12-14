@@ -66,7 +66,8 @@
   // ponytail: applied here, over each page's own stylesheet, so the three pages cannot drift apart;
   // move these values into the pages' stylesheets if the pages are ever merged into one.
   const GUN = '--bg:#FFF8EA;--surface:#FFFFFF;--line:#EDE5D3;--fg:#101A33;--muted:#4A5672;--idle-soft:#F8F1E1';
-  const GECE = '--bg:#0B1328;--surface:#141E3E;--line:#2E3A63;--fg:#EEF1FB;--muted:#B9C1DE;--idle-soft:#1B2750';
+  // Night: the panel's own softer navy (owner, 14 Dec 2026: the website's night blue was too dark for all-day work); small text stays the brighter tone.
+  const GECE = '--bg:#0f1c2e;--surface:#16253b;--line:#2f4263;--fg:#fbf6ee;--muted:#c0cbdd;--idle-soft:#1d2c44';
   const BOY = { 9: 12, 10: 12, 11: 12, 11.5: 12, 12.5: 13, 13.5: 14, 14.5: 15, 16.5: 16, 17: 18, 19: 20, 21: 22, 25: 24, 28: 30 };
   const gorunum = () => {
     const boy = (kurallar) => { for (const k of kurallar) {
