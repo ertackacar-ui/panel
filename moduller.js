@@ -14,6 +14,9 @@
   const ic = (d) => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   const sayfa = /portfoy\.html$/.test(location.pathname) ? 'portfoy' : /tasima\.html$/.test(location.pathname) ? 'tasima' : 'tahsilat';
   const MOD = [
+    // One Asistan for every module (owner, 14 Dec 2026). shortcut: today it opens Tahsilat's assistant screen, the only one
+    // that works on the server; it becomes the all-module assistant when Claude is connected there (YAPILACAKLAR).
+    { ad: 'Asistan', k: 'asistan', sayfa: 'tahsilat', href: 'tahsilat.html#v=asistan', v: 'asistan', i: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>' },
     { ad: 'Portföy', k: 'portfoy', sayfa: 'portfoy', href: 'portfoy.html', i: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.800 2.7 2.5 3 5.2"/>' },
     { ad: 'Satış', k: 'satis', sayfa: 'portfoy', href: 'portfoy.html#v=satis-ozet', v: 'satis-ozet', i: '<path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.5L19 8"/>' },
     { ad: 'Tahsilat', k: 'tahsilat', sayfa: 'tahsilat', href: 'tahsilat.html', i: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/>' },
@@ -84,11 +87,40 @@
     st.textContent = '@media (prefers-color-scheme: light){:root:root:not([data-theme="dark"]){' + GUN + '}}:root:root[data-theme="light"]{' + GUN + '}' +
       '@media (prefers-color-scheme: dark){:root:root:not([data-theme="light"]){' + GECE + '}}:root:root[data-theme="dark"]{' + GECE + '}' +
       'body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}' +
+      // the modules' own Asistan rows: kept in the page (the one above opens Tahsilat's through it) but out of sight
+      '.sb-brand .sb-t:not(.ds-crm){display:none!important}.sb-brand .sb-t.ds-crm{display:block!important}.app.dar .sb-brand .sb-t.ds-crm{display:none!important}' +
+      '.sb-nav>.nv[data-v="asistan"]{visibility:hidden;height:0;min-height:0;padding:0;margin:0;border:0;overflow:hidden}' +
       // the menu group labels, for the page whose stylesheet has no .sb-grp (Numara Taşıma)
       (sayfa !== 'tasima' ? '' : '.md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}' +
         '@media (min-width:900px){.md-grp .sb-grp{margin:12px 10px 4px;border:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);overflow:hidden;white-space:nowrap}}');
     document.body.append(st);
   };
-  const basla = () => { kur(); gorunum(); };
+  // Under the logo every module says "CRM" (owner, 14 Dec 2026). The page's own subtitle stays in the page, hidden
+  // (Tahsilat reads it for its top title), and a "CRM" label takes its place.
+  const altYazi = () => {
+    const e = document.querySelector('.sb-brand .sb-t'); if (!e || document.querySelector('.ds-crm')) return;
+    const c = document.createElement('span'); c.className = 'sb-t ds-crm'; c.textContent = 'CRM';
+    e.after(c);
+  };
+  // Clicking the logo narrows / widens the side menu on a computer. Tahsilat and Numara Taşıma do this themselves;
+  // Portföy's page does not, so it is done here. The choice is kept in "menuDar", the key the other pages already use,
+  // and followed by every module (also when it is changed in another one).
+  const menuDar = () => {
+    const app = document.getElementById('app'), logo = document.querySelector('.sb-brand'); if (!app || !logo) return;
+    const genis = () => matchMedia('(min-width:900px)').matches;
+    const uygula = () => { let d = false; try { d = localStorage.getItem('menuDar') === '1'; } catch {} app.classList.toggle('dar', d && genis()); };
+    if (sayfa === 'portfoy') {
+      uygula();
+      logo.style.cursor = 'pointer';
+      logo.addEventListener('click', (e) => {
+        if (!genis() || e.target.closest('button')) return;
+        try { localStorage.setItem('menuDar', app.classList.contains('dar') ? '0' : '1'); } catch {}
+        uygula();
+      });
+      matchMedia('(min-width:900px)').addEventListener('change', uygula);
+    }
+    addEventListener('storage', (e) => { if (e.key === 'menuDar') uygula(); });
+  };
+  const basla = () => { kur(); gorunum(); altYazi(); menuDar(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();
