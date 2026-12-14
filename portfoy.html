@@ -1115,12 +1115,15 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 let gizli = false; try { gizli = localStorage.getItem('gizli') === '1'; } catch {}
 // Extension packages we sell: the package is the smallest one that covers the extensions in use (owner, 14 Dec 2026: 1 → 2, 3 → 5, 11 → 20).
 const PAKET = [2, 5, 10, 20, 35, 50];
-const GT = { aylik: 'Aylık Düzenli', yillik: 'Yıllık Düzenli', tek: 'Tek Seferlik', ek: 'Ek Gelir', karisik: 'Karışık' };
+const GT = { aylik: 'Aylık Düzenli', yillik: 'Yıllık Düzenli', tek: 'Tek Seferlik', ek: 'Ek Gelir' };
 // Firm names differ slightly between Tahsilat and Portföy: compare them without Turkish letters, company words and punctuation.
 const gelirAd = (t) => String(t || '').toLocaleUpperCase('tr').replace(/[ÇĞİÖŞÜÂ]/g, (c) => ({ 'Ç': 'C', 'Ğ': 'G', 'İ': 'I', 'Ö': 'O', 'Ş': 'S', 'Ü': 'U', 'Â': 'A' })[c]).replace(/\b(LIMITED|LTD)\b/g, 'LTD').replace(/\b(SIRKETI|STI|ANONIM|AS)\b/g, '').replace(/\b(HIZMETLERI|HIZ|HIZM|HIMETLERI)\b/g, '').replace(/[^A-Z0-9]/g, '');
-const faturaTuru = (m) => { const g = S.gelir?.[String(m.vergi_no || '').replace(/\D/g, '').replace(/^0+/, '')] || S.gelir?.['ad:' + gelirAd(m.unvan)] || S.gelir?.['ad:' + gelirAd(m.ad)]; if (!g) return '';
-  const say = Object.entries(g.say || {}).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${(GT[k] || k).toLowerCase()}`).join(', ');
-  return `Fatura: ${GT[g.tur] || g.tur}${g.tur === 'karisik' && say ? ` (${say})` : ''}`; };
+// Which invoice categories a firm has open, with the remaining debt per category (Tahsilat writes gelirTur; there is no "mixed" label: the categories are simply listed).
+const faturaKat = (m) => { const g = S.gelir?.[String(m.vergi_no || '').replace(/\D/g, '').replace(/^0+/, '')] || S.gelir?.['ad:' + gelirAd(m.unvan)] || S.gelir?.['ad:' + gelirAd(m.ad)]; if (!g) return [];
+  const sira = ['aylik', 'yillik', 'tek', 'ek'], kat = sira.filter((k) => g.tutar ? Number(g.tutar[k]) > 0 : Number(g.say?.[k]) > 0);
+  return (kat.length ? kat : sira.filter((k) => k === g.tur)).map((k) => [k, g.tutar ? Number(g.tutar[k]) || null : null]); };
+const faturaTuru = (m) => { const k = faturaKat(m); return k.length ? 'Fatura: ' + k.map(([x, t]) => GT[x] + (t ? ' ' + tl(t) : '')).join(' + ') : ''; };
+const faturaKisa = (m) => faturaKat(m).map(([x]) => (GT[x] || x).replace(' Düzenli', '')).join(' + ');
 const kullanilan = (id) => { const a = hz(id, 'santral')?.adet; return a > 0 ? Number(a) : null; };   // used extensions (technical); portfoy_musteri.dahili is the billed package
 const paket = (n) => { n = Number(n); return n > 0 ? (PAKET.find((p) => p >= n) ?? null) : null; };
 const paketYaz = (n) => { const p = paket(n); return !(Number(n) > 0) ? '' : p ? `Paket ${p}` : 'Paket 50 Üstü'; };
@@ -1257,7 +1260,7 @@ function liste() {
   <div class="pf-tw"><table class="tbl"><thead><tr><th>No</th><th>Firma</th><th>Sektör</th><th>İl</th><th>Operatör</th><th class="n">Dahili</th>${HZ.map(([, l, k]) => `<th title="${l}">${k}</th>`).join('')}${para() ? '<th class="n">Aylık</th><th>Fatura</th>' : ''}</tr></thead>
   <tbody>${r.map((m) => `<tr data-m="${m.id}"><td>${no(m)}</td><td style="white-space:normal;min-width:240px"><b>${esc(m.ad)}</b>${m.durum === 'pasif' ? ' <span class="pill">Pasif</span>' : ''}<span class="pf-alt">${esc((of(S.kisi, m.id).find((x) => x.ana) || of(S.kisi, m.id)[0])?.ad || 'Yetkili Yok')}${(() => { const t = of(S.iletisim, m.id).find((i) => i.tur === 'cep') || of(S.iletisim, m.id).find((i) => i.tur !== 'eposta'); return t ? ' · +' + esc(t.deger) : ''; })()}</span></td><td>${SK[m.sektor]}</td><td>${esc(m.il || '')}</td><td>${esc(m.operator || '')}</td><td class="n">${m.dahili ?? ''}</td>
     ${HZ.map(([t, l]) => { const d = durum(m.id, t); return `<td title="${l}: ${DR[d]}"><i class="pf-d ${d}"></i></td>`; }).join('')}
-    ${para() ? `<td class="n">${tl(of(S.tutar, m.id).reduce((x, t) => x + Number(t.aylik), 0) || null)}</td><td>${esc(faturaTuru(m).replace('Fatura: ', '').replace(/ \(.*\)$/, '') || '')}</td>` : ''}</tr>`).join('') || `<tr><td colspan="20" class="empty">Kayıt yok.</td></tr>`}</tbody></table></div>`;
+    ${para() ? `<td class="n">${tl(of(S.tutar, m.id).reduce((x, t) => x + Number(t.aylik), 0) || null)}</td><td>${esc(faturaKisa(m))}</td>` : ''}</tr>`).join('') || `<tr><td colspan="20" class="empty">Kayıt yok.</td></tr>`}</tbody></table></div>`;
 }
 
 function firsat() {
