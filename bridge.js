@@ -76,6 +76,8 @@
   const kinds = new Map(); // message id -> which fixed server search it came from
   const mcp = { callTool: async (server, tool, args) => {
     if (server === 'Gmail' && tool === 'search_threads') {
+      // Numara Taşıma's NAC mail reading has no server version yet: say so instead of returning bank mail.
+      if (/nac\.com\.tr/.test(args && args.query || '')) throw { code: 'capability_disabled' };
       const kind = /parasut\.com/.test(args && args.query || '') ? 'parasut' : 'bank';
       const { messages } = await gmail({ action: 'list', kind });
       messages.forEach((m) => kinds.set(m.id, kind));
