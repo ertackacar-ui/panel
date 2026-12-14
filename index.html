@@ -52,28 +52,41 @@
     f.classList.add('acik'); acik = f;
     try { f.contentWindow.focus(); } catch {}
   };
-  window.dsGec = (anahtar) => {
+  // Loads a module's page once, hidden. Resolves when its real screen is up.
+  const yukle = (sayfa, ad) => {
+    let f = cerceve[sayfa];
+    if (f) return f;
+    f = cerceve[sayfa] = document.createElement('iframe');
+    f.title = ad; f.src = sayfa;
+    f.hazirP = new Promise((bitti) => f.addEventListener('load', async () => {
+      // Each page shows its sign-in screen until it has checked the saved session. Wait for the real screen,
+      // so a signed-in user never sees the sign-in screen flash by. Not signed in at all: show it at once.
+      let girisli = false; try { girisli = Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k)); } catch {}
+      const tamam = () => { try { const d = f.contentDocument, a = d.getElementById('app'); return !d.getElementById('girisEkrani') && a && !a.hidden; } catch { return true; } };
+      for (let n = 0; girisli && !tamam() && n < 80; n++) await new Promise((r) => setTimeout(r, 50));
+      if (girisli && tamam()) await new Promise((r) => setTimeout(r, 120)); // let the first data paint
+      f.dataset.hazir = '1'; bitti();
+    }, { once: true }));
+    document.body.append(f);
+    return f;
+  };
+  let onYuk = false;
+  window.dsGec = async (anahtar) => {
     const m = MOD[anahtar] || MOD.tahsilat, sayfa = m[0];
     history.replaceState(null, '', '#' + (MOD[anahtar] ? anahtar : 'tahsilat'));
     document.title = m[1] + ' · Dijital Santral';
-    const ekran = () => { if (m[2]) try { cerceve[sayfa].contentWindow.dsAc(m[2]); } catch {} };
-    let f = cerceve[sayfa];
-    if (f && f.dataset.hazir) { goster(f); ekran(); return; }
-    if (!f) {
-      f = cerceve[sayfa] = document.createElement('iframe');
-      f.title = m[1];
-      f.src = sayfa;
-      document.body.append(f);
-    }
-    // Keep the current module on screen until the new one has loaded: no blank page in between.
-    const ben = ++bekleyen;
-    cubuk.classList.add('yuk');
-    f.addEventListener('load', () => {
-      f.dataset.hazir = '1';
+    const f = yukle(sayfa, m[1]), ben = ++bekleyen;
+    if (!f.dataset.hazir) {
+      // Keep the current module on screen until the new one is ready: no blank page in between.
+      cubuk.classList.add('yuk');
+      await f.hazirP;
       if (ben !== bekleyen) return; // the user already went somewhere else
       cubuk.classList.remove('yuk');
-      goster(f); ekran();
-    }, { once: true });
+    }
+    goster(f);
+    if (m[2]) try { f.contentWindow.dsAc(m[2]); } catch {}
+    // Once the first module is up, load the others in the background so the first click on them is instant too.
+    if (!onYuk) { onYuk = true; setTimeout(() => { for (const x of Object.values(MOD)) yukle(x[0], x[1]); }, 1200); }
   };
   // A module page that landed in a frame as the shell itself (it navigated to "./"): reset that frame, show Tahsilat.
   window.dsIcerdeAcildi = (f) => {
