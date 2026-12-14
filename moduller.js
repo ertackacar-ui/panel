@@ -14,6 +14,7 @@
   const ic = (d) => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   const sayfa = /portfoy\.html$/.test(location.pathname) ? 'portfoy' : /tasima\.html$/.test(location.pathname) ? 'tasima' : 'tahsilat';
   const MOD = [
+    { ad: 'Bugün', k: 'bugun', href: 'index.html#bugun', i: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/>' },
     // One Asistan for every module (owner, 14 Dec 2026). shortcut: today it opens Tahsilat's assistant screen, the only one
     // that works on the server; it becomes the all-module assistant when Claude is connected there (YAPILACAKLAR).
     { ad: 'Asistan', k: 'asistan', sayfa: 'tahsilat', href: 'tahsilat.html#v=asistan', v: 'asistan', i: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>' },
@@ -40,9 +41,11 @@
     const u = new URL(a.href, location.href);
     if (u.origin !== location.origin || !u.pathname.startsWith(location.pathname.replace(/[^/]*$/, ''))) return;
     const m = a.dataset.md && MOD[a.dataset.md], k = m ? m.k : SAYFA[u.pathname.split('/').pop()];
+    if (!m && u.hash === '#bugun') return;
     if (!k) return;
     e.preventDefault();
-    if (k === 'asistan' && kabuk.dsAsistan) { kabuk.dsAsistan(); return; } // the Asistan panel opens over the current module
+    if (k === 'asistan' && kabuk.dsAsistan) { kabuk.dsAsistan(); return; }
+    if (k === 'bugun' && kabuk.dsBugun) { kabuk.dsBugun(true); return; } // the Asistan panel opens over the current module
     if (m && m.sayfa === sayfa) { window.dsModulAc(k); return; }
     kabuk.dsGec(k);
   }, true);
@@ -206,13 +209,15 @@
     if (sayfa === 'portfoy' && v.startsWith('satis-')) return 'satis';
     return sayfa;
   };
-  const AD = { asistan: 'Asistan', satis: 'Satış', portfoy: 'Portföy', tahsilat: 'Tahsilat', tasima: 'Numara Taşıma' };
+  const AD = { bugun: 'Bugün', asistan: 'Asistan', satis: 'Satış', portfoy: 'Portföy', tahsilat: 'Tahsilat', tasima: 'Numara Taşıma' };
+  let bugunAcik = false;
+  window.dsBugunIsaret = (a) => { bugunAcik = a; isaretle(); };
   const isaretle = () => {
-    const k = simdiki();
+    const k = bugunAcik ? 'bugun' : simdiki();
     document.querySelectorAll('.md-grp a[data-md]').forEach((a) => a.classList.toggle('ds-on', MOD[a.dataset.md].k === k));
     const mod = document.querySelector('.mhead .mod');
     if (mod && (k === 'asistan' || (sayfa === 'tahsilat' && mod.textContent === 'Asistan'))) { const ad = AD[k]; if (mod.textContent !== ad) mod.textContent = ad; }
-    if (kabuk && window.frameElement && window.frameElement.classList.contains('acik')) {
+    if (kabuk && !bugunAcik && window.frameElement && window.frameElement.classList.contains('acik')) {
       if (kabuk.location.hash !== '#' + k) kabuk.history.replaceState(null, '', '#' + k);
       kabuk.document.title = AD[k] + ' · Dijital Santral';
     }

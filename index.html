@@ -64,9 +64,37 @@
   #asisSoru:focus { outline: none; border-color: #896eef; }
   #asisGit { border: 0; border-radius: 12px; padding: 0 20px; color: #fff; font-weight: 700; background: linear-gradient(90deg, #896eef, #cb6ad8); }
   #asisGit:disabled { opacity: .5; cursor: default; }
+  /* Bugün: everything that happened in the company, from every module, on one screen (owner, 14 Dec 2026) */
+  #bugun { position: fixed; top: 0; right: 0; bottom: 0; left: var(--sol, 296px); z-index: 10; overflow-y: auto; display: none;
+           background: var(--zemin); color: var(--a-yazi); font: 15px/1.5 "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body.bugunAcik #bugun { display: block; }
+  .b-ic { max-width: 1100px; margin: 0 auto; padding: 22px 24px 40px; }
+  .b-ust { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .b-ust h1 { margin: 0; font-size: 24px; }
+  .b-ust small { color: var(--a-soluk); font-size: 14px; }
+  .b-ust .bos { flex: 1; }
+  .b-sec { display: inline-flex; border: 1px solid var(--a-cizgi); border-radius: 10px; overflow: hidden; background: var(--a-yuz); }
+  .b-sec button { border: 0; background: none; padding: 7px 14px; font: inherit; font-size: 14px; color: var(--a-soluk); cursor: pointer; }
+  .b-sec button[aria-pressed=true] { background: linear-gradient(90deg, #896eef, #cb6ad8); color: #fff; }
+  .b-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 22px; }
+  .b-k { background: var(--a-yuz); border: 1px solid var(--a-cizgi); border-radius: 10px; padding: 12px 14px; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+  .b-k:hover { border-color: #896eef; }
+  .b-k span { font-size: 13px; color: var(--a-soluk); } .b-k b { display: block; font-size: 24px; margin: 2px 0; } .b-k small { font-size: 13px; color: var(--a-soluk); }
+  .b-akis { background: var(--a-yuz); border: 1px solid var(--a-cizgi); border-radius: 10px; }
+  .b-gun { padding: 10px 16px; font-size: 13px; font-weight: 700; color: var(--a-soluk); border-bottom: 1px solid var(--a-cizgi); text-transform: uppercase; letter-spacing: .04em; }
+  .b-r { display: grid; grid-template-columns: 54px 120px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 10px 16px; border-bottom: 1px solid var(--a-cizgi); cursor: pointer; }
+  .b-r:last-child { border-bottom: 0; } .b-r:hover { background: var(--a-yumusak); }
+  .b-r time { color: var(--a-soluk); font-variant-numeric: tabular-nums; font-size: 14px; }
+  .b-r .m { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 9px; justify-self: start; background: var(--a-yumusak); }
+  .b-r .m.Tahsilat { color: #0e8f9a; } .b-r .m.Portföy { color: #7a5ce6; } .b-r .m.Satış { color: #b0307e; } .b-r .m[class*="Numara"] { color: #12805c; }
+  .b-r p { margin: 0; } .b-r p small { display: block; color: var(--a-soluk); font-size: 13px; }
+  .b-r .t { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .b-yok { padding: 30px 16px; text-align: center; color: var(--a-soluk); }
+  @media (max-width: 899px) { .b-ic { padding: 16px 14px 32px; } .b-r { grid-template-columns: 44px minmax(0, 1fr) auto; } .b-r .m { display: none; } }
   @media (prefers-reduced-motion: reduce) { iframe, #cubuk, #asis, #asisArka { transition: none !important; } }
 </style>
 <div id="cubuk"></div>
+<section id="bugun" aria-label="Bugün"><div class="b-ic" id="bugunIc"></div></section>
 <div id="asisArka"></div>
 <aside id="asis" aria-label="Asistan" aria-hidden="true">
   <header><div><b>Asistan</b><br><small>Bütün modülleri görür: Tahsilat, Portföy, Satış, Numara Taşıma</small></div><span class="bos"></span>
@@ -88,7 +116,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 16;
+  const SURUM = 17;
   fetch('surum.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => {
     if (j.s > SURUM && sessionStorage.getItem('dsSurum') !== String(j.s)) { sessionStorage.setItem('dsSurum', String(j.s)); location.reload(); }
   }).catch(() => {});
@@ -135,6 +163,7 @@
   };
   let onYuk = false;
   window.dsGec = async (anahtar) => {
+    if (document.body.classList.contains('bugunAcik') && window.dsBugun) window.dsBugun(false);
     const m = MOD[anahtar] || MOD.tahsilat, sayfa = m[0];
     history.replaceState(null, '', '#' + (MOD[anahtar] ? anahtar : 'tahsilat'));
     document.title = m[1] + ' · Dijital Santral';
@@ -229,8 +258,73 @@
   akis.addEventListener('click', (e) => { const b = e.target.closest('.a-oneri button'); if (b) sor(b.textContent); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('asisAcik')) window.dsAsistan(false); });
 
+  // ---- Bugün: the day's events from every module (server function panel_olaylar, read with the user's own rights) ----
+  const SUPA = 'https://iktdtvkcvxstjqcpoqyl.supabase.co', ANAH = 'sb_publishable_ULCRgGyDSeNnMSBAeDee0Q_D03eyXQz';
+  const jeton = () => { const k = Object.keys(localStorage).find((x) => /^sb-.*-auth-token$/.test(x)); try { return k && JSON.parse(localStorage.getItem(k)).access_token; } catch { return null; } };
+  const MODKEY = { 'Tahsilat': 'tahsilat', 'Portföy': 'portfoy', 'Satış': 'satis', 'Numara Taşıma': 'tasima' };
+  const tl = (n) => Number(n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL';
+  const gunAd = (d) => d.toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', weekday: 'long' });
+  let aralik = 'bugun';
+  const sinir = () => {
+    const bas = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' })); bas.setHours(0, 0, 0, 0);
+    const fark = Math.round((Date.now() - new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' })).getTime()) / 6e4) * 6e4; // Istanbul vs this computer, whole minutes
+    const b = new Date(bas.getTime() + fark);
+    if (aralik === 'dun') return [new Date(b.getTime() - 864e5), b];
+    if (aralik === 'hafta') return [new Date(b.getTime() - 6 * 864e5), new Date(b.getTime() + 864e5)];
+    return [b, new Date(b.getTime() + 864e5)];
+  };
+  const bugunCiz = async () => {
+    const ic = $a('bugunIc'), [b1, b2] = sinir();
+    const bas = '<div class="b-ust"><div><h1>' + ({ bugun: 'Bugün', dun: 'Dün', hafta: 'Bu Hafta' }[aralik]) + '</h1><small>' + (aralik === 'hafta' ? gunAd(b1) + ' – ' + gunAd(new Date(b2 - 1)) : gunAd(b1)) + ' · Bütün modüller</small></div><span class="bos"></span>' +
+      '<div class="b-sec">' + [['bugun', 'Bugün'], ['dun', 'Dün'], ['hafta', 'Bu Hafta']].map(([k, a]) => '<button type="button" data-ar="' + k + '" aria-pressed="' + (k === aralik) + '">' + a + '</button>').join('') + '</div></div>';
+    ic.innerHTML = bas + '<div class="b-yok">Yükleniyor…</div>';
+    let rows;
+    try {
+      const tok = jeton(); if (!tok) throw 0;
+      const r = await fetch(SUPA + '/rest/v1/rpc/panel_olaylar', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + tok },
+        body: JSON.stringify({ p_bas: b1.toISOString(), p_bit: b2.toISOString() }) });
+      if (!r.ok) throw 0; rows = await r.json();
+    } catch { ic.innerHTML = bas + '<div class="b-yok">Olaylar okunamadı. Sayfayı yenileyip yeniden deneyin.</div>'; return; }
+    const say = (m, t) => rows.filter((x) => x.modul === m && (!t || t.includes(x.tur)));
+    const od = say('Tahsilat', ['odeme']), tas = say('Numara Taşıma', ['tas']), edv = say('Numara Taşıma', ['edv']), adim = say('Portföy', ['adim']),
+      isl = say('Portföy', ['is_acildi', 'is_bitti']), tek = say('Satış', ['teklif', 'teklif_onay']), ady = say('Satış', ['aday', 'sevkiyat']);
+    const kisiler = {}; adim.forEach((x) => { if (x.kisi) kisiler[x.kisi] = (kisiler[x.kisi] || 0) + 1; });
+    const k = (ad, sayi, alt, mod) => '<button type="button" class="b-k" data-git="' + mod + '"><span>' + ad + '</span><b>' + sayi + '</b><small>' + alt + '</small></button>';
+    const kpi = '<div class="b-kpi">' +
+      k('Tahsilat', od.length + ' ödeme', tl(od.reduce((s, x) => s + Number(x.tutar || 0), 0)), 'tahsilat') +
+      k('Numara Taşıma', tas.length + ' taşıma', edv.length + ' e-Devlet onayı', 'tasima') +
+      k('Biten İş Adımı', adim.length, Object.entries(kisiler).map(([a, n]) => a.split(' ')[0] + ': ' + n).join(' · ') || 'kimse adım kapatmadı', 'portfoy') +
+      k('İşler', isl.filter((x) => x.tur === 'is_acildi').length + ' yeni', isl.filter((x) => x.tur === 'is_bitti').length + ' kapandı', 'portfoy') +
+      k('Satış', tek.filter((x) => x.tur === 'teklif').length + ' teklif', tek.filter((x) => x.tur === 'teklif_onay').length + ' onay · ' + ady.filter((x) => x.tur === 'aday').length + ' aday · ' + ady.filter((x) => x.tur === 'sevkiyat').length + ' sevkiyat', 'satis') + '</div>';
+    let liste = '', gun = '';
+    for (const x of rows) {
+      const z = new Date(x.zaman), g = gunAd(z);
+      if (aralik === 'hafta' && g !== gun) { liste += '<div class="b-gun">' + esc(g) + '</div>'; gun = g; }
+      liste += '<div class="b-r" data-git="' + (MODKEY[x.modul] || 'tahsilat') + '"><time>' + z.toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' }) + '</time><span class="m ' + esc(x.modul) + '">' + esc(x.modul) + '</span>' +
+        '<p>' + esc(x.baslik || '') + '<small>' + esc(x.ayrinti || '') + (x.kisi ? ' · ' + esc(x.kisi) : '') + '</small></p><span class="t">' + (x.tutar != null ? tl(x.tutar) : '') + '</span></div>';
+    }
+    ic.innerHTML = bas + kpi + '<div class="b-akis">' + (liste || '<div class="b-yok">Bu aralıkta kayıtlı bir olay yok.</div>') + '</div>';
+  };
+  // the screen sits to the right of the active module's side menu, whatever its width (wide, narrow, phone rail)
+  const solAyarla = () => { try { const s = acik && acik.contentDocument.querySelector('.side'); document.body.style.setProperty('--sol', (s ? Math.round(s.getBoundingClientRect().width) : 0) + 'px'); } catch {} };
+  let solGozcu = null;
+  window.dsBugun = (ac = true) => {
+    document.body.classList.toggle('bugunAcik', ac);
+    try { acik && acik.contentWindow.dsBugunIsaret && acik.contentWindow.dsBugunIsaret(ac); } catch {}
+    if (!ac) { solGozcu && solGozcu.disconnect(); return; }
+    history.replaceState(null, '', '#bugun'); document.title = 'Bugün · Dijital Santral';
+    solAyarla();
+    try { solGozcu && solGozcu.disconnect(); solGozcu = new ResizeObserver(solAyarla); solGozcu.observe(acik.contentDocument.querySelector('.side')); } catch {}
+    bugunCiz();
+  };
+  $a('bugunIc').addEventListener('click', (e) => {
+    const a = e.target.closest('[data-ar]'); if (a) { aralik = a.dataset.ar; bugunCiz(); return; }
+    const g = e.target.closest('[data-git]'); if (g) { window.dsBugun(false); window.dsGec(g.dataset.git); }
+  });
+  addEventListener('resize', () => { if (document.body.classList.contains('bugunAcik')) solAyarla(); });
+
   const ilk = location.hash.slice(1);
-  window.dsGec(ilk in MOD && ilk !== 'asistan' ? ilk : 'tahsilat');
+  window.dsGec(ilk in MOD && ilk !== 'asistan' ? ilk : 'tahsilat').then(() => { if (!ilk || ilk === 'bugun') window.dsBugun(true); });
   if (ilk === 'asistan') window.dsAsistan(true);
 })();
 </script>
