@@ -91,6 +91,8 @@
       // the modules' own Asistan rows: kept in the page (the one above opens Tahsilat's through it) but out of sight
       '.sb-brand .sb-t:not(.ds-crm){display:none!important}.sb-brand .sb-t.ds-crm{display:block!important}.app.dar .sb-brand .sb-t.ds-crm{display:none!important}' +
       '.ds-geri{grid-column:1/-1;justify-self:start;align-self:flex-start;border:none!important;background:none!important;box-shadow:none!important;color:var(--muted);cursor:pointer;font:inherit;font-size:13px;padding:4px 0!important;width:auto}.ds-geri:hover{color:var(--fg)}' +
+      // the selected menu row reads white on the gradient, the same as a hovered one, day and night (owner, 14 Dec 2026)
+      '.side .nv[aria-current=true],.side .nv[aria-current=true]>span,.side .nv[aria-current=true]>svg,.side a.nv:hover,.side button.nv:hover{color:#fff!important}' +
       '.sb-nav>.nv[data-v="asistan"]{visibility:hidden;height:0;min-height:0;padding:0;margin:0;border:0;overflow:hidden}' +
       // the menu group labels, for the page whose stylesheet has no .sb-grp (Numara Taşıma)
       (sayfa !== 'tasima' ? '' : '.md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}' +
