@@ -3284,6 +3284,16 @@ if($('vpnLst')){
     if(e.target.closest('[data-vpno]')){ VPEND=null; vpnCiz(); return; }
     const b=e.target.closest('[data-vl]'); if(!b) return; const m=find(b.dataset.vl); if(!m) return; const d=b.dataset.vd; delete VSEL[m.id]; vpnYaz(m,d); toast(m.ad.slice(0,40)+': '+(d==='kisildi'?'VPN kısıtlandı olarak işaretlendi':d==='acilacak'?'açılacaklara alındı':'listeden çıkarıldı')+'.'); });
   const _hc=hatCiz; hatCiz=function(){ _hc.apply(this,arguments); vpnCiz(); }; vpnCiz(); }
+/* Müşteri kartında, "Hattı Kesilecek" düğmesinin yanında VPN düğmeleri: firmayı VPN listesine geçirir. */
+const vb=(id,d,lab,pri)=>'<button data-vpnk="'+esc(id)+'" data-vd="'+d+'"'+(pri?' class="primary"':'')+' style="padding:5px 10px;font-size:12px">'+lab+'</button>';
+function vpnBtn(m){ if(m.barter) return ''; const d=vpnD(m), et=(c,t)=>'<span class="pill '+c+'" style="align-self:center">'+t+'</span>';
+  if(d==='kisilacak') return et('p-numara','VPN Kısıtlanacak'+(vpnBil(m)?' · Hasan Alper\'e Gönderildi':''))+vb(m.id,'kisildi','VPN Kısıtlandı')+vb(m.id,'','VPN Listesinden Çıkar');
+  if(d==='kisildi') return et('p-numara','VPN Kısıtlı')+vb(m.id,'acilacak','VPN Açılacak');
+  if(d==='acilacak') return et('p-hazir','VPN Açılacak')+vb(m.id,'','VPN Açıldı',1);
+  return Number(m.borc)>0?vb(m.id,'kisilacak','VPN Kısıtlanacak'):''; }
+{ const _hb=hatBtn; hatBtn=function(m){ return _hb(m)+vpnBtn(m); }; }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-vpnk]'); if(!b) return; const m=find(b.dataset.vpnk); if(!m) return; const d=b.dataset.vd; delete VSEL[m.id]; vpnYaz(m,d);
+  toast(m.ad.slice(0,40)+': '+(d==='kisilacak'?'VPN kısıtlanacaklar listesine eklendi':d==='kisildi'?'VPN kısıtlandı olarak işaretlendi':d==='acilacak'?'VPN açılacaklara alındı':'VPN listesinden çıkarıldı')+'.'); });
 /*GD-JS-END*/
 /*OT-JS*/
 /* Ödeme Talimatları (Modül 7). Durum: talimat/durum {dur, f:{firmaId:{d,gun,dt,kt,s4,banka,atla,hata,ht}}}; çekimler: talimat/cekim-YYYY-MM {l:{k:{f,t,tu,d,n}}}.
