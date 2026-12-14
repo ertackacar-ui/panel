@@ -36,6 +36,13 @@
   if (/access_token=|type=(recovery|invite|signup|magiclink)|[?&]code=|error_description=/.test(location.hash + location.search)) {
     location.replace('portfoy.html' + location.search + location.hash); return;
   }
+  // Version of everything published together. build_web.py writes the same number to surum.json;
+  // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
+  // so nobody keeps seeing an old screen after a publish.
+  const SURUM = 7;
+  fetch('surum.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => {
+    if (j.s > SURUM && sessionStorage.getItem('dsSurum') !== String(j.s)) { sessionStorage.setItem('dsSurum', String(j.s)); location.reload(); }
+  }).catch(() => {});
   const MOD = { tahsilat: ['tahsilat.html', 'Tahsilat'], portfoy: ['portfoy.html', 'Portföy'], satis: ['portfoy.html', 'Satış', 'satis-ozet'], tasima: ['tasima.html', 'Numara Taşıma'] };
   const kok = document.documentElement, cubuk = document.getElementById('cubuk');
   const mq = matchMedia('(prefers-color-scheme: dark)');
@@ -57,14 +64,20 @@
     let f = cerceve[sayfa];
     if (f) return f;
     f = cerceve[sayfa] = document.createElement('iframe');
-    f.title = ad; f.src = sayfa;
+    f.title = ad; f.src = sayfa + '?s=' + SURUM;
     f.hazirP = new Promise((bitti) => f.addEventListener('load', async () => {
       // Each page shows its sign-in screen until it has checked the saved session. Wait for the real screen,
       // so a signed-in user never sees the sign-in screen flash by. Not signed in at all: show it at once.
       let girisli = false; try { girisli = Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k)); } catch {}
       const tamam = () => { try { const d = f.contentDocument, a = d.getElementById('app'); return !d.getElementById('girisEkrani') && a && !a.hidden; } catch { return true; } };
       for (let n = 0; girisli && !tamam() && n < 80; n++) await new Promise((r) => setTimeout(r, 50));
-      if (girisli && tamam()) await new Promise((r) => setTimeout(r, 120)); // let the first data paint
+      // Then wait until the page has stopped drawing (its data has arrived), so the first thing seen is the finished screen.
+      if (girisli && tamam()) await new Promise((r) => {
+        let t = setTimeout(bit, 350); const son = setTimeout(bit, 6000);
+        const mo = new f.contentWindow.MutationObserver(() => { clearTimeout(t); t = setTimeout(bit, 350); });
+        function bit() { clearTimeout(t); clearTimeout(son); mo.disconnect(); r(); }
+        mo.observe(f.contentDocument.body, { childList: true, subtree: true, characterData: true });
+      });
       f.dataset.hazir = '1'; bitti();
     }, { once: true }));
     document.body.append(f);
