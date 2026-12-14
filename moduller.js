@@ -140,6 +140,57 @@
     }, true);
     koy(); new MutationObserver(koy).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   };
-  const basla = () => { kur(); gorunum(); altYazi(); menuDar(); if (sayfa !== 'portfoy') kartGeri(); };
+  // Asistan shows every module, not only Tahsilat (owner, 14 Dec 2026). The Asistan screen lives in the Tahsilat page;
+  // here the other modules' own overview tiles are copied into it, so each module keeps doing its own counting.
+  // ponytail: read from the module frames the shell already holds; replace with server queries when the assistant gets
+  // its own server function (YAPILACAKLAR: Tek Asistan).
+  const tumModuller = () => {
+    const ekran = document.getElementById('vAsis'); if (!ekran || !kabuk) return;
+    const belge = (s) => { const f = kabuk.document.querySelector('iframe[src^="' + s + '"]'); return f && f.dataset.hazir ? f.contentDocument : null; };
+    const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+    const kutular = (d) => [...d.querySelectorAll('.kpi .k')].filter((k) => !k.closest('.ds-ozet')).map((k) => {
+      const c = document.importNode(k, true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id')); return c; });
+    // Satış's tiles exist only while its screen is drawn: draw it in the hidden Portföy frame, copy, and put the old screen back.
+    const satis = async (d) => {
+      const nv = d.querySelector('.nv[data-v="satis-ozet"]'), eski = d.querySelector('.nv[aria-current=true]');
+      if (!nv || nv.hidden || d.defaultView.getComputedStyle(nv).display === 'none') return [];
+      nv.click(); await bekle(500); const k = kutular(d); if (eski && eski !== nv) eski.click(); return k;
+    };
+    const bolum = (ad, alt, anahtar, k) => {
+      const s = document.createElement('section'); s.className = 'kart ds-ozet'; s.dataset.git = anahtar; s.style.cursor = 'pointer';
+      s.innerHTML = '<h3>' + ad + '<small>' + alt + '</small></h3><div class="kpi" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>';
+      const g = s.lastChild; k.forEach((x) => { x.style.pointerEvents = 'none'; g.append(x); });
+      if (!k.length) g.outerHTML = '<p class="note" style="margin:0;background:var(--idle-soft);color:var(--muted)">Bu modülün özeti henüz yüklenmedi.</p>';
+      return s;
+    };
+    let calisiyor = false, tamam = false;
+    const ciz = async () => {
+      if (calisiyor || ekran.hidden) return; calisiyor = true;
+      try {
+        const p = belge('portfoy.html'), n = belge('tasima.html'), yeni = [];
+        if (p) {
+          const o = p.querySelector('.nv[aria-current=true]'), oz = p.querySelector('.nv[data-v="ozet"]');
+          if (oz && o !== oz) { oz.click(); await bekle(400); }
+          const ust = p.querySelector('.hero .top'); const pk = kutular(p);
+          if (oz && o && o !== oz) o.click();
+          yeni.push(bolum('Portföy', ust ? [...ust.children].map((x) => x.textContent.trim()).join(' ') : 'Müşteriler ve işler', 'portfoy', pk.slice(0, 8)));
+          const sk = await satis(p); if (sk.length) yeni.push(bolum('Satış', 'Adaylar, teklifler, sevkiyat', 'satis', sk));
+        }
+        if (n) yeni.push(bolum('Numara Taşıma', 'Firmalar ve numaralar', 'tasima', kutular(n)));
+        tamam = !!(p && n);
+        ekran.querySelectorAll('.ds-ozet').forEach((x) => x.remove());
+        const ilk = ekran.querySelector('section'); (ilk ? ilk : ekran).after ? ilk.after(...yeni) : ekran.append(...yeni);
+      } finally { calisiyor = false; }
+    };
+    const bas = ekran.querySelector('h3');
+    if (bas && bas.firstChild && bas.firstChild.nodeType === 3) bas.firstChild.textContent = 'Asistan';
+    for (const h of ekran.querySelectorAll('section:not(:first-of-type) > h3')) if (h.firstChild && h.firstChild.nodeType === 3 && !/^Tahsilat/.test(h.firstChild.textContent)) h.firstChild.textContent = 'Tahsilat · ' + h.firstChild.textContent;
+    if (bas && bas.querySelector('small')) bas.querySelector('small').textContent = 'Bütün modüllerin güncel durumu tek ekranda. Soruyla cevap, Claude sunucuya bağlanınca açılacak.';
+    ekran.addEventListener('click', (e) => { const s = e.target.closest('.ds-ozet'); if (s) kabuk.dsGec(s.dataset.git); });
+    new MutationObserver(ciz).observe(ekran, { attributes: true, attributeFilter: ['hidden'] });
+    // the other modules finish loading a little after this page: try again for a while
+    let n = 0; const t = setInterval(() => { if (tamam || ++n > 12) return clearInterval(t); ciz(); }, 2500); ciz();
+  };
+  const basla = () => { kur(); gorunum(); altYazi(); menuDar(); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();
