@@ -63,6 +63,13 @@
       if (m && BOY[m[1]]) k.style.fontSize = BOY[m[1]] + 'px';
       if (k.cssRules && k.cssRules.length) boy(k.cssRules);
     } };
+    // Numara Taşıma: drop the looks Tahsilat does not have (list made by build_web.py), when the whole rule is about that element.
+    const sil = window.dsStilSil || [];
+    if (sil.length) for (const s of document.styleSheets) try { for (const k of s.cssRules) {
+      if (!k.selectorText || !k.style) continue;
+      const sec = k.selectorText.split(',').map((x) => x.trim().replace(/\s+/g, ' '));
+      for (const [se, oz] of sil) if (sec.length === 1 && sec[0] === se) k.style.removeProperty(oz);
+    } } catch {}
     for (const s of document.styleSheets) try { boy(s.cssRules); } catch {} // a font stylesheet from another site cannot be read: skip it
     const st = document.createElement('style');
     st.textContent = '@media (prefers-color-scheme: light){:root:root:not([data-theme="dark"]){' + GUN + '}}:root:root[data-theme="light"]{' + GUN + '}' +

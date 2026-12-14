@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js"></script>
-<script src="moduller.js?v=5"></script>
+<script src="moduller.js?v=6"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
@@ -1756,3 +1756,50 @@ $('nacUyari').onclick=()=>goster('hatirlatma');
   },e=>{ clearTimeout(bekle); note.hidden=false; note.textContent='Veri deposu bağlantısı kesildi ('+(e&&e.code||'hata')+'). Sayfayı yeniden açın.'; });
 })();
 </script>
+
+<style>
+:root{--bar:#7a5ce6;--bar-soft:#eee9fd;--good:#12805c;--mono:var(--sans);--bank:#1d7f66;--bank-fill:#73cfb6}
+:root[data-theme="dark"]{--bar:#a28bf5;--bar-soft:#2b2652;--good:#3fbf8f;--bank:#73cfb6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bar:#a28bf5;--bar-soft:#2b2652;--good:#3fbf8f;--bank:#73cfb6}}
+.nv em{font-size:11px}
+.nv.primary{background:var(--gecis)!important;color:var(--gecis-fg)!important;border-color:transparent!important;font-weight:600}
+.nv.primary:hover{filter:brightness(1.07) saturate(1.05)}
+.kpi .k{border-radius:10px}
+.kpi .k:first-child{border-color:var(--send)}
+.adm{border-radius:10px}
+details.hl-g{border-radius:8px}
+.kart{border-radius:10px}
+.kart h3 small{font-size:12.5px}
+.bl .t{border-radius:4px}
+.bl .t i{border-radius:4px;background:var(--send)}
+.cols{gap:2px}
+.cols i{background:var(--good)}
+.colx{gap:2px}
+.brand{gap:14px}
+.chip{font-size:13px}
+button{border-radius:6px}
+.btn{border-radius:6px}
+.bar input[type=search]{border-radius:6px}
+.note{border-radius:6px}
+.list{border-radius:8px}
+.row{padding:10px 14px;gap:8px}
+.hl-wrap{gap:14px}
+.hl-r{gap:10px;padding:7px 4px}
+.hl-r .dur.ok2{color:var(--good)}
+.row.acik{padding:16px 20px 18px;gap:12px}
+.send{border-radius:6px;padding:4px 9px}
+.miss{border-radius:6px}
+dialog{border-radius:10px}
+label input{border-radius:6px}
+label textarea{border-radius:6px}
+label select{border-radius:6px}
+.dlg textarea{border-radius:6px}
+pre.prev{border-radius:6px}
+.side .nv em{background:var(--idle-soft);border-radius:999px;padding:1px 7px;font-size:12px}
+.row.acik .meta{gap:8px 14px}
+.side .sb-t{background:var(--gecis);-webkit-background-clip:text;background-clip:text;color:transparent!important;opacity:1!important;font-weight:700;font-size:12px;letter-spacing:.04em}
+a.btn.primary{background:var(--send);color:var(--send-fg);border-color:var(--send)}
+.send.mail{font-size:12px;font-weight:600}
+.tab[aria-selected=true]{color:var(--fg)}
+</style>
+<script>window.dsStilSil=[[".nv em", "background"], [".nv em", "border-radius"], [".kpi .k:first-child", "background"], [".kpi .k:first-child", "color"], [".adm .tar b", "letter-spacing"], [".bl .v", "letter-spacing"], [".cols i", "opacity"], [".gl .v", "letter-spacing"], [".sf.sf-b", "font-weight"], [".sf.sf-b", "color"], [".chip", "font-weight"], [".row.acik", "box-shadow"], [".side .sf[aria-pressed=true]", "font-weight"], [":focus-visible)", "border-color"], [":focus-visible)", "box-shadow"], [".send.mail", "background"], [".send.mail", "color"]]</script>
