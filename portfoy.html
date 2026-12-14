@@ -1119,10 +1119,23 @@ const GT = { aylik: 'Aylık Düzenli', yillik: 'Yıllık Düzenli', tek: 'Tek Se
 // Firm names differ slightly between Tahsilat and Portföy: compare them without Turkish letters, company words and punctuation.
 const gelirAd = (t) => String(t || '').toLocaleUpperCase('tr').replace(/[ÇĞİÖŞÜÂ]/g, (c) => ({ 'Ç': 'C', 'Ğ': 'G', 'İ': 'I', 'Ö': 'O', 'Ş': 'S', 'Ü': 'U', 'Â': 'A' })[c]).replace(/\b(LIMITED|LTD)\b/g, 'LTD').replace(/\b(SIRKETI|STI|ANONIM|AS)\b/g, '').replace(/\b(HIZMETLERI|HIZ|HIZM|HIMETLERI)\b/g, '').replace(/[^A-Z0-9]/g, '');
 // Which invoice categories a firm has open, with the remaining debt per category (Tahsilat writes gelirTur; there is no "mixed" label: the categories are simply listed).
-const faturaKat = (m) => { const g = S.gelir?.[String(m.vergi_no || '').replace(/\D/g, '').replace(/^0+/, '')] || S.gelir?.['ad:' + gelirAd(m.unvan)] || S.gelir?.['ad:' + gelirAd(m.ad)]; if (!g) return [];
+const adAnahtar = (m) => [m.unvan, m.ad].map(gelirAd).filter(Boolean).map((x) => 'ad:' + x);
+const vnAnahtar = (m) => String(m.vergi_no || '').replace(/\D/g, '').replace(/^0+/, '');
+const faturaKat = (m) => { const g = (vnAnahtar(m) && S.gelir?.[vnAnahtar(m)]) || adAnahtar(m).map((k) => S.gelir?.[k]).find(Boolean); if (!g) return [];
   const sira = ['aylik', 'yillik', 'tek', 'ek'], kat = sira.filter((k) => g.tutar ? Number(g.tutar[k]) > 0 : Number(g.say?.[k]) > 0);
   return (kat.length ? kat : sira.filter((k) => k === g.tur)).map((k) => [k, g.tutar ? Number(g.tutar[k]) || null : null]); };
 const faturaTuru = (m) => { const k = faturaKat(m); return k.length ? 'Fatura: ' + k.map(([x, t]) => GT[x] + (t ? ' ' + tl(t) : '')).join(' + ') : ''; };
+// Open invoices of a firm, item by item (read from Tahsilat's fd-m* documents; owner and accounting only because they hold amounts).
+const FKAT = (k) => { const u = String(k || '').toLocaleUpperCase('tr'); return /YILLIK/.test(u) ? 'yillik' : /AYLIK/.test(u) ? 'aylik' : /TEK SEFERL/.test(u) ? 'tek' : /EK GEL/.test(u) ? 'ek' : null; };
+const acikFaturalar = (m) => { const fid = (vnAnahtar(m) && S.tfid?.[vnAnahtar(m)]) || adAnahtar(m).map((k) => S.tfid?.[k]).find(Boolean);
+  return (fid && S.fatura?.[fid]) || []; };
+const faturaKart = (m) => { if (!para()) return ''; const l = acikFaturalar(m); if (!l.length) return '';
+  const kalan = (f) => Math.max(0, Number(f.top || 0) - Number(f.od || 0)), top = l.reduce((x, f) => x + kalan(f), 0), kat = {};
+  l.forEach((f) => { const k = FKAT(f.k) || 'diger'; kat[k] = (kat[k] || 0) + kalan(f); });
+  const ozet = ['aylik', 'yillik', 'tek', 'ek', 'diger'].filter((k) => kat[k] > 0).map((k) => `${(GT[k] || 'Diğer').replace(' Düzenli', '')} ${tl(kat[k])}`).join(' · ');
+  return `<div class="pf-kart gen"><h3><span class="bi"><i></i>Açık Faturalar</span><small>Açık Borç ${tl(top)}${ozet ? ' · ' + ozet : ''}</small></h3>
+    ${[...l].sort((a, b) => String(a.v || '').localeCompare(String(b.v || ''))).map((f) => { const k = FKAT(f.k), gec = f.v && gun(f.v) < 0;
+      return `<div class="pf-sat"><span><b>${esc(k ? (GT[k] || '').replace(' Düzenli', '') : (f.k || 'Fatura'))}</b>${(f.u || []).length ? ' · ' + esc((f.u || []).map(([n, a]) => (a > 1 ? a + ' × ' : '') + n).join(', ')) : ''}<br><small style="color:var(--muted)">Kesim ${tarih(f.t)} · Vade ${tarih(f.v)}${gec ? ' · <b style="color:var(--bad,#c0392b)">Vadesi Geçti</b>' : ''}${Number(f.od) > 0 ? ' · Ödenen ' + tl(f.od) : ''}</small></span><b>${tl(kalan(f))}</b></div>`; }).join('')}</div>`; };
 const faturaKisa = (m) => faturaKat(m).map(([x]) => (GT[x] || x).replace(' Düzenli', '')).join(' + ');
 const kullanilan = (id) => { const a = hz(id, 'santral')?.adet; return a > 0 ? Number(a) : null; };   // used extensions (technical); portfoy_musteri.dahili is the billed package
 const paket = (n) => { n = Number(n); return n > 0 ? (PAKET.find((p) => p >= n) ?? null) : null; };
@@ -1428,6 +1441,7 @@ function firma() {
       <div class="pf-hzg">${HZ.map(([t, l]) => { const h = hz(id, t), d = h?.durum || 'bilinmiyor', a = S.tutar.find((x) => x.musteri_id === id && x.tur === t);
         return `<div class="pf-hzt ${d}"><span>${l}</span><b>${DR[d]}</b><em>${[h?.adet ? h.adet.toLocaleString('tr-TR') + (t === 'ses' ? ' dk' : t === 'santral' ? ' dahili' : ' adet') + (t === 'santral' && paketYaz(h.adet) ? ' kullanılan · ' + paketYaz(h.adet) : '') : '', para() && a ? tl(a.aylik) : ''].filter(Boolean).join(' · ') || '&nbsp;'}</em></div>`; }).join('')}</div></div>
 
+    ${faturaKart(m)}
     <div class="pf-kart"><h3><span class="bi"><i></i>Paket Kullanımı</span><small>${ses?.adet ? 'Paket ' + ses.adet.toLocaleString('tr-TR') + ' dk' : 'Paket yazılı değil'}</small></h3>
       ${kul.length ? `<div class="pf-cb">${kul.map((x) => `<div title="${donemAd(x.donem)}: ${Math.round(x.dakika)} dk"><small>${Math.round(x.dakika).toLocaleString('tr-TR')}</small><i class="${ses?.adet && Number(x.dakika) > ses.adet ? 'as' : ''}" style="height:${Math.max(3, Math.round(Number(x.dakika) / enCok * 78))}%"></i></div>`).join('')}</div>
         <div class="pf-cx">${kul.map((x) => `<span>${AY[Number(x.donem.slice(5)) - 1]} ${x.donem.slice(2, 4)}</span>`).join('')}</div>` : '<span style="color:var(--muted);font-size:13px">Bu firma için henüz operatör raporu yüklenmedi.</span>'}</div>
@@ -1784,13 +1798,18 @@ const Isler = (() => {
     S.sablon = (S.sablon || []).filter((x) => x.aktif !== false);
     try { S.mesajlar = (await api.bul('portfoy_ayar', { anahtar: 'is_mesajlari' }, 'anahtar', 1))[0]?.deger || {}; } catch { S.mesajlar = {}; }
     // Invoice type per firm (Tahsilat keeps it in the crm documents m0–m3, only for firms with open invoices); read-only, owner and accounting only.
-    S.gelir = {};
+    S.gelir = {}; S.tfid = {}; S.fatura = {};
     if (S.rol === 'yonetici' || S.rol === 'muhasebe') {
       const vn = (x) => String(x || '').replace(/\D/g, '').replace(/^0+/, '');
       for (const d of ['m0', 'm1', 'm2', 'm3']) {
         const r = await dene(() => api.bul('tahsilat_belgeler', { koleksiyon: 'crm', id: d }, 'id', 1), []);
-        for (const c of Object.values(r?.[0]?.veri?.m || {})) if (c?.gelirTur) { if (c.vkn) S.gelir[vn(c.vkn)] = c.gelirTur; S.gelir['ad:' + Portfoy.gelirAd(c.ad)] = c.gelirTur; }
+        for (const [id, c] of Object.entries(r?.[0]?.veri?.m || {})) {
+          if (c?.gelirTur) { if (vn(c.vkn)) S.gelir[vn(c.vkn)] = c.gelirTur; if (Portfoy.gelirAd(c.ad)) S.gelir['ad:' + Portfoy.gelirAd(c.ad)] = c.gelirTur; }
+          if (vn(c?.vkn)) S.tfid[vn(c.vkn)] = id; if (Portfoy.gelirAd(c?.ad)) S.tfid['ad:' + Portfoy.gelirAd(c.ad)] = id;   // Tahsilat's firm key, to find the open invoices below
+        }
       }
+      // Open invoices item by item (Tahsilat: crm fd-m0..fd-m3, written per Tahsilat firm key)
+      for (const d of ['fd-m0', 'fd-m1', 'fd-m2', 'fd-m3']) { const r = await dene(() => api.bul('tahsilat_belgeler', { koleksiyon: 'crm', id: d }, 'id', 1), []); Object.assign(S.fatura, r?.[0]?.veri?.f || {}); }
     }
     [S.senaryo, S.dosya] = await Promise.all([dene(() => api.hepsi('portfoy_senaryo'), []), dene(() => api.hepsi('portfoy_dosya'), [])]);
   });
