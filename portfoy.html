@@ -1115,6 +1115,12 @@ const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 let gizli = false; try { gizli = localStorage.getItem('gizli') === '1'; } catch {}
 // Extension packages we sell: the package is the smallest one that covers the extensions in use (owner, 14 Dec 2026: 1 → 2, 3 → 5, 11 → 20).
 const PAKET = [2, 5, 10, 20, 35, 50];
+const GT = { aylik: 'Aylık Düzenli', yillik: 'Yıllık Düzenli', tek: 'Tek Seferlik', ek: 'Ek Gelir', karisik: 'Karışık' };
+// Firm names differ slightly between Tahsilat and Portföy: compare them without Turkish letters, company words and punctuation.
+const gelirAd = (t) => String(t || '').toLocaleUpperCase('tr').replace(/[ÇĞİÖŞÜÂ]/g, (c) => ({ 'Ç': 'C', 'Ğ': 'G', 'İ': 'I', 'Ö': 'O', 'Ş': 'S', 'Ü': 'U', 'Â': 'A' })[c]).replace(/\b(LIMITED|LTD)\b/g, 'LTD').replace(/\b(SIRKETI|STI|ANONIM|AS)\b/g, '').replace(/\b(HIZMETLERI|HIZ|HIZM|HIMETLERI)\b/g, '').replace(/[^A-Z0-9]/g, '');
+const faturaTuru = (m) => { const g = S.gelir?.[String(m.vergi_no || '').replace(/\D/g, '').replace(/^0+/, '')] || S.gelir?.['ad:' + gelirAd(m.unvan)] || S.gelir?.['ad:' + gelirAd(m.ad)]; if (!g) return '';
+  const say = Object.entries(g.say || {}).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${(GT[k] || k).toLowerCase()}`).join(', ');
+  return `Fatura: ${GT[g.tur] || g.tur}${g.tur === 'karisik' && say ? ` (${say})` : ''}`; };
 const kullanilan = (id) => { const a = hz(id, 'santral')?.adet; return a > 0 ? Number(a) : null; };   // used extensions (technical); portfoy_musteri.dahili is the billed package
 const paket = (n) => { n = Number(n); return n > 0 ? (PAKET.find((p) => p >= n) ?? null) : null; };
 const paketYaz = (n) => { const p = paket(n); return !(Number(n) > 0) ? '' : p ? `Paket ${p}` : 'Paket 50 Üstü'; };
@@ -1144,7 +1150,7 @@ const eksikler = (m) => { const e = ALAN.filter(([k]) => m[k] == null || m[k] ==
 // Hook for other modules that live in this page (Satış): register a view and the module name shown in the top band.
 //   Portfoy.gorunumEkle('satis-teklif', () => '<div>…</div>', 'Satış');  then a menu button with data-v="satis-teklif".
 const EK = {}, MOD = {}, KD = [], YK = [];   // YK: extra loaders run by yukle() (isler.js adds the team and the templates)
-window.Portfoy = { S, get api() { return api; }, ciz: () => ciz(), yukle: () => yukle(), gorunumEkle: (ad, fn, modul) => { EK[ad] = fn; MOD[ad] = modul || 'Portföy'; },
+window.Portfoy = { S, gelirAd: (t) => gelirAd(t), get api() { return api; }, ciz: () => ciz(), yukle: () => yukle(), gorunumEkle: (ad, fn, modul) => { EK[ad] = fn; MOD[ad] = modul || 'Portföy'; },
   // Portfoy.kartDugmeEkle((musteri) => '<button class="pf-btn" data-…>…</button>') adds buttons to the firm page header; return '' to add none.
   kartDugmeEkle: (fn) => { KD.push(fn); } };
 
@@ -1248,10 +1254,10 @@ function liste() {
     <select class="pf-in" id="fDr" style="width:auto" ${S.hz ? '' : 'disabled'}>${Object.entries(DR).map(([k, l]) => `<option value="${k}" ${(S.dr || 'var') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
 </div>
   <div class="pf-leg"><span><i class="pf-d var"></i>Var</span><span><i class="pf-d dusunuyor"></i>Düşünüyor</span><span><i class="pf-d baska"></i>Başka Sağlayıcı</span><span><i class="pf-d yok"></i>Yok</span><span><i class="pf-d"></i>Bilinmiyor</span></div>
-  <div class="pf-tw"><table class="tbl"><thead><tr><th>No</th><th>Firma</th><th>Sektör</th><th>İl</th><th>Operatör</th><th class="n">Dahili</th>${HZ.map(([, l, k]) => `<th title="${l}">${k}</th>`).join('')}${para() ? '<th class="n">Aylık</th>' : ''}</tr></thead>
+  <div class="pf-tw"><table class="tbl"><thead><tr><th>No</th><th>Firma</th><th>Sektör</th><th>İl</th><th>Operatör</th><th class="n">Dahili</th>${HZ.map(([, l, k]) => `<th title="${l}">${k}</th>`).join('')}${para() ? '<th class="n">Aylık</th><th>Fatura</th>' : ''}</tr></thead>
   <tbody>${r.map((m) => `<tr data-m="${m.id}"><td>${no(m)}</td><td style="white-space:normal;min-width:240px"><b>${esc(m.ad)}</b>${m.durum === 'pasif' ? ' <span class="pill">Pasif</span>' : ''}<span class="pf-alt">${esc((of(S.kisi, m.id).find((x) => x.ana) || of(S.kisi, m.id)[0])?.ad || 'Yetkili Yok')}${(() => { const t = of(S.iletisim, m.id).find((i) => i.tur === 'cep') || of(S.iletisim, m.id).find((i) => i.tur !== 'eposta'); return t ? ' · +' + esc(t.deger) : ''; })()}</span></td><td>${SK[m.sektor]}</td><td>${esc(m.il || '')}</td><td>${esc(m.operator || '')}</td><td class="n">${m.dahili ?? ''}</td>
     ${HZ.map(([t, l]) => { const d = durum(m.id, t); return `<td title="${l}: ${DR[d]}"><i class="pf-d ${d}"></i></td>`; }).join('')}
-    ${para() ? `<td class="n">${tl(of(S.tutar, m.id).reduce((x, t) => x + Number(t.aylik), 0) || null)}</td>` : ''}</tr>`).join('') || `<tr><td colspan="20" class="empty">Kayıt yok.</td></tr>`}</tbody></table></div>`;
+    ${para() ? `<td class="n">${tl(of(S.tutar, m.id).reduce((x, t) => x + Number(t.aylik), 0) || null)}</td><td>${esc(faturaTuru(m).replace('Fatura: ', '').replace(/ \(.*\)$/, '') || '')}</td>` : ''}</tr>`).join('') || `<tr><td colspan="20" class="empty">Kayıt yok.</td></tr>`}</tbody></table></div>`;
 }
 
 function firsat() {
@@ -1408,7 +1414,7 @@ function firma() {
     <div class="et">${uy.map(([c, x]) => `<span class="pf-et ${c}">${esc(x)}</span>`).join('')}</div></div>
 
   <section class="kpi pf-4">
-    ${para() ? k('Aylık Tutar', tl(gelir || null), maliyetli(id) ? `Kâr ${tl(gelir - mal)}` : 'maliyet girilmedi') : k('Santral Türü', ST[m.santral_turu] || '–', m.operator || 'operatör yazılmadı')}
+    ${para() ? k('Aylık Tutar', tl(gelir || null), [maliyetli(id) ? `Kâr ${tl(gelir - mal)}` : 'maliyet girilmedi', faturaTuru(m)].filter(Boolean).join(' · ')) : k('Santral Türü', ST[m.santral_turu] || '–', m.operator || 'operatör yazılmadı')}
     ${S.rol === 'teknik' || S.rol === 'vpn' ? k('Dahili', kullanilan(id) ?? m.dahili ?? '–', [paketYaz(m.dahili), `${cihaz.length} cihaz · ${num.length} numara`].filter(Boolean).join(' · ')) : k('Dahili Paketi', m.dahili ?? '–', [kullanilan(id) ? `Kullanılan ${kullanilan(id)}` : 'Kullanılan girilmedi', `${cihaz.length} cihaz · ${num.length} numara`].join(' · '))}
     ${k('Ses Paketi', ses?.adet ? ses.adet.toLocaleString('tr-TR') + ' dk' : '–', sonK ? `${donemAd(sonK.donem)}: ${Math.round(sonK.dakika).toLocaleString('tr-TR')} dk` : 'kullanım raporu yok')}
     ${k('Aldığı Hizmet', HZ.filter(([t]) => durum(id, t) === 'var').length, `${HZ.length} hizmetten`)}
@@ -1774,6 +1780,15 @@ const Isler = (() => {
     try { [S.ekip, S.sablon] = await Promise.all([api.rpc('portfoy_ekip', {}), api.hepsi('portfoy_is_sablon')]); } catch { S.ekip = []; S.sablon = []; }
     S.sablon = (S.sablon || []).filter((x) => x.aktif !== false);
     try { S.mesajlar = (await api.bul('portfoy_ayar', { anahtar: 'is_mesajlari' }, 'anahtar', 1))[0]?.deger || {}; } catch { S.mesajlar = {}; }
+    // Invoice type per firm (Tahsilat keeps it in the crm documents m0–m3, only for firms with open invoices); read-only, owner and accounting only.
+    S.gelir = {};
+    if (S.rol === 'yonetici' || S.rol === 'muhasebe') {
+      const vn = (x) => String(x || '').replace(/\D/g, '').replace(/^0+/, '');
+      for (const d of ['m0', 'm1', 'm2', 'm3']) {
+        const r = await dene(() => api.bul('tahsilat_belgeler', { koleksiyon: 'crm', id: d }, 'id', 1), []);
+        for (const c of Object.values(r?.[0]?.veri?.m || {})) if (c?.gelirTur) { if (c.vkn) S.gelir[vn(c.vkn)] = c.gelirTur; S.gelir['ad:' + Portfoy.gelirAd(c.ad)] = c.gelirTur; }
+      }
+    }
     [S.senaryo, S.dosya] = await Promise.all([dene(() => api.hepsi('portfoy_senaryo'), []), dene(() => api.hepsi('portfoy_dosya'), [])]);
   });
 
