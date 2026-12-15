@@ -3294,6 +3294,34 @@ function vpnBtn(m){ if(m.barter) return ''; const d=vpnD(m), et=(c,t)=>'<span cl
 { const _hb=hatBtn; hatBtn=function(m){ return _hb(m)+vpnBtn(m); }; }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-vpnk]'); if(!b) return; const m=find(b.dataset.vpnk); if(!m) return; const d=b.dataset.vd; delete VSEL[m.id]; vpnYaz(m,d);
   toast(m.ad.slice(0,40)+': '+(d==='kisilacak'?'VPN kısıtlanacaklar listesine eklendi':d==='kisildi'?'VPN kısıtlandı olarak işaretlendi':d==='acilacak'?'VPN açılacaklara alındı':'VPN listesinden çıkarıldı')+'.'); });
+/* "Paraşüt'ten Getir": borçlarla birlikte açık faturaları da (kesim, vade, kategori, kalemler, kalan) çeker ve kartlardaki "Faturalar" bölümünü ile kategori özetini (gelirTur) yeniler.
+   Yalnız ödenmemiş faturalar gelir (Paraşüt süzgeci: overdue + not_due). Sunucu fonksiyonu salt-okunur: tahsilat-parasut-fatura. */
+const FAT_URL='https://iktdtvkcvxstjqcpoqyl.supabase.co/functions/v1/tahsilat-parasut-fatura';
+async function fatGetir(){ const k=Object.keys(localStorage).find(x=>/auth-token/.test(x)), tok=k&&(JSON.parse(localStorage[k])||{}).access_token; if(!tok) throw {code:'unauthorized'};
+  const J={faturalar:[],kategoriler:{},musteriler:{}}; let bas=1;
+  while(bas){ const r=await fetch(FAT_URL,{method:'POST',headers:{authorization:'Bearer '+tok,'content-type':'application/json'},body:JSON.stringify({bas,sayfa:15,kesim:'2000-01-01',kalem:true,filtre:{'filter[payment_status]':'overdue,not_due'}})});
+    const j=await r.json(); if(j.code) throw j; J.faturalar.push(...j.faturalar); Object.assign(J.kategoriler,j.kategoriler); Object.assign(J.musteriler,j.musteriler); bas=j.sonraki; }
+  return J; }
+const fatKod=k=>/ARR|Yıllık/i.test(k||'')?'yillik':/MRR|Aylık/i.test(k||'')?'aylik':/Tek Seferlik/i.test(k||'')?'tek':/Ek Gelir/i.test(k||'')?'ek':null;
+async function fatYaz(J){ const dg=s=>String(s||'').replace(/\D/g,''), cards=all(), byV={}, byN={};
+  cards.forEach(m=>{ const v=dg(m.vkn); if(v.length>=10) byV[v]=m; const n=nz(m.ad); if(n)(byN[n]=byN[n]||[]).push(m); });
+  const F={}, yok=new Set(); let fat=0;
+  J.faturalar.forEach(f=>{ if(f.iptal||f.tip==='refund'||!(Number(f.kalan)>0)) return; const c=J.musteriler[f.m]||{}; let m=byV[dg(c.vkn)]; if(!m){ const L=byN[nz(c.ad)]; if(L&&L.length===1) m=L[0]; } if(!m){ yok.add(c.ad||'?'); return; }
+    const net=Number(f.net), kal=Number(f.kalan); fat++;
+    ((F[m.cid]=F[m.cid]||{})[m.id]=F[m.cid][m.id]||[]).push({t:f.t,v:f.v||'',n:'',k:J.kategoriler[f.kat]||'',tur:'invoice',top:net,od:Math.max(0,Math.round((net-kal)*100)/100),u:(f.kalemler||[]).map(x=>[String(x[0]),Number(x[1])||1])}); });
+  Object.values(F).forEach(c=>Object.values(c).forEach(L=>L.sort((a,b)=>b.t.localeCompare(a.t))));
+  const t=new Date().toLocaleString('sv-SE'), cids=Object.keys(chunks).filter(k=>/^m\d+$/.test(k)), G={};
+  cards.forEach(m=>{ const L=F[m.cid]&&F[m.cid][m.id];
+    if(L){ const say={aylik:0,yillik:0,tek:0,ek:0}, tutar={aylik:0,yillik:0,tek:0,ek:0}; let son='';
+      L.forEach(f=>{ const k=fatKod(f.k); if(k){ say[k]++; tutar[k]=Math.round((tutar[k]+f.top-f.od)*100)/100; } if(f.t>son) son=f.t; });
+      const en=Object.entries(tutar).sort((a,b)=>b[1]-a[1])[0]; (G[m.cid]=G[m.cid]||{})[m.id]={gelirTur:{tur:en&&en[1]>0?en[0]:'yok',son,say,tutar}}; }
+    else if(m.gelirTur) (G[m.cid]=G[m.cid]||{})[m.id]={gelirTur:null}; });
+  await Promise.all(cids.map(cid=>db.doc('crm/fd-'+cid).set({t,f:F[cid]||{}})));
+  await Promise.all(Object.entries(G).map(([cid,m])=>write(cid,{m})));
+  return {fat, firma:Object.values(F).reduce((n,c)=>n+Object.keys(c).length,0), yok:[...yok]}; }
+{ const g=$('bParasut'); if(g){ const eski=g.onclick; g.onclick=async()=>{ await eski(); const s=$('bSonuc'), p=document.createElement('div'); p.style.marginTop='8px'; p.textContent='Açık faturalar Paraşüt\'ten alınıyor…'; s.hidden=false; s.appendChild(p);
+    try{ const J=await fatGetir(), r=await fatYaz(J); p.textContent='Faturalar yenilendi: '+r.firma+' firmanın '+r.fat+' açık faturası kartlara yazıldı (kategori ve kalemleriyle).'+(r.yok.length?' Panelde bulunamayan '+r.yok.length+' firma: '+r.yok.slice(0,5).join('; ')+(r.yok.length>5?' …':''):''); }
+    catch(e){ p.textContent='Faturalar alınamadı; borç güncellemesi etkilenmez. '+(PS_HATA[e&&e.code]||''); } }; } }
 /*GD-JS-END*/
 /*OT-JS*/
 /* Ödeme Talimatları (Modül 7). Durum: talimat/durum {dur, f:{firmaId:{d,gun,dt,kt,s4,banka,atla,hata,ht}}}; çekimler: talimat/cekim-YYYY-MM {l:{k:{f,t,tu,d,n}}}.
