@@ -923,7 +923,7 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
 .dlg label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
 .dlg h4{margin:8px 0 0;font-size:13px;font-weight:600}
 .pf-hz{display:grid;grid-template-columns:minmax(110px,1.2fr) 1.3fr .8fr .9fr;gap:6px;align-items:center;font-size:13px}
-.pf-hz5{grid-template-columns:minmax(100px,1.1fr) 1.2fr .7fr .8fr .8fr}
+.pf-hz5{grid-template-columns:minmax(100px,1.1fr) 1.2fr .7fr .8fr .8fr .8fr .8fr}
 .pf-bolum{display:flex;flex-direction:column;gap:10px}
 .pf-kart{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .pf-iki{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
@@ -1477,7 +1477,7 @@ function firma() {
   <div class="pf-fg">
     <div class="pf-kart gen"><h3><span class="bi"><i></i>Hizmetler</span><small>Yeşil: bizden alıyor · Sarı: düşünüyor · Mor: başka sağlayıcı</small></h3>
       <div class="pf-hzg">${HZ.map(([t, l]) => { const h = hz(id, t), d = h?.durum || 'bilinmiyor', a = S.tutar.find((x) => x.musteri_id === id && x.tur === t);
-        return `<div class="pf-hzt ${d}"><span>${l}</span><b>${DR[d]}</b><em>${[h?.adet ? h.adet.toLocaleString('tr-TR') + (t === 'ses' ? ' dk' : t === 'santral' ? ' dahili' : ' adet') + (t === 'santral' && paketYaz(h.adet) ? ' kullanılan · ' + paketYaz(h.adet) : '') : '', para() && a ? tl(a.aylik) : ''].filter(Boolean).join(' · ') || '&nbsp;'}</em></div>`; }).join('')}</div></div>
+        return `<div class="pf-hzt ${d}"><span>${l}</span><b>${DR[d]}</b><em>${[h?.adet ? h.adet.toLocaleString('tr-TR') + (t === 'ses' ? ' dk' : t === 'santral' ? ' dahili' : ' adet') + (t === 'santral' && paketYaz(h.adet) ? ' kullanılan · ' + paketYaz(h.adet) : '') : '', ...(para() && a ? [Number(a.aylik) > 0 ? tl(a.aylik) : '', a.yillik != null ? tl(a.yillik) + ' / Yıl' : '', a.tek_sefer != null ? tl(a.tek_sefer) + ' Tek Sefer' : ''] : [])].filter(Boolean).join(' · ') || '&nbsp;'}</em></div>`; }).join('')}</div></div>
 
     ${faturaKart(m)}
     <div class="pf-kart"><h3><span class="bi"><i></i>Paket Kullanımı</span><small>${ses?.adet ? 'Paket ' + ses.adet.toLocaleString('tr-TR') + ' dk' : 'Paket yazılı değil'}</small></h3>
@@ -1581,11 +1581,11 @@ function kart(id) {
     <h4>Numaralar</h4><div>${of(S.numara, id).map((n) => `<div class="pf-sat"><span>${NT[n.tur]} · ${telYaz(n.numara)}${n.operator ? ' · ' + esc(n.operator) : ''}${n.ds_ait ? ' · Dijital Santral Adına' : ''}</span>${cz ? `<button type="button" class="pf-x" data-sil="portfoy_numara" data-id="${n.id}">Sil</button>` : ''}</div>`).join('') || '<span style="color:var(--muted);font-size:13px">Kayıtlı numara yok</span>'}</div>
     ${cz ? `<div class="pf-g3"><select class="pf-in" id="nTur">${NTL.map((k) => `<option value="${k}">${NT[k]}</option>`).join('')}</select><input class="pf-in" id="nNo" placeholder="Numara"><select class="pf-in" id="nOp"><option value="">Operatör</option>${OPR.map((o) => `<option>${o}</option>`).join('')}</select></div>
       <div class="pf-g2"><select class="pf-in" id="nSahip"><option value="">Hat Kimin Adına: Bilinmiyor</option><option value="1">Dijital Santral Adına</option><option value="0">Müşteri Adına</option></select><button type="button" class="pf-btn" id="nNoEkle">Numara Ekle</button></div>` : ''}
-    <h4>Hizmetler</h4><div class="pf-hz ${para() ? 'pf-hz5' : ''}"><b>Hizmet</b><b>Durum</b><b>Adet / Dakika</b>${para() ? '<b>Aylık Tutar</b><b>Maliyet</b>' : '<span></span>'}
+    <h4>Hizmetler</h4><div class="pf-hz ${para() ? 'pf-hz5' : ''}"><b>Hizmet</b><b>Durum</b><b>Adet / Dakika</b>${para() ? '<b>Aylık Tutar</b><b>Yıllık Tutar</b><b>Tek Seferlik</b><b>Maliyet</b>' : '<span></span>'}
       ${HZ.map(([t, l]) => { const h = hz(id, t), tt = S.tutar.find((x) => x.musteri_id === id && x.tur === t), a = tt?.aylik; return `<span>${l}</span>
         <select data-hz="${t}" data-a="durum" ${yon() ? '' : 'disabled'}>${Object.entries(DR).map(([k, x]) => `<option value="${k}" ${(h?.durum || 'bilinmiyor') === k ? 'selected' : ''}>${x}</option>`).join('')}</select>
         <input data-hz="${t}" data-a="adet" type="number" value="${h?.adet ?? ''}" ${yon() ? '' : 'disabled'}>
-        ${para() ? `<input data-hz="${t}" data-a="aylik" type="number" step="0.01" value="${a ?? ''}" ${yon() ? '' : 'disabled'}><input data-hz="${t}" data-a="maliyet" type="number" step="0.01" value="${tt?.maliyet ?? ''}" ${yon() ? '' : 'disabled'}>` : '<span></span>'}`; }).join('')}</div>
+        ${para() ? `<input data-hz="${t}" data-a="aylik" type="number" step="0.01" value="${a ?? ''}" ${yon() ? '' : 'disabled'}><input data-hz="${t}" data-a="yillik" type="number" step="0.01" value="${tt?.yillik ?? ''}" ${yon() ? '' : 'disabled'}><input data-hz="${t}" data-a="tek_sefer" type="number" step="0.01" value="${tt?.tek_sefer ?? ''}" ${yon() ? '' : 'disabled'}><input data-hz="${t}" data-a="maliyet" type="number" step="0.01" value="${tt?.maliyet ?? ''}" ${yon() ? '' : 'disabled'}>` : '<span></span>'}`; }).join('')}</div>
     <h4>Cihazlar</h4><div>${of(S.cihaz, id).map((c) => `<div class="pf-sat"><span>${esc(c.model)} · ${esc(c.mac || 'MAC yok')}${c.dahili_no ? ' · Dahili ' + esc(c.dahili_no) : ''}${c.kiralik ? ' <span class="pill">Kiralık</span>' : ''}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Bu firmada kayıtlı cihaz yok</span>'}</div>
     ${cz ? `<button type="button" class="pf-btn" id="kCihaz" style="align-self:flex-start">Bu Firmaya Cihaz Ekle</button>` : ''}
     <h4>Notlar</h4><div>${of(S.notlar, id).sort((a, b) => b.zaman.localeCompare(a.zaman)).map((n) => `<div class="pf-sat"><span>${esc(n.metin)}</span><span style="color:var(--muted);white-space:nowrap">${new Date(n.zaman).toLocaleDateString('tr-TR')}</span></div>`).join('')}</div>
@@ -1623,12 +1623,13 @@ function kart(id) {
       else if (Object.keys(yama).length) { const r = await api.degistir('portfoy_musteri', { id, surum: m.surum }, yama); if (!r) throw new Error('Bu kartı az önce başka biri değiştirdi. Kapatıp yeniden açın.'); }
       if (!yeni && yon()) for (const [t] of HZ) {
         const al = (a) => $(`[data-hz="${t}"][data-a="${a}"]`, d)?.value ?? '', h = hz(id, t), es = S.tutar.find((x) => x.musteri_id === id && x.tur === t);
-        const dr = al('durum'), adet = al('adet') === '' ? null : Number(al('adet')), ay = al('aylik') === '' ? null : Number(al('aylik')), ml = al('maliyet') === '' ? null : Number(al('maliyet'));
-        if (!h && dr === 'bilinmiyor' && adet == null && ay == null && ml == null) continue;
+        const dr = al('durum'), adet = al('adet') === '' ? null : Number(al('adet')), ay = al('aylik') === '' ? null : Number(al('aylik')), ml = al('maliyet') === '' ? null : Number(al('maliyet')), yi = al('yillik') === '' ? null : Number(al('yillik')), ts = al('tek_sefer') === '' ? null : Number(al('tek_sefer'));
+        if (!h && dr === 'bilinmiyor' && adet == null && ay == null && ml == null && yi == null && ts == null) continue;
         if (!h || h.durum !== dr || (h.adet ?? null) !== adet) await api.yaz('portfoy_hizmet', { musteri_id: id, tur: t, durum: dr, adet }, 'musteri_id,tur');
         // A cost with no price still needs a row: the price is then written as 0.
-        if ((ay != null || ml != null) && (!es || Number(es.aylik) !== (ay ?? 0) || (es.maliyet == null ? null : Number(es.maliyet)) !== ml)) await api.yaz('portfoy_hizmet_tutar', { musteri_id: id, tur: t, aylik: ay ?? 0, maliyet: ml }, 'musteri_id,tur');
-        if (ay == null && ml == null && es) await api.sil('portfoy_hizmet_tutar', { musteri_id: id, tur: t });
+        const sayi = (x) => x == null ? null : Number(x);
+        if ((ay != null || ml != null || yi != null || ts != null) && (!es || Number(es.aylik) !== (ay ?? 0) || sayi(es.maliyet) !== ml || sayi(es.yillik) !== yi || sayi(es.tek_sefer) !== ts)) await api.yaz('portfoy_hizmet_tutar', { musteri_id: id, tur: t, aylik: ay ?? 0, yillik: yi, tek_sefer: ts, maliyet: ml }, 'musteri_id,tur');
+        if (ay == null && ml == null && yi == null && ts == null && es) await api.sil('portfoy_hizmet_tutar', { musteri_id: id, tur: t });
       }
       const ys = $('[data-hz="santral"][data-a="adet"]')?.value; const yeniKul = ys === undefined || ys === '' ? null : Number(ys);
       if (yeniKul > 0 && paket(yeniKul) && paket(yeniKul) !== m.dahili) await api.degistir('portfoy_musteri', { id }, { dahili: paket(yeniKul) });   // billed package follows the used count
