@@ -116,6 +116,16 @@
 
   // Paraşüt customer balances (read-only), used by the "Paraşüt'ten Getir" button.
   window.dsParasutBorc = async () => (await gmail({}, 'tahsilat-parasut')).musteriler;
+  // Portföy santral type per phone number (read-only), so Numara Taşıma's NAC note follows Portföy (decision 415).
+  window.dsPortfoySantral = async () => {
+    await ready;
+    const [m, n] = await Promise.all([sb.from('portfoy_musteri').select('id,santral_turu').range(0, 4999), sb.from('portfoy_numara').select('numara,musteri_id').range(0, 9999)]);
+    if (m.error || n.error) throw { code: 'unavailable' };
+    const tur = {}, out = {};
+    m.data.forEach((r) => { if (r.santral_turu) tur[r.id] = r.santral_turu; });
+    n.data.forEach((r) => { const k = String(r.numara || '').replace(/\D/g, ''); if (k && tur[r.musteri_id]) out[k] = tur[r.musteri_id]; });
+    return out;
+  };
   let me = null, signedIn;
   const ready = new Promise((r) => { signedIn = r; });
   // canEdit shows Giderler / Kasa: owner and accounting both see them

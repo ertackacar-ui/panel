@@ -12,8 +12,8 @@
 <!-- claude.ai's page wrapper supplies these base styles; the panel relies on them -->
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="bridge.js?v=21"></script>
-<script src="moduller.js?v=21"></script>
+<script src="bridge.js?v=24"></script>
+<script src="moduller.js?v=24"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
@@ -1518,7 +1518,13 @@ const aktSecili=()=>aktListe().filter(f=>!!ASEL[f.id]);
 // NAC Upload yazısı (karar 412): durumu Upload olan taşınacak numarası olan firmada, NAC'ın upload sistemine yapıştırılacak hazır metin.
 // Bağlantı tipi firmanın santralinden: MAKDOS = REGİSTER (kendi santralimiz), NCVAV = IP TO IP (NAC'ın santrali). IP'ler Ayarlar'dan.
 const tasNolar=f=>f.nums.filter(upNo);
-function upSan(f){ const s=String(f.san||'').toLocaleUpperCase('tr-TR').replace(/[^A-ZÇĞİÖŞÜ]/g,''); return /^(NCVAV|NCWAV)/.test(s)?'ncv':/^(MAKDOS|MACDOS)/.test(s)?'mak':''; }
+// Santral önce Portföy'den (numara eşleşmesiyle, karar 415), yoksa firmanın kendi santral alanından
+let PSAN={};
+async function psanAl(){ try{ if(!window.dsPortfoySantral) return; PSAN=await window.dsPortfoySantral()||{}; ALLC=null; render(); }catch(e){} }
+setInterval(()=>{ if(document.visibilityState==='visible') psanAl(); },120e3);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') psanAl(); });
+const upPort=f=>f.nums.map(n=>PSAN[String(n.no||'').replace(/\D/g,'')]).find(Boolean)||'';
+function upSan(f){ const s=String(upPort(f)||f.san||'').toLocaleUpperCase('tr-TR').replace(/[^A-ZÇĞİÖŞÜ]/g,''); return /^(NCVAV|NCWAV)/.test(s)?'ncv':/^(MAKDOS|MACDOS)/.test(s)?'mak':''; }
 function upMesaj(f){ const ns=tasNolar(f), s=upSan(f), cep=['y','g1','g2','g3','wa'].map(k=>telNorm(f.tel[k])).find(cepMi)||'';
   const unvan=(ns.find(n=>n.yasal)||{}).yasal||f.ad||baslikAd(f), ops=[...new Set(ns.map(n=>n.op).filter(Boolean))].join(', ');
   return 'İlgili birimin dikkatine,\n\nAşağıda bilgileri yer alan firmamıza ait numara taşıma evrakları sisteme eksiksiz olarak yüklenmiştir. Taşıma işlemi onaylandıktan sonra, numaraların aşağıda belirtilen teknik altyapı ve iletişim detaylarına göre yönlendirilmesini rica ederiz.\n\n'+
@@ -1526,7 +1532,7 @@ function upMesaj(f){ const ns=tasNolar(f), s=upSan(f), cep=['y','g1','g2','g3','
     '\nYönlendirme Yapılacak IP Adresi: '+(s==='ncv'?ipNcv:s==='mak'?ipMak:'')+'\nBağlantı Tipi: '+(s==='ncv'?'IP TO IP':s==='mak'?'REGİSTER':'')+
     '\nE-posta Adresi: '+String(f.mail||'').split(/[\s,;]+/).filter(m=>/@/.test(m)).join(', ')+'\nCep Telefonu: '+cep; }
 function upDug(f){ if(!tasNolar(f).length) return ''; const s=upSan(f), ip=s==='ncv'?ipNcv:s==='mak'?ipMak:'';
-  const uy=!s?'Santral yazılı değil: bağlantı tipi boş kalır':!ip?(s==='ncv'?'NCVAV':'MAKDOS')+' IP adresi Ayarlar\'da yok':(s==='ncv'?'NCVAV · IP to IP':'MAKDOS · Register');
+  const uy=!s?'Santral yazılı değil: bağlantı tipi boş kalır':!ip?(s==='ncv'?'NCVAV':'MAKDOS')+' IP adresi Ayarlar\'da yok':(s==='ncv'?'NCVAV · IP to IP':'MAKDOS · Register')+(upPort(f)?' (Portföy)':'');
   return '<div class="mpanel nacp"><div class="mrow"><span class="mlbl">NAC Upload Yazısı<small>'+esc(uy)+'</small></span><div class="mcon"><button type="button" class="sm" data-upkop="'+esc(f.id)+'">Yazıyı Kopyala</button><button type="button" class="sm" data-upgor="'+esc(f.id)+'">Yazıyı Gör</button></div></div><pre class="prev upprev" data-upp="'+esc(f.id)+'" hidden></pre></div>'; }
 document.addEventListener('click',e=>{ const k=e.target.closest('[data-upkop]'), g=e.target.closest('[data-upgor]'); if(!k&&!g) return; const f=find((k||g).dataset.upkop||(k||g).dataset.upgor); if(!f) return;
   if(k) return kopyala(upMesaj(f),'NAC upload yazısı kopyalandı');
@@ -1774,15 +1780,15 @@ $('nacUyari').onclick=()=>goster('hatirlatma');
   db.collection('tasima').onSnapshot(snap=>{
     const c={}; snap.docs.forEach(d=>{ const v=d.data()||{}; if(d.id==='ayar'){ if(Array.isArray(v.sablonlar)&&v.sablonlar.length) sablonlar=v.sablonlar; if(Array.isArray(v.smsSablonlar)&&v.smsSablonlar.length) smsSablonlar=v.smsSablonlar; video=v.video||''; teknikTel=v.teknikTel||''; nacTel=v.nacTel||''; ipMak=v.ipMak||''; ipNcv=v.ipNcv||''; nacMail=v.nacMail||''; kisitT=v.kisit||KISIT_VARS; kisitlandiT=v.kisitlandi||KISITLANDI_VARS; acildiT=v.acildi||ACILDI_VARS; } else if(d.id==='sms'){ SMSQ=Object.assign({},v.q||{}); smsVar=true; } else if(d.id==='nac'){ NAC=Object.assign({},v.m||{}); nacVar=true; } else c[d.id]=v; });
     chunks=c; loaded=true; if(!snap.metadata.fromCache){ clearTimeout(bekle); note.hidden=true; }
-    sablonSec(); render(); if(!nacIlk&&!snap.metadata.fromCache){ nacIlk=true; setTimeout(()=>nacKontrol(false),1500); }
+    sablonSec(); render(); if(!nacIlk&&!snap.metadata.fromCache){ nacIlk=true; setTimeout(()=>nacKontrol(false),1500); psanAl(); }
   },e=>{ clearTimeout(bekle); note.hidden=false; note.textContent='Veri deposu bağlantısı kesildi ('+(e&&e.code||'hata')+'). Sayfayı yeniden açın.'; });
 })();
 </script>
 
 <style>
-:root{--bar:#7a5ce6;--bar-soft:#eee9fd;--good:#12805c;--mono:var(--sans);--bank:#1d7f66;--bank-fill:#73cfb6}
-:root[data-theme="dark"]{--bar:#a28bf5;--bar-soft:#2b2652;--good:#3fbf8f;--bank:#73cfb6}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bar:#a28bf5;--bar-soft:#2b2652;--good:#3fbf8f;--bank:#73cfb6}}
+:root{--bar:#7a5ce6;--bar-soft:#eee9fd;--good:#12805c;--mono:var(--sans);--bank:#1d7f66;--bank-fill:#73cfb6;--kc-ay:#c0392b;--kc-yil:#12805c;--kc-tek:#8a5a00;--kc-ek:#2f5fc4;--kb-ay:#fbe3e0;--kb-yil:#dcf3ea;--kb-tek:#fbf0d6;--kb-ek:#e1eafc}
+:root[data-theme="dark"]{--bar:#a28bf5;--bar-soft:#2b2652;--good:#3fbf8f;--bank:#73cfb6;--kc-ay:#ff7b7b;--kc-yil:#46d19a;--kc-tek:#f2c260;--kc-ek:#8ab4ff;--kb-ay:#43212b;--kb-yil:#14392f;--kb-tek:#3a2f18;--kb-ek:#1f2f55}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bar:#a28bf5;--bar-soft:#2b2652;--good:#3fbf8f;--bank:#73cfb6;--kc-ay:#ff7b7b;--kc-yil:#46d19a;--kc-tek:#f2c260;--kc-ek:#8ab4ff;--kb-ay:#43212b;--kb-yil:#14392f;--kb-tek:#3a2f18;--kb-ek:#1f2f55}}
 .nv em{font-size:11px}
 .nv.primary{background:var(--gecis)!important;color:var(--gecis-fg)!important;border-color:transparent!important;font-weight:600}
 .nv.primary:hover{filter:brightness(1.07) saturate(1.05)}
