@@ -1831,3 +1831,65 @@ a.btn.primary{background:var(--send);color:var(--send-fg);border-color:var(--sen
 .tab[aria-selected=true]{color:var(--fg)}
 </style>
 <script>window.dsStilSil=[[".nv em", "background"], [".nv em", "border-radius"], [".kpi .k:first-child", "background"], [".kpi .k:first-child", "color"], [".adm .tar b", "letter-spacing"], [".bl .v", "letter-spacing"], [".cols i", "opacity"], [".gl .v", "letter-spacing"], [".sf.sf-b", "font-weight"], [".sf.sf-b", "color"], [".chip", "font-weight"], [".row.acik", "box-shadow"], [".side .sf[aria-pressed=true]", "font-weight"], [":focus-visible)", "border-color"], [":focus-visible)", "box-shadow"], [".send.mail", "background"], [".send.mail", "color"]]</script>
+
+<style>.reh{margin:14px 0 4px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.reh-b{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:12px}
+.reh-b b{font-size:14px}
+.reh-b small{color:var(--muted);font-size:12px;margin-right:auto}
+.reh-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.reh-g figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.reh-qr{background:#fff;padding:8px;border-radius:8px;line-height:0}
+.reh-qr svg{width:148px;height:148px;display:block}
+.reh-g figcaption{display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--muted);min-width:0;max-width:100%}
+.reh-g figcaption b{color:var(--fg);font-size:13px;overflow-wrap:anywhere}
+.reh-g .mono{font-variant-numeric:tabular-nums}
+.reh-k{margin-top:10px;color:var(--muted);font-size:11px}
+.reh-bos{color:var(--muted);font-size:13px}
+.reh-ad{font:inherit;font-size:12px;width:100%;margin:3px 0;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);text-align:center}
+.reh-ad::placeholder{color:var(--muted)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>/* "Rehbere Kaydet": açık firma kartına kişi başına bir QR (vCard). Telefonla okutunca kişi, görevi, telefonu, e-postası ve firmasıyla rehbere eklenir.
+   Bilgi: Portföy'deki kişiler (numara eşleşmesiyle; dsPortfoyKisiler), yoksa kartın kendi alanları (Yetkili Adı, Yetkili Telefonu, GSM 1-3, WhatsApp).
+   Rehberdeki adlar Başlık Harfli yazılır (büyük harfle kayıtlı olsa bile). Sunucuya hiçbir şey yazılmaz; QR tarayıcıda üretilir. */
+let REHP=null, REHT=0, REHY=false;
+const REHKISA=new Set(['ve','ile']);
+function rehAd(s){ s=String(s||'').trim().replace(/\s+/g,' '); if(!s) return ''; if(/[a-zçğıöşü]/.test(s)&&/[A-ZÇĞİÖŞÜ]/.test(s)) return s; // zaten karışık harfli: dokunma (hepsi büyük ya da hepsi küçük yazılmışsa Başlık Harfli yapılır)
+  return s.split(' ').map((w,i)=>{ if(/^([A-ZÇĞİÖŞÜ]\.){2,}$/.test(w)) return w;
+    const l=w.toLocaleLowerCase('tr-TR'); if(i>0&&REHKISA.has(l)) return l;
+    return l.replace(/(^|[-(\/'’])(\p{L})/gu,(m,a,b)=>a+b.toLocaleUpperCase('tr-TR')); }).join(' '); }
+const rehEsc=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m);
+function rehVcard(p){ const ad=rehAd(p.ad), w=ad?ad.split(' '):[], soyad=w.length>1?w.pop():'', ilk=w.join(' '), firma=rehAd(p.firma), tam=rehAd(p.tam||p.firma);
+  const fn=ad?(firma?ad+' ('+firma+')':ad):(firma+(p.etiket?' '+p.etiket:''));
+  return ['BEGIN:VCARD','VERSION:3.0','N:'+rehEsc(soyad)+';'+rehEsc(ilk)+';;;','FN:'+rehEsc(fn),'ORG:'+rehEsc(tam),p.gorev?'TITLE:'+rehEsc(p.gorev):'',
+    ...p.tel.map((t,i)=>'TEL;TYPE='+(cepMi(t)?'CELL':'WORK')+(i===0?',PREF':'')+':+'+t),...p.eposta.map(m=>'EMAIL;TYPE=INTERNET:'+m),'END:VCARD'].filter(Boolean).join('\r\n'); }
+function rehQr(text){ const q=qrcode(0,'M'); q.addData(unescape(encodeURIComponent(text)),'Byte'); q.make(); return q.createSvgTag({cellSize:4,margin:0,scalable:true}); }
+// Kartın kişileri: önce Portföy, yoksa kartın kendi alanları
+function rehKisiler(f){ const firma=baslikAd(f)||f.ad, tam=f.ad||firma, out=[], gor=new Set();
+  const gecerli=l=>[...new Set(l.map(telNorm).filter(n=>n&&n!=='X'))]; // cep ve sabit hat
+  const ekle=(p,tekil)=>{ p.tel=gecerli(p.tel); if(tekil) p.tel=p.tel.filter(n=>!gor.has(n)); if(!p.tel.length&&!p.eposta.length) return; p.tel.forEach(n=>gor.add(n)); p.firma=firma; p.tam=tam; out.push(p); };
+  if(REHP){ const no=(f.nums||[]).map(n=>telNorm(n.no)).find(n=>n&&REHP.byNo[n]), L=no&&REHP.kisi[REHP.byNo[no]]||[];
+    L.forEach(x=>ekle({ad:x.ad,gorev:x.gorev||(x.ana?'Ana Yetkili':''),tel:x.tel.slice(),eposta:x.eposta.slice()},false));
+    if(out.length) return {out,kaynak:'Portföy'}; }
+  const t=f.tel||{}, tad=f.tad||{}, adli={};
+  ekle({ad:f.kisi||'',etiket:'Yetkili',gorev:f.kisi?'Yetkili':'',tel:[t.y],eposta:[]},true);
+  [['y','Yetkili'],['g1','GSM 1'],['g2','GSM 2'],['g3','GSM 3'],['wa','WhatsApp']].forEach(([k,e])=>{ if(k==='y'&&f.kisi) return; const ad=String(tad[k]||'').trim(), anah=ad.toLocaleLowerCase('tr-TR');
+    if(ad&&adli[anah]){ const p=adli[anah]; p.keys.push(k); p.tel=gecerli([...p.tel,t[k]]); return; } // aynı ad = aynı kişi, numaraları birleşir
+    const n0=out.length; ekle({ad,etiket:e,gorev:'',tel:[t[k]],eposta:[],keys:[k]},true); if(out.length>n0&&ad) adli[anah]=out[out.length-1]; });
+  return {out,kaynak:'Bu kartın alanları'}; }
+function rehDosyaAdi(s){ return rehAd(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'firma'; }
+function rehCiz(){ if(typeof qrcode==='undefined') return; const list=document.getElementById('list'); if(!list) return;
+  list.querySelectorAll('.row.acik').forEach(row=>{ if(row.querySelector('.reh')) return; const f=find(row.id.replace(/^r_/,'')); if(!f) return; const {out,kaynak}=rehKisiler(f);
+    const kutu=document.createElement('div'); kutu.className='reh';
+    kutu.innerHTML='<div class="reh-b"><b>Rehbere Kaydet</b><small>Telefonla okutun: kişi adı, görevi, telefonu ve firması hazır gelir.</small>'+(out.length>1?'<button type="button" class="sm" data-reh="hepsi">Hepsini Dosya Olarak İndir</button>':'')+'</div>'+
+      (out.length?'<div class="reh-g">'+out.map(p=>'<figure><div class="reh-qr">'+rehQr(rehVcard(p))+'</div><figcaption><b>'+esc(p.ad?rehAd(p.ad):rehAd(p.firma)+' '+p.etiket)+'</b>'+(p.keys?'<input class="reh-ad" data-reh-k="'+p.keys.join(',')+'" value="'+esc(p.ad||'')+'" placeholder="Kişi Adı Yaz" maxlength="60" aria-label="Bu numaranın sahibinin adı">':'')+(p.gorev?'<span>'+esc(p.gorev)+'</span>':'')+p.tel.map(n=>'<span class="mono">'+esc(fmtNo(n))+'</span>').join('')+'</figcaption></figure>').join('')+'</div><div class="reh-k">Kaynak: '+kaynak+'</div>':'<div class="reh-bos">Rehbere kaydedilecek cep numarası yok.</div>');
+    kutu._k=out; row.appendChild(kutu); }); }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-reh="hepsi"]'); if(!b) return; const kutu=b.closest('.reh'), row=b.closest('.row'), f=find(row.id.replace(/^r_/,'')); if(!kutu||!f) return;
+  const v=kutu._k.map(rehVcard).join('\r\n')+'\r\n', a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard;charset=utf-8'})); a.download=rehDosyaAdi(baslikAd(f)||f.ad)+'.vcf'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),10000); });
+document.addEventListener('change',e=>{ const i=e.target.closest&&e.target.closest('input[data-reh-k]'); if(!i) return; const row=i.closest('.row'), f=find(row.id.replace(/^r_/,'')); if(!f) return; if(!db) return toast('Veri deposuna ulaşılamıyor.');
+  const ad=i.value.trim().replace(/\s+/g,' '), tad={}; i.dataset.rehK.split(',').forEach(k=>{ tad[k]=ad||null; });
+  write(f.cid,{f:{[f.id]:{tad}}}).then(()=>toast((ad?'Ad kaydedildi: '+rehAd(ad):'Ad silindi')+' ('+baslikAd(f).slice(0,30)+')')); });
+async function rehYukle(){ if(REHY||!window.dsPortfoyKisiler||Date.now()-REHT<120000) return; REHY=true; try{ REHP=await window.dsPortfoyKisiler(); REHT=Date.now(); document.querySelectorAll('#list .reh').forEach(x=>x.remove()); rehCiz(); }catch(e){ REHT=Date.now(); } finally{ REHY=false; } }
+{ const _r=render; render=function(){ _r(); try{ rehCiz(); rehYukle(); }catch(e){ console.warn('rehber',e); } }; }
+if(typeof loaded!=='undefined'&&loaded) render();
+</script>

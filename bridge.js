@@ -126,6 +126,19 @@
     n.data.forEach((r) => { const k = String(r.numara || '').replace(/\D/g, ''); if (k && tur[r.musteri_id]) out[k] = tur[r.musteri_id]; });
     return out;
   };
+  // Portföy people per firm (read-only), for Numara Taşıma's "Rehbere Kaydet" QR codes (decision 436).
+  // byNo: phone number (digits) -> Portföy firm id; kisi: firm id -> [{ad, gorev, ana, tel[], eposta[]}]. Nothing is written.
+  window.dsPortfoyKisiler = async () => {
+    await ready;
+    const hepsi = async (t, kolon) => { const out = []; for (let a = 0; ; a += 1000) { const r = await sb.from(t).select(kolon).range(a, a + 999); if (r.error) throw { code: 'unavailable' }; out.push(...r.data); if (r.data.length < 1000) return out; } };
+    const [n, k, i] = await Promise.all([hepsi('portfoy_numara', 'numara,musteri_id'), hepsi('portfoy_kisi', 'id,musteri_id,ad,gorev,ana'), hepsi('portfoy_iletisim', 'musteri_id,kisi_id,tur,deger')]);
+    const byNo = {}, kisi = {}, per = {};
+    n.forEach((r) => { const d = String(r.numara || '').replace(/\D/g, ''); if (d && r.musteri_id) byNo[d.length === 10 ? '90' + d : d.length === 11 && d[0] === '0' ? '9' + d : d] = r.musteri_id; });
+    k.forEach((r) => { const x = { ad: r.ad, gorev: r.gorev || '', ana: !!r.ana, tel: [], eposta: [] }; per[r.id] = x; (kisi[r.musteri_id] = kisi[r.musteri_id] || []).push(x); });
+    i.forEach((r) => { const x = r.kisi_id && per[r.kisi_id]; if (x) (r.tur === 'eposta' ? x.eposta : x.tel).push(r.deger); });
+    Object.values(kisi).forEach((l) => l.sort((a, b) => b.ana - a.ana));
+    return { byNo, kisi };
+  };
   let me = null, signedIn;
   const ready = new Promise((r) => { signedIn = r; });
   // canEdit shows Giderler / Kasa: owner and accounting both see them
