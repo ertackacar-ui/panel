@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=24"></script>
-<script src="moduller.js?v=32"></script>
+<script src="moduller.js?v=33"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -924,6 +924,18 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
 .fd-r .pill{white-space:nowrap;display:inline-block}
 /* Sade görünüm (karar 673): gizlenen menü satırları, boş listeler ve kartlar gerçekten kaybolur. */
 #sbF [hidden],#hatLst [hidden],#vpnCard [hidden],.adm[hidden]{display:none!important}
+/* Tam genişlik (karar 457): geniş ekranda açık kart ve özet kutuları yan yana durur, satırlar uzayıp yayılmaz. 1400 pikselin altında düzen eskisi gibi. */
+#istBas>.s2{grid-column:auto}
+@media (min-width:1400px){
+  .row.acik{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 32px;align-items:start}
+  .row.acik>*{grid-column:1/-1}
+  .row.acik:has(>.fd)>.kbil{grid-column:1} .row.acik>.kbil~.fd{grid-column:2;margin-top:0}
+  .row.acik:has(>.fd)>.kbil .kb{grid-template-columns:repeat(2,minmax(0,1fr))} .row.acik:has(>.fd)>.kbil .kb-gen{grid-column:1/-1}
+  .row.acik>.kalt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 32px;align-items:start}
+  .row.acik>.kalt>:only-child{grid-column:1/-1}
+  #istBas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  .gd-ozet3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+}
 /*GD-CSS-END*/
 /* Üst bant (Numara Taşıma karar 194 ile aynı): bölüm adı tam ortada, sağdaki simgeler sol menüyle aynı; logo ortada, ds ile aynı harf yüksekliği */
 .mhead{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 16px;margin-bottom:0!important;min-height:46px}
