@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=24"></script>
-<script src="moduller.js?v=27"></script>
+<script src="moduller.js?v=30"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -922,6 +922,8 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
 .row.acik .fd{margin-top:2px}
 @media (max-width:640px){ .kb{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px} .kb-gen,.kb-not{grid-column:1/-1} .fd-r .fd-u,.fd-r .fd-v{grid-column:1/-1;text-align:left;white-space:normal} .fd-r>div:first-child b{white-space:nowrap} .fd-h{flex-wrap:wrap} .fd-o{line-height:1.6} .row.acik .kbol>h4 [data-edit]{font-size:11.5px} }
 .fd-r .pill{white-space:nowrap;display:inline-block}
+/* Sade görünüm (karar 673): gizlenen menü satırları, boş listeler ve kartlar gerçekten kaybolur. */
+#sbF [hidden],#hatLst [hidden],#vpnCard [hidden],.adm[hidden]{display:none!important}
 /*GD-CSS-END*/
 /* Üst bant (Numara Taşıma karar 194 ile aynı): bölüm adı tam ortada, sağdaki simgeler sol menüyle aynı; logo ortada, ds ile aynı harf yüksekliği */
 .mhead{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 16px;margin-bottom:0!important;min-height:46px}
@@ -3369,6 +3371,26 @@ function kartDuzen(){ document.querySelectorAll('#list .row.acik').forEach(r=>{ 
   const i=document.createElement('section'); i.className='kbol kisl'; i.innerHTML='<h4>İşlemler</h4>'; if(ed) i.firstChild.appendChild(ed); i.appendChild(ki);
   if(kg.children.length) w.appendChild(m); if(ki.children.length||ed) w.appendChild(i); s.replaceWith(w); }); }
 { const _rk=render; render=function(){ _rk.apply(this,arguments); kartDuzen(); }; }
+/* Sade görünüm (karar 673): boş listeler ve işi bitmiş kartlar gizlenir, eski "Hattınız Açıldı" kayıtları kendiliğinden düşer. */
+// "Hattınız Açıldı" listesi: yalnızca son 3 günde açılan ve henüz mesaj gitmemiş firmalar. Açıldıktan sonra firmaya herhangi bir mesaj gittiyse (toplu dahil) bitmiş sayılır.
+acListe=function(){ const g=new Date(Date.now()-3*864e5).toLocaleString('sv-SE');
+  return all().filter(m=>m.hat&&m.hat.ac&&!m.barter&&String(m.hat.ac)>=g&&(!m.hat.am||String(m.hat.am)>=bugun())&&!(m.son&&m.son.t&&String(m.son.t)>String(m.hat.ac)&&!m.hat.am))
+    .sort((a,b)=>String(b.hat.ac).localeCompare(String(a.hat.ac))); };
+function sadeHat(){
+  // Hat ve VPN kartlarında boş alt listeler: firma eklenen ilk liste kalır, diğerleri boşsa görünmez.
+  document.querySelectorAll('#hatLst details.hl-g[data-hg]').forEach(d=>{ d.hidden=d.dataset.hg!=='kesilecek'&&!d.querySelector('.hl-r'); });
+  document.querySelectorAll('#vpnCard details.hl-g').forEach(d=>{ d.hidden=!d.querySelector('[data-vadd]')&&!d.querySelector('.hl-r'); });
+  // Müşteriye giden hat mesajı kartları: listede firma yoksa kart görünmez.
+  ['acCard','kisCard','durCard'].forEach(id=>{ const c=$(id); if(c) c.hidden=!c.querySelector('.hl-r'); });
+}
+function sadeMenu(){
+  // Müşteriler alt menüsü: ana üç süzgeç hep görünür; diğerleri yalnızca içinde firma varsa (ya da o an seçiliyse).
+  const sb=$('sbF'); if(!sb) return;
+  sb.querySelectorAll('.sb-s .sf[data-sf]').forEach(b=>{ const n=(b.querySelector('em')||{}).textContent; b.hidden=(n===''||n==='0')&&!b.classList.contains('on'); });
+  sb.querySelectorAll('.sf-g[data-g]').forEach(g=>{ const s=sb.querySelector('.sb-s[data-gs="'+g.dataset.g+'"]'); if(!s) return; const bos=![...s.querySelectorAll('.sf[data-sf]')].some(b=>!b.hidden); g.hidden=bos; s.hidden=bos; });
+}
+{ const _hs=hatCiz; hatCiz=function(){ _hs.apply(this,arguments); sadeHat(); }; }
+{ const _rs=render; render=function(){ _rs.apply(this,arguments); sadeMenu(); sadeHat(); }; }
 /*GD-JS-END*/
 /*OT-JS*/
 /* Ödeme Talimatları (Modül 7). Durum: talimat/durum {dur, f:{firmaId:{d,gun,dt,kt,s4,banka,atla,hata,ht}}}; çekimler: talimat/cekim-YYYY-MM {l:{k:{f,t,tu,d,n}}}.
