@@ -73,7 +73,7 @@
   #bugun ::selection, #asis ::selection { background: #896eef; color: #fff; }
   #bugun :focus-visible, #asis :focus-visible { outline: 2px solid #896eef; outline-offset: 2px; }
   body.bugunAcik #bugun { display: block; }
-  .b-ic { max-width: 1180px; margin: 0 auto; padding: 28px 28px 48px; }
+  .b-ic { padding: 28px 28px 48px; } /* full width, like every module page */
   .b-ust { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
   .b-ust h1 { margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
   .b-ust h1 span { font-weight: 400; color: var(--a-soluk); }
@@ -183,7 +183,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 31;
+  const SURUM = 32;
   fetch('surum.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => {
     if (j.s > SURUM && sessionStorage.getItem('dsSurum') !== String(j.s)) { sessionStorage.setItem('dsSurum', String(j.s)); location.reload(); }
   }).catch(() => {});

@@ -102,6 +102,9 @@
       '.md-grp a.nv.ds-on{color:var(--fg)!important;font-weight:700;background:var(--idle-soft)}' +
       '.sb-act #tema,.sb-act #gizle,.sb-act #btnSablon,.sb-act #btnAyar,.sb-act #pfTema,.sb-act a.nv[href="./"]{display:none!important}' +
       '.kpi .k{text-align:left}' +
+      // every screen uses the full width, like Omnichannel (owner, 16 Dec 2026); below 900px the pages' own phone layout stays
+      '@media (min-width:900px){.wrap.wrap{max-width:none}}' +
+      '@media (min-width:1400px){.kpi.kpi{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}' +
       '.sb-nav>.nv[data-v="asistan"]{display:none!important}' +
       // the menu group labels, for the page whose stylesheet has no .sb-grp (Numara Taşıma)
       (sayfa !== 'tasima' ? '' : '.md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}' +
