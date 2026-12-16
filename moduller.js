@@ -107,7 +107,7 @@
       '@media (min-width:1400px){.kpi.kpi{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}' +
       '.sb-nav>.nv[data-v="asistan"]{display:none!important}' +
       // the menu group labels, for the page whose stylesheet has no .sb-grp (Numara Taşıma)
-      (sayfa !== 'tasima' ? '' : '.md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}' +
+      (sayfa !== 'tasima' && sayfa !== 'omni' ? '' : '.md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}' +
         '@media (min-width:900px){.md-grp .sb-grp{margin:12px 10px 4px;border:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);overflow:hidden;white-space:nowrap}.app.dar .md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}}');  // narrow menu: a thin line, like the other pages
     document.body.append(st);
   };
@@ -216,7 +216,37 @@
   const AD = { bugun: 'Bugün', asistan: 'Asistan', satis: 'Satış', portfoy: 'Portföy', tahsilat: 'Tahsilat', tasima: 'Numara Taşıma', omni: 'Omnichannel' };
   let bugunAcik = false;
   window.dsBugunIsaret = (a) => { bugunAcik = a; isaretle(); };
+  // Geri (owner, 16 Dec 2026: "bir yere tıklıyorum, geri gelemiyorum"): the shell draws one button for every screen and keeps the
+  // trail; this page tells it which screen was left (with its list filter and scroll place) and can go back to one.
+  const nerede = () => {
+    const v = (document.querySelector('.sb-nav .nv[aria-current=true]') || {}).dataset?.v || '', s = v === 'musteri' ? document.querySelector('.side .sf.on[data-sf]') : null;
+    return { k: simdiki(), v, s: s ? s.dataset.sf : '', d: document.querySelector('dialog[open]') ? acan : '' };
+  };
+  // A list opened in a window (e.g. "Toplam Alacak"): remember what opened it, so Geri can bring the same list back.
+  let acan = '';
+  const yol = (e) => { const p = []; for (; e && e !== document.body && !e.id; e = e.parentElement) p.unshift(e.tagName + ':nth-child(' + ([...e.parentElement.children].indexOf(e) + 1) + ')'); return (e && e.id ? ['#' + CSS.escape(e.id), ...p] : ['body', ...p]).join('>'); };
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button,a,[role=button],[data-kl],.k'); if (b && !b.closest('dialog, .side')) acan = yol(b); }, true);
+  let sonYer = null, sonY = 0, izT = 0;
+  addEventListener('scroll', () => { if (!izT) sonY = scrollY; }, { passive: true });
+  const izBirak = () => {
+    const y = nerede(); if (!sonYer) { sonYer = y; return; }
+    if (izT) return;
+    if (y.k === sonYer.k && y.v === sonYer.v && y.s === sonYer.s) { sonYer = y; return; }
+    const eski = { ...sonYer, y: sonY };
+    izT = setTimeout(() => { izT = 0; const yeni = nerede(); const ayni = yeni.k === eski.k && yeni.v === eski.v && yeni.s === eski.s; sonYer = yeni; sonY = scrollY; if (!ayni) try { kabuk.dsIz(window.frameElement, eski); } catch {} }, 60);
+  };
+  const detay = () => document.querySelector('dialog[open]') || [...document.querySelectorAll('.pf-geri, .row.acik > .ds-geri')].find((b) => b.offsetParent);
+  window.dsNerede = () => ({ ...nerede(), y: scrollY });
+  window.dsDetay = () => { const d = detay(); return d ? (d.tagName === 'DIALOG' ? (d.id === 'dListe' ? 'pencere' : 'form') : 'kart') : ''; };
+  // a form window is never closed from outside: what was typed in it would be lost
+  window.dsDetayKapat = () => { const d = detay(); if (d && window.dsDetay() !== 'form') d.tagName === 'DIALOG' ? d.close() : d.click(); return !!d; };
+  window.dsDon = (x) => {
+    const n = nerede(); if (x.v && n.v !== x.v) ac(x.v);
+    if (x.s) setTimeout(() => { const b = document.querySelector('.side .sf[data-sf="' + CSS.escape(x.s) + '"]'); if (b && !b.classList.contains('on')) b.click(); }, 0);
+    setTimeout(() => { scrollTo(0, x.y || 0); if (x.d) { const b = document.querySelector(x.d); if (b) b.click(); } }, 80);
+  };
   const isaretle = () => {
+    if (kabuk && kabuk.dsIz) { izBirak(); kabuk.dsGeriCiz(); }
     const k = bugunAcik ? 'bugun' : simdiki();
     document.querySelectorAll('.md-grp a[data-md]').forEach((a) => a.classList.toggle('ds-on', MOD[a.dataset.md].k === k));
     const mod = document.querySelector('.mhead .mod');
@@ -229,10 +259,18 @@
   // Open a module inside this page: when another module's screen is showing here (Satış in Portföy, Asistan in Tahsilat),
   // go to the module's first screen.
   const ILK = { asistan: 'asistan', satis: 'satis-ozet', portfoy: 'ozet', tahsilat: 'ozet', tasima: 'ozet', omni: '' };
+  // Bugün opens one conversation here. S, sec, dur… are the Omnichannel page's own top-level variables; its list may still be loading.
+  if (sayfa === 'omni') window.dsYazismaAc = async (id) => {
+    for (let n = 0; n < 40; n++) {
+      const i = S.findIndex((x) => x.id === id);
+      if (i >= 0) { gorunumSec('kutu'); dur = ''; ara = ''; kutu = ''; kanal = ''; sec = i; S[i].ok = 0; acik = true; ciz(); return; }
+      await new Promise((r) => setTimeout(r, 200));
+    }
+  };
   window.dsModulAc = (k) => { if (simdiki() !== k && ILK[k]) ac2(ILK[k]); };
   const izle = () => {
     isaretle();
-    new MutationObserver(isaretle).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'class'], childList: true, characterData: true });
+    new MutationObserver(isaretle).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'class', 'open'], childList: true, characterData: true });
   };
   // One place for the closing buttons: Gece / Gündüz, Tutarları Gizle and Ayarlar are in the top bar of every module, so their
   // copies in the side menu are hidden (still there: the top-bar buttons click them); Çıkış Yap is always the last row.
