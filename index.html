@@ -77,7 +77,7 @@
   #bugun *, #dsGeri { box-sizing: border-box; }
   #bugun button { font: inherit; color: inherit; cursor: pointer; }
   #bugun h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.005em; }
-  .b-ic { padding: 26px 20px 48px; display: grid; gap: 24px; } /* full width, like every module page */
+  .b-ic { padding: 26px 20px 48px; display: grid; gap: 16px; } /* full width, like every module page */
   .b-ust { display: flex; align-items: flex-start; gap: 20px 40px; flex-wrap: wrap; justify-content: space-between; }
   .b-ust > div:first-child { flex: 1 1 520px; min-width: 0; }
   .b-ust h1 { margin: 0; font-size: 20px; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
@@ -95,10 +95,13 @@
   #dsGeri span { font-weight: 400; color: var(--a-soluk); } #dsGeri:hover { border-color: var(--vurgu); } #dsGeri:focus-visible { outline: 2px solid #896eef; outline-offset: 2px; } #dsGeri[hidden] { display: none; }
   body.geriVar .b-ic { padding-top: 68px; }
   @media (max-width: 899px) { #dsGeri { top: auto; bottom: 16px; left: calc(var(--sol, 60px) + 16px); } body.geriVar .b-ic { padding-top: 18px; padding-bottom: 72px; } }
-  .b-k { background: var(--a-yuz); border: 1px solid var(--a-cizgi); border-radius: 16px; min-width: 0; }
+  .b-k { --ci: var(--a-cizgi); border: 1px solid transparent; border-radius: 10px; min-width: 0; transition: --kp .24s ease-out;
+         background: linear-gradient(var(--a-yuz), var(--a-yuz)) padding-box, radial-gradient(620px circle at var(--mx) var(--my), color-mix(in srgb, #5470fe var(--kp), var(--ci)) 0%, color-mix(in srgb, #a66ce6 var(--kp), var(--ci)) 34%, color-mix(in srgb, #ff66c4 var(--kp), var(--ci)) 62%, var(--ci) 100%) border-box; }
+  @property --kp { syntax: "<percentage>"; inherits: false; initial-value: 0%; } @property --mx { syntax: "<length>"; inherits: false; initial-value: 140px; } @property --my { syntax: "<length>"; inherits: false; initial-value: 0px; } /* the same thin line as in moduller.js (decision 472) */
+  @media (hover: hover) and (pointer: fine) { .b-k:hover { --kp: 100%; } }
   /* money */
   .b-para { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
-  .b-para > div { padding: 22px 26px 20px; min-width: 0; display: flex; flex-direction: column; }
+  .b-para > div { padding: 16px 18px; min-width: 0; display: flex; flex-direction: column; }
   .b-para > div + div { border-left: 1px solid var(--a-cizgi); }
   .b-rk { margin: 4px 0 0; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
   .b-rk.yazi { font-size: 20px; font-weight: 500; letter-spacing: -.01em; color: var(--a-soluk); padding: 5px 0 4px; }
@@ -119,12 +122,12 @@
   #bIpucu b { display: block; font-size: 14px; font-variant-numeric: tabular-nums; } #bIpucu[hidden] { display: none; }
   /* three columns */
   .b-uc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(320px, .85fr); gap: 24px; align-items: start; }
-  .b-bas { display: flex; align-items: baseline; gap: 10px; padding: 18px 22px 14px; }
+  .b-bas { display: flex; align-items: baseline; gap: 10px; padding: 14px 18px 12px; }
   .b-bas small { color: var(--a-soluk); font-size: 13px; } .b-bas .git { margin-left: auto; }
   #bugun .git { border: 0; background: none; padding: 0; font-size: 13px; font-weight: 500; color: var(--vurgu); white-space: nowrap; }
   #bugun .git:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .b-sat { display: grid; width: 100%; border: 0; border-top: 1px solid var(--a-cizgi); background: none; text-align: left; padding: 13px 22px; }
-  .b-k > .b-sat:last-child, .b-k > :last-child .b-sat:last-child { border-radius: 0 0 15px 15px; }
+  .b-sat { display: grid; width: 100%; border: 0; border-top: 1px solid var(--a-cizgi); background: none; text-align: left; padding: 11px 18px; }
+  .b-k > .b-sat:last-child, .b-k > :last-child .b-sat:last-child { border-radius: 0 0 9px 9px; }
   .b-sat:hover { background: var(--a-yumusak); }
   .b-sat b { font-weight: 600; } .b-tek { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   /* e-mails */
@@ -134,12 +137,12 @@
   .b-m1 small { flex: none; } .b-m2 { font-size: 13px; } .b-m3 { display: flex; gap: 12px; align-items: baseline; font-size: 13px; color: var(--a-soluk); min-width: 0; }
   .b-du { margin-left: auto; font-size: 12px; font-weight: 600; white-space: nowrap; color: var(--a-soluk); } .b-du.biz { color: var(--uyari); } .b-du.ok { color: var(--m-tas); }
   /* the flow */
-  .b-suz { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0 22px 14px; }
+  .b-suz { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0 18px 12px; }
   #bugun .b-suz button { border: 0; border-bottom: 2px solid transparent; background: none; padding: 2px 0; font-size: 13px; color: var(--a-soluk); }
   #bugun .b-suz button:hover { color: var(--a-yazi); } #bugun .b-suz button[aria-pressed=true] { color: var(--a-yazi); font-weight: 700; border-color: var(--vurgu); }
   .b-saat { display: grid; grid-template-columns: 62px minmax(0, 1fr); border-top: 1px solid var(--a-cizgi); padding: 6px 0; }
-  .b-saat > time { padding: 11px 0 0 22px; font-size: 13px; color: var(--a-soluk); font-variant-numeric: tabular-nums; }
-  .b-o { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; width: 100%; padding: 8px 22px 8px 4px; border: 0; background: none; text-align: left; border-radius: 10px 0 0 10px; list-style: none; cursor: pointer; }
+  .b-saat > time { padding: 11px 0 0 18px; font-size: 13px; color: var(--a-soluk); font-variant-numeric: tabular-nums; }
+  .b-o { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; width: 100%; padding: 8px 18px 8px 4px; border: 0; background: none; text-align: left; border-radius: 10px 0 0 10px; list-style: none; cursor: pointer; }
   .b-o::-webkit-details-marker { display: none; } .b-o:hover { background: var(--a-yumusak); }
   .b-ik { grid-row: 1 / span 2; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--renk); background: color-mix(in srgb, var(--renk) 13%, var(--a-yuz)); }
   .b-ik svg { width: 17px; height: 17px; }
@@ -148,15 +151,15 @@
   .b-ic2 { margin: 2px 22px 8px 48px; border-left: 1px solid var(--a-cizgi); }
   #bugun .b-ic2 button { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; width: 100%; border: 0; background: none; text-align: left; padding: 5px 0 5px 12px; font-size: 13px; }
   .b-ic2 button:hover span { text-decoration: underline; text-underline-offset: 3px; } .b-ic2 time { color: var(--a-soluk); font-variant-numeric: tabular-nums; } .b-ic2 em { font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .b-yok { margin: 0; padding: 22px; border-top: 1px solid var(--a-cizgi); color: var(--a-soluk); }
+  .b-yok { margin: 0; padding: 16px 18px; border-top: 1px solid var(--a-cizgi); color: var(--a-soluk); }
   /* waiting for the owner, own plan */
   .b-yan { display: grid; gap: 24px; min-width: 0; }
   .b-w { grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; } .b-w small { grid-column: 1; color: var(--a-soluk); font-size: 13px; } .b-w em { font-style: normal; font-size: 13px; color: var(--a-soluk); white-space: nowrap; font-variant-numeric: tabular-nums; } .b-w em.gec { color: var(--uyari); font-weight: 600; }
-  .b-plan form { display: flex; gap: 8px; padding: 0 22px 16px; }
+  .b-plan form { display: flex; gap: 8px; padding: 0 18px 14px; }
   .b-plan input[type=text] { flex: 1; min-width: 0; font: inherit; color: var(--a-yazi); background: var(--zemin); border: 1px solid var(--a-cizgi); border-radius: 10px; padding: 9px 13px; caret-color: var(--vurgu); }
   .b-plan input[type=text]::placeholder { color: var(--a-soluk); opacity: 1; } .b-plan input[type=text]:focus { outline: none; border-color: var(--vurgu); }
   #bugun .b-plan form button { border: 0; border-radius: 10px; padding: 0 16px; font-weight: 700; color: var(--zemin); background: var(--a-yazi); }
-  .b-pl { margin: 0; padding: 0; list-style: none; } .b-pl li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 22px; border-top: 1px solid var(--a-cizgi); overflow-wrap: anywhere; }
+  .b-pl { margin: 0; padding: 0; list-style: none; } .b-pl li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 18px; border-top: 1px solid var(--a-cizgi); overflow-wrap: anywhere; }
   .b-pl input { width: 18px; height: 18px; accent-color: #896eef; margin: 0; cursor: pointer; } .b-pl .bitti span { color: var(--a-soluk); text-decoration: line-through; } .b-pl small { color: var(--a-soluk); font-size: 12px; white-space: nowrap; }
   #bugun .b-pl .sil { border: 0; background: none; padding: 2px 4px; color: var(--a-soluk); font-size: 12px; } #bugun .b-pl .sil:hover { color: var(--a-yazi); text-decoration: underline; }
   @media (max-width: 1500px) { .b-uc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .b-uc > .b-yan:last-child { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); align-items: start; } }
@@ -192,7 +195,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 40;
+  const SURUM = 41;
   fetch('surum.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => {
     if (j.s > SURUM && sessionStorage.getItem('dsSurum') !== String(j.s)) { sessionStorage.setItem('dsSurum', String(j.s)); location.reload(); }
   }).catch(() => {});
@@ -518,6 +521,7 @@
   const ipucu = (e) => { const h = e.target.closest && e.target.closest('[data-ip]'), k = $a('bIpucu'); if (!h) { k.hidden = true; return; }
     const [a, b] = h.dataset.ip.split('|'), r = h.getBoundingClientRect(); k.replaceChildren(Object.assign(document.createElement('b'), { textContent: a }), b); k.hidden = false;
     const yk = h.firstElementChild ? h.firstElementChild.getBoundingClientRect().top : r.top; k.style.left = Math.min(innerWidth - k.offsetWidth / 2 - 8, Math.max(k.offsetWidth / 2 + 8, r.left + r.width / 2)) + 'px'; k.style.top = yk + 'px'; };
+  $a('bugunIc').addEventListener('pointermove', (e) => { const k = e.target.closest('.b-k'); if (!k) return; const q = k.getBoundingClientRect(); k.style.setProperty('--mx', Math.round(e.clientX - q.left) + 'px'); k.style.setProperty('--my', Math.round(e.clientY - q.top) + 'px'); }, { passive: true });
   $a('bugunIc').addEventListener('pointerover', ipucu); $a('bugunIc').addEventListener('focusin', ipucu); $a('bugunIc').addEventListener('pointerleave', () => { $a('bIpucu').hidden = true; });
   $a('bugun').addEventListener('scroll', () => { $a('bIpucu').hidden = true; }, { passive: true });
   $a('bugunIc').addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.ak; if (k) e.target.open ? acikG.add(k) : acikG.delete(k); }, true);

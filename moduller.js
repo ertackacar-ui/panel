@@ -50,15 +50,26 @@
     kabuk.dsGec(k);
   }, true);
 
+  // lists that draw their row lines with a 1px gap over a line-coloured ground (.list, .gd-liste) are not in it: their ground must stay
+  // the boxes of every module (decisions 471, 472) and the thin line that lights them up
+  const KUTU = ':is(.kart,.kutu,.adm,.hero,.lsum,.pf-kart,.pf-is,.pf-tw,.tz,.mpanel,.takvim,.gd-kasa,.gd-tw,.gd-hg,.gd-ne,details.hl-g,details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd),.o-kanal,.o-sohbet,.o-crm)';
+  // the light spreads from where the pointer is (--mx, --my) and travels with it
+  const ISIK = (duz) => 'radial-gradient(620px circle at var(--mx) var(--my),' + ['#5470fe', '#a66ce6 34%', '#ff66c4 62%'].map((c) => { const [r, y] = c.split(' '); return 'color-mix(in srgb,' + r + ' var(--kp),' + duz + ') ' + (y || '0%'); }).join() + ',' + duz + ' 100%)';
+  document.addEventListener('pointermove', (e) => {
+    const k = e.pointerType === 'mouse' && e.target.closest && e.target.closest('.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k,.wrap ' + KUTU); if (!k) return;
+    const q = k.getBoundingClientRect(); k.style.setProperty('--mx', Math.round(e.clientX - q.left) + 'px'); k.style.setProperty('--my', Math.round(e.clientY - q.top) + 'px');
+  }, { passive: true });
+
   const kur = () => {
     const nav = document.querySelector('.sb-nav');
     if (!nav || nav.querySelector('.md-grp')) return;
     const kutu = document.createElement('div');
     kutu.className = 'md-grp';
-    kutu.innerHTML = '<div class="sb-grp" aria-hidden="true">Modüller</div>' + MOD.map((m, k) =>
-      m.yakinda
+    // Bugün and Asistan look at the whole company, they are not modules: on top without a heading; the modules follow under theirs (decision 468)
+    kutu.innerHTML = MOD.map((m, k) => (m.k === 'portfoy' ? '<div class="sb-grp" aria-hidden="true">Modüller</div>' : '') +
+      (m.yakinda
         ? '<span class="nv" style="opacity:.55;cursor:default" title="' + m.ad + ': hazırlanıyor">' + ic(m.i) + '<span>' + m.ad + '</span><em>Yakında</em></span>'
-        : '<a class="nv" data-md="' + k + '" href="' + m.href + '" title="' + m.ad + '" style="text-decoration:none' + '' + '"' + (m.yeni ? ' target="_blank" rel="noopener"' : '') + '>' + ic(m.i) + '<span>' + m.ad + '</span></a>').join('') +
+        : '<a class="nv" data-md="' + k + '" href="' + m.href + '" title="' + m.ad + '" style="text-decoration:none' + '' + '"' + (m.yeni ? ' target="_blank" rel="noopener"' : '') + '>' + ic(m.i) + '<span>' + m.ad + '</span></a>')).join('') +
       '<div class="sb-grp" aria-hidden="true">' + ({ portfoy: 'Portföy', tasima: 'Numara Taşıma', omni: 'Omnichannel' }[sayfa] || 'Tahsilat') + '</div>';
     nav.prepend(kutu);
     // A link to a screen of the page we are already on switches the screen instead of reloading.
@@ -113,7 +124,7 @@
       '.wrap.wrap :is(.gd-kasa .top b){font-size:28px}.wrap.wrap :is(td){font-size:13px}.wrap.wrap :is(th){font-size:12px}' +
       '.wrap.wrap :is(button,.btn,input,select,textarea):not(.k):not(.nv):not(.link):not(.sf):not([class^="o-"]){font-size:13px}' +
       // number tiles are one strip with thin lines, plain secondary buttons: the same in every module (Tahsilat has it in its own stylesheet)
-      (sayfa !== 'tahsilat' ? '.wrap .kpi{gap:0!important;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}.wrap .kpi .k.k.k{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;margin:0 -1px -1px 0;background:none;box-shadow:none;padding:18px 22px 16px}.wrap .kpi .k.k.k:hover{background:var(--idle-soft)}' : '') +
+      (sayfa !== 'tahsilat' ? '.wrap .kpi{gap:0!important;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}.wrap .kpi .k.k.k{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;margin:0 -1px -1px 0;background:none;box-shadow:none;padding:16px 18px 14px}.wrap .kpi .k.k.k:hover{background:var(--idle-soft)}' : '') +
       // Side menu: opening and closing it moves nothing (decision 466). The "d" of the wide and the small logo is drawn at the same size and
       // place, icons keep their column, group names and their thin line take the same height; only the width and the words change.
       '@media (min-width:900px){' +
@@ -126,7 +137,7 @@
       '.app.app .side .sb-brand img.l{display:var(--dl)!important}.app.app .side .sb-brand img.d{display:var(--dd)!important}' +
       '.app.app:not(.dar) .side .sb-brand img.sm,.app.app.dar .side .sb-brand img.lg{opacity:0}' +
       '.app.app .side .sb-brand .sb-t.ds-crm{position:absolute;left:18px;top:42px;margin:0;width:auto;visibility:visible;line-height:14px;font-size:12px;font-weight:600;letter-spacing:.06em;text-align:left;display:block!important;opacity:1!important;background:var(--gecis);-webkit-background-clip:text;background-clip:text;color:transparent!important}' +
-      '.app.app .side .nv,.app.app.dar .side .nv{justify-content:flex-start;padding:8px 10px 8px 15px;white-space:nowrap}.app.app .side .nv svg{flex:none}' +
+      '.md-grp{padding-top:8px}.app.app .side .nv,.app.app.dar .side .nv{justify-content:flex-start;padding:8px 10px 8px 15px;white-space:nowrap}.app.app .side .nv svg{flex:none}' +
       '.app.app .side .sb-grp,.app.app.dar .side .sb-grp{box-sizing:border-box;height:32px;margin:0;padding:13px 0 0 15px;border:0;font-size:12px;line-height:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden}' +
       '.app.app.dar .side .sb-grp{color:transparent;background:linear-gradient(var(--line),var(--line)) 14px 18px/23px 1px no-repeat}.app.app .side .sb-grp:has(+ .nv[hidden]){display:none}' +
       // One slim top row: Geri, the module's name in regular Google Sans like the mail card, and the tools; no title band pushing the page down (decisions 466, 467).
@@ -137,6 +148,21 @@
       '.mhead .mod.mod{font-family:"Google Sans",var(--sans);font-size:24px!important;font-weight:400;letter-spacing:-.02em;background:none;padding-bottom:0;text-align:left;color:var(--fg)}' +
       '@media (prefers-reduced-motion:reduce){.ds-hazir .app.app,.app.app .side .sb-brand img,.mhead>.mod{transition:none}}' +
       (sayfa === 'portfoy' ? '#v{display:flex;flex-direction:column;gap:14px}#v>*{margin-top:0;margin-bottom:0;min-width:0}#v>.pf-geri{align-self:flex-start}' : '') +
+      // ONE box size for every module (owner, 16 Dec 2026, decision 471; Numara Taşıma's İstatistik is the measure): corner 10, inner space 16 by 18,
+      // a closed section's row 14 by 18, title 14, second line 12. Tahsilat has the same numbers in giderler/temiz.css, Bugün in ana.html.
+      '.wrap.wrap :is(.kart,.kutu,.adm,.hero,.lsum,.list,.note,.pf-kart,.pf-is,.pf-tw,.pf-ad,.mpanel,.nums,.dag,.ot-uyari,.gd-liste,.gd-hg,details.hk,details.hl-g){border-radius:10px}' +
+      '@media (min-width:900px){.wrap.wrap :is(.hero,.pf-kart,.pf-is,.lsum,.adm,.kutu){padding:16px 18px}.wrap.wrap details.hk>summary{padding:14px 18px}.wrap.wrap details.hk .hk-ic{padding-left:18px;padding-right:18px}}' +
+      (sayfa === 'omni' ? ':root{--r:10px!important}.wrap.wrap :is(.o-b,.o-icnot,.o-kart){border-radius:10px}' : '') +
+      // a box lights up with a hair-thin line in the logo's blue to pink when the pointer comes near (owner, decision 472). --kp is the share of colour
+      // in the border; registered so it can fade, not inherited so inner boxes stay plain. Only the innermost box under the pointer lights up.
+      '@property --kp{syntax:"<percentage>";inherits:false;initial-value:0%}@property --mx{syntax:"<length>";inherits:false;initial-value:140px}@property --my{syntax:"<length>";inherits:false;initial-value:0px}' +
+      '.wrap.wrap ' + KUTU + '{border:1px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,' + ISIK('var(--line)') + ' border-box;transition:--kp .24s ease-out}' +
+      '.wrap.wrap .kpi .k.k.k,.wrap.wrap :is(.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k.k{position:relative}' +
+      '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k::after{content:"";--mx:inherit;--my:inherit;position:absolute;inset:0;border-radius:10px;padding:1px;background:' + ISIK('transparent').replace(/var\(--kp\)/g, '100%') + ';-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .24s ease-out;pointer-events:none}' +
+      '@media (hover:hover) and (pointer:fine){.wrap.wrap ' + KUTU + ':hover:not(:has(' + KUTU + ':hover)):not(:has(.k:hover)){--kp:100%}.wrap.wrap :is(.adm:hover>.tz-o,.tz-b:hover>.tz-o,summary:hover .ok,summary:hover .iso){border-color:#a66ce6}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k.k.k:hover{border-color:var(--line)!important}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k:hover::after{opacity:1}}' +
+      // the step that is active now stays lit; its light goes to the box the pointer is on and comes back after
+      '.wrap.wrap .adm.adm.on{--kp:100%}.wrap.wrap:has(.adm:not(.on):hover) .adm.adm.on{--kp:0%}' +
+      '@media (prefers-reduced-motion:reduce){.wrap.wrap ' + KUTU + ',.wrap.wrap .k::after{transition:none}}' +
       // inside the panel the shell's own Geri is the only one shown; the card's button stays for the trail (decision 459)
       (icte ? '.row.acik>.ds-geri,.pf-geri{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);padding:0!important;margin:0!important}' : '') +
       (sayfa === 'tasima' ? ':is(.wrap,dialog) :is(button.sm,.btn):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not([data-op]):not(.ds-geri):not(.ok){background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--fg)!important;border-radius:9px}:is(.wrap,dialog) :is(button.sm,.btn):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not([data-op]):not(.ds-geri):not(.ok):not(:disabled):hover{background:var(--idle-soft)!important;border-color:var(--muted)!important}' : '') +
