@@ -76,13 +76,14 @@
   const GECE = '--bg:#0f1c2e;--surface:#16253b;--line:#2f4263;--fg:#fbf6ee;--muted:#c0cbdd;--idle-soft:#1d2c44';
   // ONE text-size rule for every module (owner, 16 Dec 2026, decision 461; Numara Taşıma is the measure). Nothing in between:
   // 12 secondary text and labels · 13 table and list text · 14 names, body, buttons · 16 headings · 20 numbers and the module title · 28 the one big number.
+  // font-size:0 hides a label on purpose (group names in the narrow menu) and is left alone.
   // Page stylesheets may say other sizes: they are rounded to this scale here. Do not set sizes per module.
   const BOLCEK = [[12.2, 12], [13.2, 13], [15.2, 14], [18.5, 16], [25, 20], [99, 28]];
   const gorunum = () => {
     const boy = (kurallar) => { for (const k of kurallar) {
       if (k.cssRules && !k.style) { boy(k.cssRules); continue; }
       const m = k.style && /^([\d.]+)px$/.exec(k.style.fontSize);
-      if (m) { const n = BOLCEK.find((x) => m[1] <= x[0])[1]; if (n != m[1]) k.style.setProperty('font-size', n + 'px', k.style.getPropertyPriority('font-size')); }
+      if (m && +m[1] > 0) { const n = BOLCEK.find((x) => m[1] <= x[0])[1]; if (n != m[1]) k.style.setProperty('font-size', n + 'px', k.style.getPropertyPriority('font-size')); }
       if (k.cssRules && k.cssRules.length) boy(k.cssRules);
     } };
     // Numara Taşıma: drop the looks Tahsilat does not have (list made by build_web.py), when the whole rule is about that element.
@@ -113,6 +114,10 @@
       '.wrap.wrap :is(button,.btn,input,select,textarea):not(.k):not(.nv):not(.link):not(.sf):not([class^="o-"]){font-size:13px}' +
       // number tiles are one strip with thin lines, plain secondary buttons: the same in every module (Tahsilat has it in its own stylesheet)
       (sayfa !== 'tahsilat' ? '.wrap .kpi{gap:0!important;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}.wrap .kpi .k.k.k{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;margin:0 -1px -1px 0;background:none;box-shadow:none;padding:18px 22px 16px}.wrap .kpi .k.k.k:hover{background:var(--idle-soft)}' : '') +
+      // logo, first menu row and module title sit at the same height in every module, so switching modules moves nothing (decision 465)
+      '@media (min-width:900px){.app .side .sb-brand,.app.dar .side .sb-brand{height:64px!important;min-height:64px!important}.mhead{min-height:46px}' +
+      (sayfa === 'omni' ? '.wrap,.app.dar .wrap{padding-top:22px;padding-left:16px;padding-right:16px}.app.dar .wrap{padding-left:24px}' : '') + '}' +
+      (sayfa === 'portfoy' ? '#v{display:flex;flex-direction:column;gap:14px}#v>*{margin-top:0;margin-bottom:0;min-width:0}#v>.pf-geri{align-self:flex-start}' : '') +
       // inside the panel the shell's own Geri is the only one shown; the card's button stays for the trail (decision 459)
       (icte ? '.row.acik>.ds-geri,.pf-geri{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);padding:0!important;margin:0!important}' : '') +
       (sayfa === 'tasima' ? ':is(.wrap,dialog) :is(button.sm,.btn):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not([data-op]):not(.ds-geri):not(.ok){background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--fg)!important;border-radius:9px}:is(.wrap,dialog) :is(button.sm,.btn):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not([data-op]):not(.ds-geri):not(.ok):not(:disabled):hover{background:var(--idle-soft)!important;border-color:var(--muted)!important}' : '') +
@@ -152,6 +157,8 @@
     }
     addEventListener('storage', (e) => { if (e.key === 'menuDar') uygula(); });
   };
+  // narrow menu: a row without a title tells its name on hover
+  document.addEventListener('mouseover', (e) => { const n = e.target.closest && e.target.closest('.side .nv:not([title])'); if (n) n.title = (n.querySelector('span') || n).textContent.trim(); });
   // An open firm card always has a "← Geri" button at its top, as Portföy's cards do (owner, 14 Dec 2026).
   // Tahsilat and Numara Taşıma open a card in place (.row.acik) and redraw their lists, so the button is put back after every redraw.
   const kartGeri = () => {
