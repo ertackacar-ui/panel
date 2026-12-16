@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=42"></script>
+<script src="moduller.js?v=43"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1101,6 +1101,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-lb{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
 .pf-eksik,.pf-khata{border-radius:8px;padding:10px 12px;font-size:13px;background:var(--bad-soft);color:var(--bad);overflow-wrap:anywhere}
 .pf-khata{border:1px solid var(--bad)}
+.pf-sek{display:flex;align-items:flex-start;text-align:left;font:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;cursor:pointer}.pf-sek:hover,.pf-sek:focus-visible{border-color:#896eef}.pf-sek:disabled{opacity:.6}.pf-son>summary{cursor:pointer;padding:12px 6px;font-size:13px;color:var(--muted)}.pf-sek span{display:flex;flex-direction:column;gap:2px}.pf-sek b{font-size:16px;color:var(--fg)}.pf-sek small{font-size:12px;font-weight:400;color:var(--muted)}
 .pf-kl{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .pf-ks{display:grid;grid-template-columns:26px minmax(0,1.3fr) minmax(130px,.8fr) minmax(0,1.2fr) auto;gap:6px 12px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);font-size:13px}
 .pf-ks .no{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--idle-soft);font-size:12px;font-weight:700}
@@ -1641,7 +1642,7 @@ function firma() {
 
     <div class="pf-kart gen"><h3><span class="bi"><i></i>İşler</span><small>${S.is.filter((i) => i.musteri_id === id && i.durum === 'acik').length} açık · ${S.is.filter((i) => i.musteri_id === id && i.durum === 'tamam').length} tamamlanan</small></h3>
       ${S.is.filter((i) => i.musteri_id === id).sort((a, b) => (a.durum !== 'acik') - (b.durum !== 'acik') || b.olusturma.localeCompare(a.olusturma)).map((i) => Isler.kart(i.id, false)).join('') || '<span style="color:var(--muted);font-size:13px">Bu firma için açılmış iş yok.</span>'}
-      ${S.rol !== 'vpn' ? `<button class="pf-btn" data-isac="${id}" style="align-self:flex-start">İş Aç</button>` : ''}</div>
+      ${S.rol !== 'vpn' ? `<div class="pf-kb">${yon() ? `<button class="pf-btn ana primary" data-kurac="${id}">Yeni Kurulum</button>` : ''}<button class="pf-btn" data-isac="${id}">İş Aç</button></div>` : ''}</div>
 
     <div class="pf-kart gen"><h3><span class="bi"><i></i>Notlar</span></h3>
       ${S.rol !== 'vpn' ? `<div class="bar"><input class="pf-in" id="fNot" placeholder="Bu Firma İçin Not Yazın" style="flex:1 1 240px;width:auto"><button class="pf-btn" data-notekle="${id}">Not Ekle</button></div>` : ''}
@@ -1865,7 +1866,7 @@ async function kurAl() { let k = null; try { k = JSON.parse(localStorage.getItem
 kurAl(); setInterval(kurAl, 3600e3);
 const ROL = { yonetici: 'Yönetici', muhasebe: 'Muhasebe', teknik: 'Teknik', vpn: 'VPN' };
 // Ready customer messages of the job steps (portfoy_ayar 'is_mesajlari', keys as in sunucu/010 §3.5); isler.js fills and sends them.
-const MSJ = { adres: 'Adres Teyidi', kargo: 'Kargo Bilgisi', santral_kuruldu: 'Santral Kuruldu', senaryo_hazirlaniyor: 'Senaryo Hazırlanıyor', kurulum_tamam: 'Kurulum Tamamlandı', teslim: 'Teslim ve Ödeme', vpn_talep_alindi: 'VPN Talebi Alındı' };
+const MSJ = { adres: 'Adres Teyidi', kargo: 'Kargo Bilgisi', santral_kuruldu: 'Santral Kuruldu', senaryo_hazirlaniyor: 'Senaryo Hazırlanıyor', kurulum_tamam: 'Kurulum Tamamlandı', teslim: 'Teslim ve Ödeme', egitim: 'Eğitim ve Teslim Formu', bilgilendirme: 'Bilgilendirme', vpn_talep_alindi: 'VPN Talebi Alındı' };
 $('#ayar2').onclick = async () => { const d = $('#dlg'); let kisiler = [], bakis = [], msj = null; try { if (yon()) { kisiler = await api.hepsi('portfoy_kullanicilar'); bakis = await api.bul('portfoy_santral_bakis', {}, 'zaman', 15); } } catch {}
   let msjHata = false; if (yon()) try { msj = (await api.bul('portfoy_ayar', { anahtar: 'is_mesajlari' }, 'anahtar', 1))[0]?.deger || {}; } catch { msjHata = true; }
   d.innerHTML = `<div class="dlg"><h3>Ayarlar</h3>
@@ -1985,7 +1986,7 @@ const Isler = (() => {
     <div class="pf-adl">${ad.map((a) => { const d = a.durum !== 'bekliyor' ? a.durum : ak && ak.id === a.id ? 'aktif' : 'kilit';
       return `<div class="pf-ad ${d}"><div class="ub"><span class="no">${a.durum === 'tamam' ? '✓' : a.sira}</span><span>${esc(a.baslik)}</span></div><small>${esc(kisi(a.sorumlu) || KY[a.kuyruk] || '')}</small>
         <small>${d === 'tamam' ? 'Tamamlandı · ' + tarih(a.tamamlanma) : d === 'atlandi' ? 'Atlandı' : d === 'aktif' ? 'Sırada' : i.durum === 'iptal' ? 'İptal' : 'Ön Koşul Bekliyor'}</small>
-        ${d === 'aktif' && kapatabilir(a) ? `<div class="dg"><button class="pf-btn ana primary" data-atamam="${a.id}">Bitir</button>${yon() ? `<button class="pf-btn" data-aatla="${a.id}">Atla</button>` : ''}</div>` : ''}</div>`; }).join('')}</div></div>`;
+        ${d === 'aktif' && kapatabilir(a) ? `<div class="dg"><button class="pf-btn ana primary" data-atamam="${a.id}">${bitirAd(a)}</button>${yon() ? `<button class="pf-btn" data-aatla="${a.id}">Atla</button>` : ''}</div>` : ''}</div>`; }).join('')}</div></div>`;
   }
 
   // İşler screen. S.isf: which list; S.isk: whose current step (a user id) or '' for everyone.
@@ -1993,7 +1994,7 @@ const Isler = (() => {
     const ac = acik(), bana = banaDusen(), f = { bana: () => bana, acik: () => ac, tamam: () => S.is.filter((i) => i.durum !== 'acik') };
     if (!f[S.isf]) S.isf = 'bana';
     const r = f[S.isf]().filter((i) => !S.isk || kimde(i) === S.isk || (S.isf === 'tamam' && adimlar(i.id).some((a) => a.sorumlu === S.isk))).sort((a, b) => b.olusturma.localeCompare(a.olusturma));
-    return `<div class="lsum"><span class="lf">İşler</span><div class="lv"><small>Bana Düşen</small><b>${bana.length}</b></div><div class="lv"><small>Açık İş</small><b>${ac.length}</b></div><div class="lv"><small>Tamamlanan</small><b>${S.is.filter((i) => i.durum === 'tamam').length}</b></div>${S.rol !== 'vpn' ? '<button type="button" class="xls" data-isac="">İş Aç</button>' : ''}</div>
+    return `<div class="lsum"><span class="lf">İşler</span><div class="lv"><small>Bana Düşen</small><b>${bana.length}</b></div><div class="lv"><small>Açık İş</small><b>${ac.length}</b></div><div class="lv"><small>Tamamlanan</small><b>${S.is.filter((i) => i.durum === 'tamam').length}</b></div>${S.rol !== 'vpn' ? `${yon() ? '<button type="button" class="xls" data-kurac="">Yeni Kurulum</button>' : ''}<button type="button" class="xls" data-isac="">İş Aç</button>` : ''}</div>
     <div class="bar">${[['bana', 'Bana Düşenler', bana.length], ['acik', 'Tüm Açık İşler', ac.length], ['tamam', 'Kapananlar', S.is.length - ac.length]].map(([k, l, n]) => `<button class="pf-btn chip ${S.isf === k ? 'ana' : ''}" data-isf="${k}">${l} · ${n}</button>`).join('')}
       <select class="pf-in" id="fIsk" style="width:auto"><option value="">Tüm Kişiler</option>${S.ekip.map((x) => `<option value="${x.user_id}" ${S.isk === x.user_id ? 'selected' : ''}>${esc(x.ad)} · ${ac.filter((i) => kimde(i) === x.user_id).length}</option>`).join('')}</select></div>
     ${r.map((i) => kart(i.id, true)).join('') || `<div class="note" style="background:var(--idle-soft);color:var(--muted)">${S.isf === 'bana' ? 'Şu an size düşen bir adım yok.' : 'Bu listede iş yok.'}</div>`}`;
@@ -2005,12 +2006,14 @@ const Isler = (() => {
   const KG = {};   // job id → its firm's latest shipment (satis_sevkiyat) or null, for the ready messages' {KARGO} and {TAKIP_NO}
 
   // Reads the parts of the card that are not in S: the missing-info lists, the flow and the cargo number. Each part may be unreadable for this role.
+  const bitirAd = (a) => a.kuyruk === 'teknik_santral' && a.kilit ? 'Kurulum Yapıldı' : 'Bitir';   // the technician's report to the owner
+  const SANTRAL_IS = ['yeni_santral', 'santral_yerinde', 'santral_uzaktan'];
   async function kartYukle() {
     const i = S.is.find((x) => x.id === S.kid); if (!i) return;
     const ad = adimlar(i.id), ak = i.durum === 'acik' ? aktifAdim(i.id) : null, ids = ad.map((a) => a.id);
     // The red box, as the server locks: the active step if it is locked, and the immediate next step if that one is locked
     // (closing the active step is refused while the next one lacks something).
-    const sonraki = ak && ad.find((a) => a.sira > ak.sira), sor = ak ? [ak.kilit && ak, sonraki?.kilit && sonraki].filter(Boolean) : [];
+    const sonraki = ak && ad.find((a) => a.sira > ak.sira), sor = ak ? [(ak.kilit || ak.gerekli?.length) && ak, sonraki?.kilit && sonraki].filter(Boolean) : [];
     const eksik = await Promise.all(sor.map(async (a) => [a, await dene(() => api.rpc('portfoy_is_eksikler', { p_adim: a.id }), [])]));
     const [mesaj, dosya, gecmis, sevk] = await Promise.all([dene(() => api.bul('portfoy_is_mesaj', { is_id: i.id }, 'zaman', 200), []), dene(() => api.bul('portfoy_dosya', { is_id: i.id }, 'zaman', 200), []),
       dene(() => api.bul('portfoy_gecmis', { musteri_id: i.musteri_id }, 'zaman', 500), []), dene(() => api.bul('satis_sevkiyat', { musteri_id: i.musteri_id }, 'olusturma', 1), [])]);
@@ -2056,12 +2059,12 @@ const Isler = (() => {
     const vpnD = vd ? ({ var: 'Var', yok: 'Yok', baska: 'Başka Sağlayıcı', dusunuyor: 'Düşünüyor', bilinmiyor: 'Bilinmiyor' })[vd] || esc(vd) : '–';
     const kg = kd.kargo, kargo = kg?.takip_no ? `Kargo: ${esc(kg.kargo_firma || '')} ${esc(kg.takip_no)}`.replace('  ', ' ') : 'Kargo: –';
     // Installation fields only on jobs whose steps need them (the new-installation template); the vpn role cannot read devices.
-    const kurIs = ad.some((a) => (a.gerekli || []).some((k) => k === 'kurulum_sekli' || k === 'teslim_adresi'));
+    const kurIs = SANTRAL_IS.includes(i.sablon), eskiSira = i.sablon === 'yeni_santral' && acikIs;
     const kulD = (S.hizmet.find((h) => h.musteri_id === i.musteri_id && h.tur === 'santral')?.adet) || null;
     const ozet = [m?.santral_turu ? ST_[m.santral_turu] || esc(m.santral_turu) : 'Santral Türü: –', m?.dahili != null || kulD ? `${kulD ? kulD + ' Dahili' : 'Dahili girilmedi'}${m?.dahili != null ? ' (Paket ' + m.dahili + ')' : ''}` : 'Dahili: –',
       S.rol === 'vpn' ? 'Cihaz: –' : `${cih.length} Cihaz (${macli} MAC'li)`, kurIs ? (i.kurulum_sekli ? KS[i.kurulum_sekli] || esc(i.kurulum_sekli) : 'Kurulum Şekli: –') : '', kargo,
       `VPN: ${vpnD}${vpnIs ? ` → <a data-iskart="${vpnIs.id}">VPN İşi</a>` : ''}${ust ? ` · <a data-iskart="${ust.id}">Ana İş</a>` : ''}`].filter(Boolean);
-    const ekler = (kd.eksik || []).filter(([, e]) => e && e.length);
+    const ekler = (kd.eksik || []).filter(([, e], n, L) => e && e.length && !(n && String(L[0][1]) === String(e)));   // the same list is not shown twice
     const gonderildi = (a) => kd.mesaj.some((x) => x.adim_id === a.id);
     const satir = (a) => { const d = a.durum !== 'bekliyor' ? a.durum : ak && ak.id === a.id ? 'aktif' : 'kilit';
       // Only people who can see this firm: vpn only on a VPN firm or a VPN step.
@@ -2075,9 +2078,9 @@ const Isler = (() => {
       const uyari = acikIs && a.mesaj && d === 'tamam' && !gonderildi(a) && mesajUygun(a.mesaj, i) ? ` <button type="button" class="pf-et uyari" style="border:0;cursor:pointer" data-kmesaj="${i.id}" data-adim="${a.id}" title="Müşteriye mesajı şimdi gönderin">Mesaj Gönderilmedi</button>` : '';
       return `<div class="pf-ks ${d}"><span class="no">${a.durum === 'tamam' ? '✓' : a.sira}</span><span class="ad">${esc(a.baslik)}<small>${KY[a.kuyruk] || ''}${a.kilit ? ' · Kilitli' : ''}</small></span>
         <span class="kim">${sor}</span><span class="kbl">${bilgi}${uyari}</span>
-        <span class="dg">${d === 'aktif' && a.mesaj && mesajUygun(a.mesaj, i) ? `<button class="pf-btn" data-kmesaj="${i.id}" data-adim="${a.id}">Müşteriye Mesaj</button>` : ''}${d === 'aktif' && kapatabilir(a) ? `<button class="pf-btn ana primary" data-atamam="${a.id}">Bitir</button>${yon() ? `<button class="pf-btn" data-aatla="${a.id}">Atla</button>` : ''}` : ''}</span></div>`; };
+        <span class="dg">${d === 'aktif' && a.mesaj && mesajUygun(a.mesaj, i) ? `<button class="pf-btn" data-kmesaj="${i.id}" data-adim="${a.id}">Müşteriye Mesaj</button>` : ''}${d === 'aktif' && kapatabilir(a) ? `<button class="pf-btn ana primary" data-atamam="${a.id}">${bitirAd(a)}</button>${yon() ? `<button class="pf-btn" data-aatla="${a.id}">Atla</button>` : ''}` : ''}</span></div>`; };
     // Owner fills the installation facts until the technician's step: closing step 5 is refused while step 6 lacks any of them.
-    const kurDuz = kurIs && yon() && acikIs && ak && ak.sira <= 5;
+    const kurDuz = kurIs && yon() && acikIs && ak && ak.sira <= (ad.find((a) => a.kilit)?.sira || 5), sekilDuz = kurDuz && !ad.some((a) => a.sira > 1 && a.durum !== 'bekliyor');
     const snGoster = acikIs && ak && (ak.gerekli || []).some((k) => k === 'senaryo' || k === 'anons');
     return `<button class="pf-geri link" data-isgeri="">← Geri</button>
     <div class="pf-is pf-kartis">
@@ -2087,11 +2090,14 @@ const Isler = (() => {
       ${kurIs && !kurDuz && i.teslim_adresi ? `<div class="pf-ozt"><b>Teslim Adresi:</b> ${esc(i.teslim_adresi)}</div>` : ''}
       ${kurDuz ? `<div class="pf-g2"><label class="pf-lb">Santral Türü<select class="pf-in" data-ksantral="${i.id}"><option value="">Seçilmedi</option>${Object.entries(ST_).map(([k, l]) => `<option value="${k}" ${m?.santral_turu === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         <label class="pf-lb">Dahili Sayısı<input class="pf-in" type="number" min="0" data-kdahili="${i.id}" value="${m?.dahili ?? ''}"></label></div>
-        <div class="pf-g2"><label class="pf-lb">Kurulum Şekli<select class="pf-in" data-kkurulum="${i.id}"><option value="">Seçilmedi</option>${Object.entries(KS).map(([k, l]) => `<option value="${k}" ${i.kurulum_sekli === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-        <label class="pf-lb">Teslim Adresi<input class="pf-in" data-kadres="${i.id}" value="${esc(i.teslim_adresi || '')}" placeholder="${esc(m?.adres || 'Adres yazın')}"></label></div>` : ''}
+        <div class="pf-g2"><label class="pf-lb">Kurulum Şekli<select class="pf-in" data-kkurulum="${i.id}" ${sekilDuz ? '' : 'disabled title="İkinci adım kapatıldıktan sonra değişmez"'}>${i.kurulum_sekli ? '' : '<option value="">Seçilmedi</option>'}${Object.entries(KS).map(([k, l]) => `<option value="${k}" ${i.kurulum_sekli === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label class="pf-lb">Teslim Adresi ${i.kurulum_sekli === 'yerinde' ? '(Kurulum Yeri)' : '(Kargo)'}<input class="pf-in" data-kadres="${i.id}" value="${esc(i.teslim_adresi || '')}" placeholder="${esc(m?.adres || 'Adres yazın')}"></label></div>` : ''}
       ${ekler.map(([a, e]) => `<div class="pf-eksik"><b>Eksikler${ak && a.id !== ak.id ? ` (${esc(a.baslik)} için)` : ''}:</b> ${e.map(esc).join(', ')}</div>`).join('')}
-      ${kd.hata ? `<div class="pf-khata">${esc(kd.hata)}</div>` : ''}
-      <div class="pf-kl">${ad.map(satir).join('')}</div>
+      ${eskiSira ? `<div class="pf-khata" style="background:var(--idle-soft);color:var(--fg)">Bu iş eski sırayla açılmış. ${sekilDuz ? 'Yeni sıraya geçirmek için birini seçin: <button class="pf-btn" data-ksira="yerinde">Yerinde</button> <button class="pf-btn" data-ksira="uzaktan">Uzaktan</button>' : 'Yeni sıra için işi iptal edip yeniden açın.'}</div>` : ''}
+      ${kd.hata ? `<div class="pf-khata">${esc(kd.hata)}${yon() && ak && kd.eksikAdim === ak.id ? ` <button class="pf-btn" data-eksikle="${ak.id}">Eksikle Devam Et</button>` : ''}</div>` : ''}
+      ${acikIs && yon() && ak?.mesaj === 'kargo' ? kargoKutu(i, kg) : ''}
+      ${acikIs && ak?.baslik === 'Numara Taşıma' ? '<div class="pf-kb"><button class="pf-btn" data-tasimaac="">Numara Taşıma\'yı Aç</button></div>' : ''}
+      ${kurIs && ak ? `<div class="pf-kl">${ad.filter((a) => a.sira <= ak.sira).map(satir).join('')}</div>${ad.some((a) => a.sira > ak.sira) ? `<details class="pf-son"><summary>Sonraki Adımlar · ${ad.filter((a) => a.sira > ak.sira).length}</summary><div class="pf-kl">${ad.filter((a) => a.sira > ak.sira).map(satir).join('')}</div></details>` : ''}` : `<div class="pf-kl">${ad.map(satir).join('')}</div>`}
       ${kurIs && cihazGorur() ? cihazBolumu(i, acikIs) : ''}
       ${snGoster ? `<h3 class="pf-akh">Senaryo ve Anonslar</h3>${senaryoFormu(i.musteri_id)}<div class="pf-kb"><button class="pf-btn" data-kdosya="${i.id}" data-tur="anons">Anons Ekle</button></div>` : ''}
       ${kd.dosya.length ? `<h3 class="pf-akh">Dosyalar</h3><div>${kd.dosya.map(dosyaSatir).join('')}</div>` : ''}
@@ -2102,13 +2108,22 @@ const Isler = (() => {
     </div>`;
   }
 
+  // The cargo step: company and tracking number are typed here; the row is Satış's shipment, opened now if the quote did not open one.
+  const kargoKutu = (i, kg) => `<div class="pf-g2"><label class="pf-lb">Kargo Firması<input class="pf-in" id="kgF" value="${esc(kg?.kargo_firma || '')}" list="kgL"><datalist id="kgL"><option value="Yurtiçi Kargo"><option value="Aras Kargo"><option value="MNG Kargo"><option value="PTT Kargo"><option value="Sürat Kargo"></datalist></label>
+      <label class="pf-lb">Takip Numarası<input class="pf-in" id="kgT" value="${esc(kg?.takip_no || '')}"></label></div><div class="pf-kb"><button class="pf-btn" data-kargoyaz="${i.id}">Kargo Bilgisini Kaydet</button></div>`;
+  async function kargoYaz(isId) {
+    const i = S.is.find((x) => x.id === isId), kg = KG[isId], f = $('#kgF').value.trim(), t = $('#kgT').value.trim(); if (!f || !t) return uyar('Kargo firmasını ve takip numarasını yazın.');
+    try { const p = { kargo_firma: f, takip_no: t }; if (kg) { if (!await api.degistir('satis_sevkiyat', { id: kg.id }, p)) throw new Error('Bu işlem için yetkiniz yok.'); } else await api.ekle('satis_sevkiyat', { musteri_id: i.musteri_id, tur: 'ilk', ...p });
+      S.kk.hata = ''; await yenile(); uyar('Kargo bilgisi kaydedildi; mesajı şimdi gönderebilirsiniz.', true); } catch (e) { S.kk.hata = kartHata(e); ciz(); }
+  }
   // ---- ready customer messages. Texts: S.mesajlar (portfoy_ayar 'is_mesajlari', edited by the owner in Ayarlar); labels: MSJ in portfoy.js.
   // Which ready message fits where the job really stands (decision 462). "Finished" messages wait for their step to be closed.
   const BITINCE = new Set(['santral_kuruldu', 'kurulum_tamam']);
   function mesajUygun(kod, i) {
     const a = i && S.adim.find((x) => x.is_id === i.id && x.mesaj === kod); if (!a) return false;
     if (a.durum !== 'tamam' && (BITINCE.has(kod) || i.durum !== 'acik' || aktifAdim(i.id)?.id !== a.id)) return false;
-    if (kod === 'kargo') return i.kurulum_sekli !== 'yerinde' && !!String(KG[i.id]?.takip_no || '').trim();
+    if (kod === 'kargo') return !!String(KG[i.id]?.takip_no || '').trim();
+    if (kod === 'adres') return !String(i.teslim_adresi || '').trim();   // already known: nothing to ask
     if (kod === 'teslim') return !!String(S.musteri.find((x) => x.id === i.musteri_id)?.parasut_url || '').trim();
     return true;
   }
@@ -2127,17 +2142,18 @@ const Isler = (() => {
     // Same number as the firm header's WhatsApp button: a WhatsApp line first, else the main contact's mobile, else the first mobile.
     const il = S.iletisim.filter((x) => x.musteri_id === i.musteri_id), ana = S.kisi.find((k) => k.musteri_id === i.musteri_id && k.ana);
     const rakam = (x) => String(x?.deger || '').replace(/\D/g, '');
+    const posta = il.find((x) => x.tur === 'eposta' && /@/.test(x.deger || ''))?.deger || '';
     const wa = rakam(il.find((x) => x.tur === 'whatsapp' && rakam(x)) || il.find((x) => x.tur === 'cep' && ana && x.kisi_id === ana.id && rakam(x)) || il.find((x) => x.tur === 'cep' && rakam(x)));
     const kod = a?.mesaj && msj[a.mesaj] && mesajUygun(a.mesaj, i) ? a.mesaj : ''; let kanal = 'kopya';
     const d = $('#dlg');
     d.innerHTML = `<div class="dlg"><h3>Müşteriye Mesaj</h3>
       <span style="color:var(--muted);font-size:13px">${esc(m?.ad || '')}${a ? ' · ' + esc(a.baslik) : ''}</span>
       <label>Hazır Mesaj<select id="mKod"><option value="">Mesaj Seçin</option>${[...new Set([...Object.keys(MSJ), ...Object.keys(msj)])].filter((k) => msj[k] && mesajUygun(k, i)).map((k) => `<option value="${esc(k)}" ${k === kod ? 'selected' : ''}>${esc(MSJ[k] || k)}</option>`).join('')}</select></label>
-      <label>Mesaj<textarea id="mMetin" rows="6">${esc(kod ? mesajDoldur(kod, isId) : '')}</textarea></label>
+      <label>Mesaj<textarea id="mMetin" rows="${kod === 'bilgilendirme' ? 16 : 6}">${esc(kod ? mesajDoldur(kod, isId) : '')}</textarea></label>
       <span style="color:var(--muted);font-size:13px">Göndermeden önce metni düzeltebilirsiniz. Müşteriye gönderdikten sonra Gönderildi'ye basın; mesaj işin akışına yazılır.</span>
       <div class="note" id="mNot" hidden></div>
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="pf-btn" id="kKapat">Kapat</button><button type="button" class="pf-btn" data-mkopya="">Kopyala</button>
-        <button type="button" class="pf-btn" data-mwa="" ${wa ? '' : 'disabled title="Firmanın WhatsApp numarası yok"'}>WhatsApp'ta Aç</button><button type="button" class="pf-btn ana primary" data-mgonder="">Gönderildi</button></div></div>`;
+        <button type="button" class="pf-btn" data-mwa="" ${wa ? '' : 'disabled title="Firmanın WhatsApp numarası yok"'}>WhatsApp'ta Aç</button><button type="button" class="pf-btn" data-mposta="" ${posta ? '' : 'disabled title="Firmanın e-posta adresi yok"'}>E-postada Aç</button><button type="button" class="pf-btn ana primary" data-mgonder="">Gönderildi</button></div></div>`;
     const not = (t, iyi) => { const n = $('#mNot'); n.textContent = t; n.style.cssText = iyi ? 'background:var(--send-soft);color:var(--send)' : ''; n.hidden = false; };
     const metin = () => $('#mMetin').value.trim();
     // A text with an unfilled gap ("[Takip No Yok]") never leaves the window.
@@ -2149,6 +2165,9 @@ const Isler = (() => {
       not('Mesaj kopyalandı. Müşteriye gönderdikten sonra Gönderildi\'ye basın.', true); };
     $('[data-mwa]', d).onclick = () => { if (!wa) return; const t = metin(); if (!t) return not('Önce mesajı yazın.'); if (eksikMi(t)) return;
       kanal = 'whatsapp'; window.open(`https://wa.me/${wa}?text=${encodeURIComponent(t)}`, '_blank', 'noopener'); };
+    $('[data-mposta]', d).onclick = () => { if (!posta) return; const t = metin(); if (!t) return not('Önce mesajı yazın.'); if (eksikMi(t)) return;
+      kanal = 'eposta'; window.open('https://mail.google.com/mail/?authuser=info%40dijitalsantral.com&view=cm&fs=1&to=' + encodeURIComponent(posta) + '&su=' + encodeURIComponent('Dijital Santral - ' + (MSJ[$('#mKod').value] || 'Bilgilendirme')) + '&body=' + encodeURIComponent(t), '_blank', 'noopener');
+      not('E-posta Gmail\'de açıldı. Gönderdikten sonra burada Gönderildi\'ye basın.', true); };
     $('[data-mgonder]', d).onclick = async (ev) => { const t = metin(), b = ev.currentTarget; if (!t) return not('Önce mesajı yazın.'); if (eksikMi(t)) return; b.disabled = true;
       try { await api.ekle('portfoy_is_mesaj', { is_id: isId, adim_id: a?.id || null, kod: $('#mKod').value || null, metin: t, kanal }); d.close(); await yenile(); uyar('Mesaj işin akışına yazıldı.', true); }
       catch (e) { b.disabled = false; not(kartHata(e)); } };
@@ -2247,12 +2266,17 @@ const Isler = (() => {
     const ciz2 = (not) => { const f = firmaCihaz(mid), st = S.cihaz.filter((c) => !c.musteri_id && c.konum === 'depo');
       d.innerHTML = `<div class="dlg" id="cbDlg"><h3>Cihaz Bağla</h3><span style="color:var(--muted);font-size:13px">${esc(S.musteri.find((m) => m.id === mid)?.ad || '')} · bağlanan cihaz "${KN[konum]}" olur (${i.kurulum_sekli ? KS[i.kurulum_sekli] : 'kurulum şekli seçilmedi, uzaktan sayılır'}).</span>
         <h4>Firmanın Cihazları</h4>${f.map((c) => satir(c, false)).join('') || '<span style="color:var(--muted);font-size:13px">Bu firmaya bağlı cihaz yok.</span>'}
-        <h4>Depodaki Cihazlar</h4>${st.map((c) => satir(c, true)).join('') || '<span style="color:var(--muted);font-size:13px">Depoda cihaz yok. Cihazlar ekranından ekleyin.</span>'}
+        <h4>Depodaki Cihazlar</h4>${st.map((c) => satir(c, true)).join('') || '<span style="color:var(--muted);font-size:13px">Depoda cihaz yok. Aşağıdan doğrudan ekleyebilirsiniz.</span>'}
+        <h4>Yeni Cihaz Ekle</h4><div class="pf-g2"><label class="pf-lb">Marka ve Model<input class="pf-in" id="cbM" list="cbL"><datalist id="cbL">${[...new Set(S.cihaz.map((x) => x.model))].map((x) => `<option value="${esc(x)}">`).join('')}</datalist></label>
+        <label class="pf-lb">MAC Adresi<input class="pf-in" id="cbA" placeholder="AA:BB:CC:DD:EE:FF"></label></div><button type="button" class="pf-btn" data-cyeni="" style="align-self:flex-start">Ekle ve Firmaya Bağla</button>
         <div class="note" id="cbNot" ${not ? '' : 'hidden'}>${esc(not?.[0] || '')}</div>
         <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="pf-btn ana primary" id="kKapat">Kapat</button></div></div>`;
       if (not?.[1]) $('#cbNot').style.cssText = 'background:var(--send-soft);color:var(--send)';
       $('#kKapat').onclick = () => d.close();
-      $('#cbDlg').onclick = async (e) => { const b = e.target.closest('[data-bagla],[data-cmackaydet],[data-cfoto],[data-dac]'); if (!b) return;
+      $('#cbDlg').onclick = async (e) => { const b = e.target.closest('[data-bagla],[data-cmackaydet],[data-cfoto],[data-dac],[data-cyeni]'); if (!b) return;
+        if (b.dataset.cyeni != null) { const md = $('#cbM').value.trim(), ma = mac($('#cbA').value);
+          if (!md) return ciz2(['Cihazın marka ve modelini yazın.']); if (!ma) return ciz2(['MAC adresi 12 haneli olmalı (örnek: 80:5E:C0:12:34:56).']);
+          b.disabled = true; try { await api.ekle('portfoy_cihaz', { model: md, mac: ma, musteri_id: mid, konum }); await yukle(); if (S.v === 'is') await kartYukle(); ciz(); return ciz2(['Cihaz eklendi ve firmaya bağlandı.', true]); } catch (e) { return ciz2([macHata(e)]); } }
         if (b.dataset.dac) return dosyaAc(b.dataset.dac);
         if (b.dataset.cfoto) return dosyaEkle(isId, 'cihaz_foto', { cihazId: b.dataset.cfoto, sonra: () => cihazBagla(isId) });
         const cid = b.dataset.bagla || b.dataset.cmackaydet, ham = $(`[data-cmac="${cid}"]`, d).value.trim(), m = ham ? mac(ham) : null;
@@ -2316,15 +2340,52 @@ const Isler = (() => {
     await yukle(); return id;
   }
 
+  // "Yeni Kurulum" window, one question at a time: 1 the firm card (an existing firm, or a new one opened here), 2 on site or remote. Then the job card opens on its first step.
+  function kurulumPencere(musteriId) {
+    const d = $('#dlg'), buyuk = (s) => s.trim().toLocaleUpperCase('tr'), bul = (ad) => S.musteri.find((m) => buyuk(m.ad) === buyuk(ad));
+    const not = (e) => { const n = $('#kHata'); n.textContent = e?.code === '42501' ? 'Bu işlem için yetkiniz yok.' : (e?.message || 'Kaydedilemedi.'); n.hidden = false; };
+    const bas = (n, s) => `<h3>Yeni Kurulum<small style="font-weight:400;color:var(--muted)"> · Adım ${n} / 2</small></h3><p style="margin:0;font-size:16px;font-weight:600">${s}</p>`;
+    const firma = () => {
+      d.innerHTML = `<form class="dlg" id="fKur">${bas(1, 'Hangi firma?')}
+        <label>Firma Adı<input name="ad" id="kuAd" list="kuL" autocomplete="off" required placeholder="Yazmaya başlayın"><datalist id="kuL">${S.musteri.map((m) => `<option value="${esc(m.ad)}">`).join('')}</datalist></label>
+        <div id="kuYeni" hidden style="display:flex;flex-direction:column;gap:10px"><div class="note" style="background:var(--idle-soft);color:var(--fg)">Bu adla kayıtlı firma yok. Yeni firma kartı açılacak.</div>
+        <div class="pf-g2"><label>Cep Telefonu<input name="cep" inputmode="tel" placeholder="05.. ... .. .."></label><label>E-posta<input name="eposta" type="email"></label></div></div>
+        <div class="note" id="kHata" hidden></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="pf-btn" data-kukapat="">Kapat</button><button class="pf-btn ana primary">Devam</button></div></form>`;
+      const yeniMi = () => { $('#kuYeni').style.display = $('#kuAd').value.trim() && !bul($('#kuAd').value) ? 'flex' : 'none'; $('#kuYeni').hidden = false; };
+      $('#kuAd').oninput = yeniMi; yeniMi();
+      $('#fKur').onsubmit = async (ev) => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target)), b = ev.target.querySelector('.ana'); b.disabled = true;
+        try { let m = bul(f.ad);
+          if (!m) { let c = f.cep.replace(/\D/g, '').replace(/^(90|0)/, ''); if (c && !/^5\d{9}$/.test(c)) throw new Error('Cep telefonunu 05 ile başlayarak 11 hane yazın.');
+            m = await api.ekle('portfoy_musteri', { ad: buyuk(f.ad) });
+            if (c) await api.ekle('portfoy_iletisim', { musteri_id: m.id, tur: 'cep', deger: '90' + c });
+            if (f.eposta.trim()) await api.ekle('portfoy_iletisim', { musteri_id: m.id, tur: 'eposta', deger: f.eposta.trim().toLowerCase() });
+            await yukle(); }
+          sekil(m.id); } catch (e) { b.disabled = false; not(e); await yukle().catch(() => {}); } };   // reload: a firm saved before the error is found on the next try
+    };
+    const sekil = (id) => { const m = S.musteri.find((x) => x.id === id);
+      d.innerHTML = `<div class="dlg">${bas(2, 'Kurulum yerinde mi, uzaktan mı?')}<p style="margin:0;color:var(--muted)">${esc(m?.ad || '')}</p>
+        <div class="pf-g2"><button type="button" class="pf-sek" data-kusec="santral_yerinde"><span><b>Yerinde</b><small>Adnan Bey cihazları kurar, Yusuf Bey uzaktan bağlanıp santrali kurar.</small></span></button>
+        <button type="button" class="pf-sek" data-kusec="santral_uzaktan"><span><b>Uzaktan</b><small>Cihazlar kargoyla gider. Firma teknik desteğe yazınca Yusuf Bey kurar.</small></span></button></div>
+        <div class="note" id="kHata" hidden></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end">${musteriId ? '' : '<button type="button" class="pf-btn" data-kugeri="">Geri</button>'}<button type="button" class="pf-btn" data-kukapat="">Kapat</button></div></div>`;
+      d.querySelectorAll('[data-kusec]').forEach((b) => { b.onclick = async () => { d.querySelectorAll('[data-kusec]').forEach((x) => { x.disabled = true; });
+        try { const is = await ac(id, b.dataset.kusec); d.close(); await kartAc(is); uyar('Kurulum başladı; ilk adım sizde.', true); } catch (e) { d.querySelectorAll('[data-kusec]').forEach((x) => { x.disabled = false; }); not(e); } }; }); };
+    d.onclick = (e) => { if (!d.contains(e.target)) return; if (e.target.closest('[data-kukapat]')) d.close(); else if (e.target.closest('[data-kugeri]')) firma(); };
+    d.addEventListener('close', () => { d.onclick = null; }, { once: true });
+    musteriId ? sekil(musteriId) : firma();
+    if (!d.open) d.showModal();
+  }
+
   // "İş Aç" window: the owner can pick a ready flow (server template); everyone who opens jobs can build a step list by hand.
   function acPencere(musteriId) {
     const d = $('#dlg'); let ad = SABLON[0][3].map((x) => [...x]);
-    const hazir = yon() ? S.sablon : [];
+    const hazir = yon() ? S.sablon.filter((x) => !SANTRAL_IS.includes(x.kod)) : [];   // the PBX installation has its own window (kurulumPencere)
     const satir = () => ad.map(([b, k], n) => `<div class="pf-adr"><span class="no" style="font-weight:700">${n + 1}</span><input class="pf-in" data-ab="${n}" value="${esc(b)}" placeholder="Adımın Adı"><select class="pf-in" data-ak="${n}">${Object.entries(KY).map(([x, l]) => `<option value="${x}" ${k === x ? 'selected' : ''}>${l}</option>`).join('')}</select><button type="button" class="pf-x" data-as="${n}">Sil</button></div>`).join('');
     const oku = () => { ad = ad.map((x, n) => [$(`[data-ab="${n}"]`, d).value, $(`[data-ak="${n}"]`, d).value]); };
     d.innerHTML = `<form class="dlg" id="fIs"><h3>İş Aç</h3>
       <label>Firma<select name="musteri_id" required><option value="">Firma Seçin</option>${S.musteri.map((m) => `<option value="${m.id}" ${musteriId === m.id ? 'selected' : ''}>${esc(m.ad)}</option>`).join('')}</select></label>
-      <label>Hazır Şablon<select id="isSab">${hazir.map((x) => `<option value="s:${esc(x.kod)}">${esc(x.ad)} · ${x.adimlar.length} Adım</option>`).join('')}${SABLON.map(([l], n) => `<option value="${n}">${l}${hazir.length ? ' · Elle' : ''}</option>`).join('')}</select></label>
+      <label>Ne Yapılacak?<select id="isSab">${hazir.map((x) => `<option value="s:${esc(x.kod)}">${esc(x.ad)}</option>`).join('')}${SABLON.map(([l], n) => hazir.some((x) => x.ad === l) ? '' : `<option value="${n}">${l}</option>`).join('')}</select></label>
       <div id="isOzel" style="display:flex;flex-direction:column;gap:10px">
       <div class="pf-g2"><label>İletişim Şekli<select name="iletisim_modu"><option value="resmi">Resmi · E-posta İzli</option><option value="anlik">Anlık · WhatsApp ve Uzaktan</option></select></label>
         <label>Türü<select name="tur">${Object.entries(ITR).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label></div>
@@ -2339,7 +2400,7 @@ const Isler = (() => {
     const ciz2 = () => { $('#isAd').innerHTML = satir(); };
     const sec = () => { const v = $('#isSab').value, sb = v.startsWith('s:') && hazir.find((x) => 's:' + x.kod === v);
       $('#isOzel').hidden = !!sb; $('[name=baslik]', d).required = !sb;
-      $('#isHazir').innerHTML = sb ? sb.adimlar.map((a, n) => `<div class="pf-kis"><span><b>${n + 1}.</b> ${esc(a.baslik)}</span><span style="color:var(--muted)">${esc(S.ekip.find((k) => k.rol === a.rol)?.ad || KY[a.kuyruk])}</span></div>`).join('') : '';
+      $('#isHazir').innerHTML = sb ? sb.adimlar.map((a, n) => `<div class="pf-kis"><span><b>${n + 1}.</b> ${esc(a.baslik)}</span><span style="color:var(--muted)">${/Adnan Bey/.test(a.baslik) ? 'Adnan Bey' : esc(S.ekip.find((k) => k.rol === a.rol)?.ad || KY[a.kuyruk])}</span></div>`).join('') : '';
       if (sb) return; const [l, tur, mod, a] = SABLON[v]; ad = a.map((x) => [...x]); $('[name=baslik]', d).value = l === 'Özel' ? '' : l; $('[name=tur]', d).value = tur; $('[name=iletisim_modu]', d).value = mod; ciz2(); };
     $('#kKapat').onclick = () => d.close();
     $('#isSab').onchange = sec;
@@ -2347,7 +2408,7 @@ const Isler = (() => {
     $('#isAd').onclick = (e) => { const b = e.target.closest('[data-as]'); if (!b) return; oku(); if (ad.length > 1) ad.splice(Number(b.dataset.as), 1); ciz2(); };
     $('#fIs').onsubmit = async (ev) => { ev.preventDefault(); const n = $('#kHata');
       try { const f = Object.fromEntries(new FormData(ev.target)), v = $('#isSab').value;
-        if (v.startsWith('s:')) { await ac(f.musteri_id, v.slice(2)); ciz(); d.close(); return uyar('İş açıldı.', true); }
+        if (v.startsWith('s:')) { const yid = await ac(f.musteri_id, v.slice(2)); d.close(); await kartAc(yid); return uyar('İş açıldı; ilk adım sizde.', true); }
         oku(); if (!String(f.baslik || '').trim()) throw new Error('İşin adını yazın.');
         if (ad.some(([b]) => !b.trim())) throw new Error('Her adımın adını yazın.');
         await api.rpc('portfoy_is_ac', { p: { ...f, adimlar: ad.map(([baslik, kuyruk]) => ({ baslik: baslik.trim(), kuyruk })) } });
@@ -2362,21 +2423,36 @@ const Isler = (() => {
     const kartta = S.v === 'is';
     try { const r = await api.degistir('portfoy_is_adim', { id }, { durum }); if (!r) throw new Error('Bu adım size atanmadı');
       if (kartta) S.kk.hata = ''; await yenile(); uyar(durum === 'tamam' ? 'Adım tamamlandı.' : 'Adım atlandı.', true); }
-    catch (e) { const t = kartHata(e); if (kartta) { S.kk.hata = t; ciz(); } uyar(t); }
+    catch (e) { const t = kartHata(e), eksik = /eksikler var/i.test(t);   // something is missing: show it on the card, where it can be filled in or passed
+      if (!kartta && eksik) await kartAc(S.adim.find((a) => a.id === id).is_id);
+      if (S.v === 'is') { S.kk.hata = t; S.kk.eksikAdim = eksik ? id : null; ciz(); } uyar(t); }
+  }
+
+  async function eksikle(id) {
+    if (!confirm('Eksikler tamamlanmadan sıradaki adıma geçilsin mi? Eksikler işin kartında ve notlarında yazılı kalır.')) return;
+    try { await api.rpc('portfoy_adim_eksikle', { p_adim: id }); S.kk.hata = ''; S.kk.eksikAdim = null; await yenile(); uyar('Eksikle devam edildi.', true); } catch (e) { S.kk.hata = kartHata(e); ciz(); }
+  }
+  // the installation type decides the steps, so the server swaps them (016, section 7)
+  async function sekilYap(id, sekil) {
+    try { await api.rpc('portfoy_kurulum_sekli_yap', { p_is: id, p_sekil: sekil }); S.kk.hata = ''; await yenile(); uyar(`Adımlar ${KS[sekil].toLocaleLowerCase('tr')} kurulum sırasına göre düzenlendi.`, true); } catch (e) { S.kk.hata = kartHata(e); ciz(); }
   }
 
   Portfoy.gorunumEkle('isler', liste, 'Portföy');
   Portfoy.gorunumEkle('is', tamKart, 'Portföy');
   document.addEventListener('change', (e) => { const t = e.target;
     if (t.dataset.sorumlu) return sorumluYap(t.dataset.sorumlu, t.value);
-    if (t.dataset.kkurulum) return isDegistir(t.dataset.kkurulum, { kurulum_sekli: t.value || null });
+    if (t.dataset.kkurulum) return t.value && sekilYap(t.dataset.kkurulum, t.value);
     if (t.dataset.kadres) return isDegistir(t.dataset.kadres, { teslim_adresi: t.value.trim() || null });
     if (t.dataset.ksantral) return firmaDegistir(t.dataset.ksantral, { santral_turu: t.value || null });
     if (t.dataset.kdahili) { const n = t.value === '' ? null : Number(t.value); if (n != null && !(Number.isInteger(n) && n >= 0)) return uyar('Dahili sayısını tam sayı yazın.'); return firmaDegistir(t.dataset.kdahili, { dahili: n }); }
   });
   document.addEventListener('click', (e) => {
-    const k = e.target.closest('[data-iskart],[data-isgeri],[data-knot],[data-knotkaydet],[data-kdosya],[data-kmesaj]');
+    const k = e.target.closest('[data-iskart],[data-isgeri],[data-knot],[data-knotkaydet],[data-kdosya],[data-kmesaj],[data-ksira],[data-eksikle],[data-kargoyaz],[data-tasimaac]');
     if (k && !k.closest('dialog')) {
+      if (k.dataset.ksira) return sekilYap(S.kid, k.dataset.ksira);
+      if (k.dataset.eksikle) return eksikle(k.dataset.eksikle);
+      if (k.dataset.kargoyaz) return kargoYaz(k.dataset.kargoyaz);
+      if (k.dataset.tasimaac != null) { try { parent.dsGec('tasima'); } catch { uyar('Sol menüden Numara Taşıma\'yı açın.'); } return; }
       if (k.dataset.iskart) return kartAc(k.dataset.iskart);
       if (k.dataset.isgeri != null) { S.v = S.geriIs && S.geriIs !== 'is' ? S.geriIs : 'isler'; return ciz(); }
       if (k.dataset.knot != null) { S.kk.notAcik = !S.kk.notAcik; ciz(); return $('#kNot')?.focus(); }
@@ -2393,7 +2469,8 @@ const Isler = (() => {
       if (f.dataset.cbagla) return cihazBagla(f.dataset.cbagla);
       if (f.dataset.teslim) return teslimFormu(f.dataset.teslim);
     }
-    const t = e.target.closest('[data-isac],[data-isf],[data-atamam],[data-aatla],[data-iiptal]'); if (!t || t.closest('dialog')) return;
+    const t = e.target.closest('[data-kurac],[data-isac],[data-isf],[data-atamam],[data-aatla],[data-iiptal]'); if (!t || t.closest('dialog')) return;
+    if (t.dataset.kurac != null) return kurulumPencere(t.dataset.kurac || null);
     if (t.dataset.isac != null) return acPencere(t.dataset.isac || null);
     if (t.dataset.atamam) return adimKapat(t.dataset.atamam, 'tamam');
     if (t.dataset.aatla) return adimKapat(t.dataset.aatla, 'atlandi');
