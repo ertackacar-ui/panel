@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=24"></script>
-<script src="moduller.js?v=36"></script>
+<script src="moduller.js?v=37"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1266,7 +1266,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
     <div class="kart"><h3 id="otBas"></h3>
       <input class="ot-ara" id="otAra" type="search" placeholder="Firma Ara" aria-label="Firma Ara">
       <div class="ot-lst" id="otLst"></div></div>
-    <div class="kart"><h3>Yaklaşan Çekimler<small>Sunucu bu günlerde kendiliğinden çeker; aşağıdaki liste bilgi içindir</small></h3>
+    <div class="kart"><h3>Yaklaşan Çekimler<small id="otYakAlt"></small></h3>
       <div id="otYak"></div></div>
     <div class="kart"><h3>Çekim Sonuçları<small>Son 30 işlem</small></h3>
       <div class="ot-lst" id="otSon"></div></div>
@@ -3571,8 +3571,8 @@ function otSonraki(gun,bas){ const d=new Date(bas||bugun()); for(let i=0;i<70;i+
 // Koruma kuralları (PLAN.md): borç yok / bu ay çekme / olağandışı tutar. Sunucu aynı kuralları çekimden hemen önce yeniden uygular.
 function otKontrol(m){ const r=OT.f[m.id]||{}, b=Number(m.borc)||0; if(b<=0) return ['yok','Borç Yok, Atlanır']; if(r.atla===bugun().slice(0,7)) return ['yok','Bu Ay Çekilmeyecek'];
   const og=r.olagan>0?r.olagan:otAl(m).ort; if(og>0&&b>2*og) return ['sent','Olağandışı Tutar, Size Sorulur']; return ['hazir','Çekilecek']; }
-function otCiz(){ const v=$('vTal'); if(!v||v.hidden) return; const ms=all().filter(m=>!m.barter), say={davet:0,bekliyor:0,kart:0,eft:0,hata:0,cik:0}; ms.forEach(m=>say[otD(m)]++);
-  $('otDnm').hidden=!otDeneme; $('otDurNot').hidden=!OT.dur; $('otDur').textContent=OT.dur?'Çekimleri Yeniden Başlat':'Tüm Çekimleri Durdur';
+function otCiz(){ const v=$('vTal'); if(!v||v.hidden) return; const ms=all().filter(m=>!m.barter&&!(otD(m)==='davet'&&hatD(m)==='kapandi')), bagli=!otDeneme||otOniz, say={davet:0,bekliyor:0,kart:0,eft:0,hata:0,cik:0}; ms.forEach(m=>say[otD(m)]++);
+  $('otDnm').hidden=!otDeneme; $('otDurNot').hidden=!OT.dur; $('otDur').hidden=!OT.dur&&!ms.some(m=>['kart','hata'].includes(otD(m))); $('otYakAlt').textContent=bagli?'Sunucu bu günlerde kendiliğinden çeker; aşağıdaki liste bilgi içindir':'iyzico bağlanınca çekimler bu günlerde yapılacak'; $('otDur').textContent=OT.dur?'Çekimleri Yeniden Başlat':'Tüm Çekimleri Durdur';
   const gun=typeof borcGuncel==='string'&&borcGuncel?Math.floor((Date.now()-new Date(borcGuncel.replace(' ','T')).getTime())/864e5):null, by=$('otBayat');
   by.hidden=!(gun>3); if(gun>3) by.textContent='Borç bilgisi '+gun+' gündür güncellenmedi. 3 günden eski bilgiyle kart çekilmez; önce borçları güncelleyin.';
   const sn=otSonraki(), kartli=ms.filter(m=>['kart','hata'].includes(otD(m)));
@@ -3580,16 +3580,16 @@ function otCiz(){ const v=$('vTal'); if(!v||v.hidden) return; const ms=all().fil
     $('otAlt').textContent=(kartli.length?'Sonraki Çekim Günü: '+otTr(sn):'Henüz kart talimatı yok')+(ay.length?' · Bu Ay: '+ok.length+' Çekim '+top(ok)+' TL'+(ht.length?', '+ht.length+' Çekilemedi '+top(ht)+' TL':''):''); }
   if(otTab==='cik'&&!say.cik) otTab='davet';
   $('otKpi').innerHTML=['davet','bekliyor','kart','eft','hata'].map(k=>'<button type="button" class="k" data-ot="'+k+'" aria-pressed="'+(k===otTab)+'"><span>'+OT_AD[k]+'</span><b>'+say[k]+'</b></button>').join('');
-  $('otBas').innerHTML=esc(OT_AD[otTab])+'<small>'+({davet:'Talimatı olmayan firmalar. Önce çekim gününü seçin, sonra davet gönderin',bekliyor:'Davet gitti, kart henüz kaydedilmedi',kart:'Kartı iyzico\'da kayıtlı; borcu çekim gününde kendiliğinden çekilir',eft:'Bankasına düzenli ödeme talimatı verdiğini söyleyenler',hata:'Son çekimi başarısız; sonraki çekim gününde yeniden denenir',cik:'Davet listesinden çıkardıklarınız'})[otTab]+(say.cik&&otTab!=='cik'?' · <a href="#" data-ot="cik">Çıkarılanlar ('+say.cik+')</a>':'')+'</small>';
+  $('otBas').innerHTML=esc(OT_AD[otTab])+'<small>'+({davet:bagli?'Talimatı olmayan firmalar. Önce çekim gününü seçin, sonra davet gönderin':'Talimatı olmayan firmalar. Çekim gününü şimdiden seçebilirsiniz; davet, iyzico bağlanınca açılır',bekliyor:'Davet gitti, kart henüz kaydedilmedi',kart:'Kartı iyzico\'da kayıtlı; borcu çekim gününde kendiliğinden çekilir',eft:'Bankasına düzenli ödeme talimatı verdiğini söyleyenler',hata:'Son çekimi başarısız; sonraki çekim gününde yeniden denenir',cik:'Davet listesinden çıkardıklarınız'})[otTab]+(say.cik&&otTab!=='cik'?' · <a href="#" data-ot="cik">Çıkarılanlar ('+say.cik+')</a>':'')+'</small>';
   const q=nz($('otAra').value), L=ms.filter(m=>otD(m)===otTab&&(!q||nz(m.ad).includes(q))).map(m=>(m._al=otAl(m),m)).sort((a,b)=>otTab==='davet'&&(b._al.kart>0)-(a._al.kart>0)||(Number(b.borc)||0)-(Number(a.borc)||0));
   const gunSec=(m,r)=>'<span class="ot-gun" role="group" aria-label="Çekim Günü">'+OT_GUN.map(g=>'<button type="button" data-oa="gun" data-g="'+g+'" aria-pressed="'+(r.gun===g)+'"'+(!r.gun&&m._al.oneri===g?' class="onr" title="Önerilen Gün"':'')+'>'+g+'</button>').join('')+'</span>';
   const dg=(a,ad,ek)=>'<button type="button" class="btn'+(ek||'')+'" data-oa="'+a+'">'+ad+'</button>';
   $('otLst').innerHTML=L.slice(0,150).map(m=>{ const r=OT.f[m.id]||{}, b=Number(m.borc)||0; let alt='', d='';
-    if(otTab==='davet'){ alt=(r.gun?'Çekim Günü: '+otGunAd(r.gun):m._al.n?'Öneri: '+otGunAd(m._al.oneri)+' (genelde ayın '+m._al.gun+'. günü ödüyor)':'Çekim Günü Seçilmedi')+(m._al.kart?' <span class="pill p-hazir">Kartla Ödüyor</span>':''); d=dg('davet','Davet Gönder',r.gun&&b>0&&!(otDeneme&&!otOniz)?' primary':'')+dg('eft','EFT Talimatlı')+dg('cik','Listeden Çıkar'); }
-    else if(otTab==='bekliyor'){ alt='Davet: '+otTr(r.dt)+' · '+otGunAd(r.gun); d=dg('davet','Tekrar Gönder')+dg('iptal','İptal Et')+(otOniz?dg('sayfa','Müşterinin Göreceği Sayfa'):'')+(otOniz?dg('dnmKart','Deneme: Kart Kaydedildi',' ot-dnm'):''); }
-    else if(otTab==='kart'){ alt=esc(r.banka||'Kart')+' •••• '+esc(r.s4||'')+' · Sonraki Çekim: '+otTr(otSonraki(r.gun))+(r.atla===bugun().slice(0,7)?' · Bu Ay Çekilmeyecek':''); d=dg('atla',r.atla===bugun().slice(0,7)?'Bu Ay Çek':'Bu Ay Çekme')+dg('durdur','Talimatı Durdur')+(otOniz?dg('dnmHata','Deneme: Çekilemedi',' ot-dnm'):''); }
+    if(otTab==='davet'){ alt=(r.gun?'Çekim Günü: '+otGunAd(r.gun):m._al.n?'Öneri: '+otGunAd(m._al.oneri)+' (genelde ayın '+m._al.gun+'. günü ödüyor)':'Çekim Günü Seçilmedi')+(m._al.kart?' <span class="pill p-hazir">Kartla Ödüyor</span>':''); d=(bagli&&r.gun&&b>0?dg('davet','Davet Gönder',' primary'):'')+dg('eft','EFT Talimatlı')+dg('cik','Listeden Çıkar'); }
+    else if(otTab==='bekliyor'){ alt='Davet: '+otTr(r.dt)+' · '+otGunAd(r.gun); d=(bagli&&b>0&&hatD(m)!=='kapandi'?dg('davet','Tekrar Gönder'):'')+dg('iptal','İptal Et')+(otOniz?dg('sayfa','Müşterinin Göreceği Sayfa'):'')+(otOniz?dg('dnmKart','Deneme: Kart Kaydedildi',' ot-dnm'):''); }
+    else if(otTab==='kart'){ alt=esc(r.banka||'Kart')+' •••• '+esc(r.s4||'')+' · Sonraki Çekim: '+otTr(otSonraki(r.gun))+(r.atla===bugun().slice(0,7)?' · Bu Ay Çekilmeyecek':''); d=(b>0||r.atla===bugun().slice(0,7)?dg('atla',r.atla===bugun().slice(0,7)?'Bu Ay Çek':'Bu Ay Çekme'):'')+dg('durdur','Talimatı Durdur')+(otOniz?dg('dnmHata','Deneme: Çekilemedi',' ot-dnm'):''); }
     else if(otTab==='eft'){ alt='Bankadan düzenli ödeme'; d=dg('iptal','Kaldır'); }
-    else if(otTab==='hata'){ alt=esc(r.hata||'Neden bilinmiyor')+' · '+otTr(r.ht)+' · Sonraki Deneme: '+otTr(otSonraki(0,(()=>{ const x=new Date(); x.setDate(x.getDate()+1); return x.toLocaleDateString('sv-SE'); })())); d=dg('davet','Yeni Kart Daveti')+dg('durdur','Talimatı Durdur'); }
+    else if(otTab==='hata'){ alt=esc(r.hata||'Neden bilinmiyor')+' · '+otTr(r.ht)+' · Sonraki Deneme: '+otTr(otSonraki(0,(()=>{ const x=new Date(); x.setDate(x.getDate()+1); return x.toLocaleDateString('sv-SE'); })())); d=(bagli&&b>0&&hatD(m)!=='kapandi'?dg('davet','Yeni Kart Daveti'):'')+dg('durdur','Talimatı Durdur'); }
     else d=dg('iptal','Listeye Geri Al');
     return '<div class="ot-s" data-id="'+esc(m.id)+'"><div class="ad"><b><a href="#" data-oa="ac" title="Talimat Geçmişi">'+esc(m.ad)+'</a></b><span>'+alt+'</span></div><div class="tu">'+(b>0?tl(b)+' TL':'<span class="sub">Borç Yok</span>')+'</div>'+(otTab==='davet'||otTab==='kart'?gunSec(m,r):'<span></span>')+'<div class="dg">'+d+'</div>'+(otAcik.has(m.id)?otGecmis(m,r):'')+'</div>'; }).join('')||'<div class="ot-bos">'+(q?'Aramaya uyan firma yok.':'Bu listede firma yok.')+'</div>';
   if(L.length>150) $('otLst').insertAdjacentHTML('beforeend','<div class="ot-bos">İlk 150 firma gösteriliyor; aramayla daraltın.</div>');
