@@ -74,12 +74,15 @@
   const GUN = '--bg:#FFFCF5;--surface:#FFFFFF;--line:#E6DFCE;--fg:#0A1226;--muted:#333E58;--idle-soft:#FAF4E6';
   // Night: the panel's own softer navy (owner, 14 Dec 2026: the website's night blue was too dark for all-day work); small text stays the brighter tone.
   const GECE = '--bg:#0f1c2e;--surface:#16253b;--line:#2f4263;--fg:#fbf6ee;--muted:#c0cbdd;--idle-soft:#1d2c44';
-  const BOY = { 9: 12, 10: 12, 11: 12, 11.5: 12, 12.5: 13, 13.5: 14, 14.5: 15, 16.5: 16, 17: 18, 19: 20, 21: 22, 25: 24, 28: 30 };
+  // ONE text-size rule for every module (owner, 16 Dec 2026, decision 461; Numara Taşıma is the measure). Nothing in between:
+  // 12 secondary text and labels · 13 table and list text · 14 names, body, buttons · 16 headings · 20 numbers and the module title · 28 the one big number.
+  // Page stylesheets may say other sizes: they are rounded to this scale here. Do not set sizes per module.
+  const BOLCEK = [[12.2, 12], [13.2, 13], [15.2, 14], [18.5, 16], [25, 20], [99, 28]];
   const gorunum = () => {
     const boy = (kurallar) => { for (const k of kurallar) {
       if (k.cssRules && !k.style) { boy(k.cssRules); continue; }
       const m = k.style && /^([\d.]+)px$/.exec(k.style.fontSize);
-      if (m && BOY[m[1]]) k.style.fontSize = BOY[m[1]] + 'px';
+      if (m) { const n = BOLCEK.find((x) => m[1] <= x[0])[1]; if (n != m[1]) k.style.setProperty('font-size', n + 'px', k.style.getPropertyPriority('font-size')); }
       if (k.cssRules && k.cssRules.length) boy(k.cssRules);
     } };
     // Numara Taşıma: drop the looks Tahsilat does not have (list made by build_web.py), when the whole rule is about that element.
@@ -102,6 +105,16 @@
       '.md-grp a.nv.ds-on{color:var(--fg)!important;font-weight:700;background:var(--idle-soft)}' +
       '.sb-act #tema,.sb-act #gizle,.sb-act #btnSablon,.sb-act #btnAyar,.sb-act #pfTema,.sb-act a.nv[href="./"]{display:none!important}' +
       '.kpi .k{text-align:left}' +
+      // the same kind of text has the same size in every module (decision 461)
+      '.wrap.wrap{font-size:14px}.wrap.wrap :is(small,sub,sup){font-size:12px}.mhead .mod{font-size:20px!important}' +
+      '.wrap.wrap :is(h1,h2,.bolum){font-size:16px}.wrap.wrap :is(h3,h4,.tz-b>h2,.rh>h2,summary>b){font-size:14px}' +
+      '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k b{font-size:20px}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k :is(span,em,small){font-size:12px}' +
+      '.wrap.wrap :is(.gd-kasa .top b){font-size:28px}.wrap.wrap :is(td){font-size:13px}.wrap.wrap :is(th){font-size:12px}' +
+      '.wrap.wrap :is(button,.btn,input,select,textarea):not(.k):not(.nv):not(.link):not(.sf):not([class^="o-"]){font-size:13px}' +
+      // number tiles are one strip with thin lines, plain secondary buttons: the same in every module (Tahsilat has it in its own stylesheet)
+      (sayfa !== 'tahsilat' ? '.wrap .kpi{gap:0!important;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}.wrap .kpi .k.k.k{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;margin:0 -1px -1px 0;background:none;box-shadow:none;padding:18px 22px 16px}.wrap .kpi .k.k.k:hover{background:var(--idle-soft)}' : '') +
+      (sayfa === 'tasima' ? ':is(.wrap,dialog) :is(button,.btn):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not([data-op]):not(.ds-geri):not(.ok){background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--fg)!important;border-radius:9px}:is(.wrap,dialog) :is(button,.btn):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not([data-op]):not(.ds-geri):not(.ok):not(:disabled):hover{background:var(--idle-soft)!important;border-color:var(--muted)!important}' : '') +
+      (sayfa === 'portfoy' ? ':is(.wrap,dialog) :is(button,.btn):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.gd-bolb):not(.ds-geri){background:var(--surface);border:1px solid var(--line);color:var(--fg);border-radius:9px}:is(.wrap,dialog) :is(button,.btn):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.gd-bolb):not(.ds-geri):not(:disabled):hover{background:var(--idle-soft);color:var(--fg);border-color:var(--muted)}' : '') +
       // every screen uses the full width, like Omnichannel (owner, 16 Dec 2026); below 900px the pages' own phone layout stays
       '@media (min-width:900px){.wrap.wrap{max-width:none}}' +
       '@media (min-width:1400px){.kpi.kpi{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}' +
