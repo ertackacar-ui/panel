@@ -805,6 +805,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-dh h2{margin:0;font-size:17px}
 .o-db{padding:14px 18px;overflow:auto;max-height:calc(92vh - 130px);display:flex;flex-direction:column;gap:14px}
 .o-df{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line)}
+#fmDlg{width:min(1120px,96vw);max-width:none}.o-fm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;margin:10px 0}.o-fm .sol{display:flex;flex-direction:column;gap:10px}.o-fm .sag{display:flex;flex-direction:column;gap:6px}#fmOn{flex:1;min-height:460px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;overflow:auto}.o-ekb{cursor:pointer}@media(max-width:800px){.o-fm{grid-template-columns:1fr}}
 .o-dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .o-dg label,.o-tus label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
 .o-in{font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);color:var(--fg);width:100%}
@@ -898,9 +899,36 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-gec2{padding:4px 0;border-bottom:1px solid var(--line);font-size:12.5px;overflow-wrap:anywhere}.o-gec2 span{color:var(--muted);margin-right:6px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);border-radius:999px;padding:9px 18px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 #toast.show{opacity:1}
+/* Calmer look (owner, 16 Dec 2026: "this cream is too heavy"): near-white cream ground, white fields, the gradient edge only on the main action and the selected card.
+   Four :root parts / !important: the shared moduller.js and the shell's button rule are more specific than a plain class. */
+@media (prefers-color-scheme: light){:root:root:root:root:not([data-theme="dark"]){--bg:#FFFDF8;--line:#EEE9DD;--idle-soft:#FAF6EC}}
+:root:root:root:root[data-theme="light"]{--bg:#FFFDF8;--line:#EEE9DD;--idle-soft:#FAF6EC}
+.o-in,.o-ta,.o-adim{background:var(--surface)}
+.o-in:focus,.o-ta:focus,.o-sel:focus{outline:2px solid var(--send-soft);border-color:var(--send)}
+.o-btn:not(.main),.o-mod button,.o-ets button,.o-adim,.o-kar:not(.sel),.o-seg button,.o-k,.o-menu>div button,.o-uz{background:var(--surface)!important;border:1px solid var(--line)!important}
+.o-seg button,.o-k,.o-menu>div button,.o-uz{border-color:transparent!important}
+.o-btn:not(.main):hover,.o-mod button:hover,.o-kar:not(.sel):hover{border-color:var(--send)!important}
+.o-menu>div button:hover,.o-k:hover,.o-uz:hover{background:var(--idle-soft)!important}
+.o-seg{padding:3px;gap:2px}.o-seg button{border-radius:8px}
+.o-seg button[aria-pressed=true],.o-k[aria-pressed=true],.o-mod button[aria-pressed=true]{background:var(--send-soft)!important;color:var(--send)!important;border-color:transparent!important}
+.o-btn.main{background:var(--gecis)!important;border:1px solid transparent!important;color:#fff!important;padding:8px 18px}
+.o-kar{box-shadow:none}.o-liste{gap:8px}
+.o-b.in{background:var(--bg)}
+.o-yaz{padding:12px 14px}.o-ta{max-height:34vh}#fmMetin{max-height:none;flex:1}
+.o-alt{flex-wrap:nowrap;align-items:flex-start}.o-sec2{flex:1;align-items:center}#hazirSec{width:190px}#ekL{display:flex;gap:6px;flex-wrap:wrap}#ekL:not(:empty){flex-basis:100%}
+@media (min-width:1180px){.o-bas .o-menu{display:none}} /* the same actions are in the customer column there */
+/* card: subject on top, then the firm, the last line, and who acts next */
+.o-kar{position:relative}.o-kar .o-nokta{position:absolute;left:38px;top:8px;border:2px solid var(--surface);box-sizing:content-box}
+.o-ust2{font-size:12px;font-weight:700;color:var(--send);min-width:0}.o-gits{display:flex;flex:none}.o-alts{margin-top:8px;flex-wrap:wrap}.o-ekt{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.o-ekt .o-ch,.o-ekt .o-et{margin:0}
+.o-seg button{justify-content:space-between;line-height:1.2}.o-seg em{margin-top:2px}
+.o-uz .o-pill{white-space:normal}
+#fmAlan{grid-template-columns:repeat(2,minmax(0,1fr))}#fmAlan:empty{display:none}
+.o-bic{display:flex;gap:6px;flex-wrap:wrap}
+#fmOn{background:#fff!important}
+@media (max-width:760px){.o-alt{flex-wrap:wrap}.o-sec2{flex:1 1 100%}#hazirSec{flex:1 1 100%}.o-alt>.o-btn.main{flex:1}#fmAlan{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=22" defer></script>
+<script src="moduller.js?v=26" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -965,10 +993,16 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
   </div>
   <div class="o-df"><button class="o-btn" data-a="anOkut">İrem ile Okut</button><button class="o-btn main" data-a="anYusuf">Yusuf'a Görev Hazırla</button></div>
 </dialog>
+<dialog class="o-dlg" id="fmDlg">
+  <div class="o-dh"><h2>Mail Formu</h2><button class="o-btn" data-fm="kapat">Kapat</button></div>
+  <div class="o-db"><div class="o-fm"><div class="sol"><select class="o-sel" id="fmSec"></select><div class="o-dg" id="fmAlan"></div><div class="o-bic"><button class="o-btn kucuk" data-bic="**"><b>Kalın</b></button><button class="o-btn kucuk" data-bic="==" style="color:#5470FE">Mavi</button><button class="o-btn kucuk" data-bic="## ">Başlık</button><button class="o-btn kucuk" data-bic="- ">Liste</button></div><textarea class="o-ta" id="fmMetin" rows="14" aria-label="Mail Metni"></textarea></div>
+  <div class="sag"><div class="o-z">Karşı Tarafın Göreceği Mail</div><div id="fmOn"></div></div></div></div>
+  <div class="o-df"><button class="o-btn main" data-fm="yerlestir">Cevaba Yerleştir</button></div>
+</dialog>
 <dialog class="o-dlg" id="gDlg">
   <div class="o-dh"><h2>Teknik Ekibe Görev</h2><button class="o-btn" data-a="gKapat">Kapat</button></div>
   <div class="o-db"><label>Konu<input class="o-in" id="gKonu" maxlength="190"></label><label>Görev Metni<textarea class="o-ta" id="gMetin" style="min-height:220px"></textarea></label>
-  <div class="o-not">Görev destek@ adresine e-posta olarak gider ve yazışma "Teknikte" olarak işaretlenir.</div></div>
+  <div class="o-not">Görev destek@ adresine e-posta olarak gider ve yazışma "Teknik Ekip Bakıyor" olarak işaretlenir.</div></div>
   <div class="o-df"><button class="o-btn main" data-a="gGonder">Görevi Gönder</button></div>
 </dialog>
 <div id="toast"></div>
@@ -1024,28 +1058,120 @@ const SIMGE={
  LinkedIn:IK('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 11v5M8 8h.01M12 16v-3a2 2 0 0 1 4 0v3M12 11v5"/>')};
 const KUTU_AD={info:'Genel',muhasebe:'Muhasebe',destek:'Teknik',vpn:'VPN',entegrasyon:'Entegrasyon'};
 const ROLLER={yonetici:['Yönetici (Siz)',null],muhasebe:['Muhasebe',['muhasebe']],teknik:['Teknik',['destek']],vpn:['VPN',['vpn']]};
-const HAZIR={
- Anons:{
-  'Bilgileri İste':'Merhaba,\n\nAnonsunuzu hazırlayabilmemiz için şu bilgileri yazar mısınız?\n\n1. Anonsta okunacak firma adı\n2. Çalışma saatleriniz (hafta içi, Cumartesi, Pazar)\n3. Öğle arası başlangıç ve bitiş saati\n4. Hangi tuşa basılınca hangi bölüm ve hangi dahililer çalacak\n5. Kimse açmazsa arama nereye yönlendirilsin\n\nBilgiler gelince anonsunuzu seslendirip santralinize yükleyeceğiz.\n\nİyi çalışmalar dileriz.\nDijital Santral Destek',
-  'Anons Değişikliği: Tam Metni İste':'Merhaba,\n\nAnonsunuzu yeniden seslendireceğimiz için okunmasını istediğiniz metnin tamamını bize yazmanızı rica ederiz.\n\nMetni gönderirken şunları da belirtirseniz tek seferde tamamlarız:\n\n1. Hangi anons değişecek (mesai içi karşılama, mesai dışı, öğle arası)?\n2. Anonsta çalışma saatleri okunacaksa hafta içi ve Cumartesi saatleriniz\n3. Mesai dışında arayanlar anons mu duysun, yoksa bir cep telefonuna mı yönlensin?\n\nDeğişiklik yapıldığında size bilgi vereceğiz.\n\nİyi çalışmalar dileriz.\nDijital Santral Destek',
-  'Anons Hazırlanıyor':'Merhaba,\n\nBilgileriniz için teşekkür ederiz. Anonsunuzu hazırlıyoruz; santralinize yüklendiğinde size haber vereceğiz.\n\nİyi çalışmalar dileriz.\nDijital Santral Destek',
-  'Anons Yüklendi':'Merhaba,\n\nYeni anonsunuz santralinize yüklendi. Hattınızı arayıp her tuşu denemenizi rica ederiz. Düzeltilmesini istediğiniz bir yer olursa bu maile cevap yazmanız yeterli.\n\nİyi çalışmalar dileriz.\nDijital Santral Destek'},
+// The one place the company mail design lives: used by the server when sending and by the screen for the preview
+// (build_ekran.py injects this file into the page, without the "export" words).
+// Text marks: **bold**, ==blue bold==, "## Title", "- item", "1. item", "Label :: value" rows, "= Label :: value" total row.
+const KART_ESC = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const KART_INLINE = (t) => KART_ESC(t)
+  .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+  .replace(/==(.+?)==/g, '<b style="color:#5470FE">$1</b>');
+const KART_AD = "Dijital Santral Operasyon Ekibi";
+// The typed sign-off is replaced by the signature image, so a mail never carries two signatures.
+const KART_ADSATIR = /^\s*(Dijital Santral( (Destek|Muhasebe|Operasyon Ekibi))?|Ertaç Kaçar|Dijital Santral Ticaret Ltd\. Şti\.)\s*$/;
+
+function kartHtml(metin, imzaSrc) {
+  const lines = metin.replace(/\r/g, "").trimEnd().split("\n");
+  while (lines.length && (KART_ADSATIR.test(lines[lines.length - 1]) || !lines[lines.length - 1].trim())) lines.pop();
+  const kind = (l) => !l.trim() ? "" : /^## /.test(l) ? "h" : /^- /.test(l) ? "ul" : /^\d+\. /.test(l) ? "ol" : / :: /.test(l) ? "tb" : "p";
+  let out = "";
+  for (let i = 0; i < lines.length;) {
+    const k = kind(lines[i]);
+    if (!k) { i++; continue; }
+    if (k === "h") { out += `<p style="margin:18px 0 6px;font-size:15px;color:#183880"><b>${KART_INLINE(lines[i].slice(3))}</b></p>`; i++; continue; }
+    const block = [];
+    while (i < lines.length && kind(lines[i]) === k) block.push(lines[i++]);
+    if (k === "p") out += `<p style="margin:0 0 12px">${block.map(KART_INLINE).join("<br>")}</p>`;
+    else if (k === "tb") out += `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;margin:4px 0 14px;font-size:14px">${block.map((l) => {
+      const total = /^= /.test(l), [a, ...b] = l.replace(/^= /, "").split(" :: ");
+      const c = total ? "background:#101A33;color:#ffffff;font-weight:bold" : "background:#ffffff;border-bottom:1px solid #EEE9DD";
+      return `<tr><td style="padding:8px 12px;${c}">${KART_INLINE(a)}</td><td align="right" style="padding:8px 12px;${c}">${KART_INLINE(b.join(" :: "))}</td></tr>`;
+    }).join("")}</table>`;
+    else out += `<${k} style="margin:0 0 12px;padding-left:22px">${block.map((l) => `<li style="margin:2px 0">${KART_INLINE(l.replace(/^(- |\d+\. )/, ""))}</li>`).join("")}</${k}>`;
+  }
+  const alt = imzaSrc
+    ? `<img src="${imzaSrc}" width="480" height="240" alt="${KART_AD}" style="display:block;border:0;margin-top:14px;max-width:100%;height:auto">`
+    : `<p style="margin:14px 0 0"><b>${KART_AD}</b><br>info@dijitalsantral.com · www.dijitalsantral.com · +90 216 213 00 05</p>`;
+  return `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;max-width:680px"><tr><td bgcolor="#FFFDF8" style="background:#FFFDF8;border:1px solid #EEE9DD;border-radius:14px;padding:26px 30px;font-family:'Google Sans',Roboto,Arial,sans-serif;font-size:14px;line-height:1.6;color:#101A33">${out}${alt}</td></tr></table>`;
+}
+
+// Plain-text version for mail programs that show no design.
+function kartMetin(metin) {
+  const lines = metin.replace(/\r/g, "").trimEnd().split("\n");
+  while (lines.length && (KART_ADSATIR.test(lines[lines.length - 1]) || !lines[lines.length - 1].trim())) lines.pop();
+  return lines.map((l) => l.replace(/^## /, "").replace(/^= /, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/==(.+?)==/g, "$1").replace(/ :: /g, ": ")).join("\n") +
+    `\n\n${KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
+}
+
+// Mail forms of the inbox. {Alan} = asked on screen; {Hitap} may stay empty ("Merhaba,"). Text marks: see kart.js.
+const SON='\n\nİyi çalışmalar dileriz.\nDijital Santral Operasyon Ekibi';
+const FORMLAR={
+ 'Teklif ve Onay':{
+  'Teklif Gönderimi':'{Hitap} merhaba,\n\nGörüşmemiz için teşekkür ederiz. Konuştuğumuz çözümü ve fiyatları **ekteki teklif dosyasında** sunuyoruz.\n\n## Teklif Özeti\nTek Seferlik Ücretler :: {Tek Seferlik Tutar} TL\nAylık Hizmet Bedeli :: {Aylık Tutar} TL\n= Genel Toplam :: {Genel Toplam} TL\n\nTeklifi uygun bulursanız ==onayınızı bu e-postaya yanıt olarak== iletmeniz yeterlidir. Onayınızın ardından gereken belgeleri ve kurulum adımlarını paylaşacağız.'+SON,
+  'Onay İsteği':'{Hitap} merhaba,\n\n**{Teklif Konusu}** için hazırladığımız teklif ektedir. İnceleyip ==onayınızı bu e-postaya yanıt olarak== iletmenizi rica ederiz.\n\nDeğiştirilmesini istediğiniz bir yer varsa yazmanız yeterlidir.'+SON,
+  'Teklif Hatırlatma':'{Hitap} merhaba,\n\n{Teklif Tarihi} tarihinde ilettiğimiz teklifle ilgili düşüncenizi öğrenmek isteriz. Sormak istediğiniz bir konu varsa yardımcı olmaktan memnuniyet duyarız.\n\nUygun bulursanız ==bu e-postaya onay yazmanız== yeterlidir.'+SON,
+  'Teklif İçin Bilgi':'{Hitap} merhaba,\n\nİlginiz için teşekkür ederiz. Size doğru teklifi hazırlayabilmemiz için şunları yazar mısınız?\n\n1. Firma adınız ve bulunduğunuz il\n2. Kaç kişi telefon kullanacak (dahili sayısı)\n3. Mevcut numaralarınız taşınacak mı, hangi operatördesiniz\n4. Masa telefonu mu, bilgisayar ve cepten kullanım mı istiyorsunuz'+SON},
+ 'Evrak ve Kurulum':{
+  'Belge ve Kargo Bilgisi İste':'{Hitap} merhaba,\n\nOnayınız için teşekkür ederiz. İşlemlere başlayabilmemiz için aşağıdaki bilgi ve belgeleri **bu e-postaya yanıt olarak** göndermenizi rica ederiz.\n\n## 1. Taşınacak Numara\n- Alan koduyla birlikte, birden fazla numara varsa hepsi\n\n## 2. Belgeler\n- **Şirket ise:** vergi levhası, imza sirküleri ve yetkilinin kimlik fotokopisi\n- **Şahıs ise:** kimlik fotokopisi ve e-Devlet\'ten alınmış ikametgâh belgesi\n\n## 3. Cihaz Teslimatı\n- Teslim alacak kişinin adı soyadı ve telefon numarası\n- Teslimat adresi\n\nBilgiler ulaştığında taşıma başvurusunu ve kurulumu başlatacağız.'+SON,
+  'Eksik Evrak':'{Hitap} merhaba,\n\nGönderdiğiniz belgeler için teşekkür ederiz. İşlemin tamamlanabilmesi için şu belge eksik görünüyor:\n\n- **{Eksik Belge}**\n\n==Bu e-postaya yanıt olarak== göndermeniz yeterlidir.'+SON,
+  'Evraklar Alındı':'{Hitap} merhaba,\n\nEvraklarınızı aldık, teşekkür ederiz. Başvurunuzu operatöre iletiyoruz. Sonraki adımda yetkili kişinin **e-Devlet üzerinden onay** vermesi gerekecek; onay ekranı açıldığında size haber vereceğiz.'+SON,
+  'Cihaz Kargoda ve Kurulum':'{Hitap} merhaba,\n\nCihazınız kargoya verildi.\n\nKargo Firması :: {Kargo Firması}\nTakip Numarası :: {Takip Numarası}\n\nCihaz elinize ulaştığında kurulum için ==0850 515 0404== numaralı WhatsApp teknik destek hattımıza firma adınızla yazmanız yeterlidir.'+SON,
+  'Panel Bilgisi':'{Hitap} merhaba,\n\nNumaranız taşındı ve santraliniz aktif olarak çalışıyor.\n\nPanel ve şifre bilgilerinizi, kuyruk değişikliklerini, cep telefonu eklemelerini ve diğer teknik sorularınızı ==0850 515 0404== numaralı WhatsApp hattımızdan iletebilirsiniz.'+SON},
+ 'Anons ve Taşıma':{
+  'Anons Bilgilerini İste':'{Hitap} merhaba,\n\nAnonsunuzu hazırlayabilmemiz için şu bilgileri yazar mısınız?\n\n1. Anonsta okunacak firma adı\n2. Çalışma saatleriniz (hafta içi, Cumartesi, Pazar)\n3. Öğle arası başlangıç ve bitiş saati\n4. Hangi tuşa basılınca hangi bölüm ve hangi dahililer çalacak\n5. Kimse açmazsa arama nereye yönlendirilsin\n\nBilgiler gelince anonsunuzu seslendirip santralinize yükleyeceğiz.'+SON,
+  'Anons Değişikliği: Tam Metni İste':'{Hitap} merhaba,\n\nAnonsunuzu yeniden seslendireceğimiz için okunmasını istediğiniz **metnin tamamını** yazmanızı rica ederiz.\n\nŞunları da belirtirseniz tek seferde tamamlarız:\n\n1. Hangi anons değişecek (mesai içi karşılama, mesai dışı, öğle arası)?\n2. Anonsta çalışma saatleri okunacaksa hafta içi ve Cumartesi saatleriniz\n3. Mesai dışında arayanlar anons mu duysun, yoksa bir cep telefonuna mı yönlensin?'+SON,
+  'Anonslarınız Hazır':'{Hitap} merhaba,\n\nAnonslarınız hazırlandı, ses dosyaları **ektedir**. Dinleyip uygun olup olmadığını bu e-postaya yanıt olarak yazmanızı rica ederiz.'+SON,
+  'Anons Yüklendi':'{Hitap} merhaba,\n\nYeni anonsunuz santralinize yüklendi. Hattınızı arayıp her tuşu denemenizi rica ederiz. Düzeltilmesini istediğiniz bir yer olursa bu e-postaya yanıt yazmanız yeterlidir.'+SON,
+  'e-Devlet Onayı Bekleniyor':'{Hitap} merhaba,\n\n**{Numara}** numaralı hattınızın taşıma başvurusu için ==e-Devlet onayınız== bekleniyor. Yetkili kişinin e-Devlet\'e girip taşıma talebini onaylaması gerekiyor. Onay verilmeden taşıma tamamlanamıyor.\n\nDestek isterseniz bu e-postaya yazabilirsiniz.'+SON,
+  'e-Devlet Onayı Alındı':'{Hitap} merhaba,\n\ne-Devlet onayınız için teşekkür ederiz. Taşıma tarihi netleştiğinde size ayrıca bilgi vereceğiz.'+SON,
+  'Yeni Numara İçin Adres Belgesi':'{Hitap} merhaba,\n\n{Şehir} için yeni hat talebinizi aldık, teşekkür ederiz.\n\n**{Alan Kodu} alan kodlu** coğrafi bir numara tanımlayabilmemiz için firmanızın **{Şehir} ilinde kayıtlı bir adresinin** bulunması gerekmektedir. Şubenizin açılışını gösteren ==Ticaret Sicil Gazetesi\'ni== bu e-postaya yanıt olarak göndermenizi rica ederiz.\n\n## Süreç\n1. Ticaret Sicil Gazetesi\'nin bize iletilmesi\n2. Numara tanımlama işleminin başlatılması\n3. Uygun numara seçeneklerinin sunulması ve seçiminiz\n4. Yeni hattın mevcut santralinize bağlanması'+SON},
+ 'Fatura ve Tahsilat':{
+  'Fatura Bilgisi Güncellendi':'{Hitap} merhaba,\n\nFatura bilgileriniz aşağıdaki şekilde güncellendi:\n\nUnvan :: {Unvan}\nVergi Dairesi :: {Vergi Dairesi}\nVergi Numarası :: {Vergi Numarası}\n\nBir hata görürseniz bu e-postaya yazmanız yeterlidir.'+SON,
+  'Ödeme Hatırlatma':'{Hitap} merhaba,\n\nHesabınızda ödenmemiş bir bakiye görünüyor:\n\n= Toplam Bakiye :: {Bakiye} TL\n\nÖdemenizi yaptıysanız bu mesajı dikkate almayınız. Sorularınız için bu e-postaya yazabilirsiniz.'+SON,
+  'Yıllık Peşin Teklifi':'{Hitap} merhaba,\n\nHizmetinizi yıllık peşin ödemeye geçirmeniz durumunda **12 ay hizmeti 11 ay bedeliyle** sunuyoruz.\n\nAylık Bedel :: {Aylık Bedel} TL\nÜcretsiz Ay :: **1 ay**\n= Yıllık Peşin Toplam :: {Yıllık Toplam} TL\n\nUygun bulursanız ==bu e-postaya onay yazmanız== yeterlidir.'+SON,
+  'Muhasebeye İletildi':'{Hitap} merhaba,\n\nTalebinizi muhasebe birimimize ilettik. En kısa sürede size dönüş yapılacak.'+SON,
+  'Ödeme Alındı':'{Hitap} merhaba,\n\nÖdemeniz hesabımıza ulaştı, teşekkür ederiz.'+SON},
  'Arıza':{
-  'Arızayı Aldık':'Merhaba,\n\nBildiriminizi aldık, teknik ekibimiz inceliyor. Daha hızlı çözebilmemiz için şunları yazar mısınız?\n\n1. Sorun tüm telefonlarda mı, yalnız bazı dahililerde mi?\n2. Ne zamandan beri yaşanıyor?\n3. Arayan mı duymuyor, siz mi duymuyorsunuz, yoksa hat hiç mi çalmıyor?\n\nİyi çalışmalar dileriz.\nDijital Santral Destek',
-  'Arıza Giderildi':'Merhaba,\n\nBildirdiğiniz sorun giderildi. Kontrollerinizi sağlayıp bize bilgi verirseniz kaydı kapatacağız. Sorun sürüyorsa bu maile cevap yazmanız yeterli.\n\nİyi çalışmalar dileriz.\nDijital Santral Destek'},
- 'Numara Taşıma':{
-  'Evrakları İste':'Merhaba,\n\nNumara taşıma başvurunuz için şu evrakları göndermenizi rica ederiz:\n\n1. Güncel vergi levhası\n2. İmza sirküsü\n3. Yetkilinin kimlik fotokopisi\n4. Taşınacak numaraların listesi (internetin bağlı olduğu hat varsa ayrıca belirtin)\n\nEvraklar ulaşınca başvuruyu başlatacağız.\n\nİyi çalışmalar dileriz.\nDijital Santral',
-  'Evraklar Alındı':'Merhaba,\n\nEvraklarınızı aldık, teşekkür ederiz. Başvurunuzu operatöre iletiyoruz. Sonraki adımda yetkili kişinin e-Devlet üzerinden onay vermesi gerekecek; onay ekranı açıldığında size haber vereceğiz.\n\nİyi çalışmalar dileriz.\nDijital Santral',
-  'e-Devlet Onayı':'Merhaba,\n\nNumara taşıma başvurunuz için e-Devlet onayınız bekleniyor. Yetkili kişinin e-Devlet\'e girip taşıma talebini onaylaması gerekiyor. Onay verilmeden taşıma tamamlanamıyor.\n\nİyi çalışmalar dileriz.\nDijital Santral'},
- Fatura:{
-  'Muhasebeye İletildi':'Merhaba,\n\nTalebinizi muhasebe birimimize ilettik. En kısa sürede size dönüş yapılacak.\n\nİyi çalışmalar dileriz.\nDijital Santral Muhasebe',
-  'Ödeme Alındı':'Merhaba,\n\nÖdemeniz hesabımıza ulaştı, teşekkür ederiz.\n\nİyi çalışmalar dileriz.\nDijital Santral Muhasebe'},
- Teklif:{
-  'Teklif İçin Bilgi':'Merhaba,\n\nİlginiz için teşekkür ederiz. Size doğru teklifi hazırlayabilmemiz için şunları yazar mısınız?\n\n1. Firma adınız ve bulunduğunuz il\n2. Kaç kişi telefon kullanacak (dahili sayısı)\n3. Mevcut numaralarınız taşınacak mı, hangi operatördesiniz\n4. Masa telefonu mu, bilgisayar ve cepten kullanım mı istiyorsunuz\n\nİyi çalışmalar dileriz.\nDijital Santral'},
- Genel:{
-  'Aldık, Dönüş Yapacağız':'Merhaba,\n\nMesajınızı aldık. İnceleyip en kısa sürede size dönüş yapacağız.\n\nİyi çalışmalar dileriz.\nDijital Santral',
-  'Teşekkür':'Merhaba,\n\nBilgi için teşekkür ederiz.\n\nİyi çalışmalar dileriz.\nDijital Santral'}};
-const hazirlar=s=>Object.assign({},HAZIR[turu(s)]||{},HAZIR.Genel);
+  'Arızayı Aldık':'{Hitap} merhaba,\n\nBildiriminizi aldık, teknik ekibimiz inceliyor. Daha hızlı çözebilmemiz için şunları yazar mısınız?\n\n1. Sorun tüm telefonlarda mı, yalnız bazı dahililerde mi?\n2. Ne zamandan beri yaşanıyor?\n3. Arayan mı duymuyor, siz mi duymuyorsunuz, yoksa hat hiç mi çalmıyor?'+SON,
+  'Arıza Giderildi':'{Hitap} merhaba,\n\nBildirdiğiniz sorun giderildi. Kontrollerinizi sağlayıp bize bilgi verirseniz kaydı kapatacağız. Sorun sürüyorsa bu e-postaya yanıt yazmanız yeterlidir.'+SON},
+ 'Genel':{
+  'Aldık, Dönüş Yapacağız':'{Hitap} merhaba,\n\nMesajınızı aldık. İnceleyip en kısa sürede size dönüş yapacağız.'+SON,
+  'Teşekkür':'{Hitap} merhaba,\n\nBilgi için teşekkür ederiz.'+SON}};
+const FORM_GRUP={Anons:'Anons ve Taşıma','Numara Taşıma':'Anons ve Taşıma',Fatura:'Fatura ve Tahsilat',Teklif:'Teklif ve Onay','Arıza':'Arıza'};
+const formMetni=ad=>{ for(const g of Object.values(FORMLAR)) if(g[ad]) return g[ad]; return ''; };
+// the group of this conversation's request type comes first
+const formSecenek=t=>{ const ilk=FORM_GRUP[t], adl=Object.keys(FORMLAR).sort((a,b)=>(b===ilk)-(a===ilk)); return adl.map(g=>`<optgroup label="${g}">${Object.keys(FORMLAR[g]).map(x=>`<option>${x}</option>`).join('')}</optgroup>`).join(''); };
+const ALAN=/\{([^{}\n]{2,40})\}/g;
+const alanlar=t=>[...new Set([...t.matchAll(ALAN)].map(m=>m[1]))];
+const hitapsiz=t=>t.replace(/\{Hitap\} merhaba/g,'Merhaba');
+let fmTpl='', yEk={id:'',d:[]};
+const fmDeger=()=>Object.fromEntries([...document.querySelectorAll('#fmAlan input')].map(i=>[i.dataset.alan,i.value.trim()]));
+function fmOnizle(){ const d=$('fmOn'); (d.shadowRoot||d.attachShadow({mode:'open'})).innerHTML=kartHtml(hitapsiz($('fmMetin').value)||' ','imza/operasyon.png'); } // shadow root: the panel's own styles (night mode etc.) must not touch the mail
+function fmDoldur(){ const v=fmDeger(); $('fmMetin').value=fmTpl.replace(ALAN,(h,a)=>v[a]||h); fmOnizle(); }
+function fmAlanCiz(){ const oto={}; $('fmAlan').innerHTML=alanlar(fmTpl).map(a=>`<label>${$e(a)}${a==='Hitap'?' (örn. Ayşe Hanım)':''}<input class="o-in" data-alan="${$e(a)}" value="${$e(oto[a]||'')}"></label>`).join(''); }
+function fmAc(ad){ $('fmSec').innerHTML='<option value="">Form Seç…</option>'+formSecenek(turu(S[sec])); $('fmSec').value=ad||''; fmTpl=ad?formMetni(ad):$('yanit').value; fmAlanCiz(); fmDoldur(); $('fmDlg').showModal(); }
+function ekCiz(){ const l=$('ekL'); if(l) l.innerHTML=yEk.id===S[sec].id?yEk.d.map((x,i)=>`<button class="o-btn kucuk" data-eksil="${i}" title="Kaldır">📎 ${$e(x.ad)} ✕</button>`).join(''):''; }
+const EK_TUR=/\.(pdf|png|jpe?g|wav|mp3|docx|xlsx)$/i;
+async function ekEkle(dosyalar){ const id=S[sec].id; if(yEk.id!==id) yEk={id,d:[]};
+  for(const f of dosyalar){ if(!EK_TUR.test(f.name)){ bildir('Bu dosya türü eklenemiyor: '+f.name); continue; }
+    if(yEk.d.length>=5||yEk.d.reduce((a,x)=>a+x.boy,0)+f.size>8e6){ bildir('En fazla 5 dosya, toplam 8 MB eklenebilir.'); break; }
+    const veri=await new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result).split(',')[1]||''); r.onerror=no; r.readAsDataURL(f); });
+    if(yEk.id===id) yEk.d.push({ad:f.name,boy:f.size,veri}); }
+  ekCiz(); }
+document.addEventListener('input',ev=>{ if(ev.target.closest('#fmAlan')) fmDoldur(); else if(ev.target.id==='fmMetin'){ fmTpl=ev.target.value; fmOnizle(); } });
+document.addEventListener('change',ev=>{ if(ev.target.id==='fmSec'&&ev.target.value){ fmTpl=formMetni(ev.target.value); fmAlanCiz(); fmDoldur(); } else if(ev.target.id==='fmMetin') fmAlanCiz(); else if(ev.target.id==='ekSec'){ ekEkle([...ev.target.files]); ev.target.value=''; } });
+// Kalın / Mavi wrap the selected words, Başlık / Liste mark the selected lines
+function bicimle(m){ const e=$('fmMetin'), v=e.value; let a=e.selectionStart, b=e.selectionEnd, y;
+  if(m.length===2&&m!=='- '){ if(a===b) return bildir('Önce metinden bir yer seçin.'); y=m+v.slice(a,b).trim()+m; }
+  else { a=v.lastIndexOf('\n',a-1)+1; const n=v.indexOf('\n',b); b=n<0?v.length:n; y=v.slice(a,b).split('\n').map(l=>l.trim()?m+l.replace(/^(## |- )/,''):l).join('\n'); }
+  e.setRangeText(y,a,b,'select'); fmTpl=e.value; fmOnizle(); e.focus(); }
+document.addEventListener('click',ev=>{ const b=ev.target.closest('[data-fm],[data-eksil],[data-bic]'); if(!b) return;
+  if(b.dataset.bic) return bicimle(b.dataset.bic);
+  if(b.dataset.eksil!==undefined){ yEk.d.splice(+b.dataset.eksil,1); return ekCiz(); }
+  if(b.dataset.fm==='ac') return fmAc('');
+  if(b.dataset.fm==='kapat') return $('fmDlg').close();
+  const t=hitapsiz($('fmMetin').value), bos=alanlar(t); if(bos.length) return bildir('Önce şu alanları doldurun: '+bos.join(', '));
+  $('yanit').value=t; $('yanit').rows=10; $('fmDlg').close(); $('yanit').focus(); });
+
 const FIRMA={
  'Örnek Otomotiv':{y:'Fuat D.',d:'Satış: Kurulum',n:'11 hat'},
  'Deneme Ekspertiz':{y:'Ayşe K.',d:'Portföy: Aktif',n:'3 hat'},
@@ -1074,8 +1200,9 @@ const S=[
 ];
 let sec=0, kanal='', kutu='', rol='yonetici';
 // ---------- Takip: her yazışma kimde bekliyor, ne kadar zamandır, türü, notu ----------
-const KIMDE={biz:'Bizde',yusuf:'Teknikte',hasan:"VPN'de",muhasebe:'Muhasebede',entegrasyon:'Entegrasyonda',musteri:'Müşteride',tamam:'Tamamlandı'};
-const DURUMLAR=[['bekleyen','Bekleyen'],['musteri','Müşteride'],['tamam','Biten'],['','Hepsi']];
+// who has to act now, in words a newcomer understands (owner, 16 Dec 2026)
+const KIMDE={biz:'Sizden Cevap Bekliyor',yusuf:'Teknik Ekip Bakıyor',hasan:'VPN Ekibi Bakıyor',muhasebe:'Muhasebe Bakıyor',entegrasyon:'Entegrasyon Ekibi Bakıyor',musteri:'Müşteriden Cevap Bekleniyor',tamam:'Tamamlandı'};
+const DURUMLAR=[['bekleyen','Cevap Bekleyen'],['musteri','Müşteriden Beklenen'],['tamam','Biten İşler'],['','Hepsi']];
 let ara='';
 const araUyar=s=>!ara||(ad(s)+' '+(s.kim||'')+' '+(s.kisi||'')+' '+s.msgs.map(m=>m.kn||'').join(' ')).toLocaleLowerCase('tr').includes(ara.toLocaleLowerCase('tr'));
 const TURLER=['Anons','Arıza','Numara Taşıma','Fatura','Teklif','Diğer'];
@@ -1087,6 +1214,9 @@ const mdMi=s=>!!((s.t&&s.t.musteri_degil)||MD.has(s.kisi));
 const turu=s=>(s.t&&s.t.tur)||(TUR_IPUCU.find(([,r])=>s.msgs.some(m=>r.test((m.kn||'')+' '+m.m)))||['','Diğer'])[0]||'Diğer';
 const bekle=s=>{ const d=Date.now()-(s.son||Date.now()), g=Math.floor(d/864e5), h=Math.floor(d/36e5); return g>0?g+' gün':h>0?h+' sa':Math.max(1,Math.floor(d/6e4))+' dk'; };
 const gecikti=s=>bizde(s)&&Date.now()-(s.son||Date.now())>864e5;
+// the subject of a conversation: the label and icon on top of its card
+const KONU_IK={VPN:SIMGE.vpn,'Arıza':SIMGE.destek,Fatura:SIMGE.muhasebe,Anons:IK('<path d="M4 10v4h3l6 4V6l-6 4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'),'Numara Taşıma':IK('<path d="M4 8h14l-3-3M20 16H6l3 3"/>'),Teklif:IK('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/>')};
+const konuEt=s=>{ const t=turu(s), v=s.kt==='vpn'; return {ad:v?(t==='Diğer'?'VPN':'VPN · '+t):t==='Diğer'?'Genel':t, ik:KONU_IK[v?'VPN':t]||SIMGE.info}; };
 const git=s=>{ const f=FIRMA[s.f||BAG[s.kisi]], n=f&&f.tel; return n?`<span class="o-git" title="Ara" data-git="tel:+${n}">${SIMGE.Ses}</span><span class="o-git" title="WhatsApp" data-git="https://wa.me/${n}">${SIMGE.WhatsApp}</span>`:''; };
 const acilMi=s=>!!(s.t&&s.t.acil)&&kimde(s)!=='tamam';
 const ertMi=s=>{ const t=s.t||{}; return !!t.ertele&&new Date(t.ertele).getTime()>Date.now()&&(s.sonGelen||0)<=new Date(t.guncelleme||0).getTime(); }; // a new customer mail wakes it up
@@ -1143,8 +1273,8 @@ function ozetCiz(){
   const kimdeL=Object.entries(KIMDE).filter(([q])=>q!=='tamam').map(([q,l])=>[l,say(s=>kimde(s)===q)]).filter(x=>x[1]);
   const turL=TURLER.map(t=>[t,B.filter(s=>turu(s)===t).length]).filter(x=>x[1]);
   const uzun=[...B].sort((a,b)=>(a.son||0)-(b.son||0)).slice(0,6);
-  $('ozet').innerHTML=`<div class="o-ozg">${kart('Bizde Bekleyen',B.length,'yazışma','ana')}${kart('Acil',say(acilMi),'işaretli',say(acilMi)?'kotu':'')}${kart('Bir Günü Geçen',B.filter(gecikti).length,'cevapsız',B.filter(gecikti).length?'kotu':'')}${kart('Müşteride',say(s=>kimde(s)==='musteri'),'cevap bekleniyor')}${kart('Ertelenen',say(ertMi),'yazışma')}${kart('Ortalama İlk Cevap',ort===null?'—':ort<1?Math.round(ort*60)+' dk':ort.toFixed(1).replace('.',',')+' sa','son 60 gün')}</div>
-   <div class="o-oz2">${grup('Kimde Bekliyor',kimdeL)}${grup('Bizde Bekleyenler, Türüne Göre',turL)}
+  $('ozet').innerHTML=`<div class="o-ozg">${kart('Cevap Bekleyen',B.length,'yazışma','ana')}${kart('Acil',say(acilMi),'işaretli',say(acilMi)?'kotu':'')}${kart('Bir Günü Geçen',B.filter(gecikti).length,'cevapsız',B.filter(gecikti).length?'kotu':'')}${kart('Müşteriden Beklenen',say(s=>kimde(s)==='musteri'),'cevap bekleniyor')}${kart('Ertelenen',say(ertMi),'yazışma')}${kart('Ortalama İlk Cevap',ort===null?'—':ort<1?Math.round(ort*60)+' dk':ort.toFixed(1).replace('.',',')+' sa','son 60 gün')}</div>
+   <div class="o-oz2">${grup('Şu An Kimde',kimdeL)}${grup('Cevap Bekleyenler, Türüne Göre',turL)}
    <div class="o-box2"><h3>En Uzun Bekleyenler</h3>${uzun.length?uzun.map(s=>`<button class="o-uz" data-oz="${S.indexOf(s)}"><span>${$e(ad(s))}<small>${$e(((s.msgs.find(m=>m.kn)||{kn:''}).kn||'').slice(0,60))}</small></span><b class="${gecikti(s)?'o-gec':''}">${bekle(s)}</b></button>`).join(''):'<div class="o-z">Bekleyen yazışma yok.</div>'}</div></div>`;
 }
 function hazirlaDemo(){ S.forEach((s,i)=>{ s.id='d'+i; s.kisi=s.kim||s.f; s.son=Date.now()-i*9*36e5; const l=s.msgs.filter(m=>(m.k==='in'||m.k==='out')).pop(); s.sonYon=l?l.k:'in'; s.sonGelen=s.son; }); Object.keys(FIRMA).forEach(n=>FADN[n]=n); }
@@ -1173,8 +1303,8 @@ function ciz0(){
   const sira=S.map((x,i)=>i).filter(i=>gor(S[i])).sort((a,b)=>acilMi(S[b])-acilMi(S[a]));
   const gruplar=new Map(); for(const i of sira){ const g=gkey(S[i]); if(!gruplar.has(g)) gruplar.set(g,{i,n:0}); const gr=gruplar.get(g); gr.n++; if(!bizde(S[gr.i])&&bizde(S[i])) gr.i=i; } // the card shows the conversation that waits on us
   const secG=S[sec]?gkey(S[sec]):'';
-  const kartlar=[...gruplar.values()].map(({i,n})=>{ const s=S[i], k=kimde(s), son=s.msgs.filter(m=>(m.k==='in'||m.k==='out')).pop()||{m:''};
-    return `<button class="o-kar ${gkey(s)===secG?'sel':''}" data-i="${i}"><div class="o-av">${$e(ad(s)[0])}</div><div class="g"><div class="o-satir"><span class="o-ad">${$e(ad(s))}</span><span class="o-z" style="display:flex;align-items:center">${s.z}${git(s)}</span></div><div class="o-son">${$e((son.kn?son.kn+': ':'')+temiz(son.m).slice(0,200))}</div><div class="o-satir" style="margin-top:6px"><span>${acilMi(s)?'<span class="o-pill o-acil">Acil</span> ':''}${etPill(s)}<span class="o-pill o-d-${k}">${KIMDE[k]}</span> <span class="o-ch">${turu(s)}</span>${n>1?`<span class="o-ch o-cok">${n} konu</span>`:''}${ertMi(s)?`<span class="o-ch">⏰ ${gunAd(s.t.ertele)}</span>`:''}<span class="o-ch">${s.c}</span></span><span class="o-z ${gecikti(s)?'o-gec':''}" style="display:flex;gap:6px;align-items:center">${k==='tamam'?'':bekle(s)}${s.ok?'<span class="o-nokta"></span>':''}</span></div></div></button>`; }).join('');
+  const kartlar=[...gruplar.values()].map(({i,n})=>{ const s=S[i], k=kimde(s), son=s.msgs.filter(m=>(m.k==='in'||m.k==='out')).pop()||{m:''}, ko=konuEt(s);
+    return `<button class="o-kar ${gkey(s)===secG?'sel':''}" data-i="${i}"><div class="o-av" title="${ko.ad}">${ko.ik}</div><div class="g"><div class="o-satir"><span class="o-ust2">${ko.ad}${acilMi(s)?' <span class="o-pill o-acil">Acil</span>':''}</span><span class="o-z">${s.z}</span></div><div class="o-satir"><span class="o-ad">${$e(ad(s))}</span><span class="o-gits">${git(s)}</span></div><div class="o-son">${$e((son.kn?son.kn+': ':'')+temiz(son.m).slice(0,200))}</div><div class="o-satir o-alts"><span class="o-pill o-d-${k}">${KIMDE[k]}</span>${k==='tamam'||!bekle(s)?'':`<span class="o-z ${gecikti(s)?'o-gec':''}" title="Bekleme Süresi">⏱ ${bekle(s)}</span>`}</div>${etPill(s)||n>1||ertMi(s)||s.c!=='E-Posta'?`<div class="o-ekt">${etPill(s)}${s.c!=='E-Posta'?`<span class="o-ch">${s.c}</span>`:''}${n>1?`<span class="o-ch o-cok">${n} konu</span>`:''}${ertMi(s)?`<span class="o-ch">⏰ ${gunAd(s.t.ertele)}</span>`:''}</div>`:''}</div>${s.ok?'<span class="o-nokta" title="Okunmadı"></span>':''}</button>`; }).join('');
   $('liste').innerHTML=chips+(kartlar||'<div class="o-bos">Burada yazışma yok.</div>');
   const s=S[sec];
   if(!s){ $('sohbet').innerHTML='<div class="o-bos">Soldan bir yazışma seçin.</div>'; $('crm').innerHTML=''; return; }
@@ -1190,12 +1320,12 @@ function ciz0(){
   const gm=CANLI&&s.c==='E-Posta'&&/^[0-9a-f]+$/.test(s.id)?`<a target="_blank" rel="noopener" href="https://mail.google.com/mail/?authuser=info@dijitalsantral.com#all/${s.id}">Gmail'de Aç</a>`:'';
   const mdS=mdMi(s), mailS=grup.reduce((a,x)=>a+x.msgs.filter(m=>m.k==='in'||m.k==='out').length,0), ilk=grup[0];
   $('sohbet').innerHTML=`<div class="o-bas"><div class="bl"><button class="o-btn o-geri" data-a="geri">‹ Geri</button><div class="bt"><h2>${$e(ad(s))}</h2><div class="o-z">${grup.length>1?grup.length+' ayrı konu · ':konu0?$e(konu0)+' · ':''}${s.c}${mdS?' · Müşteri Değil':''}</div></div></div>
-    <div class="br"><select class="o-sel" id="tkDurum" title="Kimde Bekliyor">${Object.entries(KIMDE).map(([a,b])=>`<option value="${a}" ${a===k?'selected':''}>${b}</option>`).join('')}</select><select class="o-sel" id="tkTur" title="Talep Türü">${TURLER.map(x=>`<option ${x===turu(s)?'selected':''}>${x}</option>`).join('')}</select>${k==='tamam'?'':'<button class="o-btn main" data-a="tamam">Tamamlandı</button>'}<button class="o-btn o-crmb" data-a="crm">Müşteri Kartı</button>
+    <div class="br"><select class="o-sel" id="tkDurum" title="Şu An Kimde">${Object.entries(KIMDE).map(([a,b])=>`<option value="${a}" ${a===k?'selected':''}>${b}</option>`).join('')}</select><select class="o-sel" id="tkTur" title="Talep Türü">${TURLER.map(x=>`<option ${x===turu(s)?'selected':''}>${x}</option>`).join('')}</select>${k==='tamam'?'':'<button class="o-btn main" data-a="tamam">Tamamlandı</button>'}<button class="o-btn o-crmb" data-a="crm">Müşteri Kartı</button>
     <div class="o-menu" id="gmenu"><button class="o-btn" data-a="gmenu">Diğer ▾</button><div><button data-a="yusuf">Teknik Ekibe Görev</button><button data-a="anons">Anons Oluştur</button><button data-a="acil">${s.t&&s.t.acil?'Acil İşaretini Kaldır':'Acil Olarak İşaretle'}</button>${ertMi(s)?'<button data-ert="0">Ertelemeyi Kaldır</button>':'<button data-ert="1">Yarına Ertele</button><button data-ert="3">3 Gün Ertele</button><button data-ert="7">1 Hafta Ertele</button>'}<button data-a="md">${mdS?'Müşteri Olarak Geri Al':'Müşteri Değil'}</button>${gm}</div></div></div></div>
     <div class="o-msgs" id="msgs">${msgs}</div>
     <div class="o-yaz ${yazMod==='not'?'notm':''}"><div class="o-mod"><button data-mod="yanit" aria-pressed="${yazMod==='yanit'}">Yanıtla</button><button data-mod="not" aria-pressed="${yazMod==='not'}">İç Not</button><span class="o-z">${yazMod==='not'?'Müşteri görmez, yalnız ekip görür':s.c==='WhatsApp'?'WhatsApp olarak gider':'E-posta olarak gider'}</span></div>
-      <textarea class="o-ta" id="yanit" rows="3" placeholder="${yazMod==='not'?'Ekibe not: örn. Bu müşterinin hattını kontrol eder misin?':'Cevabınızı yazın… (hazır cevap için / yazın)'}"></textarea>
-      <div class="o-alt">${yazMod==='not'?'<span></span>':`<span class="o-sec2">${grup.length>1?`<select class="o-sel" id="hedefSec" title="Cevap hangi konuya gitsin">${grup.map(x=>`<option value="${S.indexOf(x)}" ${x===s?'selected':''}>Konu: ${$e(konuAd(x).slice(0,40))}</option>`).join('')}</select>`:''}<select class="o-sel" id="hazirSec"><option value="">Hazır Cevap Seç (${turu(s)})…</option>${Object.keys(hazirlar(s)).map(x=>`<option>${x}</option>`).join('')}</select></span>`}<button class="o-btn main" data-a="gonder">${yazMod==='not'?'Notu Kaydet':'Gönder'}</button></div></div>`;
+      <textarea class="o-ta" id="yanit" rows="3" placeholder="${yazMod==='not'?'Ekibe not: örn. Bu müşterinin hattını kontrol eder misin?':'Cevabınızı yazın… (form seçmek için / yazın)'}"></textarea>
+      <div class="o-alt">${yazMod==='not'?'<span></span>':`<span class="o-sec2">${grup.length>1?`<select class="o-sel" id="hedefSec" title="Cevap hangi konuya gitsin">${grup.map(x=>`<option value="${S.indexOf(x)}" ${x===s?'selected':''}>Konu: ${$e(konuAd(x).slice(0,40))}</option>`).join('')}</select>`:''}<select class="o-sel" id="hazirSec"><option value="">Form Seç…</option>${formSecenek(turu(s))}</select><button class="o-btn" data-fm="ac">Önizle</button><label class="o-btn o-ekb">📎 Dosya Ekle<input type="file" id="ekSec" multiple accept=".pdf,.png,.jpg,.jpeg,.wav,.mp3,.docx,.xlsx" hidden></label><span id="ekL"></span></span>`}<button class="o-btn main" data-a="gonder">${yazMod==='not'?'Notu Kaydet':'Gönder'}</button></div></div>`;
   const kv=(l,v)=>v?`<div class="o-kv"><span>${l}</span><b>${v}</b></div>`:'';
   $('crm').innerHTML=`<div class="o-crm-h"><div class="o-av">${$e(ad(s)[0])}</div><div class="ad"><b>${$e(ad(s))}</b><span>${fk?'Kayıtlı Müşteri':mdS?'Müşteri Değil':'Firma Kartı Yok'}</span></div><button class="o-btn kucuk o-crmk" data-a="crm">Kapat</button></div>
     <h4>İletişim</h4>${kv('Yetkili',fk&&fk.y&&fk.y!=='—'?$e(fk.y):'')}${kv('Yazan',$e(s.kim||''))}${kv('E-Posta',s.kisi&&s.kisi.includes('@')?$e(s.kisi):'')}${kv('Telefon',fk&&fk.tel?`<a href="tel:+${fk.tel}">+${fk.tel}</a>`:'')}${kv('İl',fk?$e(fk.n||''):'')}${kv('Sektör',fk?$e(fk.d||''):'')}
@@ -1329,13 +1459,12 @@ document.addEventListener('click',ev=>{
   if(b.dataset.kn!==undefined){ if(b.dataset.kn&&!S.some(x=>x.c===b.dataset.kn)){bildir((b.dataset.kn==='Ses'?'Sesli çağrı':b.dataset.kn)+' kanalı bağlanınca burada görünecek.');return;} if(kanal===b.dataset.kn){ kanal=''; ciz(); return; } kanal=b.dataset.kn; ciz(); return; }
   if(b.dataset.i!==undefined){ sec=+b.dataset.i; S[sec].ok=0; acik=true; ciz(); return; }
   const s=S[sec];
-  if(b.dataset.h){ $('yanit').value=hazirlar(s)[b.dataset.h]; return; }
   const a=b.dataset.a;
   if(a==='geri'){ acik=false; ciz(); return; }
   if(a==='gmenu'){ $('gmenu').classList.toggle('ac'); return; }
   if(a==='kart'){ bildir('Firma Kartı Portföy modülünde açılacak.'); return; }
   if(a==='aday'){ const n=prompt('Firma adı (deneme):','Yeni Aday Firma'); if(!n) return; s.f=n; FIRMA[n]={y:'—',d:'Satış: Tanışma',n:'0 hat'}; ekle(s,{k:'sis',m:'Satış hattında müşteri adayı açıldı',z:'Şimdi'}); ciz(); bildir('Satış hattında kart açıldı (deneme)'); return; }
-  if(a==='gonder'){ const t=$('yanit').value.trim(); if(!t){bildir('Önce bir cevap yazın.');return;} ekle(s,{k:'out',m:t,z:'Şimdi'}); s.z='Şimdi'; s.sonYon='out'; s.son=Date.now(); ciz(); bildir('Cevap gönderildi (deneme, gerçekte gitmedi)'); return; }
+  if(a==='gonder'){ const t=$('yanit').value.trim(); if(!t){bildir('Önce bir cevap yazın.');return;} if(alanlar(t).length) return bildir('Doldurulmamış alan var: '+alanlar(t).join(', ')); ekle(s,{k:'out',m:t,z:'Şimdi'}); s.z='Şimdi'; s.sonYon='out'; s.son=Date.now(); ciz(); bildir('Cevap gönderildi (deneme, gerçekte gitmedi)'); return; }
   if(a==='anons'){ $('gmenu').classList.remove('ac'); anAc(); return; }
   if(a==='anKapat'){ $('anDlg').close(); return; }
   if(a==='anOkut'){ anOkut(b); return; }
@@ -1373,7 +1502,7 @@ document.addEventListener('click',ev=>{ const g=ev.target.closest('[data-git]'),
 document.addEventListener('change',ev=>{ const sx=S[sec], tv=ev.target.value;
   if(ev.target.id==='kutuSec'){ if(tv==='__md'){ dur='md'; kutu=''; } else { kutu=tv; if(dur==='md') dur='bekleyen'; } return ciz(); } if(ev.target.id==='kanalSec'){ kanal=tv; return ciz(); }
   if(ev.target.id==='digerSec'){ if(tv!==''){ sec=+tv; dur=''; ciz(); } return; }
-  if(ev.target.id==='hazirSec'){ if(tv) $('yanit').value=hazirlar(sx)[tv]; ev.target.value=''; $('yanit').focus(); return; }
+  if(ev.target.id==='hazirSec'){ ev.target.value=''; if(tv) fmAc(tv); return; }
   if(ev.target.id==='hedefSec'){ sec=+tv; return ciz(); }
   if(ev.target.id==='adSablon'){ if(tv) adimEkle(sx,SABLON[tv]); return; }
   if(ev.target.id==='adKime') return;
@@ -1451,7 +1580,7 @@ function yeniSifreGoster(hata){
 async function canliGonder(body){
   try{ const {data,error}=await sb.functions.invoke('omnichannel-gonder',{body});
     if(!error&&data&&data.ok) return true;
-    bildir({needs_reauth:'Posta kutusu şifresi yenilenmeli.',rate_limited:'Çok fazla gönderim yapıldı, biraz bekleyin.',not_found:'Bu yazışmada cevaplanacak müşteri maili yok.'}[data&&data.code]||'Gönderilemedi. Bağlantıyı kontrol edip tekrar deneyin.');
+    bildir({bad_attachment:'Eklenen dosyalardan biri gönderilemiyor (tür ya da boyut).',needs_reauth:'Posta kutusu şifresi yenilenmeli.',rate_limited:'Çok fazla gönderim yapıldı, biraz bekleyin.',not_found:'Bu yazışmada cevaplanacak müşteri maili yok.'}[data&&data.code]||'Gönderilemedi. Bağlantıyı kontrol edip tekrar deneyin.');
   }catch(e){ bildir('Gönderilemedi. Bağlantıyı kontrol edip tekrar deneyin.'); }
   return false;
 }
@@ -1475,10 +1604,12 @@ if(CANLI){
     if(b){ ev.stopPropagation(); if(b.dataset.a==='yenile') canliEsitle(false); else sb.auth.signOut().then(()=>location.reload()); return; }
     if(ev.target.closest('[data-a="gonder"]')&&yazMod!=='not'){ ev.stopPropagation(); const s=S[sec], t=$('yanit').value.trim(), dg=ev.target.closest('[data-a="gonder"]');
       if(!t) return bildir('Önce bir cevap yazın.');
+      if(alanlar(t).length) return bildir('Doldurulmamış alan var: '+alanlar(t).join(', '));
+      const ek=yEk.id===s.id?yEk.d:[];
       if(s.c!=='E-Posta'||!/^[0-9a-f]+$/.test(s.id)) return bildir('Bu kanaldan gönderme henüz bağlı değil.');
-      if(!confirm('Bu cevap "'+ad(s)+'" yazışmasındaki müşteriye e-posta olarak GERÇEKTEN gönderilecek.\n\nGönderilsin mi?')) return;
-      dg.disabled=true; canliGonder({yazisma:s.id,metin:t}).then(ok=>{ dg.disabled=false; if(!ok) return;
-        $('yanit').value=''; s.msgs.push({k:'out',kn:'',m:t,z:'Şimdi',ek:[]}); s.sonYon='out'; s.son=Date.now(); s.z='Şimdi';
+      if(!confirm('Bu cevap "'+ad(s)+'" yazışmasındaki müşteriye e-posta olarak GERÇEKTEN gönderilecek.'+(ek.length?'\n\nEkler: '+ek.map(x=>x.ad).join(', '):'')+'\n\nGönderilsin mi?')) return;
+      dg.disabled=true; canliGonder({yazisma:s.id,metin:t,...(ek.length?{ekler:ek.map(x=>({ad:x.ad,veri:x.veri}))}:{})}).then(ok=>{ dg.disabled=false; if(!ok) return;
+        $('yanit').value=''; yEk={id:'',d:[]}; ekCiz(); s.msgs.push({k:'out',kn:'',m:kartMetin(t),z:'Şimdi',ek:ek.map(x=>x.ad)}); s.sonYon='out'; s.son=Date.now(); s.z='Şimdi';
         takipYaz(s,{durum:'musteri'}); bildir('Cevap gönderildi'); setTimeout(()=>canliEsitle(true),10000); });
       return; }
     if(ev.target.closest('[data-akt],[data-a="aday"],[data-a="hatirlat"],[data-a="anYusuf"],[data-a="anOkut"]')){ ev.stopPropagation(); bildir('Bu işlem sonraki adımda bağlanacak. Şimdilik yalnız okuma.'); return; }
