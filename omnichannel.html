@@ -928,7 +928,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 @media (max-width:760px){.o-alt{flex-wrap:wrap}.o-sec2{flex:1 1 100%}#hazirSec{flex:1 1 100%}.o-alt>.o-btn.main{flex:1}#fmAlan{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=26" defer></script>
+<script src="moduller.js?v=28" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -985,6 +985,10 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
       <label>Mesai Başlangıcı (Yazıyla)<input class="o-in" id="anBas9" value="dokuz"></label>
       <label>Öğle Arası (Yazıyla)<input class="o-in" id="anOgle" value="on iki otuz ile on üç otuz"></label>
     </div>
+    <div class="an-eks" style="display:flex;flex-direction:column;gap:10px">
+      <label>Firmaya Özel Bilgilendirme Cümlesi (tüm anonslarda geçer; boşsa şablon cümlesi okunur)<textarea class="o-ta" id="anIl" style="min-height:56px"></textarea></label>
+      <label>Firmaya Özel Kayıt Cümlesi (karşılamada okunur; boşsa şablon)<input class="o-in" id="anKay"></label></div>
+    <label>Çalışma Saatleri ve Çalma Kuralı (anonsta okunmaz, Yusuf'a gider)<textarea class="o-ta" id="anSaat" style="min-height:56px" placeholder="Örn. Hafta içi 09:00 - 18:00, öğle arası 12:30 - 13:30, Pazar ve resmi tatiller çalmaz"></textarea></label>
     <div class="o-dg an-dig"><label>Hafta İçi Mesai Saatleri<input class="o-in" id="anHi" value="09:00 - 17:00"></label></div>
     <div><div class="o-not" style="margin-bottom:6px">Okunacak Anonslar</div><div id="anSec" class="an-sec"></div></div>
     <div><div class="o-not" style="margin-bottom:6px">Tuşlama ve Kuyruklar (boş bırakılan tuş okunmaz)</div><div id="anTus" style="display:flex;flex-direction:column;gap:8px"></div></div>
@@ -1356,14 +1360,14 @@ const TATIL=[['yilbasi','Yılbaşı','Yeni yılınızı kutlar; sağlık, mutlul
  ['kurban_bayrami','Kurban Bayramı','Kurban Bayramınızı kutlar, sevdiklerinizle birlikte sağlıklı ve huzurlu bir bayram dileriz.','Bayram tatili']];
 function anSablon(v){ // v: form values -> [{k,ad,dosya,metin}]
   const E=v.sek==='eksper', H=v.oku+' hoş geldiniz.';
-  const il=`Talep ve belgelerinizi ${v.wa} numaralı WhatsApp hattımıza veya ${v.mail} e-posta adresimize gönderebilirsiniz.`;
+  const il=v.il||`Talep ve belgelerinizi ${v.wa} numaralı WhatsApp hattımıza veya ${v.mail} e-posta adresimize gönderebilirsiniz.`;
   const son='Anlayışınız için teşekkür eder, iyi günler dileriz.';
   const kap=E?`İlk iş günü sabah saat ${v.bas}dan itibaren bize telefonla ulaşabilirsiniz. ${il} Bildirimleriniz ilk iş gününde değerlendirilerek en kısa sürede size dönüş yapılacaktır. ${son}`:`Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`;
-  const L=[['karsilama','Karşılama',E?`${H} Görüşmelerimiz hizmet kalitesinin artırılması amacıyla kayıt altına alınmaktadır. ${il} ${v.tus}Operatöre bağlanmak için lütfen bekleyiniz.`:`${H} Kalite standartlarımız gereği görüşmelerimiz kayıt altına alınmaktadır. Dahili numarayı biliyorsanız lütfen tuşlayınız. ${v.tus}Operatöre bağlanmak için lütfen bekleyiniz.`]];
+  const L=[['karsilama','Karşılama',E?`${H} ${v.kay||'Görüşmelerimiz hizmet kalitesinin artırılması amacıyla kayıt altına alınmaktadır.'} ${il} ${v.tus}Operatöre bağlanmak için lütfen bekleyiniz.`:`${H} Kalite standartlarımız gereği görüşmelerimiz kayıt altına alınmaktadır. Dahili numarayı biliyorsanız lütfen tuşlayınız. ${v.tus}Operatöre bağlanmak için lütfen bekleyiniz.`]];
   if(E) L.push(['ogle_arasi','Öğle Arası',`${H} Şu anda öğle arasındayız. Öğle aramız saat ${v.ogle} arasındadır. ${il} Bildirimleriniz öğle arası sonrasında değerlendirilerek en kısa sürede size dönüş yapılacaktır. ${son}`]);
   L.push(['mesai_disi','Mesai Dışı',E?`${H} Şu anda mesai saatlerimizin dışındayız. Hafta içi sabah saat ${v.bas}dan itibaren bize telefonla ulaşabilirsiniz. ${il} Bildirimleriniz bir sonraki mesai başlangıcında değerlendirmeye alınarak en kısa sürede size dönüş yapılacaktır. ${son}`:`${H} Şu anda mesai saatlerimizin dışındayız. Mesai saatlerimiz hafta içi ${v.hi} arasındadır. Hafta sonları hizmet verilememektedir. Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`]);
   L.push(['hafta_sonu','Hafta Sonu',E?`${H} Hafta sonu tatili nedeniyle şu anda mesai saatlerimizin dışındayız. ${il} Bildirimleriniz ilk iş gününde değerlendirilerek en kısa sürede size dönüş yapılacaktır. ${son}`:`${H} Hafta sonu tatili nedeniyle şu anda mesai saatlerimizin dışındayız. ${kap}`]);
-  L.push(['yogunluk_veya_cevapsiz','Yoğunluk / Cevapsız',`Şu anda çağrınıza yanıt veremiyoruz. Sesli mesaj bırakmak için lütfen 1'i tuşlayınız. Mesajınızda adınızı, telefon numaranızı ve talebinizi belirtiniz. ${E?`Talep ve belgelerinizi ${v.wa} numaralı WhatsApp hattımıza veya ${v.mail} e-posta adresimize de gönderebilirsiniz. `:''}En kısa sürede size dönüş yapılacaktır. Anlayışınız için teşekkür ederiz.`]);
+  L.push(['yogunluk_veya_cevapsiz','Yoğunluk / Cevapsız',`Şu anda çağrınıza yanıt veremiyoruz. Sesli mesaj bırakmak için lütfen 1'i tuşlayınız. Mesajınızda adınızı, telefon numaranızı ve talebinizi belirtiniz. ${E?(v.il||`Talep ve belgelerinizi ${v.wa} numaralı WhatsApp hattımıza veya ${v.mail} e-posta adresimize de gönderebilirsiniz.`)+' ':''}En kısa sürede size dönüş yapılacaktır. Anlayışınız için teşekkür ederiz.`]);
   for(const [k,a,c,n] of TATIL) L.push(['tatil_'+k,a,`${H} ${c} ${n} nedeniyle şu anda mesai saatlerimizin dışındayız. ${kap}`]);
   return L.map(([k,a,m])=>({k,ad:a,dosya:`${v.dosya}_${k}.wav`,metin:m.replace(/\s+/g,' ').trim()}));
 }
@@ -1376,7 +1380,7 @@ function yonelme(ad){ const w=ad.trim(); if(!w) return ''; const sesli=(w.match(
 function anDeger(){ const tus=[1,2,3,4].map(n=>[n,(document.querySelector(`.an-b[data-n="${n}"]`)||{}).value||'',(document.querySelector(`.an-d[data-n="${n}"]`)||{}).value||'']).filter(r=>r[1].trim());
   const ts=tus.map(([n,b],i)=>(i?trKucuk(b.trim().charAt(0))+b.trim().slice(1):b.trim())+' için '+EK[n]).join(', ');
   return {sek:$('anSek').value,firma:$('anFirma').value.trim(),oku:$('anOku').value.trim()||'Firmamıza',dosya:$('anDosya').value.trim()||'firma',
-    wa:$('anWa').value.trim(),mail:$('anMail').value.trim(),bas:$('anBas9').value.trim()||'dokuz',ogle:$('anOgle').value.trim(),hi:$('anHi').value.trim(),
+    wa:$('anWa').value.trim(),mail:$('anMail').value.trim(),bas:$('anBas9').value.trim()||'dokuz',ogle:$('anOgle').value.trim(),hi:$('anHi').value.trim(),il:$('anIl').value.trim(),kay:$('anKay').value.trim(),saat:$('anSaat').value.trim(),
     tus:ts?trBuyuk1(ts)+' tuşlayınız. ':'',tusl:tus,op:($('anOp')||{}).value||'',sec:[...document.querySelectorAll('#anSec input:checked')].map(i=>i.value)}; }
 function anTusCiz(t){ t=t||{}; $('anTus').innerHTML=[1,2,3,4].map(n=>`<div class="o-tus"><div class="t">${n}</div><label>Menü Adı<input class="o-in an-b" data-n="${n}" value="${$e((t[n]||['',''])[0])}" placeholder="${n===1?'Örn. Değer kaybı işlemleri':''}"></label><label>Düşeceği Dahililer<input class="o-in an-d" data-n="${n}" value="${$e((t[n]||['',''])[1])}"></label></div>`).join('')
   +`<div class="o-tus"><div class="t">Op</div><label>Herhangi bir şey tuşlanmadığında (Operatör)<input class="o-in" disabled value="Operatör"></label><label>Düşeceği Dahililer<input class="o-in" id="anOp" value="${$e(t.op||'')}"></label></div>`; }
@@ -1386,7 +1390,7 @@ function anMetin(){ const v=anDeger(); $('anDlg').dataset.sek=v.sek;
   $('anMetinler').innerHTML=L.map(x=>`<div class="o-an"><h3>${x.ad}<small>${$e(x.dosya)}</small></h3><textarea class="o-ta an-m" data-k="${x.k}">${$e(x.metin)}</textarea></div>`).join('');
   anSakla(); }
 const anAnahtar=()=>'anons:'+(ad(S[sec])||'');
-function anNesne(){ const v=anDeger(); return {sek:v.sek,firma:v.firma,oku:$('anOku').value,dosya:$('anDosya').value,wa:v.wa,mail:v.mail,bas:v.bas,ogle:v.ogle,hi:v.hi,sec:v.sec,op:v.op,tus:Object.fromEntries(v.tusl.map(([n,b,d])=>[n,[b,d]]))}; }
+function anNesne(){ const v=anDeger(); return {sek:v.sek,firma:v.firma,oku:$('anOku').value,dosya:$('anDosya').value,wa:v.wa,mail:v.mail,bas:v.bas,ogle:v.ogle,hi:v.hi,il:v.il,kay:v.kay,saat:v.saat,sec:v.sec,op:v.op,tus:Object.fromEntries(v.tusl.map(([n,b,d])=>[n,[b,d]]))}; }
 let anPf=null, anYazT=0;
 function anSakla(){ const o=anNesne(); try{ localStorage.setItem(anAnahtar(),JSON.stringify(o)); }catch(e){}
   if(CANLI&&anPf){ clearTimeout(anYazT); const id=anPf; anYazT=setTimeout(async()=>{ const {error}=await sb.rpc('portfoy_anons_ayar_yaz',{p_musteri:id,p_ayar:o});
@@ -1414,12 +1418,12 @@ function anGorev(){ const v=anDeger(), M=[...document.querySelectorAll('.an-m')]
   const ku=v.tusl.map(([n,b,d])=>`➔ ${{1:"1'e",2:"2'ye",3:"3'e",4:"4'e"}[n]} Basıldığında (${b.trim()}):\nÇağrının düşeceği dahililer: ${d.trim()||'[BOŞ]'}`).join('\n\n');
   gEk=anSesD&&anSesD.imza===anImza()?anSesD:null;
   $('gKonu').value=(`${ad2} – Anons ve Kuyruk Kurulumu`).slice(0,190);
-  $('gMetin').value=`Merhaba Yusuf,\n\n${ad2} için anonslar ve kuyruk ayarları aşağıdadır. ${gEk?'Ses dosyaları ektedir.':'Ses dosyaları dosya adlarıyla ayrıca iletilecektir.'}\n\n📢 ANONSLAR\n\n${an}\n\n☎️ KUYRUK / DAHİLİ YÖNLENDİRME\n${ku?ku+'\n\n':''}➔ Herhangi bir şey tuşlanmadığında (Operatör):\nÇağrının düşeceği dahililer: ${v.op.trim()||'[BOŞ]'}\n\nKurulumdan sonra test araması yapıp bana yazman yeterli.\n\nEline sağlık.`;
+  $('gMetin').value=`Merhaba Yusuf,\n\n${ad2} için anonslar ve kuyruk ayarları aşağıdadır. ${gEk?'Ses dosyaları ektedir.':'Ses dosyaları dosya adlarıyla ayrıca iletilecektir.'}\n\n📢 ANONSLAR\n\n${an}\n\n☎️ KUYRUK / DAHİLİ YÖNLENDİRME\n${ku?ku+'\n\n':''}➔ Herhangi bir şey tuşlanmadığında (Operatör):\nÇağrının düşeceği dahililer: ${v.op.trim()||'[BOŞ]'}${v.saat?'\n\n🕘 ÇALIŞMA SAATLERİ\n'+v.saat:''}\n\nKurulumdan sonra test araması yapıp bana yazman yeterli.\n\nEline sağlık.`;
   $('anDlg').close(); $('gDlg').showModal(); }
 function anDoldur(k){ const fa=ad(S[sec])||'';
   $('anSek').value=k.sek||(/eksper/i.test(fa+' '+((FIRMA[fa]||{}).d||''))?'eksper':'diger');
   $('anFirma').value=k.firma||($('anSek').value==='eksper'?fa.split(/\s+/)[0]:fa); $('anOku').value=k.oku||''; $('anDosya').value=k.dosya||'';
-  for(const [i,f,d] of [['anWa','wa',''],['anMail','mail',''],['anBas9','bas','dokuz'],['anOgle','ogle','on iki otuz ile on üç otuz'],['anHi','hi','09:00 - 17:00']]) $(i).value=k[f]||d;
+  for(const [i,f,d] of [['anWa','wa',''],['anMail','mail',''],['anBas9','bas','dokuz'],['anOgle','ogle','on iki otuz ile on üç otuz'],['anHi','hi','09:00 - 17:00'],['anIl','il',''],['anKay','kay',''],['anSaat','saat','']]) $(i).value=k[f]||d;
   anTusCiz(Object.assign({op:k.op},k.tus||{})); anOtomatik(!k.oku,!k.dosya); anSecCiz(k.sec); anMetin(); }
 function anAc(){ const s=S[sec]; let k={}; try{ k=JSON.parse(localStorage.getItem(anAnahtar())||'{}'); }catch(e){}
   const fa=ad(s)||''; $('anBas').textContent='Anons Formu: '+fa; anPf=null; anSesD=null; $('anSes').innerHTML='';
