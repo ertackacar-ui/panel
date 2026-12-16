@@ -129,12 +129,12 @@
       '.app.app .side .nv,.app.app.dar .side .nv{justify-content:flex-start;padding:8px 10px 8px 15px;white-space:nowrap}.app.app .side .nv svg{flex:none}' +
       '.app.app .side .sb-grp,.app.app.dar .side .sb-grp{box-sizing:border-box;height:32px;margin:0;padding:13px 0 0 15px;border:0;font-size:12px;line-height:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden}' +
       '.app.app.dar .side .sb-grp{color:transparent;background:linear-gradient(var(--line),var(--line)) 14px 18px/23px 1px no-repeat}.app.app .side .sb-grp:has(+ .nv[hidden]){display:none}' +
-      // One slim top row: Geri, the module's name in thin spaced capitals, and the tools; no title band pushing the page down (decision 466).
+      // One slim top row: Geri, the module's name in regular Google Sans like the mail card, and the tools; no title band pushing the page down (decisions 466, 467).
       '.wrap.wrap,.app.dar .wrap.wrap{padding-top:14px;padding-left:20px;padding-right:20px}' +
       '.mhead.mhead{display:flex!important;flex-wrap:nowrap;align-items:center;gap:8px;height:36px;min-height:36px;margin:0}.mhead>.ph,.mhead>span:empty{display:none!important}' +
       '.mhead>.mod{order:-1;margin-left:var(--geri,0px);line-height:36px;transition:margin-left .2s cubic-bezier(.22,1,.36,1)}.mhead>.sag{margin-left:auto}' +
       (sayfa === 'omni' ? '.wrap.wrap{gap:14px}' : '') + '}' +
-      '.mhead .mod.mod{font-size:16px!important;font-weight:400;letter-spacing:.2em;text-transform:uppercase;background:none;padding-bottom:0;text-align:left;color:var(--fg)}' +
+      '.mhead .mod.mod{font-family:"Google Sans",var(--sans);font-size:24px!important;font-weight:400;letter-spacing:-.02em;background:none;padding-bottom:0;text-align:left;color:var(--fg)}' +
       '@media (prefers-reduced-motion:reduce){.ds-hazir .app.app,.app.app .side .sb-brand img,.mhead>.mod{transition:none}}' +
       (sayfa === 'portfoy' ? '#v{display:flex;flex-direction:column;gap:14px}#v>*{margin-top:0;margin-bottom:0;min-width:0}#v>.pf-geri{align-self:flex-start}' : '') +
       // inside the panel the shell's own Geri is the only one shown; the card's button stays for the trail (decision 459)
