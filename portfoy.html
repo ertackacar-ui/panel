@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=43"></script>
+<script src="moduller.js?v=44"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1229,6 +1229,8 @@ const api = (() => {
     sil: async (t, m) => ok(await eq(sb.from(t).delete(), m)),
     rpc: async (fn, args) => ok(await sb.rpc(fn, args)),
     // Job and firm files: private bucket (sunucu/011). Never overwrite (there is no update policy); delete is owner only.
+    // Task mail to our own technical desk; the server function fixes the address (destek@), the caller cannot choose it.
+    gorev: async (konu, metin, ekler) => { const { data, error } = await sb.functions.invoke('omnichannel-gonder', { body: { gorev: true, konu, metin, ekler } }); if (error || !data?.ok) throw new Error(data?.code || 'unavailable'); },
     dosyaYukle: async (yol, file) => ok(await sb.storage.from('portfoy-dosya').upload(yol, file, { upsert: false, contentType: file.type || undefined })),
     dosyaUrl: async (yol) => ok(await sb.storage.from('portfoy-dosya').createSignedUrl(yol, 300)).signedUrl,
     dosyaSil: async (yol) => ok(await sb.storage.from('portfoy-dosya').remove([yol])),
@@ -2078,7 +2080,7 @@ const Isler = (() => {
       const uyari = acikIs && a.mesaj && d === 'tamam' && !gonderildi(a) && mesajUygun(a.mesaj, i) ? ` <button type="button" class="pf-et uyari" style="border:0;cursor:pointer" data-kmesaj="${i.id}" data-adim="${a.id}" title="Müşteriye mesajı şimdi gönderin">Mesaj Gönderilmedi</button>` : '';
       return `<div class="pf-ks ${d}"><span class="no">${a.durum === 'tamam' ? '✓' : a.sira}</span><span class="ad">${esc(a.baslik)}<small>${KY[a.kuyruk] || ''}${a.kilit ? ' · Kilitli' : ''}</small></span>
         <span class="kim">${sor}</span><span class="kbl">${bilgi}${uyari}</span>
-        <span class="dg">${d === 'aktif' && a.mesaj && mesajUygun(a.mesaj, i) ? `<button class="pf-btn" data-kmesaj="${i.id}" data-adim="${a.id}">Müşteriye Mesaj</button>` : ''}${d === 'aktif' && kapatabilir(a) ? `<button class="pf-btn ana primary" data-atamam="${a.id}">${bitirAd(a)}</button>${yon() ? `<button class="pf-btn" data-aatla="${a.id}">Atla</button>` : ''}` : ''}</span></div>`; };
+        <span class="dg">${d === 'aktif' && yon() && teknikSira(i.id) ? `<button class="pf-btn" data-haber="${i.id}">Haber Ver</button>` : ''}${d === 'aktif' && a.mesaj && mesajUygun(a.mesaj, i) ? `<button class="pf-btn" data-kmesaj="${i.id}" data-adim="${a.id}">Müşteriye Mesaj</button>` : ''}${d === 'aktif' && kapatabilir(a) ? `<button class="pf-btn ana primary" data-atamam="${a.id}">${bitirAd(a)}</button>${yon() ? `<button class="pf-btn" data-aatla="${a.id}">Atla</button>` : ''}` : ''}</span></div>`; };
     // Owner fills the installation facts until the technician's step: closing step 5 is refused while step 6 lacks any of them.
     const kurDuz = kurIs && yon() && acikIs && ak && ak.sira <= (ad.find((a) => a.kilit)?.sira || 5), sekilDuz = kurDuz && !ad.some((a) => a.sira > 1 && a.durum !== 'bekliyor');
     const snGoster = acikIs && ak && (ak.gerekli || []).some((k) => k === 'senaryo' || k === 'anons');
@@ -2422,15 +2424,47 @@ const Isler = (() => {
   async function adimKapat(id, durum) {
     const kartta = S.v === 'is';
     try { const r = await api.degistir('portfoy_is_adim', { id }, { durum }); if (!r) throw new Error('Bu adım size atanmadı');
-      if (kartta) S.kk.hata = ''; await yenile(); uyar(durum === 'tamam' ? 'Adım tamamlandı.' : 'Adım atlandı.', true); }
+      if (kartta) S.kk.hata = ''; await yenile(); uyar(durum === 'tamam' ? 'Adım tamamlandı.' : 'Adım atlandı.', true); await haberVer(S.adim.find((a) => a.id === id)?.is_id, true); }
     catch (e) { const t = kartHata(e), eksik = /eksikler var/i.test(t);   // something is missing: show it on the card, where it can be filled in or passed
       if (!kartta && eksik) await kartAc(S.adim.find((a) => a.id === id).is_id);
       if (S.v === 'is') { S.kk.hata = t; S.kk.eksikAdim = eksik ? id : null; ciz(); } uyar(t); }
   }
 
+  // ---- telling the technician it is his turn: the mail to destek@ leaves by itself, WhatsApp opens with the same text (no WhatsApp API yet).
+  const teknikSira = (isId) => { const a = aktifAdim(isId); return a && a.kilit && a.kuyruk === 'teknik_santral' ? a : null; };
+  function haberMetni(i, a) {
+    const m = S.musteri.find((x) => x.id === i.musteri_id), kg = KG[i.id], cih = S.cihaz.filter((c) => c.musteri_id === i.musteri_id), yer = i.kurulum_sekli === 'yerinde', ilk = (kisi(a.sorumlu) || '').split(' ')[0];
+    const eksik = (S.kk?.eksik || []).find(([x]) => x.id === a.id)?.[1] || [], son = (s) => `\n${eksik.length ? `Eksik: ${eksik.join(', ')}. Tamamlanınca iletilecek.\n\n` : ''}**${s}**`;
+    const ust = `Merhaba${ilk ? ' ' + ilk : ''},\n\n`;
+    if ((a.gerekli || []).includes('senaryo')) return `${ust}**${m.ad}** için senaryo ve anonsları kurabilirsiniz.\n${m.anons_ayar?.saat ? `\nÇalışma Saatleri :: ${String(m.anons_ayar.saat).replace(/\s*\n\s*/g, ' · ')}\n` : ''}\n${anonsDosya(i.id).length ? 'Ses dosyaları e-postanın ekindedir.' : 'Ses dosyaları ve kuyruk bilgisi ayrı e-postayla gönderilir.'}\n${son('Bitince "Senaryo ve anons kuruldu" diye yanıt vermenizi rica ederiz.')}`;
+    return `${ust}**${m.ad}** için santral kurulumu sırası sizde.\n\nKurulum :: ${KS[i.kurulum_sekli] || '-'}\nSantral :: ${ST_[m.santral_turu] || '-'}\nDahili Sayısı :: ${m.dahili ?? '-'}\n${cih.length ? `\n## Cihazlar\n${cih.map((c) => `- ${c.model} · ${c.mac || 'MAC yok'}`).join('\n')}\n` : ''}\n${yer ? 'Cihazlar yerinde kuruldu; uzaktan bağlantıyı Adnan Bey verecek.' : `Cihazlar ${kg?.takip_no ? `kargoda (${[kg.kargo_firma, kg.takip_no].filter(Boolean).join(' ')})` : 'firmaya gönderildi'}. Ellerine ulaşınca firma WhatsApp destek hattına yazacak.`} Senaryo ve anonslar, kurulum bitince gönderilecek.\n${son('Kurulum bitince "Kurulum yapıldı" diye yanıt vermenizi rica ederiz.')}`;
+  }
+  const anonsDosya = (isId) => (S.dosya || []).filter((x) => x.is_id === isId && x.tur === 'anons' && /\.(wav|mp3)$/i.test(x.ad)).slice(0, 5);
+  const duzMetin = (t) => t.replace(/^## (.+)$/gm, '*$1*').replace(/\*\*(.+?)\*\*/g, '*$1*').replace(/ :: /g, ': ');
+  async function ekHazirla(isId) {
+    return Promise.all(anonsDosya(isId).map(async (x) => { const r = await fetch(await api.dosyaUrl(x.yol)); if (!r.ok) throw new Error('bad_attachment');
+      const u = new Uint8Array(await r.arrayBuffer()); let s = ''; for (let n = 0; n < u.length; n += 32768) s += String.fromCharCode(...u.subarray(n, n + 32768)); return { ad: x.ad, veri: btoa(s) }; }));
+  }
+  async function haberVer(isId, hemen) {
+    const i = S.is.find((x) => x.id === isId), a = teknikSira(isId); if (!i || !a || !yon()) return;
+    if (S.v !== 'is' || S.kid !== isId) await kartAc(isId);
+    const d = $('#dlg'), metin = haberMetni(i, a), ad = kisi(a.sorumlu) || 'Teknik Destek', m = S.musteri.find((x) => x.id === i.musteri_id);
+    d.innerHTML = `<div class="dlg"><h3>${esc(ad)} · Haber Ver</h3><div class="note" id="hbNot" style="background:var(--idle-soft);color:var(--fg)"></div>
+      <div style="white-space:pre-wrap;font-size:14px;line-height:1.55;border:1px solid var(--line);border-radius:10px;padding:16px 18px;max-height:46vh;overflow:auto">${esc(metin).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^## (.+)$/gm, '<b>$1</b>').replace(/ :: /g, ': ')}</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="pf-btn" data-hb="kapat">Kapat</button><button type="button" class="pf-btn" data-hb="posta">E-posta Gönder</button><button type="button" class="pf-btn ana primary" data-hb="wa">WhatsApp'ta Aç</button></div></div>`;
+    const not = (t) => { $('#hbNot', d).textContent = t; }, yaz = (t) => api.ekle('portfoy_not', { musteri_id: i.musteri_id, is_id: isId, metin: t, yazan_rol: S.rol }).then(yenile).catch(() => {}), pb = d.querySelector('[data-hb=posta]');
+    const posta = async () => { pb.disabled = true; not('E-posta gönderiliyor…');
+      try { await api.gorev(`${m.ad} · ${a.baslik}`.slice(0, 200), metin, await ekHazirla(isId)); not('E-posta destek@dijitalsantral.com adresine gitti. WhatsApp için aşağıdaki düğmeye basıp kişiyi seçin.'); pb.textContent = 'Yeniden Gönder'; await yaz(`${ad} için e-posta gönderildi (destek@): ${a.baslik}`); }
+      catch (e) { not(e.message === 'needs_reauth' ? 'E-posta gitmedi: posta kutusunun şifresi yenilenmeli.' : e.message === 'bad_attachment' ? 'E-posta gitmedi: anons dosyası eklenemedi (en fazla 8 MB).' : 'E-posta gitmedi. Yeniden deneyin ya da WhatsApp ile iletin.'); }
+      pb.disabled = false; };
+    d.querySelector('[data-hb=kapat]').onclick = () => d.close(); pb.onclick = posta;
+    d.querySelector('[data-hb=wa]').onclick = () => { window.open('https://wa.me/?text=' + encodeURIComponent(duzMetin(metin)), '_blank', 'noopener'); yaz(`${ad} için WhatsApp mesajı açıldı: ${a.baslik}`); };
+    if (!d.open) d.showModal();
+    if (hemen) await posta(); else not('E-posta destek@dijitalsantral.com adresine gider. WhatsApp\'ta kişiyi siz seçersiniz.');
+  }
   async function eksikle(id) {
     if (!confirm('Eksikler tamamlanmadan sıradaki adıma geçilsin mi? Eksikler işin kartında ve notlarında yazılı kalır.')) return;
-    try { await api.rpc('portfoy_adim_eksikle', { p_adim: id }); S.kk.hata = ''; S.kk.eksikAdim = null; await yenile(); uyar('Eksikle devam edildi.', true); } catch (e) { S.kk.hata = kartHata(e); ciz(); }
+    try { await api.rpc('portfoy_adim_eksikle', { p_adim: id }); S.kk.hata = ''; S.kk.eksikAdim = null; const isId = S.adim.find((a) => a.id === id)?.is_id; await yenile(); uyar('Eksikle devam edildi.', true); await haberVer(isId, true); } catch (e) { S.kk.hata = kartHata(e); ciz(); }
   }
   // the installation type decides the steps, so the server swaps them (016, section 7)
   async function sekilYap(id, sekil) {
@@ -2447,10 +2481,11 @@ const Isler = (() => {
     if (t.dataset.kdahili) { const n = t.value === '' ? null : Number(t.value); if (n != null && !(Number.isInteger(n) && n >= 0)) return uyar('Dahili sayısını tam sayı yazın.'); return firmaDegistir(t.dataset.kdahili, { dahili: n }); }
   });
   document.addEventListener('click', (e) => {
-    const k = e.target.closest('[data-iskart],[data-isgeri],[data-knot],[data-knotkaydet],[data-kdosya],[data-kmesaj],[data-ksira],[data-eksikle],[data-kargoyaz],[data-tasimaac]');
+    const k = e.target.closest('[data-iskart],[data-isgeri],[data-knot],[data-knotkaydet],[data-kdosya],[data-kmesaj],[data-ksira],[data-eksikle],[data-kargoyaz],[data-tasimaac],[data-haber]');
     if (k && !k.closest('dialog')) {
       if (k.dataset.ksira) return sekilYap(S.kid, k.dataset.ksira);
       if (k.dataset.eksikle) return eksikle(k.dataset.eksikle);
+      if (k.dataset.haber) return haberVer(k.dataset.haber, false);
       if (k.dataset.kargoyaz) return kargoYaz(k.dataset.kargoyaz);
       if (k.dataset.tasimaac != null) { try { parent.dsGec('tasima'); } catch { uyar('Sol menüden Numara Taşıma\'yı açın.'); } return; }
       if (k.dataset.iskart) return kartAc(k.dataset.iskart);
