@@ -114,7 +114,9 @@
       '.ds-geri{grid-column:1/-1;justify-self:start;align-self:flex-start;border:none!important;background:none!important;box-shadow:none!important;color:var(--muted);cursor:pointer;font:inherit;font-size:13px;padding:4px 0!important;width:auto}.ds-geri:hover{color:var(--fg)}' +
       // the selected menu row reads white on the gradient, the same as a hovered one, day and night (owner, 14 Dec 2026)
       '.side .nv[aria-current=true],.side .nv[aria-current=true]>span,.side .nv[aria-current=true]>svg,.side a.nv:hover,.side button.nv:hover{color:#fff!important}' +
-      '.md-grp a.nv.ds-on{color:var(--fg)!important;font-weight:700;background:var(--idle-soft)}' +
+      // the open module looks like the open screen below it, so it is clear where one is; while Bugün or Asistan is open, the screen underneath is not lit (decision 473)
+      '.side .md-grp a.nv.ds-on,.side .md-grp a.nv.ds-on :is(span,svg){color:#fff!important}.side .md-grp a.nv.ds-on{font-weight:700;background:var(--gecis)}' +
+      '.ds-ustte .side .sb-nav>.nv[aria-current=true]:not(:hover),.ds-ustte .side .sb-nav>.nv[aria-current=true]:not(:hover)>:is(span,svg){color:var(--fg)!important}.ds-ustte .side .sb-nav>.nv[aria-current=true]:not(:hover){background:none;font-weight:500}' +
       '.sb-act #tema,.sb-act #gizle,.sb-act #btnSablon,.sb-act #btnAyar,.sb-act #pfTema,.sb-act a.nv[href="./"]{display:none!important}' +
       '.kpi .k{text-align:left}' +
       // the same kind of text has the same size in every module (decision 461)
@@ -325,6 +327,7 @@
     if (kabuk && kabuk.dsIz) { izBirak(); kabuk.dsGeriCiz(); }
     const k = bugunAcik ? 'bugun' : simdiki();
     document.querySelectorAll('.md-grp a[data-md]').forEach((a) => a.classList.toggle('ds-on', MOD[a.dataset.md].k === k));
+    if (document.documentElement.classList.contains('ds-ustte') !== (k === 'bugun' || k === 'asistan')) document.documentElement.classList.toggle('ds-ustte');
     const mod = document.querySelector('.mhead .mod');
     if (mod && (k === 'asistan' || (sayfa === 'tahsilat' && mod.textContent === 'Asistan'))) { const ad = AD[k]; if (mod.textContent !== ad) mod.textContent = ad; }
     if (kabuk && !bugunAcik && window.frameElement && window.frameElement.classList.contains('acik')) {
