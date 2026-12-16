@@ -919,7 +919,9 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 /* use the whole window: no empty bands left and right */
 .wrap{max-width:none;padding-left:20px;padding-right:20px;padding-top:14px;padding-bottom:14px}.app.dar .wrap{padding-left:20px}
 .o-grid{grid-template-columns:minmax(310px,23%) minmax(0,1fr) minmax(300px,21%);height:calc(100vh - 92px)}
-@media (min-width:1500px){.o-grid{grid-template-columns:190px minmax(320px,22%) minmax(0,1fr) minmax(320px,21%)}}
+@media (min-width:900px){.o-grid{height:calc(100vh - 78px)}}
+@media (min-width:1500px){.o-grid{grid-template-columns:184px 284px minmax(0,1fr) 270px}}
+@media (min-width:1700px){.o-grid{grid-template-columns:190px minmax(320px,22%) minmax(0,1fr) minmax(320px,21%)}}
 @media (max-width:1179px){.o-grid{grid-template-columns:320px minmax(0,1fr)}}
 @media (max-width:899px){.wrap,.app.dar .wrap{padding-left:calc(60px + 12px + env(safe-area-inset-left,0px));padding-right:12px}}
 @media (max-width:760px){.o-grid{grid-template-columns:minmax(0,1fr)}}
@@ -946,7 +948,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 @media (max-width:760px){.o-alt{flex-wrap:wrap}.o-sec2{flex:1 1 100%}#hazirSec{flex:1 1 100%}.o-alt>.o-btn.main{flex:1}#fmAlan{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=38" defer></script>
+<script src="moduller.js?v=39" defer></script>
 </head>
 <body>
 <div class="app" id="app">

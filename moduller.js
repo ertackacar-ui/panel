@@ -107,16 +107,35 @@
       '.sb-act #tema,.sb-act #gizle,.sb-act #btnSablon,.sb-act #btnAyar,.sb-act #pfTema,.sb-act a.nv[href="./"]{display:none!important}' +
       '.kpi .k{text-align:left}' +
       // the same kind of text has the same size in every module (decision 461)
-      '.wrap.wrap{font-size:14px}.wrap.wrap :is(small,sub,sup){font-size:12px}.mhead .mod{font-size:20px!important}' +
+      '.wrap.wrap{font-size:14px}.wrap.wrap :is(small,sub,sup){font-size:12px}' +
       '.wrap.wrap :is(h1,h2,.bolum){font-size:16px}.wrap.wrap :is(h3,h4,.tz-b>h2,.rh>h2,summary>b){font-size:14px}' +
       '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k b{font-size:20px}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k :is(span,em,small){font-size:12px}' +
       '.wrap.wrap :is(.gd-kasa .top b){font-size:28px}.wrap.wrap :is(td){font-size:13px}.wrap.wrap :is(th){font-size:12px}' +
       '.wrap.wrap :is(button,.btn,input,select,textarea):not(.k):not(.nv):not(.link):not(.sf):not([class^="o-"]){font-size:13px}' +
       // number tiles are one strip with thin lines, plain secondary buttons: the same in every module (Tahsilat has it in its own stylesheet)
       (sayfa !== 'tahsilat' ? '.wrap .kpi{gap:0!important;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}.wrap .kpi .k.k.k{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;margin:0 -1px -1px 0;background:none;box-shadow:none;padding:18px 22px 16px}.wrap .kpi .k.k.k:hover{background:var(--idle-soft)}' : '') +
-      // logo, first menu row and module title sit at the same height in every module, so switching modules moves nothing (decision 465)
-      '@media (min-width:900px){.app .side .sb-brand,.app.dar .side .sb-brand{height:64px!important;min-height:64px!important}.mhead{min-height:46px}' +
-      (sayfa === 'omni' ? '.wrap,.app.dar .wrap{padding-top:22px;padding-left:16px;padding-right:16px}.app.dar .wrap{padding-left:24px}' : '') + '}' +
+      // Side menu: opening and closing it moves nothing (decision 466). The "d" of the wide and the small logo is drawn at the same size and
+      // place, icons keep their column, group names and their thin line take the same height; only the width and the words change.
+      '@media (min-width:900px){' +
+      '.app.app{--yan:296px}.app.app.dar{--yan:76px}.ds-hazir .app.app{transition:grid-template-columns .24s cubic-bezier(.22,1,.36,1)}' +
+      '.app.app .side{padding:14px 12px 16px;gap:10px;overflow-x:hidden}' +
+      '.app.app .side .sb-brand{position:relative;display:block;height:56px!important;min-height:56px!important;padding:0!important;margin:0 -12px;border-radius:0;flex:none}' +
+      '.app.app .side .sb-brand .sb-top{position:static;display:block}.app.app .side .sb-brand .tog{display:none}' +
+      '.app.app .side .sb-brand img{position:absolute;max-width:none!important;transition:opacity .16s ease-out}' +
+      '.app.app .side .sb-brand img.lg{left:17.1px;top:4px;height:34px!important}.app.app .side .sb-brand img.sm{left:15.6px;top:2.2px;height:31.6px!important}' +
+      '.app.app .side .sb-brand img.l{display:var(--dl)!important}.app.app .side .sb-brand img.d{display:var(--dd)!important}' +
+      '.app.app:not(.dar) .side .sb-brand img.sm,.app.app.dar .side .sb-brand img.lg{opacity:0}' +
+      '.app.app .side .sb-brand .sb-t.ds-crm{position:absolute;left:18px;top:42px;margin:0;width:auto;visibility:visible;line-height:14px;font-size:12px;font-weight:600;letter-spacing:.06em;text-align:left;display:block!important;opacity:1!important;background:var(--gecis);-webkit-background-clip:text;background-clip:text;color:transparent!important}' +
+      '.app.app .side .nv,.app.app.dar .side .nv{justify-content:flex-start;padding:8px 10px 8px 15px;white-space:nowrap}.app.app .side .nv svg{flex:none}' +
+      '.app.app .side .sb-grp,.app.app.dar .side .sb-grp{box-sizing:border-box;height:32px;margin:0;padding:13px 0 0 15px;border:0;font-size:12px;line-height:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden}' +
+      '.app.app.dar .side .sb-grp{color:transparent;background:linear-gradient(var(--line),var(--line)) 14px 18px/23px 1px no-repeat}.app.app .side .sb-grp:has(+ .nv[hidden]){display:none}' +
+      // One slim top row: Geri, the module's name in thin spaced capitals, and the tools; no title band pushing the page down (decision 466).
+      '.wrap.wrap,.app.dar .wrap.wrap{padding-top:14px;padding-left:20px;padding-right:20px}' +
+      '.mhead.mhead{display:flex!important;flex-wrap:nowrap;align-items:center;gap:8px;height:36px;min-height:36px;margin:0}.mhead>.ph,.mhead>span:empty{display:none!important}' +
+      '.mhead>.mod{order:-1;margin-left:var(--geri,0px);line-height:36px;transition:margin-left .2s cubic-bezier(.22,1,.36,1)}.mhead>.sag{margin-left:auto}' +
+      (sayfa === 'omni' ? '.wrap.wrap{gap:14px}' : '') + '}' +
+      '.mhead .mod.mod{font-size:16px!important;font-weight:400;letter-spacing:.2em;text-transform:uppercase;background:none;padding-bottom:0;text-align:left;color:var(--fg)}' +
+      '@media (prefers-reduced-motion:reduce){.ds-hazir .app.app,.app.app .side .sb-brand img,.mhead>.mod{transition:none}}' +
       (sayfa === 'portfoy' ? '#v{display:flex;flex-direction:column;gap:14px}#v>*{margin-top:0;margin-bottom:0;min-width:0}#v>.pf-geri{align-self:flex-start}' : '') +
       // inside the panel the shell's own Geri is the only one shown; the card's button stays for the trail (decision 459)
       (icte ? '.row.acik>.ds-geri,.pf-geri{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);padding:0!important;margin:0!important}' : '') +
@@ -133,6 +152,15 @@
   };
   // Under the logo every module says "CRM" (owner, 14 Dec 2026). The page's own subtitle stays in the page, hidden
   // (Tahsilat reads it for its top title), and a "CRM" label takes its place.
+  // The module's name stands right after the panel's Geri button; --geri is the room that button takes.
+  const geriYeri = () => {
+    // an English word: capitals without the Turkish dotted İ
+    if (sayfa === 'omni') document.querySelectorAll('.mhead .mod, .side .sb-grp').forEach((e) => { if (/omnichannel/i.test(e.textContent)) e.lang = 'en'; });
+    const g = kabuk && kabuk.document.getElementById('dsGeri'); if (!g) return;
+    const yaz = () => document.documentElement.style.setProperty('--geri', (g.offsetWidth ? g.offsetWidth + 18 : 0) + 'px');
+    yaz(); new ResizeObserver(yaz).observe(g, { box: 'border-box' });
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ds-hazir')));  // no opening animation on the first paint
+  };
   const altYazi = () => {
     const e = document.querySelector('.sb-brand .sb-t'); if (!e || document.querySelector('.ds-crm')) return;
     const c = document.createElement('span'); c.className = 'sb-t ds-crm'; c.textContent = 'CRM';
@@ -301,6 +329,6 @@
     if (act && cik && cik.parentElement !== act) act.append(cik);
   };
   if (kabuk) document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && kabuk.document.body.classList.contains('asisAcik')) kabuk.dsAsistan(false); });
-  const basla = () => { kur(); gorunum(); altYazi(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
+  const basla = () => { kur(); gorunum(); altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();
