@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=56"></script>
+<script src="moduller.js?v=57"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2251,7 +2251,7 @@ const Isler = (() => {
   }
 
   // The cargo step: company and tracking number are typed here; the row is Satış's shipment, opened now if the quote did not open one.
-  const kargoKutu = (i, kg) => bolum(kg?.takip_no ? 'tamam' : 'bekle', 'Kargo', kg?.takip_no ? '' : 'numara gelince de yazabilirsiniz', '', `<div class="pf-krg"><label class="pf-lb">Kargo Firması<input class="pf-in" id="kgF" value="${esc(kg?.kargo_firma || '')}" list="kgL"><datalist id="kgL"><option value="Yurtiçi Kargo"><option value="Aras Kargo"><option value="MNG Kargo"><option value="DHL"><option value="PTT Kargo"><option value="Sürat Kargo"></datalist></label>
+  const kargoKutu = (i, kg) => bolum(kg?.takip_no ? 'tamam' : 'bekle', 'Kargo', kg?.takip_no ? '' : 'numara gelince de yazabilirsiniz', `<button type="button" class="pf-btn" data-kkart="${i.id}">Manuel Bilgi Fişi</button>`, `<div class="pf-krg"><label class="pf-lb">Kargo Firması<input class="pf-in" id="kgF" value="${esc(kg?.kargo_firma || '')}" list="kgL"><datalist id="kgL"><option value="Yurtiçi Kargo"><option value="Aras Kargo"><option value="MNG Kargo"><option value="DHL"><option value="PTT Kargo"><option value="Sürat Kargo"></datalist></label>
       <label class="pf-lb">Takip Numarası<input class="pf-in" id="kgT" value="${esc(kg?.takip_no || '')}"></label><button class="pf-btn" data-kargoyaz="${i.id}">Kaydet</button></div>`);
   // ac: opened with the Kaydet button; a new tracking number then brings the ready customer message straight up (decision 493).
   async function kargoYaz(isId, ac) {
@@ -2729,6 +2729,36 @@ const Isler = (() => {
     w.document.open(); w.document.write(h); w.document.close(); w.focus(); return h;
   }
 
+  // ---- "Manuel Bilgi Fişi": the slip stuck on a parcel taken to the courier by hand (decision 494): firm, person, phone; one card per device, eight on an A4 sheet.
+  // The page prints as soon as it opens. The texts can be changed on the page itself before printing.
+  function kargoKartHtml(isId) {
+    const i = S.is.find((x) => x.id === isId), m = i && S.musteri.find((x) => x.id === i.musteri_id), il = S.iletisim.filter((x) => x.musteri_id === i?.musteri_id && x.deger), kisiler = S.kisi.filter((k) => k.musteri_id === i?.musteri_id), k = kisiler.find((x) => x.ana) || kisiler[0];
+    const no = (il.find((x) => x.tur === 'cep' && k && x.kisi_id === k.id) || il.find((x) => x.tur === 'whatsapp') || il.find((x) => x.tur === 'cep') || il.find((x) => x.tur === 'sabit'))?.deger, tel = no ? telYaz(no) : '', ad = m?.ad || '', kim = k?.ad || '';
+    const logo = document.querySelector('.side img.lg.l')?.src || '', adres = i?.teslim_adresi || m?.adres || '', adet = Math.min(8, Math.max(1, firmaCihaz(i?.musteri_id).length));
+    const sat = (l, k2, v) => `<dt>${l}</dt><dd class="${k2} ${v ? '' : 'bos'}" contenteditable="plaintext-only" data-a="${k2}">${esc(v)}</dd>`, eksik = [!kim && 'alıcı adı', !tel && 'telefon', !adres && 'adres'].filter(Boolean).join(', ');
+    const kart = `<article class="k"><dl>${sat('Firma', 'fi', ad)}${sat('Alıcı', 'ki', kim)}${sat('Telefon', 'te', tel)}${sat('Adres', 'ad', adres)}</dl><div class="go"><span>Gönderen</span>${logo ? `<img src="${logo}" alt="Dijital Santral">` : '<b>Dijital Santral</b>'}</div></article>`;
+    return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bilgi Fişi - ${esc(ad)}</title>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap"><style>
+      @page{size:A4;margin:8mm}*{box-sizing:border-box}body{margin:0;font-family:'Google Sans',system-ui,sans-serif;color:#0A1226;background:#fff}
+      .ust{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 16px;border-bottom:1px solid #E6DFCE;font-size:14px}.ust select,.ust button{font:inherit;min-height:40px;padding:0 14px;border:1px solid #cfc8b8;border-radius:8px;background:#fff;color:inherit}.ust button{background:#6a4fd8;border-color:#6a4fd8;color:#fff;font-weight:700;cursor:pointer}.ust label{display:flex;gap:8px;align-items:center}.ust small{color:#4a546b}.ek{color:#b0307e}
+      main{display:grid;grid-template-columns:repeat(auto-fill,97mm);width:194mm;max-width:100%;margin:8mm auto}
+      .k{width:97mm;height:70mm;padding:7mm;border:1px dashed #9aa1b0;display:flex;flex-direction:column;gap:1.5mm;overflow:hidden;break-inside:avoid}.k>*{flex:none}dl{margin:0;display:grid;grid-template-columns:15mm minmax(0,1fr);gap:1.6mm 2mm;align-items:baseline}dt{font-size:9pt;color:#4a546b}dd{margin:0;overflow-wrap:anywhere;line-height:1.2}dd.bos{border-bottom:1px solid #9aa1b0;min-height:6mm}.fi{font-size:16pt;font-weight:700}.ki{font-size:13pt;font-weight:500}.te{font-size:16pt;font-weight:700;font-variant-numeric:tabular-nums}.ad{font-size:11pt;line-height:1.3}
+      .go{margin-top:auto;display:flex;align-items:center;gap:3mm;border-top:1px solid #d9d4c6;padding-top:2mm;font-size:9pt;color:#4a546b}.go img{height:6mm;width:auto}[contenteditable]:focus{outline:2px solid #896eef;outline-offset:2px}[hidden]{display:none!important}
+      @media print{.ust{display:none}main{margin:0}}</style></head><body>
+      <div class="ust"><button type="button" id="yz">Yazdır</button><label>Fiş Sayısı<select id="ad">${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<option ${n === adet ? 'selected' : ''}>${n}</option>`).join('')}</select></label>${eksik ? `<b class="ek">Kartta eksik: ${eksik}. Fişin üstüne tıklayıp yazın.</b>` : ''}<small>Yazıların üstüne tıklayıp düzeltebilirsiniz. Kesik çizgiden kesin.</small></div>
+      <main></main><template>${kart}</template><script>
+      const M=document.querySelector('main'),T=document.querySelector('template'),A=document.getElementById('ad'),Y={};
+      const ciz=()=>{M.innerHTML='';for(let n=0;n<+A.value;n++){const k=T.content.cloneNode(true);k.querySelectorAll('[data-a]').forEach(e=>{if(e.dataset.a in Y)e.textContent=Y[e.dataset.a];});M.append(k);}sig();};
+      const sig=()=>M.querySelectorAll('.k').forEach(k=>{const f=k.querySelector('.fi');const a=k.querySelector('.ad');let s=16,z=11;f.style.fontSize=a.style.fontSize='';while(k.scrollHeight>k.clientHeight&&s>9){f.style.fontSize=(--s)+'pt';if(z>8.5)a.style.fontSize=(z-=.5)+'pt';}});
+      M.addEventListener('input',e=>{const a=e.target.dataset.a;Y[a]=e.target.textContent;M.querySelectorAll('[data-a="'+a+'"]').forEach(x=>{if(x!==e.target)x.textContent=Y[a];});sig();});
+      A.onchange=ciz;document.getElementById('yz').onclick=()=>print();ciz();
+      Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>{sig();${eksik ? '' : 'setTimeout(()=>print(),200);'}});<\/script></body></html>`;
+  }
+  function kargoKarti(isId) {
+    const h = kargoKartHtml(isId), w = window.open('', '_blank'); if (!w) { uyar('Açılır pencere engellendi; tarayıcıda bu sayfaya izin verin.'); return; }
+    w.document.open(); w.document.write(h); w.document.close(); w.focus();
+  }
+
   const kartHata = (e) => e?.code === '42501' && /row-level security/i.test(e?.message || '') ? 'Bu işlem için yetkiniz yok.' : (e?.message || 'Kaydedilemedi.');
   async function isDegistir(id, patch) {
     try { const r = await api.degistir('portfoy_is', { id }, patch); if (!r) throw new Error('Bu işlem için yetkiniz yok.'); S.kk.hata = ''; await yenile(); uyar('Kaydedildi.', true); }
@@ -2957,12 +2987,13 @@ const Isler = (() => {
       if (k.dataset.knotkaydet != null) { const x = $('#kNot').value.trim(), i = S.is.find((y) => y.id === S.kid); if (!x) return uyar('Önce notu yazın.');
         return api.ekle('portfoy_not', { musteri_id: i.musteri_id, metin: x, is_id: i.id, yazan_rol: S.rol }).then(() => { S.kk.notAcik = false; return yenile(); }).then(() => uyar('Not eklendi.', true)).catch(hata); }
     }
-    const f = e.target.closest('[data-omni],[data-dac],[data-danons],[data-cbagla],[data-teslim],[data-dindir],[data-dsil],[data-cduzen],[data-vpnhaber],[data-evmail],[data-evgetir]');
+    const f = e.target.closest('[data-omni],[data-dac],[data-danons],[data-cbagla],[data-teslim],[data-dindir],[data-dsil],[data-cduzen],[data-kkart],[data-vpnhaber],[data-evmail],[data-evgetir]');
     if (f && !f.closest('dialog')) {
       if (f.dataset.omni != null) return OMNI();
       if (f.dataset.dac) return dosyaAc(f.dataset.dac);
       if (f.dataset.evmail) { delete EVM[f.dataset.evmail]; return evrakMail(f.dataset.evmail, false); }
       if (f.dataset.evgetir) return evrakGetir(f.dataset.evm, Number(f.dataset.evgetir), f);
+      if (f.dataset.kkart) return kargoKarti(f.dataset.kkart);
       if (f.dataset.cduzen) return cihazKart(f.dataset.cduzen);
       if (f.dataset.vpnhaber) return vpnHaber(f.dataset.vpnhaber);
       if (f.dataset.dindir) return dosyaIndir(f.dataset.dindir);
@@ -2980,7 +3011,7 @@ const Isler = (() => {
     if (t.dataset.isf) { S.isf = t.dataset.isf; ciz(); }
   });
 
-  return { acik, aktifAdim, banaDusen, kart, kartAc, tamKart, ac, adimlar, kisiSayilari, acPencere, mesajDoldur, mesajUygun, mesajAc, dosyaEkle, dosyaYukle, dosyaAc, evrakBolumu, evrakGorur, fotoOku, senaryoFormu, senaryoBolumu, cihazBagla, teslimFormu, teslimHtml };
+  return { acik, aktifAdim, banaDusen, kart, kartAc, tamKart, ac, adimlar, kisiSayilari, acPencere, mesajDoldur, mesajUygun, mesajAc, dosyaEkle, dosyaYukle, dosyaAc, evrakBolumu, evrakGorur, fotoOku, senaryoFormu, senaryoBolumu, cihazBagla, teslimFormu, teslimHtml, kargoKartHtml };
 })();
 
 </script>
