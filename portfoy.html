@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=58"></script>
+<script src="moduller.js?v=59"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2203,9 +2203,9 @@ const Isler = (() => {
       const g = ak.gerekli || [], cihazAd = g.includes('cihaz_mac') && !ak.kilit, kargoAd = ak.mesaj === 'kargo', teknikAd = ak.kilit && ak.kuyruk === 'teknik_santral', yerAd = /Yerinde Kurulumu/.test(ak.baslik), kim = esc(kisi(ak.sorumlu) || 'Teknik Destek');
       const son = !ad.some((a) => a.sira > ak.sira), sonra = ad.find((a) => a.sira > ak.sira);
       const ne = cihazAd ? 'Bu firmaya cihaz gidecek mi? Birini seçin.' : kargoAd ? (cihazsiz(i) ? 'Telefon gitmiyor; VPN cihazını bağlayın ve kargo bilgisini yazın.' : 'Kutuya koyduğunuz cihazları bağlayın, kargo firmasını ve takip numarasını yazın.')
-        : yerAd ? `Adnan Bey cihazları yerinde kurar. Bitince adımı kapatın; ${kisi(sonra?.sorumlu) || 'Teknik Destek'} haber alır.`
-        : teknikAd ? (yon() ? `Sıra ${kisi(ak.sorumlu) || 'Teknik Destek'} tarafında. "Yapıldı" haberi gelince adımı kapatın.` : 'Kurulumu yapın, bitince düğmeye basın; sıra kendiliğinden ilerler.')
-        : g.includes('senaryo') ? 'Okuttuğunuz anonsları ve senaryoyu kontrol edin. Adımı bitirince teknik ekibe haber gider.'
+        : yerAd ? `Adnan Bey cihazları yerinde kurar. Bitince adımı kapatın, sonra ${kisi(sonra?.sorumlu) || 'Teknik Destek'} için Haber Ver'e basın.`
+        : teknikAd ? (yon() ? `Sıra ${kisi(ak.sorumlu) || 'Teknik Destek'} tarafında. Önce haber verin; "Yapıldı" cevabı gelince adımı kapatın.` : 'Kurulumu yapın, bitince düğmeye basın; sıra kendiliğinden ilerler.')
+        : g.includes('senaryo') ? 'Okuttuğunuz anonsları ve senaryoyu kontrol edin. Adımı bitirince teknik ekibe haberi siz gönderirsiniz.'
         : ak.baslik === 'Numara Taşıma' ? 'Santral ve senaryo hazır. Taşımayı Numara Taşıma ekranından yürütün; numaralar geçince adımı kapatın.'
         : ak.mesaj === 'egitim' ? 'Teslim formunu hazırlayın ve firmaya e-postayla gönderin.' : ak.baslik === 'Ödeme ve Muhasebe' ? 'Ödemeyi ya da ödeme talimatını alın, faturayı Paraşüt\'te açın.'
         : ak.mesaj === 'bilgilendirme' ? 'Son adım: destek, panel ve fatura bilgilerini tek mesajla gönderin.' : kurIs && ak.sira === 1 ? 'Santral türünü, dahili paketini ve adresi kontrol edin.' : '';
@@ -2222,12 +2222,13 @@ const Isler = (() => {
         ${kurIs && cihazGorur() && (!cihazsiz(i) || vpnVar(i)) && (cihazAd || kargoAd || yerAd || (teknikAd && g.includes('cihaz_mac')) || ak.mesaj === 'egitim') ? cihazBolumu(i, acikIs) : ''}
         ${kargoAd && yon() ? kargoKutu(i, kg) : ''}
         ${teknikAd && g.includes('cihaz_mac') ? `<div class="pf-krl"><b>Kurulacak:</b> ${[m?.santral_turu ? ST_[m.santral_turu] : '', `${kulD ?? m?.dahili ?? '–'} dahili`, cihazsiz(i) ? CH[i.cihaz] : `${cih.length} cihaz`].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
+        ${yon() && teknikSira(i.id) ? (() => { const z = haberZamani(i.id, ak); return bolum(z ? 'tamam' : 'bekle', `${kim} İçin Haber`, z ? `son gönderim ${saat(z)}` : 'henüz gönderilmedi; siz göndermeden gitmez', `<button class="pf-btn" data-haber="${i.id}">${z ? 'Yeniden Haber Ver' : 'Haber Ver'}</button>`, ''); })() : ''}
         ${snGoster ? `${senaryoFormu(i.musteri_id)}<div class="pf-kb"><button class="pf-btn" data-kdosya="${i.id}" data-tur="anons">Anons Dosyası Ekle</button></div>` : ''}
         ${ak.baslik === 'Numara Taşıma' ? '<div class="pf-kb"><button class="pf-btn" data-tasimaac="">Numara Taşıma\'yı Aç</button></div>' : ''}
         ${ak.baslik === 'Ödeme ve Muhasebe' && /^https?:/.test(m?.parasut_url || '') ? `<div class="pf-kb"><a class="pf-btn" href="${esc(m.parasut_url)}" target="_blank" rel="noopener">Paraşüt'te Aç</a></div>` : ''}
       ${kd.hata ? `<div class="pf-khata">${esc(kd.hata)}${yon() && ak && kd.eksikAdim === ak.id ? ` <button class="pf-btn" data-eksikle="${ak.id}">Eksikle Devam Et</button>` : ''}</div>` : ''}
         <div class="alt"><span class="kim"><span class="et">Sorumlu</span>${sorAl(ak)}<small>${ak.sorumlu === benId() ? '' : ak.goruldu ? `Gördü ${saat(ak.goruldu)}` : 'Henüz görmedi'}${gonderildi(ak) ? ' Mesaj Gönderildi ✓' : ''}</small></span><span class="dg">
-          ${yon() && teknikSira(i.id) ? `<button class="pf-btn" data-haber="${i.id}">Haber Ver</button>` : ''}${ak.mesaj && mesajUygun(ak.mesaj, i) ? `<button class="pf-btn" data-kmesaj="${i.id}" data-adim="${ak.id}">Müşteriye Mesaj</button>` : ''}
+          ${ak.mesaj && mesajUygun(ak.mesaj, i) ? `<button class="pf-btn" data-kmesaj="${i.id}" data-adim="${ak.id}">Müşteriye Mesaj</button>` : ''}
           ${kapatabilir(ak) ? `${yon() ? `<button class="pf-sd link" data-aatla="${ak.id}">Adımı Atla</button>` : ''}<button class="pf-btn ana primary" data-atamam="${ak.id}">${teknikAd ? 'Kurulum Yapıldı' : son ? 'İşi Tamamla' : 'Bitir ve Devam Et'}</button>` : ''}</span></div></section>`; };
     return `<button class="pf-geri link" data-isgeri="">← Geri</button>
     <div class="pf-kartis">
@@ -2448,17 +2449,18 @@ const Isler = (() => {
       <div class="pf-g2"><label>Dosya Türü<select id="dTur" ${c ? 'disabled' : ''}>${Object.entries(DT).filter(([k]) => k !== 'cihaz_foto' || c).map(([k, l]) => `<option value="${k}" ${k === tur ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         <label id="dAnT">Anons Türü<select id="dAnons">${Object.entries(AT).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label></div>
       <label>Dosya<input type="file" id="dFile" required></label>
-      <label>Dosya Adı<input id="dAd" placeholder="Boş bırakılırsa dosyanın kendi adı"></label>
+      <label id="dAdT">Dosya Adı<input id="dAd" placeholder="Boş bırakılırsa dosyanın kendi adı"></label>
       <span style="color:var(--muted);font-size:13px">En fazla 15 MB. Yüklenen dosya değiştirilemez; yanlışsa yenisini ekleyin.</span>
       <div class="note" id="kHata" hidden></div>
       <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="pf-btn" id="kKapat">Kapat</button><button class="pf-btn ana primary" id="dYukle">Yükle</button></div></form>`;
     const tr_ = () => $('#dTur').value, ayarla = () => { const an = tr_() === 'anons'; $('#dAnT').hidden = !an;
-      $('#dFile').accept = an ? 'audio/*' : tr_() === 'cihaz_foto' ? 'image/*' : ''; if (an) $('#dAd').value = anonsAdi(mid, $('#dAnons').value); };
-    $('#dTur').onchange = ayarla; $('#dAnons').onchange = ayarla; $('#kKapat').onclick = () => d.close();
+      $('#dFile').accept = an ? 'audio/*' : tr_() === 'cihaz_foto' ? 'image/*' : ''; $('#dFile').multiple = an; const cok = an && $('#dFile').files.length > 1; if (cok) $('#dAnT').hidden = true; $('#dAdT').hidden = cok; $('#dYukle').textContent = cok ? `${$('#dFile').files.length} Anonsu Yükle` : 'Yükle'; $('#dAd').value = an && !cok ? anonsAdi(mid, $('#dAnons').value) : ''; };
+    $('#dTur').onchange = ayarla; $('#dAnons').onchange = ayarla; $('#dFile').onchange = ayarla;   // several recordings keep their own names $('#kKapat').onclick = () => d.close();
     $('#fDosya').onsubmit = async (ev) => { ev.preventDefault(); const n = $('#kHata'), b = $('#dYukle'); n.hidden = true; b.disabled = true;
-      try { await dosyaYukle({ isId: isId || null, musteriId: mid, cihazId: c?.id || null, tur: tr_(), file: $('#dFile').files[0], ad: $('#dAd').value });
-        d.close(); if (S.v === 'is') await kartYukle(); if (c) await fotoHazirla(mid); ciz(); uyar('Dosya eklendi.', true); if (o.sonra) o.sonra(); }
-      catch (e) { b.disabled = false; n.textContent = kartHata(e); n.hidden = false; } };
+      const F = [...$('#dFile').files], cok = F.length > 1; let oldu = 0;
+      try { for (const f of F.length ? F : [null]) { if (cok) b.textContent = `Yükleniyor… ${oldu + 1} / ${F.length}`; if (!cok || !(S.dosya || []).some((x) => x.is_id === (isId || null) && x.tur === 'anons' && x.ad === f.name)) await dosyaYukle({ isId: isId || null, musteriId: mid, cihazId: c?.id || null, tur: tr_(), file: f, ad: cok ? '' : $('#dAd').value }); oldu++; }
+        d.close(); if (S.v === 'is') await kartYukle(); if (c) await fotoHazirla(mid); ciz(); uyar(cok ? `${F.length} anons eklendi.` : 'Dosya eklendi.', true); if (o.sonra) o.sonra(); }
+      catch (e) { b.disabled = false; b.textContent = 'Yeniden Dene'; if (cok) await dene(kartYukle); n.textContent = (cok && oldu ? `${oldu} dosya yüklendi, sonra durdu. ` : '') + kartHata(e); n.hidden = false; } };
     ayarla(); if (!d.open) d.showModal();
   }
   const belge = (ad, alt, dg) => `<div class="pf-kis pf-blg"><span class="im">${ik('evrak')}</span><span class="ad"><b>${ad}</b><small>${alt}</small></span><span class="dg">${dg}</span></div>`;
@@ -2947,33 +2949,36 @@ const Isler = (() => {
     try { const r = await api.degistir('portfoy_is_adim', { id }, { durum }); if (!r) throw new Error('Bu adım size atanmadı');
       if (kartta) S.kk.hata = ''; await yenile();
       const s = i0 && aktifAdim(i0.id); if (bitti && kurulum && s && atlanir(i0, s)) { await api.degistir('portfoy_is_adim', { id: s.id }, { durum: 'atlandi' }); await yenile(); }
-      if (kartta) scrollTo(0, 0); uyar(durum === 'tamam' ? 'Adım tamamlandı.' : 'Adım atlandı.', true); await haberVer(S.adim.find((a) => a.id === id)?.is_id, true); }
+      if (kartta) scrollTo(0, 0); uyar((durum === 'tamam' ? 'Adım tamamlandı.' : 'Adım atlandı.') + haberHatirlat(S.adim.find((a) => a.id === id)?.is_id), true); }
     catch (e) { const t = kartHata(e), eksik = /eksikler var/i.test(t);   // something is missing: show it on the card, where it can be filled in or passed
       if (!kartta && eksik) await kartAc(S.adim.find((a) => a.id === id).is_id);
       if (S.v === 'is') { S.kk.hata = t; S.kk.eksikAdim = eksik ? id : null; ciz(); } uyar(t); }
   }
 
-  // ---- telling the technician it is his turn: the mail to destek@ leaves by itself, WhatsApp opens with the same text (no WhatsApp API yet).
+  // ---- telling the technician it is his turn. NOTHING leaves by itself (owner, 17 Dec 2026, decision 497, replaces 475): the owner opens the window and presses send.
+  const haberHatirlat = (isId) => { const a = yon() && teknikSira(isId); return a ? ` ${kisi(a.sorumlu) || 'Teknik Destek'} için haber gönderilmedi; hazır olunca Haber Ver'e basın.` : ''; };
+  const haberZamani = (isId, a) => S.notlar.filter((n) => n.is_id === isId && n.metin.endsWith(': ' + a.baslik) && /için (e-posta gönderildi|WhatsApp mesajı açıldı)/.test(n.metin)).map((n) => n.zaman).sort().at(-1);
   const teknikSira = (isId) => { const a = aktifAdim(isId); return a && a.kilit && a.kuyruk === 'teknik_santral' ? a : null; };
   function haberMetni(i, a) {
-    const m = S.musteri.find((x) => x.id === i.musteri_id), kg = KG[i.id], cih = telefonlar(i.musteri_id), vpnC = vpnCihaz(i.musteri_id), yer = i.kurulum_sekli === 'yerinde', ilk = (kisi(a.sorumlu) || '').split(' ')[0];
+    const m = S.musteri.find((x) => x.id === i.musteri_id), kg = KG[i.id], cih = telefonlar(i.musteri_id), yer = i.kurulum_sekli === 'yerinde', ilk = (kisi(a.sorumlu) || '').split(' ')[0];
     const eksik = ((S.kk?.eksik || []).find(([x]) => x.id === a.id)?.[1] || []).filter((x) => x !== "MAC'li Cihaz"), kul = S.hizmet.find((h) => h.musteri_id === m.id && h.tur === 'santral')?.adet ?? m.dahili;
     const ust = `Merhaba${ilk ? ' ' + ilk : ''},\n\n`, not = eksik.length ? `\nHenüz gelmeyen bilgi: ${eksik.join(', ')}. Gelince ayrıca iletilecek.\n` : '';
     const yet = S.kisi.filter((k) => k.musteri_id === m.id).sort((x, y2) => y2.ana - x.ana)[0]?.ad, tel = S.iletisim.filter((x) => x.musteri_id === m.id && ['whatsapp', 'cep'].includes(x.tur)).sort((x, y2) => (y2.tur === 'whatsapp') - (x.tur === 'whatsapp'))[0]?.deger, kime = [yet, tel && telYaz(tel)].filter(Boolean).join(' · ');
     const sat = (l, v) => v ? `${l} :: ${v}\n` : '', is = (L) => `\n## Yapılacaklar\n${L.map((x, n) => `${n + 1}. ${x}`).join('\n')}\n`;
-    if ((a.gerekli || []).includes('senaryo')) return `${ust}**${m.ad}** için ${eksik.length ? 'senaryo ve anons kurulumu sırası sizde.' : 'senaryo ve anonslar hazır, kurabilirsiniz.'}\n\n${sat('Santral', ST_[m.santral_turu])}${sat('Dahili', kul)}${sat('Çalışma Saatleri', m.anons_ayar?.saat && String(m.anons_ayar.saat).replace(/\s*\n\s*/g, ' · '))}${is([anonsDosya(i.id).length ? 'Ekteki ses dosyalarını santrale yükleyin.' : 'Ayrı e-postayla gelen ses dosyalarını santrale yükleyin.', 'Kuyruk ve yönlendirmeleri kurup bir deneme araması yapın.', 'Bitince **"Senaryo ve anons kuruldu"** diye yanıt verin.'])}${not}`;
+    if ((a.gerekli || []).includes('senaryo')) return `${ust}**${m.ad}** için ${eksik.length ? 'senaryo ve anons kurulumu sırası sizde.' : 'senaryo ve anonslar hazır, kurabilirsiniz.'}\n\n${sat('Santral', ST_[m.santral_turu])}${sat('Dahili', kul)}${sat('Çalışma Saatleri', m.anons_ayar?.saat && String(m.anons_ayar.saat).replace(/\s*\n\s*/g, ' · '))}${is([anonsDosya(i.id).length ? `Ekteki ${anonsDosya(i.id).length} ses dosyasını santrale yükleyin${anonsPaket(i.id).length > 1 ? ` (${anonsPaket(i.id).length} e-postada gelir)` : ''}.` : 'Ayrı e-postayla gelen ses dosyalarını santrale yükleyin.', 'Kuyruk ve yönlendirmeleri kurup bir deneme araması yapın.', 'Bitince **"Senaryo ve anons kuruldu"** diye yanıt verin.'])}${not}`;
     const yok = i.cihaz === 'yok', kendi = i.cihaz === 'kendi', cihaz = yok ? 'Yok, cep telefonlarına yönlendirilecek' : kendi ? 'Firmanın kendi telefonları' : cih.length ? `${cih.length} adet` : 'Liste hazırlanıyor, ayrıca iletilecek';
     const kur = yok ? 'Cihaz kurulumu yok; çağrılar cep telefonlarına yönlendirilecek. Numaralar senaryoyla gelecek.' : yer ? 'Cihazlar yerinde kuruldu. Adnan Bey\'in verdiği uzaktan bağlantıyla cihazları santrale tanıtın.'
       : kendi ? 'Firma WhatsApp destek hattına yazınca kendi telefonlarını santrale tanıtın.' : 'Cihazlar firmaya ulaşınca destek hattına WhatsApp\'tan yazacaklar; yazınca cihazları kurun.';
-    return `${ust}**${m.ad}** için santral kurulumu sırası sizde.\n\n${sat('Kurulum', KS[i.kurulum_sekli])}${sat('Santral', ST_[m.santral_turu] || '-')}${sat('Açılacak Dahili', kul ?? '-')}${sat('Cihaz', cihaz)}${sat('Kargo', !yok && !kendi && !yer && kg ? [kg.kargo_firma, kg.takip_no].filter(Boolean).join(' · ') : '')}${sat('VPN', vpnVar(i) ? `Var, kurulumu ${vpnKisi() || 'VPN ekibi'} yapacak` : '')}${sat('Yetkili', kime)}${cih.length || vpnC.length ? `\n## Cihazlar\n${[...cih, ...vpnC].map((c) => `- ${c.tur === 'vpn' ? 'VPN cihazı: ' : ''}${c.model} · ${c.mac || 'MAC yok'}`).join('\n')}\n` : ''}${is([`${ST_[m.santral_turu] ? ST_[m.santral_turu] + ' üzerinde santrali' : 'Santrali'} açın${kul ? `, ${kul} dahiliyi tanımlayın` : ''}.`, kur, 'Bitince **"Kurulum yapıldı"** diye yanıt verin. Senaryo ve anonslar ondan sonra gelecek.'])}${not}`;
+    return `${ust}**${m.ad}** için santral kurulumu sırası sizde.\n\n${sat('Kurulum', KS[i.kurulum_sekli])}${sat('Santral', ST_[m.santral_turu] || '-')}${sat('Açılacak Dahili', kul ?? '-')}${sat('Cihaz', cihaz)}${sat('Kargo', !yok && !kendi && !yer && kg ? [kg.kargo_firma, kg.takip_no].filter(Boolean).join(' · ') : '')}${sat('Yetkili', kime)}${cih.length ? `\n## Cihazlar\n${cih.map((c) => `- ${c.model} · ${c.mac || 'MAC yok'}`).join('\n')}\n` : ''}${is([`${ST_[m.santral_turu] ? ST_[m.santral_turu] + ' üzerinde santrali' : 'Santrali'} açın${kul ? `, ${kul} dahiliyi tanımlayın` : ''}.`, kur, 'Bitince **"Kurulum yapıldı"** diye yanıt verin. Senaryo ve anonslar ondan sonra gelecek.'])}${not}`;
   }
-  const anonsDosya = (isId) => (S.dosya || []).filter((x) => x.is_id === isId && x.tur === 'anons' && /\.(wav|mp3)$/i.test(x.ad)).slice(0, 5);
+  const anonsDosya = (isId) => (S.dosya || []).filter((x) => x.is_id === isId && x.tur === 'anons' && /\.(wav|mp3)$/i.test(x.ad)).sort((x, y) => x.ad.localeCompare(y.ad, 'tr'));
+  const anonsPaket = (isId) => { const P = []; let b = 0; for (const x of anonsDosya(isId)) { const n = x.boyut || 2e6; if (!P.length || P.at(-1).length >= 5 || b + n > 7.5e6) { P.push([]); b = 0; } P.at(-1).push(x); b += n; } return P; };
   const duzMetin = (t) => t.replace(/^## (.+)$/gm, '*$1*').replace(/\*\*(.+?)\*\*/g, '*$1*').replace(/ :: /g, ': ');
-  async function ekHazirla(isId) {
-    return Promise.all(anonsDosya(isId).map(async (x) => { const r = await fetch(await api.dosyaUrl(x.yol)); if (!r.ok) throw new Error('bad_attachment');
+  async function ekHazirla(L) {
+    return Promise.all(L.map(async (x) => { const r = await fetch(await api.dosyaUrl(x.yol)); if (!r.ok) throw new Error('bad_attachment');
       const u = new Uint8Array(await r.arrayBuffer()); let s = ''; for (let n = 0; n < u.length; n += 32768) s += String.fromCharCode(...u.subarray(n, n + 32768)); return { ad: x.ad, veri: btoa(s) }; }));
   }
-  async function haberVer(isId, hemen) {
+  async function haberVer(isId) {
     const i = S.is.find((x) => x.id === isId), a = teknikSira(isId); if (!i || !a || !yon()) return;
     if (S.v !== 'is' || S.kid !== isId) await kartAc(isId);
     const d = $('#dlg'), metin = haberMetni(i, a), ad = kisi(a.sorumlu) || 'Teknik Destek', m = S.musteri.find((x) => x.id === i.musteri_id);
@@ -2981,18 +2986,21 @@ const Isler = (() => {
       <div style="white-space:pre-wrap;font-size:14px;line-height:1.55;border:1px solid var(--line);border-radius:10px;padding:16px 18px;max-height:46vh;overflow:auto">${esc(metin).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^## (.+)$/gm, '<b>$1</b>').replace(/ :: /g, ': ')}</div>
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="pf-btn" data-hb="kapat">Kapat</button><button type="button" class="pf-btn" data-hb="posta">E-posta Gönder</button><button type="button" class="pf-btn ana primary" data-hb="wa">WhatsApp'ta Aç</button></div></div>`;
     const not = (t) => { $('#hbNot', d).textContent = t; }, yaz = (t) => api.ekle('portfoy_not', { musteri_id: i.musteri_id, is_id: isId, metin: t, yazan_rol: S.rol }).then(yenile).catch(() => {}), pb = d.querySelector('[data-hb=posta]');
+    let giden = 0;   // parts already sent: a retry goes on from there, never sends the first ones again
     const posta = async () => { pb.disabled = true; not('E-posta gönderiliyor…');
-      try { await api.gorev(`${m.ad} · ${a.baslik}`.slice(0, 200), metin, await ekHazirla(isId)); not('E-posta destek@dijitalsantral.com adresine gitti. WhatsApp için aşağıdaki düğmeye basıp kişiyi seçin.'); pb.textContent = 'Yeniden Gönder'; await yaz(`${ad} için e-posta gönderildi (destek@): ${a.baslik}`); }
-      catch (e) { not(e.message === 'needs_reauth' ? 'E-posta gitmedi: posta kutusunun şifresi yenilenmeli.' : e.message === 'bad_attachment' ? 'E-posta gitmedi: anons dosyası eklenemedi (en fazla 8 MB).' : 'E-posta gitmedi. Yeniden deneyin ya da WhatsApp ile iletin.'); }
+      try { const P = (a.gerekli || []).includes('senaryo') ? anonsPaket(isId) : [], N = Math.max(1, P.length), konu = `${m.ad} · ${a.baslik}`.slice(0, 180);
+        for (let n = giden; n < N; n++) { if (N > 1) not(`E-posta gönderiliyor… ${n + 1} / ${N}`); await api.gorev(N > 1 ? `${konu} (${n + 1}/${N})` : konu, n ? `**${m.ad}** için ses dosyalarının devamı (${n + 1}/${N}).\n\n${P[n].map((x) => '- ' + x.ad).join('\n')}` : metin, await ekHazirla(P[n] || [])); giden = n + 1; }
+        giden = 0; not(`${N > 1 ? `${N} e-posta (${P.flat().length} ses dosyası)` : 'E-posta'} destek@dijitalsantral.com adresine gitti. WhatsApp için aşağıdaki düğmeye basıp kişiyi seçin.`); pb.textContent = 'Yeniden Gönder'; await yaz(`${ad} için e-posta gönderildi (destek@): ${a.baslik}`); }
+      catch (e) { not((giden ? `İlk ${giden} e-posta gitti, kalanı gitmedi; yeniden basınca kaldığı yerden sürer. ` : '') + (e.message === 'needs_reauth' ? 'E-posta gitmedi: posta kutusunun şifresi yenilenmeli.' : e.message === 'bad_attachment' ? 'E-posta gitmedi: anons dosyası eklenemedi (en fazla 8 MB).' : 'E-posta gitmedi. Yeniden deneyin ya da WhatsApp ile iletin.')); }
       pb.disabled = false; };
     d.querySelector('[data-hb=kapat]').onclick = () => d.close(); pb.onclick = posta;
     d.querySelector('[data-hb=wa]').onclick = () => { window.open('https://wa.me/?text=' + encodeURIComponent(duzMetin(metin)), '_blank', 'noopener'); yaz(`${ad} için WhatsApp mesajı açıldı: ${a.baslik}`); };
     if (!d.open) d.showModal();
-    if (hemen) await posta(); else not('E-posta destek@dijitalsantral.com adresine gider. WhatsApp\'ta kişiyi siz seçersiniz.');
+    not('Henüz gönderilmedi. Metni kontrol edin; E-posta Gönder destek@dijitalsantral.com adresine yollar, WhatsApp\'ta kişiyi siz seçersiniz.');
   }
   async function eksikle(id) {
     if (!confirm('Eksikler tamamlanmadan sıradaki adıma geçilsin mi? Eksikler işin kartında ve notlarında yazılı kalır.')) return;
-    try { await api.rpc('portfoy_adim_eksikle', { p_adim: id }); S.kk.hata = ''; S.kk.eksikAdim = null; const isId = S.adim.find((a) => a.id === id)?.is_id; await yenile(); uyar('Eksikle devam edildi.', true); await haberVer(isId, true); } catch (e) { S.kk.hata = kartHata(e); ciz(); }
+    try { await api.rpc('portfoy_adim_eksikle', { p_adim: id }); S.kk.hata = ''; S.kk.eksikAdim = null; const isId = S.adim.find((a) => a.id === id)?.is_id; await yenile(); uyar('Eksikle devam edildi.' + haberHatirlat(isId), true); } catch (e) { S.kk.hata = kartHata(e); ciz(); }
   }
   // the installation type decides the steps, so the server swaps them (016, section 7)
   async function sekilYap(id, sekil) {
@@ -3018,7 +3026,7 @@ const Isler = (() => {
       if (k.dataset.ksira) return sekilYap(S.kid, k.dataset.ksira);
       if (k.dataset.eksikle) return eksikle(k.dataset.eksikle);
       if (k.dataset.kcihaz) return isDegistir(S.kid, { cihaz: k.dataset.kcihaz });
-      if (k.dataset.haber) return haberVer(k.dataset.haber, false);
+      if (k.dataset.haber) return haberVer(k.dataset.haber);
       if (k.dataset.kargoyaz) return kargoYaz(k.dataset.kargoyaz, true);
       if (k.dataset.tasimaac != null) { try { parent.dsGec('tasima'); } catch { uyar('Sol menüden Numara Taşıma\'yı açın.'); } return; }
       if (k.dataset.iskart) return kartAc(k.dataset.iskart);
