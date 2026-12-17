@@ -90,6 +90,10 @@
   .b-sec button:hover { color: var(--a-yazi); }
   .b-sec button[aria-pressed=true] { background: var(--a-yuz); color: var(--a-yazi); font-weight: 700; box-shadow: 0 1px 3px rgba(16, 26, 51, .14); }
   /* Geri: one button, same place on every screen; stays in reach while the list scrolls */
+  #dsYeni { position: fixed; z-index: 30; left: 50%; bottom: 20px; transform: translateX(-50%); box-sizing: border-box; width: max-content; max-width: calc(100vw - 24px); display: flex; align-items: center; gap: 16px;
+            padding: 12px 12px 12px 18px; border-radius: 14px; border: 1px solid var(--a-cizgi); background: var(--a-yuz); color: var(--a-yazi); font: 400 14px/1.45 'Google Sans', system-ui, sans-serif; box-shadow: 0 10px 34px rgba(10, 16, 32, .22); }
+  #dsYeni[hidden] { display: none; } #dsYeni b { display: block; font-weight: 700; }
+  #dsYenile { flex: none; min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: #6a4fd8; color: #fff; font: 700 14px 'Google Sans', system-ui, sans-serif; cursor: pointer; } #dsYenile:focus-visible { outline: 2px solid #896eef; outline-offset: 2px; }
   #dsGeri { position: fixed; z-index: 12; top: 14px; height: 36px; left: calc(var(--sol, 296px) + 20px); display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px;
             border: 1px solid var(--a-cizgi); background: var(--a-yuz); color: var(--a-yazi); font: 600 13px/1.3 "Google Sans", system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 8px rgba(16, 26, 51, .12); }
   #dsGeri span { font-weight: 400; color: var(--a-soluk); } #dsGeri:hover { border-color: var(--vurgu); } #dsGeri:focus-visible { outline: 2px solid #896eef; outline-offset: 2px; } #dsGeri[hidden] { display: none; }
@@ -174,6 +178,7 @@
 <section id="bugun" aria-label="Bugün"><div class="b-ic" id="bugunIc"></div></section>
 <div id="bIpucu" role="status" hidden></div>
 <button type="button" id="dsGeri" hidden></button>
+<div id="dsYeni" role="status" hidden><span><b>Panelin Yeni Sürümü Var</b> Yarım kalan yazınız varsa önce kaydedin.</span><button type="button" id="dsYenile">Yenile</button></div>
 <div id="asisArka"></div>
 <aside id="asis" aria-label="Asistan" aria-hidden="true">
   <header><div><b>Asistan</b><br><small>Bütün modülleri görür: Tahsilat, Portföy, Satış, Numara Taşıma</small></div><span class="bos"></span>
@@ -195,10 +200,19 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 51;
-  fetch('surum.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => {
-    if (j.s > SURUM && sessionStorage.getItem('dsSurum') !== String(j.s)) { sessionStorage.setItem('dsSurum', String(j.s)); location.reload(); }
+  const SURUM = 52;
+  // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
+  // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
+  const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
+  const surumBak = (ilk) => fetch('surum.json?' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => {
+    if (!(j.s > SURUM)) return;
+    if (ilk && sessionStorage.getItem('dsSurum') !== String(j.s)) { sessionStorage.setItem('dsSurum', String(j.s)); yenile(); return; }
+    document.getElementById('dsYeni').hidden = false;
   }).catch(() => {});
+  surumBak(true);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) surumBak(); });
+  setInterval(() => { if (!document.hidden) surumBak(); }, 300000);
+  document.getElementById('dsYenile').onclick = yenile;
   try { sessionStorage.removeItem('dsKabuk'); } catch {} // the shell is up: module pages need not look for it again
   const MOD = { asistan: ['tahsilat.html', 'Asistan', 'asistan'], tahsilat: ['tahsilat.html', 'Tahsilat'], portfoy: ['portfoy.html', 'Portföy'], satis: ['portfoy.html', 'Satış', 'satis-ozet'], tasima: ['tasima.html', 'Numara Taşıma'], omni: ['omnichannel.html', 'Omnichannel'] };
   const kok = document.documentElement, cubuk = document.getElementById('cubuk');
