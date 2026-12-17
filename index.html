@@ -200,7 +200,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 54;
+  const SURUM = 55;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -235,7 +235,7 @@
     let f = cerceve[sayfa];
     if (f) return f;
     f = cerceve[sayfa] = document.createElement('iframe');
-    f.title = ad; f.src = sayfa + '?s=' + SURUM;
+    f.setAttribute('aria-label', ad); f.src = sayfa + '?s=' + SURUM;
     f.hazirP = new Promise((bitti) => f.addEventListener('load', async () => {
       // Each page shows its sign-in screen until it has checked the saved session. Wait for the real screen,
       // so a signed-in user never sees the sign-in screen flash by. Not signed in at all: show it at once.

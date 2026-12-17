@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=54"></script>
+<script src="moduller.js?v=55"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1145,7 +1145,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-il2 .ik{width:28px;height:28px;border-radius:8px;background:var(--idle-soft);display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
 .pf-il2 .dg{font-weight:600;overflow-wrap:anywhere}
 .pf-mini{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;text-decoration:none;color:var(--fg);background:var(--surface);white-space:nowrap}
-.pf-adsec{display:flex;flex-wrap:wrap;gap:6px}.pf-adsec .pf-mini{font:inherit;font-size:12px;cursor:pointer;padding:6px 12px}.pf-mini:hover{border-color:var(--send);color:var(--send)}
+.pf-csr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) 342px;gap:8px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.pf-csr>b{font-size:14px;font-weight:600;overflow-wrap:anywhere}.pf-csr .bg{display:flex;flex-direction:column;gap:2px;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.pf-csr .bg span+span{color:var(--fg)}.pf-csr .dg{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.pf-csr [data-cmac]{width:160px!important}@media (max-width:820px){.pf-csr{grid-template-columns:1fr}.pf-csr .dg{justify-content:flex-start}}.pf-adsec{display:flex;flex-wrap:wrap;gap:6px}.pf-adsec .pf-mini{font:inherit;font-size:12px;cursor:pointer;padding:6px 12px}.pf-mini:hover{border-color:var(--send);color:var(--send)}
 .pf-kart h3 .bi{display:inline-flex;align-items:center;gap:8px}
 .pf-kart h3 .bi i{width:8px;height:8px;border-radius:50%;background:var(--grad);display:inline-block}
 .pf-sat{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--line)}
@@ -1266,7 +1266,7 @@ const HZ = [['santral','Dahili','Dah'],['ses','Ses Paketi','Ses'],['vpn','VPN','
 const DR = { var: 'Var', yok: 'Yok', baska: 'Başka Sağlayıcı', dusunuyor: 'Düşünüyor', bilinmiyor: 'Bilinmiyor' };
 const SK = { eksper: 'Eksper', sigorta: 'Sigorta', diger: 'Diğer Sektör', ai: 'AI' };
 // Ready device names: always offered, also when no such device is in the records (they used to come from the records only).
-const MDL = ['Yealink SIP-T30 Classic IP Phone', 'Yealink T31P', 'Yealink T33G', 'Yealink W73P', 'MikroTik hEX S'], modeller = () => [...new Set([...MDL, ...S.cihaz.map((x) => x.model)])];
+const MDL = ['Yealink SIP-T30 Classic IP Phone', 'Yealink SIP-T31P Classic IP Phone', 'Yealink SIP-T33G Classic IP Phone', 'Yealink W73P DECT IP Phone', 'MikroTik hEX S'], modeller = () => [...new Set([...MDL, ...S.cihaz.map((x) => x.model)])];
 const adSec = (tur) => `<span class="pf-adsec" role="group" aria-label="Hazır Cihaz Adları">${modeller().filter((x) => !tur || /mikrotik|teltonika/i.test(x) === (tur === 'vpn')).slice(0, 8).map((x) => `<button type="button" class="pf-mini" data-adsec="${esc(x)}">${esc(x)}</button>`).join('')}</span>`;
 const KN = { depo: 'Depoda', musteri: 'Müşteride', yolda: 'Yolda', servis: 'Serviste', hurda: 'Hurda' };
 const OPR = ['NAC Telekom', 'Can Telekom', 'NAC + Can', 'Soft Telekom', 'Türk Telekom', 'TürkNet', 'Yalnız VPN (Hat Yok)', 'Diğer'];
@@ -2417,7 +2417,7 @@ const Isler = (() => {
   // ---- devices of the job's firm: bind stock devices, correct MACs, photos. Only roles that may write portfoy_cihaz (001: yonetici, teknik) bind.
   const cihazYazar = () => ['yonetici', 'teknik'].includes(S.rol), cihazGorur = () => ['yonetici', 'muhasebe', 'teknik'].includes(S.rol);
   const firmaCihaz = (mid) => S.cihaz.filter((c) => c.musteri_id === mid && ['musteri', 'yolda'].includes(c.konum));
-  const telefonlar = (mid) => firmaCihaz(mid).filter((c) => c.tur !== 'vpn'), vpnCihaz = (mid) => firmaCihaz(mid).filter((c) => c.tur === 'vpn'), VP = (c) => c.tur === 'vpn' ? ' <span class="pill">VPN Cihazı</span>' : '';
+  const telefonlar = (mid) => firmaCihaz(mid).filter((c) => c.tur !== 'vpn'), vpnCihaz = (mid) => firmaCihaz(mid).filter((c) => c.tur === 'vpn');
   const fotolar = (cid) => (S.dosya || []).filter((x) => x.cihaz_id === cid && x.tur === 'cihaz_foto').map((x) => URLS[x.yol] && Date.now() - URLS[x.yol].t < 290e3
     ? `<img src="${esc(URLS[x.yol].url)}" alt="${esc(x.ad)}" data-dac="${esc(x.yol)}" style="width:40px;height:40px;object-fit:cover;border-radius:6px;cursor:pointer">` : `<button type="button" class="pf-mini" data-dac="${esc(x.yol)}">Fotoğraf</button>`).join('');
   const macHata = (e) => /mac_tek/.test(e?.message || '') ? 'Bu MAC adresi başka bir cihazda kayıtlı.' : /seri_tek/.test(e?.message || '') ? 'Bu seri no başka bir cihazda kayıtlı.' : /mac_check/.test(e?.message || '') ? 'MAC adresi 12 haneli olmalı (örnek: 80:5E:C0:12:34:56).' : kartHata(e);
@@ -2432,7 +2432,7 @@ const Isler = (() => {
     const ilk = u.match(new RegExp('E[0O]1[: ]+(' + D + ')')); if (ilk) return [mac(ilk[1])];   // MikroTik prints the first and last port (E01, E06): the first one is the device
     const b = [...u.matchAll(new RegExp('(?<![0-9A-Z])' + D, 'g'))].map((m) => mac(m[0])); if (b.length) return b;
     return [...String(t).toUpperCase().matchAll(/MAC[^0-9A-Z]*(?:ID|ADDRESS|ADD|NO)?[^0-9A-Z]*((?:[0-9A-Z][:\-. ]?){11}[0-9A-Z])(?![0-9A-Z])/g)].map((m) => mac(m[1].replace(/[OQ]/g, '0').replace(/[IL]/g, '1').replace(/S/g, '5').replace(/Z/g, '2').replace(/G/g, '6').replace(/[:\-. ]/g, ''))).filter(Boolean); };
-  const modelBul = (t) => { const mk = /mikro|routerboard|E[0O]1[: ]+[0-9A-F]{2}:/i.test(t) && String(t).match(/ID[: ]+([A-Za-z0-9\-+]{4,20})/); if (mk) return 'MikroTik ' + (/^E[6G][0OQ@8R]{1,2}[1iILl]{0,2}[UV][GE6]S/i.test(mk[1]) || /\bh\s?EX\s?[S5§]\b/i.test(t) ? 'hEX S' : mk[1]); if (/\bh\s?EX\s?[S5§]/i.test(t)) return 'MikroTik hEX S'; const m = String(t).toUpperCase().match(/\b(?:SIP-)?((?:T|W|AX|CP)\d{2,3}[A-Z]{0,2})\b/); return !m ? '' : m[1] === 'T30' ? MDL[0] : 'Yealink ' + m[1]; };
+  const modelBul = (t) => { const mk = /mikro|routerboard|E[0O]1[: ]+[0-9A-F]{2}:/i.test(t) && String(t).match(/ID[: ]+([A-Za-z0-9\-+]{4,20})/); if (mk) return 'MikroTik ' + (/^E[6G][0OQ@8R]{1,2}[1iILl]{0,2}[UV][GE6]S/i.test(mk[1]) || /\bh\s?EX\s?[S5§]\b/i.test(t) ? 'hEX S' : mk[1]); if (/\bh\s?EX\s?[S5§]/i.test(t)) return 'MikroTik hEX S'; const m = String(t).toUpperCase().match(/\b(?:SIP-)?((?:T|W|AX|CP)\d{2,3}[A-Z]{0,2})\b/); return !m ? '' : m[1][0] === 'T' ? `Yealink SIP-${m[1]} Classic IP Phone` : m[1][0] === 'W' ? `Yealink ${m[1]} DECT IP Phone` : 'Yealink ' + m[1]; };
   async function tuval(dosya, aci = 0, uzun = 2400, enCok = 1) { const b = await createImageBitmap(dosya), o = Math.min(enCok, uzun / Math.max(b.width, b.height)), w = Math.round(b.width * o), h = Math.round(b.height * o), c = document.createElement('canvas'), d = aci % 180 !== 0;
     c.width = d ? h : w; c.height = d ? w : h; const x = c.getContext('2d'); x.translate(c.width / 2, c.height / 2); x.rotate(aci * Math.PI / 180); x.drawImage(b, -w / 2, -h / 2, w, h); b.close(); return c; }
   // ---- printed label, read several times and voted. One reading of a small photo is not enough: MikroTik prints 0 with a slash and it is often read as 9, @ or Q.
@@ -2524,8 +2524,9 @@ const Isler = (() => {
     if (!cihazYazar()) return uyar('Cihaz bağlamayı yalnız yönetici ve teknik yapabilir.');
     await fotoHazirla(mid);
     const konum = i.kurulum_sekli === 'yerinde' ? 'musteri' : 'yolda';
-    const satir = (c, stok) => `<div class="pf-kis" style="flex-wrap:wrap"><span style="min-width:150px">${stok ? `<b>${esc(c.model)}</b>` : `<input class="pf-in" data-cad="${c.id}" value="${esc(c.model)}" placeholder="Cihaz Adı" aria-label="Cihaz Adı" list="cbL" style="width:190px">`}${VP(c)}${c.seri_no ? ' · ' + esc(c.seri_no) : ''}<small style="display:block;color:var(--muted)">${KN[c.konum] || esc(c.konum)}</small></span>
-      <span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${fotolar(c.id)}<input class="pf-in" data-cmac="${c.id}" value="${esc(c.mac || '')}" placeholder="AA:BB:CC:DD:EE:FF" aria-label="MAC Adresi" style="width:170px">
+    const satir = (c, stok) => `<div class="pf-csr">${stok ? `<b>${esc(c.model)}</b>` : `<input class="pf-in" data-cad="${c.id}" value="${esc(c.model)}" placeholder="Cihaz Adı" aria-label="Cihaz Adı" list="cbL">`}
+      <span class="bg"><span>${c.tur === 'vpn' ? 'VPN Cihazı' : 'Telefon'} · ${KN[c.konum] || esc(c.konum)}</span><span>Seri No: ${esc(c.seri_no || 'Girilmedi')}</span></span>
+      <span class="dg">${fotolar(c.id)}<input class="pf-in" data-cmac="${c.id}" value="${esc(c.mac || '')}" placeholder="AA:BB:CC:DD:EE:FF" aria-label="MAC Adresi" style="width:170px">
         ${stok ? `<button type="button" class="pf-btn ana primary" data-bagla="${c.id}">Bağla</button>` : `<button type="button" class="pf-btn" data-cmackaydet="${c.id}">Kaydet</button><button type="button" class="pf-btn" data-cfoto="${c.id}">Fotoğraf Ekle</button>`}</span></div>`;
     // One row per label found: the owner checks them, then all are linked at once.
     let okunan = [], okuyor = '', ekTur = ilkTur || (cihazsiz(i) ? 'vpn' : 'telefon'), vpnEk = null; const modelim = {}, TR = { telefon: 'Telefon', vpn: 'VPN Cihazı' };
