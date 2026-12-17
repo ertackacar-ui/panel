@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=53"></script>
+<script src="moduller.js?v=54"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1145,7 +1145,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-il2 .ik{width:28px;height:28px;border-radius:8px;background:var(--idle-soft);display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
 .pf-il2 .dg{font-weight:600;overflow-wrap:anywhere}
 .pf-mini{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;text-decoration:none;color:var(--fg);background:var(--surface);white-space:nowrap}
-.pf-mini:hover{border-color:var(--send);color:var(--send)}
+.pf-adsec{display:flex;flex-wrap:wrap;gap:6px}.pf-adsec .pf-mini{font:inherit;font-size:12px;cursor:pointer;padding:6px 12px}.pf-mini:hover{border-color:var(--send);color:var(--send)}
 .pf-kart h3 .bi{display:inline-flex;align-items:center;gap:8px}
 .pf-kart h3 .bi i{width:8px;height:8px;border-radius:50%;background:var(--grad);display:inline-block}
 .pf-sat{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--line)}
@@ -1265,6 +1265,9 @@ const HZ = [['santral','Dahili','Dah'],['ses','Ses Paketi','Ses'],['vpn','VPN','
   ['entegrasyon','Entegrasyon','Ent'],['cagri_merkezi','Çağrı Merkezi','ÇM'],['agent','Dijital Agent','Agt'],['crm','Dijital CRM','CRM']];
 const DR = { var: 'Var', yok: 'Yok', baska: 'Başka Sağlayıcı', dusunuyor: 'Düşünüyor', bilinmiyor: 'Bilinmiyor' };
 const SK = { eksper: 'Eksper', sigorta: 'Sigorta', diger: 'Diğer Sektör', ai: 'AI' };
+// Ready device names: always offered, also when no such device is in the records (they used to come from the records only).
+const MDL = ['Yealink SIP-T30 Classic IP Phone', 'Yealink T31P', 'Yealink T33G', 'Yealink W73P', 'MikroTik hEX S'], modeller = () => [...new Set([...MDL, ...S.cihaz.map((x) => x.model)])];
+const adSec = (tur) => `<span class="pf-adsec" role="group" aria-label="Hazır Cihaz Adları">${modeller().filter((x) => !tur || /mikrotik|teltonika/i.test(x) === (tur === 'vpn')).slice(0, 8).map((x) => `<button type="button" class="pf-mini" data-adsec="${esc(x)}">${esc(x)}</button>`).join('')}</span>`;
 const KN = { depo: 'Depoda', musteri: 'Müşteride', yolda: 'Yolda', servis: 'Serviste', hurda: 'Hurda' };
 const OPR = ['NAC Telekom', 'Can Telekom', 'NAC + Can', 'Soft Telekom', 'Türk Telekom', 'TürkNet', 'Yalnız VPN (Hat Yok)', 'Diğer'];
 const bas = (ad) => String(ad || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toLocaleUpperCase('tr');
@@ -1805,8 +1808,8 @@ function cihazKart(cid, mid) {
   const firma = c?.musteri_id || mid || '';
   d.innerHTML = `<form class="dlg" id="fCihaz"><h3>${c ? 'Cihazı Düzenle' : 'Cihaz Ekle'}</h3>
     <label>Cihaz Türü<select name="tur"><option value="telefon">Telefon</option><option value="vpn" ${c?.tur === 'vpn' ? 'selected' : ''}>VPN Cihazı</option></select></label>
-    <div class="pf-g3"><label>Cihaz Adı (Marka ve Model)<input name="model" value="${esc(c?.model || '')}" required list="mdl"><datalist id="mdl">${[...new Set(S.cihaz.map((x) => x.model))].map((x) => `<option value="${esc(x)}">`).join('')}</datalist></label>
-      <label>MAC Adresi<input name="mac" value="${esc(c?.mac || '')}" placeholder="AA:BB:CC:DD:EE:FF"></label><label>Seri No<input name="seri_no" value="${esc(c?.seri_no || '')}"></label></div>
+    <div class="pf-g3"><label>Cihaz Adı (Marka ve Model)<input name="model" value="${esc(c?.model || '')}" required list="mdl"><datalist id="mdl">${modeller().map((x) => `<option value="${esc(x)}">`).join('')}</datalist></label>
+      <label>MAC Adresi<input name="mac" value="${esc(c?.mac || '')}" placeholder="AA:BB:CC:DD:EE:FF"></label><label>Seri No<input name="seri_no" value="${esc(c?.seri_no || '')}"></label></div>${adSec()}
     <div class="pf-g3"><label>Nerede<select name="konum">${Object.entries(KN).map(([k, l]) => `<option value="${k}" ${(c?.konum || (firma ? 'musteri' : 'depo')) === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label>Firma<select name="musteri_id"><option value="">–</option>${S.musteri.map((m) => `<option value="${m.id}" ${firma === m.id ? 'selected' : ''}>${esc(m.ad)}</option>`).join('')}</select></label>
       <label>Bağlı Dahili<input name="dahili_no" value="${esc(c?.dahili_no || '')}"></label></div>
@@ -1844,6 +1847,7 @@ function excel() {
 }
 
 // ---- events ----
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-adsec]'); if (!b) return; const i = b.closest('.pf-mfs')?.querySelector('[data-omodel]') || b.closest('form, .dlg')?.querySelector('[name=model], #cbM'); if (i) { i.value = b.dataset.adsec; i.dispatchEvent(new Event('change', { bubbles: true })); i.focus(); } });
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-csil],[data-sngoster],[data-snduz],[data-duz],[data-cekle],[data-notekle],[data-sek],#lsXls,[data-v],[data-git],[data-m],[data-c],[data-ck],[data-ek],[data-kf],[data-bes],[data-bat],#cYeni,#btnYeni'); if (!t || t.closest('dialog')) return;
   if (t.id === 'lsXls') return excel();
@@ -2428,7 +2432,7 @@ const Isler = (() => {
     const ilk = u.match(new RegExp('E[0O]1[: ]+(' + D + ')')); if (ilk) return [mac(ilk[1])];   // MikroTik prints the first and last port (E01, E06): the first one is the device
     const b = [...u.matchAll(new RegExp('(?<![0-9A-Z])' + D, 'g'))].map((m) => mac(m[0])); if (b.length) return b;
     return [...String(t).toUpperCase().matchAll(/MAC[^0-9A-Z]*(?:ID|ADDRESS|ADD|NO)?[^0-9A-Z]*((?:[0-9A-Z][:\-. ]?){11}[0-9A-Z])(?![0-9A-Z])/g)].map((m) => mac(m[1].replace(/[OQ]/g, '0').replace(/[IL]/g, '1').replace(/S/g, '5').replace(/Z/g, '2').replace(/G/g, '6').replace(/[:\-. ]/g, ''))).filter(Boolean); };
-  const modelBul = (t) => { const mk = /mikro|routerboard|E[0O]1[: ]+[0-9A-F]{2}:/i.test(t) && String(t).match(/ID[: ]+([A-Za-z0-9\-+]{4,20})/); if (mk) return 'MikroTik ' + (/^E[6G][0OQ@8R]{1,2}[1iILl]{0,2}[UV][GE6]S/i.test(mk[1]) || /\bh\s?EX\s?[S5§]\b/i.test(t) ? 'hEX S' : mk[1]); if (/\bh\s?EX\s?[S5§]/i.test(t)) return 'MikroTik hEX S'; const m = String(t).toUpperCase().match(/\b(?:SIP-)?((?:T|W|AX|CP)\d{2,3}[A-Z]{0,2})\b/); return m ? 'Yealink ' + m[1] : ''; };
+  const modelBul = (t) => { const mk = /mikro|routerboard|E[0O]1[: ]+[0-9A-F]{2}:/i.test(t) && String(t).match(/ID[: ]+([A-Za-z0-9\-+]{4,20})/); if (mk) return 'MikroTik ' + (/^E[6G][0OQ@8R]{1,2}[1iILl]{0,2}[UV][GE6]S/i.test(mk[1]) || /\bh\s?EX\s?[S5§]\b/i.test(t) ? 'hEX S' : mk[1]); if (/\bh\s?EX\s?[S5§]/i.test(t)) return 'MikroTik hEX S'; const m = String(t).toUpperCase().match(/\b(?:SIP-)?((?:T|W|AX|CP)\d{2,3}[A-Z]{0,2})\b/); return !m ? '' : m[1] === 'T30' ? MDL[0] : 'Yealink ' + m[1]; };
   async function tuval(dosya, aci = 0, uzun = 2400, enCok = 1) { const b = await createImageBitmap(dosya), o = Math.min(enCok, uzun / Math.max(b.width, b.height)), w = Math.round(b.width * o), h = Math.round(b.height * o), c = document.createElement('canvas'), d = aci % 180 !== 0;
     c.width = d ? h : w; c.height = d ? w : h; const x = c.getContext('2d'); x.translate(c.width / 2, c.height / 2); x.rotate(aci * Math.PI / 180); x.drawImage(b, -w / 2, -h / 2, w, h); b.close(); return c; }
   // ---- printed label, read several times and voted. One reading of a small photo is not enough: MikroTik prints 0 with a slash and it is often read as 9, @ or Q.
@@ -2529,7 +2533,7 @@ const Isler = (() => {
       if (c?.musteri_id === mid) return ['Bu Firmaya Bağlı', 'tekrar']; if (c && (c.musteri_id || c.konum !== 'depo')) return ['Başka Yerde Kayıtlı', 'kotu']; return c && r.kaynak !== 'yazi' ? ['Depodan Bağlanacak', 'iyi', c] : r.kaynak === 'yazi' ? ['Etikete Bakın', 'bak'] : [({ barkod: 'Barkoddan Okundu', etiket: 'Etiketten Okundu' })[r.kaynak] || 'Elle Yazıldı', 'iyi']; };
     const bagli = () => okunan.filter((r) => ['iyi', 'bak'].includes(durumu(r)[1]));
     const fotoAlani = () => `<h4>MAC Fotoğrafından Ekle</h4><div class="pf-kb" role="group" aria-label="Eklenecek Cihaz">${Object.entries(TR).map(([k, l]) => `<button type="button" class="pf-btn chip ${ekTur === k ? 'ana' : ''}" data-ektur="${k}" aria-pressed="${ekTur === k}" ${okuyor ? 'disabled' : ''}>${l}</button>`).join('')}</div><label class="pf-foto" id="cbFoto"><input type="file" accept="image/*" multiple data-macsec=""><b>${okuyor ? esc(okuyor) : (ekTur === 'vpn' ? 'VPN Cihazının Fotoğrafı' : 'Telefonların Fotoğrafı')}</b><small>${okuyor ? 'İlk okumada biraz sürebilir.' : ekTur === 'vpn' ? 'Kutunun etiketini ve cihazın arkasını düz ve yakından çekin; iki fotoğrafı birlikte seçebilirsiniz.' : 'Etiketteki barkod net görünsün. Birden çok fotoğraf seçebilir, ekran görüntüsünü buraya yapıştırabilirsiniz.'}</small></label>
-      ${okunan.length ? `<div>${okunan.map((r, n) => { const [y, k, c] = durumu(r); return `<div class="pf-mfs"><label class="pf-lb">MAC Adresi<input class="pf-in" data-omac="${n}" value="${esc(r.mac)}" placeholder="AA:BB:CC:DD:EE:FF"></label><label class="pf-lb">Cihaz Adı<input class="pf-in" data-omodel="${n}" value="${esc(c?.model || r.model)}" ${c ? 'disabled' : ''} list="cbL" placeholder="Marka ve Model"></label><span class="dg"><span class="pf-et ${k === 'tekrar' ? '' : k === 'bak' ? 'uyari' : k}">${y}</span><select class="pf-in" data-otur="${n}" aria-label="Cihaz Türü" ${c ? 'disabled' : ''}>${Object.entries(TR).map(([x, l]) => `<option value="${x}" ${(c?.tur || r.tur) === x ? 'selected' : ''}>${l}</option>`).join('')}</select><button type="button" class="pf-x" data-osil="${n}">Sil</button></span>${r.resim && r.kaynak === 'yazi' ? `<span class="pf-mfr"><img src="${r.resim}" alt="Etiketteki yazı"><small>Fotoğraf net değil. Adres etikettekiyle aynı değilse düzeltin.</small></span>` : ''}${r.seri ? `<small class="pf-mfr">Seri No: ${esc(r.seri)}</small>` : ''}</div>`; }).join('')}</div>
+      ${okunan.length ? `<div>${okunan.map((r, n) => { const [y, k, c] = durumu(r); return `<div class="pf-mfs"><label class="pf-lb">MAC Adresi<input class="pf-in" data-omac="${n}" value="${esc(r.mac)}" placeholder="AA:BB:CC:DD:EE:FF"></label><label class="pf-lb">Cihaz Adı<input class="pf-in" data-omodel="${n}" value="${esc(c?.model || r.model)}" ${c ? 'disabled' : ''} list="cbL" placeholder="Marka ve Model"></label><span class="dg"><span class="pf-et ${k === 'tekrar' ? '' : k === 'bak' ? 'uyari' : k}">${y}</span><select class="pf-in" data-otur="${n}" aria-label="Cihaz Türü" ${c ? 'disabled' : ''}>${Object.entries(TR).map(([x, l]) => `<option value="${x}" ${(c?.tur || r.tur) === x ? 'selected' : ''}>${l}</option>`).join('')}</select><button type="button" class="pf-x" data-osil="${n}">Sil</button></span>${r.resim && r.kaynak === 'yazi' ? `<span class="pf-mfr"><img src="${r.resim}" alt="Etiketteki yazı"><small>Fotoğraf net değil. Adres etikettekiyle aynı değilse düzeltin.</small></span>` : ''}${!c && !r.model ? `<span class="pf-mfr"><small>Cihazın adını seçin ya da yazın:</small>${adSec(r.tur)}</span>` : ''}${r.seri ? `<small class="pf-mfr">Seri No: ${esc(r.seri)}</small>` : ''}</div>`; }).join('')}</div>
       <button type="button" class="pf-btn ana primary" data-obagla="" style="align-self:flex-start" ${bagli().length && !okuyor ? '' : 'disabled'}>${bagli().some((r) => r.tur === 'vpn') ? `Bağla ve ${esc(vpnci())} İçin Mesajı Aç` : `${bagli().length} Cihazı Firmaya Bağla`}</button>` : ''}${vpnEk ? `<div class="note" style="background:var(--idle-soft);color:var(--fg)">VPN cihazının şifresi de okundu; ${esc(vpnci())} için mesaja yazılacak.</div>` : ''}`;
     // A router label may carry several addresses of one box: the first one is the device.
     const fotoEkle = async (L) => { const F = [...L].filter((x) => x.type.startsWith('image/') || /\.(jpe?g|png|heic|webp)$/i.test(x.name)); if (!F.length || okuyor) return; let hata = '';
@@ -2543,8 +2547,8 @@ const Isler = (() => {
         ${fotoAlani()}
         <h4>Firmanın Cihazları</h4>${f.map((c) => satir(c, false)).join('') || '<span style="color:var(--muted);font-size:13px">Bu firmaya bağlı cihaz yok.</span>'}
         <h4>Depodaki Cihazlar</h4>${st.map((c) => satir(c, true)).join('') || '<span style="color:var(--muted);font-size:13px">Depoda cihaz yok. Aşağıdan doğrudan ekleyebilirsiniz.</span>'}
-        <h4>Elle Ekle</h4><div class="pf-g3"><label class="pf-lb">Cihaz Türü<select class="pf-in" id="cbT">${Object.entries(TR).map(([k, l]) => `<option value="${k}" ${ekTur === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label class="pf-lb">Cihaz Adı (Marka ve Model)<input class="pf-in" id="cbM" list="cbL"><datalist id="cbL">${[...new Set(S.cihaz.map((x) => x.model))].map((x) => `<option value="${esc(x)}">`).join('')}</datalist></label>
-        <label class="pf-lb">MAC Adresi<input class="pf-in" id="cbA" placeholder="AA:BB:CC:DD:EE:FF"></label></div><button type="button" class="pf-btn" data-cyeni="" style="align-self:flex-start">Ekle ve Firmaya Bağla</button>
+        <h4>Elle Ekle</h4><div class="pf-g3"><label class="pf-lb">Cihaz Türü<select class="pf-in" id="cbT">${Object.entries(TR).map(([k, l]) => `<option value="${k}" ${ekTur === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label class="pf-lb">Cihaz Adı (Marka ve Model)<input class="pf-in" id="cbM" list="cbL"><datalist id="cbL">${modeller().map((x) => `<option value="${esc(x)}">`).join('')}</datalist></label>
+        <label class="pf-lb">MAC Adresi<input class="pf-in" id="cbA" placeholder="AA:BB:CC:DD:EE:FF"></label></div>${adSec()}<button type="button" class="pf-btn" data-cyeni="" style="align-self:flex-start">Ekle ve Firmaya Bağla</button>
         <div class="note" id="cbNot" ${not ? '' : 'hidden'}>${esc(not?.[0] || '')}</div>
         <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="pf-btn ana primary" id="kKapat">Kapat</button></div></div>`;
       if (not?.[1]) $('#cbNot').style.cssText = 'background:var(--send-soft);color:var(--send)';
