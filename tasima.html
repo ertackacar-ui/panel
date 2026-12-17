@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=24"></script>
-<script src="moduller.js?v=59"></script>
+<script src="moduller.js?v=60"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
@@ -1350,6 +1350,13 @@ $('vIst').addEventListener('click',e=>{ const b=e.target.closest('[data-ist]'); 
 function musteriAc(id){ const f=find(id); if(!f) return; ACIK.add(id); opSec=''; document.querySelectorAll('.opbtn').forEach(x=>x.setAttribute('aria-pressed','false'));
   $('q').value=baslikAd(f); ['fSek','fTip','fIslem','fDurum','fEk'].forEach(i=>$(i).value=''); filtreSec('hepsi');
   requestAnimationFrame(()=>{ const r=$('r_'+id); if(r) r.scrollIntoView({block:'start'}); }); }
+// Opened from a job card in Portföy (decision 498): the firm's card comes up by itself. Matched by tax number, then customer number, then name.
+// Not found: its name is put in the search box, so the owner sees at once that there is no porting record yet.
+window.dsFirmaAc=async(o)=>{ for(let n=0;n<60&&!loaded;n++) await new Promise(r=>setTimeout(r,100)); if(!loaded) return false;
+  const duz=x=>String(x||'').toLocaleUpperCase('tr').replace(/\s+/g,' ').trim(), rak=x=>String(x||'').replace(/\D/g,''), ad=duz(o.ad), un=duz(o.unvan), L=all();
+  const f=(rak(o.vkn).length>=10&&L.find(x=>rak(x.vkn)===rak(o.vkn)))||(o.no&&L.find(x=>String(x.musteriNo||'')===String(o.no)))||L.find(x=>[duz(x.ad),...yasallar(x).map(duz)].some(y=>y&&(y===ad||y===un)));
+  if(f){ musteriAc(f.id); return true; }
+  filtreSec('hepsi'); const q=$('q'); if(q){ q.value=o.ad||''; q.dispatchEvent(new Event('input',{bubbles:true})); } return false; };
 ['vOzet','vHat'].forEach(v=>$(v).addEventListener('click',e=>{ const r=e.target.closest('[data-mus]'); if(r) musteriAc(r.dataset.mus); }));
 ['vOzet','vHat'].forEach(v=>$(v).addEventListener('keydown',e=>{ const r=e.target.closest('[data-mus]'); if(r&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); musteriAc(r.dataset.mus); } }));
 $('smsGor').onclick=()=>{ const L=$('smsL'); L.hidden=!L.hidden; $('smsGor').textContent=L.hidden?'Kuyruğu Gör':'Gizle'; smsCiz(); };

@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=59"></script>
+<script src="moduller.js?v=60"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2129,19 +2129,43 @@ const Isler = (() => {
       ...gec.map((x) => ({ ...x, tur: 'Adım' })),
       { z: i.olusturma, m: 'İş açıldı', tur: 'İş' },
     ].sort((a, b) => String(b.z).localeCompare(String(a.z)));
-    S.kk = { ...S.kk, id: i.id, eksik, akis, mesaj: mesaj || [], dosya: dosya || [], kargo: KG[i.id] = (sevk || [])[0] || null };
+    const m0 = S.musteri.find((x) => x.id === i.musteri_id), tasima = ak?.baslik === 'Numara Taşıma' && m0 ? await dene(() => tasimaBilgi(m0), null) : null;
+    S.kk = { ...S.kk, id: i.id, eksik, akis, mesaj: mesaj || [], dosya: dosya || [], tasima, kargo: KG[i.id] = (sevk || [])[0] || null };
     await fotoHazirla(i.musteri_id);
   }
 
+  // ---- porting facts for the job card, read live from Numara Taşıma's own records (collection "tasima"; decision 498). Nothing is copied: one place holds the data.
+  let TSM = null;
+  const tasimaKayitlari = async () => { if (TSM && Date.now() - TSM.t < 20000) return TSM.f; const f = [];
+    for (const d of ['f0', 'f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7']) { const r = await dene(() => api.bul('tahsilat_belgeler', { koleksiyon: 'tasima', id: d }, 'id', 1), []); if (!r[0]) { if (d > 'f4') break; continue; } f.push(...Object.values(r[0].veri?.f || {})); }
+    TSM = { t: Date.now(), f }; return f; };
+  const TSB = new Set(['TAMAMLANDI', 'YENİ TESİS', 'DEVİR']);   // the number works on our side
+  async function tasimaBilgi(m) {
+    const duz = (x) => String(x || '').toLocaleUpperCase('tr').replace(/\s+/g, ' ').trim(), rak = (x) => String(x || '').replace(/\D/g, ''), L = await tasimaKayitlari(), ad = duz(m.ad), un = duz(m.unvan);
+    const f = (rak(m.vergi_no).length >= 10 && L.find((x) => rak(x.vkn) === rak(m.vergi_no))) || (m.musteri_no && L.find((x) => String(x.musteriNo || '') === String(m.musteri_no))) || L.find((x) => [duz(x.ad), ...Object.values(x.nums || {}).map((n) => duz(n?.yasal))].some((y) => y && (y === ad || y === un)));
+    if (!f) return { kayit: false, nums: [] };
+    const nums = Object.values(f.nums || {}).filter((n) => n && n.no && n.islem !== 'İPTAL' && n.a !== 'iptal').map((n) => ({ no: n.no, op: n.op || '', islem: n.islem || '', durum: n.durum || '', tarih: n.tarih || '', bitti: TSB.has(n.islem) }));
+    return { kayit: true, nums, bitti: nums.length > 0 && nums.every((n) => n.bitti), son: f.son || null };
+  }
+  const harf = (s) => String(s || '').toLocaleLowerCase('tr').replace(/(^|[\s(])(\S)/g, (_, a, b) => a + b.toLocaleUpperCase('tr'));
+  // Every number ported in Numara Taşıma: the step is approved here by itself, once, and the history says why.
+  async function tasimaOnay() {
+    const i = S.is.find((x) => x.id === S.kid), ak = i?.durum === 'acik' && aktifAdim(i.id), b = S.kk?.tasima; if (S.v !== 'is' || !ak || ak.baslik !== 'Numara Taşıma' || !b?.bitti || !kapatabilir(ak) || S.kk.onayDenendi) return;
+    S.kk.onayDenendi = true;
+    try { if (!await api.degistir('portfoy_is_adim', { id: ak.id, durum: 'bekliyor' }, { durum: 'tamam' })) return;
+      await dene(() => api.ekle('portfoy_not', { musteri_id: i.musteri_id, is_id: i.id, metin: `Numara Taşıma'da ${b.nums.length} numara taşındı; adım kendiliğinden onaylandı.`, yazan_rol: S.rol }));
+      await yenile(); uyar(`${b.nums.length} numara taşınmış görünüyor; Numara Taşıma adımı onaylandı.`, true); } catch {}
+  }
   // Opens the card. The current step's person leaves a "seen" stamp the first time (the server stamps only for that person).
   async function kartAc(isId) {
     if (S.v !== 'is') S.geriIs = S.v;
     Object.assign(S, { v: 'is', kid: isId, kk: { id: isId, hata: '', notAcik: false } });
+    TSM = null;   // a card that is opened reads the porting records afresh
     const ak = aktifAdim(isId);
     if (ak && !ak.goruldu && ak.sorumlu && ak.sorumlu === benId()) {
       try { await api.rpc('portfoy_adim_gordum', { p_adim: ak.id }); const [y] = await api.bul('portfoy_is_adim', { id: ak.id }, 'sira', 1); if (y) Object.assign(ak, y); } catch {}
     }
-    await kartYukle(); ciz(); scrollTo(0, 0);
+    await kartYukle(); ciz(); scrollTo(0, 0); await tasimaOnay();
   }
   const yenile = async () => { await yukle(); if (S.v === 'is') await kartYukle(); ciz(); };
 
@@ -2206,7 +2230,7 @@ const Isler = (() => {
         : yerAd ? `Adnan Bey cihazları yerinde kurar. Bitince adımı kapatın, sonra ${kisi(sonra?.sorumlu) || 'Teknik Destek'} için Haber Ver'e basın.`
         : teknikAd ? (yon() ? `Sıra ${kisi(ak.sorumlu) || 'Teknik Destek'} tarafında. Önce haber verin; "Yapıldı" cevabı gelince adımı kapatın.` : 'Kurulumu yapın, bitince düğmeye basın; sıra kendiliğinden ilerler.')
         : g.includes('senaryo') ? 'Okuttuğunuz anonsları ve senaryoyu kontrol edin. Adımı bitirince teknik ekibe haberi siz gönderirsiniz.'
-        : ak.baslik === 'Numara Taşıma' ? 'Santral ve senaryo hazır. Taşımayı Numara Taşıma ekranından yürütün; numaralar geçince adımı kapatın.'
+        : ak.baslik === 'Numara Taşıma' ? 'Santral ve senaryo hazır. Taşımayı Numara Taşıma ekranından yürütün; numaralar orada taşındı olunca bu adım kendiliğinden onaylanır.'
         : ak.mesaj === 'egitim' ? 'Teslim formunu hazırlayın ve firmaya e-postayla gönderin.' : ak.baslik === 'Ödeme ve Muhasebe' ? 'Ödemeyi ya da ödeme talimatını alın, faturayı Paraşüt\'te açın.'
         : ak.mesaj === 'bilgilendirme' ? 'Son adım: destek, panel ve fatura bilgilerini tek mesajla gönderin.' : kurIs && ak.sira === 1 ? 'Santral türünü, dahili paketini ve adresi kontrol edin.' : '';
       const ek2 = ekler.filter(([, e]) => !(cihazAd && String(e) === "MAC'li Cihaz"));
@@ -2224,7 +2248,11 @@ const Isler = (() => {
         ${teknikAd && g.includes('cihaz_mac') ? `<div class="pf-krl"><b>Kurulacak:</b> ${[m?.santral_turu ? ST_[m.santral_turu] : '', `${kulD ?? m?.dahili ?? '–'} dahili`, cihazsiz(i) ? CH[i.cihaz] : `${cih.length} cihaz`].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
         ${yon() && teknikSira(i.id) ? (() => { const z = haberZamani(i.id, ak); return bolum(z ? 'tamam' : 'bekle', `${kim} İçin Haber`, z ? `son gönderim ${saat(z)}` : 'henüz gönderilmedi; siz göndermeden gitmez', `<button class="pf-btn" data-haber="${i.id}">${z ? 'Yeniden Haber Ver' : 'Haber Ver'}</button>`, ''); })() : ''}
         ${snGoster ? `${senaryoFormu(i.musteri_id)}<div class="pf-kb"><button class="pf-btn" data-kdosya="${i.id}" data-tur="anons">Anons Dosyası Ekle</button></div>` : ''}
-        ${ak.baslik === 'Numara Taşıma' ? '<div class="pf-kb"><button class="pf-btn" data-tasimaac="">Numara Taşıma\'yı Aç</button></div>' : ''}
+        ${ak.baslik === 'Numara Taşıma' ? (() => { const b = kd.tasima, N = b?.nums || [], kalan = N.filter((n) => !n.bitti).length, dg = '<button class="pf-btn" data-tasimaac="">Numara Taşıma\'yı Aç</button>';
+          if (!b) return bolum('bekle', 'Numaralar', 'taşıma bilgisi okunamadı', dg, '');
+          if (!b.kayit) return bolum('eksik', 'Numaralar', 'bu firma için Numara Taşıma\'da kayıt yok', dg, '<p class="pf-bos">Numara Taşıma\'da Yeni Müşteri ile kaydı açın ve taşınacak numaraları yazın.</p>');
+          return bolum(b.bitti ? 'tamam' : N.length ? 'bekle' : 'eksik', 'Numaralar', !N.length ? 'taşınacak numara yazılmamış' : b.bitti ? `${N.length} numaranın hepsi taşındı` : `${N.length} numaradan ${kalan} tanesi bekliyor`, dg,
+            N.length ? `<div class="pf-chl">${N.map((n) => `<div><span class="im">${ik('telefon')}</span><span class="ad"><b>${telYaz(n.no)}</b><small><span>${esc(harf(n.op) || 'Operatör Yok')}</span>${n.durum ? `<span>${esc(harf(n.durum))}</span>` : ''}${n.tarih ? `<span>${esc(n.tarih)}</span>` : ''}</small></span><span class="dg"><span class="pf-et ${n.bitti ? 'iyi' : 'uyari'}">${n.bitti ? 'Taşındı' : esc(harf(n.islem) || 'Bekliyor')}</span></span></div>`).join('')}</div>` : ''); })() : ''}
         ${ak.baslik === 'Ödeme ve Muhasebe' && /^https?:/.test(m?.parasut_url || '') ? `<div class="pf-kb"><a class="pf-btn" href="${esc(m.parasut_url)}" target="_blank" rel="noopener">Paraşüt'te Aç</a></div>` : ''}
       ${kd.hata ? `<div class="pf-khata">${esc(kd.hata)}${yon() && ak && kd.eksikAdim === ak.id ? ` <button class="pf-btn" data-eksikle="${ak.id}">Eksikle Devam Et</button>` : ''}</div>` : ''}
         <div class="alt"><span class="kim"><span class="et">Sorumlu</span>${sorAl(ak)}<small>${ak.sorumlu === benId() ? '' : ak.goruldu ? `Gördü ${saat(ak.goruldu)}` : 'Henüz görmedi'}${gonderildi(ak) ? ' Mesaj Gönderildi ✓' : ''}</small></span><span class="dg">
@@ -3007,6 +3035,7 @@ const Isler = (() => {
     try { await api.rpc('portfoy_kurulum_sekli_yap', { p_is: id, p_sekil: sekil }); S.kk.hata = ''; await yenile(); uyar(`Adımlar ${KS[sekil].toLocaleLowerCase('tr')} kurulum sırasına göre düzenlendi.`, true); } catch (e) { S.kk.hata = kartHata(e); ciz(); }
   }
 
+  addEventListener('focus', async () => { if (S.v !== 'is' || $('#dlg').open) return; const a = aktifAdim(S.kid); if (a?.baslik !== 'Numara Taşıma') return; TSM = null; S.kk.onayDenendi = false; await kartYukle(); ciz(); await tasimaOnay(); });
   Portfoy.gorunumEkle('isler', liste, 'Portföy');
   Portfoy.gorunumEkle('is', tamKart, 'Portföy');
   document.addEventListener('change', (e) => { const t = e.target;
@@ -3028,7 +3057,9 @@ const Isler = (() => {
       if (k.dataset.kcihaz) return isDegistir(S.kid, { cihaz: k.dataset.kcihaz });
       if (k.dataset.haber) return haberVer(k.dataset.haber);
       if (k.dataset.kargoyaz) return kargoYaz(k.dataset.kargoyaz, true);
-      if (k.dataset.tasimaac != null) { try { parent.dsGec('tasima'); } catch { uyar('Sol menüden Numara Taşıma\'yı açın.'); } return; }
+      if (k.dataset.tasimaac != null) { const m = S.musteri.find((x) => x.id === S.is.find((i) => i.id === S.kid)?.musteri_id);
+        (async () => { try { await parent.dsGec('tasima'); const w = [...parent.document.querySelectorAll('iframe')].find((f) => /tasima/.test(f.getAttribute('src') || ''))?.contentWindow;
+          if (m && w?.dsFirmaAc && !await w.dsFirmaAc({ ad: m.ad, unvan: m.unvan, vkn: m.vergi_no, no: m.musteri_no })) uyar(`${m.ad} için Numara Taşıma'da kayıt yok. Yeni Müşteri ile açın.`); } catch { uyar('Sol menüden Numara Taşıma\'yı açın.'); } })(); return; }
       if (k.dataset.iskart) return kartAc(k.dataset.iskart);
       if (k.dataset.isgeri != null) { S.v = S.geriIs && S.geriIs !== 'is' ? S.geriIs : 'isler'; return ciz(); }
       if (k.dataset.knot != null) { S.kk.notAcik = !S.kk.notAcik; ciz(); return $('#kNot')?.focus(); }
