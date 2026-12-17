@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=46"></script>
+<script src="moduller.js?v=47"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1103,7 +1103,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-khata{border:1px solid var(--bad)}
 .pf-sek{display:flex;align-items:flex-start;text-align:left;font:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;cursor:pointer}.pf-sek:hover,.pf-sek:focus-visible{border-color:#896eef}.pf-sek:disabled{opacity:.6}.pf-son>summary{cursor:pointer;padding:12px 6px;font-size:13px;color:var(--muted)}.pf-sek span{display:flex;flex-direction:column;gap:2px}.pf-sek b{font-size:16px;color:var(--fg)}.pf-sek small{font-size:12px;font-weight:400;color:var(--muted)}
 .dlg label.pf-foto{position:relative;align-items:center;text-align:center;gap:4px;border:1.5px dashed #896eef;border-radius:10px;padding:18px;cursor:pointer}.pf-foto b{font-size:16px;color:var(--fg)}.pf-foto input,.pf-fdg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}.pf-foto:focus-within,.pf-fdg:focus-within{outline:2px solid #896eef;outline-offset:2px}.pf-fdg{position:relative;overflow:hidden}
-.pf-mfs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(210px,auto);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.pf-mfs .dg{display:flex;gap:8px;align-items:center;justify-content:flex-end}.pf-mfs .dg .pf-et{margin-right:auto}.pf-mfs .dg button{width:auto}.pf-foto small{font-size:12px}.pf-btn.pf-fdg{font-size:13px}@media (max-width:700px){.pf-mfs{grid-template-columns:1.2fr 1fr}.pf-mfs .dg{grid-column:1/-1}.pf-mfs input{padding:8px 6px}}
+.pf-mfs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(210px,auto);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.pf-mfs .dg{display:flex;gap:8px;align-items:center;justify-content:flex-end}.pf-mfs .dg .pf-et{margin-right:auto}.pf-mfs .dg button,.pf-mfs .dg select{width:auto}.pf-foto small{font-size:12px}.pf-btn.pf-fdg{font-size:13px}@media (max-width:700px){.pf-mfs{grid-template-columns:1.2fr 1fr}.pf-mfs .dg{grid-column:1/-1}.pf-mfs input{padding:8px 6px}}
 .pf-simdi{display:flex;flex-direction:column;gap:14px;border:1px solid var(--send);border-radius:10px;background:var(--send-soft);padding:18px 20px;margin:4px 0}
 .pf-bslk{line-height:1.3;margin:2px 0 4px;font-size:20px;font-weight:600} .pf-simdi p{margin:0;font-size:14px} .pf-simdi>div>small{font-size:12px;color:var(--muted)}
 .pf-yol{display:flex;gap:4px}.pf-yol i{flex:1;height:5px;border-radius:3px;background:var(--line)}.pf-yol i.bitti{background:var(--good)}.pf-yol i.simdi{background:linear-gradient(90deg,#896eef,#cb6ad8)}
@@ -1544,16 +1544,16 @@ async function bekleyen(i, atla) {
 }
 
 function cihazlar() {
-  const f = { '': () => true, depo: (c) => c.konum === 'depo', musteri: (c) => c.konum === 'musteri', kiralik: (c) => c.kiralik && c.konum === 'musteri', yolda: (c) => c.konum === 'yolda', servis: (c) => c.konum === 'servis', hurda: (c) => c.konum === 'hurda' };
+  const f = { '': () => true, depo: (c) => c.konum === 'depo', musteri: (c) => c.konum === 'musteri', kiralik: (c) => c.kiralik && c.konum === 'musteri', yolda: (c) => c.konum === 'yolda', servis: (c) => c.konum === 'servis', hurda: (c) => c.konum === 'hurda', vpn: (c) => c.tur === 'vpn' };
   const q = tr(S.q).trim(), r = S.cihaz.filter(f[S.ck] || f['']).filter((c) => !q || tr(c.model).includes(q) || tr(c.mac).includes(q) || tr(c.seri_no).includes(q) || tr(S.musteri.find((m) => m.id === c.musteri_id)?.ad).includes(q));
   const stok = Object.entries(S.cihaz.filter((c) => c.konum === 'depo').reduce((o, c) => (o[c.model] = (o[c.model] || 0) + 1, o), {}));
   const yaz = S.rol === 'yonetici' || S.rol === 'teknik';
   return `<div class="bar"><input type="search" id="q" placeholder="Model, MAC, Seri No ya da Firma Ara" value="${esc(S.q)}">
-    ${[['', 'Hepsi'], ['depo', 'Depoda'], ['musteri', 'Müşteride'], ['kiralik', 'Kiralık'], ['yolda', 'Yolda'], ['servis', 'Serviste'], ['hurda', 'Hurda']].map(([k, l]) => `<button class="pf-btn chip ${S.ck === k ? 'ana' : ''}" data-ck="${k}">${l} · ${S.cihaz.filter(f[k]).length}</button>`).join('')}
+    ${[['', 'Hepsi'], ['depo', 'Depoda'], ['musteri', 'Müşteride'], ['kiralik', 'Kiralık'], ['yolda', 'Yolda'], ['servis', 'Serviste'], ['hurda', 'Hurda'], ['vpn', 'VPN Cihazı']].map(([k, l]) => `<button class="pf-btn chip ${S.ck === k ? 'ana' : ''}" data-ck="${k}">${l} · ${S.cihaz.filter(f[k]).length}</button>`).join('')}
     ${yaz ? '<button class="pf-btn ana primary" id="cYeni">Cihaz Ekle</button>' : ''}</div>
   ${stok.length ? `<div class="pf-leg">${stok.map(([m, n]) => `<span ${n <= 2 ? 'class="pf-eks"' : ''}><b>${esc(m)}</b> depoda ${n} adet${n <= 2 ? ' · Azaldı' : ''}</span>`).join('')}</div>` : ''}
   <div class="pf-tw"><table class="tbl"><thead><tr><th>Model</th><th>MAC Adresi</th><th>Seri No</th><th>Nerede</th><th>Firma</th><th>Dahili</th><th>Kiralık</th>${para() ? '<th class="n">Kira</th>' : ''}</tr></thead>
-  <tbody>${r.map((c) => `<tr data-c="${c.id}"><td>${esc(c.model)}</td><td>${esc(c.mac || '')}</td><td>${esc(c.seri_no || '')}</td><td>${KN[c.konum]}</td><td style="white-space:normal">${esc(S.musteri.find((m) => m.id === c.musteri_id)?.ad || '')}</td><td>${esc(c.dahili_no || '')}</td><td>${c.kiralik ? 'Evet' : ''}</td>${para() ? `<td class="n">${tl(S.ctutar.find((t) => t.cihaz_id === c.id)?.kira_bedeli)}</td>` : ''}</tr>`).join('') || '<tr><td colspan="8" class="empty">Henüz cihaz girilmedi. Depodaki cihazları "Cihaz Ekle" ile kaydedin.</td></tr>'}</tbody></table></div>`;
+  <tbody>${r.map((c) => `<tr data-c="${c.id}"><td>${esc(c.model)}${c.tur === 'vpn' ? ' <span class="pill">VPN Cihazı</span>' : ''}</td><td>${esc(c.mac || '')}</td><td>${esc(c.seri_no || '')}</td><td>${KN[c.konum]}</td><td style="white-space:normal">${esc(S.musteri.find((m) => m.id === c.musteri_id)?.ad || '')}</td><td>${esc(c.dahili_no || '')}</td><td>${c.kiralik ? 'Evet' : ''}</td>${para() ? `<td class="n">${tl(S.ctutar.find((t) => t.cihaz_id === c.id)?.kira_bedeli)}</td>` : ''}</tr>`).join('') || '<tr><td colspan="8" class="empty">Henüz cihaz girilmedi. Depodaki cihazları "Cihaz Ekle" ile kaydedin.</td></tr>'}</tbody></table></div>`;
 }
 
 function eksik() {
@@ -1717,7 +1717,7 @@ function kart(id) {
         <select data-hz="${t}" data-a="durum" ${yon() ? '' : 'disabled'}>${Object.entries(DR).map(([k, x]) => `<option value="${k}" ${(h?.durum || 'bilinmiyor') === k ? 'selected' : ''}>${x}</option>`).join('')}</select>
         <input data-hz="${t}" data-a="adet" type="number" value="${h?.adet ?? ''}" ${yon() ? '' : 'disabled'}>
         ${para() ? `<input data-hz="${t}" data-a="aylik" type="number" step="0.01" value="${a ?? ''}" ${yon() ? '' : 'disabled'}><input data-hz="${t}" data-a="yillik" type="number" step="0.01" value="${tt?.yillik ?? ''}" ${yon() ? '' : 'disabled'}><input data-hz="${t}" data-a="tek_sefer" type="number" step="0.01" value="${tt?.tek_sefer ?? ''}" ${yon() ? '' : 'disabled'}><input data-hz="${t}" data-a="maliyet" type="number" step="0.01" value="${tt?.maliyet ?? ''}" ${yon() ? '' : 'disabled'}>` : '<span></span>'}`; }).join('')}</div>
-    <h4>Cihazlar</h4><div>${of(S.cihaz, id).map((c) => `<div class="pf-sat"><span>${esc(c.model)} · ${esc(c.mac || 'MAC yok')}${c.dahili_no ? ' · Dahili ' + esc(c.dahili_no) : ''}${c.kiralik ? ' <span class="pill">Kiralık</span>' : ''}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Bu firmada kayıtlı cihaz yok</span>'}</div>
+    <h4>Cihazlar</h4><div>${of(S.cihaz, id).map((c) => `<div class="pf-sat"><span>${esc(c.model)}${c.tur === 'vpn' ? ' <span class="pill">VPN Cihazı</span>' : ''} · ${esc(c.mac || 'MAC yok')}${c.dahili_no ? ' · Dahili ' + esc(c.dahili_no) : ''}${c.kiralik ? ' <span class="pill">Kiralık</span>' : ''}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Bu firmada kayıtlı cihaz yok</span>'}</div>
     ${cz ? `<button type="button" class="pf-btn" id="kCihaz" style="align-self:flex-start">Bu Firmaya Cihaz Ekle</button>` : ''}
     <h4>Notlar</h4><div>${of(S.notlar, id).sort((a, b) => b.zaman.localeCompare(a.zaman)).map((n) => `<div class="pf-sat"><span>${esc(n.metin)}</span><span style="color:var(--muted);white-space:nowrap">${new Date(n.zaman).toLocaleDateString('tr-TR')}</span></div>`).join('')}</div>
     ${S.rol !== 'vpn' ? `<div class="pf-g2"><input class="pf-in" id="nMetin" placeholder="Not Yazın"><button type="button" class="pf-btn" id="nEkle">Not Ekle</button></div>` : ''}
@@ -1773,6 +1773,7 @@ function cihazKart(cid, mid) {
   const c = S.cihaz.find((x) => x.id === cid), d = $('#dlg'), t = S.ctutar.find((x) => x.cihaz_id === cid);
   const firma = c?.musteri_id || mid || '';
   d.innerHTML = `<form class="dlg" id="fCihaz"><h3>${c ? 'Cihazı Düzenle' : 'Cihaz Ekle'}</h3>
+    <label>Cihaz Türü<select name="tur"><option value="telefon">Telefon</option><option value="vpn" ${c?.tur === 'vpn' ? 'selected' : ''}>VPN Cihazı</option></select></label>
     <div class="pf-g3"><label>Marka ve Model<input name="model" value="${esc(c?.model || '')}" required list="mdl"><datalist id="mdl">${[...new Set(S.cihaz.map((x) => x.model))].map((x) => `<option value="${esc(x)}">`).join('')}</datalist></label>
       <label>MAC Adresi<input name="mac" value="${esc(c?.mac || '')}" placeholder="AA:BB:CC:DD:EE:FF"></label><label>Seri No<input name="seri_no" value="${esc(c?.seri_no || '')}"></label></div>
     <div class="pf-g3"><label>Nerede<select name="konum">${Object.entries(KN).map(([k, l]) => `<option value="${k}" ${(c?.konum || (firma ? 'musteri' : 'depo')) === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
@@ -1791,7 +1792,7 @@ function cihazKart(cid, mid) {
       const f = Object.fromEntries(new FormData(ev.target)), bos = (v) => v === '' || v == null ? null : v;
       const m = f.mac.trim() ? mac(f.mac) : null; if (f.mac.trim() && !m) throw new Error('MAC adresi 12 haneli olmalı (örnek: 80:5E:C0:12:34:56).');
       if (['musteri', 'yolda'].includes(f.konum) && !f.musteri_id) throw new Error('Cihaz müşterideyse ya da yoldaysa firmayı seçin.');
-      const row = { model: f.model.trim(), mac: m, seri_no: bos(f.seri_no.trim()), konum: f.konum, musteri_id: ['musteri', 'yolda'].includes(f.konum) ? f.musteri_id : null, dahili_no: bos(f.dahili_no.trim()), kiralik: !!f.kiralik, alis_tarihi: bos(f.alis_tarihi), garanti_bitis: bos(f.garanti_bitis), aciklama: bos(f.aciklama.trim()) };
+      const row = { model: f.model.trim(), tur: f.tur, mac: m, seri_no: bos(f.seri_no.trim()), konum: f.konum, musteri_id: ['musteri', 'yolda'].includes(f.konum) ? f.musteri_id : null, dahili_no: bos(f.dahili_no.trim()), kiralik: !!f.kiralik, alis_tarihi: bos(f.alis_tarihi), garanti_bitis: bos(f.garanti_bitis), aciklama: bos(f.aciklama.trim()) };
       const id = c ? (await api.degistir('portfoy_cihaz', { id: cid }, row), cid) : (await api.ekle('portfoy_cihaz', row)).id;
       if (yon() && (f.alis_fiyati !== '' || f.kira_bedeli !== '' || t)) await api.yaz('portfoy_cihaz_tutar', { cihaz_id: id, alis_fiyati: bos(f.alis_fiyati), kira_bedeli: bos(f.kira_bedeli) }, 'cihaz_id');
       await yukle(); ciz(); d.close(); uyar('Cihaz kaydedildi.', true);
@@ -2020,8 +2021,8 @@ const Isler = (() => {
   // i.cihaz: 'bizden' (or not chosen yet) = we send phones; 'kendi' = the firm's own; 'yok' = calls go to mobiles.
   const CH = { bizden: 'Cihazlar Bizden', kendi: 'Kendi Cihazları', yok: 'Cihaz Yok (Cep Yönlendirme)' }, cihazsiz = (i) => i.cihaz === 'yok' || i.cihaz === 'kendi';
   const vpnVar = (i) => S.hizmet.some((h) => h.musteri_id === i.musteri_id && h.tur === 'vpn' && h.durum === 'var');
-  // A step with nothing to do: no cargo when no phone leaves (a VPN device still travels), no on-site phone installation when there are no phones.
-  const atlanir = (i, a) => a.mesaj === 'kargo' ? cihazsiz(i) && !vpnVar(i) : /Yerinde Kurulumu/.test(a.baslik) && i.cihaz === 'yok';
+  // A step with nothing to do: no cargo when no phone leaves (a VPN device still travels), no on-site installation when there is no device at all.
+  const atlanir = (i, a) => a.mesaj === 'kargo' ? cihazsiz(i) && !vpnVar(i) : /Yerinde Kurulumu/.test(a.baslik) && i.cihaz === 'yok' && !vpnVar(i);
   const SANTRAL_IS = ['yeni_santral', 'santral_yerinde', 'santral_uzaktan'];
   async function kartYukle() {
     const i = S.is.find((x) => x.id === S.kid); if (!i) return;
@@ -2068,7 +2069,7 @@ const Isler = (() => {
     const kd = S.kk?.id === i.id ? S.kk : { eksik: [], akis: [], mesaj: [], dosya: [] };
     const m = S.musteri.find((x) => x.id === i.musteri_id), ad = adimlar(i.id), ak = i.durum === 'acik' ? aktifAdim(i.id) : null, acikIs = i.durum === 'acik';
     const sb = S.sablon.find((x) => x.kod === i.sablon);
-    const cih = S.cihaz.filter((c) => c.musteri_id === i.musteri_id && ['musteri', 'yolda'].includes(c.konum)), macli = cih.filter((c) => c.mac).length;
+    const cih = telefonlar(i.musteri_id), macli = cih.filter((c) => c.mac).length;
     const vpnIs = S.is.find((c) => c.ust_is_id === i.id), ust = i.ust_is_id && S.is.find((c) => c.id === i.ust_is_id);
     const vd = m ? S.hizmet.find((h) => h.musteri_id === m.id && h.tur === 'vpn')?.durum || 'bilinmiyor' : null;
     const vpnD = vd ? ({ var: 'Var', yok: 'Yok', baska: 'Başka Sağlayıcı', dusunuyor: 'Düşünüyor', bilinmiyor: 'Bilinmiyor' })[vd] || esc(vd) : '–';
@@ -2078,7 +2079,7 @@ const Isler = (() => {
     const kulD = (S.hizmet.find((h) => h.musteri_id === i.musteri_id && h.tur === 'santral')?.adet) || null;
     const ozet = [m?.santral_turu ? ST_[m.santral_turu] || esc(m.santral_turu) : 'Santral Türü: –', m?.dahili != null || kulD ? `${kulD ? kulD + ' Dahili' : 'Dahili girilmedi'}${m?.dahili != null ? ' (Paket ' + m.dahili + ')' : ''}` : 'Dahili: –', S.hizmet.find((h) => h.musteri_id === i.musteri_id && h.tur === 'ses')?.adet ? `${S.hizmet.find((h) => h.musteri_id === i.musteri_id && h.tur === 'ses').adet.toLocaleString('tr-TR')} Dakika` : '',
       S.rol === 'vpn' ? 'Cihaz: –' : i.cihaz && i.cihaz !== 'bizden' ? CH[i.cihaz] : `${cih.length} Cihaz (${macli} MAC'li)`, kurIs ? (i.kurulum_sekli ? KS[i.kurulum_sekli] || esc(i.kurulum_sekli) : 'Kurulum Şekli: –') : '', kargo,
-      `VPN: ${vpnD}${vpnIs ? ` → <a data-iskart="${vpnIs.id}">VPN İşi</a>` : ''}${ust ? ` · <a data-iskart="${ust.id}">Ana İş</a>` : ''}`].filter(Boolean);
+      `VPN: ${vpnD}${vpnVar(i) && cihazGorur() ? (vpnCihaz(i.musteri_id).length ? ' (Cihaz Bağlı)' : ' (Cihaz Bağlanmadı)') : ''}${vpnIs ? ` → <a data-iskart="${vpnIs.id}">VPN İşi</a>` : ''}${ust ? ` · <a data-iskart="${ust.id}">Ana İş</a>` : ''}`].filter(Boolean);
     const ekler = (kd.eksik || []).filter(([, e], n, L) => e && e.length && !(n && String(L[0][1]) === String(e)));   // the same list is not shown twice
     const gonderildi = (a) => kd.mesaj.some((x) => x.adim_id === a.id);
     const sorAl = (a) => { const gorenler = S.ekip.filter((k) => k.rol !== 'vpn' || vd === 'var' || a.kuyruk === 'vpn_altyapi');   // only people who can see this firm
@@ -2100,7 +2101,7 @@ const Isler = (() => {
     const panel = () => {
       const g = ak.gerekli || [], cihazAd = g.includes('cihaz_mac') && !ak.kilit, kargoAd = ak.mesaj === 'kargo', teknikAd = ak.kilit && ak.kuyruk === 'teknik_santral', yerAd = /Yerinde Kurulumu/.test(ak.baslik), kim = esc(kisi(ak.sorumlu) || 'Teknik Destek');
       const son = !ad.some((a) => a.sira > ak.sira), sonra = ad.find((a) => a.sira > ak.sira), bilgiEksik = kurDuz && (kd.eksik || []).some(([, e]) => (e || []).some((x) => ['Santral Türü', 'Dahili Sayısı', 'Teslim Adresi'].includes(x)));
-      const ne = cihazAd ? 'Bu firmaya cihaz gidecek mi? Birini seçin.' : kargoAd ? (cihazsiz(i) ? 'Telefon gitmiyor; VPN cihazı için kargo bilgisini yazın.' : 'Kutuya koyduğunuz cihazları bağlayın, kargo firmasını ve takip numarasını yazın.')
+      const ne = cihazAd ? 'Bu firmaya cihaz gidecek mi? Birini seçin.' : kargoAd ? (cihazsiz(i) ? 'Telefon gitmiyor; VPN cihazını bağlayın ve kargo bilgisini yazın.' : 'Kutuya koyduğunuz cihazları bağlayın, kargo firmasını ve takip numarasını yazın.')
         : yerAd ? `Adnan Bey cihazları yerinde kurar. Bitince adımı kapatın; ${kisi(sonra?.sorumlu) || 'Teknik Destek'} haber alır.`
         : teknikAd ? (yon() ? `Sıra ${kisi(ak.sorumlu) || 'Teknik Destek'} tarafında. "Yapıldı" haberi gelince adımı kapatın.` : 'Kurulumu yapın, bitince düğmeye basın; sıra kendiliğinden ilerler.')
         : g.includes('senaryo') ? 'Okuttuğunuz anonsları ve senaryoyu kontrol edin. Adımı bitirince teknik ekibe haber gider.'
@@ -2120,7 +2121,7 @@ const Isler = (() => {
         ${kurDuz && (ak.sira === 1 || bilgiEksik) ? bilgiler : ''}
         ${cihazAd && kurIs ? `<div class="pf-g3">${secenek('bizden', 'Cihazlar Bizden', 'Telefonları biz veriyoruz. Şimdi ya da kargoya verirken bağlarsınız.')}${secenek('kendi', 'Kendi Cihazları Var', 'Firma kendi telefonlarını kullanacak.')}${secenek('yok', 'Cihaz Yok', 'Çağrılar cep telefonlarına yönlendirilecek.')}</div>
           ${cihazsiz(i) && sonra && atlanir(i, sonra) ? `<p>${esc(sonra.baslik)} adımı gerekmiyor, kendiliğinden atlanacak.</p>` : ''}` : ''}
-        ${kurIs && cihazGorur() && !cihazsiz(i) && (cihazAd || kargoAd || yerAd || (teknikAd && g.includes('cihaz_mac')) || ak.mesaj === 'egitim') ? cihazBolumu(i, acikIs) : ''}
+        ${kurIs && cihazGorur() && (!cihazsiz(i) || vpnVar(i)) && (cihazAd || kargoAd || yerAd || (teknikAd && g.includes('cihaz_mac')) || ak.mesaj === 'egitim') ? cihazBolumu(i, acikIs) : ''}
         ${kargoAd && yon() ? kargoKutu(i, kg) : ''}
         ${teknikAd && g.includes('cihaz_mac') ? `<div class="pf-ozt"><b>Kurulacak:</b> ${[m?.santral_turu ? ST_[m.santral_turu] : '', `${kulD ?? m?.dahili ?? '–'} dahili`, cihazsiz(i) ? CH[i.cihaz] : `${cih.length} cihaz`].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
         ${snGoster ? `${senaryoFormu(i.musteri_id)}<div class="pf-kb"><button class="pf-btn" data-kdosya="${i.id}" data-tur="anons">Anons Dosyası Ekle</button></div>` : ''}
@@ -2292,6 +2293,7 @@ const Isler = (() => {
   // ---- devices of the job's firm: bind stock devices, correct MACs, photos. Only roles that may write portfoy_cihaz (001: yonetici, teknik) bind.
   const cihazYazar = () => ['yonetici', 'teknik'].includes(S.rol), cihazGorur = () => ['yonetici', 'muhasebe', 'teknik'].includes(S.rol);
   const firmaCihaz = (mid) => S.cihaz.filter((c) => c.musteri_id === mid && ['musteri', 'yolda'].includes(c.konum));
+  const telefonlar = (mid) => firmaCihaz(mid).filter((c) => c.tur !== 'vpn'), vpnCihaz = (mid) => firmaCihaz(mid).filter((c) => c.tur === 'vpn'), VP = (c) => c.tur === 'vpn' ? ' <span class="pill">VPN Cihazı</span>' : '';
   const fotolar = (cid) => (S.dosya || []).filter((x) => x.cihaz_id === cid && x.tur === 'cihaz_foto').map((x) => URLS[x.yol] && Date.now() - URLS[x.yol].t < 290e3
     ? `<img src="${esc(URLS[x.yol].url)}" alt="${esc(x.ad)}" data-dac="${esc(x.yol)}" style="width:40px;height:40px;object-fit:cover;border-radius:6px;cursor:pointer">` : `<button type="button" class="pf-mini" data-dac="${esc(x.yol)}">Fotoğraf</button>`).join('');
   const macHata = (e) => /mac_tek/.test(e?.message || '') ? 'Bu MAC adresi başka bir cihazda kayıtlı.' : /mac_check/.test(e?.message || '') ? 'MAC adresi 12 haneli olmalı (örnek: 80:5E:C0:12:34:56).' : kartHata(e);
@@ -2318,50 +2320,54 @@ const Isler = (() => {
     try { for (const aci of [0, 90, 270]) { const { data } = await isci.recognize(aci ? await tuval(dosya, aci) : c), y = [...new Set(macYazidan(data.text))]; if (y.length) return { mac: y, model: modelBul(data.text), kaynak: 'yazi' }; } } finally { isci.terminate(); }
     return { mac: [], model: '', kaynak: '' };
   }
-  async function cihazBagla(isId, dosyalar) {
+  async function cihazBagla(isId, dosyalar, ilkTur) {
     const i = S.is.find((x) => x.id === isId); if (!i) return; const d = $('#dlg'), mid = i.musteri_id;
     if (!cihazYazar()) return uyar('Cihaz bağlamayı yalnız yönetici ve teknik yapabilir.');
     await fotoHazirla(mid);
     const konum = i.kurulum_sekli === 'yerinde' ? 'musteri' : 'yolda';
-    const satir = (c, stok) => `<div class="pf-kis" style="flex-wrap:wrap"><span style="min-width:150px"><b>${esc(c.model)}</b>${c.seri_no ? ' · ' + esc(c.seri_no) : ''}<small style="display:block;color:var(--muted)">${KN[c.konum] || esc(c.konum)}</small></span>
+    const satir = (c, stok) => `<div class="pf-kis" style="flex-wrap:wrap"><span style="min-width:150px"><b>${esc(c.model)}</b>${VP(c)}${c.seri_no ? ' · ' + esc(c.seri_no) : ''}<small style="display:block;color:var(--muted)">${KN[c.konum] || esc(c.konum)}</small></span>
       <span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${fotolar(c.id)}<input class="pf-in" data-cmac="${c.id}" value="${esc(c.mac || '')}" placeholder="AA:BB:CC:DD:EE:FF" aria-label="MAC Adresi" style="width:170px">
         ${stok ? `<button type="button" class="pf-btn ana primary" data-bagla="${c.id}">Bağla</button>` : `<button type="button" class="pf-btn" data-cmackaydet="${c.id}">MAC Kaydet</button><button type="button" class="pf-btn" data-cfoto="${c.id}">Fotoğraf Ekle</button>`}</span></div>`;
     // One row per label found: the owner checks them, then all are linked at once.
-    let okunan = [], okuyor = '', modelim = '';
+    let okunan = [], okuyor = '', ekTur = ilkTur || (cihazsiz(i) ? 'vpn' : 'telefon'); const modelim = {}, TR = { telefon: 'Telefon', vpn: 'VPN Cihazı' };
     const durumu = (r) => { const m = mac(r.mac), c = m && S.cihaz.find((x) => x.mac === m); if (!m) return ['Okunamadı, Elle Yazın', 'kotu']; if (okunan.some((x) => x !== r && mac(x.mac) === m && okunan.indexOf(x) < okunan.indexOf(r))) return ['Listede İki Kez Var', 'tekrar'];
       if (c?.musteri_id === mid) return ['Bu Firmaya Bağlı', 'tekrar']; if (c && (c.musteri_id || c.konum !== 'depo')) return ['Başka Yerde Kayıtlı', 'kotu']; return c && r.kaynak !== 'yazi' ? ['Depodan Bağlanacak', 'iyi', c] : r.kaynak === 'yazi' ? ['Emin Değil', 'uyari'] : [r.kaynak === 'barkod' ? 'Barkoddan Okundu' : 'Onaylandı', 'iyi']; };
     const bagli = () => okunan.filter((r) => durumu(r)[1] === 'iyi');
-    const fotoAlani = () => `<h4>MAC Fotoğrafından Ekle</h4><label class="pf-foto" id="cbFoto"><input type="file" accept="image/*" multiple data-macsec=""><b>${okuyor ? esc(okuyor) : 'Fotoğraf Çek ya da Seç'}</b><small>${okuyor ? 'İlk okumada biraz sürebilir.' : 'Etiketteki barkod net görünsün. Birden çok fotoğraf seçebilir, ekran görüntüsünü buraya yapıştırabilirsiniz.'}</small></label>
-      ${okunan.length ? `<div>${okunan.map((r, n) => { const [y, k, c] = durumu(r); return `<div class="pf-mfs"><input class="pf-in" data-omac="${n}" value="${esc(r.mac)}" placeholder="AA:BB:CC:DD:EE:FF" aria-label="MAC Adresi"><input class="pf-in" data-omodel="${n}" value="${esc(c?.model || r.model)}" ${c ? 'disabled' : ''} list="cbL" placeholder="Marka ve Model" aria-label="Marka ve Model"><span class="dg"><span class="pf-et ${k === 'tekrar' ? '' : k}">${y}</span>${k === 'uyari' ? `<button type="button" class="pf-btn" data-odogru="${n}" title="Etiketteki adresle aynıysa basın">Doğru</button>` : ''}<button type="button" class="pf-x" data-osil="${n}">Sil</button></span></div>`; }).join('')}</div>
+    const fotoAlani = () => `<h4>MAC Fotoğrafından Ekle</h4><div class="pf-kb" role="group" aria-label="Eklenecek Cihaz">${Object.entries(TR).map(([k, l]) => `<button type="button" class="pf-btn chip ${ekTur === k ? 'ana' : ''}" data-ektur="${k}" aria-pressed="${ekTur === k}" ${okuyor ? 'disabled' : ''}>${l}</button>`).join('')}</div><label class="pf-foto" id="cbFoto"><input type="file" accept="image/*" multiple data-macsec=""><b>${okuyor ? esc(okuyor) : (ekTur === 'vpn' ? 'VPN Cihazının Fotoğrafı' : 'Telefonların Fotoğrafı')}</b><small>${okuyor ? 'İlk okumada biraz sürebilir.' : 'Etiketteki barkod net görünsün. Birden çok fotoğraf seçebilir, ekran görüntüsünü buraya yapıştırabilirsiniz.'}</small></label>
+      ${okunan.length ? `<div>${okunan.map((r, n) => { const [y, k, c] = durumu(r); return `<div class="pf-mfs"><input class="pf-in" data-omac="${n}" value="${esc(r.mac)}" placeholder="AA:BB:CC:DD:EE:FF" aria-label="MAC Adresi"><input class="pf-in" data-omodel="${n}" value="${esc(c?.model || r.model)}" ${c ? 'disabled' : ''} list="cbL" placeholder="Marka ve Model" aria-label="Marka ve Model"><span class="dg"><span class="pf-et ${k === 'tekrar' ? '' : k}">${y}</span><select class="pf-in" data-otur="${n}" aria-label="Cihaz Türü" ${c ? 'disabled' : ''}>${Object.entries(TR).map(([x, l]) => `<option value="${x}" ${(c?.tur || r.tur) === x ? 'selected' : ''}>${l}</option>`).join('')}</select>${k === 'uyari' ? `<button type="button" class="pf-btn" data-odogru="${n}" title="Etiketteki adresle aynıysa basın">Doğru</button>` : ''}<button type="button" class="pf-x" data-osil="${n}">Sil</button></span></div>`; }).join('')}</div>
       <button type="button" class="pf-btn ana primary" data-obagla="" style="align-self:flex-start" ${bagli().length && !okuyor ? '' : 'disabled'}>${bagli().length} Cihazı Firmaya Bağla</button>` : ''}`;
+    // A router label may carry several addresses of one box: those wait for the owner's pick.
     const fotoEkle = async (L) => { const F = [...L].filter((x) => x.type.startsWith('image/') || /\.(jpe?g|png|heic|webp)$/i.test(x.name)); if (!F.length || okuyor) return; let hata = '';
       for (const [n, x] of F.entries()) { okuyor = `Okunuyor… ${n + 1} / ${F.length}`; if (d.open && $('#cbDlg')) ciz2();
-        try { const r = await fotoOku(x), model = r.model || modelim; if (r.mac.length) r.mac.forEach((m) => { if (!okunan.some((y) => mac(y.mac) === m)) okunan.push({ mac: m, model, kaynak: r.kaynak }); }); else okunan.push({ mac: '', model, kaynak: '' }); } catch (e) { hata = /Okuma aracı/.test(e?.message || '') ? e.message : 'Bu fotoğraf açılamadı.'; } }
+        try { const r = await fotoOku(x), model = r.model || modelim[ekTur] || ''; if (r.mac.length) r.mac.forEach((m) => { if (!okunan.some((y) => mac(y.mac) === m)) okunan.push({ mac: m, model, kaynak: ekTur === 'vpn' && r.mac.length > 1 ? 'yazi' : r.kaynak, tur: ekTur }); }); else okunan.push({ mac: '', model, kaynak: '', tur: ekTur }); } catch (e) { hata = /Okuma aracı/.test(e?.message || '') ? e.message : 'Bu fotoğraf açılamadı.'; } }
       okuyor = ''; if (d.open && $('#cbDlg')) ciz2(hata ? [hata] : okunan.some((r) => !r.mac) ? ['Bazı fotoğraflarda MAC okunamadı. Daha yakından çekin ya da elle yazın.'] : okunan.some((r) => r.kaynak === 'yazi') ? ['Emin olunamayan adresleri etiketle karşılaştırın; aynıysa Doğru\'ya basın, değilse düzeltin.'] : null); };
     const ciz2 = (not) => { const f = firmaCihaz(mid), st = S.cihaz.filter((c) => !c.musteri_id && c.konum === 'depo');
       d.innerHTML = `<div class="dlg" id="cbDlg"><h3>Cihaz Bağla</h3><span style="color:var(--muted);font-size:13px">${esc(S.musteri.find((m) => m.id === mid)?.ad || '')} · bağlanan cihaz "${KN[konum]}" olur (${i.kurulum_sekli ? KS[i.kurulum_sekli] : 'kurulum şekli seçilmedi, uzaktan sayılır'}).</span>
         ${fotoAlani()}
         <h4>Firmanın Cihazları</h4>${f.map((c) => satir(c, false)).join('') || '<span style="color:var(--muted);font-size:13px">Bu firmaya bağlı cihaz yok.</span>'}
         <h4>Depodaki Cihazlar</h4>${st.map((c) => satir(c, true)).join('') || '<span style="color:var(--muted);font-size:13px">Depoda cihaz yok. Aşağıdan doğrudan ekleyebilirsiniz.</span>'}
-        <h4>Yeni Cihaz Ekle</h4><div class="pf-g2"><label class="pf-lb">Marka ve Model<input class="pf-in" id="cbM" list="cbL"><datalist id="cbL">${[...new Set(S.cihaz.map((x) => x.model))].map((x) => `<option value="${esc(x)}">`).join('')}</datalist></label>
+        <h4>Elle Ekle</h4><div class="pf-g3"><label class="pf-lb">Cihaz Türü<select class="pf-in" id="cbT">${Object.entries(TR).map(([k, l]) => `<option value="${k}" ${ekTur === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label class="pf-lb">Marka ve Model<input class="pf-in" id="cbM" list="cbL"><datalist id="cbL">${[...new Set(S.cihaz.map((x) => x.model))].map((x) => `<option value="${esc(x)}">`).join('')}</datalist></label>
         <label class="pf-lb">MAC Adresi<input class="pf-in" id="cbA" placeholder="AA:BB:CC:DD:EE:FF"></label></div><button type="button" class="pf-btn" data-cyeni="" style="align-self:flex-start">Ekle ve Firmaya Bağla</button>
         <div class="note" id="cbNot" ${not ? '' : 'hidden'}>${esc(not?.[0] || '')}</div>
         <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="pf-btn ana primary" id="kKapat">Kapat</button></div></div>`;
       if (not?.[1]) $('#cbNot').style.cssText = 'background:var(--send-soft);color:var(--send)';
-      $('#kKapat').onclick = () => d.close();
+      // labels read but not linked are lost when the window closes: say so
+      const kapat = (e) => { const n = okunan.filter((r) => durumu(r)[1] !== 'tekrar').length; if ((n || okuyor) && !confirm(okuyor ? 'Fotoğraflar hâlâ okunuyor. Yine de kapatılsın mı?' : `${n} cihaz okundu ama firmaya bağlanmadı. Kapatırsanız listeden silinir. Kapatılsın mı?`)) e?.preventDefault?.(); else if (!e?.type || e.type === 'click') d.close(); };
+      $('#kKapat').onclick = kapat; d.oncancel = kapat; d.addEventListener('close', () => { d.oncancel = null; }, { once: true });
       $('#cbDlg').onpaste = (e) => { const L = e.clipboardData?.files; if (L?.length) { e.preventDefault(); fotoEkle(L); } };
       $('#cbFoto').ondragover = (e) => e.preventDefault(); $('#cbFoto').ondrop = (e) => { e.preventDefault(); fotoEkle(e.dataTransfer.files); };
-      $('#cbDlg').onchange = (e) => { const t = e.target, n = t.dataset.omac ?? t.dataset.omodel; if (t.dataset.macsec != null) return fotoEkle(t.files); if (n == null) return;
-        if (t.dataset.omac != null) { okunan[n].mac = mac(t.value) || t.value.trim(); okunan[n].kaynak = 'el'; } else { modelim = okunan[n].model = t.value.trim(); okunan.forEach((r) => { r.model ||= modelim; }); } ciz2(); };
-      $('#cbDlg').onclick = async (e) => { const b = e.target.closest('[data-bagla],[data-cmackaydet],[data-cfoto],[data-dac],[data-cyeni],[data-osil],[data-obagla],[data-odogru]'); if (!b) return;
+      $('#cbDlg').onchange = (e) => { const t = e.target, n = t.dataset.omac ?? t.dataset.omodel ?? t.dataset.otur; if (t.dataset.macsec != null) return fotoEkle(t.files); if (n == null) return;
+        if (t.dataset.omac != null) { okunan[n].mac = mac(t.value) || t.value.trim(); okunan[n].kaynak = 'el'; } else if (t.dataset.otur != null) okunan[n].tur = t.value; else { const u = okunan[n].tur; modelim[u] = okunan[n].model = t.value.trim(); okunan.forEach((r) => { if (r.tur === u) r.model ||= modelim[u]; }); } ciz2(); };
+      $('#cbDlg').onclick = async (e) => { const b = e.target.closest('[data-bagla],[data-cmackaydet],[data-cfoto],[data-dac],[data-cyeni],[data-osil],[data-obagla],[data-odogru],[data-ektur]'); if (!b) return;
+        if (b.dataset.ektur) { ekTur = b.dataset.ektur; return ciz2(); }
         if (b.dataset.odogru) { okunan[b.dataset.odogru].kaynak = 'el'; return ciz2(); }
         if (b.dataset.osil) { okunan.splice(Number(b.dataset.osil), 1); return ciz2(); }
         if (b.dataset.obagla != null) { const L = bagli(); if (L.some((r) => !durumu(r)[2] && !r.model)) return ciz2(['Cihazın marka ve modelini yazın.']); b.disabled = true; let n = 0, hata = null;
-          for (const r of L) { const m = mac(r.mac), c = durumu(r)[2]; try { if (c) { if (!await api.degistir('portfoy_cihaz', { id: c.id, konum: 'depo' }, { musteri_id: mid, konum })) throw new Error('Bu cihaz az önce başka bir yere bağlandı.'); } else await api.ekle('portfoy_cihaz', { model: r.model, mac: m, musteri_id: mid, konum }); okunan = okunan.filter((x) => x !== r); n++; } catch (x) { hata = macHata(x); } }
+          for (const r of L) { const m = mac(r.mac), c = durumu(r)[2]; try { if (c) { if (!await api.degistir('portfoy_cihaz', { id: c.id, konum: 'depo' }, { musteri_id: mid, konum })) throw new Error('Bu cihaz az önce başka bir yere bağlandı.'); } else await api.ekle('portfoy_cihaz', { model: r.model, mac: m, musteri_id: mid, konum, tur: r.tur }); okunan = okunan.filter((x) => x !== r); n++; } catch (x) { hata = macHata(x); } }
           await yukle(); if (S.v === 'is') await kartYukle(); ciz(); return ciz2(hata ? [`${n} cihaz bağlandı. ${hata}`] : [`${n} cihaz firmaya bağlandı.`, true]); }
         if (b.dataset.cyeni != null) { const md = $('#cbM').value.trim(), ma = mac($('#cbA').value);
           if (!md) return ciz2(['Cihazın marka ve modelini yazın.']); if (!ma) return ciz2(['MAC adresi 12 haneli olmalı (örnek: 80:5E:C0:12:34:56).']);
-          b.disabled = true; try { await api.ekle('portfoy_cihaz', { model: md, mac: ma, musteri_id: mid, konum }); await yukle(); if (S.v === 'is') await kartYukle(); ciz(); return ciz2(['Cihaz eklendi ve firmaya bağlandı.', true]); } catch (e) { return ciz2([macHata(e)]); } }
+          b.disabled = true; try { await api.ekle('portfoy_cihaz', { model: md, mac: ma, musteri_id: mid, konum, tur: $('#cbT').value }); await yukle(); if (S.v === 'is') await kartYukle(); ciz(); return ciz2(['Cihaz eklendi ve firmaya bağlandı.', true]); } catch (e) { return ciz2([macHata(e)]); } }
         if (b.dataset.dac) return dosyaAc(b.dataset.dac);
         if (b.dataset.cfoto) return dosyaEkle(isId, 'cihaz_foto', { cihazId: b.dataset.cfoto, sonra: () => cihazBagla(isId) });
         const cid = b.dataset.bagla || b.dataset.cmackaydet, ham = $(`[data-cmac="${cid}"]`, d).value.trim(), m = ham ? mac(ham) : null;
@@ -2376,10 +2382,12 @@ const Isler = (() => {
     ciz2(); if (!d.open) d.showModal(); if (dosyalar?.length) fotoEkle(dosyalar);
   }
   function cihazBolumu(i, acikIs) {
-    const c = firmaCihaz(i.musteri_id);
-    return `<h3 class="pf-akh">Cihazlar<small> · ${c.length} cihaz, ${c.filter((x) => x.mac).length} MAC'li</small></h3>
-      <div>${c.map((x) => `<div class="pf-kis"><span><b>${esc(x.model)}</b>${x.seri_no ? ' · ' + esc(x.seri_no) : ''} · ${esc(x.mac || 'MAC yok')} · ${KN[x.konum]}</span><span style="display:flex;gap:6px;align-items:center">${fotolar(x.id)}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Firmaya bağlı cihaz yok.</span>'}</div>
-      <div class="pf-kb">${acikIs && cihazYazar() ? `<label class="pf-btn pf-fdg">MAC Fotoğrafı Ekle<input type="file" accept="image/*" multiple data-macfoto="${i.id}"></label><button class="pf-btn" data-cbagla="${i.id}">Cihaz Bağla</button>` : ''}${c.length ? `<button class="pf-btn" data-teslim="${i.id}">Teslim Formu</button>` : ''}</div>`;
+    const c = telefonlar(i.musteri_id), v = vpnCihaz(i.musteri_id), yaz = acikIs && cihazYazar();
+    const liste = (L, bos) => `<div>${L.map((x) => `<div class="pf-kis"><span><b>${esc(x.model)}</b>${x.seri_no ? ' · ' + esc(x.seri_no) : ''} · ${esc(x.mac || 'MAC yok')} · ${KN[x.konum]}</span><span style="display:flex;gap:6px;align-items:center">${fotolar(x.id)}</span></div>`).join('') || `<span style="color:var(--muted);font-size:13px">${bos}</span>`}</div>`;
+    const foto = (l, tur) => yaz ? `<label class="pf-btn pf-fdg">${l}<input type="file" accept="image/*" multiple data-macfoto="${i.id}" data-mactur="${tur}"></label>` : '';
+    const tel = cihazsiz(i) && !c.length ? '' : `<h3 class="pf-akh">Telefonlar<small> · ${c.length} cihaz, ${c.filter((x) => x.mac).length} MAC'li</small></h3>${liste(c, 'Henüz telefon bağlanmadı.')}<div class="pf-kb">${foto('Telefon Fotoğrafı Ekle', 'telefon')}</div>`;
+    const vpn = vpnVar(i) || v.length ? `<h3 class="pf-akh">VPN Cihazı<small> · ${v.length ? v.length + ' cihaz' : 'bekleniyor'}</small></h3>${liste(v, 'Bu firmada VPN var; gönderilecek cihazı bağlayın.')}<div class="pf-kb">${foto('VPN Cihazı Fotoğrafı Ekle', 'vpn')}</div>` : '';
+    return `${tel}${vpn}<div class="pf-kb">${yaz ? `<button class="pf-btn" data-cbagla="${i.id}">Elle ya da Depodan Bağla</button>` : ''}${c.length + v.length ? `<button class="pf-btn" data-teslim="${i.id}">Teslim Formu</button>` : ''}</div>`;
   }
 
   // ---- delivery form: a print page with the firm, date, installation type, devices and two signature lines. No prices, no addresses of the PBX.
@@ -2394,7 +2402,7 @@ const Isler = (() => {
       .yaz{margin-top:24px}@media print{.yaz{display:none}body{margin:12mm}}</style></head><body>
       <h1>Dijital Santral</h1><h2>Cihaz Teslim Formu</h2>
       <dl><dt>Firma</dt><dd>${esc(m?.unvan || m?.ad || '')}</dd><dt>Tarih</dt><dd>${new Date().toLocaleDateString('tr-TR')}</dd><dt>Kurulum Şekli</dt><dd>${i?.kurulum_sekli ? KS[i.kurulum_sekli] || esc(i.kurulum_sekli) : '–'}</dd></dl>
-      <table><thead><tr><th>#</th><th>Model</th><th>Seri No</th><th>MAC Adresi</th></tr></thead><tbody>${c.map((x, n) => `<tr><td>${n + 1}</td><td>${esc(x.model)}</td><td>${esc(x.seri_no || '–')}</td><td>${esc(x.mac || '–')}</td></tr>`).join('') || '<tr><td colspan="4">Cihaz yok</td></tr>'}</tbody></table>
+      <table><thead><tr><th>#</th><th>Model</th><th>Seri No</th><th>MAC Adresi</th></tr></thead><tbody>${c.map((x, n) => `<tr><td>${n + 1}</td><td>${esc(x.model)}${x.tur === 'vpn' ? ' (VPN Cihazı)' : ''}</td><td>${esc(x.seri_no || '–')}</td><td>${esc(x.mac || '–')}</td></tr>`).join('') || '<tr><td colspan="4">Cihaz yok</td></tr>'}</tbody></table>
       <div class="imzalar">${imza('Teslim Eden')}${imza('Teslim Alan')}</div>
       <button class="yaz" onclick="print()">Yazdır</button></body></html>`;
   }
@@ -2541,7 +2549,10 @@ const Isler = (() => {
   async function adimKapat(id, durum) {
     const kartta = S.v === 'is', a0 = S.adim.find((x) => x.id === id), i0 = S.is.find((x) => x.id === a0?.is_id), kurulum = i0 && ['santral_yerinde', 'santral_uzaktan'].includes(i0.sablon), bitti = durum === 'tamam';
     if (bitti && kurulum && !a0.kilit && (a0.gerekli || []).includes('cihaz_mac') && !i0.cihaz) {
-      if (!firmaCihaz(i0.musteri_id).length) { if (!kartta) await kartAc(i0.id); S.kk.hata = 'Önce cihaz durumunu seçin: Cihazlar Bizden, Kendi Cihazları Var ya da Cihaz Yok.'; return ciz(); } }
+      if (!telefonlar(i0.musteri_id).length) { if (!kartta) await kartAc(i0.id); S.kk.hata = 'Önce cihaz durumunu seçin: Cihazlar Bizden, Kendi Cihazları Var ya da Cihaz Yok.'; return ciz(); } }
+    // the VPN router leaves with the cargo (remote) or with the car (on site): ask before it is forgotten
+    if (bitti && kurulum && cihazGorur() && vpnVar(i0) && !vpnCihaz(i0.musteri_id).length && (a0.mesaj === 'kargo' || (i0.sablon === 'santral_yerinde' && !a0.kilit && (a0.gerekli || []).includes('cihaz_mac')))
+      && !confirm('Bu firmada VPN var ama VPN cihazı bağlanmadı. Yine de devam edilsin mi?')) return;
     if (bitti && kartta && a0?.mesaj === 'kargo' && $('#kgF')) {   // what is typed is saved with the step
       const f = $('#kgF').value.trim(), t = $('#kgT').value.trim(), kg = KG[i0.id]; if ((f || t) && (f !== (kg?.kargo_firma || '') || t !== (kg?.takip_no || '')) && !await kargoYaz(i0.id)) return;
       if (!t && !confirm('Takip numarası boş. Yine de devam edilsin mi? Müşteriye kargo mesajı gönderilemez.')) return; }
@@ -2557,7 +2568,7 @@ const Isler = (() => {
   // ---- telling the technician it is his turn: the mail to destek@ leaves by itself, WhatsApp opens with the same text (no WhatsApp API yet).
   const teknikSira = (isId) => { const a = aktifAdim(isId); return a && a.kilit && a.kuyruk === 'teknik_santral' ? a : null; };
   function haberMetni(i, a) {
-    const m = S.musteri.find((x) => x.id === i.musteri_id), kg = KG[i.id], cih = S.cihaz.filter((c) => c.musteri_id === i.musteri_id), yer = i.kurulum_sekli === 'yerinde', ilk = (kisi(a.sorumlu) || '').split(' ')[0];
+    const m = S.musteri.find((x) => x.id === i.musteri_id), kg = KG[i.id], cih = telefonlar(i.musteri_id), vpnC = vpnCihaz(i.musteri_id), yer = i.kurulum_sekli === 'yerinde', ilk = (kisi(a.sorumlu) || '').split(' ')[0];
     const eksik = ((S.kk?.eksik || []).find(([x]) => x.id === a.id)?.[1] || []).filter((x) => x !== "MAC'li Cihaz"), kul = S.hizmet.find((h) => h.musteri_id === m.id && h.tur === 'santral')?.adet ?? m.dahili;
     const ust = `Merhaba${ilk ? ' ' + ilk : ''},\n\n`, not = eksik.length ? `\nHenüz gelmeyen bilgi: ${eksik.join(', ')}. Gelince ayrıca iletilecek.\n` : '';
     const yet = S.kisi.filter((k) => k.musteri_id === m.id).sort((x, y2) => y2.ana - x.ana)[0]?.ad, tel = S.iletisim.filter((x) => x.musteri_id === m.id && ['whatsapp', 'cep'].includes(x.tur)).sort((x, y2) => (y2.tur === 'whatsapp') - (x.tur === 'whatsapp'))[0]?.deger, kime = [yet, tel && telYaz(tel)].filter(Boolean).join(' · ');
@@ -2566,7 +2577,7 @@ const Isler = (() => {
     const yok = i.cihaz === 'yok', kendi = i.cihaz === 'kendi', cihaz = yok ? 'Yok, cep telefonlarına yönlendirilecek' : kendi ? 'Firmanın kendi telefonları' : cih.length ? `${cih.length} adet` : 'Liste hazırlanıyor, ayrıca iletilecek';
     const kur = yok ? 'Cihaz kurulumu yok; çağrılar cep telefonlarına yönlendirilecek. Numaralar senaryoyla gelecek.' : yer ? 'Cihazlar yerinde kuruldu. Adnan Bey\'in verdiği uzaktan bağlantıyla cihazları santrale tanıtın.'
       : kendi ? 'Firma WhatsApp destek hattına yazınca kendi telefonlarını santrale tanıtın.' : 'Cihazlar firmaya ulaşınca destek hattına WhatsApp\'tan yazacaklar; yazınca cihazları kurun.';
-    return `${ust}**${m.ad}** için santral kurulumu sırası sizde.\n\n${sat('Kurulum', KS[i.kurulum_sekli])}${sat('Santral', ST_[m.santral_turu] || '-')}${sat('Açılacak Dahili', kul ?? '-')}${sat('Cihaz', cihaz)}${sat('Kargo', !yok && !kendi && !yer && kg ? [kg.kargo_firma, kg.takip_no].filter(Boolean).join(' · ') : '')}${sat('VPN', vpnVar(i) ? 'Var' : '')}${sat('Yetkili', kime)}${!yok && cih.length ? `\n## Cihazlar\n${cih.map((c) => `- ${c.model} · ${c.mac || 'MAC yok'}`).join('\n')}\n` : ''}${is([`${ST_[m.santral_turu] ? ST_[m.santral_turu] + ' üzerinde santrali' : 'Santrali'} açın${kul ? `, ${kul} dahiliyi tanımlayın` : ''}.`, kur, 'Bitince **"Kurulum yapıldı"** diye yanıt verin. Senaryo ve anonslar ondan sonra gelecek.'])}${not}`;
+    return `${ust}**${m.ad}** için santral kurulumu sırası sizde.\n\n${sat('Kurulum', KS[i.kurulum_sekli])}${sat('Santral', ST_[m.santral_turu] || '-')}${sat('Açılacak Dahili', kul ?? '-')}${sat('Cihaz', cihaz)}${sat('Kargo', !yok && !kendi && !yer && kg ? [kg.kargo_firma, kg.takip_no].filter(Boolean).join(' · ') : '')}${sat('VPN', vpnVar(i) ? 'Var' : '')}${sat('Yetkili', kime)}${cih.length || vpnC.length ? `\n## Cihazlar\n${[...cih, ...vpnC].map((c) => `- ${c.tur === 'vpn' ? 'VPN cihazı: ' : ''}${c.model} · ${c.mac || 'MAC yok'}`).join('\n')}\n` : ''}${is([`${ST_[m.santral_turu] ? ST_[m.santral_turu] + ' üzerinde santrali' : 'Santrali'} açın${kul ? `, ${kul} dahiliyi tanımlayın` : ''}.`, kur, 'Bitince **"Kurulum yapıldı"** diye yanıt verin. Senaryo ve anonslar ondan sonra gelecek.'])}${not}`;
   }
   const anonsDosya = (isId) => (S.dosya || []).filter((x) => x.is_id === isId && x.tur === 'anons' && /\.(wav|mp3)$/i.test(x.ad)).slice(0, 5);
   const duzMetin = (t) => t.replace(/^## (.+)$/gm, '*$1*').replace(/\*\*(.+?)\*\*/g, '*$1*').replace(/ :: /g, ': ');
@@ -2605,7 +2616,7 @@ const Isler = (() => {
   document.addEventListener('change', (e) => { const t = e.target;
     if (t.dataset.sorumlu) return sorumluYap(t.dataset.sorumlu, t.value);
     if (t.dataset.kkurulum) return t.value && sekilYap(t.dataset.kkurulum, t.value);
-    if (t.dataset.macfoto) { const L = [...t.files]; t.value = ''; return cihazBagla(t.dataset.macfoto, L); }
+    if (t.dataset.macfoto) { const L = [...t.files]; t.value = ''; return cihazBagla(t.dataset.macfoto, L, t.dataset.mactur); }
     if (t.dataset.kadres) return isDegistir(t.dataset.kadres, { teslim_adresi: t.value.trim() || null });
     if (t.dataset.ksantral) return firmaDegistir(t.dataset.ksantral, { santral_turu: t.value || null });
     if (t.dataset.kdahili) { const n = t.value === '' ? null : Number(t.value); if (n != null && !(Number.isInteger(n) && n >= 0)) return uyar('Dahili sayısını tam sayı yazın.'); return firmaDegistir(t.dataset.kdahili, { dahili: n }); }
