@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=50"></script>
+<script src="moduller.js?v=51"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2540,7 +2540,7 @@ const Isler = (() => {
   function vpnHaber(cid, ek) { ek ||= {};
     const c = S.cihaz.find((x) => x.id === cid), m = c && S.musteri.find((x) => x.id === c.musteri_id), d = $('#dlg'); if (!m) return;
     const yet = S.kisi.filter((k) => k.musteri_id === m.id).sort((x, y) => y.ana - x.ana)[0]?.ad, tel = S.iletisim.find((x) => x.musteri_id === m.id && ['whatsapp', 'cep'].includes(x.tur))?.deger, adet = S.hizmet.find((h) => h.musteri_id === m.id && h.tur === 'vpn')?.adet;
-    const metin = (ku, si) => [`Merhaba ${vpnci()},`, '', `*${m.ad}* firmasına VPN cihazı gönderiyoruz.`, '', `Cihaz: ${c.model}`, c.seri_no && `Seri No: ${c.seri_no}`, c.mac && `MAC: ${c.mac}`, adet && `VPN Kullanacak: ${adet} kişi`, (yet || tel) && `Yetkili: ${[yet, tel && telYaz(tel)].filter(Boolean).join(' · ')}`, (ku || si) && '', ku && `Kullanıcı Adı: ${ku}`, si && `Şifre: ${si}`, '', S.mesajlar?.vpn_hat ? `VPN kurulumu sizde; telefon ve santrali ${S.ekip.find((k) => k.rol === 'teknik')?.ad || 'teknik ekip'} kuracak. Cihaz ulaşınca firma VPN hattına WhatsApp'tan yazacak.` : 'VPN kurulumu sizde. Cihaz takılınca sizi arayacaklar.'].filter((x) => x != null && x !== false && x !== 0 && x !== undefined).join('\n');
+    const metin = (ku, si) => [`Merhaba ${vpnKisi() ? vpnci() + ' abi' : vpnci()},`, '', `*${m.ad}* firmasına VPN cihazı gönderiyoruz.`, '', `Cihaz: ${c.model}`, c.seri_no && `Seri No: ${c.seri_no}`, c.mac && `MAC: ${c.mac}`, adet && `VPN Kullanacak: ${adet} kişi`, (yet || tel) && `Yetkili: ${[yet, tel && telYaz(tel)].filter(Boolean).join(' · ')}`, (ku || si) && '', ku && `Kullanıcı Adı: ${ku}`, si && `Şifre: ${si}`, '', S.mesajlar?.vpn_hat ? `VPN kurulumu sizde; telefon ve santrali ${S.ekip.find((k) => k.rol === 'teknik')?.ad || 'teknik ekip'} kuracak. Cihaz ulaşınca firma VPN hattına WhatsApp'tan yazacak.` : 'VPN kurulumu sizde. Cihaz takılınca sizi arayacaklar.'].filter((x) => x != null && x !== false && x !== 0 && x !== undefined).join('\n');
     d.innerHTML = `<div class="dlg"><h3>${esc(vpnKisi() || 'VPN Ekibi')} · Cihaz Bilgisi</h3><span style="color:var(--muted);font-size:13px">${esc(m.ad)} · ${esc(c.model)}</span>
       <div class="pf-g2"><label>Kullanıcı Adı<input id="vhK" value="${esc(ek.kullanici || 'admin')}" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Şifre (Cihazın Arkasında Yazar)<input id="vhS" value="${esc(ek.sifre || '')}" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
       <span class="pf-mfr" id="vhR" ${ek.resim ? '' : 'hidden'}><img src="${ek.resim || ''}" alt="Etiketteki yazı"><small>${ek.sifreKesin ? 'Şifre etiketten okundu.' : 'Şifreyi etiketle karşılaştırın; farklıysa düzeltin.'}</small></span>
