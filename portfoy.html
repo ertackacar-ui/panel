@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=57"></script>
+<script src="moduller.js?v=58"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1108,7 +1108,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-bl{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px}.pf-kt>.pf-bl:first-child{border-top:0;padding-top:0}.pf-kb>.pf-sd:first-child{margin-left:-10px}.pf-msj{font-size:13px;color:var(--muted);white-space:pre-wrap}.pf-msj>summary{cursor:pointer;font-size:12px;text-decoration:underline;text-underline-offset:3px;width:max-content}.pf-bl .ust{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.pf-bl .ust>.im{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}.pf-bl.tamam .ust>.im{background:var(--good);border-color:var(--good);color:var(--surface)}.pf-bl.tamam .ust>.im .pf-ik{width:13px;height:13px;stroke-width:3}.pf-bl.eksik .ust>.im{border-color:var(--bad);color:var(--bad)}
 .pf-bl .bs{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;flex:1 1 180px}.pf-bl .bs b{font-size:15px;font-weight:700}.pf-bl .bs em{font-style:normal;font-size:12px;font-weight:600;color:var(--good)}.pf-bl.eksik .bs em{color:var(--bad)}.pf-bl .bs small{font-size:13px;color:var(--muted)}
 .pf-chl{display:flex;flex-direction:column}.pf-chl>div,.pf-blg{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pf-chl>div:last-child{border-bottom:0}.pf-chl .im,.pf-blg .im{width:34px;height:34px;border-radius:9px;background:var(--idle-soft);color:var(--muted);display:inline-flex;align-items:center;justify-content:center}.pf-chl .ad b,.pf-blg .ad b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}.pf-chl small,.pf-blg small{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--muted)}.pf-chl .mc{font-variant-numeric:tabular-nums;color:var(--fg)}.pf-chl .dg,.pf-blg .dg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}.pf-chl .dg select{width:auto}
-.pf-krg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end}.pf-g2.tek{grid-template-columns:1fr}
+.pf-krg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end}.pf-g2.tek,.yan .pf-krg{grid-template-columns:1fr}.pf-tkn{font-size:13px;margin:0!important}.pf-bl>.ic{display:flex;flex-direction:column;gap:12px}.yan .pf-bl{border-top:0;padding-top:4px}
 .pf-lb{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
 .pf-eksik,.pf-khata{border-radius:8px;padding:10px 12px;font-size:13px;background:var(--bad-soft);color:var(--bad);overflow-wrap:anywhere}
 .pf-khata{border:1px solid var(--bad)}
@@ -2238,7 +2238,8 @@ const Isler = (() => {
         <aside class="yan">
           <details class="pf-kt pf-adl" ${!acikIs || matchMedia('(min-width:1180px)').matches ? 'open' : ''}><summary><b>Adımlar</b><small>${ad.filter((a) => a.durum !== 'bekliyor').length} / ${ad.length} bitti${ad.some((a) => acikIs && a.durum === 'tamam' && a.mesaj && !gonderildi(a) && mesajUygun(a.mesaj, i)) ? ' · gönderilmeyen mesaj var' : ''}</small></summary><ol class="pf-kl">${ad.map(satir).join('')}</ol></details>
           <section class="pf-kt"><h3>Firma ve Kurulum</h3><dl class="pf-ozt">${ozet.map(([k, v]) => `<div><dt>${k}</dt><dd class="${v ? '' : 'yok'}">${v || 'Girilmedi'}</dd></div>`).join('')}</dl>
-            ${kurDuz && !bilgiAcik ? `<details class="pf-son"><summary>Bilgileri Düzenle</summary><div class="pf-g2 tek">${Object.values(ALN).join('')}</div></details>` : ''}</section>
+            ${kurDuz && !bilgiAcik ? `<details class="pf-son"><summary>Bilgileri Düzenle</summary><div class="pf-g2 tek">${Object.values(ALN).join('')}</div></details>` : ''}
+            ${kurIs && yon() && acikIs && ak?.mesaj !== 'kargo' && ad.some((a) => a.mesaj === 'kargo' && a.durum !== 'bekliyor') ? `<details class="pf-son" ${kd.takip ? 'open' : ''}><summary>Kargo ve Takip Numarasını Düzenle</summary>${kargoKutu(i, kg)}</details>` : ''}</section>
         </aside>
         <div class="alt2">
           ${(() => { const D = kd.dosya.filter((x) => x.tur !== 'evrak' || !evrakGorur()), ekle = `<button class="pf-btn" data-kdosya="${i.id}">Dosya Ekle</button>`; return `<section class="pf-kt"><h3>Evraklar ve Dosyalar</h3>${kurIs && evrakGorur() ? evrakBolumu(i.musteri_id, D.map(dosyaSatir).join(''), ekle) : `${D.length ? `<div>${D.map(dosyaSatir).join('')}</div>` : '<p class="pf-bos">Henüz dosya yok.</p>'}<div class="pf-kb">${ekle}</div>`}</section>`; })()}
@@ -2251,13 +2252,38 @@ const Isler = (() => {
   }
 
   // The cargo step: company and tracking number are typed here; the row is Satış's shipment, opened now if the quote did not open one.
-  const kargoKutu = (i, kg) => bolum(kg?.takip_no ? 'tamam' : 'bekle', 'Kargo', kg?.takip_no ? '' : 'numara gelince de yazabilirsiniz', `<button type="button" class="pf-btn" data-kkart="${i.id}">Manuel Bilgi Fişi</button>`, `<div class="pf-krg"><label class="pf-lb">Kargo Firması<input class="pf-in" id="kgF" value="${esc(kg?.kargo_firma || '')}" list="kgL"><datalist id="kgL"><option value="Yurtiçi Kargo"><option value="Aras Kargo"><option value="MNG Kargo"><option value="DHL"><option value="PTT Kargo"><option value="Sürat Kargo"></datalist></label>
-      <label class="pf-lb">Takip Numarası<input class="pf-in" id="kgT" value="${esc(kg?.takip_no || '')}"></label><button class="pf-btn" data-kargoyaz="${i.id}">Kaydet</button></div>`);
+  const kargoKutu = (i, kg) => { const o = S.kk?.takip || {}; return bolum(kg?.takip_no ? 'tamam' : 'bekle', 'Kargo', kg?.takip_no ? '' : 'numara gelince de yazabilirsiniz', `<button type="button" class="pf-btn" data-kkart="${i.id}">Manuel Bilgi Fişi</button>`, `<div class="pf-krg"><label class="pf-lb">Kargo Firması<input class="pf-in" id="kgF" value="${esc(o.f ?? (kg?.kargo_firma || ''))}" list="kgL"><datalist id="kgL"><option value="Yurtiçi Kargo"><option value="Aras Kargo"><option value="MNG Kargo"><option value="DHL"><option value="PTT Kargo"><option value="Sürat Kargo"></datalist></label>
+      <label class="pf-lb">Takip Numarası<input class="pf-in" id="kgT" value="${esc(o.t ?? (kg?.takip_no || ''))}" placeholder="Elle Yazın ya da Fotoğraftan Okutun" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="pf-btn" data-kargoyaz="${i.id}">Kaydet</button></div>
+      <div class="pf-kb"><label class="pf-btn pf-fdg">${o.bekle ? 'Okunuyor…' : 'Takip Numarasını Fotoğraftan Oku'}<input type="file" accept="image/*" data-takipfoto="${i.id}" ${o.bekle ? 'disabled' : ''}></label></div>
+      ${o.not ? `<p class="pf-tkn" role="status">${esc(o.not)}</p>` : ''}${o.aday?.length > 1 ? `<span class="pf-adsec" role="group" aria-label="Fişte Okunan Numaralar">${o.aday.map((x) => `<button type="button" class="pf-mini" data-takipsec="${esc(x)}">${esc(x)}</button>`).join('')}</span>` : ''}`); };
+  // ---- tracking number from a photo of the courier's receipt (decision 495). Bars first, printed text only when no bar is read.
+  // The number is put in the field for the owner to compare; it is never saved by itself, because it goes to the customer.
+  const takipTemiz = (x) => String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), takipMi = (x) => /^(?:[A-Z]{0,4}\d{8,24}[A-Z]{0,2})$/.test(x) && !/^0?5\d{9}$|^905\d{9}$|^0?850\d{7}$/.test(x) && !/^86[89]\d{10}$/.test(x);   // not a mobile number, not a product barcode
+  async function takipOku(dosya) {
+    const puan = new Map(), ekle = (x, p) => { const k = takipTemiz(x); if (takipMi(k)) puan.set(k, Math.max(puan.get(k) || 0, p)); };
+    const Z = await kutup('ZXingWASM');
+    for (const aci of [0, 10, -10, 20, -20]) { const c = await tuval(dosya, aci);
+      for (const b of await Z.readBarcodes(c.getContext('2d').getImageData(0, 0, c.width, c.height), { tryHarder: true, tryRotate: true, tryInvert: true, maxNumberOfSymbols: 30, formats: ['Code128', 'Code39', 'ITF', 'Codabar', 'PDF417', 'QRCode', 'DataMatrix'] })) { const s = b.text.trim();
+        if (/^https?:/i.test(s)) { for (const m of s.matchAll(/[A-Z]{0,4}\d{8,24}/gi)) ekle(m[0], 3); } else if (s.length <= 34) { const k = takipTemiz(s); ekle(k, /^\d{10}$/.test(k) ? 6 : /^\d{11,14}$|^[A-Z]{2}\d{9}TR$/.test(k) ? 5 : 4); } }
+      if (puan.size) break; }
+    if (!puan.size) { const T = await kutup('Tesseract'), w = await T.createWorker('eng'); try { for (const aci of [0, 90, -90]) { const r = (await w.recognize(await tuval(dosya, aci, 2600, 2))).data.text;
+        for (const m of r.matchAll(/(?:WAYBILL|TRACKING|TAK[Iİ1]P|G[OÖ0]NDER[Iİ1]|SHIPMENT|BARKOD|KARGO)[^\n\d]{0,25}([A-Z]{0,4}\d[\d ]{7,28})/gi)) ekle(m[1], 2); if (puan.size) break; } } finally { await w.terminate(); } }
+    return [...puan].sort((x, y) => y[1] - x[1]).map((x) => x[0]).slice(0, 5);
+  }
+  async function takipFoto(isId, f) {
+    const i = S.is.find((x) => x.id === isId), el = { f: $('#kgF')?.value ?? '', t: $('#kgT')?.value ?? '' }; if (!f || S.kk?.takip?.bekle) return; if (S.kk.takip?.aday?.includes(el.t)) el.t = '';   // a number read from the earlier photo must not stay for the new one
+    S.kk.takip = { ...el, bekle: true, not: 'Fotoğraf okunuyor…' }; ciz(); let aday = [], not = '', ek = '';
+    try { aday = await takipOku(f); } catch (e) { not = /Okuma aracı/.test(e?.message || '') ? e.message : 'Bu fotoğraf açılamadı.'; }
+    try { await dosyaYukle({ isId, tur: 'diger', file: f, ad: 'Kargo Fişi' }); } catch { ek = ' Fotoğraf dosyalara kaydedilemedi.'; }
+    if (S.kk?.id !== isId) return;   // the owner opened another card meanwhile
+    S.kk.takip = { f: el.f, t: aday[0] || el.t, aday, not: (not || (!aday.length ? 'Takip numarası okunamadı. Numarayı elle yazın ya da barkodu düz ve yakından çekin.' : aday.length > 1 ? 'Fişte birden çok numara var. Takip numarası olanı seçin, sonra Kaydet\'e basın.' : 'Numara okundu. Fişle karşılaştırıp Kaydet\'e basın.')) + ek };
+    await kartYukle(); ciz();
+  }
   // ac: opened with the Kaydet button; a new tracking number then brings the ready customer message straight up (decision 493).
   async function kargoYaz(isId, ac) {
     const i = S.is.find((x) => x.id === isId), kg = KG[isId], f = $('#kgF').value.trim(), t = $('#kgT').value.trim(); if (!f && !t) return uyar('Kargo firmasını yazın.');
     try { const p = { kargo_firma: f || null, takip_no: t || null }; if (kg) { if (!await api.degistir('satis_sevkiyat', { id: kg.id }, p)) throw new Error('Bu işlem için yetkiniz yok.'); } else await api.ekle('satis_sevkiyat', { musteri_id: i.musteri_id, tur: 'ilk', ...p });
-      S.kk.hata = ''; await yenile(); if (ac && t && t !== (kg?.takip_no || '')) { const a = aktifAdim(isId); if (a?.mesaj === 'kargo') { uyar('Kargo bilgisi kaydedildi.', true); mesajAc(isId, a.id); return true; } }
+      S.kk.hata = ''; S.kk.takip = null; await yenile(); if (ac && t && t !== (kg?.takip_no || '')) { const a = adimlar(isId).find((x) => x.mesaj === 'kargo'); if (a) { uyar('Kargo bilgisi kaydedildi.', true); mesajAc(isId, a.id); return true; } }
       uyar(t ? 'Kargo bilgisi kaydedildi; Müşteriye Mesaj düğmesiyle firmaya bildirin.' : 'Kargo firması kaydedildi; takip numarası gelince yazın.', true); return true; } catch (e) { S.kk.hata = kartHata(e); ciz(); }
   }
   // ---- ready customer messages. Texts: S.mesajlar (portfoy_ayar 'is_mesajlari', edited by the owner in Ayarlar); labels: MSJ in portfoy.js.
@@ -2292,10 +2318,16 @@ const Isler = (() => {
   }
   // The plain message text in the mail card's marks: titles, a device table, phone numbers in colour, the name not in capitals.
   const adBas = (s) => s === s.toLocaleUpperCase('tr') ? s.split(/(\s+)/).map((w) => w.length <= 3 && !/[AEIİOÖUÜ]/.test(w) ? w : w.charAt(0) + w.slice(1).toLocaleLowerCase('tr')).join('') : s;
-  const mailMetni = (t) => t.replace(/^Merhaba ([^,\n]{2,80}),[ \t]*(\S?)/, (_, ad, h) => `Merhaba ${adBas(ad)},${h ? '\n\n' + h.toLocaleUpperCase('tr') : ''}`)
+  const mailMetni = (t) => selam(t)
     .replace(/^([^\n:]{3,60}):[ \t]*$/gm, '## $1').replace(/^- (VPN cihazı: )?(.+?) · MAC (\S+)$/gm, (_, v, ad, m) => `${ad}${v ? ' (VPN cihazı)' : ''} :: ${m}`)
     .replace(/^- (Kargo Firması|Takip Numarası): (.+)$/gm, (_, a, b) => `${a} :: ${/\d/.test(b) ? `==${b}==` : `**${b}**`}`)
     .replace(/(?<![\d=])0\d{3} \d{3} (?:\d{4}|\d{2} \d{2})(?!\d)/g, '==$&==');
+  // The same message for WhatsApp, which has no colours or tables: bold titles, bold courier facts and numbers.
+  const selam = (t) => t.replace(/^Merhaba ([^,\n]{2,80}),[ \t]*(\S?)/, (_, ad, h) => `Merhaba ${adBas(ad)},${h ? '\n\n' + h.toLocaleUpperCase('tr') : ''}`);
+  const waMetni = (t) => selam(t).replace(/^([^\n:*]{3,60}):[ \t]*$/gm, '*$1*').replace(/^- (Kargo Firması|Takip Numarası): (.+)$/gm, '- $1: *$2*').replace(/^- VPN cihazı: (.+?) · MAC/gm, '- $1 (VPN cihazı) · MAC').replace(/(?<![\d*])0\d{3} \d{3} (?:\d{4}|\d{2} \d{2})(?!\d)/g, '*$&*');
+  // After a mail: a short WhatsApp note, because the customer sees WhatsApp first (owner, 17 Dec 2026, decision 496).
+  const mailHaberi = (ad, konu, kod, kg) => [`Merhaba ${adBas(ad)},`, '', `Size *${konu.replace(/\*/g, '')}* konulu bir e-posta gönderdik. ${kod === 'kargo' ? 'Kargo bilgileriniz ve kurulum adımları e-postada yer alıyor.' : 'Ayrıntılar e-postada yer alıyor.'}`, ...(kod === 'kargo' && kg?.takip_no ? ['', `Kargo: *${kg.kargo_firma || '-'}*`, `Takip Numarası: *${kg.takip_no}*`] : []),
+    '', 'E-postamızı inceleyip yanıtlamanızı rica ederiz. Göremezseniz spam klasörünüze de bakabilirsiniz.', '', '*Dijital Santral Operasyon Ekibi*'].join('\n');
   const CVH = { unauthorized: 'Mail gönderme yetkiniz yok.', not_found: 'Bu yazışma posta kutusunda bulunamadı. Başka bir yazışma ya da Yeni Konu seçin.', needs_reauth: 'Posta kutusunun şifresi yenilenmeli; mail gitmedi.', rate_limited: 'Kısa sürede çok mail gönderildi. Biraz sonra yeniden deneyin.', server_not_connected: 'Posta kutusu bağlı değil; mail gitmedi.', invalid_request: 'Mesaj gönderilemedi; metni kontrol edin.' };
   // The message window: pick or edit the text, copy it or open it in WhatsApp, then "Gönderildi" writes it to the job's flow.
   async function mesajAc(isId, adimId) {
@@ -2328,7 +2360,7 @@ const Isler = (() => {
       try { await navigator.clipboard.writeText(t); } catch { const x = $('#mMetin'); x.focus(); x.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} if (!ok) return not('Kopyalanamadı; metni seçip elle kopyalayın.'); }
       not('Mesaj kopyalandı. Müşteriye gönderdikten sonra Gönderildi\'ye basın.', true); };
     $('[data-mwa]', d).onclick = () => { if (!wa) return; const t = metin(); if (!t) return not('Önce mesajı yazın.'); if (eksikMi(t)) return;
-      kanal = 'whatsapp'; window.open(`https://wa.me/${wa}?text=${encodeURIComponent(t)}`, '_blank', 'noopener'); };
+      kanal = 'whatsapp'; window.open(`https://wa.me/${wa}?text=${encodeURIComponent(waMetni(t))}`, '_blank', 'noopener'); };
     // A running conversation is chosen by itself; a new subject is opened only when the owner picks it.
     let YZ = [];
     const yazCiz = () => { const y = YZ.find((x) => x.id === $('#mYaz')?.value), b = $('[data-mposta]', d), g = $('[data-mgonder]', d); if (!b || !posta) return; b.textContent = y ? 'Maile Cevap Yaz' : 'E-postada Aç'; b.classList.toggle('ana', !!y); b.classList.toggle('primary', !!y); g.classList.toggle('ana', !y); g.classList.toggle('primary', !y); };
@@ -2343,7 +2375,16 @@ const Isler = (() => {
         try { await api.cevap(y.id, mm); } catch (e) { $('#cvGeri').disabled = false; const k = CVH[e?.message]; b.textContent = 'Gönder'; b.disabled = !k; return n(k || 'Mailin gidip gitmediği anlaşılamadı. Gmail\'de Gönderilmiş Postalar\'a bakın; yoksa pencereyi kapatıp yeniden deneyin.'); }
         // It has left: from here on nothing may invite a second sending.
         let yazildi = true; try { await api.ekle('portfoy_is_mesaj', { is_id: isId, adim_id: a?.id || null, kod: eskiKod || null, metin: eskiMetin, kanal: 'eposta' }); } catch { yazildi = false; }
-        d.close(); await yenile(); uyar(yazildi ? 'Mail aynı yazışmaya cevap olarak gönderildi.' : 'Mail gönderildi ama işin geçmişine yazılamadı. Yeniden göndermeyin.', yazildi); }; };
+        await yenile(); const iyi = yazildi ? 'Mail aynı yazışmaya cevap olarak gönderildi.' : 'Mail gönderildi ama işin geçmişine yazılamadı. Yeniden göndermeyin.'; uyar(iyi, yazildi); haberPenceresi(y, eskiKod, iyi); }; };
+    // Second half of the same window: the WhatsApp note about the mail that has just left.
+    const haberPenceresi = (y, kod2, iyi) => { d.innerHTML = `<div class="dlg"><h3>Mail Gönderildi</h3><div class="note" style="background:var(--send-soft);color:var(--send)">${esc(iyi)}</div>
+        <label>WhatsApp Haberi<textarea id="whM" rows="13">${esc(mailHaberi(m?.ad || '', y.konu, kod2, KG[isId]))}</textarea></label><span style="color:var(--muted);font-size:13px">${wa ? 'Müşteri maili görsün diye WhatsApp\'tan haber verin. Metni düzeltebilirsiniz.' : 'Firma kartında WhatsApp numarası yok; metni kopyalayıp gönderebilirsiniz.'}</span><div class="note" id="whN" hidden></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="pf-btn" id="whK">Kapat</button><button type="button" class="pf-btn" id="whC">Kopyala</button><button type="button" class="pf-btn ana primary" id="whG" ${wa ? '' : 'disabled'}>WhatsApp'ta Aç</button></div></div>`;
+      const n = (x) => { const e = $('#whN'); e.textContent = x; e.hidden = false; }; d.scrollTop = 0; $('#whK').onclick = () => d.close();
+      $('#whC').onclick = async () => { try { await navigator.clipboard.writeText($('#whM').value.trim()); n('Metin kopyalandı.'); } catch { $('#whM').select(); n('Kopyalanamadı; metni elle kopyalayın.'); } };
+      $('#whG').onclick = () => { const x = $('#whM').value.trim(); if (!x) return n('Önce metni yazın.'); window.open(`https://wa.me/${wa}?text=${encodeURIComponent(x)}`, '_blank', 'noopener'); d.close();
+        api.ekle('portfoy_not', { musteri_id: i.musteri_id, is_id: isId, metin: `${m?.ad || 'Müşteri'} için mail haberi WhatsApp'ta açıldı: ${y.konu}`, yazan_rol: S.rol }).then(yenile).catch(() => {}); };
+      if (!d.open) d.showModal(); };
     $('[data-mposta]', d).onclick = () => { if (!posta) return; const t = metin(); if (!t) return not('Önce mesajı yazın.'); if (eksikMi(t)) return;
       const y = YZ.find((x) => x.id === $('#mYaz').value); if (y) return onizle(y, t);
       kanal = 'eposta'; window.open('https://mail.google.com/mail/?authuser=info%40dijitalsantral.com&view=cm&fs=1&to=' + encodeURIComponent(posta) + '&su=' + encodeURIComponent('Dijital Santral - ' + (MSJ[$('#mKod').value] || 'Bilgilendirme')) + '&body=' + encodeURIComponent(t), '_blank', 'noopener');
@@ -2965,6 +3006,7 @@ const Isler = (() => {
     if (t.dataset.kkurulum) return t.value && sekilYap(t.dataset.kkurulum, t.value);
     if (t.dataset.verilis) return verilisYaz(t.dataset.verilis, t.value || null);
     if (t.dataset.evrak) { const L = [...t.files]; t.value = ''; return evrakEkle(t.dataset.evrak, L); }
+    if (t.dataset.takipfoto) { const f = t.files[0]; t.value = ''; return takipFoto(t.dataset.takipfoto, f); }
     if (t.dataset.macfoto) { const L = [...t.files]; t.value = ''; return cihazBagla(t.dataset.macfoto, L, t.dataset.mactur); }
     if (t.dataset.kadres) return isDegistir(t.dataset.kadres, { teslim_adresi: t.value.trim() || null });
     if (t.dataset.ksantral) return firmaDegistir(t.dataset.ksantral, { santral_turu: t.value || null });
@@ -2987,12 +3029,13 @@ const Isler = (() => {
       if (k.dataset.knotkaydet != null) { const x = $('#kNot').value.trim(), i = S.is.find((y) => y.id === S.kid); if (!x) return uyar('Önce notu yazın.');
         return api.ekle('portfoy_not', { musteri_id: i.musteri_id, metin: x, is_id: i.id, yazan_rol: S.rol }).then(() => { S.kk.notAcik = false; return yenile(); }).then(() => uyar('Not eklendi.', true)).catch(hata); }
     }
-    const f = e.target.closest('[data-omni],[data-dac],[data-danons],[data-cbagla],[data-teslim],[data-dindir],[data-dsil],[data-cduzen],[data-kkart],[data-vpnhaber],[data-evmail],[data-evgetir]');
+    const f = e.target.closest('[data-omni],[data-dac],[data-danons],[data-cbagla],[data-teslim],[data-dindir],[data-dsil],[data-cduzen],[data-kkart],[data-takipsec],[data-vpnhaber],[data-evmail],[data-evgetir]');
     if (f && !f.closest('dialog')) {
       if (f.dataset.omni != null) return OMNI();
       if (f.dataset.dac) return dosyaAc(f.dataset.dac);
       if (f.dataset.evmail) { delete EVM[f.dataset.evmail]; return evrakMail(f.dataset.evmail, false); }
       if (f.dataset.evgetir) return evrakGetir(f.dataset.evm, Number(f.dataset.evgetir), f);
+      if (f.dataset.takipsec) { $('#kgT').value = f.dataset.takipsec; if (S.kk.takip) S.kk.takip.t = f.dataset.takipsec; return; }
       if (f.dataset.kkart) return kargoKarti(f.dataset.kkart);
       if (f.dataset.cduzen) return cihazKart(f.dataset.cduzen);
       if (f.dataset.vpnhaber) return vpnHaber(f.dataset.vpnhaber);
@@ -3011,7 +3054,7 @@ const Isler = (() => {
     if (t.dataset.isf) { S.isf = t.dataset.isf; ciz(); }
   });
 
-  return { acik, aktifAdim, banaDusen, kart, kartAc, tamKart, ac, adimlar, kisiSayilari, acPencere, mesajDoldur, mesajUygun, mesajAc, dosyaEkle, dosyaYukle, dosyaAc, evrakBolumu, evrakGorur, fotoOku, senaryoFormu, senaryoBolumu, cihazBagla, teslimFormu, teslimHtml, kargoKartHtml };
+  return { acik, aktifAdim, banaDusen, kart, kartAc, tamKart, ac, adimlar, kisiSayilari, acPencere, mesajDoldur, mesajUygun, mesajAc, dosyaEkle, dosyaYukle, dosyaAc, evrakBolumu, evrakGorur, fotoOku, senaryoFormu, senaryoBolumu, cihazBagla, teslimFormu, teslimHtml, kargoKartHtml, takipOku };
 })();
 
 </script>
