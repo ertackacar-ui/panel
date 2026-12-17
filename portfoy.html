@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=45"></script>
+<script src="moduller.js?v=46"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1102,6 +1102,8 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-eksik,.pf-khata{border-radius:8px;padding:10px 12px;font-size:13px;background:var(--bad-soft);color:var(--bad);overflow-wrap:anywhere}
 .pf-khata{border:1px solid var(--bad)}
 .pf-sek{display:flex;align-items:flex-start;text-align:left;font:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;cursor:pointer}.pf-sek:hover,.pf-sek:focus-visible{border-color:#896eef}.pf-sek:disabled{opacity:.6}.pf-son>summary{cursor:pointer;padding:12px 6px;font-size:13px;color:var(--muted)}.pf-sek span{display:flex;flex-direction:column;gap:2px}.pf-sek b{font-size:16px;color:var(--fg)}.pf-sek small{font-size:12px;font-weight:400;color:var(--muted)}
+.dlg label.pf-foto{position:relative;align-items:center;text-align:center;gap:4px;border:1.5px dashed #896eef;border-radius:10px;padding:18px;cursor:pointer}.pf-foto b{font-size:16px;color:var(--fg)}.pf-foto input,.pf-fdg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}.pf-foto:focus-within,.pf-fdg:focus-within{outline:2px solid #896eef;outline-offset:2px}.pf-fdg{position:relative;overflow:hidden}
+.pf-mfs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(210px,auto);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.pf-mfs .dg{display:flex;gap:8px;align-items:center;justify-content:flex-end}.pf-mfs .dg .pf-et{margin-right:auto}.pf-mfs .dg button{width:auto}.pf-foto small{font-size:12px}.pf-btn.pf-fdg{font-size:13px}@media (max-width:700px){.pf-mfs{grid-template-columns:1.2fr 1fr}.pf-mfs .dg{grid-column:1/-1}.pf-mfs input{padding:8px 6px}}
 .pf-simdi{display:flex;flex-direction:column;gap:14px;border:1px solid var(--send);border-radius:10px;background:var(--send-soft);padding:18px 20px;margin:4px 0}
 .pf-bslk{line-height:1.3;margin:2px 0 4px;font-size:20px;font-weight:600} .pf-simdi p{margin:0;font-size:14px} .pf-simdi>div>small{font-size:12px;color:var(--muted)}
 .pf-yol{display:flex;gap:4px}.pf-yol i{flex:1;height:5px;border-radius:3px;background:var(--line)}.pf-yol i.bitti{background:var(--good)}.pf-yol i.simdi{background:linear-gradient(90deg,#896eef,#cb6ad8)}
@@ -2293,7 +2295,30 @@ const Isler = (() => {
   const fotolar = (cid) => (S.dosya || []).filter((x) => x.cihaz_id === cid && x.tur === 'cihaz_foto').map((x) => URLS[x.yol] && Date.now() - URLS[x.yol].t < 290e3
     ? `<img src="${esc(URLS[x.yol].url)}" alt="${esc(x.ad)}" data-dac="${esc(x.yol)}" style="width:40px;height:40px;object-fit:cover;border-radius:6px;cursor:pointer">` : `<button type="button" class="pf-mini" data-dac="${esc(x.yol)}">Fotoğraf</button>`).join('');
   const macHata = (e) => /mac_tek/.test(e?.message || '') ? 'Bu MAC adresi başka bir cihazda kayıtlı.' : /mac_check/.test(e?.message || '') ? 'MAC adresi 12 haneli olmalı (örnek: 80:5E:C0:12:34:56).' : kartHata(e);
-  async function cihazBagla(isId) {
+  // ---- MAC addresses from photos of the device label. Read in this browser: first the barcode, then the printed text. The photo is not uploaded or kept.
+  const KUTUP = { ZXingWASM: ['https://cdn.jsdelivr.net/npm/zxing-wasm@3.1.9/dist/iife/reader/index.js', 'sha384-4bgR7L4gLLFj4JAqkIitb1UdvY6YljSWi2e40joYsNNWINRFTKQuWvMBMVIeFOgh'], Tesseract: ['https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js', 'sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM'] };
+  const kutup = (ad) => window[ad] ? Promise.resolve(window[ad]) : new Promise((ok, no) => { const s = document.createElement('script'); [s.src, s.integrity] = KUTUP[ad]; s.crossOrigin = 'anonymous'; s.onload = () => ok(window[ad]); s.onerror = () => { s.remove(); no(new Error('Okuma aracı yüklenemedi. İnternet bağlantısını kontrol edin.')); }; document.head.append(s); });
+  // Product barcodes (EAN/UPC) are 12-13 digits and would look like a MAC, so only label formats are read.
+  const macBul = (t) => [...String(t).toUpperCase().matchAll(/(?<![0-9A-F])(?:[0-9A-F]{2}[:\-. ]?){5}[0-9A-F]{2}(?![0-9A-F])/g)].map((m) => mac(m[0])).filter(Boolean);
+  // Printed text: only what stands after the word MAC or is written with separators; a serial number must never pass for a MAC.
+  // After the word MAC, letters the reader confuses with digits are put right (O→0, I/L→1, S→5, Z→2, G→6).
+  const macYazidan = (t) => { const b = [...String(t).toUpperCase().matchAll(/(?<![0-9A-Z])[0-9A-F]{2}(?:[:\-][0-9A-F]{2}){5}(?![0-9A-Z])/g)].map((m) => mac(m[0])); if (b.length) return b;
+    return [...String(t).toUpperCase().matchAll(/MAC[^0-9A-Z]*(?:ID|ADDRESS|ADD|NO)?[^0-9A-Z]*((?:[0-9A-Z][:\-. ]?){11}[0-9A-Z])(?![0-9A-Z])/g)].map((m) => mac(m[1].replace(/[OQ]/g, '0').replace(/[IL]/g, '1').replace(/S/g, '5').replace(/Z/g, '2').replace(/G/g, '6').replace(/[:\-. ]/g, ''))).filter(Boolean); };
+  const modelBul = (t) => { const m = String(t).toUpperCase().match(/\b(?:SIP-)?((?:T|W|AX|CP)\d{2,3}[A-Z]{0,2})\b/); return m ? 'Yealink ' + m[1] : ''; };
+  async function tuval(dosya, aci = 0) { const b = await createImageBitmap(dosya), o = Math.min(1, 2400 / Math.max(b.width, b.height)), w = Math.round(b.width * o), h = Math.round(b.height * o), c = document.createElement('canvas'), d = aci % 180 !== 0;
+    c.width = d ? h : w; c.height = d ? w : h; const x = c.getContext('2d'); x.translate(c.width / 2, c.height / 2); x.rotate(aci * Math.PI / 180); x.drawImage(b, -w / 2, -h / 2, w, h); b.close(); return c; }
+  async function fotoOku(dosya) {
+    const Z = await kutup('ZXingWASM'), c = await tuval(dosya);
+    for (const aci of [0, 8, -8, 16, -16, 24, -24]) {   // a tilted photo is turned until its bars are read
+      const k = aci ? await tuval(dosya, aci) : c, bk = await Z.readBarcodes(k.getContext('2d').getImageData(0, 0, k.width, k.height), { tryHarder: true, tryRotate: true, tryInvert: true, maxNumberOfSymbols: 30, formats: ['Code128', 'Code39', 'QRCode', 'DataMatrix'] });
+      const m = [...new Set(bk.flatMap((x) => macBul(x.text)))]; if (!m.length) continue;
+      const kesin = m.filter((x) => /[A-F]/.test(x) || x.startsWith('00:15:65')), model = modelBul(bk.map((x) => x.text).join('\n'));   // twelve plain digits may be a serial number: the owner confirms those
+      return kesin.length ? { mac: kesin, model, kaynak: 'barkod' } : { mac: m, model, kaynak: 'yazi' }; }
+    const T = await kutup('Tesseract'), isci = await T.createWorker('eng');
+    try { for (const aci of [0, 90, 270]) { const { data } = await isci.recognize(aci ? await tuval(dosya, aci) : c), y = [...new Set(macYazidan(data.text))]; if (y.length) return { mac: y, model: modelBul(data.text), kaynak: 'yazi' }; } } finally { isci.terminate(); }
+    return { mac: [], model: '', kaynak: '' };
+  }
+  async function cihazBagla(isId, dosyalar) {
     const i = S.is.find((x) => x.id === isId); if (!i) return; const d = $('#dlg'), mid = i.musteri_id;
     if (!cihazYazar()) return uyar('Cihaz bağlamayı yalnız yönetici ve teknik yapabilir.');
     await fotoHazirla(mid);
@@ -2301,8 +2326,21 @@ const Isler = (() => {
     const satir = (c, stok) => `<div class="pf-kis" style="flex-wrap:wrap"><span style="min-width:150px"><b>${esc(c.model)}</b>${c.seri_no ? ' · ' + esc(c.seri_no) : ''}<small style="display:block;color:var(--muted)">${KN[c.konum] || esc(c.konum)}</small></span>
       <span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${fotolar(c.id)}<input class="pf-in" data-cmac="${c.id}" value="${esc(c.mac || '')}" placeholder="AA:BB:CC:DD:EE:FF" aria-label="MAC Adresi" style="width:170px">
         ${stok ? `<button type="button" class="pf-btn ana primary" data-bagla="${c.id}">Bağla</button>` : `<button type="button" class="pf-btn" data-cmackaydet="${c.id}">MAC Kaydet</button><button type="button" class="pf-btn" data-cfoto="${c.id}">Fotoğraf Ekle</button>`}</span></div>`;
+    // One row per label found: the owner checks them, then all are linked at once.
+    let okunan = [], okuyor = '', modelim = '';
+    const durumu = (r) => { const m = mac(r.mac), c = m && S.cihaz.find((x) => x.mac === m); if (!m) return ['Okunamadı, Elle Yazın', 'kotu']; if (okunan.some((x) => x !== r && mac(x.mac) === m && okunan.indexOf(x) < okunan.indexOf(r))) return ['Listede İki Kez Var', 'tekrar'];
+      if (c?.musteri_id === mid) return ['Bu Firmaya Bağlı', 'tekrar']; if (c && (c.musteri_id || c.konum !== 'depo')) return ['Başka Yerde Kayıtlı', 'kotu']; return c && r.kaynak !== 'yazi' ? ['Depodan Bağlanacak', 'iyi', c] : r.kaynak === 'yazi' ? ['Emin Değil', 'uyari'] : [r.kaynak === 'barkod' ? 'Barkoddan Okundu' : 'Onaylandı', 'iyi']; };
+    const bagli = () => okunan.filter((r) => durumu(r)[1] === 'iyi');
+    const fotoAlani = () => `<h4>MAC Fotoğrafından Ekle</h4><label class="pf-foto" id="cbFoto"><input type="file" accept="image/*" multiple data-macsec=""><b>${okuyor ? esc(okuyor) : 'Fotoğraf Çek ya da Seç'}</b><small>${okuyor ? 'İlk okumada biraz sürebilir.' : 'Etiketteki barkod net görünsün. Birden çok fotoğraf seçebilir, ekran görüntüsünü buraya yapıştırabilirsiniz.'}</small></label>
+      ${okunan.length ? `<div>${okunan.map((r, n) => { const [y, k, c] = durumu(r); return `<div class="pf-mfs"><input class="pf-in" data-omac="${n}" value="${esc(r.mac)}" placeholder="AA:BB:CC:DD:EE:FF" aria-label="MAC Adresi"><input class="pf-in" data-omodel="${n}" value="${esc(c?.model || r.model)}" ${c ? 'disabled' : ''} list="cbL" placeholder="Marka ve Model" aria-label="Marka ve Model"><span class="dg"><span class="pf-et ${k === 'tekrar' ? '' : k}">${y}</span>${k === 'uyari' ? `<button type="button" class="pf-btn" data-odogru="${n}" title="Etiketteki adresle aynıysa basın">Doğru</button>` : ''}<button type="button" class="pf-x" data-osil="${n}">Sil</button></span></div>`; }).join('')}</div>
+      <button type="button" class="pf-btn ana primary" data-obagla="" style="align-self:flex-start" ${bagli().length && !okuyor ? '' : 'disabled'}>${bagli().length} Cihazı Firmaya Bağla</button>` : ''}`;
+    const fotoEkle = async (L) => { const F = [...L].filter((x) => x.type.startsWith('image/') || /\.(jpe?g|png|heic|webp)$/i.test(x.name)); if (!F.length || okuyor) return; let hata = '';
+      for (const [n, x] of F.entries()) { okuyor = `Okunuyor… ${n + 1} / ${F.length}`; if (d.open && $('#cbDlg')) ciz2();
+        try { const r = await fotoOku(x), model = r.model || modelim; if (r.mac.length) r.mac.forEach((m) => { if (!okunan.some((y) => mac(y.mac) === m)) okunan.push({ mac: m, model, kaynak: r.kaynak }); }); else okunan.push({ mac: '', model, kaynak: '' }); } catch (e) { hata = /Okuma aracı/.test(e?.message || '') ? e.message : 'Bu fotoğraf açılamadı.'; } }
+      okuyor = ''; if (d.open && $('#cbDlg')) ciz2(hata ? [hata] : okunan.some((r) => !r.mac) ? ['Bazı fotoğraflarda MAC okunamadı. Daha yakından çekin ya da elle yazın.'] : okunan.some((r) => r.kaynak === 'yazi') ? ['Emin olunamayan adresleri etiketle karşılaştırın; aynıysa Doğru\'ya basın, değilse düzeltin.'] : null); };
     const ciz2 = (not) => { const f = firmaCihaz(mid), st = S.cihaz.filter((c) => !c.musteri_id && c.konum === 'depo');
       d.innerHTML = `<div class="dlg" id="cbDlg"><h3>Cihaz Bağla</h3><span style="color:var(--muted);font-size:13px">${esc(S.musteri.find((m) => m.id === mid)?.ad || '')} · bağlanan cihaz "${KN[konum]}" olur (${i.kurulum_sekli ? KS[i.kurulum_sekli] : 'kurulum şekli seçilmedi, uzaktan sayılır'}).</span>
+        ${fotoAlani()}
         <h4>Firmanın Cihazları</h4>${f.map((c) => satir(c, false)).join('') || '<span style="color:var(--muted);font-size:13px">Bu firmaya bağlı cihaz yok.</span>'}
         <h4>Depodaki Cihazlar</h4>${st.map((c) => satir(c, true)).join('') || '<span style="color:var(--muted);font-size:13px">Depoda cihaz yok. Aşağıdan doğrudan ekleyebilirsiniz.</span>'}
         <h4>Yeni Cihaz Ekle</h4><div class="pf-g2"><label class="pf-lb">Marka ve Model<input class="pf-in" id="cbM" list="cbL"><datalist id="cbL">${[...new Set(S.cihaz.map((x) => x.model))].map((x) => `<option value="${esc(x)}">`).join('')}</datalist></label>
@@ -2311,7 +2349,16 @@ const Isler = (() => {
         <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="pf-btn ana primary" id="kKapat">Kapat</button></div></div>`;
       if (not?.[1]) $('#cbNot').style.cssText = 'background:var(--send-soft);color:var(--send)';
       $('#kKapat').onclick = () => d.close();
-      $('#cbDlg').onclick = async (e) => { const b = e.target.closest('[data-bagla],[data-cmackaydet],[data-cfoto],[data-dac],[data-cyeni]'); if (!b) return;
+      $('#cbDlg').onpaste = (e) => { const L = e.clipboardData?.files; if (L?.length) { e.preventDefault(); fotoEkle(L); } };
+      $('#cbFoto').ondragover = (e) => e.preventDefault(); $('#cbFoto').ondrop = (e) => { e.preventDefault(); fotoEkle(e.dataTransfer.files); };
+      $('#cbDlg').onchange = (e) => { const t = e.target, n = t.dataset.omac ?? t.dataset.omodel; if (t.dataset.macsec != null) return fotoEkle(t.files); if (n == null) return;
+        if (t.dataset.omac != null) { okunan[n].mac = mac(t.value) || t.value.trim(); okunan[n].kaynak = 'el'; } else { modelim = okunan[n].model = t.value.trim(); okunan.forEach((r) => { r.model ||= modelim; }); } ciz2(); };
+      $('#cbDlg').onclick = async (e) => { const b = e.target.closest('[data-bagla],[data-cmackaydet],[data-cfoto],[data-dac],[data-cyeni],[data-osil],[data-obagla],[data-odogru]'); if (!b) return;
+        if (b.dataset.odogru) { okunan[b.dataset.odogru].kaynak = 'el'; return ciz2(); }
+        if (b.dataset.osil) { okunan.splice(Number(b.dataset.osil), 1); return ciz2(); }
+        if (b.dataset.obagla != null) { const L = bagli(); if (L.some((r) => !durumu(r)[2] && !r.model)) return ciz2(['Cihazın marka ve modelini yazın.']); b.disabled = true; let n = 0, hata = null;
+          for (const r of L) { const m = mac(r.mac), c = durumu(r)[2]; try { if (c) { if (!await api.degistir('portfoy_cihaz', { id: c.id, konum: 'depo' }, { musteri_id: mid, konum })) throw new Error('Bu cihaz az önce başka bir yere bağlandı.'); } else await api.ekle('portfoy_cihaz', { model: r.model, mac: m, musteri_id: mid, konum }); okunan = okunan.filter((x) => x !== r); n++; } catch (x) { hata = macHata(x); } }
+          await yukle(); if (S.v === 'is') await kartYukle(); ciz(); return ciz2(hata ? [`${n} cihaz bağlandı. ${hata}`] : [`${n} cihaz firmaya bağlandı.`, true]); }
         if (b.dataset.cyeni != null) { const md = $('#cbM').value.trim(), ma = mac($('#cbA').value);
           if (!md) return ciz2(['Cihazın marka ve modelini yazın.']); if (!ma) return ciz2(['MAC adresi 12 haneli olmalı (örnek: 80:5E:C0:12:34:56).']);
           b.disabled = true; try { await api.ekle('portfoy_cihaz', { model: md, mac: ma, musteri_id: mid, konum }); await yukle(); if (S.v === 'is') await kartYukle(); ciz(); return ciz2(['Cihaz eklendi ve firmaya bağlandı.', true]); } catch (e) { return ciz2([macHata(e)]); } }
@@ -2326,13 +2373,13 @@ const Isler = (() => {
           if (!r) throw new Error(b.dataset.bagla ? 'Bu cihaz az önce başka bir yere bağlandı.' : 'Bu işlem için yetkiniz yok.');
           await yukle(); if (S.v === 'is') await kartYukle(); ciz(); ciz2([b.dataset.bagla ? 'Cihaz firmaya bağlandı.' : 'MAC kaydedildi.', true]); }
         catch (e) { ciz2([macHata(e)]); } }; };
-    ciz2(); if (!d.open) d.showModal();
+    ciz2(); if (!d.open) d.showModal(); if (dosyalar?.length) fotoEkle(dosyalar);
   }
   function cihazBolumu(i, acikIs) {
     const c = firmaCihaz(i.musteri_id);
     return `<h3 class="pf-akh">Cihazlar<small> · ${c.length} cihaz, ${c.filter((x) => x.mac).length} MAC'li</small></h3>
       <div>${c.map((x) => `<div class="pf-kis"><span><b>${esc(x.model)}</b>${x.seri_no ? ' · ' + esc(x.seri_no) : ''} · ${esc(x.mac || 'MAC yok')} · ${KN[x.konum]}</span><span style="display:flex;gap:6px;align-items:center">${fotolar(x.id)}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Firmaya bağlı cihaz yok.</span>'}</div>
-      <div class="pf-kb">${acikIs && cihazYazar() ? `<button class="pf-btn" data-cbagla="${i.id}">Cihaz Bağla</button>` : ''}${c.length ? `<button class="pf-btn" data-teslim="${i.id}">Teslim Formu</button>` : ''}</div>`;
+      <div class="pf-kb">${acikIs && cihazYazar() ? `<label class="pf-btn pf-fdg">MAC Fotoğrafı Ekle<input type="file" accept="image/*" multiple data-macfoto="${i.id}"></label><button class="pf-btn" data-cbagla="${i.id}">Cihaz Bağla</button>` : ''}${c.length ? `<button class="pf-btn" data-teslim="${i.id}">Teslim Formu</button>` : ''}</div>`;
   }
 
   // ---- delivery form: a print page with the firm, date, installation type, devices and two signature lines. No prices, no addresses of the PBX.
@@ -2558,6 +2605,7 @@ const Isler = (() => {
   document.addEventListener('change', (e) => { const t = e.target;
     if (t.dataset.sorumlu) return sorumluYap(t.dataset.sorumlu, t.value);
     if (t.dataset.kkurulum) return t.value && sekilYap(t.dataset.kkurulum, t.value);
+    if (t.dataset.macfoto) { const L = [...t.files]; t.value = ''; return cihazBagla(t.dataset.macfoto, L); }
     if (t.dataset.kadres) return isDegistir(t.dataset.kadres, { teslim_adresi: t.value.trim() || null });
     if (t.dataset.ksantral) return firmaDegistir(t.dataset.ksantral, { santral_turu: t.value || null });
     if (t.dataset.kdahili) { const n = t.value === '' ? null : Number(t.value); if (n != null && !(Number.isInteger(n) && n >= 0)) return uyar('Dahili sayısını tam sayı yazın.'); return firmaDegistir(t.dataset.kdahili, { dahili: n }); }
