@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=24"></script>
-<script src="moduller.js?v=62"></script>
+<script src="moduller.js?v=63"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
@@ -1765,6 +1765,11 @@ function nacUygula(m,c){ const t=nacTarih(m), kay={t,ts:String(m.date||m.interna
       if(n.edv1){ adim=2; yeni={durum:SIFRE,edvOk:t.slice(0,10)}; } else { adim=1; yeni={edv1:t}; } }
     else { if(!c.zaman){ kay.k.push({no,fid:f.id,neden:'Taşıma zamanı okunamadı'}); return; } yeni={op:'NAC TELEKOM',islem:'TAMAMLANDI',tarih:c.zaman,durum:'DEVİR YAPILACAK'}; }
     write(f.cid,{f:{[f.id]:{nums:{[n.k]:yeni}}}}); kay.d.push({no,fid:f.id,cid:f.cid,k:n.k,eski,yeni,adim}); });
+  // Porting approved for some numbers of a firm: its other numbers that were waiting for the porting date in the same request were refused (decision 510).
+  // NAC names every number of a request in one mail (36 mails, never two for one firm). Kept apart from kay.d, so "Devir Onayla" never touches a refused number.
+  if(c.tur==='tas'&&kay.d.length){ kay.r=[]; new Set(kay.d.map(x=>x.fid)).forEach(fid=>{ const f=find(fid); if(!f) return;
+    f.nums.forEach(n=>{ if(n.a==='iptal'||n.durum!==SIFRE||c.nolar.includes(String(n.no))) return;
+      write(f.cid,{f:{[f.id]:{nums:{[n.k]:{durum:'TAŞIMA RED ALDI'}}}}}); kay.r.push({no:n.no,fid:f.id,cid:f.cid,k:n.k,eski:{durum:n.durum}}); }); }); if(!kay.r.length) delete kay.r; }
   kay.durum=kay.d.length?'uygulandi':kay.k.length?'kontrol':'yok'; return kay; }
 // Devir onayı bekleyen taşıma: numaralarından en az biri hâlâ "Devir Yapılacak" (karar 181). Devir firma kartından ya da
 // toplu durum değişikliğiyle onaylansa da kayıt listeden düşer; yalnızca kayıttaki işarete bakılmaz.
@@ -1772,15 +1777,15 @@ function nacDevBekleyen(){ const dz={}; all().forEach(f=>f.nums.forEach(n=>{ dz[
   return Object.values(NAC).filter(k=>k&&k.tur==='tas'&&k.d&&k.d.length&&!k.geri&&!k.devir&&k.d.some(x=>dz[x.fid+'|'+x.k]==='DEVİR YAPILACAK')); }
 async function nacYaz(id,kay){ NAC[id]=kay; try{ await db.doc('tasima/nac').update({m:{[id]:kay}}); }catch(e){ try{ await db.doc('tasima/nac').set({m:NAC}); }catch(x){} } }
 async function nacKontrol(elle){ if(nacCalisiyor||!db||!loaded) return; nacCalisiyor=true; nacDurum='Gmail kontrol ediliyor…'; nacCiz();
-  let yeni=0;
+  let yeni=0, redN=0;
   try{ const M=await nacMcp(); const r=nacPl(await M.callTool('Gmail','search_threads',{query:NAC_SORGU,pageSize:50,view:'THREAD_VIEW_IDS_ONLY'}));
     for(const th of (r.threads||[])){ if(th.tek&&NAC[th.id]) continue; const g=nacPl(await M.callTool('Gmail','get_thread',{threadId:th.id,messageFormat:'PLAIN_TEXT'}));
-      for(const m of (g.messages||[])){ if(m&&m.id&&!NAC[m.id]){ const c=nacCoz(m), ky=nacAnahtar(c.tur,c.nolar,c.zaman); const msTs=String(m.date||m.internalDate||''); if(c.tur!=='yok'&&Object.values(NAC).some(k=>k&&k.d&&nacAnahtar(k.tur,(k.d.length?k.d:k.k||[]).map(x=>x.no),k.zaman)===ky&&(c.tur!=='edv'||(k.ts&&k.ts===msTs)))){ await nacYaz(m.id,{t:nacTarih(m),tur:c.tur,ad:c.ad||'',d:[],k:[],durum:'yok',tekrar:true}); continue; } } const o=m&&NAC[m.id]; if(!m||!m.id||(o&&!(o.durum==='kontrol'&&!(o.d||[]).length&&(o.k||[]).some(x=>x.neden==='Postada numara bulunamadı')))) continue; await nacYaz(m.id,nacUygula(m,nacCoz(m))); yeni++; } }
-    nacSon=Date.now(); nacDurum=yeni?yeni+' yeni NAC postası işlendi':'Yeni NAC postası yok';
+      for(const m of (g.messages||[])){ if(m&&m.id&&!NAC[m.id]){ const c=nacCoz(m), ky=nacAnahtar(c.tur,c.nolar,c.zaman); const msTs=String(m.date||m.internalDate||''); if(c.tur!=='yok'&&Object.values(NAC).some(k=>k&&k.d&&nacAnahtar(k.tur,(k.d.length?k.d:k.k||[]).map(x=>x.no),k.zaman)===ky&&(c.tur!=='edv'||(k.ts&&k.ts===msTs)))){ await nacYaz(m.id,{t:nacTarih(m),tur:c.tur,ad:c.ad||'',d:[],k:[],durum:'yok',tekrar:true}); continue; } } const o=m&&NAC[m.id]; if(!m||!m.id||(o&&!(o.durum==='kontrol'&&!(o.d||[]).length&&(o.k||[]).some(x=>x.neden==='Postada numara bulunamadı')))) continue; const ky2=nacUygula(m,nacCoz(m)); redN+=(ky2.r||[]).length; await nacYaz(m.id,ky2); yeni++; } }
+    nacSon=Date.now(); nacDurum=yeni?yeni+' yeni NAC postası işlendi'+(redN?'; '+redN+' numara Taşıma Red Aldı':''):'Yeni NAC postası yok';
   }catch(e){ const k=e&&e.code||'hata'; nacDurum=k==='not_granted'||k==='capability_disabled'?'Gmail izni yok: panelin izinler menüsünden Gmail\'e izin verin':'Gmail okunamadı ('+k+')'; }
   nacCalisiyor=false; render(); if(elle||yeni) toast(nacDurum); }
 setInterval(()=>{ if(document.visibilityState==='visible') nacKontrol(false); },600e3);
-function nacGeri(id){ const k=NAC[id]; if(!k||k.geri) return; k.d.forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:x.eski}}}})); k.geri=new Date().toLocaleString('sv-SE').slice(0,16); nacYaz(id,k); render(); }
+function nacGeri(id){ const k=NAC[id]; if(!k||k.geri) return; k.d.forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:x.eski}}}})); (k.r||[]).forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:x.eski}}}})); k.geri=new Date().toLocaleString('sv-SE').slice(0,16); nacYaz(id,k); render(); }
 function nacDevir(id){ const k=NAC[id]; if(!k||k.devir) return; k.d.forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:{durum:'DEVİR ONAYLANDI',yasal:DS_YASAL}}}}})); k.devir=new Date().toLocaleString('sv-SE').slice(0,16); nacYaz(id,k); render(); }
 function nacFirma(k){ const f=k.d[0]&&find(k.d[0].fid); return f?baslikAd(f):(k.ad||'Bilinmeyen firma'); }
 const nacEdvYazi=k=>k.d.length&&k.d.every(x=>x.adim===1)?'e-Devlet 1. onay geldi (1/2) → ikinci onay bekleniyor':'e-Devlet onayı tamam (2/2) → Tarih ve Şifre Bekleniyor';
@@ -1788,6 +1793,7 @@ function nacSatir([id,k]){ const nos=k.d.map(x=>fmtNo(x.no)).join(', ')||k.k.map
   const ne=k.tur==='tas'?'NAC\'a taşındı'+(k.zaman?' · '+trhS(k.zaman):'')+' → Devir Yapılacak':nacEdvYazi(k);
   const fid=k.d[0]&&k.d[0].fid;
   return '<div class="hl-r"><span class="ad"'+(fid?' data-mus="'+esc(fid)+'" role="button" tabindex="0"':'')+'>'+esc(nacFirma(k))+'</span><span class="dur">'+esc(nos)+'</span><span class="dur">'+esc(trh(k.t))+'</span>'+
+    ((k.r||[]).length&&!k.geri?'<span class="dur" style="color:var(--bad);font-weight:700">Taşıma Red Aldı: '+esc(k.r.map(x=>fmtNo(x.no)).join(', '))+'</span>':'')+
     (k.k.length?'<span class="dur" style="color:var(--warn)">'+esc(k.k.map(x=>(x.no?fmtNo(x.no)+': ':'')+x.neden).join(' · '))+'</span>':'')+
     (k.d.length?'<span class="dur'+(k.geri?'':' ok2')+'">'+esc(k.geri?'Geri alındı '+trh(k.geri):ne)+'</span>':'')+
     (k.tur==='tas'&&k.d.length&&!k.geri?(k.devir?'<span class="dur ok2">Devir onaylandı '+esc(trh(k.devir))+'</span>':'<button type="button" class="sm primary" data-ndevir="'+esc(id)+'">Devri Onayla</button>'):'')+
