@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=70"></script>
+<script src="moduller.js?v=71"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -496,6 +496,8 @@ pre.prev{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--b
 .sf,.sf.sf-b{min-height:34px;align-items:center;padding:5px 8px;font-size:13px}
 .sf span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sf em{flex:none;min-width:28px;text-align:right}
+/* decision 519: monthly / yearly lists carry the colours of their labels */
+.sf .gt-n{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--line)} .sf .gt-n.ay{background:var(--kc-ay)} .sf .gt-n.yil{background:var(--kc-yil)} .sf em.gt-s{border-radius:999px;padding:1px 8px;font-weight:600;min-width:0} .sf em.gt-s.ay{background:var(--kb-ay);color:var(--kc-ay)} .sf em.gt-s.yil{background:var(--kb-yil);color:var(--kc-yil)}
 .sb-g>.sf-b::after{content:"";width:13px;flex:none} .sb-g[data-g]:has(.sb-alt)>.sf-b::after{display:none}
 .sb-g+.sb-g{border-top:0;margin-top:0;padding-top:0}
 .sb-g .sb-alt{padding:0 0 4px 10px} .sb-alt .sf{padding-right:21px;font-size:12.5px}
