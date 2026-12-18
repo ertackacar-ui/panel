@@ -12,8 +12,8 @@
 <!-- claude.ai's page wrapper supplies these base styles; the panel relies on them -->
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="bridge.js?v=24"></script>
-<script src="moduller.js?v=65"></script>
+<script src="bridge.js?v=25"></script>
+<script src="moduller.js?v=66"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1376,7 +1376,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   <label style="flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--fg)"><input type="checkbox" id="eKr" style="width:auto"> Kritik borçlu (tahsili şüpheli; toplamlarda ayrı gösterilir)</label>
   <label>Not<textarea id="eNot" rows="2"></textarea></label>
   <div><div class="sub" style="margin-bottom:4px">Gidecek Mesaj</div><pre class="prev" id="ePrev"></pre></div>
-  <div class="foot"><span class="grow" id="eInfo"></span>
+  <div class="foot"><button type="button" id="eSil" hidden style="color:var(--warn,#b42318)">Firmayı Sil</button><span class="grow" id="eInfo"></span>
     <button type="button" id="eCopy">Mesajı Kopyala</button>
     <button type="button" id="eCancel">Vazgeç</button>
     <button class="primary" type="submit">Kaydet</button></div>
@@ -1686,12 +1686,18 @@ function formVals(){ return {ad:$('eAd').value.trim(),pa:$('ePa').value.trim(),v
 function prev(){ const v=formVals(); $('ePrev').textContent=mesaj(v);
   const bad=KANAL.filter(([k])=>telNorm(v.tel[k])==='X').map(x=>x[1]);
   $('eInfo').textContent=(bad.length?'Hatalı numara: '+bad.join(', ')+'. ':'')+(v.link&&!linkOk(v.link)?'Link müşteri paneli linki değil.':''); }
-function openEdit(id){ editId=id; const m=id?find(id):{tel:{}}; if(!m) return;
+// Decision 513: the owner removes a firm that left; what it owes goes to the doubtful list (Giderler > Kasa > Alacaklar).
+async function firmaSil(){ const m=editId&&find(editId); if(!m||!window.dsFirmaSil) return; const b=Math.max(0,Number(m.borc)||0);
+  if(!confirm(m.ad+'\n\nBu firma Tahsilat\'tan silinsin mi? Listelerde, hatırlatmalarda ve toplamlarda artık görünmez.'+(b?'\n\n'+tlR(b)+' TL borcu Şüpheli Alacaklar listesine yazılır.':'')+'\n\nKaydı arşivde kalır. Portföy ve Numara Taşıma\'dan ayrıca silinir.')) return;
+  try{ await window.dsFirmaSil('crm',editId,true); $('dEdit').close(); toast(b?'Firma silindi; borcu Şüpheli Alacaklar\'a yazıldı':'Firma silindi'); }
+  catch(e){ toast(e&&e.code==='permission_denied'?'Firmayı yalnız yönetici silebilir.':'Firma silinemedi. Sayfayı yenileyip yeniden deneyin.'); } }
+function openEdit(id){ editId=id; $('eSil').hidden=!(id&&window.dsFirmaSil); const m=id?find(id):{tel:{}}; if(!m) return;
   $('eTitle').textContent=id?'Müşteriyi Düzenle':'Yeni Müşteri';
   $('eAd').value=m.ad||''; $('ePa').value=m.pa||''; $('eVkn').value=m.vkn||''; { const il=m.vdIl||(m.vd?vdIlBul(m.vd,m.il):'')||''; $('eVdIl').value=il; vdDoldur(il,m.vd||''); } $('eYad').value=m.yad||''; $('eAdres').value=m.adres||''; $('eIl').value=m.il||''; $('eIlce').value=m.ilce||''; $('eLink').value=m.link||''; $('eY').value=m.tel.y||''; $('eG1').value=m.tel.g1||''; $('eG2').value=m.tel.g2||'';
   $('eG3').value=m.tel.g3||''; $('eWa').value=m.tel.wa||''; $('eS').value=m.tel.s||''; $('eBorc').value=m.borc?String(m.borc).replace('.',','):''; $('eNot').value=m.not||''; emlKur(m.mail); $('eSek').value=m.sektor||''; $('eKr').checked=!!m.kritik; $('eBa').checked=!!m.barter; editOrig=formVals(); prev(); $('dEdit').showModal(); }
 $('eVdIl').innerHTML='<option value="">İl Seçin</option>'+VDILS.map(x=>'<option>'+esc(x)+'</option>').join(''); $('eVdIl').addEventListener('change',()=>vdDoldur($('eVdIl').value,''));
 $('fEdit').addEventListener('input',prev);
+$('eSil').onclick=firmaSil;
 $('fEdit').addEventListener('submit',e=>{ e.preventDefault(); if(!db) return toast('Veri deposuna ulaşılamıyor.');
   let v=formVals();
   { const eks=[]; let ilk=null; const isle=(id,ad)=>{ eks.push(ad); if(!ilk) ilk=id; $(id).setAttribute('aria-invalid','true'); };
@@ -3005,12 +3011,13 @@ async function gdAltKaydet(){ const s=$('gdAsSec').value, v=s==='elle'?gdSayi($(
 
 // ----- Alacaklar: şüpheli / barter firmalar ayrı, net sağlam alacak -----
 function gdAlacak(){ const ms=typeof all==='function'&&typeof loaded!=='undefined'&&loaded?all():[]; const N=s=>gdNz(s).replace(/[^a-z0-9çğöşü ]/g,' ').replace(/\s+/g,' ').trim();
-  const top=ms.reduce((s,m)=>s+Math.max(0,Number(m.borc)||0),0), L=(GDA.supheli||[]).map(x=>{ const n=N(x.ad), m=ms.find(m=>N(m.ad).startsWith(n)||n.startsWith(N(m.ad))&&N(m.ad).length>5); return Object.assign({},x,{m,guncel:m?Math.max(0,Number(m.borc)||0):+x.tutar||0}); });
+  const L=(GDA.supheli||[]).map(x=>{ const n=N(x.ad), m=ms.find(m=>N(m.ad).startsWith(n)||n.startsWith(N(m.ad))&&N(m.ad).length>5); return Object.assign({},x,{m,guncel:m?Math.max(0,Number(m.borc)||0):+x.tutar||0}); });
   ms.filter(m=>m.barter&&Number(m.borc)>0&&!L.some(x=>x.m&&x.m.id===m.id)).forEach(m=>L.push({ad:m.ad,tur:'Barter',m,guncel:Number(m.borc)||0,oto:true}));
+  const top=ms.reduce((s,m)=>s+Math.max(0,Number(m.borc)||0),0)+L.filter(x=>!x.m).reduce((s,x)=>s+x.guncel,0);   // a firm with no card (deleted, decision 513) still counts in the total it is taken out of
   const ayr=L.reduce((s,x)=>s+x.guncel,0); return {n:ms.length,top,L,ayr,net:top-ayr}; }
 function gdAlacakKart(){ const A=gdAlacak(); if(!A.n) return '<div class="kart"><h3>Alacaklar<small>Tahsilat verisi yükleniyor…</small></h3></div>';
   return '<div class="kart"><h3>Alacaklar</h3><div class="gd-on"><div class="s"><span>Toplam Açık Alacak</span><b>'+tl(A.top)+' TL</b></div>'+
-    A.L.map(x=>'<div class="s"><span>− '+esc(x.ad)+' <em class="gd-kay">'+esc(x.tur||'Şüpheli')+'</em>'+(x.m?'':' <small style="color:var(--warn)">(Tahsilat\'ta bulunamadı, girilen tutar)</small>')+'</span><b>'+tl(x.guncel)+' TL</b></div>').join('')+
+    A.L.map(x=>'<div class="s"><span>− '+esc(x.ad)+' <em class="gd-kay">'+esc(x.tur||'Şüpheli')+'</em>'+(x.m?'':' <small style="color:var(--warn)">(Tahsilat\'ta kartı yok, yazılan tutar)</small>')+'</span><b>'+tl(x.guncel)+' TL</b></div>').join('')+
     '<div class="s"><span><b>Tahsil Edilebilir Alacak</b></span><b class="ok2">'+tl(A.net)+' TL</b></div></div><div><button type="button" data-ga="supheli">Şüpheli / Barter Listesini Düzenle</button></div></div>'; }
 function gdSupheliDlg(){ const L=GDA.supheli||[];
   gdDlg('<h3>Şüpheli ve Barter Alacaklar</h3><p class="gd-not">Her satır: Firma Adı ; Tür (Şüpheli ya da Barter) ; Tutar. Firma Tahsilat\'ta bulunursa güncel borcu kullanılır, bulunamazsa yazdığınız tutar. Barter işaretli firmalar zaten kendiliğinden ayrılır.</p><label>Liste<textarea id="gdSl" rows="8">'+esc(L.map(x=>x.ad+' ; '+(x.tur||'Şüpheli')+' ; '+tlR(x.tutar||0)).join('\n'))+'</textarea></label><div class="foot"><button type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="primary" data-ga="supheli-kaydet">Kaydet</button></div>'); }

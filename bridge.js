@@ -43,6 +43,13 @@
     if (error) throw fail(error);
     put(name, { id: row.id, veri: row.veri, surum: row.surum });
   }
+  // Decision 513: a firm leaves its document on the server (crm or tasima); the page learns the new document at once.
+  window.dsFirmaSil = async (name, key, supheli) => {
+    const { data: row, error } = await sb.rpc('tahsilat_firma_sil', { p_koleksiyon: name, p_anahtar: key, p_supheli: !!supheli });
+    if (error) throw fail(error);
+    put(name, { id: row.id, veri: row.veri, surum: row.surum });
+    if (cols[name]) load(name); if (supheli && cols.gider) load('gider');   // its invoice list, queue and the doubtful list changed too
+  };
   const db = {
     collection: (name) => ({ onSnapshot: (cb, err) => {
       const c = col(name), sub = [cb, err]; c.subs.add(sub); if (c.loaded) setTimeout(() => fire(c));

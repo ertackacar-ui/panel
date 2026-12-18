@@ -12,8 +12,8 @@
 <!-- claude.ai's page wrapper supplies these base styles; the panel relies on them -->
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="bridge.js?v=24"></script>
-<script src="moduller.js?v=65"></script>
+<script src="bridge.js?v=25"></script>
+<script src="moduller.js?v=66"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
@@ -908,7 +908,7 @@ button.primary:hover,.btn.primary:hover,a.primary:hover{filter:brightness(1.07) 
   <div><button type="button" id="eNumEkle" class="sm">Numara Ekle</button></div>
   <datalist id="dlIl"></datalist><datalist id="dlIslem"></datalist><datalist id="dlDurum"></datalist><datalist id="dlOp"></datalist>
   <div><div class="sub" style="margin-bottom:4px">Gidecek Mesaj (seçili şablon)</div><pre class="prev" id="ePrev"></pre></div>
-  <div class="foot"><span class="grow" id="eInfo"></span>
+  <div class="foot"><button type="button" id="eSil" hidden style="color:var(--warn,#b42318)">Firmayı Sil</button><span class="grow" id="eInfo"></span>
     <button type="button" id="eCopy">Mesajı Kopyala</button>
     <button type="button" id="eCancel">Vazgeç</button>
     <button class="primary" type="submit">Kaydet</button></div>
@@ -1485,7 +1485,12 @@ function formVals(){ const up=s=>s.trim().replace(/[’‘`´]/g,"'").toLocaleUp
 function prev(){ const v=formVals(); const f={...v,nums:Object.values(v.nums).map(n=>({...n,a:asama(v,n)}))}; $('ePrev').textContent=canHedef(f).length?mesaj(f,editId&&rowSab[editId]!=null?rowSab[editId]:varsayilanSab(f)):'Bu firmaya müşteri mesajı gitmiyor: Başka operatörden taşınacak numarası yok.';
   const bad=KANAL.filter(([k])=>telNorm(v.tel[k])==='X').map(x=>x[1]); const badN=Object.values(v.nums).filter(n=>telNorm(n.no).length!==12).length;
   $('eInfo').textContent=(bad.length?'Hatalı telefon: '+bad.join(', ')+'. ':'')+(badN?badN+' numara hatalı yazılmış.':''); }
-function openEdit(id){ editId=id; const f=id?find(id):{tel:{},sek:'EKSPER',nums:[{k:'n00',op:'CAN TELEKOM'}]}; if(!f) return;
+// Decision 513: the owner removes a firm that left. The server takes it out of its document and keeps a copy in the archive.
+async function firmaSil(){ const f=editId&&find(editId); if(!f||!window.dsFirmaSil) return;
+  if(!confirm(f.ad+'\n\nBu firma ve '+f.nums.length+' numarası Numara Taşıma\'dan silinsin mi? Listelerde ve sayılarda artık görünmez.\n\nKaydı arşivde kalır. Portföy ve Tahsilat\'tan ayrıca silinir.')) return;
+  try{ await window.dsFirmaSil('tasima',editId); $('dEdit').close(); toast('Firma silindi'); }
+  catch(e){ toast(e&&e.code==='permission_denied'?'Firmayı yalnız yönetici silebilir.':'Firma silinemedi. Sayfayı yenileyip yeniden deneyin.'); } }
+function openEdit(id){ editId=id; $('eSil').hidden=!(id&&window.dsFirmaSil); const f=id?find(id):{tel:{},sek:'EKSPER',nums:[{k:'n00',op:'CAN TELEKOM'}]}; if(!f) return;
   $('eTitle').textContent=id?'Firmayı Düzenle':'Yeni Firma';
   $('eAd').value=f.ad||''; $('eYeni').checked=id?!!f.yf:true; $('eKisi').value=f.kisi||''; $('eSek').value=f.sek||'EKSPER'; $('eIl').value=ilAd(f.il); $('eSan').value=f.san||'';
   $('eY').value=f.tel.y||''; $('eG1').value=f.tel.g1||''; $('eG2').value=f.tel.g2||''; $('eG3').value=f.tel.g3||''; $('eWa').value=f.tel.wa||'';
@@ -1499,6 +1504,7 @@ $('fEdit').addEventListener('input',prev);
 // Numara silme (karar 183): kutu kaldırılır, Kaydet'e basınca numara kalıcı silinir; Vazgeç ile geri gelir
 $('eNums').addEventListener('change',e=>{ const s=e.target.closest('[data-hs]'); if(!s) return; const k=s.dataset.hs, l=$('en_'+k+'_yl'); l.hidden=s.value!=='X'; if(s.value==='X') $('en_'+k+'_yasal').focus(); });
 $('eNums').addEventListener('click',e=>{ const b=e.target.closest('[data-nsil]'); if(!b) return; const k=b.dataset.nsil; editKeys=editKeys.filter(x=>x!==k); const box=b.closest('.box'); if(box) box.remove(); $('eTum').hidden=editKeys.length<2; prev(); toast('Numara Kaydet\'e basınca silinecek. Vazgeç ile geri alabilirsiniz.'); });
+$('eSil').onclick=firmaSil;
 $('fEdit').addEventListener('submit',e=>{ e.preventDefault(); if(!db) return toast('Veri deposuna ulaşılamıyor.');
   const v=formVals(); let p, sil=0;
   if(editId){ const f=find(editId); f.nums.forEach(n=>{ if(!(n.k in v.nums)){ v.nums[n.k]=null; sil++; } }); p=write(f.cid,{f:{[f.id]:v}}); }
