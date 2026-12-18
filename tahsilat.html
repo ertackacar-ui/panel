@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=69"></script>
+<script src="moduller.js?v=70"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1566,7 +1566,7 @@ function fatDetay(m){ const L=fdListe(m); if(!L.length) return ''; const yuk=FD[
     (L.length>6?'<div class="fd-m">'+(tum?'Tüm faturalar gösteriliyor':(L.length-6)+' eski fatura daha')+'<button type="button" data-fdtum="'+esc(m.id)+'">'+(tum?'Son 6\'yı Göster':'Tümünü Göster')+'</button></div>':'')+'</div>'; }
 function rozet(m,ac){ const fa=fatAcik(m), ps=[]; { const sp=sozPill(m,ac); if(sp) ps.push(sp); }
   if(m.barter) ps.push('<span class="pill p-bar">Barter · Mesaj Gönderilmez</span>');
-  if(m.gelirTur&&m.gelirTur.tur&&Number(m.borc)>0){ const gt=m.gelirTur, sy=gt.say||{}, N={aylik:['Aylık Gelir','ay'],yillik:['Yıllık Gelir','yil'],tek:['Tek Seferlik','tek'],ek:['Ek Gelir','ek']}, tt='Paraşüt fatura kategorisi (açık faturalar) · Aylık '+(sy.aylik||0)+' · Yıllık '+(sy.yillik||0)+' · Tek Seferlik '+(sy.tek||0)+' · Ek Gelir '+(sy.ek||0); let ks=Object.keys(N).filter(k=>sy[k]>0); if(!ks.length&&N[gt.tur]) ks=[gt.tur]; ks.forEach(k=>ps.push('<span class="pill kp-'+N[k][1]+'" title="'+tt+'">'+N[k][0]+'</span>')); }
+  if(m.gelirTur&&m.gelirTur.tur){ const gt=m.gelirTur, sy=gt.say||{}, N={aylik:['Aylık Gelir','ay'],yillik:['Yıllık Gelir','yil'],tek:['Tek Seferlik','tek'],ek:['Ek Gelir','ek']}, tt='Paraşüt fatura kategorisi · Açık faturalar: Aylık '+(sy.aylik||0)+' · Yıllık '+(sy.yillik||0)+' · Tek Seferlik '+(sy.tek||0)+' · Ek Gelir '+(sy.ek||0); let ks=Object.keys(N).filter(k=>sy[k]>0); if(!ks.length&&N[gt.tur]) ks=[gt.tur]; ks.forEach(k=>ps.push('<span class="pill kp-'+N[k][1]+'" title="'+tt+'">'+N[k][0]+'</span>')); }
   if(m.od) ps.push('<span class="pill '+(!m.odeme.kismi&&Number(m.borc)>0?'p-yok':'p-hazir')+'">'+(m.odeme.kismi?'Kısmi Ödeme':Number(m.borc)>0?'Son Ödeme':'Ödendi')+' · '+tl(m.odeme.tutar)+' TL'+(ac?' · '+esc(String(m.odeme.t||'').slice(0,16))+' · '+esc(odYol(m.odeme)):'')+'</span>');
   if(Number(m.alacak)>0) ps.push('<span class="pill p-hazir" title="Fazla ödeme; bir sonraki faturadan düşülecek">Alacak · '+tl(m.alacak)+' TL</span>');
   if(HATP[hatD(m)]) ps.push(HATP[hatD(m)]);
@@ -3441,14 +3441,36 @@ async function fatYaz(J){ const dg=s=>String(s||'').replace(/\D/g,''), cards=all
   cards.forEach(m=>{ const L=F[m.cid]&&F[m.cid][m.id];
     if(L){ const say={aylik:0,yillik:0,tek:0,ek:0}, tutar={aylik:0,yillik:0,tek:0,ek:0}; let son='';
       L.forEach(f=>{ const k=fatKod(f.k); if(k){ say[k]++; tutar[k]=Math.round((tutar[k]+f.top-f.od)*100)/100; } if(f.t>son) son=f.t; });
-      const en=Object.entries(tutar).sort((a,b)=>b[1]-a[1])[0]; (G[m.cid]=G[m.cid]||{})[m.id]={gelirTur:{tur:en&&en[1]>0?en[0]:'yok',son,say,tutar}}; }
-    else if(m.gelirTur) (G[m.cid]=G[m.cid]||{})[m.id]={gelirTur:null}; });
+      // Decision 518: monthly / yearly belongs to the firm. A recurring open invoice decides; otherwise what the firm already was stays.
+      const en=Object.entries(tutar).sort((a,b)=>b[1]-a[1])[0], dz=['aylik','yillik'].filter(k=>say[k]>0).sort((a,b)=>tutar[b]-tutar[a])[0], eski=m.gelirTur&&m.gelirTur.tur;
+      (G[m.cid]=G[m.cid]||{})[m.id]={gelirTur:{tur:dz||(/^(aylik|yillik)$/.test(eski)?eski:(en&&en[1]>0?en[0]:eski||'yok')),son,say,tutar}}; }
+    // paid in full: the open counts go to zero, the label stays (it used to be wiped here, so most firms lost it)
+    else if(m.gelirTur&&Object.values(m.gelirTur.say||{}).some(n=>n>0)){ const sifir={aylik:0,yillik:0,tek:0,ek:0}; (G[m.cid]=G[m.cid]||{})[m.id]={gelirTur:{say:sifir,tutar:sifir}}; } });
   await Promise.all(cids.map(cid=>db.doc('crm/fd-'+cid).set({t,f:F[cid]||{}})));
   await Promise.all(Object.entries(G).map(([cid,m])=>write(cid,{m})));
   return {fat, firma:Object.values(F).reduce((n,c)=>n+Object.keys(c).length,0), yok:[...yok]}; }
+// Decision 518: firms with no open invoice get their label from the last 13 months of invoices (paid ones too). Read-only; a few minutes, at most once a month.
+async function fatGecmisGetir(ilerle){ const k=Object.keys(localStorage).find(x=>/auth-token/.test(x)), tok=k&&(JSON.parse(localStorage[k])||{}).access_token; if(!tok) throw {code:'unauthorized'};
+  const kesim=new Date(Date.now()-400*864e5).toLocaleDateString('sv-SE'), J={faturalar:[],kategoriler:{},musteriler:{}}; let bas=1;
+  while(bas){ const r=await fetch(FAT_URL,{method:'POST',headers:{authorization:'Bearer '+tok,'content-type':'application/json'},body:JSON.stringify({bas,sayfa:15,kesim,kalem:false})});
+    const j=await r.json(); if(j.code) throw j; J.faturalar.push(...j.faturalar); Object.assign(J.kategoriler,j.kategoriler); Object.assign(J.musteriler,j.musteriler); bas=j.sonraki; if(ilerle) ilerle(J.faturalar.length); }
+  return J; }
+async function fatTurYaz(J){ const dg=s=>String(s||'').replace(/\D/g,''), cards=all(), byV={}, byN={}, son={}, G={}, say={aylik:0,yillik:0,tek:0,ek:0};
+  cards.forEach(m=>{ const v=dg(m.vkn); if(v.length>=10) byV[v]=m; const n=nz(m.ad); if(n)(byN[n]=byN[n]||[]).push(m); if(m.pa){ const p=nz(m.pa); (byN[p]=byN[p]||[]).push(m); } });
+  J.faturalar.forEach(f=>{ if(f.iptal||f.tip==='refund') return; const k=fatKod(J.kategoriler[f.kat]); if(!k) return; const c=J.musteriler[f.m]||{}; let m=byV[dg(c.vkn)]; if(!m){ const L=byN[nz(c.ad)]; if(L&&L.length===1) m=L[0]; } if(!m) return;
+    const o=son[m.id]=son[m.id]||{m}, d=/^(aylik|yillik)$/.test(k)?'dz':'dg'; if(!o[d]||f.t>o[d].t) o[d]={t:f.t,k}; });
+  Object.values(son).forEach(o=>{ const m=o.m, eski=m.gelirTur&&m.gelirTur.tur, yeni=o.dz?o.dz.k:(/^(aylik|yillik|tek|ek)$/.test(eski)?null:o.dg.k); if(!yeni||yeni===eski) return;
+    say[yeni]++; (G[m.cid]=G[m.cid]||{})[m.id]={gelirTur:Object.assign({tur:yeni},m.gelirTur&&m.gelirTur.son?{}:{son:(o.dz||o.dg).t})}; });
+  await Promise.all(Object.entries(G).map(([cid,m])=>write(cid,{m}))); return say; }
+const fatTurEksik=()=>all().filter(m=>!(m.gelirTur&&/^(aylik|yillik)$/.test(m.gelirTur.tur))).length;
 { const g=$('bParasut'); if(g){ const eski=g.onclick; g.onclick=async()=>{ await eski(); const s=$('bSonuc'), p=document.createElement('div'); p.style.marginTop='8px'; p.textContent='Açık faturalar Paraşüt\'ten alınıyor…'; s.hidden=false; s.appendChild(p);
     try{ const J=await fatGetir(), r=await fatYaz(J); p.textContent='Faturalar yenilendi: '+r.firma+' firmanın '+r.fat+' açık faturası kartlara yazıldı (kategori ve kalemleriyle).'+(r.yok.length?' Panelde bulunamayan '+r.yok.length+' firma: '+r.yok.slice(0,5).join('; ')+(r.yok.length>5?' …':''):''); }
-    catch(e){ p.textContent='Faturalar alınamadı; borç güncellemesi etkilenmez. '+(PS_HATA[e&&e.code]||''); } }; } }
+    catch(e){ p.textContent='Faturalar alınamadı; borç güncellemesi etkilenmez. '+(PS_HATA[e&&e.code]||''); return; }
+    try{ const eksik=fatTurEksik(), a=((await db.doc('crm/ayar').get()).data()||{}).gecmisTur||'', bugun=new Date().toLocaleDateString('sv-SE'); if(!eksik||a>new Date(Date.now()-30*864e5).toLocaleDateString('sv-SE')) return;
+      const q=document.createElement('div'); q.style.marginTop='8px'; s.appendChild(q); const yaz=n=>{ q.textContent=eksik+' firmanın aylık / yıllık bilgisi eksik; son 13 ayın faturaları alınıyor'+(n?' ('+n+' fatura)':'')+'… Birkaç dakika sürer, pencereyi kapatabilirsiniz.'; }; yaz(0);
+      const r=await fatTurYaz(await fatGecmisGetir(yaz)); await write('ayar',{gecmisTur:bugun});
+      q.textContent='Aylık / yıllık bilgisi tamamlandı: '+r.aylik+' firma Aylık, '+r.yillik+' firma Yıllık'+(r.tek+r.ek?', '+(r.tek+r.ek)+' firma Tek Seferlik ya da Ek Gelir':'')+' olarak işaretlendi.'+(fatTurEksik()?' Son 13 ayda faturası olmayan '+fatTurEksik()+' firma boş kaldı.':''); }
+    catch(e){ const q=document.createElement('div'); q.style.marginTop='8px'; q.textContent='Geçmiş faturalar alınamadı; aylık / yıllık bilgisi bir sonraki getirmede yeniden denenir.'; s.appendChild(q); } }; } }
 /* Açılan müşteri kartını başlıklı bölümlere ayırır: Firma Bilgileri, (Faturalar), Mesaj Gönder, İşlemler.
    Yalnız yerleşim: düğmeler ve olaylar aynı kalır (olaylar data-* ile listeye bağlı). Kart her çizimde yeniden kurulur. */
 function kartBilgi(meta){ const v=[...meta.querySelectorAll(':scope>.vkn')]; if(!v.length) return null;
