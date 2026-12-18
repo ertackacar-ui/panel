@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=24"></script>
-<script src="moduller.js?v=61"></script>
+<script src="moduller.js?v=62"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
@@ -237,6 +237,7 @@ details.hk[open]>summary{border-bottom:1px solid var(--line);border-radius:10px 
 .row.acik .num + .num{border-top:1px solid var(--line)}
 /* Numara satırında durum: işlemin yanında küçük yazı */
 .dz{font-size:12px;color:var(--muted)} .dz.ok2{color:var(--ok)} .dz.uy{color:var(--warn)}.dz.red{color:var(--bad);font-weight:700}
+.tips{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none;align-self:center}.tips .tipb{font:inherit;font-size:12px;border:0!important;border-radius:0!important;background:var(--surface)!important;color:var(--muted)!important;padding:5px 12px;cursor:pointer;min-height:32px;box-shadow:none!important}.tips .tipb+.tipb{border-left:1px solid var(--line)!important}.tips .tipb.on{background:#6a4fd8!important;color:#fff!important;font-weight:700}.tipb:focus-visible{outline:2px solid #896eef;outline-offset:-2px}
 /* Kaydet çubuğu */
 .kaydet-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--warn);background:var(--warn-soft);border-radius:6px}
 .kaydet-bar span{flex:1;min-width:0;color:var(--warn);font-size:13px;font-weight:600}
@@ -522,6 +523,7 @@ button,.btn,select,.bar input[type=search],label input,label textarea,label sele
 .row.acik .num .no,.row.acik .num .ys{grid-column:1}
 .row.acik .num .no{align-self:end}
 .row.acik .num .ys{align-self:start}
+.row.acik .num .tips{grid-column:1;justify-self:start;margin-top:6px}
 .row.acik .num .neds{grid-column:2;grid-row:1/span 2;display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;padding:0}
 .row.acik .num .no:nth-last-child(2){grid-row:1/span 2;align-self:center}
 .ned{min-width:0} .ned select{min-width:0;width:100%;text-overflow:ellipsis}
@@ -1164,14 +1166,16 @@ function renderIc(){
       if(n==='X') return '<span class="miss bad">'+lab+'<span>Hatalı Numara</span></span>';
       if(!cepMi(n)) return '<span class="miss">'+lab+'<span class="mono">'+esc(fmtNo(n))+' (Sabit Hat)</span></span>';
       return '<a class="send" target="dswa" rel="noopener" data-id="'+esc(f.id)+'" data-k="'+k+'" href="'+esc(waUrl(n,txt))+'">'+lab+' Gönder<span>'+esc(fmtNo(n))+'</span></a>'; }).join('');
-    const nums=!acik0?'':f.hit.map(n=>{ const ek=[n.tip?(n.tip==='K'?'Kurumsal':'Bireysel'):'',n.tarih?'Taşıma: '+trhS(n.tarih):'',n.yasal&&(n.ds||!dsAd(n.yasal))?'Hat Sahibi: '+n.yasal:''].filter(Boolean).join(' · ');
+    const nums=!acik0?'':f.hit.map(n=>{ const ek=[n.tip?(n.tip==='K'?'Kurumsal':'Bireysel'):'Tür Belirtilmemiş',n.tarih?'Taşıma: '+trhS(n.tarih):'',n.yasal&&(n.ds||!dsAd(n.yasal))?'Hat Sahibi: '+n.yasal:''].filter(Boolean).join(' · ');
       // İşlem önde (renkli), durum yanında küçük yazı: Excel'deki gibi işlem asıl bilgi
       const islemP=n.a==='iptal'?'<span class="pill p-iptal">İptal</span>':n.islem?'<span class="pill '+(n.islem==='DEVİR'?'p-devir':n.islem==='TAMAMLANDI'||n.islem==='YENİ TESİS'?'p-nac':'p-warn')+'">'+esc(baslikHarf(n.islem))+'</span>':(n.a==='tasinacak'?'<span class="pill p-warn">Taşınacak</span>':'');
       const durum=n.a==='iptal'?'':(n.durum?'<span class="dz'+(n.durum==='TAŞIMA RED ALDI'?' red':n.durum==='ONAYLANDI'||n.durum==='KİMLİK ALINDI'?' ok2':n.evr||n.edv?' uy':'')+'">Durum: '+esc(baslikHarf(n.edvd&&/E-DEVLET/.test(n.durum)?'DEVİR İÇİN E-DEVLET ONAYI BEKLİYOR':n.fat?'DEVİR İÇİN FATURA İBRAZI BEKLİYOR':n.edvt&&/E-DEVLET/.test(n.durum)?'TAŞIMA İÇİN E-DEVLET ONAYI BEKLİYOR':n.durum))+(n.edv1&&!n.edvOk&&n.durum!==SIFRE?' · e-Devlet Onayı 1/2':'')+'</span>':'');
       const yol=n.a==='iptal'?'':n.ds?'<span class="pill p-devir">Dijital Santral\'e Ait</span>':n.dev?'<span class="pill p-warn">Devredilecek</span>':n.a==='tasinacak'?'<span class="pill p-warn">Taşınacak</span>':'';
       if(ACIK.has(f.id)){ // açık kartta: renkli etiket yok, bilgiler aşağıdaki kutularda
-        const ek2=[n.tip?(n.tip==='K'?'Kurumsal':'Bireysel'):'',n.tarih?'Taşıma: '+trhS(n.tarih):'',n.yasal&&(n.ds||!dsAd(n.yasal))?'Hat Sahibi: '+n.yasal:''].filter(Boolean).join(' · ');
-        return '<div class="num'+(n.a==='iptal'?' x':'')+'"><span class="no">'+esc(fmtNo(n.no))+'</span>'+(ek2?'<span class="ys">'+esc(ek2)+'</span>':'')+'<div class="neds">'+secKutu(f,n,'op')+secKutu(f,n,'islem')+secKutu(f,n,'durum')+'</div></div>'; }
+        const ek2=[n.tarih?'Taşıma: '+trhS(n.tarih):'','Hat Sahibi: '+(n.yasal&&(n.ds||!dsAd(n.yasal))?n.yasal:'Yazılmamış')].filter(Boolean).join(' · ');
+        // Kurumsal / Bireysel per number, from its own line owner (decision 501): one press saves it
+        const tipB=(v,l)=>'<button type="button" class="tipb'+(n.tip===v?' on':'')+'" data-tip="'+v+'" data-fid="'+esc(f.id)+'" data-k="'+esc(n.k)+'" aria-pressed="'+(n.tip===v)+'">'+l+'</button>';
+        return '<div class="num'+(n.a==='iptal'?' x':'')+'"><span class="no">'+esc(fmtNo(n.no))+'</span><span class="ys">'+esc(ek2)+'</span><span class="tips" role="group" aria-label="Hat Türü">'+tipB('K','Kurumsal')+tipB('B','Bireysel')+'</span><div class="neds">'+secKutu(f,n,'op')+secKutu(f,n,'islem')+secKutu(f,n,'durum')+'</div></div>'; }
       return '<div class="num'+(n.a==='iptal'?' x':'')+'"><span class="no">'+esc(fmtNo(n.no))+'</span><span class="opn">'+esc(OPAD[n.op]||n.op||'')+'</span>'+islemP+durum+(ek?'<span class="ys">'+esc(ek)+'</span>':'')+(ACIK.has(f.id)?'<div class="neds">'+secKutu(f,n,'op')+secKutu(f,n,'islem')+secKutu(f,n,'durum')+'</div>':'')+'</div>'; }).join('');
     const gizli=f.nums.length-f.hit.length, acik=ACIK.has(f.id), sd=numDurumlar(gizli?{nums:f.hit}:f), ys=yasallar(f), ysB=ys.filter(x=>!dsAd(x)); // filtreli listede sadece eşleşen numaraların durumu (ör. Devir Onaylandı'da iptaller görünmez)
     // Kapalı kart: firma adı, sektör · il · yetkili, son durum. Tıklayınca ayrıntı açılır.
@@ -1201,7 +1205,9 @@ function kartKaydet(id){ const f=find(id), b=BEKLEYEN[id]; if(!f||!b) return; if
   for(const [k,p] of Object.entries(b)){ const n=f.nums.find(x=>x.k===k)||{}; const d={...p}; if(p.op==='NAC TELEKOM'&&n.op!=='NAC TELEKOM') d.tarih=now; if(aitDurum(p.durum)) d.yasal=DS_YASAL; nums[k]=d; }
   const say=Object.keys(nums).length; delete BEKLEYEN[id];
   write(f.cid,{f:{[f.id]:{nums}}}).then(()=>toast(baslikAd(f).slice(0,40)+': '+say+' numara kaydedildi.')); render(); }
-$('list').addEventListener('click',e=>{ const k=e.target.closest('[data-kaydet]'); if(k) return kartKaydet(k.dataset.kaydet);
+$('list').addEventListener('click',e=>{ const tb=e.target.closest('[data-tip]'); if(tb){ const f=find(tb.dataset.fid), n=f&&f.nums.find(x=>x.k===tb.dataset.k); if(!f||!n) return; if(!db) return toast('Veri deposuna ulaşılamıyor.');
+    const v=n.tip===tb.dataset.tip?'':tb.dataset.tip; numYaz(f,[n.k],'tip',v).then(()=>toast((n.no?fmtNo(n.no):'Numara')+': '+(v==='K'?'Kurumsal':v==='B'?'Bireysel':'Tür Belirtilmemiş')+' olarak kaydedildi.')); return; }
+  const k=e.target.closest('[data-kaydet]'); if(k) return kartKaydet(k.dataset.kaydet);
   const v=e.target.closest('[data-vazgec]'); if(v){ delete BEKLEYEN[v.dataset.vazgec]; render(); toast('Değişiklikler geri alındı.'); } });
 // Devri onaylanan numaranın hat sahibi Dijital Santral olur (karar 159)
 const DS_YASAL='DİJİTAL SANTRAL TİCARET LİMİTED ŞİRKETİ';

@@ -229,6 +229,7 @@ details.hk[open]>summary{border-bottom:1px solid var(--line);border-radius:10px 
 .row.acik .num + .num{border-top:1px solid var(--line)}
 /* Numara satırında durum: işlemin yanında küçük yazı */
 .dz{font-size:12px;color:var(--muted)} .dz.ok2{color:var(--ok)} .dz.uy{color:var(--warn)}.dz.red{color:var(--bad);font-weight:700}
+.tips{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none;align-self:center}.tips .tipb{font:inherit;font-size:12px;border:0!important;border-radius:0!important;background:var(--surface)!important;color:var(--muted)!important;padding:5px 12px;cursor:pointer;min-height:32px;box-shadow:none!important}.tips .tipb+.tipb{border-left:1px solid var(--line)!important}.tips .tipb.on{background:#6a4fd8!important;color:#fff!important;font-weight:700}.tipb:focus-visible{outline:2px solid #896eef;outline-offset:-2px}
 /* Kaydet çubuğu */
 .kaydet-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--warn);background:var(--warn-soft);border-radius:6px}
 .kaydet-bar span{flex:1;min-width:0;color:var(--warn);font-size:13px;font-weight:600}
@@ -514,6 +515,7 @@ button,.btn,select,.bar input[type=search],label input,label textarea,label sele
 .row.acik .num .no,.row.acik .num .ys{grid-column:1}
 .row.acik .num .no{align-self:end}
 .row.acik .num .ys{align-self:start}
+.row.acik .num .tips{grid-column:1;justify-self:start;margin-top:6px}
 .row.acik .num .neds{grid-column:2;grid-row:1/span 2;display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;padding:0}
 .row.acik .num .no:nth-last-child(2){grid-row:1/span 2;align-self:center}
 .ned{min-width:0} .ned select{min-width:0;width:100%;text-overflow:ellipsis}
@@ -952,7 +954,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 @media (max-width:760px){.o-alt{flex-wrap:wrap}.o-sec2{flex:1 1 100%}#hazirSec{flex:1 1 100%}.o-alt>.o-btn.main{flex:1}#fmAlan{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=61" defer></script>
+<script src="moduller.js?v=62" defer></script>
 </head>
 <body>
 <div class="app" id="app">
