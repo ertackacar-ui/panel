@@ -358,6 +358,9 @@
     if (act && cik && cik.parentElement !== act) act.append(cik);
   };
   if (kabuk) document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && kabuk.document.body.classList.contains('asisAcik')) kabuk.dsAsistan(false); });
-  const basla = () => { kur(); gorunum(); altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
+  // One night sign for every page (owner, 18 Dec 2026): a plain crescent with a small star instead of the lopsided one drawn in each page.
+  const ayIsareti = () => document.querySelectorAll('.t-gece').forEach((s) => { const w = s.querySelector('svg')?.getAttribute('width') || 18;
+    s.innerHTML = `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/><path d="M19 3v4M17 5h4"/></svg>`; });
+  const basla = () => { ayIsareti(); kur(); gorunum(); altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();
