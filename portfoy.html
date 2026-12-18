@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=60"></script>
+<script src="moduller.js?v=61"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2144,7 +2144,7 @@ const Isler = (() => {
     const duz = (x) => String(x || '').toLocaleUpperCase('tr').replace(/\s+/g, ' ').trim(), rak = (x) => String(x || '').replace(/\D/g, ''), L = await tasimaKayitlari(), ad = duz(m.ad), un = duz(m.unvan);
     const f = (rak(m.vergi_no).length >= 10 && L.find((x) => rak(x.vkn) === rak(m.vergi_no))) || (m.musteri_no && L.find((x) => String(x.musteriNo || '') === String(m.musteri_no))) || L.find((x) => [duz(x.ad), ...Object.values(x.nums || {}).map((n) => duz(n?.yasal))].some((y) => y && (y === ad || y === un)));
     if (!f) return { kayit: false, nums: [] };
-    const nums = Object.values(f.nums || {}).filter((n) => n && n.no && n.islem !== 'İPTAL' && n.a !== 'iptal').map((n) => ({ no: n.no, op: n.op || '', islem: n.islem || '', durum: n.durum || '', tarih: n.tarih || '', bitti: TSB.has(n.islem) }));
+    const nums = Object.values(f.nums || {}).filter((n) => n && n.no && n.islem !== 'İPTAL' && n.a !== 'iptal').map((n) => ({ no: n.no, op: n.op || '', islem: n.islem || '', durum: n.durum || '', tarih: n.tarih || '', red: n.durum === 'TAŞIMA RED ALDI', bitti: TSB.has(n.islem) && n.durum !== 'TAŞIMA RED ALDI' }));
     return { kayit: true, nums, bitti: nums.length > 0 && nums.every((n) => n.bitti), son: f.son || null };
   }
   const harf = (s) => String(s || '').toLocaleLowerCase('tr').replace(/(^|[\s(])(\S)/g, (_, a, b) => a + b.toLocaleUpperCase('tr'));
@@ -2251,8 +2251,8 @@ const Isler = (() => {
         ${ak.baslik === 'Numara Taşıma' ? (() => { const b = kd.tasima, N = b?.nums || [], kalan = N.filter((n) => !n.bitti).length, dg = '<button class="pf-btn" data-tasimaac="">Numara Taşıma\'yı Aç</button>';
           if (!b) return bolum('bekle', 'Numaralar', 'taşıma bilgisi okunamadı', dg, '');
           if (!b.kayit) return bolum('eksik', 'Numaralar', 'bu firma için Numara Taşıma\'da kayıt yok', dg, '<p class="pf-bos">Numara Taşıma\'da Yeni Müşteri ile kaydı açın ve taşınacak numaraları yazın.</p>');
-          return bolum(b.bitti ? 'tamam' : N.length ? 'bekle' : 'eksik', 'Numaralar', !N.length ? 'taşınacak numara yazılmamış' : b.bitti ? `${N.length} numaranın hepsi taşındı` : `${N.length} numaradan ${kalan} tanesi bekliyor`, dg,
-            N.length ? `<div class="pf-chl">${N.map((n) => `<div><span class="im">${ik('telefon')}</span><span class="ad"><b>${telYaz(n.no)}</b><small><span>${esc(harf(n.op) || 'Operatör Yok')}</span>${n.durum ? `<span>${esc(harf(n.durum))}</span>` : ''}${n.tarih ? `<span>${esc(n.tarih)}</span>` : ''}</small></span><span class="dg"><span class="pf-et ${n.bitti ? 'iyi' : 'uyari'}">${n.bitti ? 'Taşındı' : esc(harf(n.islem) || 'Bekliyor')}</span></span></div>`).join('')}</div>` : ''); })() : ''}
+          const red = N.filter((n) => n.red).length; return bolum(b.bitti ? 'tamam' : red || !N.length ? 'eksik' : 'bekle', 'Numaralar', !N.length ? 'taşınacak numara yazılmamış' : red ? `${red} numara red aldı; abonelik bilgisini firmayla kontrol edin` : b.bitti ? `${N.length} numaranın hepsi taşındı` : `${N.length} numaradan ${kalan} tanesi bekliyor`, dg,
+            N.length ? `<div class="pf-chl">${N.map((n) => `<div><span class="im">${ik('telefon')}</span><span class="ad"><b>${telYaz(n.no)}</b><small><span>${esc(harf(n.op) || 'Operatör Yok')}</span>${n.durum ? `<span>${esc(harf(n.durum))}</span>` : ''}${n.tarih ? `<span>${esc(n.tarih)}</span>` : ''}</small></span><span class="dg"><span class="pf-et ${n.red ? 'kotu' : n.bitti ? 'iyi' : 'uyari'}">${n.red ? 'Taşıma Red Aldı' : n.bitti ? 'Taşındı' : esc(harf(n.islem) || 'Bekliyor')}</span></span></div>`).join('')}</div>` : ''); })() : ''}
         ${ak.baslik === 'Ödeme ve Muhasebe' && /^https?:/.test(m?.parasut_url || '') ? `<div class="pf-kb"><a class="pf-btn" href="${esc(m.parasut_url)}" target="_blank" rel="noopener">Paraşüt'te Aç</a></div>` : ''}
       ${kd.hata ? `<div class="pf-khata">${esc(kd.hata)}${yon() && ak && kd.eksikAdim === ak.id ? ` <button class="pf-btn" data-eksikle="${ak.id}">Eksikle Devam Et</button>` : ''}</div>` : ''}
         <div class="alt"><span class="kim"><span class="et">Sorumlu</span>${sorAl(ak)}<small>${ak.sorumlu === benId() ? '' : ak.goruldu ? `Gördü ${saat(ak.goruldu)}` : 'Henüz görmedi'}${gonderildi(ak) ? ' Mesaj Gönderildi ✓' : ''}</small></span><span class="dg">
@@ -2778,21 +2778,41 @@ const Isler = (() => {
     return `${tel}${vpn}<div class="pf-kb">${yaz ? `<button class="pf-sd link" data-cbagla="${i.id}">Elle ya da Depodan Bağla</button>` : ''}${c.length + v.length ? `<button class="pf-sd link" data-teslim="${i.id}">Teslim Formu</button>` : ''}</div>`;
   }
 
-  // ---- delivery form: a print page with the firm, date, installation type, devices and two signature lines. No prices, no addresses of the PBX.
+  // ---- delivery form (decision 499): the company's own look, same as the quote (navy, gradient strip, Google Sans). Text from moduller/sozlesmeler/02.
+  // Firm, devices and how each device is given come from the records; no prices.
+  const BIZ = { unvan: 'Dijital Santral Ticaret Limited Şirketi', vd: 'Yakacık', vkn: '2951054719' };
   function teslimHtml(isId) {
-    const i = S.is.find((x) => x.id === isId), m = i && S.musteri.find((x) => x.id === i.musteri_id), c = i ? firmaCihaz(i.musteri_id) : [];
-    const imza = (l) => `<div class="imza"><b>${l}</b><div>Ad Soyad</div><div>İmza</div><div>Tarih</div></div>`;
-    return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Cihaz Teslim Formu</title><style>
-      body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#111;margin:32px;font-size:14px}h1{margin:0;font-size:22px}h2{margin:4px 0 24px;font-size:16px;font-weight:500;color:#444}
-      dl{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;margin:0 0 20px}dt{color:#555}dd{margin:0;font-weight:600}
-      table{width:100%;border-collapse:collapse;margin-bottom:40px}th,td{border:1px solid #999;padding:8px;text-align:left}th{background:#eee}
-      .imzalar{display:grid;grid-template-columns:1fr 1fr;gap:40px}.imza div{border-bottom:1px solid #999;padding-top:28px;color:#555;font-size:12px}
-      .yaz{margin-top:24px}@media print{.yaz{display:none}body{margin:12mm}}</style></head><body>
-      <h1>Dijital Santral</h1><h2>Cihaz Teslim Formu</h2>
-      <dl><dt>Firma</dt><dd>${esc(m?.unvan || m?.ad || '')}</dd><dt>Tarih</dt><dd>${new Date().toLocaleDateString('tr-TR')}</dd><dt>Kurulum Şekli</dt><dd>${i?.kurulum_sekli ? KS[i.kurulum_sekli] || esc(i.kurulum_sekli) : '–'}</dd></dl>
-      <table><thead><tr><th>#</th><th>Model</th><th>Seri No</th><th>MAC Adresi</th></tr></thead><tbody>${c.map((x, n) => `<tr><td>${n + 1}</td><td>${esc(x.model)}${x.tur === 'vpn' ? ' (VPN Cihazı)' : ''}</td><td>${esc(x.seri_no || '–')}</td><td>${esc(x.mac || '–')}</td></tr>`).join('') || '<tr><td colspan="4">Cihaz yok</td></tr>'}</tbody></table>
-      <div class="imzalar">${imza('Teslim Eden')}${imza('Teslim Alan')}</div>
-      <button class="yaz" onclick="print()">Yazdır</button></body></html>`;
+    const i = S.is.find((x) => x.id === isId), m = i && S.musteri.find((x) => x.id === i.musteri_id), c = i ? firmaCihaz(i.musteri_id) : [], kg = KG[isId];
+    const kisiler = S.kisi.filter((k) => k.musteri_id === m?.id), k = kisiler.find((x) => x.ana) || kisiler[0], il = S.iletisim.filter((x) => x.musteri_id === m?.id && x.deger);
+    const no = (il.find((x) => x.tur === 'cep' && k && x.kisi_id === k.id) || il.find((x) => x.tur === 'whatsapp') || il.find((x) => x.tur === 'cep') || il.find((x) => x.tur === 'sabit'))?.deger;
+    const bugun = new Date(), gun = bugun.toLocaleDateString('tr-TR'), formNo = `T-${m?.musteri_no || ''}-${bugun.toISOString().slice(2, 10).replace(/-/g, '')}`;
+    const sekil = i?.kurulum_sekli === 'yerinde' ? 'Kurulumda, Yerinde' : `Kargo${kg?.kargo_firma ? ' · ' + kg.kargo_firma : ''}${kg?.takip_no ? ' · ' + kg.takip_no : ''}`;
+    const st = (x) => VR[x.verilis || (x.kiralik ? 'kiralik' : '')] || '', emanet = c.some((x) => ['ucretsiz', 'kiralik'].includes(x.verilis) || x.kiralik);
+    const logo = document.querySelector('.side img.lg.l')?.src || '', sat = (l, v) => `<div><dt>${l}</dt><dd>${v ? esc(v) : '<span class="bos"></span>'}</dd></div>`;
+    const beyan = ['Yukarıda yazılı cihazları eksiksiz, çalışır ve gözle görülür hasarsız teslim aldım.', 'Cihazların model, MAC ve seri numaralarının yukarıdaki kayıtla aynı olduğunu kontrol ettim.',
+      emanet && 'Kiralık ve ücretsiz kampanya kapsamındaki cihazların mülkiyeti, ilgili sözleşmedeki şartlar yerine gelene kadar Dijital Santral\'dadır. Bu cihazları satamam, devredemem, rehnedemem.',
+      'Cihazların bakım, onarım ve yazılım ayarlarının yalnız Dijital Santral ya da yetkilendirdiği kişilerce yapılmasını kabul ederim.', 'Teslim anından itibaren cihazların saklanması ve zarar görmemesi benim sorumluluğumdadır.',
+      'Teslim eksik ya da kusurluysa teslimden itibaren 3 iş günü içinde yazılı bildirmezsem cihazların eksiksiz teslim edildiğini kabul etmiş sayılırım.'].filter(Boolean);
+    return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cihaz Teslim Formu - ${esc(m?.ad || '')}</title>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=block"><style>
+      @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:"Google Sans","Google Sans Flex",system-ui,-apple-system,"Segoe UI",sans-serif;color:#101A33;background:#F8F7F4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .sayfa{width:210mm;max-width:100%;min-height:297mm;padding:13mm 16mm;margin:0 auto;background:#F8F7F4}.ust{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:8px}.ust img{height:32px;width:auto;display:block}.ust span{font-size:11px;color:#5b5f73;text-align:right;line-height:1.4}
+      .serit{height:6px;background:linear-gradient(90deg,#5470FE,#FF66C4);border-radius:3px}h1{font-size:24px;line-height:1.2;margin:14px 0 2px;text-wrap:balance}.alt{font-size:12px;color:#5b5f73;margin:0 0 4px}
+      h2{font-size:15px;margin:14px 0 6px;color:#183880}.iki{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kutu{background:#fff;border-radius:10px;padding:10px 14px}.kutu b.bs{display:block;font-size:11px;font-weight:500;color:#5b5f73;margin-bottom:4px}
+      dl{margin:0;font-size:12.5px}dl div{display:grid;grid-template-columns:28mm minmax(0,1fr);gap:8px;padding:2px 0}dt{color:#5b5f73}dd{margin:0;font-weight:500;overflow-wrap:anywhere}.bos{display:block;border-bottom:1px solid #9aa1b0;height:15px}
+      table{width:100%;border-collapse:collapse;font-size:12px}th{background:#D0B0F0;text-align:left;padding:6px 8px;font-weight:700}td{padding:6px 8px;border-bottom:1px solid #e4e1ea;background:#fff;overflow-wrap:anywhere}tr{page-break-inside:avoid}.m{font-variant-numeric:tabular-nums;white-space:nowrap}
+      ol{margin:0;padding-left:18px;font-size:12px;line-height:1.5}ol li{margin-bottom:2px}.imza{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;page-break-inside:avoid}.imza .kutu{min-height:34mm;display:flex;flex-direction:column;justify-content:space-between}.imza small{display:block;border-top:1px solid #9aa1b0;padding-top:4px;font-size:11px;color:#5b5f73}
+      .yazdir{position:fixed;top:12px;right:12px;padding:10px 16px;border:0;border-radius:8px;background:#5470FE;color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}@media print{.yazdir{display:none}}@media screen and (max-width:600px){.iki,.imza{grid-template-columns:1fr}.sayfa{padding:16px;width:auto}.m{white-space:normal}table{font-size:11px}th,td{padding:5px 4px}.yazdir{position:static;display:block;margin:10px 16px 0 auto}}</style></head><body>
+      <button class="yazdir" onclick="print()">Yazdır / PDF Olarak Kaydet</button>
+      <section class="sayfa"><div class="ust">${logo ? `<img src="${logo}" alt="Dijital Santral">` : '<b>Dijital Santral</b>'}<span>${BIZ.unvan}<br>${BIZ.vd} Vergi Dairesi · ${BIZ.vkn}</span></div><div class="serit"></div>
+      <h1>Cihaz Teslim Formu</h1><p class="alt">Form No: ${esc(formNo)} · Teslim Tarihi: ${gun} · Teslim Şekli: ${esc(sekil)}</p>
+      <div class="iki" style="margin-top:10px"><div class="kutu"><b class="bs">Teslim Eden</b><dl>${sat('Firma', BIZ.unvan)}${sat('Vergi Dairesi', BIZ.vd)}${sat('Vergi No', BIZ.vkn)}${sat('Yetkili', kisi(benId()))}</dl></div>
+        <div class="kutu"><b class="bs">Teslim Alan</b><dl>${sat('Firma', m?.unvan || m?.ad)}${sat('Vergi Dairesi', m?.vergi_dairesi)}${sat('Vergi No', m?.vergi_no)}${sat('Yetkili', k?.ad)}${sat('Telefon', no && telYaz(no))}${sat('Adres', i?.teslim_adresi || m?.adres)}</dl></div></div>
+      <h2>Teslim Edilen Cihazlar</h2>
+      <table><thead><tr><th>#</th><th>Cihaz</th><th>MAC Adresi</th><th>Seri No</th><th>Veriliş</th></tr></thead><tbody>${c.map((x, n) => `<tr><td>${n + 1}</td><td>${esc(x.model)}${x.tur === 'vpn' ? ' (VPN Cihazı)' : ''}</td><td class="m">${esc(x.mac || '–')}</td><td class="m">${esc(x.seri_no || '–')}</td><td>${esc(st(x) || '–')}</td></tr>`).join('') || '<tr><td colspan="5">Cihaz yok</td></tr>'}</tbody></table>
+      <h2>Teslim Alanın Beyanı</h2><div class="kutu"><ol>${beyan.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>
+      <h2>Onay</h2><div class="imza"><div class="kutu"><b class="bs">Teslim Eden</b><small>Ad Soyad · İmza · Tarih</small></div><div class="kutu"><b class="bs">Teslim Alan</b><small>Ad Soyad · İmza · Kaşe · Tarih</small></div></div>
+      </section></body></html>`;
   }
   function teslimFormu(isId) {
     const h = teslimHtml(isId), w = window.open('', '_blank');
