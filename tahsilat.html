@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=74"></script>
+<script src="moduller.js?v=75"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -841,6 +841,50 @@ details.gd-hbek>summary h3{color:var(--warn)}
 /* decision 521: the open "Kim Ödemedi?" tile and its list */
 .gd-ozet3 button.k[data-iol]{cursor:pointer;font:inherit;text-align:left} .gd-ozet3 button.k.sec{box-shadow:inset 0 0 0 2px var(--send);background:var(--send-soft)}
 .io-kim .io-kb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-bottom:10px} .io-kim .io-kb h3{margin:0;margin-right:auto} .io-kim .io-kb b{font-variant-numeric:tabular-nums}
+
+/* decision 523: summary band and big charts at the top of Tahsilat Analizi and Gider Analizi */
+.an{display:flex;flex-direction:column;gap:14px;margin-bottom:14px}
+.an-bant{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.an-k{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0;text-align:left;font:inherit;color:var(--fg);border:0}
+button.an-k{cursor:pointer} button.an-k:hover{background:var(--idle-soft)}
+.an-k span{font-size:12px;color:var(--muted)} .an-k em{font-style:normal;font-size:12px;color:var(--muted)}
+.an-k b{font-size:clamp(20px,2.1vw,28px);font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.an-f{font-style:normal;font-size:12px;font-weight:600;color:var(--muted)} .an-f.iyi{color:var(--good)} .an-f.kotu{color:var(--bad)}
+.an-g{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start} .an-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.an-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);margin:2px 0 10px} .an-leg span{display:inline-flex;align-items:center;gap:6px} .an-leg i{width:10px;height:10px;border-radius:3px}
+.an .a1{background:var(--bar)} .an .a2{background:var(--kc-ek)} .an .a3{background:var(--muted)} .an .g1{background:var(--bar)} .an .g2{background:var(--kc-tek)} .an .g3{background:var(--kc-ay)}
+.an .y0{background:var(--good)} .an .y1{background:var(--kc-tek)} .an .y2{background:var(--kc-ay)} .an .y3{background:var(--bad)} .an .yx{background:var(--muted)}
+.an-cb{display:flex;gap:10px;height:230px;align-items:stretch;border-bottom:1px solid var(--line)} .an-cb .an-c{flex:1 1 0;max-width:140px}
+.an-c{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:0 0 26px;position:relative;background:none;border:0;border-radius:8px 8px 0 0;font:inherit;color:var(--fg);cursor:pointer}
+.an-c:hover,.an-c.sec{background:var(--idle-soft)} .an-c.sec{box-shadow:inset 0 -3px 0 var(--bar)}
+.an-c small{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;min-height:16px}
+.an-c .st{flex:1;width:min(56px,70%);display:flex;flex-direction:column-reverse;justify-content:flex-start;gap:2px;min-height:0} .an-c .st i{display:block;border-radius:4px;min-height:3px}
+.an-c em{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap}
+.an-y{display:flex;flex-direction:column;gap:2px}
+.an-yr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(60px,1fr) auto;gap:10px;align-items:center;padding:8px 6px;border:0;border-radius:8px;background:none;font:inherit;color:var(--fg);text-align:left;width:100%}
+button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle-soft)}
+.an-yr .ad{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px} .an-yr .ad small{display:block;font-size:11px;color:var(--muted)}
+.an-yr .cu{height:10px;border-radius:5px;background:var(--idle-soft);overflow:hidden} .an-yr .cu i{display:block;height:100%;border-radius:5px;min-width:3px}
+.an-yr b{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.an-l{margin-top:14px;border-top:1px solid var(--line);padding-top:12px} .an-lb{display:flex;align-items:center;gap:12px;margin-bottom:6px} .an-lb h4{margin:0;margin-right:auto;font-size:14px} .an-lb small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.an-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px} .an-r:last-child{border-bottom:0}
+.an-r>:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left} .an-r .ad small{display:block;font-size:11px;color:var(--muted)} .an-r span{color:var(--muted);font-size:12px;white-space:nowrap} .an-r b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.an-net{display:flex;flex-direction:column;gap:10px} .an-net>div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.an-net em{font-style:normal;color:var(--muted);font-size:12px} .an-net .cu{height:12px;position:relative;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat} .an-net .cu i{position:absolute;top:0;bottom:0;border-radius:4px;min-width:3px}
+.an-net .cu.art i{left:50%;background:var(--good)} .an-net .cu.eks i{right:50%;background:var(--bad)} .an-net b{font-variant-numeric:tabular-nums;white-space:nowrap} .an-net b.iyi{color:var(--good)} .an-net b.kotu{color:var(--bad)}
+.an-tum{border:1px solid var(--line);border-radius:12px;padding:0 14px} .an-tum>summary{cursor:pointer;padding:14px 2px;font-weight:600;font-size:14px;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline} .an-tum>summary::-webkit-details-marker{display:none}
+.an-tum>summary::before{content:'›';display:inline-block;transition:transform .15s;color:var(--muted)} .an-tum[open]>summary::before{transform:rotate(90deg)} .an-tum>summary small{font-weight:400;font-size:12px;color:var(--muted)} .an-tum[open]{padding-bottom:14px} .an-tum>*+*{margin-top:14px}
+#anGid~#istGidIc>.gd-bas{display:none}
+#anGid .an-bant{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* the page styles every button with a border and a surface; these are chart marks and rows, not buttons to look at */
+#vIst .an button.an-c,#vIst .an button.an-yr,#vIst .an button.an-k{border:0;box-shadow:none;min-height:0}
+#vIst .an button.an-c,#vIst .an button.an-yr{background:none} #vIst .an button.an-k{background:var(--surface);border-radius:0}
+#vIst .an button.an-c:hover,#vIst .an button.an-c.sec,#vIst .an button.an-yr:hover,#vIst .an button.an-yr.sec,#vIst .an button.an-k:hover{background:var(--idle-soft)}
+#vIst .an button.an-c.sec{box-shadow:inset 0 -3px 0 var(--bar)}
+@media (max-width:1100px){ #anGid .an-bant{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:700px){ .an-bant{grid-template-columns:repeat(2,minmax(0,1fr))} .an-k b{font-size:19px} .an-yr{grid-template-columns:minmax(0,1fr) auto} .an-yr .cu{grid-column:1/-1;grid-row:2} }
+@media (max-width:900px){ .an-g,.an-g2{grid-template-columns:minmax(0,1fr)} .an-cb{height:190px;gap:6px} .an-k{padding:14px} }
+@media (prefers-reduced-motion:reduce){ .an-tum>summary::before{transition:none} }
 /* Üst çubuk: kurlar + tutarları gizle + gece/gündüz + ayarlar (tüm ekranlarda sağ üstte) */
 .mhead{display:flex;align-items:center;gap:8px}
 .mhead #gizle2,.mhead #tema2,.mhead #ayar2{display:flex;margin-left:0}
@@ -3280,6 +3324,70 @@ function istGidCiz(){ const d=document.querySelector('#vIst details[data-ik="gid
   ic.innerHTML=h; }
 $('vIst').addEventListener('click',e=>{ const b=e.target.closest('[data-ist-etk]'); if(!b) return; gdF={g:'',k:'',q:'',e:b.dataset.istEtk}; gdAyS=null; gdGit('har'); });
 { const _r2=render; render=function(){ _r2(); if(gorunum==='istatistik') istGidCiz(); }; }
+// ----- İstatistik: summary band and the few big charts at the top of Tahsilat Analizi and Gider Analizi (decision 523) -----
+// The owner opens a section to see "where do we stand" at a glance: big figures first, then three charts; pressing a bar
+// lists what the figure is made of. The earlier charts stay, folded under "Tüm Grafikler".
+const anSec={tah:'',gid:''};   // which bar's list is open in each section
+const anK=v=>{ if(gizli) return '•••'; const a=Math.abs(v); return a>=1e6?(v/1e6).toLocaleString('tr-TR',{maximumFractionDigits:1})+' Mn':a>=1e3?Math.round(v/1e3).toLocaleString('tr-TR')+' B':Math.round(v).toLocaleString('tr-TR'); };
+const anTl=v=>tl(Math.round(v)).replace(/,00$/,'')+' TL';
+const anAylar=n=>{ const bu=gdBugunYm(), A=[]; for(let i=n-1;i>=0;i--) A.push(gdAyEkle(bu,-i)); return A; };
+const anFark=(simdi,once,iyiArtis)=>{ if(!(once>0)) return ''; const f=Math.round((simdi-once)*100/once), iyi=iyiArtis?f>=0:f<=0; return '<i class="an-f '+(f===0?'':iyi?'iyi':'kotu')+'">'+(f>0?'▲':f<0?'▼':'•')+' %'+Math.abs(f)+'</i>'; };
+const anKutu=(ad,deger,alt,o)=>'<'+(o&&o.git?'button type="button" data-gt="'+o.git+'"':'div')+' class="an-k"><span>'+ad+'</span><b'+(o&&o.renk?' style="color:var(--'+o.renk+')"':'')+'>'+deger+(o&&o.fark||'')+'</b><em>'+alt+'</em></'+(o&&o.git?'button':'div')+'>';
+// Stacked month bars. seri: [[key, label, class]]; every bar is a button that opens the month's list.
+function anCubuk(bol,A,seri){ const mx=Math.max(1,...A.map(x=>seri.reduce((s,[k])=>s+Math.max(0,x[k]||0),0)));
+  return '<div class="an-leg">'+seri.map(([,l,c])=>'<span><i class="'+c+'"></i>'+l+'</span>').join('')+'</div><div class="an-cb">'+A.map(x=>{ const top=seri.reduce((s,[k])=>s+Math.max(0,x[k]||0),0);
+    return '<button type="button" class="an-c'+(anSec[bol]===x.m?' sec':'')+'" data-an="'+bol+':'+x.m+'" aria-pressed="'+(anSec[bol]===x.m)+'" title="'+esc(gdAyAd(x.m)+': '+seri.map(([k,l])=>l+' '+tlR(x[k]||0)+' TL').join(' · '))+'"><small>'+(top>0?anK(top):'')+'</small><span class="st">'+seri.map(([k,,c])=>(x[k]||0)>0?'<i class="'+c+'" style="height:'+((x[k]||0)*100/mx).toFixed(1)+'%"></i>':'').join('')+'</span><em>'+gdAyAd(x.m,1).replace(/ 20\d\d/,'')+'</em></button>'; }).join('')+'</div>'; }
+// Horizontal bars: [{ad, v, alt, id?, k?}]; id opens the firm card, k opens a list.
+function anYatay(bol,L,cls){ const mx=Math.max(1,...L.map(x=>x.v)); return L.length?'<div class="an-y">'+L.map(x=>'<'+(x.id||x.k?'button type="button" '+(x.id?'data-iof="'+esc(x.id)+'"':'data-an="'+bol+':'+x.k+'" aria-pressed="'+(anSec[bol]===x.k)+'"'):'div')+' class="an-yr'+(x.k&&anSec[bol]===x.k?' sec':'')+'"><span class="ad">'+esc(x.ad)+(x.alt?'<small>'+x.alt+'</small>':'')+'</span><span class="cu"><i class="'+(x.c||cls)+'" style="width:'+(x.v*100/mx).toFixed(1)+'%"></i></span><b>'+anTl(x.v)+'</b></'+(x.id||x.k?'button':'div')+'>').join('')+'</div>':'<div class="bos">Gösterilecek kayıt yok.</div>'; }
+const anListe=(bol,baslik,alt,satir)=>'<div class="an-l"><div class="an-lb"><h4>'+baslik+'<small>'+alt+'</small></h4><button type="button" class="sm" data-an="'+bol+':">Kapat</button></div>'+(satir.length?satir.join(''):'<div class="bos">Bu dönemde kayıt yok.</div>')+'</div>';
+
+function anTahCiz(){ const d=document.querySelector('#vIst details[data-ik="tah"]'); if(!d||!d.open||!loaded) return; if(!gdBasladi) gdBasla();
+  const ic=d.querySelector('.ist-ic'); let el=$('anTah');
+  if(!el){ el=document.createElement('div'); el.id='anTah'; el.className='an'; const tum=document.createElement('details'); tum.className='an-tum'; tum.innerHTML='<summary>Tüm Grafikler<small>Seyir, haftalık ve günlük tahsilat, kanal, sektör, il, huni ve diğerleri</small></summary>'; [...ic.children].forEach(c=>tum.append(c)); ic.append(el,tum); tum.addEventListener('toggle',()=>{ if(tum.open) render(); }); }
+  const ms=all(), ev=tahsilatlar(ms), A=anAylar(6), bu=A[5], gec=A[4], gun=new Date().toLocaleDateString('sv-SE').slice(8,10), tur=id=>{ const m=find(id); return m&&m.gelirTur&&m.gelirTur.tur; };
+  const ay=A.map(m=>{ const L=ev.filter(e=>String(e.t).slice(0,7)===m), s=f=>L.filter(f).reduce((t,e)=>t+Number(e.tutar),0); return {m,L,eft:s(e=>e.yontem==='eft'),kk:s(e=>e.yontem==='kk'),dig:s(e=>e.yontem!=='eft'&&e.yontem!=='kk'),top:s(()=>true)}; });
+  const B=ay[5], G=ay[4], gecAyni=G.L.filter(e=>String(e.t).slice(8,10)<=gun).reduce((t,e)=>t+Number(e.tutar),0);
+  const tip=k=>{ const L=B.L.filter(e=>tur(e.id)===k); return {v:L.reduce((t,e)=>t+Number(e.tutar),0),n:new Set(L.map(e=>e.id)).size}; }, ayl=tip('aylik'), yil=tip('yillik');
+  const br=ms.filter(m=>Number(m.borc)>0&&!m.barter), acik=br.reduce((s,m)=>s+Number(m.borc),0);
+  // age of what is owed, from the open invoices; a firm with no invoice list goes to its own row
+  const YAS=[['0–30 Gün',0,30,'y0'],['31–60 Gün',31,60,'y1'],['61–90 Gün',61,90,'y2'],['90 Günden Eski',91,1e9,'y3']], yas=YAS.map(([ad,a,b,c])=>({ad,k:'yas'+a,c,v:0,F:new Map()})), bilinmez={ad:'Vadesi Bilinmiyor',k:'yasx',c:'yx',v:0,F:new Map()};
+  br.forEach(m=>{ const f=fatAcik(m)?(m.fatura.f||[]):null; if(!f||!f.length){ bilinmez.v+=Number(m.borc); bilinmez.F.set(m.id,Number(m.borc)); return; } f.forEach(([vd,k])=>{ const g=fatGun(vd), y=yas[YAS.findIndex(([,a,b])=>g>=a&&g<=b)]; if(y&&Number(k)>0){ y.v+=Number(k); y.F.set(m.id,(y.F.get(m.id)||0)+Number(k)); } }); });
+  const yasL=[...yas,bilinmez].filter(x=>x.v>0||x!==bilinmez).map(x=>Object.assign(x,{alt:x.F.size+' firma'})), gec30=yas.slice(1).reduce((s,x)=>s+x.v,0);
+  const od={}; ay.forEach(x=>x.L.forEach(e=>{ if(e.id) od[e.id]=(od[e.id]||0)+Number(e.tutar); }));
+  const enOd=Object.entries(od).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([id,v])=>{ const m=find(id); return m&&{ad:m.ad,v,id}; }).filter(Boolean), enBr=br.slice().sort((a,b)=>Number(b.borc)-Number(a.borc)).slice(0,10).map(m=>({ad:m.ad,v:Number(m.borc),id:m.id,alt:fatAcik(m)?fatAcik(m)+' açık fatura':''}));
+  let h='<div class="an-bant">'+anKutu(gdAyAd(bu)+' Tahsilatı',anTl(B.top),G.top>0?'Geçen ayın aynı gününde '+anTl(gecAyni):B.L.length+' ödeme',{fark:anFark(B.top,gecAyni,true),renk:'good'})
+    +anKutu('Aylık Ödeyenlerden',anTl(ayl.v),ayl.n+' firma ödedi')+anKutu('Yıllık Ödeyenlerden',anTl(yil.v),yil.n+' firma ödedi')
+    +anKutu('Açık Alacak',anTl(acik),br.length+' firma · barter hariç')+anKutu('30 Günü Geçen',anTl(gec30),gec30>0?yas.slice(1).reduce((s,x)=>s+x.F.size,0)+' firma':'Geciken alacak yok',{renk:gec30>0?'bad':''})
+    +anKutu('Tahsilat Oranı','%'+yuz(B.top,B.top+acik),'Bu ay tahsil edilen / (tahsil + açık)')+'</div>';
+  const s=anSec.tah, ayS=ay.find(x=>x.m===s), yasS=yasL.find(x=>x.k===s);
+  h+='<div class="an-g"><div class="kart an-s2"><h3>Son 6 Ayın Tahsilatı<small>Bir aya basınca o ayın ödemeleri listelenir</small></h3>'+anCubuk('tah',ay,[['eft','EFT / Havale','a1'],['kk','Kredi Kartı','a2'],['dig','Diğer','a3']])
+    +(ayS?anListe('tah',gdAyAd(ayS.m)+' Ödemeleri',ayS.L.length+' ödeme · '+anTl(ayS.top),ayS.L.slice().sort((a,b)=>Number(b.tutar)-Number(a.tutar)).map(e=>'<div class="an-r"><button type="button" class="link" data-iof="'+esc(e.id||'')+'">'+esc(e.ad||(find(e.id)||{}).ad||'Firma')+'</button><span>'+esc(String(e.t).slice(8,10)+'.'+String(e.t).slice(5,7))+' · '+(e.yontem==='eft'?'EFT / Havale':e.yontem==='kk'?'Kredi Kartı':'Diğer')+'</span><b>'+anTl(Number(e.tutar))+'</b></div>')):'')+'</div>'
+    +'<div class="kart"><h3>Alacağın Yaşı<small>Açık faturaların vadesine göre · bir satıra basınca firmalar</small></h3>'+anYatay('tah',yasL)
+    +(yasS?anListe('tah',yasS.ad,yasS.F.size+' firma · '+anTl(yasS.v),[...yasS.F].sort((a,b)=>b[1]-a[1]).map(([id,v])=>'<div class="an-r"><button type="button" class="link" data-iof="'+esc(id)+'">'+esc((find(id)||{}).ad||'Firma')+'</button><span></span><b>'+anTl(v)+'</b></div>')):'')+'</div></div>';
+  h+='<div class="an-g2"><div class="kart"><h3>En Çok Ödeyen 10 Firma<small>Son 6 ay · firmaya basınca kartı açılır</small></h3>'+anYatay('tah',enOd,'a1')+'</div><div class="kart"><h3>En Borçlu 10 Firma<small>Güncel borca göre · firmaya basınca kartı açılır</small></h3>'+anYatay('tah',enBr,'y2')+'</div></div>';
+  el.innerHTML=h; }
+
+function anGidCiz(){ const d=document.querySelector('#vIst details[data-ik="gid"]'), eski=$('istGidIc'); if(!d||!eski||!d.open||d.hidden||!gdYuklu) return;
+  let el=$('anGid'); if(!el){ el=document.createElement('div'); el.id='anGid'; el.className='an'; eski.before(el); }
+  const A=anAylar(6).filter(m=>m>=GD_BAS_AY), ay=A.map(m=>{ const g=ybGercek(m), K=ybKalemler(m).filter(x=>x.kova==='santral'||x.kova==='banka'||x.kova==='aile'); return {m,K,gel:g.eft+g.kk+g.dig,isl:g.santral,ban:g.banka,ail:g.aile,gid:g.santral+g.banka+g.aile}; });
+  if(!ay.length){ el.innerHTML=''; return; }
+  const B=ay[ay.length-1], G=ay[ay.length-2], net=B.gel-B.gid, P=GDA.planlar.filter(p=>gdPlanB(p)==='banka'&&(p.tur==='kart'||p.tur==='taksit')), kb=P.reduce((s,p)=>s+gdPlanKalan(p,B.m),0), son=P.map(gdPlanSon).filter(Boolean).sort().pop();
+  let h='<div class="an-bant">'+anKutu(gdAyAd(B.m)+' Gideri',anTl(B.gid),G?'Geçen ay '+anTl(G.gid):'İşletme + banka + aile',{fark:G?anFark(B.gid,G.gid,false):''})
+    +anKutu(gdAyAd(B.m)+' Geliri',anTl(B.gel),G?'Geçen ay '+anTl(G.gel):'Kasaya giren',{fark:G?anFark(B.gel,G.gel,true):'',renk:'good'})
+    +anKutu(net>=0?'Bu Ay Kalan':'Bu Ay Açık',anTl(Math.abs(net)),'Gelir − gider · ay henüz bitmedi',{renk:net>=0?'good':'bad'})
+    +anKutu('Kalan Banka Borcu',anTl(kb),son?'Son taksit: '+gdAyAd(son)+' · ayrıntısı Borcum\'da ›':'Ayrıntısı Borcum\'da ›',{git:'yol'})+'</div>';
+  const s=anSec.gid, ayS=ay.find(x=>x.m===s), mxN=Math.max(1,...ay.map(x=>Math.abs(x.gel-x.gid)));
+  h+='<div class="an-g"><div class="kart an-s2"><h3>Nereye Gitti? Son '+ay.length+' Ay<small>Bir aya basınca o ayın en büyük ödemeleri listelenir</small></h3>'+anCubuk('gid',ay,[['isl','İşletme','g1'],['ban','Banka Faiz ve Masraf','g2'],['ail','Aile','g3']])
+    +(ayS?anListe('gid',gdAyAd(ayS.m)+' · En Büyük 10 Ödeme',ayS.K.length+' kalem · '+anTl(ayS.gid),ayS.K.slice().sort((a,b)=>b.v-a.v).slice(0,10).map(x=>'<div class="an-r"><span class="ad">'+esc(x.g)+(x.a?'<small>'+esc(String(x.a).slice(0,60))+'</small>':'')+'</span><span>'+(x.t?esc(String(x.t).slice(8,10)+'.'+String(x.t).slice(5,7)):'')+'</span><b>'+anTl(x.v)+'</b></div>')):'')+'</div>'
+    +'<div class="kart"><h3>Kazanç mı, Açık mı?<small>Her ay gelir − gider</small></h3><div class="an-net">'+ay.map(x=>{ const n=x.gel-x.gid; return '<div title="'+esc(gdAyAd(x.m)+': gelir '+tlR(x.gel)+' TL, gider '+tlR(x.gid)+' TL')+'"><em>'+gdAyAd(x.m,1).replace(/ 20\d\d/,'')+'</em><span class="cu '+(n>=0?'art':'eks')+'"><i style="width:'+(Math.abs(n)*50/mxN).toFixed(1)+'%"></i></span><b class="'+(n>=0?'iyi':'kotu')+'">'+(n>=0?'+':'−')+anTl(Math.abs(n))+'</b></div>'; }).join('')+'</div></div></div>';
+  el.innerHTML=h; }
+
+$('vIst').addEventListener('click',e=>{ const b=e.target.closest('[data-an]'); if(!b) return; const [bol,k]=b.dataset.an.split(':'); anSec[bol]=anSec[bol]===k?'':k; if(bol==='tah') anTahCiz(); else anGidCiz(); });
+// firm links inside the new blocks open the firm card, like the lists above them
+$('vIst').addEventListener('click',e=>{ const f=e.target.closest('#anTah [data-iof]'); if(f&&f.dataset.iof) asFirmaAc(f.dataset.iof); });
+{ const _r3=render; render=function(){ _r3(); if(gorunum==='istatistik'){ anTahCiz(); anGidCiz(); } }; }
+{ const _g=istGidCiz; istGidCiz=function(){ _g(); anGidCiz(); }; }
+document.querySelectorAll('#vIst details[data-ik]').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open){ anTahCiz(); anGidCiz(); } }));
 
 // ----- Paraşüt "online ödeme yapıldı" postası → müşteri borcu -----
 // Unvan tam olarak tek firmaya uyar ve ödenen = borç ise kendiliğinden, değilse onaya.
