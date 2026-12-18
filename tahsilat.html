@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=66"></script>
+<script src="moduller.js?v=67"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1724,9 +1724,9 @@ $('eCancel').onclick=()=>$('dEdit').close();
 $('eCopy').onclick=()=>{ const t=$('ePrev').textContent; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Mesaj kopyalandı')).catch(()=>{ const r=document.createRange(); r.selectNodeContents($('ePrev')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Metin seçildi, kopyalayın'); }); };
 $('btnYeni').onclick=()=>openEdit(null);
 
-$('btnBorc').onclick=()=>{ $('fdSonuc').hidden=true; $('fdApply').disabled=true; fdPlan=null; $('fdDosya').value=''; $('bSonuc').hidden=true; $('bApply').disabled=true; borcPlan=null; $('dBorc').showModal(); };
+$('btnBorc').onclick=()=>{ $('fdSonuc').hidden=true; $('fdApply').disabled=true; fdPlan=null; $('fdDosya').value=''; $('bSonuc').hidden=true; $('bApply').disabled=true; $('bApply').textContent='Borçları Yaz'; borcPlan=null; $('dBorc').showModal(); };
 $('bCancel').onclick=()=>$('dBorc').close();
-$('bText').addEventListener('input',()=>{ $('bApply').disabled=true; borcPlan=null; });
+$('bText').addEventListener('input',()=>{ $('bApply').disabled=true; $('bApply').textContent='Borçları Yaz'; borcPlan=null; });
 $('bCheck').onclick=()=>{
   const map=new Map(); let satir=0;
   const rows=parseTSV($('bText').value); const kol=borcKolon(rows);
@@ -1736,8 +1736,8 @@ $('bCheck').onclick=()=>{
   ms.forEach(m=>{ const k1=nz(m.pa), k2=nz(m.ad); const v=m.pa&&map.has(k1)?map.get(k1):(map.has(k2)?map.get(k2):null);
     if(v===null){ yok.push(m.ad); return; } es++; if(Number(m.borc||0)!==v){ deg++; const eski=Number(m.borc||0); (plan[m.cid]=plan[m.cid]||{})[m.id]=(v<=0&&eski>0)?{borc:v,odeme:{t:new Date().toLocaleString('sv-SE'),tutar:eski,kaynak:'parasut'}}:{borc:v}; } });
   borcPlan=plan; const s=$('bSonuc'); s.hidden=false;
-  s.textContent=satir?('TL bakiye '+String.fromCharCode(65+kol.tl)+' sütunundan okundu. Dökümde '+satir+' satır okundu. '+es+' müşteri eşleşti, '+deg+' müşterinin borcu değişecek. '+(yok.length?yok.length+' müşteri dökümde bulunamadı, borçları olduğu gibi kalır: '+yok.slice(0,6).join('; ')+(yok.length>6?' …':''):'')):'Okunabilir satır bulunamadı. Excel\'den en az dört sütunu birlikte kopyalayın.';
-  $('bApply').disabled=!deg; };
+  s.textContent=satir?((deg?'':'Borçlar zaten güncel: Paraşüt\'teki tutarlar paneldekilerle aynı, yazılacak değişiklik yok. ')+'TL bakiye '+String.fromCharCode(65+kol.tl)+' sütunundan okundu. Dökümde '+satir+' satır okundu. '+es+' müşteri eşleşti, '+deg+' müşterinin borcu değişecek. '+(yok.length?yok.length+' müşteri dökümde bulunamadı, borçları olduğu gibi kalır: '+yok.slice(0,6).join('; ')+(yok.length>6?' …':''):'')):'Okunabilir satır bulunamadı. Excel\'den en az dört sütunu birlikte kopyalayın.';
+  $('bApply').disabled=!deg; $('bApply').textContent=satir&&!deg?'Değişiklik Yok':'Borçları Yaz'; };
 $('bApply').onclick=()=>{ if(!db||!borcPlan) return; borcGuncel=new Date().toLocaleString('sv-SE'); db.doc('crm/meta').set({borc:borcGuncel}).catch(()=>{}); for(const mm of Object.values(borcPlan)) for(const [id,v] of Object.entries(mm)){ const c=find(id); if(v.odeme&&c&&(hatD(c)==='kesildi'||hatD(c)==='kesilecek'||hatD(c)==='kapandi')) v.hat={d:'acilacak',t:borcGuncel}; } const ps=Object.entries(borcPlan).map(([cid,m])=>write(cid,{m})); for(const [cid,mm] of Object.entries(borcPlan)) for(const [id,v] of Object.entries(mm)) if(v.odeme){ const c=find(id); logEkle({t:v.odeme.t,id,ad:c?c.ad:'',tutar:v.odeme.tutar,k:'parasut'}); }
   Promise.all(ps).then(()=>toast('Borçlar güncellendi')); $('bText').value=''; $('dBorc').close(); };
 
