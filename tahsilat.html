@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=73"></script>
+<script src="moduller.js?v=74"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3141,9 +3141,9 @@ function ybDokum(kova,m){ const bu=gdBugunYm(), aylar=m?[m]:Array.from({length:1
 // Ay sonu kasa tahmini (Yıllık Bütçe kutusu ve İstatistik aynı hesabı kullanır): kasa + beklenen tahsilat − kalan ödemeler.
 // Beklenen = son 3 ayın ortalama tahsilatı − bu ay gelen; en az iyzico'dan yatacak kadar.
 const ybTahsilat=m=>{ if(m>=GD_BAS_AY&&GDH[m]){ const g=ybGercek(m); return {eft:g.eft,kk:g.kk}; } const g=(GDA.gecmis||{})[m]; return g?{eft:+g.eft||0,kk:+g.kk||0}:{eft:0,kk:0}; };
-function ybTahmin(){ const bu=gdBugunYm(), t=m=>{ const x=ybTahsilat(m); return x.eft+x.kk; }, son3=[1,2,3].map(i=>t(gdAyEkle(bu,-i))).filter(v=>v>0);
+function ybTahmin(){ const bu=gdBugunYm();
   const yatacak=gdIyzBek().reduce((s,x)=>s+(+x.net||0),0), kasa=GDA.devir?gdKasa().top:0, AP=gdAyPlani(bu), kalan=AP.kalan+AP.kalanTah;
-  const bekl=son3.length?Math.max(yatacak,son3.reduce((s,v)=>s+v,0)/son3.length-t(bu)):0; return {son3,bekl,yatacak,kasa,kalan,tahmin:kasa+bekl-kalan}; }
+  return {bekl:yatacak,yatacak,kasa,kalan,tahmin:kasa+yatacak-kalan}; }   // decision 522: only what iyzico still has to pay out counts; no estimate from past months
 function gdCizButce(ic){ const bas=ybBas(), bu=gdBugunYm(), dv=GDA.devir, A=[];
   for(let i=0;i<13;i++){ const m=gdAyEkle(bas,i), son=gdAyEkle(m,1)+'-01 00:00', gel=m>bu, g=!gel&&GDH[m]?ybGercek(m):null, p=ybPlan(m);
     A.push({m,gel,bu:m===bu,g,p,kb:!gel&&dv?gdKasa(m+'-01 00:00').top:null,ks:!gel&&dv?(m===bu?gdKasa().top:gdKasa(son).top):null,bir:!gel&&dv?gdHisse(son).v:null,borc:GDA.planlar.reduce((s,x)=>s+gdPlanKalan(x,gdAyEkle(m,1)),0)}); }
@@ -3167,8 +3167,8 @@ function gdCizButce(ic){ const bas=ybBas(), bu=gdBugunYm(), dv=GDA.devir, A=[];
   const sumG=f=>G.reduce((s,x)=>s+f(x),0);
   // Toplam Kasa = eldeki kasa + iyzico'dan yatacak + açık müşteri alacağı (yalnız barter çıkarılır; şüpheliler dahil)
   const AL=gdAlacak(), alacak=AL.top-AL.L.filter(x=>x.tur==='Barter').reduce((s,x)=>s+x.guncel,0), yatacak=gdIyzBek().reduce((s,x)=>s+(+x.net||0),0), kasa=dv?gdKasa().top:0, AP=gdAyPlani(bu), hazir=dv&&AL.n;
-  const {son3,bekl,tahmin}=ybTahmin();
-  let h='<div class="gd-ozet3"><div class="k"><span>Toplam Kasa</span><b style="color:var(--good)">'+(hazir?ybTl(kasa+yatacak+alacak)+' TL':'—')+'</b><em>'+(hazir?'Kasa '+ybTl(kasa)+' · Yatacak '+ybTl(yatacak)+' · Alacak '+ybTl(alacak)+' (barter hariç)':'Veri yükleniyor…')+'</em>'+(dv&&son3.length?'<em>Ay Sonu Tahmini: <strong style="color:var(--'+(tahmin<0?'bad':'good')+')">'+ybTl(tahmin)+' TL</strong> · beklenen tahsilat '+ybTl(bekl)+'</em>':'')+'</div><div class="k"><span>Toplam Gidecek Para</span><b>'+ybTl(AP.kalan+AP.kalanTah)+' TL</b><em>Bu ay sonuna kadar ödenecek'+(AP.kalanTah>0?' · '+ybTl(AP.kalanTah)+' TL\'si tahmini':'')+'</em></div><div class="k"><span>Dönemde Gelen</span><b style="color:var(--good)">'+ybTl(sumG(tGel))+' TL</b><em>'+G.length+' ay, gerçekleşen</em></div><div class="k"><span>Dönemde Giden</span><b>'+ybTl(sumG(tGid))+' TL</b><em>Borç ödemeleri dahil</em></div></div>';
+  const {bekl,tahmin}=ybTahmin();
+  let h='<div class="gd-ozet3"><div class="k"><span>Toplam Kasa</span><b style="color:var(--good)">'+(hazir?ybTl(kasa+yatacak+alacak)+' TL':'—')+'</b><em>'+(hazir?'Kasa '+ybTl(kasa)+' · Yatacak '+ybTl(yatacak)+' · Alacak '+ybTl(alacak)+' (barter hariç)':'Veri yükleniyor…')+'</em>'+(dv?'<em>Ay Sonunda Kalan: <strong style="color:var(--'+(tahmin<0?'bad':'good')+')">'+ybTl(tahmin)+' TL</strong> · iyzico\'dan yatacak '+ybTl(bekl)+' dahil</em>':'')+'</div><div class="k"><span>Toplam Gidecek Para</span><b>'+ybTl(AP.kalan+AP.kalanTah)+' TL</b><em>Bu ay sonuna kadar ödenecek'+(AP.kalanTah>0?' · '+ybTl(AP.kalanTah)+' TL\'si tahmini':'')+'</em></div><div class="k"><span>Dönemde Gelen</span><b style="color:var(--good)">'+ybTl(sumG(tGel))+' TL</b><em>'+G.length+' ay, gerçekleşen</em></div><div class="k"><span>Dönemde Giden</span><b>'+ybTl(sumG(tGid))+' TL</b><em>Borç ödemeleri dahil</em></div></div>';
   h+='<div class="kart yb-deg"><h3>Borçlar Ne Zaman Bitiyor</h3>'+(B.length||EK.length?'<ul>'+B.map(p=>'<li class="iyi"><b>'+gdAyAd(gdPlanSon(p))+'</b> · '+esc(p.ad)+' biter'+(gdPlanTutar(p,gdPlanSon(p))>0?'; ayda '+ybTl(gdPlanTutar(p,gdPlanSon(p)))+' TL ödeme kalkar':'')+(gdPlanKalan(p,bu)>0?' (kalan '+ybTl(gdPlanKalan(p,bu))+' TL)':'')+'.</li>').join('')+EK.map(p=>'<li class="uyar"><b>'+esc(p.ad)+'</b> · kart kullanılmaya devam ediyor, bitmez. Bu ay ekstre '+ybTl(gdPlanTutar(p,bu))+' TL; gelecek aylarda görünen tutarlar yalnız bugün bilinen taksitlerdir, yeni harcamalar ve yeni vergi taksitleri eklenecek.</li>').join('')+'</ul>':'<div class="bos">Borcum\'da bitiş tarihi olan borç yok.</div>')+'</div>';
   h+='<div class="gd-filt"><span class="sub">'+gdAyAd(bas)+' – '+gdAyAd(A[12].m)+' · tutarlar TL, kasadan giren ve çıkan para. Gelecek aylarda yalnız Borcum\'daki bilinen ödemeler görünür; kartla yapılacak yeni harcamalar ve yeni vergi taksitleri bu aylarda yoktur, gerçek ödeme daha yüksek olur.</span></div>';
   h+='<div class="gd-tw gd-kz yb"><table class="tbl"><thead><tr><th></th>'+th+'<th class="n">Toplam / Son</th></tr></thead><tbody>'+
@@ -3229,7 +3229,7 @@ function istOzCiz(){ const v=$('vIst'); if(!v||v.hidden||!loaded) return; if(!gd
   const kimKutu=(k,ad,deger,alt,renk)=>'<button type="button" data-iol="'+k+'" aria-expanded="'+(ioKim===k)+'" title="Firmaları Göster" class="k'+(ioKim===k?' sec':'')+'"><span>'+ad+'</span><b'+(renk?' style="color:var(--'+renk+')"':'')+'>'+deger+'</b><em>'+alt+'</em></button>';
   let h='';
   if(gdYuklu&&GDA.devir){ const x=ybTahmin();
-    h+=bas('Bu Ay Para Yetecek mi?','Kasa + beklenen tahsilat − bu ay kalan ödemeler. Tahmindir.')+'<div class="gd-ozet3">'+kutu('Kasada Olan',ybTl(x.kasa)+' TL','Banka, vadeli ve nakit','','kasa')+kutu('Beklenen Tahsilat',ybTl(x.bekl)+' TL',x.son3.length?'iyzico\'dan yatacak '+ybTl(x.yatacak)+' dahil':'Geçmiş tahsilat kaydı yok','','butce')+kutu('Bu Ay Ödenecek',ybTl(x.kalan)+' TL','Kalan ödemeler','','gider')+kutu('Ay Sonunda Kalan',ybTl(x.tahmin)+' TL',x.tahmin<0?'Para yetmiyor':'Yetiyor',x.tahmin<0?'bad':'good','butce')+'</div>'; }
+    h+=bas('Bu Ay Para Yetecek mi?','Kasa + iyzico\'dan yatacak − bu ay kalan ödemeler.')+'<div class="gd-ozet3">'+kutu('Kasada Olan',ybTl(x.kasa)+' TL','Banka, vadeli ve nakit','','kasa')+kutu('iyzico\'dan Yatacak',ybTl(x.yatacak)+' TL','Kesin; kartla ödendi, hesaba geçecek','','butce')+kutu('Bu Ay Ödenecek',ybTl(x.kalan)+' TL','Kalan ödemeler','','gider')+kutu('Ay Sonunda Kalan',ybTl(x.tahmin)+' TL',x.tahmin<0?'Para yetmiyor':'Yetiyor',x.tahmin<0?'bad':'good','butce')+'</div>'; }
   const ms=all(), br=ms.filter(m=>Number(m.borc)>0&&!m.barter), acik=br.reduce((s,m)=>s+Number(m.borc),0);
   const gec=m=>fatAcik(m)?(m.fatura.f||[]).reduce((s,[vd,k])=>s+(fatGun(vd)>30?Number(k):0),0):0, G=br.filter(m=>gec(m)>0), kes=br.filter(m=>hatD(m)==='kesilecek');
   h+=bas('Kim Ödemedi?','Barter hariç, güncel borçlar')+'<div class="gd-ozet3">'+kimKutu('br','Ödemeyen Firma',br.length,'Borcu açık')+kimKutu('acik','Açık Alacak',ybTl(acik)+' TL','Toplam')+kimKutu('gec','30 Günü Geçen',ybTl(G.reduce((s,m)=>s+gec(m),0))+' TL',ms.some(m=>m.fatura)?G.length+' firma':'Fatura dökümü yüklü değil',G.length?'bad':'')+kimKutu('kes','Hattı Kesilecek',kes.length,'firma')+'</div>';
