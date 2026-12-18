@@ -955,7 +955,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 @media (max-width:760px){.o-alt{flex-wrap:wrap}.o-sec2{flex:1 1 100%}#hazirSec{flex:1 1 100%}.o-alt>.o-btn.main{flex:1}#fmAlan{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=71" defer></script>
+<script src="moduller.js?v=72" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1134,53 +1134,53 @@ function kartMetin(metin) {
     `\n\n${KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 
-// Mail forms of the inbox. {Alan} = asked on screen; {Hitap} may stay empty ("Merhaba,"). Text marks: see kart.js.
-const SON='\n\nİyi çalışmalar dileriz.\nDijital Santral Operasyon Ekibi';
+// Mail forms of the inbox. {Alan} = asked on screen; {Hitap} ("Ayşe Hanım") gives "Sayın Ayşe Hanım," and may stay empty ("Merhaba,"). Text marks: see kart.js.
+const SON='\n\nSaygılarımızla,\nDijital Santral Operasyon Ekibi';
 const FORMLAR={
  'Teklif ve Onay':{
-  'Teklif Gönderimi':'{Hitap} merhaba,\n\nGörüşmemiz için teşekkür ederiz. Konuştuğumuz çözümü ve fiyatları **ekteki teklif dosyasında** sunuyoruz.\n\n## Teklif Özeti\nTek Seferlik Ücretler :: {Tek Seferlik Tutar} TL\nAylık Hizmet Bedeli :: {Aylık Tutar} TL\n= Genel Toplam :: {Genel Toplam} TL\n\nTeklifi uygun bulursanız ==onayınızı bu e-postaya yanıt olarak== iletmeniz yeterlidir. Onayınızın ardından gereken belgeleri ve kurulum adımlarını paylaşacağız.'+SON,
-  'Onay İsteği':'{Hitap} merhaba,\n\n**{Teklif Konusu}** için hazırladığımız teklif ektedir. İnceleyip ==onayınızı bu e-postaya yanıt olarak== iletmenizi rica ederiz.\n\nDeğiştirilmesini istediğiniz bir yer varsa yazmanız yeterlidir.'+SON,
-  'Teklif Hatırlatma':'{Hitap} merhaba,\n\n{Teklif Tarihi} tarihinde ilettiğimiz teklifle ilgili düşüncenizi öğrenmek isteriz. Sormak istediğiniz bir konu varsa yardımcı olmaktan memnuniyet duyarız.\n\nUygun bulursanız ==bu e-postaya onay yazmanız== yeterlidir.'+SON,
-  'Teklif İçin Bilgi':'{Hitap} merhaba,\n\nİlginiz için teşekkür ederiz. Size doğru teklifi hazırlayabilmemiz için şunları yazar mısınız?\n\n1. Firma adınız ve bulunduğunuz il\n2. Kaç kişi telefon kullanacak (dahili sayısı)\n3. Mevcut numaralarınız taşınacak mı, hangi operatördesiniz\n4. Masa telefonu mu, bilgisayar ve cepten kullanım mı istiyorsunuz'+SON},
+  'Teklif Gönderimi':'Sayın {Hitap},\n\nGörüşmemiz için teşekkür ederiz. Konuştuğumuz çözümü ve fiyatları **ekteki teklif dosyasında** sunuyoruz.\n\n## Teklif Özeti\nTek Seferlik Ücretler :: {Tek Seferlik Tutar} TL\nAylık Hizmet Bedeli :: {Aylık Tutar} TL\n= Genel Toplam :: {Genel Toplam} TL\n\nTeklifi uygun bulursanız ==onayınızı bu e-postaya yanıt olarak== iletmeniz yeterlidir. Onayınızın ardından gereken belgeleri ve kurulum adımlarını paylaşacağız.'+SON,
+  'Onay İsteği':'Sayın {Hitap},\n\n**{Teklif Konusu}** için hazırladığımız teklif ektedir. İnceleyip ==onayınızı bu e-postaya yanıt olarak== iletmenizi rica ederiz.\n\nDeğiştirilmesini istediğiniz bir yer varsa yazmanız yeterlidir.'+SON,
+  'Teklif Hatırlatma':'Sayın {Hitap},\n\n{Teklif Tarihi} tarihinde ilettiğimiz teklifle ilgili düşüncenizi öğrenmek isteriz. Sormak istediğiniz bir konu varsa yardımcı olmaktan memnuniyet duyarız.\n\nUygun bulursanız ==bu e-postaya onay yazmanız== yeterlidir.'+SON,
+  'Teklif İçin Bilgi':'Sayın {Hitap},\n\nİlginiz için teşekkür ederiz. Size en doğru teklifi hazırlayabilmemiz için aşağıdaki bilgileri paylaşmanızı rica ederiz:\n\n1. Firma adınız ve bulunduğunuz il\n2. Kaç kişi telefon kullanacak (dahili sayısı)\n3. Mevcut numaralarınız taşınacak mı, hangi operatördesiniz\n4. Masa telefonu mu, bilgisayar ve cepten kullanım mı istiyorsunuz'+SON},
  'Evrak ve Kurulum':{
-  'Belge ve Kargo Bilgisi İste':'{Hitap} merhaba,\n\nOnayınız için teşekkür ederiz. İşlemlere başlayabilmemiz için aşağıdaki bilgi ve belgeleri **bu e-postaya yanıt olarak** göndermenizi rica ederiz.\n\n## 1. Taşınacak Numara\n- Alan koduyla birlikte, birden fazla numara varsa hepsi\n\n## 2. Belgeler\n- **Şirket ise:** vergi levhası, imza sirküleri ve yetkilinin kimlik fotokopisi\n- **Şahıs ise:** kimlik fotokopisi ve e-Devlet\'ten alınmış ikametgâh belgesi\n\n## 3. Cihaz Teslimatı\n- Teslim alacak kişinin adı soyadı ve telefon numarası\n- Teslimat adresi\n\nBilgiler ulaştığında taşıma başvurusunu ve kurulumu başlatacağız.'+SON,
-  'Eksik Evrak':'{Hitap} merhaba,\n\nGönderdiğiniz belgeler için teşekkür ederiz. İşlemin tamamlanabilmesi için şu belge eksik görünüyor:\n\n- **{Eksik Belge}**\n\n==Bu e-postaya yanıt olarak== göndermeniz yeterlidir.'+SON,
-  'Evraklar Alındı':'{Hitap} merhaba,\n\nEvraklarınızı aldık, teşekkür ederiz. Başvurunuzu operatöre iletiyoruz. Sonraki adımda yetkili kişinin **e-Devlet üzerinden onay** vermesi gerekecek; onay ekranı açıldığında size haber vereceğiz.'+SON,
-  'Cihaz Kargoda ve Kurulum':'{Hitap} merhaba,\n\nCihazınız kargoya verildi.\n\nKargo Firması :: {Kargo Firması}\nTakip Numarası :: {Takip Numarası}\n\nCihaz elinize ulaştığında kurulum için ==0850 515 0404== numaralı WhatsApp teknik destek hattımıza firma adınızla yazmanız yeterlidir.'+SON,
-  'Panel Bilgisi':'{Hitap} merhaba,\n\nNumaranız taşındı ve santraliniz aktif olarak çalışıyor.\n\nPanel ve şifre bilgilerinizi, kuyruk değişikliklerini, cep telefonu eklemelerini ve diğer teknik sorularınızı ==0850 515 0404== numaralı WhatsApp hattımızdan iletebilirsiniz.'+SON},
+  'Belge ve Kargo Bilgisi İste':'Sayın {Hitap},\n\nOnayınız için teşekkür ederiz. İşlemlere başlayabilmemiz için aşağıdaki bilgi ve belgeleri **bu e-postaya yanıt olarak** göndermenizi rica ederiz.\n\n## 1. Taşınacak Numara\n- Alan koduyla birlikte, birden fazla numara varsa hepsi\n\n## 2. Belgeler\n- **Şirket ise:** vergi levhası, imza sirküleri ve yetkilinin kimlik fotokopisi\n- **Şahıs ise:** kimlik fotokopisi ve e-Devlet\'ten alınmış ikametgâh belgesi\n\n## 3. Cihaz Teslimatı\n- Teslim alacak kişinin adı soyadı ve telefon numarası\n- Teslimat adresi\n\nBilgiler ulaştığında taşıma başvurusunu ve kurulumu başlatacağız.'+SON,
+  'Eksik Evrak':'Sayın {Hitap},\n\nGönderdiğiniz belgeler için teşekkür ederiz. İşlemin tamamlanabilmesi için şu belge eksik görünüyor:\n\n- **{Eksik Belge}**\n\n==Bu e-postaya yanıt olarak== göndermeniz yeterlidir.'+SON,
+  'Evraklar Alındı':'Sayın {Hitap},\n\nEvraklarınızı aldık, teşekkür ederiz. Başvurunuzu operatöre iletiyoruz. Sonraki adımda yetkili kişinin **e-Devlet üzerinden onay** vermesi gerekecek; onay ekranı açıldığında size haber vereceğiz.'+SON,
+  'Cihaz Kargoda ve Kurulum':'Sayın {Hitap},\n\nCihazınız kargoya verildi.\n\nKargo Firması :: {Kargo Firması}\nTakip Numarası :: {Takip Numarası}\n\nCihaz elinize ulaştığında kurulum için ==0850 515 0404== numaralı WhatsApp teknik destek hattımıza firma adınızla yazmanız yeterlidir.'+SON,
+  'Panel Bilgisi':'Sayın {Hitap},\n\nNumaranız taşındı ve santraliniz aktif olarak çalışıyor.\n\nPanel ve şifre bilgilerinizi, kuyruk değişikliklerini, cep telefonu eklemelerini ve diğer teknik sorularınızı ==0850 515 0404== numaralı WhatsApp hattımızdan iletebilirsiniz.'+SON},
  'Anons ve Taşıma':{
-  'Anons Bilgilerini İste':'{Hitap} merhaba,\n\nAnonsunuzu hazırlayabilmemiz için şu bilgileri yazar mısınız?\n\n1. Anonsta okunacak firma adı\n2. Çalışma saatleriniz (hafta içi, Cumartesi, Pazar)\n3. Öğle arası başlangıç ve bitiş saati\n4. Hangi tuşa basılınca hangi bölüm ve hangi dahililer çalacak\n5. Kimse açmazsa arama nereye yönlendirilsin\n\nBilgiler gelince anonsunuzu seslendirip santralinize yükleyeceğiz.'+SON,
-  'Anons Değişikliği: Tam Metni İste':'{Hitap} merhaba,\n\nAnonsunuzu yeniden seslendireceğimiz için okunmasını istediğiniz **metnin tamamını** yazmanızı rica ederiz.\n\nŞunları da belirtirseniz tek seferde tamamlarız:\n\n1. Hangi anons değişecek (mesai içi karşılama, mesai dışı, öğle arası)?\n2. Anonsta çalışma saatleri okunacaksa hafta içi ve Cumartesi saatleriniz\n3. Mesai dışında arayanlar anons mu duysun, yoksa bir cep telefonuna mı yönlensin?'+SON,
-  'Anonslarınız Hazır':'{Hitap} merhaba,\n\nAnonslarınız hazırlandı, ses dosyaları **ektedir**. Dinleyip uygun olup olmadığını bu e-postaya yanıt olarak yazmanızı rica ederiz.'+SON,
-  'Anons Yüklendi':'{Hitap} merhaba,\n\nYeni anonsunuz santralinize yüklendi. Hattınızı arayıp her tuşu denemenizi rica ederiz. Düzeltilmesini istediğiniz bir yer olursa bu e-postaya yanıt yazmanız yeterlidir.'+SON,
-  'e-Devlet Onayı Bekleniyor':'{Hitap} merhaba,\n\n**{Numara}** numaralı hattınızın taşıma başvurusu için ==e-Devlet onayınız== bekleniyor. Yetkili kişinin e-Devlet\'e girip taşıma talebini onaylaması gerekiyor. Onay verilmeden taşıma tamamlanamıyor.\n\nDestek isterseniz bu e-postaya yazabilirsiniz.'+SON,
-  'e-Devlet Onayı Alındı':'{Hitap} merhaba,\n\ne-Devlet onayınız için teşekkür ederiz. Taşıma tarihi netleştiğinde size ayrıca bilgi vereceğiz.'+SON,
-  'Taşıma Tarihi ve Test Bilgisi':'{Hitap} merhaba,\n\nNumaranızın taşınacağı **tarih ve saat belli oldu:**\n\nNumara :: {Numara}\n= Taşıma Tarihi ve Saati :: {Taşıma Tarihi}, {Saat}\n\nGeçiş sırasında hattınızda kısa süreli kesinti olabilir.\n\n## Saat {Saat} Sonrasında Test Edebilirsiniz\n1. Cep telefonunuzdan numaranızı arayın; karşılama anonsunu duymalısınız.\n2. Tuşlara tek tek basıp doğru kişiye bağlandığını kontrol edin.\n3. Masa telefonunuzdan dışarıyı arayıp sesi deneyin.\n\nDenemede bir sorun görürseniz bu e-postaya yanıt yazabilir ya da ==0850 515 0404== numaralı WhatsApp destek hattımıza ulaşabilirsiniz.\n\nHayırlı olsun.'+SON,
-  'Yeni Numara İçin Adres Belgesi':'{Hitap} merhaba,\n\n{Şehir} için yeni hat talebinizi aldık, teşekkür ederiz.\n\n**{Alan Kodu} alan kodlu** coğrafi bir numara tanımlayabilmemiz için firmanızın **{Şehir} ilinde kayıtlı bir adresinin** bulunması gerekmektedir. Şubenizin açılışını gösteren ==Ticaret Sicil Gazetesi\'ni== bu e-postaya yanıt olarak göndermenizi rica ederiz.\n\n## Süreç\n1. Ticaret Sicil Gazetesi\'nin bize iletilmesi\n2. Numara tanımlama işleminin başlatılması\n3. Uygun numara seçeneklerinin sunulması ve seçiminiz\n4. Yeni hattın mevcut santralinize bağlanması'+SON},
+  'Anons Bilgilerini İste':'Sayın {Hitap},\n\nAnonsunuzu hazırlayabilmemiz için aşağıdaki bilgileri paylaşmanızı rica ederiz:\n\n1. Anonsta okunacak firma adı\n2. Çalışma saatleriniz (hafta içi, Cumartesi, Pazar)\n3. Öğle arası başlangıç ve bitiş saati\n4. Hangi tuşa basılınca hangi bölüm ve hangi dahililer çalacak\n5. Kimse açmazsa arama nereye yönlendirilsin\n\nBilgiler gelince anonsunuzu seslendirip santralinize yükleyeceğiz.'+SON,
+  'Anons Değişikliği: Tam Metni İste':'Sayın {Hitap},\n\nAnonsunuzu yeniden seslendireceğimiz için okunmasını istediğiniz **metnin tamamını** yazmanızı rica ederiz.\n\nŞunları da belirtirseniz tek seferde tamamlarız:\n\n1. Hangi anons değişecek (mesai içi karşılama, mesai dışı, öğle arası)?\n2. Anonsta çalışma saatleri okunacaksa hafta içi ve Cumartesi saatleriniz\n3. Mesai dışında arayanlar anons mu duysun, yoksa bir cep telefonuna mı yönlensin?'+SON,
+  'Anonslarınız Hazır':'Sayın {Hitap},\n\nAnonslarınız hazırlandı, ses dosyaları **ektedir**. Dinleyip uygun olup olmadığını bu e-postaya yanıt olarak yazmanızı rica ederiz.'+SON,
+  'Anons Yüklendi':'Sayın {Hitap},\n\nYeni anonsunuz santralinize yüklendi. Hattınızı arayıp her tuşu denemenizi rica ederiz. Düzeltilmesini istediğiniz bir yer olursa bu e-postaya yanıt yazmanız yeterlidir.'+SON,
+  'e-Devlet Onayı Bekleniyor':'Sayın {Hitap},\n\n**{Numara}** numaralı hattınızın taşıma başvurusu için ==e-Devlet onayınız== bekleniyor. Yetkili kişinin e-Devlet\'e girip taşıma talebini onaylaması gerekiyor. Onay verilmeden taşıma tamamlanamıyor.\n\nDestek isterseniz bu e-postaya yazabilirsiniz.'+SON,
+  'e-Devlet Onayı Alındı':'Sayın {Hitap},\n\ne-Devlet onayınız için teşekkür ederiz. Taşıma tarihi netleştiğinde size ayrıca bilgi vereceğiz.'+SON,
+  'Taşıma Tarihi ve Test Bilgisi':'Sayın {Hitap},\n\nNumaranızın taşınacağı **tarih ve saat belli oldu:**\n\nNumara :: {Numara}\n= Taşıma Tarihi ve Saati :: {Taşıma Tarihi}, {Saat}\n\nGeçiş sırasında hattınızda kısa süreli kesinti olabilir.\n\n## Saat {Saat} Sonrasında Test Edebilirsiniz\n1. Cep telefonunuzdan numaranızı arayın; karşılama anonsunu duymalısınız.\n2. Tuşlara tek tek basıp doğru kişiye bağlandığını kontrol edin.\n3. Masa telefonunuzdan dışarıyı arayıp sesi deneyin.\n\nDenemede bir sorun görürseniz bu e-postaya yanıt yazabilir ya da ==0850 515 0404== numaralı WhatsApp destek hattımıza ulaşabilirsiniz.\n\nHayırlı olsun.'+SON,
+  'Yeni Numara İçin Adres Belgesi':'Sayın {Hitap},\n\n{Şehir} için yeni hat talebinizi aldık, teşekkür ederiz.\n\n**{Alan Kodu} alan kodlu** coğrafi bir numara tanımlayabilmemiz için firmanızın **{Şehir} ilinde kayıtlı bir adresinin** bulunması gerekmektedir. Şubenizin açılışını gösteren ==Ticaret Sicil Gazetesi\'ni== bu e-postaya yanıt olarak göndermenizi rica ederiz.\n\n## Süreç\n1. Ticaret Sicil Gazetesi\'nin bize iletilmesi\n2. Numara tanımlama işleminin başlatılması\n3. Uygun numara seçeneklerinin sunulması ve seçiminiz\n4. Yeni hattın mevcut santralinize bağlanması'+SON},
  'Fatura ve Tahsilat':{
-  'Fatura Bilgisi Güncellendi':'{Hitap} merhaba,\n\nFatura bilgileriniz aşağıdaki şekilde güncellendi:\n\nUnvan :: {Unvan}\nVergi Dairesi :: {Vergi Dairesi}\nVergi Numarası :: {Vergi Numarası}\n\nBir hata görürseniz bu e-postaya yazmanız yeterlidir.'+SON,
-  'Ödeme Hatırlatma':'{Hitap} merhaba,\n\nHesabınızda ödenmemiş bir bakiye görünüyor:\n\n= Toplam Bakiye :: {Bakiye} TL\n\nÖdemenizi yaptıysanız bu mesajı dikkate almayınız. Sorularınız için bu e-postaya yazabilirsiniz.'+SON,
-  'Yıllık Peşin Teklifi':'{Hitap} merhaba,\n\nHizmetinizi yıllık peşin ödemeye geçirmeniz durumunda **12 ay hizmeti 11 ay bedeliyle** sunuyoruz.\n\nAylık Bedel :: {Aylık Bedel} TL\nÜcretsiz Ay :: **1 ay**\n= Yıllık Peşin Toplam :: {Yıllık Toplam} TL\n\nUygun bulursanız ==bu e-postaya onay yazmanız== yeterlidir.'+SON,
-  'Muhasebeye İletildi':'{Hitap} merhaba,\n\nTalebinizi muhasebe birimimize ilettik. En kısa sürede size dönüş yapılacak.'+SON,
-  'Ödeme Alındı':'{Hitap} merhaba,\n\nÖdemeniz hesabımıza ulaştı, teşekkür ederiz.'+SON},
+  'Fatura Bilgisi Güncellendi':'Sayın {Hitap},\n\nFatura bilgileriniz aşağıdaki şekilde güncellendi:\n\nUnvan :: {Unvan}\nVergi Dairesi :: {Vergi Dairesi}\nVergi Numarası :: {Vergi Numarası}\n\nBir hata görürseniz bu e-postaya yazmanız yeterlidir.'+SON,
+  'Ödeme Hatırlatma':'Sayın {Hitap},\n\nHesabınızda ödenmemiş bir bakiye görünüyor:\n\n= Toplam Bakiye :: {Bakiye} TL\n\nÖdemenizi yaptıysanız bu mesajı dikkate almayınız. Sorularınız için bu e-postaya yazabilirsiniz.'+SON,
+  'Yıllık Peşin Teklifi':'Sayın {Hitap},\n\nHizmetinizi yıllık peşin ödemeye geçirmeniz durumunda **12 ay hizmeti 11 ay bedeliyle** sunuyoruz.\n\nAylık Bedel :: {Aylık Bedel} TL\nÜcretsiz Ay :: **1 ay**\n= Yıllık Peşin Toplam :: {Yıllık Toplam} TL\n\nUygun bulursanız ==bu e-postaya onay yazmanız== yeterlidir.'+SON,
+  'Muhasebeye İletildi':'Sayın {Hitap},\n\nTalebiniz muhasebe birimimize iletilmiştir; en kısa sürede size dönüş yapılacağını bilginize sunarız.'+SON,
+  'Ödeme Alındı':'Sayın {Hitap},\n\nÖdemeniz hesabımıza ulaşmıştır. İş birliğiniz için içtenlikle teşekkür ederiz.'+SON},
  'Arıza':{
-  'Arızayı Aldık':'{Hitap} merhaba,\n\nBildiriminizi aldık, teknik ekibimiz inceliyor. Daha hızlı çözebilmemiz için şunları yazar mısınız?\n\n1. Sorun tüm telefonlarda mı, yalnız bazı dahililerde mi?\n2. Ne zamandan beri yaşanıyor?\n3. Arayan mı duymuyor, siz mi duymuyorsunuz, yoksa hat hiç mi çalmıyor?'+SON,
-  'Arıza Giderildi':'{Hitap} merhaba,\n\nBildirdiğiniz sorun giderildi. Kontrollerinizi sağlayıp bize bilgi verirseniz kaydı kapatacağız. Sorun sürüyorsa bu e-postaya yanıt yazmanız yeterlidir.'+SON},
+  'Arızayı Aldık':'Sayın {Hitap},\n\nBildiriminizi aldık, teknik ekibimiz inceliyor. Sorunu daha hızlı çözebilmemiz için aşağıdaki bilgileri paylaşmanızı rica ederiz:\n\n1. Sorun tüm telefonlarda mı, yalnız bazı dahililerde mi?\n2. Ne zamandan beri yaşanıyor?\n3. Arayan mı duymuyor, siz mi duymuyorsunuz, yoksa hat hiç mi çalmıyor?'+SON,
+  'Arıza Giderildi':'Sayın {Hitap},\n\nBildirdiğiniz sorun giderildi. Kontrollerinizi sağlayıp bize bilgi verirseniz kaydı kapatacağız. Sorun sürüyorsa bu e-postaya yanıt yazmanız yeterlidir.'+SON},
  'Genel':{
-  'Aldık, Dönüş Yapacağız':'{Hitap} merhaba,\n\nMesajınızı aldık. İnceleyip en kısa sürede size dönüş yapacağız.'+SON,
-  'Teşekkür':'{Hitap} merhaba,\n\nBilgi için teşekkür ederiz.'+SON}};
+  'Aldık, Dönüş Yapacağız':'Sayın {Hitap},\n\nMesajınız tarafımıza ulaşmıştır, teşekkür ederiz. İnceleyip en kısa sürede size dönüş yapacağımızı bilginize sunarız.'+SON,
+  'Teşekkür':'Sayın {Hitap},\n\nPaylaştığınız bilgi için içtenlikle teşekkür ederiz.'+SON}};
 const FORM_GRUP={Anons:'Anons ve Taşıma','Numara Taşıma':'Anons ve Taşıma',Fatura:'Fatura ve Tahsilat',Teklif:'Teklif ve Onay','Arıza':'Arıza'};
 const formMetni=ad=>{ for(const g of Object.values(FORMLAR)) if(g[ad]) return g[ad]; return ''; };
 // the group of this conversation's request type comes first
 const formSecenek=t=>{ const ilk=FORM_GRUP[t], adl=Object.keys(FORMLAR).sort((a,b)=>(b===ilk)-(a===ilk)); return adl.map(g=>`<optgroup label="${g}">${Object.keys(FORMLAR[g]).map(x=>`<option>${x}</option>`).join('')}</optgroup>`).join(''); };
 const ALAN=/\{([^{}\n]{2,40})\}/g;
 const alanlar=t=>[...new Set([...t.matchAll(ALAN)].map(m=>m[1]))];
-const hitapsiz=t=>t.replace(/\{Hitap\} merhaba/g,'Merhaba');
+const hitapsiz=t=>t.replace(/Sayın \{Hitap\},/g,'Merhaba,');   // no name given: a plain greeting
 let fmTpl='', yEk={id:'',d:[]};
 const fmDeger=()=>Object.fromEntries([...document.querySelectorAll('#fmAlan input')].map(i=>[i.dataset.alan,i.value.trim()]));
 function fmOnizle(){ const d=$('fmOn'); (d.shadowRoot||d.attachShadow({mode:'open'})).innerHTML=kartHtml(hitapsiz($('fmMetin').value)||' ','imza/operasyon.png'); } // shadow root: the panel's own styles (night mode etc.) must not touch the mail
 function fmDoldur(){ const v=fmDeger(); $('fmMetin').value=fmTpl.replace(ALAN,(h,a)=>v[a]||h); fmOnizle(); }
-function fmAlanCiz(){ const oto={}; $('fmAlan').innerHTML=alanlar(fmTpl).map(a=>`<label>${$e(a)}${a==='Hitap'?' (örn. Ayşe Hanım)':''}<input class="o-in" data-alan="${$e(a)}" value="${$e(oto[a]||'')}"></label>`).join(''); }
+function fmAlanCiz(){ const oto={}; $('fmAlan').innerHTML=alanlar(fmTpl).map(a=>`<label>${$e(a)}${a==='Hitap'?' (örn. Ayşe Hanım ya da Ahmet Bey)':''}<input class="o-in" data-alan="${$e(a)}" value="${$e(oto[a]||'')}"></label>`).join(''); }
 function fmAc(ad){ $('fmSec').innerHTML='<option value="">Form Seç…</option>'+formSecenek(turu(S[sec])); $('fmSec').value=ad||''; fmTpl=ad?formMetni(ad):$('yanit').value; fmAlanCiz(); fmDoldur(); $('fmDlg').showModal(); }
 function ekCiz(){ const l=$('ekL'); if(l) l.innerHTML=yEk.id===S[sec].id?yEk.d.map((x,i)=>`<button class="o-btn kucuk" data-eksil="${i}" title="Kaldır">📎 ${$e(x.ad)} ✕</button>`).join(''):''; }
 const EK_TUR=/\.(pdf|png|jpe?g|wav|mp3|docx|xlsx)$/i;
@@ -1397,29 +1397,29 @@ function ciz0(){
 // ---------- Anons Formu (şablonlar: moduller/omnichannel/anons/) ----------
 const EK={1:"1'i",2:"2'yi",3:"3'ü",4:"4'ü"};
 const TATIL=[['yilbasi','Yılbaşı','Yeni yılınızı kutlar; sağlık, mutluluk ve huzur dileriz.','Yılbaşı tatili'],
- ['23_nisan','23 Nisan','23 Nisan Ulusal Egemenlik ve Çocuk Bayramımız kutlu olsun.','Resmî tatil'],
- ['1_mayis','1 Mayıs','1 Mayıs Emek ve Dayanışma Gününüz kutlu olsun.','Resmî tatil'],
- ['19_mayis','19 Mayıs',"19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramımız kutlu olsun.",'Resmî tatil'],
- ['15_temmuz','15 Temmuz',"15 Temmuz Demokrasi ve Millî Birlik Günü'nde şehitlerimizi rahmetle, gazilerimizi minnetle anıyoruz.",'Resmî tatil'],
- ['30_agustos','30 Ağustos','30 Ağustos Zafer Bayramımız kutlu olsun.','Resmî tatil'],
- ['29_ekim','29 Ekim','29 Ekim Cumhuriyet Bayramımız kutlu olsun.','Resmî tatil'],
- ['ramazan_bayrami','Ramazan Bayramı','Ramazan Bayramınızı kutlar, sevdiklerinizle birlikte sağlıklı ve huzurlu bir bayram dileriz.','Bayram tatili'],
- ['kurban_bayrami','Kurban Bayramı','Kurban Bayramınızı kutlar, sevdiklerinizle birlikte sağlıklı ve huzurlu bir bayram dileriz.','Bayram tatili']];
+ ['23-nisan','23 Nisan','23 Nisan Ulusal Egemenlik ve Çocuk Bayramımız kutlu olsun.','Resmî tatil'],
+ ['1-mayis','1 Mayıs','1 Mayıs Emek ve Dayanışma Gününüz kutlu olsun.','Resmî tatil'],
+ ['19-mayis','19 Mayıs',"19 Mayıs Atatürk'ü Anma, Gençlik ve Spor Bayramımız kutlu olsun.",'Resmî tatil'],
+ ['15-temmuz','15 Temmuz',"15 Temmuz Demokrasi ve Millî Birlik Günü'nde şehitlerimizi rahmetle, gazilerimizi minnetle anıyoruz.",'Resmî tatil'],
+ ['30-agustos','30 Ağustos','30 Ağustos Zafer Bayramımız kutlu olsun.','Resmî tatil'],
+ ['29-ekim','29 Ekim','29 Ekim Cumhuriyet Bayramımız kutlu olsun.','Resmî tatil'],
+ ['ramazan-bayrami','Ramazan Bayramı','Ramazan Bayramınızı kutlar, sevdiklerinizle birlikte sağlıklı ve huzurlu bir bayram dileriz.','Bayram tatili'],
+ ['kurban-bayrami','Kurban Bayramı','Kurban Bayramınızı kutlar, sevdiklerinizle birlikte sağlıklı ve huzurlu bir bayram dileriz.','Bayram tatili']];
 function anSablon(v){ // v: form values -> [{k,ad,dosya,metin}]
   const E=v.sek==='eksper', H=v.oku+' hoş geldiniz.';
   const il=v.il||`Talep ve belgelerinizi ${v.wa} numaralı WhatsApp hattımıza veya ${v.mail} e-posta adresimize gönderebilirsiniz.`;
   const son='Anlayışınız için teşekkür eder, iyi günler dileriz.';
   const kap=E?`İlk iş günü sabah saat ${v.bas}dan itibaren bize telefonla ulaşabilirsiniz. ${il} Bildirimleriniz ilk iş gününde değerlendirilerek en kısa sürede size dönüş yapılacaktır. ${son}`:`Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`;
   const L=[['karsilama','Karşılama',E?`${H} ${v.kay||'Görüşmelerimiz hizmet kalitesinin artırılması amacıyla kayıt altına alınmaktadır.'} ${il} ${v.tus}Operatöre bağlanmak için lütfen bekleyiniz.`:`${H} Kalite standartlarımız gereği görüşmelerimiz kayıt altına alınmaktadır. Dahili numarayı biliyorsanız lütfen tuşlayınız. ${v.tus}Operatöre bağlanmak için lütfen bekleyiniz.`]];
-  if(E) L.push(['ogle_arasi','Öğle Arası',`${H} Şu anda öğle arasındayız. Öğle aramız saat ${v.ogle} arasındadır. ${il} Bildirimleriniz öğle arası sonrasında değerlendirilerek en kısa sürede size dönüş yapılacaktır. ${son}`]);
-  L.push(['mesai_disi','Mesai Dışı',E?`${H} Şu anda mesai saatlerimizin dışındayız. Hafta içi sabah saat ${v.bas}dan itibaren bize telefonla ulaşabilirsiniz. ${il} Bildirimleriniz bir sonraki mesai başlangıcında değerlendirmeye alınarak en kısa sürede size dönüş yapılacaktır. ${son}`:`${H} Şu anda mesai saatlerimizin dışındayız. Mesai saatlerimiz hafta içi ${v.hi} arasındadır. Hafta sonları hizmet verilememektedir. Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`]);
-  L.push(['hafta_sonu','Hafta Sonu',E?`${H} Hafta sonu tatili nedeniyle şu anda mesai saatlerimizin dışındayız. ${il} Bildirimleriniz ilk iş gününde değerlendirilerek en kısa sürede size dönüş yapılacaktır. ${son}`:`${H} Hafta sonu tatili nedeniyle şu anda mesai saatlerimizin dışındayız. ${kap}`]);
-  L.push(['yogunluk_veya_cevapsiz','Yoğunluk / Cevapsız',`Yoğunluk sebebiyle şu anda çağrınıza yanıt veremiyoruz. Aradığınız dahililerimiz meşguldür. ${E?(v.il||`Talep ve belgelerinizi ${v.wa} numaralı WhatsApp hattımıza veya ${v.mail} e-posta adresimize de gönderebilirsiniz.`)+' ':''}En kısa sürede size dönüş yapılacaktır. Anlayışınız için teşekkür ederiz.`]);
-  for(const [k,a,c,n] of TATIL) L.push(['tatil_'+k,a,`${H} ${c} ${n} nedeniyle şu anda mesai saatlerimizin dışındayız. ${kap}`]);
-  return L.map(([k,a,m])=>({k,ad:a,dosya:`${v.dosya}_${k}.wav`,metin:m.replace(/\s+/g,' ').trim()}));
+  if(E) L.push(['ogle-arasi','Öğle Arası',`${H} Şu anda öğle arasındayız. Öğle aramız saat ${v.ogle} arasındadır. ${il} Bildirimleriniz öğle arası sonrasında değerlendirilerek en kısa sürede size dönüş yapılacaktır. ${son}`]);
+  L.push(['mesai-disi','Mesai Dışı',E?`${H} Şu anda mesai saatlerimizin dışındayız. Hafta içi sabah saat ${v.bas}dan itibaren bize telefonla ulaşabilirsiniz. ${il} Bildirimleriniz bir sonraki mesai başlangıcında değerlendirmeye alınarak en kısa sürede size dönüş yapılacaktır. ${son}`:`${H} Şu anda mesai saatlerimizin dışındayız. Mesai saatlerimiz hafta içi ${v.hi} arasındadır. Hafta sonları hizmet verilememektedir. Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`]);
+  L.push(['hafta-sonu','Hafta Sonu',E?`${H} Hafta sonu tatili nedeniyle şu anda mesai saatlerimizin dışındayız. ${il} Bildirimleriniz ilk iş gününde değerlendirilerek en kısa sürede size dönüş yapılacaktır. ${son}`:`${H} Hafta sonu tatili nedeniyle şu anda mesai saatlerimizin dışındayız. ${kap}`]);
+  L.push(['yogunluk-veya-cevapsiz','Yoğunluk / Cevapsız',`Yoğunluk sebebiyle şu anda çağrınıza yanıt veremiyoruz. Aradığınız dahililerimiz meşguldür. ${E?(v.il||`Talep ve belgelerinizi ${v.wa} numaralı WhatsApp hattımıza veya ${v.mail} e-posta adresimize de gönderebilirsiniz.`)+' ':''}En kısa sürede size dönüş yapılacaktır. Anlayışınız için teşekkür ederiz.`]);
+  for(const [k,a,c,n] of TATIL) L.push(['tatil-'+k,a,`${H} ${c} ${n} nedeniyle şu anda mesai saatlerimizin dışındayız. ${kap}`]);
+  return L.map(([k,a,m])=>({k,ad:a,dosya:`${tire(v.dosya)}-${k}.wav`,metin:m.replace(/\s+/g,' ').trim()}));
 }
 const trKucuk=s=>s.toLocaleLowerCase('tr'), trBuyuk1=s=>s.charAt(0).toLocaleUpperCase('tr')+s.slice(1);
-const slug=s=>trKucuk(s).replace(/[çğıöşü]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'}[c])).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+const slug=s=>trKucuk(s).replace(/[çğıöşü]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'}[c])).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''), tire=s=>String(s||'').replace(/_/g,'-');   // tire: names saved before 18 Dec 2026 carried underscores
 function yonelme(ad){ const w=ad.trim(); if(!w) return ''; const sesli=(w.match(/[aeıioöuü]/gi)||['e']).pop().toLocaleLowerCase('tr');
   const a='aıou'.includes(sesli)?'a':'e', son=w.slice(-1).toLocaleLowerCase('tr');
   if(/[aeıioöuü]/.test(son)) return w+"'"+(/(si|sı|su|sü|ri|rı|ti|tı|zi|ği|ğı|ğu|ğü|ni|nı)$/i.test(w)?'n':'y')+a;
@@ -1460,19 +1460,19 @@ async function anOkut(btn){ const v=anDeger(), L=anSablon(v), M=[...document.que
 function anGorev(){ const v=anDeger(), M=[...document.querySelectorAll('.an-m')];
   if(!v.firma) return bildir('Önce firma adını yazın.'); if(!M.length) return bildir('En az bir anons seçin.');
   if(v.sek==='eksper'&&(!v.wa||!v.mail)) return bildir('WhatsApp numarası ve e-posta adresi boş olamaz.');
-  if(v.sec.includes('yogunluk_veya_cevapsiz')&&!v.dah) return bildir('Dahili (cihaz) sayısını yazın; yoğunluk anonsu buna göre ayarlanır.');
+  if(v.sec.includes('yogunluk-veya-cevapsiz')&&!v.dah) return bildir('Dahili (cihaz) sayısını yazın; yoğunluk anonsu buna göre ayarlanır.');
   const ad2=v.sek==='eksper'?v.firma+' Sigorta Ekspertiz':v.firma, L=anSablon(v);
   const an=M.map((m,i)=>{ const x=L.find(y=>y.k===m.dataset.k); return `${i+1}. ${x.ad} – ${x.dosya}\n"${m.value.trim()}"`; }).join('\n\n');
   const ku=v.tusl.map(([n,b,d])=>`➔ ${{1:"1'e",2:"2'ye",3:"3'e",4:"4'e"}[n]} Basıldığında (${b.trim()}):\nÇağrının düşeceği dahililer: ${d.trim()||'[BOŞ]'}`).join('\n\n');
   gEk=anSesD&&anSesD.imza===anImza()?anSesD:null;
   $('gKonu').value=(`${ad2} – Anons ve Kuyruk Kurulumu`).slice(0,190);
-  $('gMetin').value=`Merhaba Yusuf,\n\n${ad2} için anonslar ve kuyruk ayarları aşağıdadır. ${gEk?'Ses dosyaları ektedir.':'Ses dosyaları dosya adlarıyla ayrıca iletilecektir.'}\n\n📢 ANONSLAR\n\n${an}\n\n☎️ KUYRUK / DAHİLİ YÖNLENDİRME\n${ku?ku+'\n\n':''}➔ Herhangi bir şey tuşlanmadığında (Operatör):\nÇağrının düşeceği dahililer: ${v.op.trim()||'[BOŞ]'}${v.sec.includes('yogunluk_veya_cevapsiz')?`\n\n📈 YOĞUNLUK KURALI\nFirmada ${v.dah} dahili (cihaz) var. Aynı anda ${v.dah} çağrı doluyken gelen ${v.dah+1}. çağrıya yoğunluk anonsu okunsun.`:''}${v.saat?'\n\n🕘 ÇALIŞMA SAATLERİ\n'+v.saat:''}\n\nKurulumdan sonra test araması yapıp bana yazman yeterli.\n\nEline sağlık.`;
+  $('gMetin').value=`Merhaba Yusuf,\n\n${ad2} için anonslar ve kuyruk ayarları aşağıdadır. ${gEk?'Ses dosyaları ektedir.':'Ses dosyaları dosya adlarıyla ayrıca iletilecektir.'}\n\n📢 ANONSLAR\n\n${an}\n\n☎️ KUYRUK / DAHİLİ YÖNLENDİRME\n${ku?ku+'\n\n':''}➔ Herhangi bir şey tuşlanmadığında (Operatör):\nÇağrının düşeceği dahililer: ${v.op.trim()||'[BOŞ]'}${v.sec.includes('yogunluk-veya-cevapsiz')?`\n\n📈 YOĞUNLUK KURALI\nFirmada ${v.dah} dahili (cihaz) var. Aynı anda ${v.dah} çağrı doluyken gelen ${v.dah+1}. çağrıya yoğunluk anonsu okunsun.`:''}${v.saat?'\n\n🕘 ÇALIŞMA SAATLERİ\n'+v.saat:''}\n\nKurulumdan sonra test araması yapıp bana yazman yeterli.\n\nEline sağlık.`;
   $('anDlg').close(); $('gDlg').showModal(); }
 function anDoldur(k){ const fa=ad(S[sec])||'';
   $('anSek').value=k.sek||(/eksper/i.test(fa+' '+((FIRMA[fa]||{}).d||''))?'eksper':'diger');
-  $('anFirma').value=k.firma||($('anSek').value==='eksper'?fa.split(/\s+/)[0]:fa); $('anOku').value=k.oku||''; $('anDosya').value=k.dosya||'';
+  $('anFirma').value=k.firma||($('anSek').value==='eksper'?fa.split(/\s+/)[0]:fa); $('anOku').value=k.oku||''; $('anDosya').value=tire(k.dosya);
   for(const [i,f,d] of [['anWa','wa',''],['anMail','mail',''],['anBas9','bas','dokuz'],['anOgle','ogle','on iki otuz ile on üç otuz'],['anHi','hi','09:00 - 17:00'],['anIl','il',''],['anKay','kay',''],['anSaat','saat',''],['anDah','dah','']]) $(i).value=k[f]||d;
-  anTusCiz(Object.assign({op:k.op},k.tus||{})); anOtomatik(!k.oku,!k.dosya); anSecCiz(k.sec); anMetin(); }
+  anTusCiz(Object.assign({op:k.op},k.tus||{})); anOtomatik(!k.oku,!k.dosya); anSecCiz(k.sec&&k.sec.map(tire)); anMetin(); }
 function anAc(){ const s=S[sec]; let k={}; try{ k=JSON.parse(localStorage.getItem(anAnahtar())||'{}'); }catch(e){}
   const fa=ad(s)||''; $('anBas').textContent='Anons Formu: '+fa; anPf=null; anSesD=null; $('anSes').innerHTML='';
   $('anDurum').textContent=CANLI?'Portföy firma kaydı aranıyor…':'Formu doldurun; metinler şablondan kendiliğinden oluşur.';
@@ -1486,7 +1486,7 @@ async function anPortfoy(fa){ const f=FIRMA[fa]||{};
   else $('anDurum').textContent='Portföy firma kaydı bulundu; doldurdukça oraya kaydedilir.'; }
 function anOtomatik(oku,dosya){ const s=$('anSek').value, f=$('anFirma').value.trim();
   if(oku) $('anOku').value=f?(s==='eksper'?f+' Sigorta Ekspertiz Hizmetlerine':yonelme(f)):'';
-  if(dosya) $('anDosya').value=f?(s==='eksper'?slug(f.split(/\s+/)[0])+'_ekspertiz':slug(f.split(/\s+/).filter(w=>!['anonim','limited','şirketi','ltd.','ltd','şti.','şti','a.ş.','ticaret','sanayi','ve'].includes(trKucuk(w))).join(' '))):''; }
+  if(dosya) $('anDosya').value=f?(s==='eksper'?slug(f.split(/\s+/)[0])+'-ekspertiz':slug(f.split(/\s+/).filter(w=>!['anonim','limited','şirketi','ltd.','ltd','şti.','şti','a.ş.','ticaret','sanayi','ve'].includes(trKucuk(w))).join(' '))):''; }
 document.addEventListener('input',ev=>{ if(ev.target.id==='yanit'&&ev.target.value==='/'&&$('hazirSec')){ ev.target.value=''; const h=$('hazirSec'); h.focus(); try{ h.showPicker(); }catch(e){} return; }
   if(ev.target.id==='ara'){ ara=ev.target.value; ciz(); const a=$('ara'); a.focus(); a.setSelectionRange(ara.length,ara.length); return; }
   if(ev.target.closest('#anDlg')){ const id=ev.target.id; if(id==='anFirma'||id==='anSek') anOtomatik(true,true); if(ev.target.classList.contains('an-m')) return anSakla(); if(id==='anSek') anSecCiz(); anMetin(); } });
