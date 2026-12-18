@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=68"></script>
+<script src="moduller.js?v=69"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1523,7 +1523,7 @@ function parseTSV(t){ const rows=[]; let row=[],cur='',q=false; t=String(t||'').
 function borcKolon(rows){ if(!rows.length) return {tl:-1,ad:0,bas:0};
   const h=rows[0].map(x=>String(x).trim().toLocaleLowerCase('tr-TR'));
   const tl=h.findIndex(x=>/^tl\s*bakiye/.test(x)||x==='bakiye');
-  if(tl>=0){ const ad=h.findIndex(x=>/isim|unvan|ünvan/.test(x)); return {tl,ad:ad<0?0:ad,bas:1}; }
+  if(tl>=0){ const ad=h.findIndex(x=>/isim|unvan|ünvan/.test(x)); return {tl,ad:ad<0?0:ad,bas:1,vkn:h.findIndex(x=>/vergi\s*(no|numaras)|vkn|tckn/.test(x))}; }
   const dolu=rows.filter(r=>(r[0]||'').trim()); const sayi=/^-?(\d{1,3}(\.\d{3})*(,\d+)?|\d+([.,]\d+)?)$/;
   for(let c=1;c<=5;c++){ const ok=dolu.filter(r=>sayi.test(String(r[c]??'').trim())).length; if(dolu.length&&ok/dolu.length>=0.9) return {tl:c,ad:0,bas:0}; }
   return {tl:-1,ad:0,bas:0}; }
@@ -1728,15 +1728,15 @@ $('btnBorc').onclick=()=>{ $('fdSonuc').hidden=true; $('fdApply').disabled=true;
 $('bCancel').onclick=()=>$('dBorc').close();
 $('bText').addEventListener('input',()=>{ $('bApply').disabled=true; $('bApply').textContent='Borçları Yaz'; borcPlan=null; });
 $('bCheck').onclick=()=>{
-  const map=new Map(); let satir=0;
+  const map=new Map(), mapV=new Map(), rk=s=>String(s||'').replace(/\D/g,'').replace(/^0+/,''); let satir=0, vEs=0;
   const rows=parseTSV($('bText').value); const kol=borcKolon(rows);
   if(kol.tl<0){ const s0=$('bSonuc'); s0.hidden=false; s0.textContent='TL bakiye sütunu bulunamadı. Başlık satırıyla birlikte, Excel\'den tüm sütunları kopyalayın.'; $('bApply').disabled=true; return; }
-  rows.slice(kol.bas).forEach(c=>{ const ad=(c[kol.ad]||'').trim(); if(!ad) return; const n=parseTutar(c[kol.tl]); if(n===null) return; satir++; const k=nz(ad); if(!map.has(k)) map.set(k,n); });
+  rows.slice(kol.bas).forEach(c=>{ const ad=(c[kol.ad]||'').trim(); if(!ad) return; const n=parseTutar(c[kol.tl]); if(n===null) return; satir++; const k=nz(ad); if(!map.has(k)) map.set(k,n); const v=kol.vkn>=0?rk(c[kol.vkn]):''; if(v.length>=9&&!mapV.has(v)) mapV.set(v,n); });
   const ms=all(); const plan={}; let es=0,deg=0,yok=[];
-  ms.forEach(m=>{ const k1=nz(m.pa), k2=nz(m.ad); const v=m.pa&&map.has(k1)?map.get(k1):(map.has(k2)?map.get(k2):null);
+  ms.forEach(m=>{ const k1=nz(m.pa), k2=nz(m.ad), kv=rk(m.vkn); let v=m.pa&&map.has(k1)?map.get(k1):(map.has(k2)?map.get(k2):null); if(v===null&&kv.length>=9&&mapV.has(kv)){ v=mapV.get(kv); vEs++; }
     if(v===null){ yok.push(m.ad); return; } es++; if(Number(m.borc||0)!==v){ deg++; const eski=Number(m.borc||0); (plan[m.cid]=plan[m.cid]||{})[m.id]=(v<=0&&eski>0)?{borc:v,odeme:{t:new Date().toLocaleString('sv-SE'),tutar:eski,kaynak:'parasut'}}:{borc:v}; } });
   borcPlan=plan; const s=$('bSonuc'); s.hidden=false;
-  s.textContent=satir?((deg?'':'Borçlar zaten güncel: Paraşüt\'teki tutarlar paneldekilerle aynı, yazılacak değişiklik yok. ')+'TL bakiye '+String.fromCharCode(65+kol.tl)+' sütunundan okundu. Dökümde '+satir+' satır okundu. '+es+' müşteri eşleşti, '+deg+' müşterinin borcu değişecek. '+(yok.length?yok.length+' müşteri dökümde bulunamadı, borçları olduğu gibi kalır: '+yok.slice(0,6).join('; ')+(yok.length>6?' …':''):'')):'Okunabilir satır bulunamadı. Excel\'den en az dört sütunu birlikte kopyalayın.';
+  s.textContent=satir?((deg?'':'Borçlar zaten güncel: Paraşüt\'teki tutarlar paneldekilerle aynı, yazılacak değişiklik yok. ')+'TL bakiye '+String.fromCharCode(65+kol.tl)+' sütunundan okundu. Dökümde '+satir+' satır okundu. '+es+' müşteri eşleşti'+(vEs?' ('+vEs+' tanesi vergi numarasıyla)':'')+', '+deg+' müşterinin borcu değişecek. '+(yok.length?yok.length+' müşteri dökümde bulunamadı, borçları olduğu gibi kalır: '+yok.join('; ')+'. Bu firmaların adını ya da vergi numarasını Paraşüt\'teki gibi yazın.':'')):'Okunabilir satır bulunamadı. Excel\'den en az dört sütunu birlikte kopyalayın.';
   $('bApply').disabled=!deg; $('bApply').textContent=satir&&!deg?'Değişiklik Yok':'Borçları Yaz'; };
 $('bApply').onclick=()=>{ if(!db||!borcPlan) return; borcGuncel=new Date().toLocaleString('sv-SE'); db.doc('crm/meta').set({borc:borcGuncel}).catch(()=>{}); for(const mm of Object.values(borcPlan)) for(const [id,v] of Object.entries(mm)){ const c=find(id); if(v.odeme&&c&&(hatD(c)==='kesildi'||hatD(c)==='kesilecek'||hatD(c)==='kapandi')) v.hat={d:'acilacak',t:borcGuncel}; } const ps=Object.entries(borcPlan).map(([cid,m])=>write(cid,{m})); for(const [cid,mm] of Object.entries(borcPlan)) for(const [id,v] of Object.entries(mm)) if(v.odeme){ const c=find(id); logEkle({t:v.odeme.t,id,ad:c?c.ad:'',tutar:v.odeme.tutar,k:'parasut'}); }
   Promise.all(ps).then(()=>toast('Borçlar güncellendi')); $('bText').value=''; $('dBorc').close(); };
@@ -3336,7 +3336,7 @@ function psPlan(){ if(!loaded) return; clearTimeout(psZaman); psZaman=setTimeout
 
 // ----- Borçları Paraşüt'ten getir: listeyi yapıştırma kutusuna doldurur, gerisi aynı "Kontrol Et → Borçları Yaz" yolu -----
 const PS_HATA={server_not_connected:'Paraşüt bağlantısı kurulmamış.',needs_reauth:'Paraşüt izni sona ermiş; yeniden bağlanması gerekiyor.',forbidden:'Paraşüt yetki vermedi ("Uygulama Entegrasyonları" yetkisini kontrol edin).',unauthorized:'Oturumunuz düşmüş; çıkış yapıp yeniden girin.'};
-function psBorcDokumu(L){ return 'İsim\tTL Bakiye\n'+L.map(m=>String(m.ad).replace(/["\t\r\n]+/g,' ').trim()+'\t'+Number(m.bakiye).toFixed(2).replace('.',',')).join('\n'); }
+function psBorcDokumu(L){ return 'İsim\tTL Bakiye\tVergi No\n'+L.map(m=>String(m.ad).replace(/["\t\r\n]+/g,' ').trim()+'\t'+Number(m.bakiye).toFixed(2).replace('.',',')+'\t'+String(m.vkn||'').replace(/\D/g,'')).join('\n'); }   // the tax number finds a firm whose name is spelt differently (decision 517)
 if(typeof window!=='undefined'&&window.dsParasutBorc){ const k=$('bCheck'), g=document.createElement('button'); g.type='button'; g.id='bParasut'; g.textContent='Paraşüt\'ten Getir'; k.parentNode.insertBefore(g,k);
   g.onclick=async()=>{ g.disabled=true; g.textContent='Getiriliyor… (yaklaşık 1 dakika)'; const s=$('bSonuc'); $('bApply').disabled=true; borcPlan=null;
     try{ const L=await window.dsParasutBorc(); $('bText').value=psBorcDokumu(L); $('bCheck').click(); }
