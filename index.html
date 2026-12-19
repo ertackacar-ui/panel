@@ -272,7 +272,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 79;
+  const SURUM = 80;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -336,7 +336,7 @@
   const geriD = document.getElementById('dsGeri');
   window.dsGeriCiz = () => {
     let det = ''; try { det = bugunMu() ? '' : acik.contentWindow.dsDetay(); } catch {}
-    const son = iz[iz.length - 1], yazi = det === 'form' ? '' : det === 'pencere' ? 'Kapat' : det || (son && son.d) ? 'Listeye Dön' : son ? 'Geri|' + (YER[son.k] || '') : '';
+    const son = iz[iz.length - 1], yazi = det === 'form' ? '' : det === 'pencere' ? 'Kapat' : det || (son && son.d) ? 'Listeye Dön' : son ? 'Geri' + (son.k === (simdi() || {}).k ? '' : '|' + (YER[son.k] || '')) : ''; // no module name when Geri stays inside the module shown beside it
     if (geriD.dataset.y === yazi) return; geriD.dataset.y = yazi; geriD.hidden = !yazi; document.body.classList.toggle('geriVar', !!yazi);
     const [a, b] = yazi.split('|'); geriD.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' + a + (b ? '<span>' + b + '</span>' : '');
   };
