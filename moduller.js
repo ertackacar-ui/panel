@@ -161,6 +161,17 @@
       '@property --kp{syntax:"<percentage>";inherits:false;initial-value:0%}@property --mx{syntax:"<length>";inherits:false;initial-value:140px}@property --my{syntax:"<length>";inherits:false;initial-value:0px}' +
       '.wrap.wrap ' + KUTU + '{border:1px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,' + ISIK('var(--line)') + ' border-box;transition:--kp .24s ease-out}' +
       '.wrap.wrap .kpi .k.k.k,.wrap.wrap :is(.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k.k{position:relative}' +
+      // Colour (owner, 20 Dec 2026: "çok beyaz ve lacivert olmaya başladı; cam göbeği yeşilimiz ve morlarımız çok güzel", decision 533):
+      // the two brand colours come back as soft tints and small accents; text stays in the text colours, meaning colours (red, green) are untouched.
+      ':root{--cam:var(--send,#0e8f9a);--mor:var(--bar,#7a5ce6);--cam-y:color-mix(in srgb,var(--cam) 11%,var(--surface));--mor-y:color-mix(in srgb,var(--mor) 11%,var(--surface))}' +
+      '.mhead .mod.mod{background:linear-gradient(90deg,var(--cam),var(--mor));-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;flex:0 1 auto}' +
+      '.wrap.wrap .lsum{background:linear-gradient(100deg,var(--cam-y),var(--mor-y)) padding-box,' + ISIK('var(--line)') + ' border-box}' +
+      '.wrap.wrap .lsum .lv small{color:var(--cam);font-weight:600}.wrap.wrap .lsum .lv:nth-of-type(even) small{color:var(--mor)}' +
+      '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k:nth-child(odd){background-image:linear-gradient(180deg,var(--cam-y),transparent 70%)}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k:nth-child(even){background-image:linear-gradient(180deg,var(--mor-y),transparent 70%)}' +
+      '.wrap.wrap .tbl thead th{background:var(--cam-y)}' +
+      // the key figures are teal (owner: "kritik tutarlar cam gibi yeşil olabilir"); :where keeps this weaker than any meaning colour set on a number
+      ':where(.wrap) :where(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) :where(.k)>b,:where(.wrap .lsum .lv)>b,:where(.wrap .gd-kasa .top)>b,:where(.wrap details.gd-acil>summary)>.v{color:var(--cam)}' +
+      '.wrap.wrap :is(h2.bolum,.bolum)::before{content:"";display:inline-block;width:16px;height:4px;border-radius:2px;margin-right:8px;vertical-align:middle;background:linear-gradient(90deg,var(--cam),var(--mor))}' +
       '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k::after{content:"";--mx:inherit;--my:inherit;position:absolute;inset:0;border-radius:10px;padding:1px;background:' + ISIK('transparent').replace(/var\(--kp\)/g, '100%') + ';-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .24s ease-out;pointer-events:none}' +
       '@media (hover:hover) and (pointer:fine){.wrap.wrap ' + KUTU + ':hover:not(:has(' + KUTU + ':hover)):not(:has(.k:hover)){--kp:100%}.wrap.wrap :is(.adm:hover>.tz-o,.tz-b:hover>.tz-o,summary:hover .ok,summary:hover .iso){border-color:#a66ce6}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k.k.k:hover{border-color:var(--line)!important}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k:hover::after{opacity:1}}' +
       // the step that is active now stays lit; its light goes to the box the pointer is on and comes back after
@@ -196,13 +207,17 @@
       'summary.gd-alt>b{grid-column:2;grid-row:1/3;margin:0!important;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}summary.gd-alt>.ok{grid-column:3;grid-row:1/3;margin:0!important;justify-self:center}' +
       '.gd-filt:has(>button[data-ga="alt-hepsi"]){display:grid;grid-template-columns:1fr 1fr;gap:8px}.gd-filt:has(>button[data-ga="alt-hepsi"])>button{margin:0!important;min-height:42px;white-space:nowrap}' +
       ':is(.wrap.wrap,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){font-size:16px!important}.wrap.wrap input[type=search]{min-height:44px}' +
-      '.row-head .ayni{display:none!important}.row-head h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.row-head{display:grid!important;grid-template-columns:minmax(0,1fr) 20px;column-gap:10px;row-gap:6px;align-items:center}.row-head>.rh{grid-column:1;grid-row:1}.row-head>.sd{grid-column:1;grid-row:2;justify-content:flex-start;margin:0!important;padding-left:0!important}.row-head>.ok{grid-column:2;grid-row:1/3;align-self:center;justify-self:end}' +
+      '.row-head h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.row-head{display:grid!important;grid-template-columns:minmax(0,1fr) 20px;column-gap:10px;row-gap:6px;align-items:center}.row-head>.rh{grid-column:1;grid-row:1}.row-head>.sd{grid-column:1;grid-row:2;justify-content:flex-start;margin:0!important;padding-left:0!important}.row-head>.ok{grid-column:2;grid-row:1/3;align-self:center;justify-self:end}' +
       '.ds-gerili .mhead :is(#gizle2,#tema2){display:none!important}' +
       (sayfa === 'omni' ? '' : '.wrap.wrap{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))!important}') +
       '}' +
       // phone: a pop-up window is a sheet as wide as the screen, rising from the bottom; a long one fills the screen and scrolls inside
       '@media (max-width:620px){dialog[open]{box-sizing:border-box;width:100%!important;max-width:100%!important;max-height:100dvh!important;margin:auto 0 0!important;border-radius:16px 16px 0 0!important}}' +
       '.sb-nav>.nv[data-v="asistan"]{display:none!important}' +
+      // a name is written once on every width: a line that only repeats the card's title is not shown (design standards, decision 532)
+      '.row-head .ayni{display:none!important}' +
+      // Numara Taşıma's chip row is replaced by the drop-down beside the search, as in Portföy (decision 534)
+      (sayfa === 'tasima' ? '#chips.chips{display:none!important}' : '') +
       // the menu group labels, for the page whose stylesheet has no .sb-grp (Numara Taşıma)
       (sayfa !== 'tasima' && sayfa !== 'omni' ? '' : '.md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}' +
         '@media (min-width:900px){.md-grp .sb-grp{margin:12px 10px 4px;border:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);overflow:hidden;white-space:nowrap}.app.dar .md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}}');  // narrow menu: a thin line, like the other pages

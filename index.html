@@ -99,6 +99,12 @@
   #dsGeri span { font-weight: 400; color: var(--a-soluk); } #dsGeri:hover { border-color: var(--vurgu); } #dsGeri:focus-visible { outline: 2px solid #896eef; outline-offset: 2px; } #dsGeri[hidden] { display: none; }
   body.geriVar .b-ic { padding-top: 68px; }
   .b-tb { display: none; }
+  /* colour (decision 533): teal and purple as soft tints and small accents */
+  #bugun { --cam: #0e8f9a; --mor: #7a5ce6; } :root[data-koyu] #bugun { --cam: #4fd1d9; --mor: #a28bf5; }
+  #bugun .b-ust h1, #bAd { background: linear-gradient(90deg, var(--cam), var(--mor)); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+  .n-ekle { background: linear-gradient(100deg, color-mix(in srgb, var(--cam) 9%, var(--a-yuz)), color-mix(in srgb, var(--mor) 9%, var(--a-yuz))); }
+  .n-g h2 { color: var(--cam); } .n-g.gec h2 { color: var(--uyari); } .n-g.bek h2 { color: var(--m-gid); } .n-ip details .n-g h2 { color: var(--mor); }
+  .n-sat input[type=checkbox] { border-color: var(--cam); } .n-nok { background: var(--mor); }
   /* One sign-in for the whole panel, in the top page so that phones and password managers can fill it (decision 529) */
   #giris { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; overflow-y: auto; background: #0f1535; font: 16px/1.4 "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   #giris[hidden] { display: none; }
@@ -272,7 +278,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 80;
+  const SURUM = 81;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);

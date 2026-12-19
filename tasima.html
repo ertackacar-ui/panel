@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=80"></script>
+<script src="moduller.js?v=81"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
@@ -696,6 +696,11 @@ button.primary:hover,.btn.primary:hover,a.primary:hover{filter:brightness(1.07) 
 
 /* Sürüm 107: Müşteriler'deki yan yana filtre kutuları kaldırıldı (sahibin isteği, 11 Ara 2026: sol menüde zaten var, kafa karıştırıyor). Kutular kodda boş değerde durur, liste süzülmez; yalnız arama kalır. */
 #vList .bar.suz select{display:none!important}
+/* One list pattern for every module (decision 534, Portföy is the measure): summary band, then search with drop-down filters, then the list */
+#vList .lsum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface)} #vList .lsum .lf{font-weight:700;margin-right:auto} #vList .lsum .lv{display:flex;flex-direction:column;gap:2px} #vList .lsum .lv small{font-size:12px;color:var(--muted)} #vList .lsum .lv b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#chips,#vList>.bar:not(.suz){display:none!important}
+#vList .bar.suz{display:flex;flex-wrap:nowrap;gap:8px;align-items:center} #vList .bar.suz input[type=search]{flex:1 1 auto;width:auto;min-width:0} #vList .bar.suz select:is(#fGrup,#fSek){display:block!important;width:auto;flex:none;max-width:260px}
+@media (max-width:899px){ #vList .bar.suz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)} #vList .bar.suz input[type=search]{grid-column:1/-1;width:100%} #vList .bar.suz select:is(#fGrup,#fSek){width:100%;max-width:none} }
 #vList .bar.suz input[type=search]{flex:1 1 100%;width:100%}
 
 .upprev{margin:0 12px 12px;white-space:pre-wrap;font-size:12.5px}
@@ -771,9 +776,11 @@ button.primary:hover,.btn.primary:hover,a.primary:hover{filter:brightness(1.07) 
 
   <div id="vList" style="display:flex;flex-direction:column;gap:16px" hidden>
   <div class="vhead"><span class="kapsam" id="kapsam" hidden></span></div>
+  <div class="lsum" id="lsum"></div>
   <div class="chips" id="chips"><button class="chip" data-f="g_tas" aria-pressed="false">Numara Taşıma</button><button class="chip" data-f="t_evr" aria-pressed="false">Evraklar Düzenlenecek</button><button class="chip" data-f="t_akt" aria-pressed="false">Aktivasyon</button><button class="chip" data-f="yeni" aria-pressed="false">Yeni Firmalar</button><button class="chip" data-f="t_sif" aria-pressed="false">Tarih ve Şifre</button><button class="chip" data-f="g_dev" aria-pressed="false">Devir</button><button class="chip" data-f="d_yap" aria-pressed="false">Devir Yapılacak</button><button class="chip" data-f="g_yt" aria-pressed="false">Yeni Tesis</button><button class="chip" data-f="g_edv" aria-pressed="false">e-Devlet Onayı</button><button class="chip" data-f="g_evr" aria-pressed="false">Eksik Evrak</button><button class="chip" data-f="g_ds" aria-pressed="false">Dijital Santral</button><button class="chip" data-f="g_kis" aria-pressed="false">Kısıtlı Firmalar</button><button class="chip" data-f="iptal" aria-pressed="false">İptal</button><button class="chip" data-f="hepsi" aria-pressed="false">Hepsi</button></div>
   <div class="bar suz">
     <input type="search" id="q" placeholder="Yasal İsim, Fatura İsmi ya da Numara Ara" autocomplete="off">
+    <select id="fGrup" aria-label="Durum Süzgeci"></select>
     <select id="fSek" aria-label="Sektör">
       <option value="">Tüm Sektörler</option><option value="EKSPER">Eksper</option><option value="SIGORTA">Sigorta</option><option value="DIGER_SEKTOR">Diğer Sektör</option><option value="AI">AI</option>
     </select>
@@ -1159,6 +1166,8 @@ function renderIc(){
     f.hit=f.nums.filter(uyar); return f.hit.length>0||(!f.nums.length&&!opSec&&filtre==='hepsi'&&!fT&&!fI&&!fD); });
   const kp=$('kapsam'); kp.hidden=!opSec; if(opSec) kp.innerHTML='Sadece: <b>'+esc({'NAC TELEKOM':'NAC Telekom','CAN TELEKOM':'Can Telekom',DS:'Dijital Santral'}[opSec])+'</b> <button class="link" id="kpTemiz">Kaldır</button>';
   $('say').textContent=rows.length+' Firma · '+rows.reduce((s,f)=>s+f.hit.length,0)+' Numara';
+  { const g=$('fGrup'); if(![...g.options].some(o=>o.value===filtre)){ const sf=document.querySelector('.sf[data-sf="'+filtre+'"] span'); g.add(new Option(sf?sf.textContent.trim():filtre,filtre)); } g.value=filtre;
+    $('lsum').innerHTML='<span class="lf">'+esc(filtre==='hepsi'?'Tüm Firmalar':g.selectedOptions[0].textContent)+'</span><div class="lv"><small>Firma</small><b>'+rows.length.toLocaleString('tr-TR')+'</b></div><div class="lv"><small>Numara</small><b>'+rows.reduce((s,f)=>s+f.hit.length,0).toLocaleString('tr-TR')+'</b></div>'; }
   if(!rows.length){ $('list').innerHTML='<div class="empty">'+(fs.length?'Bu filtreye uyan firma yok.':'Henüz müşteri yok. "Yeni Müşteri" ile ekleyin.')+'</div>'; return; }
   $('list').innerHTML=rows.map(f=>{
     // Hız: mesaj, gönder düğmeleri ve numara kutuları yalnız açık kartta hazırlanır
@@ -1392,6 +1401,9 @@ document.querySelectorAll('.nv[data-v]').forEach(b=>b.onclick=()=>{ const v=b.da
   goster(v); });
 document.querySelectorAll('.sf[data-sf]').forEach(b=>b.onclick=()=>filtreSec(b.dataset.sf));
 $('chips').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(b) filtreSec(b.dataset.f); });
+// the same filters as a drop-down, like Portföy's (the chip row is no longer shown)
+$('fGrup').innerHTML='<option value="hepsi">Tüm Durumlar</option>'+[...document.querySelectorAll('#chips .chip')].filter(c=>c.dataset.f!=='hepsi').map(c=>'<option value="'+esc(c.dataset.f)+'">'+esc(c.textContent.trim())+'</option>').join('');
+$('fGrup').addEventListener('change',e=>filtreSec(e.target.value));
 function daralt(d){ $('app').classList.toggle('dar',d); const tt=d?'Menüyü genişlet':'Menüyü daralt'; $('sbTog').title=tt; $('sbTog').setAttribute('aria-label',tt); try{ localStorage.setItem('menuDar',d?'1':'0'); }catch(e){} logoEt(); }
 document.querySelectorAll('.sf span').forEach(s=>s.title=s.textContent);
 function mMenu(ac){ const a=$('app'); a.classList.toggle('mAcik',ac); $('mBack').hidden=!ac; $('mMenu').setAttribute('aria-expanded',ac); document.body.style.overflow=ac?'hidden':''; logoEt(); }

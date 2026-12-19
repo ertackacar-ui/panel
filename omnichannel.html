@@ -688,6 +688,11 @@ button.primary:hover,.btn.primary:hover,a.primary:hover{filter:brightness(1.07) 
 
 /* Sürüm 107: Müşteriler'deki yan yana filtre kutuları kaldırıldı (sahibin isteği, 11 Ara 2026: sol menüde zaten var, kafa karıştırıyor). Kutular kodda boş değerde durur, liste süzülmez; yalnız arama kalır. */
 #vList .bar.suz select{display:none!important}
+/* One list pattern for every module (decision 534, Portföy is the measure): summary band, then search with drop-down filters, then the list */
+#vList .lsum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface)} #vList .lsum .lf{font-weight:700;margin-right:auto} #vList .lsum .lv{display:flex;flex-direction:column;gap:2px} #vList .lsum .lv small{font-size:12px;color:var(--muted)} #vList .lsum .lv b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#chips,#vList>.bar:not(.suz){display:none!important}
+#vList .bar.suz{display:flex;flex-wrap:nowrap;gap:8px;align-items:center} #vList .bar.suz input[type=search]{flex:1 1 auto;width:auto;min-width:0} #vList .bar.suz select:is(#fGrup,#fSek){display:block!important;width:auto;flex:none;max-width:260px}
+@media (max-width:899px){ #vList .bar.suz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)} #vList .bar.suz input[type=search]{grid-column:1/-1;width:100%} #vList .bar.suz select:is(#fGrup,#fSek){width:100%;max-width:none} }
 #vList .bar.suz input[type=search]{flex:1 1 100%;width:100%}
 
 .upprev{margin:0 12px 12px;white-space:pre-wrap;font-size:12.5px}
@@ -955,7 +960,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 @media (max-width:760px){.o-alt{flex-wrap:wrap}.o-sec2{flex:1 1 100%}#hazirSec{flex:1 1 100%}.o-alt>.o-btn.main{flex:1}#fmAlan{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=80" defer></script>
+<script src="moduller.js?v=81" defer></script>
 </head>
 <body>
 <div class="app" id="app">
