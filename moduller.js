@@ -173,6 +173,20 @@
       // every screen uses the full width, like Omnichannel (owner, 16 Dec 2026); below 900px the pages' own phone layout stays
       '@media (min-width:900px){.wrap.wrap{max-width:none}}' +
       '@media (min-width:1400px){.kpi.kpi{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}' +
+      // Phone (decision 528): the menu is closed, a tap on the three lines opens it full width with its words; one slim bar on top with
+      // the screen's name; Geri sits in that bar (drawn by the shell), nothing floats over the page; filter rows wrap instead of being cut.
+      '@media (max-width:899px){' +
+      '.app.app:not(.mAcik) .side{display:none!important}.app.app.mAcik .side{width:min(88vw,330px)!important}' +
+      '.wrap.wrap,.app.dar .wrap.wrap{padding-top:0!important;padding-left:max(12px,env(safe-area-inset-left,0px))!important;padding-right:max(12px,env(safe-area-inset-right,0px))!important}' +
+      '.mhead.mhead{display:flex!important;position:sticky;top:0;z-index:14;flex-wrap:nowrap;align-items:center;gap:2px;height:48px;min-height:48px;margin:0 -12px 12px;padding:0 4px;background:var(--bg);border-bottom:1px solid var(--line)}' +
+      '.mhead>.ph,.mhead>span:empty,.mhead img,.mhead #kur{display:none!important}' +
+      '.mhead #mMenu{display:flex!important;flex:none;width:44px;height:44px;align-items:center;justify-content:center;border:0;background:none;color:var(--fg);border-radius:10px;padding:0}' +
+      '.mhead .mod.mod{order:0;flex:1;min-width:0;margin-left:var(--geri,0px);font-size:18px!important;font-weight:600;letter-spacing:-.01em;line-height:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.mhead>.sag{margin-left:auto;display:flex;flex:none;align-items:center;gap:0}.mhead>.sag .tog{width:40px;height:44px;display:flex!important;align-items:center;justify-content:center;padding:0}' +
+      '#chips{flex-wrap:wrap!important;overflow:visible!important;margin-inline:0!important;padding:0!important}' +
+      '}' +
+      // phone: a pop-up window is a sheet as wide as the screen, rising from the bottom; a long one fills the screen and scrolls inside
+      '@media (max-width:620px){dialog[open]{box-sizing:border-box;width:100%!important;max-width:100%!important;max-height:100dvh!important;margin:auto 0 0!important;border-radius:16px 16px 0 0!important}}' +
       '.sb-nav>.nv[data-v="asistan"]{display:none!important}' +
       // the menu group labels, for the page whose stylesheet has no .sb-grp (Numara Taşıma)
       (sayfa !== 'tasima' && sayfa !== 'omni' ? '' : '.md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}' +
@@ -186,7 +200,12 @@
     // an English word: capitals without the Turkish dotted İ
     if (sayfa === 'omni') document.querySelectorAll('.mhead .mod, .side .sb-grp').forEach((e) => { if (/omnichannel/i.test(e.textContent)) e.lang = 'en'; });
     const g = kabuk && kabuk.document.getElementById('dsGeri'); if (!g) return;
-    const yaz = () => document.documentElement.style.setProperty('--geri', (g.offsetWidth ? g.offsetWidth + 18 : 0) + 'px');
+    const yaz = () => document.documentElement.style.setProperty('--geri', (g.offsetWidth ? g.offsetWidth + (matchMedia('(max-width:899px)').matches ? 8 : 18) : 0) + 'px');
+    matchMedia('(max-width:899px)').addEventListener('change', yaz);
+    // a screen of this page picked from the menu while Bugün or Not Defterim covers it: uncover the page
+    document.addEventListener('click', (e) => { if (bugunAcik && kabuk.dsBugun && e.target.closest && e.target.closest('.side') && !e.target.closest('.md-grp') && e.target.closest('.nv[data-v], .sf')) kabuk.dsBugun(false); }, true);
+    // phone: a tap on a module row (links, not buttons) closes the open menu like the page's own rows do
+    document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.md-grp a') && document.querySelector('.app.mAcik')) { const mb = document.getElementById('mBack'); if (mb) mb.click(); } }, true);
     yaz(); new ResizeObserver(yaz).observe(g, { box: 'border-box' });
     requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ds-hazir')));  // no opening animation on the first paint
   };

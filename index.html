@@ -98,7 +98,16 @@
             border: 1px solid var(--a-cizgi); background: var(--a-yuz); color: var(--a-yazi); font: 600 13px/1.3 "Google Sans", system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 8px rgba(16, 26, 51, .12); }
   #dsGeri span { font-weight: 400; color: var(--a-soluk); } #dsGeri:hover { border-color: var(--vurgu); } #dsGeri:focus-visible { outline: 2px solid #896eef; outline-offset: 2px; } #dsGeri[hidden] { display: none; }
   body.geriVar .b-ic { padding-top: 68px; }
-  @media (max-width: 899px) { #dsGeri { top: auto; bottom: 16px; left: calc(var(--sol, 60px) + 16px); } body.geriVar .b-ic { padding-top: 18px; padding-bottom: 72px; } }
+  .b-tb { display: none; }
+  @media (max-width: 899px) {
+    #dsGeri { top: 6px; left: 52px; padding: 8px 14px 8px 8px; box-shadow: none; } #dsGeri span { display: none; }
+    body.geriVar .b-ic { padding-top: 18px; }
+    .b-tb { display: flex; position: sticky; top: 0; z-index: 2; align-items: center; gap: 2px; height: 48px; padding: 0 4px; background: var(--zemin); border-bottom: 1px solid var(--a-cizgi); }
+    #bugun #bMenu { flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: none; border-radius: 10px; padding: 0; color: var(--a-yazi); }
+    #bAd { flex: 1; min-width: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } body.geriVar #bAd { margin-left: 84px; }
+    #bugun .b-ust h1 { font-size: 16px; } #bugun .n-ic .b-ust h1 { display: none; } #bugun .n-ic .b-cumle { margin-top: 0; }
+    body.menuAcik #bugun, body.menuAcik #dsGeri { visibility: hidden; }
+  }
   .b-k { --ci: var(--a-cizgi); border: 1px solid transparent; border-radius: 10px; min-width: 0; transition: --kp .24s ease-out;
          background: linear-gradient(var(--a-yuz), var(--a-yuz)) padding-box, radial-gradient(620px circle at var(--mx) var(--my), color-mix(in srgb, #5470fe var(--kp), var(--ci)) 0%, color-mix(in srgb, #a66ce6 var(--kp), var(--ci)) 34%, color-mix(in srgb, #ff66c4 var(--kp), var(--ci)) 62%, var(--ci) 100%) border-box; }
   @property --kp { syntax: "<percentage>"; inherits: false; initial-value: 0%; } @property --mx { syntax: "<length>"; inherits: false; initial-value: 140px; } @property --my { syntax: "<length>"; inherits: false; initial-value: 0px; } /* the same thin line as in moduller.js (decision 472) */
@@ -224,7 +233,7 @@
   @media (prefers-reduced-motion: reduce) { iframe, #cubuk, #asis, #asisArka { transition: none !important; } }
 </style>
 <div id="cubuk"></div>
-<section id="bugun" aria-label="Bugün"><div class="b-ic" id="bugunIc"></div></section>
+<section id="bugun" aria-label="Bugün"><div class="b-tb"><button type="button" id="bMenu" aria-label="Menüyü Aç"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><b id="bAd">Bugün</b></div><div class="b-ic" id="bugunIc"></div></section>
 <div id="bIpucu" role="status" hidden></div>
 <button type="button" id="dsGeri" hidden></button>
 <div id="dsYeni" role="status" hidden><span><b>Panelin Yeni Sürümü Var</b> Yarım kalan yazınız varsa önce kaydedin.</span><button type="button" id="dsYenile">Yenile</button></div>
@@ -249,7 +258,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 76;
+  const SURUM = 77;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -630,7 +639,9 @@
     try { const r = await fetch(SUPA + '/functions/v1/omnichannel-eposta', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + tok }, body: '{}' }); const j = await r.json(); if (j.yeni > 0 && document.body.classList.contains('bugunAcik')) bugunCiz(true); } catch {}
   };
   setInterval(() => { if (!document.body.classList.contains('bugunAcik') || document.hidden) return; if (ekran !== 'not') { bugunCiz(true); epostaEsitle(); } else if (!document.activeElement.closest('#notForm, .n-ac')) notCiz(); }, 18e4);
-  addEventListener('storage', (e) => { if (e.key === 'gizli' && olaylar) bugunBoya(); });
+  // Not signed in: the module's sign-in form must stay in sight, so Bugün waits and opens by itself after the sign-in (owner's phone, 19 Dec 2026)
+  let girisBekle = null;
+  addEventListener('storage', (e) => { if (e.key === 'gizli' && olaylar) bugunBoya(); if (girisBekle && /^sb-.*-auth-token$/.test(e.key || '') && e.newValue) { const h = girisBekle; girisBekle = null; setTimeout(() => window.dsBugun(true, h), 400); } });
   const ipucu = (e) => { const h = e.target.closest && e.target.closest('[data-ip]'), k = $a('bIpucu'); if (!h) { k.hidden = true; return; }
     const [a, b] = h.dataset.ip.split('|'), r = h.getBoundingClientRect(); k.replaceChildren(Object.assign(document.createElement('b'), { textContent: a }), b); k.hidden = false;
     const yk = h.firstElementChild ? h.firstElementChild.getBoundingClientRect().top : r.top; k.style.left = Math.min(innerWidth - k.offsetWidth / 2 - 8, Math.max(k.offsetWidth / 2 + 8, r.left + r.width / 2)) + 'px'; k.style.top = yk + 'px'; };
@@ -639,17 +650,20 @@
   $a('bugun').addEventListener('scroll', () => { $a('bIpucu').hidden = true; }, { passive: true });
   $a('bugunIc').addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.ak; if (k) e.target.open ? acikG.add(k) : acikG.delete(k); }, true);
   // the screen sits to the right of the active module's side menu, whatever its width (wide, narrow, phone rail)
-  const solAyarla = () => { try { const s = acik && acik.contentDocument.querySelector('.side'); document.body.style.setProperty('--sol', (s ? Math.round(s.getBoundingClientRect().width) : 0) + 'px'); } catch {} };
+  const solAyarla = () => { try { const s = acik && acik.contentDocument.querySelector('.side'); const w = s ? Math.round(s.getBoundingClientRect().width) : 0; document.body.style.setProperty('--sol', w + 'px'); document.body.classList.toggle('menuAcik', w > 0 && matchMedia('(max-width: 899px)').matches); } catch {} };
+  // phone: the menu lives in the module page under this screen; its button here opens that one
+  $a('bMenu').onclick = () => { try { acik.contentDocument.getElementById('mMenu').click(); } catch {} };
   let solGozcu = null;
   window.dsSol = () => { solAyarla(); try { solGozcu && solGozcu.disconnect(); solGozcu = new ResizeObserver(solAyarla); solGozcu.observe(acik.contentDocument.querySelector('.side')); } catch {} };
   window.dsEkran = () => ekran;
   window.dsBugun = (ac = true, hangi = 'bugun') => {
+    if (ac && !jeton()) { girisBekle = hangi; return; }
     if (ac && (!bugunMu() || ekran !== hangi)) izKoy(simdi());
     if (ac) { if (ekran !== hangi) $a('bugun').scrollTop = 0; ekran = hangi; }
     document.body.classList.toggle('bugunAcik', ac);
     try { acik && acik.contentWindow.dsBugunIsaret && acik.contentWindow.dsBugunIsaret(ac, ekran); } catch {}
     if (!ac) return;
-    history.replaceState(null, '', '#' + ekran); document.title = (ekran === 'not' ? 'Not Defterim' : 'Bugün') + ' · Dijital Santral';
+    history.replaceState(null, '', '#' + ekran); document.title = (ekran === 'not' ? 'Not Defterim' : 'Bugün') + ' · Dijital Santral'; $a('bAd').textContent = ekran === 'not' ? 'Not Defterim' : 'Bugün';
     window.dsSol(); window.dsGeriCiz();
     if (ekran === 'not') { notCiz(); return; }
     bugunCiz(!!olaylar); epostaEsitle();
