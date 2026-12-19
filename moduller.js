@@ -161,18 +161,10 @@
       '@property --kp{syntax:"<percentage>";inherits:false;initial-value:0%}@property --mx{syntax:"<length>";inherits:false;initial-value:140px}@property --my{syntax:"<length>";inherits:false;initial-value:0px}' +
       '.wrap.wrap ' + KUTU + '{border:1px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,' + ISIK('var(--line)') + ' border-box;transition:--kp .24s ease-out}' +
       '.wrap.wrap .kpi .k.k.k,.wrap.wrap :is(.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k.k{position:relative}' +
-      // Colour (owner, 20 Dec 2026: "çok beyaz ve lacivert olmaya başladı; cam göbeği yeşilimiz ve morlarımız çok güzel", decision 533):
-      // the two brand colours come back as soft tints and small accents; text stays in the text colours, meaning colours (red, green) are untouched.
-      ':root{--cam:var(--send,#0e8f9a);--mor:var(--bar,#7a5ce6);--cam-y:color-mix(in srgb,var(--cam) 11%,var(--surface));--mor-y:color-mix(in srgb,var(--mor) 11%,var(--surface))}' +
-      '.mhead .mod.mod{background:linear-gradient(90deg,var(--cam),var(--mor));-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;flex:0 1 auto}' +
-      '.wrap.wrap .lsum{background:linear-gradient(100deg,var(--cam-y),var(--mor-y)) padding-box,' + ISIK('var(--line)') + ' border-box}' +
-      '.wrap.wrap .lsum .lv small{color:var(--cam);font-weight:600}.wrap.wrap .lsum .lv:nth-of-type(even) small{color:var(--mor)}' +
-      '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k:nth-child(odd){background-image:linear-gradient(180deg,var(--cam-y),transparent 70%)}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k:nth-child(even){background-image:linear-gradient(180deg,var(--mor-y),transparent 70%)}' +
-      '.wrap.wrap .tbl thead th{background:var(--cam-y)}' +
-      // the key figures are teal (owner: "kritik tutarlar cam gibi yeşil olabilir"); :where keeps this weaker than any meaning colour set on a number
-      ':where(.wrap) :where(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) :where(.k)>b,:where(.wrap .lsum .lv)>b,:where(.wrap .gd-kasa .top)>b,:where(.wrap details.gd-acil>summary)>.v{color:var(--cam)}' +
-      '.wrap.wrap :is(h2.bolum,.bolum)::before{content:"";display:inline-block;width:16px;height:4px;border-radius:2px;margin-right:8px;vertical-align:middle;background:linear-gradient(90deg,var(--cam),var(--mor))}' +
-      '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k::after{content:"";--mx:inherit;--my:inherit;position:absolute;inset:0;border-radius:10px;padding:1px;background:' + ISIK('transparent').replace(/var\(--kp\)/g, '100%') + ';-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .24s ease-out;pointer-events:none}' +
+      // Colour (owner, 20 Dec 2026, decision 535 replaces 533): surfaces, titles and tables are plain again; ONLY the key figures are green (the panel's own --good; the owner: "önemli rakamlar soldaki yeşil olacak, cam göbeğiyle yapmayacağız")
+      // ("önemli rakamlar sadece bu renk, diğerleri beyaz kalabilir"). :where keeps this weaker than a meaning colour set on a number (red for late).
+      ':root{--onemli:var(--good,#12805c)}' +
+      ':where(.wrap) :where(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) :where(.k)>b,:where(.wrap .lsum .lv)>b,:where(.wrap .gd-kasa .top)>b,:where(.wrap .an-k)>b{color:var(--onemli)}' +
       '@media (hover:hover) and (pointer:fine){.wrap.wrap ' + KUTU + ':hover:not(:has(' + KUTU + ':hover)):not(:has(.k:hover)){--kp:100%}.wrap.wrap :is(.adm:hover>.tz-o,.tz-b:hover>.tz-o,summary:hover .ok,summary:hover .iso){border-color:#a66ce6}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k.k.k:hover{border-color:var(--line)!important}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k:hover::after{opacity:1}}' +
       // the step that is active now stays lit; its light goes to the box the pointer is on and comes back after
       '.wrap.wrap .adm.adm.on{--kp:100%}.wrap.wrap:has(.adm:not(.on):hover) .adm.adm.on{--kp:0%}' +
@@ -188,15 +180,15 @@
       // the screen's name; Geri sits in that bar (drawn by the shell), nothing floats over the page; filter rows wrap instead of being cut.
       '@media (max-width:899px){' +
       '.app.app:not(.mAcik) .side{display:none!important}.app.app.mAcik .side{width:min(88vw,330px)!important}' +
-      '.wrap.wrap,.app.dar .wrap.wrap{padding-top:0!important;padding-left:max(12px,env(safe-area-inset-left,0px))!important;padding-right:max(12px,env(safe-area-inset-right,0px))!important}' +
-      '.mhead.mhead{display:flex!important;position:sticky;top:0;z-index:14;flex-wrap:nowrap;align-items:center;gap:2px;height:48px;min-height:48px;margin:0 -12px 12px;padding:0 4px;background:var(--bg);border-bottom:1px solid var(--line)}' +
+      '.wrap.wrap,.app.dar .wrap.wrap{padding-top:0!important;padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:max(16px,env(safe-area-inset-right,0px))!important;gap:18px}' +
+      '.mhead.mhead{display:flex!important;position:sticky;top:0;z-index:14;flex-wrap:nowrap;align-items:center;gap:2px;height:48px;min-height:48px;margin:0 -16px 4px;padding:0 8px;background:var(--bg);border-bottom:1px solid var(--line)}' +
       '.mhead>.ph,.mhead>span:empty,.mhead img,.mhead #kur{display:none!important}' +
       '.mhead #mMenu{display:flex!important;flex:none;width:44px;height:44px;align-items:center;justify-content:center;border:0;background:none;color:var(--fg);border-radius:10px;padding:0}' +
       '.mhead .mod.mod{order:0;flex:1;min-width:0;margin-left:var(--geri,0px);font-size:18px!important;font-weight:600;letter-spacing:-.01em;line-height:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.mhead>.sag{margin-left:auto;display:flex;flex:none;align-items:center;gap:0}.mhead>.sag .tog{width:40px;height:44px;display:flex!important;align-items:center;justify-content:center;padding:0}' +
       // CRM-DEV-MOBILE-UI-01 (decision 530): filter rows are ONE line that scrolls sideways; group headers keep amount and arrow on the
       // first line; a firm's name is written once; fields are 16px so iOS does not zoom; fewer icons in the bar while Geri is there.
-      ':is(#chips,.gd-cips){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px!important;margin-inline:-12px!important;padding:0 28px 4px 12px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}' +
+      ':is(#chips,.gd-cips){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px!important;margin-inline:-16px!important;padding:0 28px 4px 16px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}' +
       ':is(#chips,.gd-cips)::-webkit-scrollbar{display:none}:is(#chips,.gd-cips) .chip{flex:0 0 auto;white-space:nowrap;height:34px;padding:0 14px!important;display:inline-flex;align-items:center;gap:6px;font-size:13px}' +
       'details.gd-acil>summary:has(>.v){display:grid!important;grid-template-columns:auto minmax(0,1fr) auto 20px;column-gap:10px;row-gap:0;align-items:center}' +
       'details.gd-acil>summary:has(>.v)>.gd-dot{grid-column:1;grid-row:1/3}details.gd-acil>summary:has(>.v)>b:not(.v){grid-column:2;grid-row:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
@@ -209,6 +201,9 @@
       ':is(.wrap.wrap,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){font-size:16px!important}.wrap.wrap input[type=search]{min-height:44px}' +
       '.row-head h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.row-head{display:grid!important;grid-template-columns:minmax(0,1fr) 20px;column-gap:10px;row-gap:6px;align-items:center}.row-head>.rh{grid-column:1;grid-row:1}.row-head>.sd{grid-column:1;grid-row:2;justify-content:flex-start;margin:0!important;padding-left:0!important}.row-head>.ok{grid-column:2;grid-row:1/3;align-self:center;justify-self:end}' +
       '.ds-gerili .mhead :is(#gizle2,#tema2){display:none!important}' +
+      // air on the phone (owner: "ekranlar çok sıkışık", decision 535): wider side margins, more room between and inside boxes
+      '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k.k{padding:18px 16px 16px}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k b{margin:4px 0 2px;display:block}' +
+      '.wrap.wrap :is(.gd-kasa,.lsum,.hero,.pf-kart,.pf-is,.adm,.kutu){padding:18px 16px}.wrap.wrap details:is(.hk,.gd-acil,.ist-bol,.io-l10)>summary{padding-top:16px;padding-bottom:16px}.wrap.wrap :is(#v,#vList,.gd-sayfa,#vIst,#vOzet)>*+*{margin-top:4px}' +
       (sayfa === 'omni' ? '' : '.wrap.wrap{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))!important}') +
       '}' +
       // phone: a pop-up window is a sheet as wide as the screen, rising from the bottom; a long one fills the screen and scrolls inside

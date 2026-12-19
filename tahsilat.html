@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=81"></script>
+<script src="moduller.js?v=82"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -852,7 +852,7 @@ button.an-k{cursor:pointer} button.an-k:hover{background:var(--idle-soft)}
 .an-f{font-style:normal;font-size:12px;font-weight:600;color:var(--muted)} .an-f.iyi{color:var(--good)} .an-f.kotu{color:var(--bad)}
 .an-g{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start} .an-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .an-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);margin:2px 0 10px} .an-leg span{display:inline-flex;align-items:center;gap:6px} .an-leg i{width:10px;height:10px;border-radius:3px}
-.an .a1{background:var(--bar)} .an .a2{background:var(--kc-ek)} .an .a3{background:var(--muted)} .an .g1{background:var(--bar)} .an .g2{background:var(--kc-tek)} .an .g3{background:var(--kc-ay)}
+.an .a1{background:var(--good)} .an .a2{background:var(--kc-ek)} .an .a3{background:var(--muted)} .an .g1{background:var(--good)} .an .g2{background:var(--kc-tek)} .an .g3{background:var(--kc-ay)}
 .an .y0{background:var(--good)} .an .y1{background:var(--kc-tek)} .an .y2{background:var(--kc-ay)} .an .y3{background:var(--bad)} .an .yx{background:var(--muted)}
 .an-cb{display:flex;gap:10px;height:230px;align-items:stretch;border-bottom:1px solid var(--line)} .an-cb .an-c{flex:1 1 0;max-width:140px}
 .an-c{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:0 0 26px;position:relative;background:none;border:0;border-radius:8px 8px 0 0;font:inherit;color:var(--fg);cursor:pointer}
@@ -3101,7 +3101,7 @@ function gelCiz(){ if(gorunum!=='gelir') return; if(!gdBasladi) gdBasla(); const
   const o=gelAy(ym), ilk=[...Object.keys(typeof LOG!=='undefined'?LOG:{}).filter(k=>/^log-\d{4}-\d{2}$/.test(k)).map(k=>k.slice(4)),...Object.keys(GDH),GD_BAS_AY].filter(m=>m>=GD_BAS_AY).sort()[0], ays=[]; for(let i=11;i>=0;i--){ const m=gdAyEkle(ym,-i); if(m>=ilk) ays.push(m); } const Y=ays.map(gelAy), dolu=Y.filter(x=>x.top>0);
   $('gelAlt').textContent=dolu.length?dolu.length+' ayda gelir kaydı · 1 Aralık 2026\'dan itibaren':'1 Aralık 2026\'da başlar · bankaya giren paradan';
   const kalem=(ad,alt,v,renk)=>'<div class="s"><span>'+ad+(alt?' <small>'+alt+'</small>':'')+'</span><b'+(renk?' style="color:'+renk+'"':'')+'>'+tl(v)+' TL</b></div>';
-  let h='<div class="gd-bas"><div class="k net"><span>'+gdAyAd(ym)+' Toplam Gelir</span><b style="color:var(--good)">'+tl(o.top)+' TL</b><em>Bankaya Giren</em></div><div class="k"><span>Hesaba (EFT / Havale)</span><b>'+tl(o.eft)+' TL</b><em>'+o.neft+' Ödeme</em></div><div class="k"><span>Kredi Kartı (iyzico)</span><b>'+tl(o.kk)+' TL</b><em>'+o.nkk+' Aktarım</em></div><div class="k"><span>Faiz ve Diğer</span><b>'+tl(o.faiz+o.diger)+' TL</b><em>Faiz '+tl(o.faiz)+' TL</em></div></div>';
+  let h='<div class="gd-bas"><div class="k net"><span>'+gdAyAd(ym)+' Toplam Gelir</span><b>'+tl(o.top)+' TL</b><em>Bankaya Giren</em></div><div class="k"><span>Hesaba (EFT / Havale)</span><b>'+tl(o.eft)+' TL</b><em>'+o.neft+' Ödeme</em></div><div class="k"><span>Kredi Kartı (iyzico)</span><b>'+tl(o.kk)+' TL</b><em>'+o.nkk+' Aktarım</em></div><div class="k"><span>Faiz ve Diğer</span><b>'+tl(o.faiz+o.diger)+' TL</b><em>Faiz '+tl(o.faiz)+' TL</em></div></div>';
   // nereden geldi + kasa / birikim
   h+='<div class="gd-2"><div class="kart"><h3><i class="gd-dot b-gelir"></i> Nereden Geldi</h3><div class="gd-on">'+kalem('Hesaba (EFT / Havale)','',o.eft)+kalem('Kredi Kartı (iyzico)','',o.kk)+kalem('Faiz Geliri','',o.faiz)+(o.diger?kalem('Diğer Gelir','',o.diger):'')+'<div class="s"><span><b>Toplam</b></span><b class="ok2">'+tl(o.top)+' TL</b></div>'+gdIyzKomSatir(ym)+'</div></div>';
   h+='<div class="kart"><h3>Kasa ve Birikim</h3>'+(o.kasaSon!=null?'<div class="gd-on">'+kalem('Ay Başı Kasa','',o.kasaBas)+kalem('Giren','',o.giren,'var(--good)')+kalem('Çıkan','',-o.cikan)+'<div class="s"><span><b>Ay Sonu Kasa</b></span><b>'+gdTl(o.kasaSon)+'</b></div>'+kalem('Birikim (Hisse)','',o.birikim)+'</div>':'<div class="bos">Kasa ve birikim 1 Aralık 2026 kasa devri girilince görünür.</div>')+'</div></div>';
@@ -3355,7 +3355,7 @@ function anTahCiz(){ const d=document.querySelector('#vIst details[data-ik="tah"
   const yasL=[...yas,bilinmez].filter(x=>x.v>0||x!==bilinmez).map(x=>Object.assign(x,{alt:x.F.size+' firma'})), gec30=yas.slice(1).reduce((s,x)=>s+x.v,0);
   const od={}; ay.forEach(x=>x.L.forEach(e=>{ if(e.id) od[e.id]=(od[e.id]||0)+Number(e.tutar); }));
   const enOd=Object.entries(od).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([id,v])=>{ const m=find(id); return m&&{ad:m.ad,v,id}; }).filter(Boolean), enBr=br.slice().sort((a,b)=>Number(b.borc)-Number(a.borc)).slice(0,10).map(m=>({ad:m.ad,v:Number(m.borc),id:m.id,alt:fatAcik(m)?fatAcik(m)+' açık fatura':''}));
-  let h='<div class="an-bant">'+anKutu(gdAyAd(bu)+' Tahsilatı',anTl(B.top),G.top>0?'Geçen ayın aynı gününde '+anTl(gecAyni):B.L.length+' ödeme',{fark:anFark(B.top,gecAyni,true),renk:'good'})
+  let h='<div class="an-bant">'+anKutu(gdAyAd(bu)+' Tahsilatı',anTl(B.top),G.top>0?'Geçen ayın aynı gününde '+anTl(gecAyni):B.L.length+' ödeme',{fark:anFark(B.top,gecAyni,true)})
     +anKutu('Aylık Ödeyenlerden',anTl(ayl.v),ayl.n+' firma ödedi')+anKutu('Yıllık Ödeyenlerden',anTl(yil.v),yil.n+' firma ödedi')
     +anKutu('Açık Alacak',anTl(acik),br.length+' firma · barter hariç')+anKutu('30 Günü Geçen',anTl(gec30),gec30>0?yas.slice(1).reduce((s,x)=>s+x.F.size,0)+' firma':'Geciken alacak yok',{renk:gec30>0?'bad':''})
     +anKutu('Tahsilat Oranı','%'+yuz(B.top,B.top+acik),'Bu ay tahsil edilen / (tahsil + açık)')+'</div>';
@@ -3373,8 +3373,8 @@ function anGidCiz(){ const d=document.querySelector('#vIst details[data-ik="gid"
   if(!ay.length){ el.innerHTML=''; return; }
   const B=ay[ay.length-1], G=ay[ay.length-2], net=B.gel-B.gid, P=GDA.planlar.filter(p=>gdPlanB(p)==='banka'&&(p.tur==='kart'||p.tur==='taksit')), kb=P.reduce((s,p)=>s+gdPlanKalan(p,B.m),0), son=P.map(gdPlanSon).filter(Boolean).sort().pop();
   let h='<div class="an-bant">'+anKutu(gdAyAd(B.m)+' Gideri',anTl(B.gid),G?'Geçen ay '+anTl(G.gid):'İşletme + banka + aile',{fark:G?anFark(B.gid,G.gid,false):''})
-    +anKutu(gdAyAd(B.m)+' Geliri',anTl(B.gel),G?'Geçen ay '+anTl(G.gel):'Kasaya giren',{fark:G?anFark(B.gel,G.gel,true):'',renk:'good'})
-    +anKutu(net>=0?'Bu Ay Kalan':'Bu Ay Açık',anTl(Math.abs(net)),'Gelir − gider · ay henüz bitmedi',{renk:net>=0?'good':'bad'})
+    +anKutu(gdAyAd(B.m)+' Geliri',anTl(B.gel),G?'Geçen ay '+anTl(G.gel):'Kasaya giren',{fark:G?anFark(B.gel,G.gel,true):''})
+    +anKutu(net>=0?'Bu Ay Kalan':'Bu Ay Açık',anTl(Math.abs(net)),'Gelir − gider · ay henüz bitmedi',{renk:net>=0?'':'bad'})
     +anKutu('Kalan Banka Borcu',anTl(kb),son?'Son taksit: '+gdAyAd(son)+' · ayrıntısı Borcum\'da ›':'Ayrıntısı Borcum\'da ›',{git:'yol'})+'</div>';
   const s=anSec.gid, ayS=ay.find(x=>x.m===s), mxN=Math.max(1,...ay.map(x=>Math.abs(x.gel-x.gid)));
   h+='<div class="an-g"><div class="kart an-s2"><h3>Nereye Gitti? Son '+ay.length+' Ay<small>Bir aya basınca o ayın en büyük ödemeleri listelenir</small></h3>'+anCubuk('gid',ay,[['isl','İşletme','g1'],['ban','Banka Faiz ve Masraf','g2'],['ail','Aile','g3']])

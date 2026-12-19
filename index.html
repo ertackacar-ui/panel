@@ -99,12 +99,6 @@
   #dsGeri span { font-weight: 400; color: var(--a-soluk); } #dsGeri:hover { border-color: var(--vurgu); } #dsGeri:focus-visible { outline: 2px solid #896eef; outline-offset: 2px; } #dsGeri[hidden] { display: none; }
   body.geriVar .b-ic { padding-top: 68px; }
   .b-tb { display: none; }
-  /* colour (decision 533): teal and purple as soft tints and small accents */
-  #bugun { --cam: #0e8f9a; --mor: #7a5ce6; } :root[data-koyu] #bugun { --cam: #4fd1d9; --mor: #a28bf5; }
-  #bugun .b-ust h1, #bAd { background: linear-gradient(90deg, var(--cam), var(--mor)); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
-  .n-ekle { background: linear-gradient(100deg, color-mix(in srgb, var(--cam) 9%, var(--a-yuz)), color-mix(in srgb, var(--mor) 9%, var(--a-yuz))); }
-  .n-g h2 { color: var(--cam); } .n-g.gec h2 { color: var(--uyari); } .n-g.bek h2 { color: var(--m-gid); } .n-ip details .n-g h2 { color: var(--mor); }
-  .n-sat input[type=checkbox] { border-color: var(--cam); } .n-nok { background: var(--mor); }
   /* One sign-in for the whole panel, in the top page so that phones and password managers can fill it (decision 529) */
   #giris { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; overflow-y: auto; background: #0f1535; font: 16px/1.4 "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   #giris[hidden] { display: none; }
@@ -245,7 +239,7 @@
   #bugun .b-plan .git { margin-left: auto; }
   @media (max-width: 899px) { .n-sat { padding: 12px 14px; grid-template-columns: 22px minmax(0, 1fr); } .n-et { grid-column: 2; justify-self: start; } .n-ac { padding: 4px 14px 16px 14px; } .n-g { padding: 14px 14px 8px; } .n-ekle .ust { flex-wrap: wrap; } #bugun .n-ekle .git { width: 100%; } }
   @media (prefers-reduced-motion: reduce) { .n-sat input[type=checkbox] { transition: none; } }
-  @media (max-width: 899px) { .b-ic { padding: 18px 12px 36px; gap: 16px; } .b-uc, .b-yan { gap: 16px; } .b-ust h1 { font-size: 20px; } .b-ust > div:first-child { flex-basis: 100%; } .b-cumle { font-size: 16px; }
+  @media (max-width: 899px) { .b-ic { padding: 18px 16px 36px; gap: 18px; } .b-uc, .b-yan { gap: 16px; } .b-ust h1 { font-size: 20px; } .b-ust > div:first-child { flex-basis: 100%; } .b-cumle { font-size: 16px; }
     .b-para > div { padding: 18px 16px; } .b-rk { font-size: 28px; } .b-eks span:nth-child(even):not(.on) { visibility: hidden; } .b-sag { flex-wrap: wrap; gap: 6px 14px; } .b-sec button { padding: 7px 12px; }
     .b-bas, .b-plan form { padding-left: 16px; padding-right: 16px; } .b-suz { padding: 0 16px 12px; } .b-sat, .b-pl li, .b-yok { padding-left: 16px; padding-right: 16px; }
     .b-saat { grid-template-columns: 1fr; } .b-saat > time { padding: 8px 16px 0; font-weight: 600; } .b-o { padding: 8px 16px; } .b-ic2 { margin: 2px 16px 8px 32px; } .b-ay dd { font-size: 14px; } }
@@ -278,7 +272,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 81;
+  const SURUM = 82;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
