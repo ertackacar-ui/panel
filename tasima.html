@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=78"></script>
+<script src="moduller.js?v=79"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
@@ -1182,7 +1182,8 @@ function renderIc(){
       return '<div class="num'+(n.a==='iptal'?' x':'')+'"><span class="no">'+esc(fmtNo(n.no))+'</span><span class="opn">'+esc(OPAD[n.op]||n.op||'')+'</span>'+islemP+durum+(ek?'<span class="ys">'+esc(ek)+'</span>':'')+(ACIK.has(f.id)?'<div class="neds">'+secKutu(f,n,'op')+secKutu(f,n,'islem')+secKutu(f,n,'durum')+'</div>':'')+'</div>'; }).join('');
     const gizli=f.nums.length-f.hit.length, acik=ACIK.has(f.id), sd=numDurumlar(gizli?{nums:f.hit}:f), ys=yasallar(f), ysB=ys.filter(x=>!dsAd(x)); // filtreli listede sadece eşleşen numaraların durumu (ör. Devir Onaylandı'da iptaller görünmez)
     // Kapalı kart: firma adı, sektör · il · yetkili, son durum. Tıklayınca ayrıntı açılır.
-    const bas='<button type="button" class="row-head" data-ac="'+esc(f.id)+'" aria-expanded="'+acik+'"><span class="ok">'+''+'</span><span class="rh"><h2>'+esc(baslikAd(f))+yeniE(f)+(ysB.length>1?' <span class="ek">+'+(ysB.length-1)+' hat sahibi daha</span>':'')+'</h2>'+'<span class="hs">Hat Sahibi: '+hatSahipleri(f).map(esc).join(' · ')+'</span>'+'<span class="fat">Fatura İsmi: '+esc(f.ad)+'</span>'+'<span class="alt">'+esc([SEK[f.sek]||f.sek,ilAd(f.il),f.kisi].filter(Boolean).join(' · '))+'</span></span><span class="sd">'+sd.map(([ad,c,s])=>'<span class="pill '+c+'">'+esc(ad)+(sd.length>1?' · '+s:'')+'</span>').join('')+(f.sent?'<span class="pill p-warn">Bugün mesaj açıldı</span>':'')+'<span class="cnt">'+f.hit.length+' numara'+(gizli?' <span title="Firmanın toplam numarası">/ '+f.nums.length+'</span>':'')+'</span></span></button>';
+    const ayniAd=(a,b)=>String(a||'').trim().toLocaleUpperCase('tr')===String(b||'').trim().toLocaleUpperCase('tr'); // phone hides a line that only repeats the title
+    const bas='<button type="button" class="row-head" data-ac="'+esc(f.id)+'" aria-expanded="'+acik+'"><span class="ok">'+''+'</span><span class="rh"><h2>'+esc(baslikAd(f))+yeniE(f)+(ysB.length>1?' <span class="ek">+'+(ysB.length-1)+' hat sahibi daha</span>':'')+'</h2>'+'<span class="hs'+(hatSahipleri(f).length===1&&ayniAd(hatSahipleri(f)[0],baslikAd(f))?' ayni':'')+'">Hat Sahibi: '+hatSahipleri(f).map(esc).join(' · ')+'</span>'+'<span class="fat'+(ayniAd(f.ad,baslikAd(f))?' ayni':'')+'">Fatura İsmi: '+esc(f.ad)+'</span>'+'<span class="alt">'+esc([SEK[f.sek]||f.sek,ilAd(f.il),f.kisi].filter(Boolean).join(' · '))+'</span></span><span class="sd">'+sd.map(([ad,c,s])=>'<span class="pill '+c+'">'+esc(ad)+(sd.length>1?' · '+s:'')+'</span>').join('')+(f.sent?'<span class="pill p-warn">Bugün mesaj açıldı</span>':'')+'<span class="cnt">'+f.hit.length+' numara'+(gizli?' <span title="Firmanın toplam numarası">/ '+f.nums.length+'</span>':'')+'</span></span></button>';
     if(!acik) return '<div class="row" id="r_'+esc(f.id)+'">'+bas+'</div>';
     return '<div class="row acik" id="r_'+esc(f.id)+'">'+bas+
       '<div class="meta">'+

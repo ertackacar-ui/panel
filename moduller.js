@@ -183,7 +183,22 @@
       '.mhead #mMenu{display:flex!important;flex:none;width:44px;height:44px;align-items:center;justify-content:center;border:0;background:none;color:var(--fg);border-radius:10px;padding:0}' +
       '.mhead .mod.mod{order:0;flex:1;min-width:0;margin-left:var(--geri,0px);font-size:18px!important;font-weight:600;letter-spacing:-.01em;line-height:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.mhead>.sag{margin-left:auto;display:flex;flex:none;align-items:center;gap:0}.mhead>.sag .tog{width:40px;height:44px;display:flex!important;align-items:center;justify-content:center;padding:0}' +
-      '#chips{flex-wrap:wrap!important;overflow:visible!important;margin-inline:0!important;padding:0!important}' +
+      // CRM-DEV-MOBILE-UI-01 (decision 530): filter rows are ONE line that scrolls sideways; group headers keep amount and arrow on the
+      // first line; a firm's name is written once; fields are 16px so iOS does not zoom; fewer icons in the bar while Geri is there.
+      ':is(#chips,.gd-cips){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:8px!important;margin-inline:-12px!important;padding:0 28px 4px 12px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}' +
+      ':is(#chips,.gd-cips)::-webkit-scrollbar{display:none}:is(#chips,.gd-cips) .chip{flex:0 0 auto;white-space:nowrap;height:34px;padding:0 14px!important;display:inline-flex;align-items:center;gap:6px;font-size:13px}' +
+      'details.gd-acil>summary:has(>.v){display:grid!important;grid-template-columns:auto minmax(0,1fr) auto 20px;column-gap:10px;row-gap:0;align-items:center}' +
+      'details.gd-acil>summary:has(>.v)>.gd-dot{grid-column:1;grid-row:1/3}details.gd-acil>summary:has(>.v)>b:not(.v){grid-column:2;grid-row:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+      'details.gd-acil>summary:has(>.v)>span:not(.ok){grid-column:2;grid-row:2;font-size:12px!important;line-height:1.3;white-space:nowrap}' +
+      'details.gd-acil>summary:has(>.v)>.v{grid-column:3;grid-row:1/3;margin:0!important;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}' +
+      'details.gd-acil>summary:has(>.v)>.ok{grid-column:4;grid-row:1/3;margin:0!important;justify-self:center;flex:none}' +
+      'summary.gd-alt{display:grid!important;grid-template-columns:minmax(0,1fr) auto 20px;column-gap:10px;align-items:center}summary.gd-alt>span{grid-column:1;grid-row:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}summary.gd-alt>small{grid-column:1;grid-row:2;white-space:nowrap}' +
+      'summary.gd-alt>b{grid-column:2;grid-row:1/3;margin:0!important;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}summary.gd-alt>.ok{grid-column:3;grid-row:1/3;margin:0!important;justify-self:center}' +
+      '.gd-filt:has(>button[data-ga="alt-hepsi"]){display:grid;grid-template-columns:1fr 1fr;gap:8px}.gd-filt:has(>button[data-ga="alt-hepsi"])>button{margin:0!important;min-height:42px;white-space:nowrap}' +
+      ':is(.wrap.wrap,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){font-size:16px!important}.wrap.wrap input[type=search]{min-height:44px}' +
+      '.row-head .ayni{display:none!important}.row-head h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.row-head{display:grid!important;grid-template-columns:minmax(0,1fr) 20px;column-gap:10px;row-gap:6px;align-items:center}.row-head>.rh{grid-column:1;grid-row:1}.row-head>.sd{grid-column:1;grid-row:2;justify-content:flex-start;margin:0!important;padding-left:0!important}.row-head>.ok{grid-column:2;grid-row:1/3;align-self:center;justify-self:end}' +
+      '.ds-gerili .mhead :is(#gizle2,#tema2){display:none!important}' +
+      (sayfa === 'omni' ? '' : '.wrap.wrap{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))!important}') +
       '}' +
       // phone: a pop-up window is a sheet as wide as the screen, rising from the bottom; a long one fills the screen and scrolls inside
       '@media (max-width:620px){dialog[open]{box-sizing:border-box;width:100%!important;max-width:100%!important;max-height:100dvh!important;margin:auto 0 0!important;border-radius:16px 16px 0 0!important}}' +
@@ -200,7 +215,9 @@
     // an English word: capitals without the Turkish dotted İ
     if (sayfa === 'omni') document.querySelectorAll('.mhead .mod, .side .sb-grp').forEach((e) => { if (/omnichannel/i.test(e.textContent)) e.lang = 'en'; });
     const g = kabuk && kabuk.document.getElementById('dsGeri'); if (!g) return;
-    const yaz = () => document.documentElement.style.setProperty('--geri', (g.offsetWidth ? g.offsetWidth + (matchMedia('(max-width:899px)').matches ? 8 : 18) : 0) + 'px');
+    const yaz = () => { document.documentElement.style.setProperty('--geri', (g.offsetWidth ? g.offsetWidth + (matchMedia('(max-width:899px)').matches ? 8 : 18) : 0) + 'px'); document.documentElement.classList.toggle('ds-gerili', g.offsetWidth > 0); };
+    // phone: the chosen filter is brought into sight in its one-line row
+    document.addEventListener('click', (e) => { if (!e.target.closest || !e.target.closest('#chips,.gd-cips,.side') || !matchMedia('(max-width:899px)').matches) return; setTimeout(() => document.querySelectorAll(':is(#chips,.gd-cips) .chip[aria-pressed=true]').forEach((c) => { if (c.offsetParent) c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }), 80); });
     matchMedia('(max-width:899px)').addEventListener('change', yaz);
     // a screen of this page picked from the menu while Bugün or Not Defterim covers it: uncover the page
     document.addEventListener('click', (e) => { if (bugunAcik && kabuk.dsBugun && e.target.closest && e.target.closest('.side') && !e.target.closest('.md-grp') && e.target.closest('.nv[data-v], .sf')) kabuk.dsBugun(false); }, true);

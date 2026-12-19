@@ -117,6 +117,9 @@
     #bAd { flex: 1; min-width: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } body.geriVar #bAd { margin-left: 84px; }
     #bugun .b-ust h1 { font-size: 16px; } #bugun .n-ic .b-ust h1 { display: none; } #bugun .n-ic .b-cumle { margin-top: 0; }
     body.menuAcik #bugun, body.menuAcik #dsGeri { visibility: hidden; }
+    .n-sec[role=group] { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px; margin-inline: -12px; padding: 0 28px 4px 12px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+    .n-sec[role=group]::-webkit-scrollbar { display: none; } #bugun .n-sec[role=group] .n-c { flex: 0 0 auto; height: 34px; padding: 0 14px; }
+    #bugun :is(input:not([type=checkbox]), textarea, select) { font-size: 16px; } .b-ic { padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)); }
   }
   .b-k { --ci: var(--a-cizgi); border: 1px solid transparent; border-radius: 10px; min-width: 0; transition: --kp .24s ease-out;
          background: linear-gradient(var(--a-yuz), var(--a-yuz)) padding-box, radial-gradient(620px circle at var(--mx) var(--my), color-mix(in srgb, #5470fe var(--kp), var(--ci)) 0%, color-mix(in srgb, #a66ce6 var(--kp), var(--ci)) 34%, color-mix(in srgb, #ff66c4 var(--kp), var(--ci)) 62%, var(--ci) 100%) border-box; }
@@ -269,7 +272,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 78;
+  const SURUM = 79;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -626,6 +629,7 @@
       (planlar == null ? '' : '<div class="n-ip">' + (liste || '<p class="n-bos">' + (nSuz === 'hepsi' ? 'Defter boş. İlk işinizi yukarıya yazın.' : 'Bu başlıkta kayıt yok.') + '</p>') + '</div>') + '</div>';
     $a('bIpucu').hidden = true;
     const y = $a('notYeni'); if (y && yazilan) { y.value = yazilan[0]; if (yazilan[1]) y.focus(); }
+    const sc = ic.querySelector('.n-sec[role=group] [aria-pressed=true]'); if (sc && matchMedia('(max-width: 899px)').matches) sc.scrollIntoView({ inline: 'center', block: 'nearest' });
   };
   const notCiz = async () => { if (planlar == null) notBoya(); await planOku(); if (ekran === 'not') notBoya(); };
   const planYaz = (id, govde) => planIstek('?id=eq.' + id, { method: 'PATCH', body: JSON.stringify(govde) }).then(planOku).then(() => bugunBoya());
