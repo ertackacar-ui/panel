@@ -168,6 +168,55 @@
   #bugun .b-pl .sil { border: 0; background: none; padding: 2px 4px; color: var(--a-soluk); font-size: 12px; } #bugun .b-pl .sil:hover { color: var(--a-yazi); text-decoration: underline; }
   @media (max-width: 1500px) { .b-uc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .b-uc > .b-yan:last-child { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); align-items: start; } }
   @media (max-width: 1150px) { .b-uc, .b-uc > .b-yan:last-child, .b-para { grid-template-columns: minmax(0, 1fr); } .b-para > div + div { border-left: 0; border-top: 1px solid var(--a-cizgi); } }
+
+  /* Not Defterim (decision 527): the owner's own jobs and notes as one thread; a second screen of the Bugün overlay */
+  .n-ic { max-width: 920px; display: grid; gap: 16px; }
+  .n-ekle { background: var(--a-yuz); border: 1px solid var(--a-cizgi); border-radius: 14px; padding: 14px; display: grid; gap: 10px; }
+  .n-ekle:focus-within { border-color: var(--vurgu); }
+  .n-ekle .ust { display: flex; gap: 8px; }
+  .n-ekle input[type=text] { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--a-yazi); background: none; border: 0; padding: 8px 6px; caret-color: var(--vurgu); }
+  .n-ekle input[type=text]:focus { outline: none; } .n-ekle input[type=text]::placeholder { color: var(--a-soluk); opacity: 1; }
+  #bugun .n-ekle .git { border: 0; border-radius: 10px; padding: 0 20px; min-height: 40px; font-weight: 700; color: var(--zemin); background: var(--a-yazi); }
+  .n-sec { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  #bugun .n-c { border: 1px solid var(--a-cizgi); background: none; border-radius: 999px; padding: 5px 13px; font-size: 13px; font-weight: 500; color: var(--a-soluk); white-space: nowrap; min-height: 32px; }
+  #bugun .n-c:hover { color: var(--a-yazi); border-color: var(--a-soluk); }
+  #bugun .n-c[aria-pressed=true] { background: var(--a-yazi); border-color: var(--a-yazi); color: var(--zemin); font-weight: 700; }
+  .n-c em { font-style: normal; font-weight: 700; margin-left: 6px; opacity: .75; font-variant-numeric: tabular-nums; }
+  .n-sec input[type=date] { font: inherit; font-size: 13px; color: var(--a-yazi); background: var(--zemin); border: 1px solid var(--a-cizgi); border-radius: 999px; padding: 4px 10px; min-height: 32px; color-scheme: light; }
+  :root[data-koyu] .n-sec input[type=date] { color-scheme: dark; }
+  .n-sec .ayr { width: 1px; height: 18px; background: var(--a-cizgi); margin: 0 4px; }
+  .n-ip { background: var(--a-yuz); border: 1px solid var(--a-cizgi); border-radius: 14px; overflow: hidden; }
+  .n-g { display: flex; align-items: baseline; gap: 10px; padding: 16px 18px 8px; }
+  .n-g h2 { font-size: 13px !important; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--a-soluk); }
+  .n-g small { font-size: 12px; color: var(--a-soluk); font-variant-numeric: tabular-nums; }
+  .n-g.gec h2 { color: var(--uyari); } .n-g.bek h2 { color: var(--m-gid); }
+  .n-l { margin: 0; padding: 0; list-style: none; }
+  .n-s { border-top: 1px solid var(--a-cizgi); }
+  .n-sat { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 18px; }
+  .n-sat input[type=checkbox] { appearance: none; width: 22px; height: 22px; margin: 1px 0 0; border: 2px solid var(--a-soluk); border-radius: 50%; cursor: pointer; display: grid; place-items: center; transition: background-color .15s ease-out, border-color .15s ease-out; }
+  .n-sat input[type=checkbox]:hover { border-color: var(--m-tas); }
+  .n-sat input[type=checkbox]:checked { background: var(--m-tas); border-color: var(--m-tas); }
+  .n-sat input[type=checkbox]:checked::after { content: ""; width: 10px; height: 5px; border: solid #fff; border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+  .n-nok { width: 8px; height: 8px; border-radius: 50%; background: var(--vurgu); margin: 8px 7px 0; }
+  #bugun .n-met { border: 0; background: none; padding: 0; text-align: left; font-size: 15px; line-height: 1.45; color: var(--a-yazi); white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+  .n-s.tamam .n-met { color: var(--a-soluk); text-decoration: line-through; }
+  .n-et { font-size: 12px; font-weight: 700; white-space: nowrap; padding: 3px 10px; border-radius: 999px; color: var(--a-soluk); background: var(--a-yumusak); margin-top: 1px; }
+  .n-et.gec { color: #fff; background: var(--uyari); } :root[data-koyu] .n-et.gec, :root[data-koyu] .n-et.bek { color: #101a33; }
+  .n-et.bek { color: #fff; background: var(--m-gid); } .n-et.ok { color: var(--m-tas); }
+  .n-ac { padding: 4px 18px 16px 52px; display: grid; gap: 12px; }
+  .n-ac .bas { font-size: 12px; font-weight: 700; color: var(--a-soluk); margin-bottom: 6px; }
+  .n-ac textarea { width: 100%; min-height: 64px; resize: vertical; font: inherit; color: var(--a-yazi); background: var(--zemin); border: 1px solid var(--a-cizgi); border-radius: 10px; padding: 9px 12px; }
+  .n-ac textarea:focus, .n-ac input[type=text]:focus { outline: none; border-color: var(--vurgu); }
+  .n-ac input[type=text] { font: inherit; font-size: 13px; color: var(--a-yazi); background: var(--zemin); border: 1px solid var(--a-cizgi); border-radius: 999px; padding: 5px 12px; min-height: 32px; width: 150px; }
+  .n-alt { display: flex; gap: 8px; justify-content: space-between; align-items: center; }
+  #bugun .n-kay { border: 0; border-radius: 10px; padding: 8px 16px; font-weight: 700; color: var(--zemin); background: var(--a-yazi); }
+  #bugun .n-sil { border: 0; background: none; padding: 8px 4px; font-size: 13px; color: var(--uyari); } #bugun .n-sil:hover { text-decoration: underline; }
+  .n-bos { padding: 28px 18px; color: var(--a-soluk); text-align: center; }
+  .n-ip details > summary { list-style: none; cursor: pointer; } .n-ip details > summary::-webkit-details-marker { display: none; }
+  .n-ip details > summary h2::after { content: " ▸"; } .n-ip details[open] > summary h2::after { content: " ▾"; }
+  #bugun .b-plan .git { margin-left: auto; }
+  @media (max-width: 899px) { .n-sat { padding: 12px 14px; grid-template-columns: 22px minmax(0, 1fr); } .n-et { grid-column: 2; justify-self: start; } .n-ac { padding: 4px 14px 16px 14px; } .n-g { padding: 14px 14px 8px; } .n-ekle .ust { flex-wrap: wrap; } #bugun .n-ekle .git { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .n-sat input[type=checkbox] { transition: none; } }
   @media (max-width: 899px) { .b-ic { padding: 18px 12px 36px; gap: 16px; } .b-uc, .b-yan { gap: 16px; } .b-ust h1 { font-size: 20px; } .b-ust > div:first-child { flex-basis: 100%; } .b-cumle { font-size: 16px; }
     .b-para > div { padding: 18px 16px; } .b-rk { font-size: 28px; } .b-eks span:nth-child(even):not(.on) { visibility: hidden; } .b-sag { flex-wrap: wrap; gap: 6px 14px; } .b-sec button { padding: 7px 12px; }
     .b-bas, .b-plan form { padding-left: 16px; padding-right: 16px; } .b-suz { padding: 0 16px 12px; } .b-sat, .b-pl li, .b-yok { padding-left: 16px; padding-right: 16px; }
@@ -200,7 +249,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 75;
+  const SURUM = 76;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -255,10 +304,10 @@
     return f;
   };
   // The trail of screens the user came through (owner, 16 Dec 2026). The button and the browser's own Back both walk it.
-  const iz = [], YER = { bugun: 'Bugün', asistan: 'Asistan', satis: 'Satış', portfoy: 'Portföy', tahsilat: 'Tahsilat', tasima: 'Numara Taşıma', omni: 'Omnichannel' };
+  const iz = [], YER = { bugun: 'Bugün', not: 'Not Defterim', asistan: 'Asistan', satis: 'Satış', portfoy: 'Portföy', tahsilat: 'Tahsilat', tasima: 'Numara Taşıma', omni: 'Omnichannel' };
   let sus = Infinity; // no trail while the panel is opening, or while a screen is being opened by the shell itself
   const bugunMu = () => document.body.classList.contains('bugunAcik');
-  const simdi = () => { if (bugunMu()) return { k: 'bugun', y: document.getElementById('bugun').scrollTop }; try { return acik && acik.contentWindow.dsNerede(); } catch { return null; } };
+  const simdi = () => { if (bugunMu()) return { k: window.dsEkran ? window.dsEkran() : 'bugun', y: document.getElementById('bugun').scrollTop }; try { return acik && acik.contentWindow.dsNerede(); } catch { return null; } };
   const izKoy = (x) => { if (!x || sus === Infinity) return; iz.push(x); if (iz.length > 60) iz.shift(); history.pushState(null, '', location.hash); window.dsGeriCiz(); };
   window.dsIz = (f, x) => { if (f === acik && !bugunMu() && Date.now() > sus) izKoy(x); };
   const geriD = document.getElementById('dsGeri');
@@ -272,7 +321,7 @@
   const detayKapat = () => { try { const s = iz[iz.length - 1]; return !bugunMu() && !(s && s.d && acik.contentWindow.dsDetay() === 'kart') && acik.contentWindow.dsDetayKapat(); } catch { return false; } };
   const geriGit = async () => {
     const x = iz.pop(); if (!x) return; sus = Infinity;
-    if (x.k === 'bugun') { window.dsBugun(true); document.getElementById('bugun').scrollTop = x.y; }
+    if (x.k === 'bugun' || x.k === 'not') { window.dsBugun(true, x.k); document.getElementById('bugun').scrollTop = x.y; }
     else { await window.dsGec(x.k, true); try { acik.contentWindow.dsDon(x); } catch {} }
     sus = Date.now() + 500; window.dsGeriCiz();
   };
@@ -487,14 +536,15 @@
     const b = (mail && mail.bekleyen) || []; b.forEach((x) => ekle('data-y="' + esc(x.y) + '"', x.firma || x.kim, konuT(x.konu), (x.acil ? 'Acil · ' : '') + once(x.z), x.acil || Date.now() - new Date(x.z) > 864e5));
     const fazla = mail ? mail.bekleyen_n - b.length : 0, dig = {}; (d.bekleyen || []).filter((x) => !x.benim).forEach((x) => { (dig[x.kisi] = dig[x.kisi] || []).push(x); });
     const ekip = Object.entries(dig).map(([k, a]) => '<button type="button" class="b-sat b-w" data-git="portfoy"><b class="b-tek">' + esc(k) + '</b><em>' + a.length + ' iş</em><small class="b-tek">' + esc(a.slice(0, 2).map((x) => (x.firma ? x.firma + ': ' : '') + x.adim).join(' · ')) + '</small></button>').join('');
-    const st = d.stok || {}, kendi = (planlar || []).map((x) => '<li class="' + (x.bitti ? 'bitti' : '') + '"><input type="checkbox" data-plan="' + esc(x.id) + '"' + (x.bitti ? ' checked' : '') + ' aria-label="Tamamlandı"><span>' + esc(x.metin) + '</span><small>' + (x.tarih < gunStr && !x.bitti ? 'Önceki Günden ' : '') + '<button type="button" class="sil" data-plansil="' + esc(x.id) + '">Sil</button></small></li>').join('');
-    return ['<section class="b-k b-plan"><div class="b-bas"><h2>Bugünün Planı</h2></div><form id="planForm"><input type="text" id="planYeni" maxlength="300" placeholder="Bugün ne yapacaksınız?" aria-label="Yeni Plan"><button>Ekle</button></form>' + (kendi ? '<ul class="b-pl">' + kendi + '</ul>' : '') + '</section>',
+    const st = d.stok || {}, kendi = (planlar || []).filter((x) => x.tur !== 'not' && (x.durum === 'tamam' ? new Date(x.bitis) >= new Date(gunStr + 'T00:00:00+03:00') : x.tarih <= gunStr)).map((x) => '<li class="' + (x.bitti ? 'bitti' : '') + '"><input type="checkbox" data-plan="' + esc(x.id) + '"' + (x.bitti ? ' checked' : '') + ' aria-label="Tamamlandı"><span>' + esc(x.metin) + '</span><small>' + (x.durum === 'bekliyor' ? esc(x.bekleyen || 'Cevap Bekleniyor') + ' ' : x.tarih < gunStr && !x.bitti ? 'Önceki Günden ' : '') + '<button type="button" class="sil" data-plansil="' + esc(x.id) + '">Sil</button></small></li>').join('');
+    return ['<section class="b-k b-plan"><div class="b-bas"><h2>Not Defterim</h2><small>Bugün</small><button type="button" class="git" data-not>Tümünü Aç</button></div><form id="planForm"><input type="text" id="planYeni" maxlength="300" placeholder="Bugün ne yapacaksınız?" aria-label="Yeni Plan"><button>Ekle</button></form>' + (kendi ? '<ul class="b-pl">' + kendi + '</ul>' : '') + '</section>',
       '<div class="b-yan"><section class="b-k"><div class="b-bas"><h2>Sizi Bekleyenler</h2></div>' + (l.join('') || '<p class="b-yok">Bekleyen e-posta, iş ya da teklif yok.</p>') +
       (fazla > 0 ? '<button type="button" class="b-sat" data-git="omni"><span class="git">Cevap bekleyen ' + fazla + ' e-posta daha</span></button>' : '') + '</section>' +
       (ekip ? '<section class="b-k"><div class="b-bas"><h2>Ekipte Bekleyen İşler</h2></div>' + ekip + '</section>' : '') +
       (st.toplam ? '<section class="b-k"><div class="b-bas"><h2>Stok</h2><small>Depoda ' + st.depo + ' · Müşteride ' + st.musteri + (st.yolda ? ' · Yolda ' + st.yolda : '') + (st.servis ? ' · Serviste ' + st.servis : '') + '</small><button type="button" class="git" data-git="portfoy">Aç</button></div></section>' : '') + '</div>'];
   };
   const bugunBoya = () => {
+    if (ekran === 'not') return notBoya();
     const ic = $a('bugunIc'), [b1, b2] = sinir(), rows = olaylar || [], mail = akisV && akisV.mail, kutu = $a('planYeni');
     const [plan, yan] = olaylar ? yanKur(mail) : [];
     const yazilan = kutu ? [kutu.value, document.activeElement === kutu] : null; // a redraw must not eat a half-written plan
@@ -508,8 +558,57 @@
   const planIstek = (yol, o) => fetch(SUPA + '/rest/v1/panel_plan' + yol, { ...o, headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + jeton(), prefer: 'return=minimal' } });
   const planOku = async () => {
     const g = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
-    try { const r = await planIstek('?select=id,metin,bitti,tarih&or=(tarih.eq.' + g + ',bitti.eq.false)&order=bitti,olusturma', {}); planlar = r.ok ? await r.json() : []; } catch { planlar = []; }
+    const eski = new Date(Date.now() - 30 * 864e5).toISOString();
+    try { const r = await planIstek('?select=id,metin,bitti,tarih,durum,bekleyen,tur,bitis&or=(durum.neq.tamam,bitis.gte.' + eski + ')&order=tarih,olusturma', {}); planlar = r.ok ? await r.json() : []; } catch { planlar = []; }
   };
+  // ---- Not Defterim (decision 527) ----
+  let ekran = 'bugun', nSuz = 'hepsi', nAcik = null, nGun = 'bugun', nTur = 'is', nTarih = '';
+  const bugunS = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+  const gunEkle = (g, n) => new Date(new Date(g + 'T12:00:00+03:00').getTime() + n * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+  const gunFark = (a, b) => Math.round((new Date(a + 'T12:00:00+03:00') - new Date(b + 'T12:00:00+03:00')) / 864e5);
+  const pzt = (g) => gunEkle(g, ((8 - new Date(g + 'T12:00:00+03:00').getUTCDay()) % 7) || 7); // the coming Monday, never today
+  const gunAd = (t, g) => t === g ? 'Bugün' : t === gunEkle(g, 1) ? 'Yarın' : gunTR(new Date(t + 'T12:00:00+03:00'), { weekday: 'long', day: 'numeric', month: 'long' });
+  const BEK = ['Müşteriden Cevap Bekleniyor', 'Yusuf Bey Bekleniyor', 'Hasan Bey Bekleniyor', 'Havva Hanım Bekleniyor', 'Operatör Bekleniyor'];
+  const nGrup = (g) => {
+    const p = planlar || [], is = p.filter((x) => x.tur !== 'not');
+    return { gec: is.filter((x) => x.durum === 'acik' && x.tarih < g), bugun: is.filter((x) => x.durum === 'acik' && x.tarih === g), bek: is.filter((x) => x.durum === 'bekliyor'),
+      yak: is.filter((x) => x.durum === 'acik' && x.tarih > g), not: p.filter((x) => x.tur === 'not' && x.durum !== 'tamam'), tamam: p.filter((x) => x.durum === 'tamam').sort((a, b) => String(b.bitis).localeCompare(String(a.bitis))) };
+  };
+  const cip = (ozn, d, ad, secili, n) => '<button type="button" class="n-c" ' + ozn + '="' + esc(d) + '" aria-pressed="' + !!secili + '">' + esc(ad) + (n == null ? '' : '<em>' + n + '</em>') + '</button>';
+  const nSatir = (x, g) => {
+    const gf = gunFark(g, x.tarih), not = x.tur === 'not', acik = nAcik === x.id;
+    const et = x.durum === 'tamam' ? ['ok', 'Tamamlandı'] : x.durum === 'bekliyor' ? ['bek', (x.bekleyen || 'Cevap Bekleniyor') + (gf > 0 ? ' · ' + gf + ' Gün' : '')] : not ? null : gf > 0 ? ['gec', gf + ' Gün Gecikti'] : gf < 0 ? ['', gunAd(x.tarih, g)] : null;
+    return '<li class="n-s' + (x.durum === 'tamam' ? ' tamam' : '') + '">' +
+      '<div class="n-sat">' + (not ? '<span class="n-nok" aria-hidden="true"></span>' : '<input type="checkbox" data-plan="' + esc(x.id) + '"' + (x.durum === 'tamam' ? ' checked' : '') + ' aria-label="Tamamlandı">') +
+      '<button type="button" class="n-met" data-nac="' + esc(x.id) + '" aria-expanded="' + acik + '">' + esc(x.metin) + '</button>' + (et ? '<span class="n-et ' + et[0] + '">' + esc(et[1]) + '</span>' : '') + '</div>' +
+      (acik ? '<form class="n-ac" data-nduz="' + esc(x.id) + '"><textarea maxlength="2000" aria-label="Metin">' + esc(x.metin) + '</textarea>' +
+        (not ? '' : '<div><div class="bas">Durum</div><div class="n-sec">' + cip('data-ndurum', 'acik', 'Yapılacak', x.durum === 'acik') + cip('data-ndurum', 'tamam', 'Tamamlandı', x.durum === 'tamam') + '</div></div>' +
+          '<div><div class="bas">Kimi Bekliyorum?</div><div class="n-sec">' + BEK.map((b) => cip('data-nbek', b, b.replace(' Bekleniyor', '').replace('Müşteriden Cevap', 'Müşteri'), x.durum === 'bekliyor' && x.bekleyen === b)).join('') +
+          '<input type="text" maxlength="60" placeholder="Başka Biri" aria-label="Başka Biri" data-nbaska value="' + (x.durum === 'bekliyor' && !BEK.includes(x.bekleyen) ? esc(String(x.bekleyen || '').replace(/ Bekleniyor$/, '')) : '') + '"></div></div>' +
+          '<div><div class="bas">Hangi Gün?</div><div class="n-sec">' + cip('data-ngun', g, 'Bugün', x.tarih === g) + cip('data-ngun', gunEkle(g, 1), 'Yarın', x.tarih === gunEkle(g, 1)) + cip('data-ngun', pzt(g), 'Pazartesi', x.tarih === pzt(g)) +
+          '<input type="date" aria-label="Tarih Seç" data-ntarih value="' + esc(x.tarih) + '"></div></div>') +
+        '<div class="n-alt"><button class="n-kay">Kaydet</button><button type="button" class="n-sil" data-nsil="' + esc(x.id) + '">Sil</button></div></form>' : '') + '</li>';
+  };
+  const notBoya = () => {
+    const ic = $a('bugunIc'), g = bugunS(), G = nGrup(g), kutu = $a('notYeni'), yazilan = kutu ? [kutu.value, document.activeElement === kutu] : null;
+    const bol = (k, ad, a, sinif) => a.length ? '<div class="n-g ' + (sinif || '') + '"><h2>' + ad + '</h2><small>' + a.length + '</small></div><ul class="n-l">' + a.map((x) => nSatir(x, g)).join('') + '</ul>' : '';
+    const goster = (k) => nSuz === 'hepsi' || nSuz === k || (nSuz === 'bugun' && k === 'gec');
+    const cumle = planlar == null ? 'Notlar okunuyor…' : !(G.gec.length + G.bugun.length + G.bek.length) ? 'Bugün için bekleyen iş yok. Aklınızdakini aşağıya yazın; gününü seçin, gerisini defter hatırlatır.' :
+      [G.bugun.length ? 'Bugün <b>' + G.bugun.length + ' iş</b> var' : 'Bugün için yeni iş yok', G.gec.length ? '<b>' + G.gec.length + ' iş</b> gecikti' : '', G.bek.length ? '<b>' + G.bek.length + ' konuda</b> cevap bekleniyor' : ''].filter(Boolean).join(', ') + '.';
+    const liste = planlar == null ? '' : (goster('gec') ? bol('gec', 'Geciken', G.gec, 'gec') : '') + (goster('bugun') ? bol('bugun', 'Bugün', G.bugun) : '') + (goster('bek') ? bol('bek', 'Cevap Bekleniyor', G.bek, 'bek') : '') +
+      (goster('yak') ? bol('yak', 'Yaklaşanlar', G.yak) : '') + (goster('not') ? bol('not', 'Notlar', G.not) : '') +
+      (nSuz === 'tamam' ? bol('tamam', 'Tamamlananlar', G.tamam) : nSuz === 'hepsi' && G.tamam.length ? '<details class="n-s"><summary class="n-g"><h2>Tamamlananlar</h2><small>' + G.tamam.length + '</small></summary><ul class="n-l">' + G.tamam.map((x) => nSatir(x, g)).join('') + '</ul></details>' : '');
+    ic.innerHTML = '<div class="n-ic"><header class="b-ust"><div><h1>Not Defterim</h1><p class="b-cumle">' + cumle + '</p></div></header>' +
+      '<form class="n-ekle" id="notForm"><div class="ust"><input type="text" id="notYeni" maxlength="2000" placeholder="' + (nTur === 'not' ? 'Aklınızdaki notu yazın' : 'Ne yapılacak? Örnek: Örnek firmayı ara, teklifi sor') + '" aria-label="Yeni Kayıt"><button class="git">Ekle</button></div>' +
+      '<div class="n-sec">' + cip('data-nyg', 'bugun', 'Bugün', nGun === 'bugun') + cip('data-nyg', 'yarin', 'Yarın', nGun === 'yarin') + cip('data-nyg', 'pzt', 'Pazartesi', nGun === 'pzt') + '<input type="date" id="notTarih" aria-label="Başka Bir Gün" min="' + g + '" value="' + (nGun === 'tarih' ? esc(nTarih) : '') + '">' +
+      '<span class="ayr" aria-hidden="true"></span>' + cip('data-nyt', 'is', 'İş', nTur === 'is') + cip('data-nyt', 'not', 'Not', nTur === 'not') + '</div></form>' +
+      '<div class="n-sec" role="group" aria-label="Süzgeç">' + [['hepsi', 'Tümü', null], ['bugun', 'Bugün', G.bugun.length + G.gec.length], ['bek', 'Cevap Bekleniyor', G.bek.length], ['yak', 'Yaklaşanlar', G.yak.length], ['not', 'Notlar', G.not.length], ['tamam', 'Tamamlananlar', G.tamam.length]].map(([k, a, n]) => cip('data-nsuz', k, a, nSuz === k, n)).join('') + '</div>' +
+      (planlar == null ? '' : '<div class="n-ip">' + (liste || '<p class="n-bos">' + (nSuz === 'hepsi' ? 'Defter boş. İlk işinizi yukarıya yazın.' : 'Bu başlıkta kayıt yok.') + '</p>') + '</div>') + '</div>';
+    $a('bIpucu').hidden = true;
+    const y = $a('notYeni'); if (y && yazilan) { y.value = yazilan[0]; if (yazilan[1]) y.focus(); }
+  };
+  const notCiz = async () => { if (planlar == null) notBoya(); await planOku(); if (ekran === 'not') notBoya(); };
+  const planYaz = (id, govde) => planIstek('?id=eq.' + id, { method: 'PATCH', body: JSON.stringify(govde) }).then(planOku).then(() => bugunBoya());
   // sessiz: refresh behind the scenes, keep what is on screen until the new data is there
   let istekNo = 0;
   const bugunCiz = async (sessiz) => {
@@ -530,7 +629,7 @@
     const tok = jeton(); if (!tok || Date.now() - sonEsitleme < 12e4) return; sonEsitleme = Date.now();
     try { const r = await fetch(SUPA + '/functions/v1/omnichannel-eposta', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + tok }, body: '{}' }); const j = await r.json(); if (j.yeni > 0 && document.body.classList.contains('bugunAcik')) bugunCiz(true); } catch {}
   };
-  setInterval(() => { if (document.body.classList.contains('bugunAcik') && !document.hidden) { bugunCiz(true); epostaEsitle(); } }, 18e4);
+  setInterval(() => { if (!document.body.classList.contains('bugunAcik') || document.hidden) return; if (ekran !== 'not') { bugunCiz(true); epostaEsitle(); } else if (!document.activeElement.closest('#notForm, .n-ac')) notCiz(); }, 18e4);
   addEventListener('storage', (e) => { if (e.key === 'gizli' && olaylar) bugunBoya(); });
   const ipucu = (e) => { const h = e.target.closest && e.target.closest('[data-ip]'), k = $a('bIpucu'); if (!h) { k.hidden = true; return; }
     const [a, b] = h.dataset.ip.split('|'), r = h.getBoundingClientRect(); k.replaceChildren(Object.assign(document.createElement('b'), { textContent: a }), b); k.hidden = false;
@@ -543,19 +642,34 @@
   const solAyarla = () => { try { const s = acik && acik.contentDocument.querySelector('.side'); document.body.style.setProperty('--sol', (s ? Math.round(s.getBoundingClientRect().width) : 0) + 'px'); } catch {} };
   let solGozcu = null;
   window.dsSol = () => { solAyarla(); try { solGozcu && solGozcu.disconnect(); solGozcu = new ResizeObserver(solAyarla); solGozcu.observe(acik.contentDocument.querySelector('.side')); } catch {} };
-  window.dsBugun = (ac = true) => {
-    if (ac && !bugunMu()) izKoy(simdi());
+  window.dsEkran = () => ekran;
+  window.dsBugun = (ac = true, hangi = 'bugun') => {
+    if (ac && (!bugunMu() || ekran !== hangi)) izKoy(simdi());
+    if (ac) { if (ekran !== hangi) $a('bugun').scrollTop = 0; ekran = hangi; }
     document.body.classList.toggle('bugunAcik', ac);
-    try { acik && acik.contentWindow.dsBugunIsaret && acik.contentWindow.dsBugunIsaret(ac); } catch {}
+    try { acik && acik.contentWindow.dsBugunIsaret && acik.contentWindow.dsBugunIsaret(ac, ekran); } catch {}
     if (!ac) return;
-    history.replaceState(null, '', '#bugun'); document.title = 'Bugün · Dijital Santral';
+    history.replaceState(null, '', '#' + ekran); document.title = (ekran === 'not' ? 'Not Defterim' : 'Bugün') + ' · Dijital Santral';
     window.dsSol(); window.dsGeriCiz();
+    if (ekran === 'not') { notCiz(); return; }
     bugunCiz(!!olaylar); epostaEsitle();
   };
   $a('bugunIc').addEventListener('click', (e) => {
     const a = e.target.closest('[data-ar]'); if (a) { aralik = a.dataset.ar; suz = ''; akisHep = false; acikG.clear(); bugunCiz(); return; }
     if (e.target.closest('[data-hep]')) { akisHep = true; bugunBoya(); return; }
     const z = e.target.closest('[data-suz]'); if (z) { suz = z.dataset.suz; bugunBoya(); return; }
+    if (e.target.closest('[data-not]')) { window.dsBugun(true, 'not'); return; }
+    const b = (s) => e.target.closest('[' + s + ']'), sat = e.target.closest('[data-nduz]'), sid = sat && sat.dataset.nduz;
+    let n;
+    if ((n = b('data-nsuz'))) { nSuz = n.dataset.nsuz; notBoya(); return; }
+    if ((n = b('data-nyg'))) { nGun = n.dataset.nyg; notBoya(); $a('notYeni').focus(); return; }
+    if ((n = b('data-nyt'))) { nTur = n.dataset.nyt; notBoya(); $a('notYeni').focus(); return; }
+    if ((n = b('data-nac'))) { nAcik = nAcik === n.dataset.nac ? null : n.dataset.nac; notBoya(); return; }
+    if ((n = b('data-ndurum'))) { nAcik = null; planYaz(sid, { durum: n.dataset.ndurum }); return; }
+    if ((n = b('data-nbek'))) { nAcik = null; planYaz(sid, { durum: 'bekliyor', bekleyen: n.dataset.nbek }); return; }
+    if ((n = b('data-ngun'))) { nAcik = null; planYaz(sid, { tarih: n.dataset.ngun }); return; }
+    if ((n = b('data-nsil'))) { nAcik = null; planIstek('?id=eq.' + n.dataset.nsil, { method: 'DELETE' }).then(planOku).then(() => bugunBoya()); return; }
+    if (e.target.closest('#notForm, .n-ac')) return;
     const ps = e.target.closest('[data-plansil]'); if (ps) { planIstek('?id=eq.' + ps.dataset.plansil, { method: 'DELETE' }).then(planOku).then(bugunBoya); return; }
     if (e.target.closest('[data-plan], #planForm')) return;
     const y = e.target.closest('[data-y]'); if (y) { // open that conversation in Omnichannel
@@ -563,10 +677,21 @@
     const g = e.target.closest('[data-git]'); if (g) window.dsGec(g.dataset.git);
   });
   $a('bugunIc').addEventListener('change', (e) => {
+    const nt = e.target.closest('[data-ntarih]'); if (nt && nt.value) { nAcik = null; planYaz(nt.closest('[data-nduz]').dataset.nduz, { tarih: nt.value }); return; }
+    if (e.target.id === 'notTarih') { nTarih = e.target.value; nGun = nTarih ? 'tarih' : 'bugun'; notBoya(); return; }
     const c = e.target.closest('[data-plan]'); if (!c) return;
     planIstek('?id=eq.' + c.dataset.plan, { method: 'PATCH', body: JSON.stringify({ bitti: c.checked, bitis: c.checked ? new Date().toISOString() : null }) }).then(planOku).then(bugunBoya);
   });
   $a('bugunIc').addEventListener('submit', async (e) => {
+    if (e.target.id === 'notForm') { e.preventDefault();
+      const m = $a('notYeni').value.trim(), g = bugunS(); if (!m) return;
+      const r = await planIstek('', { method: 'POST', body: JSON.stringify({ metin: m, tur: nTur, tarih: nGun === 'yarin' ? gunEkle(g, 1) : nGun === 'pzt' ? pzt(g) : nGun === 'tarih' && nTarih ? nTarih : g }) });
+      if (!r.ok) { $a('notYeni').placeholder = 'Kaydedilemedi. Biraz sonra yeniden deneyin.'; $a('notYeni').value = ''; return; }
+      $a('notYeni').value = ''; await planOku(); notBoya(); $a('notYeni').focus(); return; }
+    if (e.target.matches('.n-ac')) { e.preventDefault();
+      const m = e.target.querySelector('textarea').value.trim(), bs = e.target.querySelector('[data-nbaska]'), kim = bs && bs.value.trim(), eskiK = (planlar.find((x) => x.id === e.target.dataset.nduz) || {}).bekleyen || '';
+      if (!m) return; nAcik = null;
+      planYaz(e.target.dataset.nduz, kim && kim + ' Bekleniyor' !== eskiK && !/Bekleniyor$/.test(kim) ? { metin: m, durum: 'bekliyor', bekleyen: kim + ' Bekleniyor' } : { metin: m }); return; }
     if (e.target.id !== 'planForm') return; e.preventDefault();
     const m = $a('planYeni').value.trim(); if (!m) return;
     const r = await planIstek('', { method: 'POST', body: JSON.stringify({ metin: m }) });
@@ -576,7 +701,7 @@
   addEventListener('resize', solAyarla);
 
   const ilk = location.hash.slice(1);
-  window.dsGec(ilk in MOD && ilk !== 'asistan' ? ilk : 'tahsilat').then(() => { if (!ilk || ilk === 'bugun') window.dsBugun(true); sus = Date.now() + 2500; });
+  window.dsGec(ilk in MOD && ilk !== 'asistan' ? ilk : 'tahsilat').then(() => { if (!ilk || ilk === 'bugun') window.dsBugun(true); else if (ilk === 'not') window.dsBugun(true, 'not'); sus = Date.now() + 2500; });
   if (ilk === 'asistan') window.dsAsistan(true);
 })();
 </script>
