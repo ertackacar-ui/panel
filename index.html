@@ -99,6 +99,16 @@
   #dsGeri span { font-weight: 400; color: var(--a-soluk); } #dsGeri:hover { border-color: var(--vurgu); } #dsGeri:focus-visible { outline: 2px solid #896eef; outline-offset: 2px; } #dsGeri[hidden] { display: none; }
   body.geriVar .b-ic { padding-top: 68px; }
   .b-tb { display: none; }
+  /* One sign-in for the whole panel, in the top page so that phones and password managers can fill it (decision 529) */
+  #giris { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; overflow-y: auto; background: #0f1535; font: 16px/1.4 "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #giris[hidden] { display: none; }
+  #giris form { width: min(360px, 100%); display: grid; gap: 12px; background: #fff; color: #0f1535; padding: 28px; border-radius: 18px; box-sizing: border-box; }
+  #giris h1 { margin: 0; font-size: 20px; text-align: center; } #giris h1 + small { text-align: center; color: #4a5672; font-size: 13px; margin: -8px 0 6px; }
+  #giris label { display: grid; gap: 4px; font-size: 13px; }
+  #giris input { font: inherit; font-size: 16px; padding: 11px 12px; border: 1px solid #c9ccdc; border-radius: 10px; background: #fff; color: #0f1535; box-sizing: border-box; width: 100%; }
+  #giris input:focus { outline: 2px solid #896eef; outline-offset: 1px; }
+  #giris button { font: inherit; font-weight: 700; padding: 12px; border: 0; border-radius: 10px; color: #fff; background: linear-gradient(90deg, #896eef, #cb6ad8); cursor: pointer; } #giris button:disabled { opacity: .6; cursor: default; }
+  #giris p { margin: 0; min-height: 1.4em; font-size: 13px; color: #b3261e; text-align: center; }
   @media (max-width: 899px) {
     #dsGeri { top: 6px; left: 52px; padding: 8px 14px 8px 8px; box-shadow: none; } #dsGeri span { display: none; }
     body.geriVar .b-ic { padding-top: 18px; }
@@ -233,6 +243,7 @@
   @media (prefers-reduced-motion: reduce) { iframe, #cubuk, #asis, #asisArka { transition: none !important; } }
 </style>
 <div id="cubuk"></div>
+<div id="giris" hidden><form id="girisF" method="post" action="#"><h1>Dijital Santral</h1><small>CRM Girişi</small><label for="girisE">E-posta Adresi<input id="girisE" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label><label for="girisS">Şifre<input id="girisS" name="password" type="password" autocomplete="current-password" required></label><button id="girisB">Giriş Yap</button><p role="alert" id="girisH"></p></form></div>
 <section id="bugun" aria-label="Bugün"><div class="b-tb"><button type="button" id="bMenu" aria-label="Menüyü Aç"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><b id="bAd">Bugün</b></div><div class="b-ic" id="bugunIc"></div></section>
 <div id="bIpucu" role="status" hidden></div>
 <button type="button" id="dsGeri" hidden></button>
@@ -258,7 +269,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 77;
+  const SURUM = 78;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -715,6 +726,23 @@
   addEventListener('resize', solAyarla);
 
   const ilk = location.hash.slice(1);
+  // Not signed in: one form here, in the top page; the modules load after it. The session is stored the way the modules' own
+  // Supabase client keeps it, so each of them finds the person signed in.
+  if (!jeton()) {
+    $a('giris').hidden = false; cubuk.classList.remove('yuk');
+    $a('girisF').addEventListener('submit', async (e) => {
+      e.preventDefault(); const h = $a('girisH'), b = $a('girisB'); h.textContent = ''; b.disabled = true;
+      try {
+        const r = await fetch(SUPA + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH }, body: JSON.stringify({ email: $a('girisE').value.trim(), password: $a('girisS').value }) });
+        const j = await r.json().catch(() => null);
+        if (!r.ok || !j || !j.access_token) { h.textContent = r.status === 400 ? 'E-posta adresi ya da şifre hatalı.' : 'Giriş yapılamadı. İnternet bağlantınızı kontrol edin.'; b.disabled = false; return; }
+        if (!j.expires_at) j.expires_at = Math.round(Date.now() / 1000) + (j.expires_in || 3600);
+        localStorage.setItem('sb-' + new URL(SUPA).hostname.split('.')[0] + '-auth-token', JSON.stringify(j));
+        location.reload();
+      } catch { h.textContent = 'Giriş yapılamadı. İnternet bağlantınızı kontrol edin.'; b.disabled = false; }
+    });
+    return;
+  }
   window.dsGec(ilk in MOD && ilk !== 'asistan' ? ilk : 'tahsilat').then(() => { if (!ilk || ilk === 'bugun') window.dsBugun(true); else if (ilk === 'not') window.dsBugun(true, 'not'); sus = Date.now() + 2500; });
   if (ilk === 'asistan') window.dsAsistan(true);
 })();
