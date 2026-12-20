@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=94"></script>
+<script src="moduller.js?v=95"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -3158,8 +3158,10 @@ const Isler = (() => {
     // the announcement step's one message (decisions 614, 618): what to do, who to reach, keys, hours and WHICH announcements;
     // the texts themselves are not repeated, they are in the voiced files. "[[ZIP]]" is where the server puts the download link when the ZIP is too big to attach.
     const ay = m.anons_ayar && typeof m.anons_ayar === 'object' ? m.anons_ayar : {}, CL = { donerek: 'Dönerek (Adil)', sirayla: 'Sırayla', karisik: 'Karışık', hepsi: 'Hepsi Birden' };
-    const tusS = Object.entries(ay.tus && typeof ay.tus === 'object' ? ay.tus : {}).filter(([, d]) => Array.isArray(d) && String(d[0] || '').trim()).map(([n, d]) => `${n} Tuşu · ${String(d[0]).trim()} :: ${[String(d[1] || '').trim() || 'dahili yazılmadı', CL[d[2]]].filter(Boolean).join(' · ')}`);
-    const kuyruk = tusS.length || ay.op ? `\n## Tuşlama ve Kuyruklar\n${tusS.join('\n')}${tusS.length ? '\n' : ''}Tuşlanmazsa (Operatör) :: ${[String(ay.op || '').trim() || 'dahili yazılmadı', CL[ay.opc]].filter(Boolean).join(' · ')}\n` : '';
+    // the technician needs the numbers and the chosen ring mode, not a sentence: "Sırayla: önce 102; … 103; en son 101" -> "102, 103, 101" (owner, 21 Dec 2026)
+    const dahiliSade = (s) => { const x = String(s || '').trim(); return /[a-zçğıöşü]/i.test(x) ? (x.match(/\d[\d ]*\d/g) || []).map((n) => n.trim()).join(', ') || x : x; };
+    const tusS = Object.entries(ay.tus && typeof ay.tus === 'object' ? ay.tus : {}).filter(([, d]) => Array.isArray(d) && String(d[0] || '').trim()).map(([n, d]) => `${n} Tuşu · ${String(d[0]).trim()} :: ${[dahiliSade(d[1]) || 'dahili yazılmadı', CL[d[2]]].filter(Boolean).join(' · ')}`);
+    const kuyruk = tusS.length || ay.op ? `\n## Tuşlama ve Kuyruklar\n${tusS.join('\n')}${tusS.length ? '\n' : ''}Tuşlanmazsa (Operatör) :: ${[dahiliSade(ay.op) || 'dahili yazılmadı', CL[ay.opc]].filter(Boolean).join(' · ')}\n` : '';
     const yogun = (ay.sec || []).includes('yogunluk-veya-cevapsiz') && Number(ay.dah) > 0 ? `\n## Yoğunluk Kuralı\nFirmada ${ay.dah} dahili var. Aynı anda ${ay.dah} çağrı doluyken gelen ${Number(ay.dah) + 1}. çağrıya yoğunluk anonsu okunsun.\n` : '';
     const saatler = ay.saat ? `\n## Çalışma Saatleri\n${String(ay.saat).split(/\s*\n\s*/).filter(Boolean).map((x) => '- ' + x).join('\n')}\n` : '';
     const AD = Array.isArray(ay.an) ? Object.fromEntries(ay.an.map((x) => [x[1], x[0]])) : {}, sesler = anonsDosya(i.id);
