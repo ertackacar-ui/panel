@@ -962,7 +962,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 @media (max-width:760px){.o-alt{flex-wrap:wrap}.o-sec2{flex:1 1 100%}#hazirSec{flex:1 1 100%}.o-alt>.o-btn.main{flex:1}#fmAlan{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=91" defer></script>
+<script src="moduller.js?v=92" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1450,11 +1450,13 @@ function anMetin(){ const v=anDeger(); $('anDlg').dataset.sek=v.sek;
   anSakla(); }
 // anFa: the form was opened for a firm straight from its Portföy job card, not from the conversation in view (decision 558)
 let anFa=null, anIs=null; const anAd=()=>anFa!=null?anFa:(S[sec]?ad(S[sec])||'':''), anAnahtar=()=>'anons:'+anAd();
-function anNesne(){ const v=anDeger(); return {sek:v.sek,firma:v.firma,oku:$('anOku').value,dosya:$('anDosya').value,wa:v.wa,mail:v.mail,bas:v.bas,ogle:v.ogle,hi:v.hi,il:v.il,kay:v.kay,saat:v.saat,dah:v.dah,sec:v.sec,op:v.op,opc:v.opc,tus:Object.fromEntries(v.tusl.map(([n,b,d,c])=>[n,c?[b,d,c]:[b,d]]))}; }
-let anPf=null, anYazT=0;
+function anNesne(){ const v=anDeger(); return {sek:v.sek,firma:v.firma,oku:$('anOku').value,dosya:$('anDosya').value,wa:v.wa,mail:v.mail,bas:v.bas,ogle:v.ogle,hi:v.hi,il:v.il,kay:v.kay,saat:v.saat,dah:v.dah,sec:v.sec,op:v.op,opc:v.opc,tus:Object.fromEntries(v.tusl.map(([n,b,d,c])=>[n,c?[b,d,c]:[b,d]])),an:anListe(v)}; }
+// [name, file, text] of every chosen announcement, as it reads in the form now; left out when it would not fit the firm record
+function anListe(v){ const L=anSablon(v), A=[...document.querySelectorAll('.an-m')].map(m=>{ const x=L.find(y=>y.k===m.dataset.k); return x?[x.ad,x.dosya,m.value.trim()]:null; }).filter(Boolean); return JSON.stringify(A).length<15000?A:[]; }
+let anPf=null, anYazT=0, anYazF=null;
 function anSakla(){ const o=anNesne(); try{ localStorage.setItem(anAnahtar(),JSON.stringify(o)); }catch(e){}
-  if(CANLI&&anPf){ clearTimeout(anYazT); const id=anPf; anYazT=setTimeout(async()=>{ const {error}=await sb.rpc('portfoy_anons_ayar_yaz',{p_musteri:id,p_ayar:o});
-    $('anDurum').textContent=error?'Portföy\'e kaydedilemedi ('+(error.message||'hata')+'); bilgiler bu bilgisayarda duruyor.':'Portföy firma kaydına kaydedildi.'; },1200); } }
+  if(CANLI&&anPf){ clearTimeout(anYazT); const id=anPf; anYazF=async()=>{ anYazF=null; const {error}=await sb.rpc('portfoy_anons_ayar_yaz',{p_musteri:id,p_ayar:o});
+    $('anDurum').textContent=error?'Portföy\'e kaydedilemedi ('+(error.message||'hata')+'); bilgiler bu bilgisayarda duruyor.':'Portföy firma kaydına kaydedildi.'; }; anYazT=setTimeout(()=>anYazF&&anYazF(),1200); } }
 let anSesD=null, gEk=null; // last voicing {klasor,dosyalar,imza}; files to attach to the open task
 const anImza=()=>JSON.stringify([...document.querySelectorAll('.an-m')].map(m=>[m.dataset.k,m.value.trim()]));
 async function anOkut(btn){ const v=anDeger(), L=anSablon(v), M=[...document.querySelectorAll('.an-m')];
@@ -1490,10 +1492,12 @@ function anDoldur(k){ const fa=anAd();
 function anAc(firma,id,is){ anFa=firma||null; anIs=is||null; let k={}; try{ k=JSON.parse(localStorage.getItem(anAnahtar())||'{}'); }catch(e){}
   const fa=anAd(); $('anBas').textContent='Anons Formu: '+fa; anPf=null; anSesD=null; $('anSes').innerHTML='';
   $('anDurum').textContent=CANLI?'Portföy firma kaydı aranıyor…':'Formu doldurun; metinler şablondan kendiliğinden oluşur.';
-  anDoldur(k); $('anDlg').showModal(); if(CANLI) id?anPfYukle(id,fa):anPortfoy(fa); }
+  anDoldur(k); const yb=document.querySelector('#anDlg [data-a="anYusuf"]'); if(yb) yb.textContent=anIs?'Kaydet ve Karta Dön':'Yusuf\'a Görev Hazırla';   // from a job card the one message goes out from the card (decision 614)
+  $('anDlg').showModal(); if(CANLI) id?anPfYukle(id,fa):anPortfoy(fa); }
 window.dsAnonsAc=(firma,id,is)=>{ document.querySelectorAll('dialog[open]').forEach(d=>d.close()); anAc(firma,id,is); };
 // opened from a job card: closing the form (or the task window after it) goes back to that card and refreshes it
-function anDon(){ if(anFa==null||$('anDlg').open||$('gDlg').open) return; anFa=null; try{ parent.dsAnonsBitti(); }catch(e){} }
+async function anDon(){ if(anFa==null||$('anDlg').open||$('gDlg').open) return; anFa=null; if(anYazF){ clearTimeout(anYazT); try{ await anYazF(); }catch(e){} }   // the card must reload what was just typed
+  try{ parent.dsAnonsBitti(); }catch(e){} }
 setTimeout(()=>['anDlg','gDlg'].forEach(i=>$(i)&&$(i).addEventListener('close',()=>setTimeout(anDon,50))));
 async function anPortfoy(fa){ const f=FIRMA[fa]||{};
   const {data:id,error}=await sb.rpc('portfoy_musteri_bul',{p_vkn:f.vkn||'',p_ad:fa});
@@ -1550,7 +1554,7 @@ document.addEventListener('click',ev=>{
   if(a==='anons'){ $('gmenu').classList.remove('ac'); anAc(); return; }
   if(a==='anKapat'){ $('anDlg').close(); return; }
   if(a==='anOkut'){ anOkut(b); return; }
-  if(a==='anYusuf'){ anGorev(); return; }
+  if(a==='anYusuf'){ if(anIs){ anSakla(); $('anDlg').close(); return; } anGorev(); return; }
   if(a==='adEkle'){ const t=$('adBaslik').value.trim(); if(!t) return bildir('Önce adımın adını yazın.'); if((s.adim||[]).some(x=>trKucuk(x.baslik)===trKucuk(t))) return bildir('Bu adım zaten var.'); adimEkle(s,[[t,$('adKime').value]]); return; }
   if(a==='gecmis'){ gecmisGoster(s); return; }
   if(a==='acil'){ $('gmenu').classList.remove('ac'); const y=!(s.t&&s.t.acil); takipYaz(s,{acil:y}); bildir(y?'Acil olarak işaretlendi':'Acil işareti kaldırıldı'); return; }
