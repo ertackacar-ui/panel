@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=95"></script>
+<script src="moduller.js?v=96"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2342,7 +2342,7 @@ const Isler = (() => {
         : teknikAd ? (yon() ? `Sıra ${kisi(ak.sorumlu) || 'Teknik Destek'} tarafında. Önce haber verin; "Yapıldı" cevabı gelince adımı kapatın.` : 'Kurulumu yapın, bitince düğmeye basın; sıra kendiliğinden ilerler.')
         : g.includes('senaryo') ? ''
         : ak.baslik === 'Numara Taşıma' ? 'Santral ve senaryo hazır. Taşımayı Numara Taşıma ekranından yürütün; numaralar orada taşındı olunca bu adım kendiliğinden onaylanır.'
-        : ak.mesaj === 'egitim' ? 'Teslim formunu hazırlayın ve firmaya e-postayla gönderin.' : ak.baslik === 'Ödeme ve Muhasebe' ? 'Ödemeyi ya da ödeme talimatını alın, faturayı Paraşüt\'te açın.'
+        : ak.mesaj === 'egitim' ? 'Müşteriye Mesaj ile kullanım rehberini ve teslim formunun onay bağlantısını gönderin.' : ak.baslik === 'Ödeme ve Muhasebe' ? 'Ödemeyi ya da ödeme talimatını alın, faturayı Paraşüt\'te açın.'
         : ak.mesaj === 'bilgilendirme' ? 'Son adım: destek, panel ve fatura bilgilerini tek mesajla gönderin.' : kurIs && ak.sira === 1 ? 'Santral türünü, dahili paketini ve adresi kontrol edin.' : '';
       const ek2 = ekler.filter(([, e]) => !(cihazAd && String(e) === "MAC'li Cihaz"));
       const pl = plan(i), plTop = pl.bizden + pl.kendi + pl.soft + pl.cep, plD = planDahili(i);
@@ -2443,6 +2443,10 @@ const Isler = (() => {
     return true;
   }
   // The text with its placeholders filled for this job's firm; a missing value is written as a visible gap, never left as {…}.
+  // Public pages the customer opens (guide, form approval) sit next to the panel's own pages.
+  const SAYFA = 'https://ertackacar-ui.github.io/panel/', TO = {};
+  const REHBERLER = [{ re: /T30/i, ad: 'Yealink T30', url: SAYFA + 'rehber-yealink-t30.html' }];
+  const rehber = (L) => REHBERLER.find((r) => (L || []).some((c) => c.tur !== 'vpn' && r.re.test(c.model || '')));
   function mesajDoldur(kod, isId) {
     const i = S.is.find((x) => x.id === isId), m = i && S.musteri.find((x) => x.id === i.musteri_id), kg = KG[isId];
     const v = (x, yok) => String(x ?? '').trim() || yok;
@@ -2452,7 +2456,11 @@ const Isler = (() => {
     let t = String(S.mesajlar?.[kod] || ''); if (!L.length) t = t.replace(/[^\n]*\n?\{CIHAZLAR\}\n*/g, '');   // no device: the list and its title go
     if (!i || !vpnVar(i)) t = t.replace(/[^\n]*\{VPN_HAT\}[^\n]*\n?/g, '');   // the VPN line only where the VPN partner installs something
     d.VPN_HAT = v(S.mesajlar?.vpn_hat, '[VPN Hattı Yok]');
-    return t.replace(/\{(FIRMA|TAKIP_NO|KARGO|PARASUT|CIHAZLAR|VPN_HAT)\}/g, (_, k) => d[k]);
+    // Eğitim ve Teslim (decision 625): the guide of the phone model the firm has, and the form's approval link. A part whose link is missing is left out whole.
+    const rh = rehber(L), ok2 = TO[isId];
+    d.REHBER = rh ? `[${rh.ad} Kullanım Rehberini Aç](${rh.url})` : ''; d.ONAY = ok2 ? `[Teslim Formunu Gör ve Onayla](${SAYFA}teslim.html?k=${ok2})` : '';
+    t = t.split(/\n{2,}/).filter((b) => !['REHBER', 'ONAY'].some((k) => b.includes(`{${k}}`) && !d[k])).join('\n\n');
+    return t.replace(/\{(FIRMA|TAKIP_NO|KARGO|PARASUT|CIHAZLAR|VPN_HAT|REHBER|ONAY)\}/g, (_, k) => d[k]);
   }
   // ---- answer inside the firm's running mail (decision 492). Omnichannel keeps the conversations in `mesajlar`; its function sends the reply in the same thread with the company card and signature.
   async function yazismalar(mid) {
@@ -2469,7 +2477,8 @@ const Isler = (() => {
     .replace(/(?<![\d=])0\d{3} \d{3} (?:\d{4}|\d{2} \d{2})(?!\d)/g, '==$&==');
   // The same message for WhatsApp, which has no colours or tables: bold titles, bold courier facts and numbers.
   const selam = (t) => t.replace(/^Merhaba ([^,\n]{2,80}),[ \t]*(\S?)/, (_, ad, h) => `Merhaba ${adBas(ad)},${h ? '\n\n' + h.toLocaleUpperCase('tr') : ''}`);
-  const waMetni = (t) => selam(t).replace(/^([^\n:*]{3,60}):[ \t]*$/gm, '*$1*').replace(/^- (Kargo Firması|Takip Numarası): (.+)$/gm, '- $1: *$2*').replace(/^- VPN cihazı: (.+?) · MAC/gm, '- $1 (VPN cihazı) · MAC').replace(/(?<![\d*])0\d{3} \d{3} (?:\d{4}|\d{2} \d{2})(?!\d)/g, '*$&*');
+  const duzLink = (t) => t.replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g, '$1: $2');
+  const waMetni = (t) => selam(duzLink(t)).replace(/^([^\n:*]{3,60}):[ \t]*$/gm, '*$1*').replace(/^- (Kargo Firması|Takip Numarası): (.+)$/gm, '- $1: *$2*').replace(/^- VPN cihazı: (.+?) · MAC/gm, '- $1 (VPN cihazı) · MAC').replace(/(?<![\d*])0\d{3} \d{3} (?:\d{4}|\d{2} \d{2})(?!\d)/g, '*$&*');
   // After a mail: a short WhatsApp note, because the customer sees WhatsApp first (owner, 17 Dec 2026, decision 496).
   const mailHaberi = (ad, konu, kod, kg) => [`Merhaba ${adBas(ad)},`, '', `Size *${konu.replace(/\*/g, '')}* konulu bir e-posta gönderdik. ${kod === 'kargo' ? 'Kargo bilgileriniz ve kurulum adımları e-postada yer alıyor.' : 'Ayrıntılar e-postada yer alıyor.'}`, ...(kod === 'kargo' && kg?.takip_no ? ['', `Kargo: *${kg.kargo_firma || '-'}*`, `Takip Numarası: *${kg.takip_no}*`] : []),
     '', 'E-postamızı inceleyip yanıtlamanızı rica ederiz. Göremezseniz spam klasörünüze de bakabilirsiniz.', '', '*Dijital Santral Operasyon Ekibi*'].join('\n');
@@ -2484,12 +2493,13 @@ const Isler = (() => {
     const rakam = (x) => String(x?.deger || '').replace(/\D/g, '');
     const posta = il.find((x) => x.tur === 'eposta' && /@/.test(x.deger || ''))?.deger || '';
     const wa = rakam(il.find((x) => x.tur === 'whatsapp' && rakam(x)) || il.find((x) => x.tur === 'cep' && ana && x.kisi_id === ana.id && rakam(x)) || il.find((x) => x.tur === 'cep' && rakam(x)));
+    if (msj.egitim && mesajUygun('egitim', i) && firmaCihaz(i.musteri_id).length) TO[isId] = await dene(() => api.rpc('portfoy_teslim_link', { p_is: isId, p_html: teslimHtml(isId) }), TO[isId] || '');
     const kod = a?.mesaj && msj[a.mesaj] && mesajUygun(a.mesaj, i) ? a.mesaj : ''; let kanal = 'kopya';
     const d = $('#dlg');
     d.innerHTML = `<div class="dlg"><h3>Müşteriye Mesaj</h3>
       <span style="color:var(--muted);font-size:13px">${esc(m?.ad || '')}${a ? ' · ' + esc(a.baslik) : ''}</span>
       <label>Hazır Mesaj<select id="mKod"><option value="">Mesaj Seçin</option>${[...new Set([...Object.keys(MSJ), ...Object.keys(msj)])].filter((k) => msj[k] && mesajUygun(k, i)).map((k) => `<option value="${esc(k)}" ${k === kod ? 'selected' : ''}>${esc(MSJ[k] || k)}</option>`).join('')}</select></label>
-      <label>Mesaj<textarea id="mMetin" rows="${['bilgilendirme', 'kargo'].includes(kod) ? 14 : 6}">${esc(kod ? mesajDoldur(kod, isId) : '')}</textarea></label>
+      <label>Mesaj<textarea id="mMetin" rows="${['bilgilendirme', 'kargo', 'egitim'].includes(kod) ? 14 : 6}">${esc(kod ? mesajDoldur(kod, isId) : '')}</textarea></label>
       ${posta ? '<label>E-posta<select id="mYaz"><option value="">Yazışmalara Bakılıyor…</option></select></label>' : ''}
       <span id="mAck" style="color:var(--muted);font-size:13px">Göndermeden önce metni düzeltebilirsiniz. WhatsApp'tan ya da kopyalayarak gönderdiyseniz sonra Gönderildi'ye basın; mesaj işin geçmişine yazılır.</span>
       <div class="note" id="mNot" hidden></div>
@@ -2502,7 +2512,7 @@ const Isler = (() => {
     $('#kKapat').onclick = () => d.close();
     $('#mKod').onchange = (e) => { $('#mMetin').value = e.target.value ? mesajDoldur(e.target.value, isId) : ''; };
     $('[data-mkopya]', d).onclick = async () => { const t = metin(); if (!t) return not('Önce mesajı yazın.'); if (eksikMi(t)) return;
-      try { await navigator.clipboard.writeText(t); } catch { const x = $('#mMetin'); x.focus(); x.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} if (!ok) return not('Kopyalanamadı; metni seçip elle kopyalayın.'); }
+      try { await navigator.clipboard.writeText(duzLink(t)); } catch { const x = $('#mMetin'); x.focus(); x.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} if (!ok) return not('Kopyalanamadı; metni seçip elle kopyalayın.'); }
       not('Mesaj kopyalandı. Müşteriye gönderdikten sonra Gönderildi\'ye basın.', true); };
     $('[data-mwa]', d).onclick = () => { if (!wa) return; const t = metin(); if (!t) return not('Önce mesajı yazın.'); if (eksikMi(t)) return;
       kanal = 'whatsapp'; window.open(`https://wa.me/${wa}?text=${encodeURIComponent(waMetni(t))}`, '_blank', 'noopener'); };
@@ -2532,7 +2542,7 @@ const Isler = (() => {
       if (!d.open) d.showModal(); };
     $('[data-mposta]', d).onclick = () => { if (!posta) return; const t = metin(); if (!t) return not('Önce mesajı yazın.'); if (eksikMi(t)) return;
       const y = YZ.find((x) => x.id === $('#mYaz').value); if (y) return onizle(y, t);
-      kanal = 'eposta'; window.open('https://mail.google.com/mail/?authuser=info%40dijitalsantral.com&view=cm&fs=1&to=' + encodeURIComponent(posta) + '&su=' + encodeURIComponent('Dijital Santral - ' + (MSJ[$('#mKod').value] || 'Bilgilendirme')) + '&body=' + encodeURIComponent(t), '_blank', 'noopener');
+      kanal = 'eposta'; window.open('https://mail.google.com/mail/?authuser=info%40dijitalsantral.com&view=cm&fs=1&to=' + encodeURIComponent(posta) + '&su=' + encodeURIComponent('Dijital Santral - ' + (MSJ[$('#mKod').value] || 'Bilgilendirme')) + '&body=' + encodeURIComponent(duzLink(t)), '_blank', 'noopener');
       not('E-posta Gmail\'de açıldı. Gönderdikten sonra burada Gönderildi\'ye basın.', true); };
     $('[data-mgonder]', d).onclick = async (ev) => { const t = metin(), b = ev.currentTarget; if (!t) return not('Önce mesajı yazın.'); if (eksikMi(t)) return; b.disabled = true;
       try { await api.ekle('portfoy_is_mesaj', { is_id: isId, adim_id: a?.id || null, kod: $('#mKod').value || null, metin: t, kanal }); d.close(); await yenile(); uyar('Mesaj işin akışına yazıldı.', true); }
