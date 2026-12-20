@@ -962,7 +962,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 @media (max-width:760px){.o-alt{flex-wrap:wrap}.o-sec2{flex:1 1 100%}#hazirSec{flex:1 1 100%}.o-alt>.o-btn.main{flex:1}#fmAlan{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=93" defer></script>
+<script src="moduller.js?v=94" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1103,7 +1103,9 @@ const ROLLER={yonetici:['Yönetici (Siz)',null],muhasebe:['Muhasebe',['muhasebe'
 const KART_ESC = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const KART_INLINE = (t) => KART_ESC(t)
   .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-  .replace(/==(.+?)==/g, '<b style="color:#5470FE">$1</b>');
+  .replace(/==(.+?)==/g, '<b style="color:#5470FE">$1</b>')
+  // [text](https://…): a button-like link (the address is already escaped; only https is linked)
+  .replace(/\[([^\]\n]{1,80})\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" style="display:inline-block;background:#101A33;color:#ffffff;font-weight:bold;text-decoration:none;padding:10px 18px;border-radius:10px">$1</a>');
 const KART_AD = "Dijital Santral Operasyon Ekibi";
 // The typed sign-off is replaced by the signature image, so a mail never carries two signatures.
 const KART_ADSATIR = /^\s*(Dijital Santral( (Destek|Muhasebe|Operasyon Ekibi))?|Ertaç Kaçar|Dijital Santral Ticaret Ltd\. Şti\.)\s*$/;
@@ -1137,7 +1139,7 @@ function kartHtml(metin, imzaSrc) {
 function kartMetin(metin) {
   const lines = metin.replace(/\r/g, "").trimEnd().split("\n");
   while (lines.length && (KART_ADSATIR.test(lines[lines.length - 1]) || !lines[lines.length - 1].trim())) lines.pop();
-  return lines.map((l) => l.replace(/^## /, "").replace(/^= /, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/==(.+?)==/g, "$1").replace(/ :: /g, ": ")).join("\n") +
+  return lines.map((l) => l.replace(/^## /, "").replace(/^= /, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/==(.+?)==/g, "$1").replace(/\[([^\]\n]{1,80})\]\((https:\/\/[^\s)]+)\)/g, "$1: $2").replace(/ :: /g, ": ")).join("\n") +
     `\n\n${KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 

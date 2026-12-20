@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=93"></script>
+<script src="moduller.js?v=94"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
@@ -1860,14 +1860,18 @@ $('nacUyari').onclick=()=>goster('hatirlatma');
 })();
 </script>
 
-<style>.reh{margin:14px 0 4px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+<style>.reh{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.reh>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 52px;gap:10px;align-items:baseline;cursor:pointer;list-style:none}.reh>summary::-webkit-details-marker{display:none}
+.reh>summary b{font-size:14px}.reh>summary small{color:var(--muted);font-size:12px;white-space:nowrap}
+.reh>summary::after{content:'Göster';font-size:13px;text-decoration:underline;text-underline-offset:4px;text-align:right;color:var(--muted)}.reh[open]>summary::after{content:'Gizle'}.reh[open]>summary{margin-bottom:10px}
+.reh>summary:focus-visible{outline:2px solid #896eef;outline-offset:2px;border-radius:8px}
 .reh-b{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:12px}
 .reh-b b{font-size:14px}
 .reh-b small{color:var(--muted);font-size:12px;margin-right:auto}
-.reh-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.reh-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
 .reh-g figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .reh-qr{background:#fff;padding:6px;border-radius:8px;line-height:0}
-.reh-qr svg{width:96px;height:96px;display:block}
+.reh-qr svg{width:84px;height:84px;display:block}
 .reh-g figcaption{display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--muted);min-width:0;max-width:100%}
 .reh-g figcaption b{color:var(--fg);font-size:13px;overflow-wrap:anywhere}
 .reh-g .mono{font-variant-numeric:tabular-nums}
@@ -1906,10 +1910,12 @@ function rehKisiler(f){ const firma=baslikAd(f)||f.ad, tam=f.ad||firma, out=[], 
     const n0=out.length; ekle({ad,etiket:e,gorev:'',tel:[t[k]],eposta:[],keys:[k]},true); if(out.length>n0&&ad) adli[anah]=out[out.length-1]; });
   return {out,kaynak:'Bu kartın alanları'}; }
 function rehDosyaAdi(s){ return rehAd(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'firma'; }
+const REHA=new Set(); document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.classList&&d.classList.contains('reh')&&d.dataset.rehf) d.open?REHA.add(d.dataset.rehf):REHA.delete(d.dataset.rehf); },true);
 function rehCiz(){ if(typeof qrcode==='undefined') return; const list=document.getElementById('list'); if(!list) return;
   list.querySelectorAll('.row.acik').forEach(row=>{ if(row.querySelector('.reh')) return; const f=find(row.id.replace(/^r_/,'')); if(!f) return; const {out,kaynak}=rehKisiler(f);
-    const kutu=document.createElement('div'); kutu.className='reh';
-    kutu.innerHTML='<div class="reh-b"><b>Rehbere Kaydet</b><small>Telefonla okutun: kişi adı, görevi, telefonu ve firması hazır gelir.</small>'+(out.length>1?'<button type="button" class="sm" data-reh="hepsi">Hepsini Dosya Olarak İndir</button>':'')+'</div>'+
+    // closed until asked for (decision 619); which firms' blocks are open survives the redraws
+    const kutu=document.createElement('details'); kutu.className='reh'; kutu.dataset.rehf=f.id; kutu.open=REHA.has(f.id);
+    kutu.innerHTML='<summary><b>Rehbere Kaydet</b><small>'+(out.length?out.length+' Kişi':'Kişi Yok')+'</small></summary><div class="reh-b"><small>Telefonla okutun: kişi adı, görevi, telefonu ve firması hazır gelir.</small>'+(out.length>1?'<button type="button" class="sm" data-reh="hepsi">Hepsini Dosya Olarak İndir</button>':'')+'</div>'+
       (out.length?'<div class="reh-g">'+out.map(p=>'<figure><div class="reh-qr">'+rehQr(rehVcard(p))+'</div><figcaption><b>'+esc(p.ad?rehAd(p.ad):rehAd(p.firma)+' '+p.etiket)+'</b>'+(p.keys?'<input class="reh-ad" data-reh-k="'+p.keys.join(',')+'" value="'+esc(p.ad||'')+'" placeholder="Kişi Adı Yaz" maxlength="60" aria-label="Bu numaranın sahibinin adı">':'')+(p.gorev?'<span>'+esc(p.gorev)+'</span>':'')+p.tel.map(n=>'<span class="mono">'+esc(fmtNo(n))+'</span>').join('')+'</figcaption></figure>').join('')+'</div><div class="reh-k">Kaynak: '+kaynak+'</div>':'<div class="reh-bos">Rehbere kaydedilecek cep numarası yok.</div>');
     kutu._k=out; row.appendChild(kutu); }); }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-reh="hepsi"]'); if(!b) return; const kutu=b.closest('.reh'), row=b.closest('.row'), f=find(row.id.replace(/^r_/,'')); if(!kutu||!f) return;

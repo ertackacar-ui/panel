@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=93"></script>
+<script src="moduller.js?v=94"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1190,7 +1190,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 @media (max-width:1100px){.pf-g4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.pf-g4{grid-template-columns:1fr}}
 .pf-simdi .kim .et{color:var(--muted)}
 .pf-kl{display:flex;flex-direction:column;list-style:none;margin:0;padding:0}
-.pf-adl{gap:0}.pf-adl>summary{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;justify-content:space-between;cursor:pointer;list-style:none}.pf-adl>summary::-webkit-details-marker{display:none}.pf-adl>summary small{font-size:12px;color:var(--muted)}.pf-adl[open]>summary{margin-bottom:8px}.pf-adl:not([open])>summary::after{content:'Göster';font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.pf-adl{gap:0}.pf-adl>summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(96px,auto) 52px;gap:10px;align-items:baseline;cursor:pointer;list-style:none}.pf-adl>summary small{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.pf-adl>summary::after{text-align:right}.pf-adl[open]>summary::after{content:'Gizle';font-size:13px;text-decoration:underline;text-underline-offset:4px}.pf-adl>summary::-webkit-details-marker{display:none}.pf-adl>summary small{font-size:12px;color:var(--muted)}.pf-adl[open]>summary{margin-bottom:8px}.pf-adl:not([open])>summary::after{content:'Göster';font-size:13px;text-decoration:underline;text-underline-offset:4px}
 .pf-ks{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);gap:1px 12px;padding:0 0 16px;font-size:13px}.pf-ks:last-child{padding-bottom:0}.pf-ks:not(:last-child)::before{content:'';position:absolute;left:11.5px;top:26px;bottom:2px;width:1px;background:var(--line)}
 .pf-ks .no{grid-row:1/span 3;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);font-size:12px;font-weight:600;color:var(--muted);box-sizing:border-box}.pf-ks .no .pf-ik{width:14px;height:14px;stroke-width:2.6}
 .pf-ks .ad{line-height:24px;min-width:0;overflow-wrap:anywhere}.pf-ks .ad em{font-style:normal;font-size:12px;font-weight:600;color:var(--bar);margin-left:8px;white-space:nowrap}.pf-ks .kim,.pf-ks .kbl{grid-column:2;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px}.pf-ks .kbl:empty{display:none}.pf-ug{font:inherit;font-size:12px;font-weight:600;border:0;border-radius:999px;padding:4px 10px;margin-top:4px;background:var(--warn-soft);color:var(--warn)!important;cursor:pointer;text-decoration:none}.pf-ug:hover{text-decoration:underline}.pf-g2.bir .pf-lb{font-size:0;gap:0}.pf-g2.bir .pf-in{font-size:14px}
@@ -1335,7 +1335,9 @@ const api = (() => {
 const KART_ESC = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const KART_INLINE = (t) => KART_ESC(t)
   .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-  .replace(/==(.+?)==/g, '<b style="color:#5470FE">$1</b>');
+  .replace(/==(.+?)==/g, '<b style="color:#5470FE">$1</b>')
+  // [text](https://…): a button-like link (the address is already escaped; only https is linked)
+  .replace(/\[([^\]\n]{1,80})\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" style="display:inline-block;background:#101A33;color:#ffffff;font-weight:bold;text-decoration:none;padding:10px 18px;border-radius:10px">$1</a>');
 const KART_AD = "Dijital Santral Operasyon Ekibi";
 // The typed sign-off is replaced by the signature image, so a mail never carries two signatures.
 const KART_ADSATIR = /^\s*(Dijital Santral( (Destek|Muhasebe|Operasyon Ekibi))?|Ertaç Kaçar|Dijital Santral Ticaret Ltd\. Şti\.)\s*$/;
@@ -1369,7 +1371,7 @@ function kartHtml(metin, imzaSrc) {
 function kartMetin(metin) {
   const lines = metin.replace(/\r/g, "").trimEnd().split("\n");
   while (lines.length && (KART_ADSATIR.test(lines[lines.length - 1]) || !lines[lines.length - 1].trim())) lines.pop();
-  return lines.map((l) => l.replace(/^## /, "").replace(/^= /, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/==(.+?)==/g, "$1").replace(/ :: /g, ": ")).join("\n") +
+  return lines.map((l) => l.replace(/^## /, "").replace(/^= /, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/==(.+?)==/g, "$1").replace(/\[([^\]\n]{1,80})\]\((https:\/\/[^\s)]+)\)/g, "$1: $2").replace(/ :: /g, ": ")).join("\n") +
     `\n\n${KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 
@@ -2338,7 +2340,7 @@ const Isler = (() => {
       const ne = cihazAd ? 'Kim neyle konuşacak? Bir kutuya basın ya da kaç dahili olduğunu yazın.' : kargoAd ? (cihazsiz(i) ? 'Telefon gitmiyor; VPN cihazını bağlayın ve kargo bilgisini yazın.' : 'Kutuya koyduğunuz cihazları bağlayın, kargo firmasını ve takip numarasını yazın.')
         : yerAd ? `Adnan Bey cihazları yerinde kurar. Bitince adımı kapatın, sonra ${kisi(sonra?.sorumlu) || 'Teknik Destek'} için Haber Ver'e basın.`
         : teknikAd ? (yon() ? `Sıra ${kisi(ak.sorumlu) || 'Teknik Destek'} tarafında. Önce haber verin; "Yapıldı" cevabı gelince adımı kapatın.` : 'Kurulumu yapın, bitince düğmeye basın; sıra kendiliğinden ilerler.')
-        : g.includes('senaryo') ? 'Okuttuğunuz anonsları ve senaryoyu kontrol edin. Adımı bitirince teknik ekibe haberi siz gönderirsiniz.'
+        : g.includes('senaryo') ? ''
         : ak.baslik === 'Numara Taşıma' ? 'Santral ve senaryo hazır. Taşımayı Numara Taşıma ekranından yürütün; numaralar orada taşındı olunca bu adım kendiliğinden onaylanır.'
         : ak.mesaj === 'egitim' ? 'Teslim formunu hazırlayın ve firmaya e-postayla gönderin.' : ak.baslik === 'Ödeme ve Muhasebe' ? 'Ödemeyi ya da ödeme talimatını alın, faturayı Paraşüt\'te açın.'
         : ak.mesaj === 'bilgilendirme' ? 'Son adım: destek, panel ve fatura bilgilerini tek mesajla gönderin.' : kurIs && ak.sira === 1 ? 'Santral türünü, dahili paketini ve adresi kontrol edin.' : '';
@@ -2360,7 +2362,7 @@ const Isler = (() => {
         ${kargoAd && yon() ? kargoKutu(i, kg) : ''}
         ${teknikAd && g.includes('cihaz_mac') ? `<div class="pf-krl"><b>Kurulacak:</b> ${[m?.santral_turu ? ST_[m.santral_turu] : '', `${kulD ?? m?.dahili ?? '–'} dahili`, i.cihaz_plan ? planOzet(i) : cihazsiz(i) ? CH[i.cihaz] : `${cih.length} cihaz`].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
         ${yon() && teknikSira(i.id) ? (() => { const z = haberZamani(i.id, ak); return bolum(z ? 'tamam' : 'bekle', `${kim} İçin Haber`, z ? `son gönderim ${saat(z)}` : 'henüz gönderilmedi; siz göndermeden gitmez', `<button class="pf-btn" data-haber="${i.id}">${z ? 'Yeniden Haber Ver' : 'Haber Ver'}</button>`, ''); })() : ''}
-        ${snGoster ? `${senaryoFormu(i.musteri_id, i.id)}<div class="pf-kb"><button class="pf-btn" data-kdosya="${i.id}" data-tur="anons">Anons Dosyası Ekle</button><span style="color:var(--muted);font-size:12.5px">Yalnız elinizde hazır bir ses dosyası varsa kullanın.</span></div>` : ''}
+        ${snGoster ? `${senaryoFormu(i.musteri_id, i.id, true)}<div class="pf-kb"><button class="pf-btn" data-kdosya="${i.id}" data-tur="anons">Anons Dosyası Ekle</button><span style="color:var(--muted);font-size:12.5px">Yalnız elinizde hazır bir ses dosyası varsa kullanın.</span></div>` : ''}
         ${ak.baslik === 'Numara Taşıma' ? (() => { const b = kd.tasima, N = b?.nums || [], kalan = N.filter((n) => !n.bitti).length, dg = '<button class="pf-btn" data-tasimaac="">Numara Taşıma\'yı Aç</button>';
           if (!b) return bolum('bekle', 'Numaralar', 'taşıma bilgisi okunamadı', dg, '');
           if (!b.kayit) return bolum('eksik', 'Numaralar', 'bu firma için Numara Taşıma\'da kayıt yok', dg, '<p class="pf-bos">Numara Taşıma\'da Yeni Müşteri ile kaydı açın ve taşınacak numaraları yazın.</p>');
@@ -2545,7 +2547,7 @@ const Isler = (() => {
     try { if (!m) throw 0; parent.dsAnonsAc(m.ad, m.id, isId || null).catch(() => uyar('Anons Formu açılamadı. Omnichannel\'ı bir kez açıp yeniden deneyin.')); } catch { uyar('Anons Formu yalnız panelin içinde açılır.'); } };
   window.dsAnonsYenile = () => yenile();
   const CALMA = { donerek: 'Dönerek (Adil)', sirayla: 'Sırayla', karisik: 'Karışık', hepsi: 'Hepsi Birden' };   // ring modes chosen in the Anons Formu (decision 610)
-  function senaryoFormu(mid, isId = '') {
+  function senaryoFormu(mid, isId = '', sade = false) {   // sade: the job card's step, buttons only (decision 617)
     const m = S.musteri.find((x) => x.id === mid), a = m?.anons_ayar && typeof m.anons_ayar === 'object' ? m.anons_ayar : null, s = senaryo(mid), v = s?.veri || {};
     const sat = (l, x) => x ? `<div class="pf-kis"><span style="color:var(--muted)">${l}</span><span style="text-align:right">${esc(x)}</span></div>` : '';
     const tus = a?.tus && typeof a.tus === 'object' ? Object.entries(a.tus).map(([k, d]) => `${k}: ${Array.isArray(d) ? d.map((x, n) => n === 2 ? CALMA[x] || x : x).filter(Boolean).join(' — ') : d}`).join(' · ') : '';
@@ -2553,8 +2555,8 @@ const Isler = (() => {
     const yeni = a ? [sat('Firma', a.firma), sat('Anons Metni Adı', a.oku), sat('Mesai Saatleri', a.hi), sat('Öğle Arası', a.ogle), sat('Operatör', [a.op, CALMA[a.opc]].filter(Boolean).join(' — ')), sat('Tuşlama', tus), sat('WhatsApp', a.wa), sat('E-posta', a.mail)].join('') : '';
     const eski = s ? [sat('Sabit Numaralar', v.numaralar), sat('Dahililer', (v.dahililer || []).map((d) => [d.no, d.kisi].filter(Boolean).join(' ')).join(', ')), sat('Karşılayan', v.karsilayan), sat('Karşılama Anonsu', v.karsilama), sat('Mesai', me), sat('Mesai Dışı Anonsu', v.mesai_disi)].join('') : '';
     return `<div style="display:flex;flex-direction:column;gap:6px">
-      ${yeni || eski ? '' : '<span style="color:var(--muted);font-size:13px">Anons bilgisi henüz girilmemiş. Omnichannel\'daki Anons Formu\'ndan doldurulur.</span>'}
-      ${yeni}${eski ? `<h4 style="margin:6px 0 0">Eski Senaryo Kaydı</h4>${eski}` : ''}
+      ${sade || yeni || eski ? '' : '<span style="color:var(--muted);font-size:13px">Anons bilgisi henüz girilmemiş. Omnichannel\'daki Anons Formu\'ndan doldurulur.</span>'}
+      ${sade ? '' : `${yeni}${eski ? `<h4 style="margin:6px 0 0">Eski Senaryo Kaydı</h4>${eski}` : ''}`}
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${snYazar() ? `<button type="button" class="pf-btn" data-omni="${mid}" data-ois="${isId}">Anonsu Düzenle ve Okut</button>` : ''}
         ${a?.guncelleme ? `<span style="color:var(--muted);font-size:12px">Son Değişiklik: ${esc(String(a.guncelleme).slice(0, 10).split('-').reverse().join('.'))}</span>` : ''}</div></div>`;
   }
@@ -3115,7 +3117,10 @@ const Isler = (() => {
   async function adimGeri(id) {
     const a = S.adim.find((x) => x.id === id); if (!a) return;
     if (!confirm(`"${a.baslik}" adımı yeniden açılsın mı?\n\nİş bu adıma geri döner. Yazılan bilgiler, dosyalar ve gönderilen mesajlar silinmez.`)) return;
-    try { await api.degistir('portfoy_is_adim', { id }, { durum: 'bekliyor' }); GERI.add(id); if (S.kk) S.kk.hata = ''; await yenile(); uyar(`${a.baslik} adımı yeniden açıldı.`, true); } catch (e) { hata(e); }
+    const i = S.is.find((x) => x.id === a.is_id), eski = { durum: a.durum, tamamlanma: a.tamamlanma, tamamlayan: a.tamamlayan, isDurum: i?.durum, kapanis: i?.kapanis };
+    Object.assign(a, { durum: 'bekliyor', tamamlanma: null, tamamlayan: null }); if (i) Object.assign(i, { durum: 'acik', kapanis: null }); GERI.add(id); if (S.kk) { S.kk.hata = ''; S.kk.eksik = []; } ciz();
+    try { await api.degistir('portfoy_is_adim', { id }, { durum: 'bekliyor' }); uyar(`${a.baslik} adımı yeniden açıldı.`, true); yenile().catch(() => {}); }
+    catch (e) { Object.assign(a, { durum: eski.durum, tamamlanma: eski.tamamlanma, tamamlayan: eski.tamamlayan }); if (i) Object.assign(i, { durum: eski.isDurum, kapanis: eski.kapanis }); GERI.delete(id); ciz(); hata(e); }
   }
   async function adimKapat(id, durum) {
     const kartta = S.v === 'is', a0 = S.adim.find((x) => x.id === id), i0 = S.is.find((x) => x.id === a0?.is_id), kurulum = i0 && ['santral_yerinde', 'santral_uzaktan'].includes(i0.sablon), bitti = durum === 'tamam';
@@ -3147,31 +3152,35 @@ const Isler = (() => {
     const yet = S.kisi.filter((k) => k.musteri_id === m.id).sort((x, y2) => y2.ana - x.ana)[0]?.ad, tel = S.iletisim.filter((x) => x.musteri_id === m.id && ['whatsapp', 'cep'].includes(x.tur)).sort((x, y2) => (y2.tur === 'whatsapp') - (x.tur === 'whatsapp'))[0]?.deger, kime = [yet, tel && telYaz(tel)].filter(Boolean).join(' · ');
     // everyone else at the firm with a phone, so the technician can reach someone when the first contact does not answer (owner, 21 Dec 2026)
     const telK = (kid) => [...new Set(S.iletisim.filter((x) => x.musteri_id === m.id && x.kisi_id === kid && ['cep', 'whatsapp', 'sabit'].includes(x.tur)).map((x) => telYaz(x.deger)))].filter((t) => !tel || t !== telYaz(tel)).join(', ');
-    const diger = S.kisi.filter((k) => k.musteri_id === m.id && k.ad && k.ad !== yet).sort((x, y2) => y2.ana - x.ana).map((k) => [k.ad + (k.gorev ? ` (${k.gorev})` : ''), telK(k.id)]).filter(([, t]) => t).map((x) => x.join(' · ')).join('; ');
+    const diger = S.kisi.filter((k) => k.musteri_id === m.id && k.ad && k.ad !== yet).sort((x, y2) => y2.ana - x.ana).map((k) => [k.ad + (k.gorev ? ` (${k.gorev})` : ''), telK(k.id)]).filter(([, t]) => t).map((x) => x.join(' · '));
+    const kisiler = kime || diger.length ? `\n## Ulaşılacak Kişiler\n${[kime && `**${yet || 'Firma'}** (Yetkili)${tel ? ' · ' + telYaz(tel) : ''}`, ...diger].filter(Boolean).map((x) => '- ' + x).join('\n')}\n` : '';
     const sat = (l, v) => v ? `${l} :: ${v}\n` : '', is = (L) => `\n## Yapılacaklar\n${L.map((x, n) => `${n + 1}. ${x}`).join('\n')}\n`, son = '\nElinize sağlık, teşekkürler.\n';  // a colleague, not an order (owner, 20 Dec 2026)
-    // the announcement step's one message carries everything the technician needs: texts, keys, ring modes, the busy rule (decision 614)
-    const ay = m.anons_ayar && typeof m.anons_ayar === 'object' ? m.anons_ayar : {}, CL = { donerek: 'Dönerek (Adil): her yeni çağrı sıradaki dahiliden başlar', sirayla: 'Sırayla: her çağrı ilk yazılan dahiliden başlar, cevap yoksa sıradakine geçer', karisik: 'Karışık: dahililer rastgele sırayla çalar', hepsi: 'Hepsi Birden: bütün dahililer aynı anda çalar' };
-    const tusS = Object.entries(ay.tus && typeof ay.tus === 'object' ? ay.tus : {}).filter(([, d]) => Array.isArray(d) && String(d[0] || '').trim()).map(([n, d]) => `- **${n}** tuşu (${String(d[0]).trim()}) :: ${String(d[1] || '').trim() || 'dahili yazılmadı'}${CL[d[2]] ? ` · ${CL[d[2]]}` : ''}`);
-    const kuyruk = tusS.length || ay.op ? `\n## Tuşlama ve Kuyruklar\n${tusS.join('\n')}${tusS.length ? '\n' : ''}- **Tuşlanmazsa** (Operatör) :: ${String(ay.op || '').trim() || 'dahili yazılmadı'}${CL[ay.opc] ? ` · ${CL[ay.opc]}` : ''}\n` : '';
+    // the announcement step's one message (decisions 614, 618): what to do, who to reach, keys, hours and WHICH announcements;
+    // the texts themselves are not repeated, they are in the voiced files. "[[ZIP]]" is where the server puts the download link when the ZIP is too big to attach.
+    const ay = m.anons_ayar && typeof m.anons_ayar === 'object' ? m.anons_ayar : {}, CL = { donerek: 'Dönerek (Adil)', sirayla: 'Sırayla', karisik: 'Karışık', hepsi: 'Hepsi Birden' };
+    const tusS = Object.entries(ay.tus && typeof ay.tus === 'object' ? ay.tus : {}).filter(([, d]) => Array.isArray(d) && String(d[0] || '').trim()).map(([n, d]) => `${n} Tuşu · ${String(d[0]).trim()} :: ${[String(d[1] || '').trim() || 'dahili yazılmadı', CL[d[2]]].filter(Boolean).join(' · ')}`);
+    const kuyruk = tusS.length || ay.op ? `\n## Tuşlama ve Kuyruklar\n${tusS.join('\n')}${tusS.length ? '\n' : ''}Tuşlanmazsa (Operatör) :: ${[String(ay.op || '').trim() || 'dahili yazılmadı', CL[ay.opc]].filter(Boolean).join(' · ')}\n` : '';
     const yogun = (ay.sec || []).includes('yogunluk-veya-cevapsiz') && Number(ay.dah) > 0 ? `\n## Yoğunluk Kuralı\nFirmada ${ay.dah} dahili var. Aynı anda ${ay.dah} çağrı doluyken gelen ${Number(ay.dah) + 1}. çağrıya yoğunluk anonsu okunsun.\n` : '';
-    const metinler = Array.isArray(ay.an) && ay.an.length ? `\n## Anons Metinleri\n${ay.an.map((x, n) => `${n + 1}. **${x[0]}** (${x[1]})\n"${x[2]}"`).join('\n\n')}\n` : '';
-    if ((a.gerekli || []).includes('senaryo')) return `${ust}**${m.ad}** için ${eksik.length ? 'senaryo ve anons kurulumu için sıra sizde.' : 'senaryo ve anonslar hazır; uygun olduğunuzda kurabilirsiniz.'}\n\n${sat('Santral', ST_[m.santral_turu])}${sat('Dahili', kul)}${sat('Yetkili', kime)}${sat('Diğer Kişiler', diger)}${sat('Çalışma Saatleri', m.anons_ayar?.saat && String(m.anons_ayar.saat).replace(/\s*\n\s*/g, ' · '))}${is([anonsDosya(i.id).length ? `Bu e-postadaki ZIP dosyasında ${anonsDosya(i.id).length} ses dosyası var; santrale yükleyebilir misiniz?` : 'Ayrı e-postayla gelen ses dosyalarını santrale yükleyebilir misiniz?', 'Kuyruk ve yönlendirmeleri kurduktan sonra bir deneme araması yaparsanız çok iyi olur.', 'Bitince bu mesaja **"Senaryo ve anons kuruldu"** diye yanıt verirseniz bir sonraki adıma geçeriz.'])}${kuyruk}${yogun}${metinler}${not}${son}`;
+    const saatler = ay.saat ? `\n## Çalışma Saatleri\n${String(ay.saat).split(/\s*\n\s*/).filter(Boolean).map((x) => '- ' + x).join('\n')}\n` : '';
+    const AD = Array.isArray(ay.an) ? Object.fromEntries(ay.an.map((x) => [x[1], x[0]])) : {}, sesler = anonsDosya(i.id);
+    const anonslar = sesler.length ? `\n## Anonslar (${sesler.length} Ses Dosyası)\n${sesler.map((x) => `${AD[x.ad] || 'Anons'} :: ${x.ad}`).join('\n')}\n` : '';
+    if ((a.gerekli || []).includes('senaryo')) return `${ust}**${m.ad}** için ${eksik.length ? 'senaryo ve anons kurulumunda sıra sizde.' : 'senaryo ve anonslar hazır; uygun olduğunuzda kurabilirsiniz.'}\n\n${sat('Santral', ST_[m.santral_turu])}${sat('Dahili', kul)}${is([sesler.length ? `Bu e-postadaki ZIP dosyasında ${sesler.length} ses dosyası var; santrale yükleyebilir misiniz?` : 'Ayrı e-postayla gelen ses dosyalarını santrale yükleyebilir misiniz?', 'Kuyruk ve yönlendirmeleri kurduktan sonra bir deneme araması yaparsanız çok iyi olur.', 'Bitince bu mesaja **"Senaryo ve anons kuruldu"** diye yanıt verirseniz bir sonraki adıma geçeriz.'])}${kuyruk}${yogun}${saatler}${anonslar}${kisiler}${sesler.length ? '\n[[ZIP]]\n' : ''}${not}${son}`;
     const pp = i.cihaz_plan ? plan(i) : null, yok = i.cihaz === 'yok', kendi = i.cihaz === 'kendi', cihaz = pp ? planOzet(i).replace(/\s*\((kulaklık )?bizden\)/g, '') : yok ? 'Yok, cep telefonlarına yönlendirilecek' : kendi ? 'Firmanın kendi telefonları' : cih.length ? `${cih.length} adet` : 'Liste hazırlanıyor, ayrıca iletilecek';
     const ekIs = pp ? [pp.soft > 0 && `${pp.soft} bilgisayara ${pp.program || 'softphone'} kurup dahilileri tanıtabilir misiniz${pp.kulaklik === 'bizden' ? '; kulaklıklar bizden gidiyor' : pp.kulaklik === 'kendi' ? '; kulaklıklar müşteride' : ''}?`, pp.cep > 0 && `${pp.cep} dahiliyi cep telefonuna yönlendirebilir misiniz${pp.cepler ? '' : ' (numaraları ayrıca ileteceğiz)'}?`].filter(Boolean) : [];
     const cepBl = pp && pp.cep > 0 && pp.cepler ? `\n## Cep Yönlendirmeleri\n${pp.cepler.split('\n').map((x) => x.trim()).filter(Boolean).map((x) => '- ' + x).join('\n')}\n` : '';
     const kur = yok ? 'Cihaz kurulumu yok; çağrılar cep telefonlarına yönlendirilecek. Numaraları senaryoyla birlikte ileteceğiz.' : yer ? 'Cihazlar yerinde kuruldu. Adnan Bey\'in verdiği uzaktan bağlantıyla cihazları santrale tanıtabilirsiniz.'
       : kendi ? 'Firma WhatsApp destek hattına yazdığında kendi telefonlarını santrale tanıtabilirsiniz.' : 'Cihazlar firmaya ulaşınca destek hattına WhatsApp\'tan yazacaklar; yazdıklarında cihazları kurabilirsiniz.';
     const makdos = /makdos/i.test(String(m.santral_turu || '') + ' ' + String(ST_[m.santral_turu] || '')) ? '\nKüçük bir rica: Makdos\'ta santrali açınca aşağıdaki üç satırı doldurup bu e-postaya yanıt olarak yazarsanız sistem firma kartına kendiliğinden kaydeder.\n\nSunucu:\nIP:\nPort:\n' : '';
-    return `${ust}**${m.ad}** için santral kurulumunda sıra sizde. Bilgiler aşağıda:\n\n${sat('Kurulum', KS[i.kurulum_sekli])}${sat('Santral', ST_[m.santral_turu] || '-')}${sat('Açılacak Dahili', kul ?? '-')}${sat('Cihaz', cihaz)}${sat('Kargo', !yok && !kendi && !yer && kg ? [kg.kargo_firma, kg.takip_no].filter(Boolean).join(' · ') : '')}${sat('Yetkili', kime)}${sat('Diğer Kişiler', diger)}${cih.length ? `\n## Cihazlar\n${cih.map((c) => `- ${c.model} · ${c.mac || 'MAC yok'}`).join('\n')}\n` : ''}${cepBl}${is([...ekIs, `${ST_[m.santral_turu] ? ST_[m.santral_turu] + ' üzerinde santrali' : 'Santrali'} açıp${kul ? ` ${kul} dahiliyi tanımlayabilir` : ' hazırlayabilir'} misiniz?`, kur, 'Bitince bu mesaja **"Kurulum yapıldı"** diye yanıt verirseniz senaryo ve anonsları hemen göndeririz.'])}${makdos}${not}${son}`;
+    return `${ust}**${m.ad}** için santral kurulumunda sıra sizde. Bilgiler aşağıda:\n\n${sat('Kurulum', KS[i.kurulum_sekli])}${sat('Santral', ST_[m.santral_turu] || '-')}${sat('Açılacak Dahili', kul ?? '-')}${sat('Cihaz', cihaz)}${sat('Kargo', !yok && !kendi && !yer && kg ? [kg.kargo_firma, kg.takip_no].filter(Boolean).join(' · ') : '')}${cih.length ? `\n## Cihazlar\n${cih.map((c) => `- ${c.model} · ${c.mac || 'MAC yok'}`).join('\n')}\n` : ''}${cepBl}${is([...ekIs, `${ST_[m.santral_turu] ? ST_[m.santral_turu] + ' üzerinde santrali' : 'Santrali'} açıp${kul ? ` ${kul} dahiliyi tanımlayabilir` : ' hazırlayabilir'} misiniz?`, kur, 'Bitince bu mesaja **"Kurulum yapıldı"** diye yanıt verirseniz senaryo ve anonsları hemen göndeririz.'])}${kisiler}${makdos}${not}${son}`;
   }
   const anonsDosya = (isId) => (S.dosya || []).filter((x) => x.is_id === isId && x.tur === 'anons' && /\.(wav|mp3)$/i.test(x.ad)).sort((x, y) => x.ad.localeCompare(y.ad, 'tr'));
-  const duzMetin = (t) => t.replace(/^## (.+)$/gm, '*$1*').replace(/\*\*(.+?)\*\*/g, '*$1*').replace(/ :: /g, ': ');
+  const duzMetin = (t) => t.replace(/\n?\[\[ZIP\]\]\n?/, '\n').replace(/^## (.+)$/gm, '*$1*').replace(/\*\*(.+?)\*\*/g, '*$1*').replace(/ :: /g, ': ');
   async function haberVer(isId) {
     const i = S.is.find((x) => x.id === isId), a = teknikSira(isId); if (!i || !a || !yon()) return;
     if (S.v !== 'is' || S.kid !== isId) await kartAc(isId);
     const d = $('#dlg'), metin = haberMetni(i, a), ad = kisi(a.sorumlu) || 'Teknik Destek', m = S.musteri.find((x) => x.id === i.musteri_id);
     d.innerHTML = `<div class="dlg"><h3>${esc(ad)} · Haber Ver</h3><div class="note" id="hbNot" style="background:var(--idle-soft);color:var(--fg)"></div>
-      <div style="white-space:pre-wrap;font-size:14px;line-height:1.55;border:1px solid var(--line);border-radius:10px;padding:16px 18px;max-height:46vh;overflow:auto">${esc(metin).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^## (.+)$/gm, '<b>$1</b>').replace(/ :: /g, ': ')}</div>
+      <div style="white-space:pre-wrap;font-size:14px;line-height:1.55;border:1px solid var(--line);border-radius:10px;padding:16px 18px;max-height:46vh;overflow:auto">${esc(metin.replace(/\n?\[\[ZIP\]\]\n?/, '\n')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^## (.+)$/gm, '<b>$1</b>').replace(/ :: /g, ': ')}</div>
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="pf-btn" data-hb="kapat">Kapat</button><button type="button" class="pf-btn" data-hb="posta">E-posta Gönder</button><button type="button" class="pf-btn ana primary" data-hb="wa">WhatsApp'ta Aç</button></div></div>`;
     const not = (t) => { $('#hbNot', d).textContent = t; }, yaz = (t) => api.ekle('portfoy_not', { musteri_id: i.musteri_id, is_id: isId, metin: t, yazan_rol: S.rol }).then(yenile).catch(() => {}), pb = d.querySelector('[data-hb=posta]');
     // one mail: the job's voiced files are zipped on the server into a single attachment (decision 615)
