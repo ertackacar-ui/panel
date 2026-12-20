@@ -193,8 +193,8 @@
 
   /* Not Defterim (decision 527): the owner's own jobs and notes as one thread; a second screen of the Bugün overlay */
   .n-ic { max-width: 920px; display: grid; gap: 16px; }
-  .n-ekle { background: var(--a-yuz); border: 1px solid var(--a-cizgi); border-radius: 14px; padding: 14px; display: grid; gap: 10px; }
-  .n-ekle:focus-within { border-color: var(--vurgu); }
+  .n-ekle { border-radius: 14px; padding: 14px; display: grid; gap: 10px; }
+  .n-ekle:focus-within { --kp: 100%; }
   .n-ekle .ust { display: flex; gap: 8px; }
   .n-ekle input[type=text] { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--a-yazi); background: none; border: 0; padding: 8px 6px; caret-color: var(--vurgu); }
   .n-ekle input[type=text]:focus { outline: none; } .n-ekle input[type=text]::placeholder { color: var(--a-soluk); opacity: 1; }
@@ -202,12 +202,13 @@
   .n-sec { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   #bugun .n-c { border: 1px solid var(--a-cizgi); background: none; border-radius: 999px; padding: 5px 13px; font-size: 13px; font-weight: 500; color: var(--a-soluk); white-space: nowrap; min-height: 32px; }
   #bugun .n-c:hover { color: var(--a-yazi); border-color: var(--a-soluk); }
-  #bugun .n-c[aria-pressed=true] { background: var(--a-yazi); border-color: var(--a-yazi); color: var(--zemin); font-weight: 700; }
+  #bugun { --cam: #0e8f9a; --cam-yazi: #fff; } :root[data-koyu] #bugun { --cam: #4fd1d9; --cam-yazi: #0f1c2e; }
+  #bugun .n-c[aria-pressed=true] { background: var(--cam); border-color: var(--cam); color: var(--cam-yazi); font-weight: 700; } /* the chosen filter is teal in every module (decision 536) */
   .n-c em { font-style: normal; font-weight: 700; margin-left: 6px; opacity: .75; font-variant-numeric: tabular-nums; }
   .n-sec input[type=date] { font: inherit; font-size: 13px; color: var(--a-yazi); background: var(--zemin); border: 1px solid var(--a-cizgi); border-radius: 999px; padding: 4px 10px; min-height: 32px; color-scheme: light; }
   :root[data-koyu] .n-sec input[type=date] { color-scheme: dark; }
   .n-sec .ayr { width: 1px; height: 18px; background: var(--a-cizgi); margin: 0 4px; }
-  .n-ip { background: var(--a-yuz); border: 1px solid var(--a-cizgi); border-radius: 14px; overflow: hidden; }
+  .n-ip { border-radius: 14px; overflow: hidden; }
   .n-g { display: flex; align-items: baseline; gap: 10px; padding: 16px 18px 8px; }
   .n-g h2 { font-size: 13px !important; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--a-soluk); }
   .n-g small { font-size: 12px; color: var(--a-soluk); font-variant-numeric: tabular-nums; }
@@ -272,7 +273,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 82;
+  const SURUM = 83;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -622,11 +623,11 @@
       (goster('yak') ? bol('yak', 'Yaklaşanlar', G.yak) : '') + (goster('not') ? bol('not', 'Notlar', G.not) : '') +
       (nSuz === 'tamam' ? bol('tamam', 'Tamamlananlar', G.tamam) : nSuz === 'hepsi' && G.tamam.length ? '<details class="n-s"><summary class="n-g"><h2>Tamamlananlar</h2><small>' + G.tamam.length + '</small></summary><ul class="n-l">' + G.tamam.map((x) => nSatir(x, g)).join('') + '</ul></details>' : '');
     ic.innerHTML = '<div class="n-ic"><header class="b-ust"><div><h1>Not Defterim</h1><p class="b-cumle">' + cumle + '</p></div></header>' +
-      '<form class="n-ekle" id="notForm"><div class="ust"><input type="text" id="notYeni" maxlength="2000" placeholder="' + (nTur === 'not' ? 'Aklınızdaki notu yazın' : 'Ne yapılacak? Örnek: Örnek firmayı ara, teklifi sor') + '" aria-label="Yeni Kayıt"><button class="git">Ekle</button></div>' +
+      '<form class="n-ekle b-k" id="notForm"><div class="ust"><input type="text" id="notYeni" maxlength="2000" placeholder="' + (nTur === 'not' ? 'Aklınızdaki notu yazın' : 'Ne yapılacak? Örnek: Örnek firmayı ara, teklifi sor') + '" aria-label="Yeni Kayıt"><button class="git">Ekle</button></div>' +
       '<div class="n-sec">' + cip('data-nyg', 'bugun', 'Bugün', nGun === 'bugun') + cip('data-nyg', 'yarin', 'Yarın', nGun === 'yarin') + cip('data-nyg', 'pzt', 'Pazartesi', nGun === 'pzt') + '<input type="date" id="notTarih" aria-label="Başka Bir Gün" min="' + g + '" value="' + (nGun === 'tarih' ? esc(nTarih) : '') + '">' +
       '<span class="ayr" aria-hidden="true"></span>' + cip('data-nyt', 'is', 'İş', nTur === 'is') + cip('data-nyt', 'not', 'Not', nTur === 'not') + '</div></form>' +
       '<div class="n-sec" role="group" aria-label="Süzgeç">' + [['hepsi', 'Tümü', null], ['bugun', 'Bugün', G.bugun.length + G.gec.length], ['bek', 'Cevap Bekleniyor', G.bek.length], ['yak', 'Yaklaşanlar', G.yak.length], ['not', 'Notlar', G.not.length], ['tamam', 'Tamamlananlar', G.tamam.length]].map(([k, a, n]) => cip('data-nsuz', k, a, nSuz === k, n)).join('') + '</div>' +
-      (planlar == null ? '' : '<div class="n-ip">' + (liste || '<p class="n-bos">' + (nSuz === 'hepsi' ? 'Defter boş. İlk işinizi yukarıya yazın.' : 'Bu başlıkta kayıt yok.') + '</p>') + '</div>') + '</div>';
+      (planlar == null ? '' : '<div class="n-ip b-k">' + (liste || '<p class="n-bos">' + (nSuz === 'hepsi' ? 'Defter boş. İlk işinizi yukarıya yazın.' : 'Bu başlıkta kayıt yok.') + '</p>') + '</div>') + '</div>';
     $a('bIpucu').hidden = true;
     const y = $a('notYeni'); if (y && yazilan) { y.value = yazilan[0]; if (yazilan[1]) y.focus(); }
     const sc = ic.querySelector('.n-sec[role=group] [aria-pressed=true]'); if (sc && matchMedia('(max-width: 899px)').matches) sc.scrollIntoView({ inline: 'center', block: 'nearest' });

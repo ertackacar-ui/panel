@@ -53,7 +53,7 @@
 
   // lists that draw their row lines with a 1px gap over a line-coloured ground (.list, .gd-liste) are not in it: their ground must stay
   // the boxes of every module (decisions 471, 472) and the thin line that lights them up
-  const KUTU = ':is(.kart,.kutu,.adm,.hero,.lsum,.pf-kart,.pf-is,.pf-tw,.tz,.mpanel,.takvim,.gd-kasa,.gd-tw,.gd-hg,.gd-ne,details.hl-g,details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd),.o-kanal,.o-sohbet,.o-crm)';
+  const KUTU = ':is(.kart,.kutu,.adm,.hero,.lsum,.pf-kart,.pf-is,.pf-tw,.tz,.mpanel,.takvim,.gd-kasa,.gd-tw,.gd-hg,.gd-ne,details.hl-g,details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd),.o-kanal,.o-sohbet,.o-crm,.list,.gd-liste,.ot-uyari,.pf-fh,.pf-kt,.pf-simdi,.o-seg,.o-b,.o-il,.pf-bolum>.row,#v>.row)';
   // the light spreads from where the pointer is (--mx, --my) and travels with it
   const ISIK = (duz) => 'radial-gradient(620px circle at var(--mx) var(--my),' + ['#5470fe', '#a66ce6 34%', '#ff66c4 62%'].map((c) => { const [r, y] = c.split(' '); return 'color-mix(in srgb,' + r + ' var(--kp),' + duz + ') ' + (y || '0%'); }).join() + ',' + duz + ' 100%)';
   document.addEventListener('pointermove', (e) => {
@@ -161,10 +161,14 @@
       '@property --kp{syntax:"<percentage>";inherits:false;initial-value:0%}@property --mx{syntax:"<length>";inherits:false;initial-value:140px}@property --my{syntax:"<length>";inherits:false;initial-value:0px}' +
       '.wrap.wrap ' + KUTU + '{border:1px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,' + ISIK('var(--line)') + ' border-box;transition:--kp .24s ease-out}' +
       '.wrap.wrap .kpi .k.k.k,.wrap.wrap :is(.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k.k{position:relative}' +
-      // Colour (owner, 20 Dec 2026, decision 535 replaces 533): surfaces, titles and tables are plain again; ONLY the key figures are green (the panel's own --good; the owner: "önemli rakamlar soldaki yeşil olacak, cam göbeğiyle yapmayacağız")
-      // ("önemli rakamlar sadece bu renk, diğerleri beyaz kalabilir"). :where keeps this weaker than a meaning colour set on a number (red for late).
-      ':root{--onemli:var(--good,#12805c)}' +
-      ':where(.wrap) :where(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) :where(.k)>b,:where(.wrap .lsum .lv)>b,:where(.wrap .gd-kasa .top)>b,:where(.wrap .an-k)>b{color:var(--onemli)}' +
+      // Colour (owner, 20 Dec 2026, decision 536): the İşler section of Portföy is the measure. One role, one colour in every module: the chosen
+      // filter is teal (as "Bana Düşenler"), the main action keeps the purple gradient, notes are soft amber / lilac / teal pills, and green
+      // is ONLY for money that came in (set on those figures in the pages; counts and other numbers stay in the text colour).
+      ':is(.wrap,dialog) :is(.chip,.pf-btn.chip)[aria-pressed=true],:is(.wrap,dialog) .pf-btn.chip.ana{background:var(--send,#0e8f9a)!important;color:var(--send-fg,#fff)!important;border-color:var(--send,#0e8f9a)!important;font-weight:700}' +
+      // the same thin blue-to-pink line on every bordered button, and the purple of that line on every field, when the pointer is on it (owner, decision 537)
+      '@media (hover:hover) and (pointer:fine){:is(.wrap,dialog) :is(.pf-btn:not(.ana):not(.primary),.btn:not(.primary),button.sm,.xls,.chip:not([aria-pressed=true]),.o-btn:not(.main),.gd-filt>button:not(.primary),button:not([class]),.kutu.opbtn,.kutu.stat):not(:disabled):hover{border-color:transparent!important;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#5470fe,#a66ce6 50%,#ff66c4) border-box!important}' +
+      ':is(.wrap,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):not(:disabled):hover{border-color:#a66ce6}}' +
+      '.lsum .odf button[aria-pressed=true]{background:var(--send,#0e8f9a)!important;border-color:var(--send,#0e8f9a)!important;color:var(--send-fg,#fff)!important}' +
       '@media (hover:hover) and (pointer:fine){.wrap.wrap ' + KUTU + ':hover:not(:has(' + KUTU + ':hover)):not(:has(.k:hover)){--kp:100%}.wrap.wrap :is(.adm:hover>.tz-o,.tz-b:hover>.tz-o,summary:hover .ok,summary:hover .iso){border-color:#a66ce6}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k.k.k:hover{border-color:var(--line)!important}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k:hover::after{opacity:1}}' +
       // the step that is active now stays lit; its light goes to the box the pointer is on and comes back after
       '.wrap.wrap .adm.adm.on{--kp:100%}.wrap.wrap:has(.adm:not(.on):hover) .adm.adm.on{--kp:0%}' +
