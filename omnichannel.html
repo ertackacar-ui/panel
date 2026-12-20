@@ -960,7 +960,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 @media (max-width:760px){.o-alt{flex-wrap:wrap}.o-sec2{flex:1 1 100%}#hazirSec{flex:1 1 100%}.o-alt>.o-btn.main{flex:1}#fmAlan{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=87" defer></script>
+<script src="moduller.js?v=88" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1441,7 +1441,8 @@ function anMetin(){ const v=anDeger(); $('anDlg').dataset.sek=v.sek;
   const L=anSablon(v).filter(x=>v.sec.includes(x.k));
   $('anMetinler').innerHTML=L.map(x=>`<div class="o-an"><h3>${x.ad}<small>${$e(x.dosya)}</small></h3><textarea class="o-ta an-m" data-k="${x.k}">${$e(x.metin)}</textarea></div>`).join('');
   anSakla(); }
-const anAnahtar=()=>'anons:'+(ad(S[sec])||'');
+// anFa: the form was opened for a firm straight from its Portföy job card, not from the conversation in view (decision 558)
+let anFa=null; const anAd=()=>anFa!=null?anFa:(S[sec]?ad(S[sec])||'':''), anAnahtar=()=>'anons:'+anAd();
 function anNesne(){ const v=anDeger(); return {sek:v.sek,firma:v.firma,oku:$('anOku').value,dosya:$('anDosya').value,wa:v.wa,mail:v.mail,bas:v.bas,ogle:v.ogle,hi:v.hi,il:v.il,kay:v.kay,saat:v.saat,dah:v.dah,sec:v.sec,op:v.op,tus:Object.fromEntries(v.tusl.map(([n,b,d])=>[n,[b,d]]))}; }
 let anPf=null, anYazT=0;
 function anSakla(){ const o=anNesne(); try{ localStorage.setItem(anAnahtar(),JSON.stringify(o)); }catch(e){}
@@ -1473,20 +1474,26 @@ function anGorev(){ const v=anDeger(), M=[...document.querySelectorAll('.an-m')]
   $('gKonu').value=(`${ad2} – Anons ve Kuyruk Kurulumu`).slice(0,190);
   $('gMetin').value=`Merhaba Yusuf,\n\n${ad2} için anonslar ve kuyruk ayarları aşağıdadır. ${gEk?'Ses dosyaları ektedir.':'Ses dosyaları dosya adlarıyla ayrıca iletilecektir.'}\n\n📢 ANONSLAR\n\n${an}\n\n☎️ KUYRUK / DAHİLİ YÖNLENDİRME\n${ku?ku+'\n\n':''}➔ Herhangi bir şey tuşlanmadığında (Operatör):\nÇağrının düşeceği dahililer: ${v.op.trim()||'[BOŞ]'}${v.sec.includes('yogunluk-veya-cevapsiz')?`\n\n📈 YOĞUNLUK KURALI\nFirmada ${v.dah} dahili (cihaz) var. Aynı anda ${v.dah} çağrı doluyken gelen ${v.dah+1}. çağrıya yoğunluk anonsu okunsun.`:''}${v.saat?'\n\n🕘 ÇALIŞMA SAATLERİ\n'+v.saat:''}\n\nKurulumdan sonra test araması yapıp bana yazman yeterli.\n\nEline sağlık.`;
   $('anDlg').close(); $('gDlg').showModal(); }
-function anDoldur(k){ const fa=ad(S[sec])||'';
+function anDoldur(k){ const fa=anAd();
   $('anSek').value=k.sek||(/eksper/i.test(fa+' '+((FIRMA[fa]||{}).d||''))?'eksper':'diger');
   $('anFirma').value=k.firma||($('anSek').value==='eksper'?fa.split(/\s+/)[0]:fa); $('anOku').value=k.oku||''; $('anDosya').value=tire(k.dosya);
   for(const [i,f,d] of [['anWa','wa',''],['anMail','mail',''],['anBas9','bas','dokuz'],['anOgle','ogle','on iki otuz ile on üç otuz'],['anHi','hi','09:00 - 17:00'],['anIl','il',''],['anKay','kay',''],['anSaat','saat',''],['anDah','dah','']]) $(i).value=k[f]||d;
   anTusCiz(Object.assign({op:k.op},k.tus||{})); anOtomatik(!k.oku,!k.dosya); anSecCiz(k.sec&&k.sec.map(tire)); anMetin(); }
-function anAc(){ const s=S[sec]; let k={}; try{ k=JSON.parse(localStorage.getItem(anAnahtar())||'{}'); }catch(e){}
-  const fa=ad(s)||''; $('anBas').textContent='Anons Formu: '+fa; anPf=null; anSesD=null; $('anSes').innerHTML='';
+function anAc(firma,id){ anFa=firma||null; let k={}; try{ k=JSON.parse(localStorage.getItem(anAnahtar())||'{}'); }catch(e){}
+  const fa=anAd(); $('anBas').textContent='Anons Formu: '+fa; anPf=null; anSesD=null; $('anSes').innerHTML='';
   $('anDurum').textContent=CANLI?'Portföy firma kaydı aranıyor…':'Formu doldurun; metinler şablondan kendiliğinden oluşur.';
-  anDoldur(k); $('anDlg').showModal(); if(CANLI) anPortfoy(fa); }
+  anDoldur(k); $('anDlg').showModal(); if(CANLI) id?anPfYukle(id,fa):anPortfoy(fa); }
+window.dsAnonsAc=(firma,id)=>{ document.querySelectorAll('dialog[open]').forEach(d=>d.close()); anAc(firma,id); };
+// opened from a job card: closing the form (or the task window after it) goes back to that card and refreshes it
+function anDon(){ if(anFa==null||$('anDlg').open||$('gDlg').open) return; anFa=null; try{ parent.dsAnonsBitti(); }catch(e){} }
+setTimeout(()=>['anDlg','gDlg'].forEach(i=>$(i)&&$(i).addEventListener('close',()=>setTimeout(anDon,50))));
 async function anPortfoy(fa){ const f=FIRMA[fa]||{};
   const {data:id,error}=await sb.rpc('portfoy_musteri_bul',{p_vkn:f.vkn||'',p_ad:fa});
   if(error||!id){ $('anDurum').textContent='Portföy\'de eşleşen firma bulunamadı; bilgiler yalnız bu bilgisayarda saklanır.'; return; }
+  return anPfYukle(id,fa); }
+async function anPfYukle(id,fa){
   const {data}=await sb.from('portfoy_musteri').select('anons_ayar').eq('id',id).maybeSingle();
-  if(ad(S[sec])!==fa) return; anPf=id;
+  if(anAd()!==fa) return; anPf=id;
   if(data&&data.anons_ayar&&Object.keys(data.anons_ayar).length){ anDoldur(data.anons_ayar); $('anDurum').textContent='Bilgiler Portföy firma kaydından geldi; değişiklikler oraya kaydedilir.'; }
   else $('anDurum').textContent='Portföy firma kaydı bulundu; doldurdukça oraya kaydedilir.'; }
 function anOtomatik(oku,dosya){ const s=$('anSek').value, f=$('anFirma').value.trim();
@@ -1533,13 +1540,13 @@ document.addEventListener('click',ev=>{
   if(a==='md'){ const y=!mdMi(s); takipYaz(s,{musteri_degil:y}); bildir(y?'Müşteri değil olarak ayrıldı':'Müşteri olarak geri alındı'); return; }
   if(a==='bagla'){ const n=$('bagIn').value.trim(); if(!(n in FADN)) return bildir('Listeden bir firma seçin.'); BAG[s.kisi]=n; takipYaz(s,{firma_id:FADN[n]}); bildir('Bu adres '+n+' firmasına bağlandı'); return; }
   if(a==='tamam'){ $('gmenu').classList.remove('ac'); grupYaz(s,{durum:'tamam'}); bildir('Tamamlandı olarak işaretlendi'); return; }
-  if(a==='yusuf'){ gEk=null; $('gmenu').classList.remove('ac'); const son=[...s.msgs].reverse().find(m=>m.k==='in')||{m:''};
+  if(a==='yusuf'){ gEk=null; anFa=null; $('gmenu').classList.remove('ac'); const son=[...s.msgs].reverse().find(m=>m.k==='in')||{m:''};
     $('gKonu').value=(ad(s)+' – '+turu(s)).slice(0,190);
     $('gMetin').value='Merhaba,\n\n'+ad(s)+' tarafından gelen talep:\n\n"'+son.m.slice(0,900)+'"\n\nYapılacak:\n- \n\nTamamlanınca bana yazman yeterli, müşteriye ben bilgi vereceğim.\n\nEline sağlık.';
     $('gDlg').showModal(); return; }
   if(a==='gKapat'){ $('gDlg').close(); return; }
   if(a==='gGonder'){ const konu=$('gKonu').value.trim(), metin=$('gMetin').value.trim(); if(!konu||!metin) return bildir('Konu ve görev metni boş olamaz.');
-    const bitir=()=>{ $('gDlg').close(); takipYaz(s,{durum:'yusuf'}); bildir('Görev teknik ekibe gönderildi'+(CANLI?'':' (deneme)')); };
+    const bitir=()=>{ if(anFa==null) takipYaz(s,{durum:'yusuf'}); $('gDlg').close(); bildir('Görev teknik ekibe gönderildi'+(CANLI?'':' (deneme)')); };
     if(!CANLI) return bitir();
     b.disabled=true;
     if(gEk){ bildir('Gönderiliyor, ekli ses dosyalarıyla biraz sürebilir…');
