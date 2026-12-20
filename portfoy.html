@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=89"></script>
+<script src="moduller.js?v=90"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2544,12 +2544,13 @@ const Isler = (() => {
   const OMNI = (mid) => { const m = S.musteri.find((x) => x.id === mid);
     try { if (!m) throw 0; parent.dsAnonsAc(m.ad, m.id).catch(() => uyar('Anons Formu açılamadı. Omnichannel\'ı bir kez açıp yeniden deneyin.')); } catch { uyar('Anons Formu yalnız panelin içinde açılır.'); } };
   window.dsAnonsYenile = () => yenile();
+  const CALMA = { donerek: 'Dönerek (Adil)', sirayla: 'Sırayla', karisik: 'Karışık', hepsi: 'Hepsi Birden' };   // ring modes chosen in the Anons Formu (decision 610)
   function senaryoFormu(mid) {
     const m = S.musteri.find((x) => x.id === mid), a = m?.anons_ayar && typeof m.anons_ayar === 'object' ? m.anons_ayar : null, s = senaryo(mid), v = s?.veri || {};
     const sat = (l, x) => x ? `<div class="pf-kis"><span style="color:var(--muted)">${l}</span><span style="text-align:right">${esc(x)}</span></div>` : '';
-    const tus = a?.tus && typeof a.tus === 'object' ? Object.entries(a.tus).map(([k, d]) => `${k}: ${Array.isArray(d) ? d.join(' — ') : d}`).join(' · ') : '';
+    const tus = a?.tus && typeof a.tus === 'object' ? Object.entries(a.tus).map(([k, d]) => `${k}: ${Array.isArray(d) ? d.map((x, n) => n === 2 ? CALMA[x] || x : x).filter(Boolean).join(' — ') : d}`).join(' · ') : '';
     const me = v.mesai && typeof v.mesai === 'object' ? `${(v.mesai.gunler || []).join(', ')} ${v.mesai.baslangic || ''}–${v.mesai.bitis || ''}` : '';
-    const yeni = a ? [sat('Firma', a.firma), sat('Anons Metni Adı', a.oku), sat('Mesai Saatleri', a.hi), sat('Öğle Arası', a.ogle), sat('Operatör', a.op), sat('Tuşlama', tus), sat('WhatsApp', a.wa), sat('E-posta', a.mail)].join('') : '';
+    const yeni = a ? [sat('Firma', a.firma), sat('Anons Metni Adı', a.oku), sat('Mesai Saatleri', a.hi), sat('Öğle Arası', a.ogle), sat('Operatör', [a.op, CALMA[a.opc]].filter(Boolean).join(' — ')), sat('Tuşlama', tus), sat('WhatsApp', a.wa), sat('E-posta', a.mail)].join('') : '';
     const eski = s ? [sat('Sabit Numaralar', v.numaralar), sat('Dahililer', (v.dahililer || []).map((d) => [d.no, d.kisi].filter(Boolean).join(' ')).join(', ')), sat('Karşılayan', v.karsilayan), sat('Karşılama Anonsu', v.karsilama), sat('Mesai', me), sat('Mesai Dışı Anonsu', v.mesai_disi)].join('') : '';
     return `<div style="display:flex;flex-direction:column;gap:6px">
       ${yeni || eski ? '' : '<span style="color:var(--muted);font-size:13px">Anons bilgisi henüz girilmemiş. Omnichannel\'daki Anons Formu\'ndan doldurulur.</span>'}
