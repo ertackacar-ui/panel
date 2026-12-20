@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=83"></script>
+<script src="moduller.js?v=84"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1169,6 +1169,10 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-chl{display:flex;flex-direction:column}.pf-chl>div,.pf-blg{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pf-chl>div:last-child{border-bottom:0}.pf-chl .im,.pf-blg .im{width:34px;height:34px;border-radius:9px;background:var(--idle-soft);color:var(--muted);display:inline-flex;align-items:center;justify-content:center}.pf-chl .ad b,.pf-blg .ad b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}.pf-chl small,.pf-blg small{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--muted)}.pf-chl .mc{font-variant-numeric:tabular-nums;color:var(--fg)}.pf-chl .dg,.pf-blg .dg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}.pf-chl .dg select{width:auto}
 .pf-krg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end}.pf-g2.tek,.yan .pf-krg{grid-template-columns:1fr}.pf-tkn{font-size:13px;margin:0!important}.pf-bl>.ic{display:flex;flex-direction:column;gap:12px}.yan .pf-bl{border-top:0;padding-top:4px}
 .pf-lb{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+/* the fields of a step are one height; the address shows in full (decision 538) */
+/* the job's own name ("Santral Kurulumu (Uzaktan)", "Dahili ve Anons Değişikliği") reads as clearly as the firm's (owner: "silik gözüküyor") */
+.pf-is .bas a+b{font-size:14px;font-weight:700;color:var(--send)}.pf-kbas p{font-size:15px;font-weight:700;color:var(--send)}
+.pf-simdi .pf-lb>:is(input.pf-in,select.pf-in){min-height:44px;box-sizing:border-box}.pf-simdi .pf-lb>textarea.pf-adr2{min-height:44px;box-sizing:border-box;resize:vertical;line-height:1.4;field-sizing:content}
 .pf-eksik,.pf-khata{border-radius:8px;padding:10px 12px;font-size:13px;background:var(--bad-soft);color:var(--bad);overflow-wrap:anywhere}
 .pf-khata{border:1px solid var(--bad)}
 .pf-sek{display:flex;align-items:flex-start;text-align:left;font:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;cursor:pointer}.pf-sek:hover,.pf-sek:focus-visible{border-color:#896eef}.pf-sek:disabled{opacity:.6}.pf-son>summary{cursor:pointer;padding:12px 6px;font-size:13px;color:var(--muted)}.pf-sek span{display:flex;flex-direction:column;gap:2px}.pf-sek b{font-size:16px;color:var(--fg)}.pf-sek small{font-size:12px;font-weight:400;color:var(--muted)}
@@ -2100,6 +2104,9 @@ async function basla() {
 basla();
 
 // ---- jobs (İşler): ordered steps on a firm; each step belongs to one person (sorumlu) and opens only when every earlier one is done.
+// job card: sections the user opened (Evraklar, Geçmiş); closed by default so the step in hand stays in focus (decision 538)
+const KB = new Set();
+document.addEventListener('toggle', (e) => { const k = e.target && e.target.dataset && e.target.dataset.kb; if (k) e.target.open ? KB.add(k) : KB.delete(k); }, true);
 // The server enforces the rules (sunucu/010_jobs_v2.sql). Injected right after portfoy.js, in the same script, so it uses S, api, yukle, ciz… directly.
 const Isler = (() => {
   const KY = { satis_finans: 'Satış ve Finans', teknik_santral: 'Teknik Santral', vpn_altyapi: 'VPN ve Altyapı', entegrasyon_veri: 'Entegrasyon ve Veri' };
@@ -2306,7 +2313,7 @@ const Isler = (() => {
     const ALN = { 'Santral Türü': `<label class="pf-lb">Santral Türü<select class="pf-in" data-ksantral="${i.id}"><option value="">Seçilmedi</option>${Object.entries(ST_).map(([k, l]) => `<option value="${k}" ${m?.santral_turu === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`,
       'Dahili Sayısı': `<label class="pf-lb">Dahili Paketi<input class="pf-in" type="number" min="0" data-kdahili="${i.id}" value="${m?.dahili ?? ''}"></label>`,
       sekil: `<label class="pf-lb">Kurulum Şekli<select class="pf-in" data-kkurulum="${i.id}" ${sekilDuz ? '' : 'disabled title="İkinci adım kapatıldıktan sonra değişmez"'}>${i.kurulum_sekli ? '' : '<option value="">Seçilmedi</option>'}${Object.entries(KS).map(([k, l]) => `<option value="${k}" ${i.kurulum_sekli === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`,
-      'Teslim Adresi': `<label class="pf-lb">Teslim Adresi ${i.kurulum_sekli === 'yerinde' ? '(Kurulum Yeri)' : '(Kargo)'}<input class="pf-in" data-kadres="${i.id}" value="${esc(i.teslim_adresi || m?.adres || '')}" placeholder="Mahalle, Sokak, No, İlçe, İl"></label>` };
+      'Teslim Adresi': `<label class="pf-lb">Teslim Adresi ${i.kurulum_sekli === 'yerinde' ? '(Kurulum Yeri)' : '(Kargo)'}<textarea class="pf-in pf-adr2" rows="2" data-kadres="${i.id}" placeholder="Mahalle, Sokak, No, İlçe, İl">${esc(i.teslim_adresi || m?.adres || '')}</textarea></label>` };
     const eksikAd = [...new Set((kd.eksik || []).flatMap(([, e]) => e || []))], eksikAln = eksikAd.filter((x) => ALN[x]), bilgiAcik = kurDuz && (ak.sira === 1 || eksikAln.length > 0);
     const snGoster = acikIs && ak && (ak.gerekli || []).some((k) => k === 'senaryo' || k === 'anons');
     // The step at hand, wide: what to do, only the facts and tools of this step, and one main button. Everything else is folded below.
@@ -2359,10 +2366,10 @@ const Isler = (() => {
             ${kurIs && yon() && acikIs && ak?.mesaj !== 'kargo' && ad.some((a) => a.mesaj === 'kargo' && a.durum !== 'bekliyor') ? `<details class="pf-son" ${kd.takip ? 'open' : ''}><summary>Kargo ve Takip Numarasını Düzenle</summary>${kargoKutu(i, kg)}</details>` : ''}</section>
         </aside>
         <div class="alt2">
-          ${(() => { const D = kd.dosya.filter((x) => x.tur !== 'evrak' || !evrakGorur()), ekle = `<button class="pf-btn" data-kdosya="${i.id}">Dosya Ekle</button>`; return `<section class="pf-kt"><h3>Evraklar ve Dosyalar</h3>${kurIs && evrakGorur() ? evrakBolumu(i.musteri_id, D.map(dosyaSatir).join(''), ekle) : `${D.length ? `<div>${D.map(dosyaSatir).join('')}</div>` : '<p class="pf-bos">Henüz dosya yok.</p>'}<div class="pf-kb">${ekle}</div>`}</section>`; })()}
-          <section class="pf-kt"><div class="pf-kust"><h3>Geçmiş</h3><span>${S.rol !== 'vpn' ? '<button class="pf-btn" data-knot="">Not Yaz</button>' : ''}${acikIs && !(ak?.mesaj && mesajUygun(ak.mesaj, i)) ? `<button class="pf-btn" data-kmesaj="${i.id}" data-adim="${ak?.id || ''}">Müşteriye Mesaj</button>` : ''}</span></div>
+          ${(() => { const D = kd.dosya.filter((x) => x.tur !== 'evrak' || !evrakGorur()), ekle = `<button class="pf-btn" data-kdosya="${i.id}">Dosya Ekle</button>`; return `<details class="pf-kt pf-adl" data-kb="evrak" ${KB.has('evrak') ? 'open' : ''}><summary><b>Evraklar ve Dosyalar</b><small>${kd.dosya.length ? kd.dosya.length + ' Dosya' : 'Dosya Yok'}</small></summary>${kurIs && evrakGorur() ? evrakBolumu(i.musteri_id, D.map(dosyaSatir).join(''), ekle) : `${D.length ? `<div>${D.map(dosyaSatir).join('')}</div>` : '<p class="pf-bos">Henüz dosya yok.</p>'}<div class="pf-kb">${ekle}</div>`}</details>`; })()}
+          <details class="pf-kt pf-adl" data-kb="gecmis" ${KB.has('gecmis') || kd.notAcik ? 'open' : ''}><summary><b>Geçmiş</b><small>${kd.hazir ? (kd.akis.length ? kd.akis.length + ' Kayıt' : 'Kayıt Yok') : ''}</small></summary><div class="pf-kust"><span>${S.rol !== 'vpn' ? '<button class="pf-btn" data-knot="">Not Yaz</button>' : ''}${acikIs && !(ak?.mesaj && mesajUygun(ak.mesaj, i)) ? `<button class="pf-btn" data-kmesaj="${i.id}" data-adim="${ak?.id || ''}">Müşteriye Mesaj</button>` : ''}</span></div>
             ${kd.notAcik ? `<div class="pf-kb"><textarea class="pf-in" id="kNot" rows="2" placeholder="İç not (müşteri görmez)"></textarea><button class="pf-btn ana primary" data-knotkaydet="">Kaydet</button></div>` : ''}
-            ${kd.hazir ? akisHtml(kd.akis) : '<p class="pf-bos">Geçmiş yükleniyor…</p>'}</section>
+            ${kd.hazir ? akisHtml(kd.akis) : '<p class="pf-bos">Geçmiş yükleniyor…</p>'}</details>
         </div>
       </div>
     </div>`;
