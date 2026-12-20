@@ -962,7 +962,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 @media (max-width:760px){.o-alt{flex-wrap:wrap}.o-sec2{flex:1 1 100%}#hazirSec{flex:1 1 100%}.o-alt>.o-btn.main{flex:1}#fmAlan{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=90" defer></script>
+<script src="moduller.js?v=91" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1449,7 +1449,7 @@ function anMetin(){ const v=anDeger(); $('anDlg').dataset.sek=v.sek;
   $('anMetinler').innerHTML=L.map(x=>`<div class="o-an"><h3>${x.ad}<small>${$e(x.dosya)}</small></h3><textarea class="o-ta an-m" data-k="${x.k}">${$e(x.metin)}</textarea></div>`).join('');
   anSakla(); }
 // anFa: the form was opened for a firm straight from its Portföy job card, not from the conversation in view (decision 558)
-let anFa=null; const anAd=()=>anFa!=null?anFa:(S[sec]?ad(S[sec])||'':''), anAnahtar=()=>'anons:'+anAd();
+let anFa=null, anIs=null; const anAd=()=>anFa!=null?anFa:(S[sec]?ad(S[sec])||'':''), anAnahtar=()=>'anons:'+anAd();
 function anNesne(){ const v=anDeger(); return {sek:v.sek,firma:v.firma,oku:$('anOku').value,dosya:$('anDosya').value,wa:v.wa,mail:v.mail,bas:v.bas,ogle:v.ogle,hi:v.hi,il:v.il,kay:v.kay,saat:v.saat,dah:v.dah,sec:v.sec,op:v.op,opc:v.opc,tus:Object.fromEntries(v.tusl.map(([n,b,d,c])=>[n,c?[b,d,c]:[b,d]]))}; }
 let anPf=null, anYazT=0;
 function anSakla(){ const o=anNesne(); try{ localStorage.setItem(anAnahtar(),JSON.stringify(o)); }catch(e){}
@@ -1463,11 +1463,11 @@ async function anOkut(btn){ const v=anDeger(), L=anSablon(v), M=[...document.que
   const anonslar=M.map(m=>({dosya:L.find(y=>y.k===m.dataset.k).dosya,metin:m.value.trim()})), kar=anonslar.reduce((n,a)=>n+a.metin.length,0);
   if(!confirm(`${anonslar.length} anons İrem sesiyle okutulacak (${kar} karakter). ElevenLabs kredisi harcanır. Devam edilsin mi?`)) return;
   const imza=anImza(); btn.disabled=true; $('anSes').innerHTML='<div>Okutuluyor, bu bir dakika kadar sürebilir…</div>';
-  try{ const {data,error}=await sb.functions.invoke('omnichannel-anons',{body:{islem:'okut',anonslar}});
+  try{ const {data,error}=await sb.functions.invoke('omnichannel-anons',{body:{islem:'okut',anonslar,...(anPf?{musteri:anPf,...(anIs?{is:anIs}:{})}:{})}});
     if(error||!data||!data.ok){ $('anSes').innerHTML=''; return bildir({server_not_connected:'ElevenLabs anahtarı sunucuya eklenmemiş.',needs_reauth:'ElevenLabs anahtarı geçersiz.',invalid_request:'Anons metinlerinden biri çok uzun ya da boş.'}[data&&data.code]||'Okutulamadı. Biraz sonra tekrar deneyin.'); }
     anSesD={klasor:data.klasor,dosyalar:data.dosyalar.map(d=>d.dosya),imza};
     $('anSes').innerHTML=data.dosyalar.map(d=>`<div><span>${$e(d.dosya)}</span><audio controls preload="none" src="${$e(d.url)}"></audio></div>`).join('');
-    bildir('Anonslar okutuldu. Dinleyip Yusuf\'a gönderebilirsiniz.');
+    bildir(data.kayit?'Anonslar okutuldu ve firmanın dosyalarına kaydedildi. Dinleyip Yusuf\'a gönderebilirsiniz.':anPf?'Anonslar okutuldu ama firmanın dosyalarına kaydedilemedi. Dinleyip Yusuf\'a gönderebilirsiniz.':'Anonslar okutuldu. Firma Portföy\'de bulunamadığı için dosyalara kaydedilmedi.');
   }catch(e){ $('anSes').innerHTML=''; bildir('Okutulamadı. Bağlantıyı kontrol edin.'); }
   finally{ btn.disabled=false; } }
 function anGorev(){ const v=anDeger(), M=[...document.querySelectorAll('.an-m')];
@@ -1487,11 +1487,11 @@ function anDoldur(k){ const fa=anAd();
   $('anFirma').value=k.firma||($('anSek').value==='eksper'?fa.split(/\s+/)[0]:fa); $('anOku').value=k.oku||''; $('anDosya').value=tire(k.dosya);
   for(const [i,f,d] of [['anWa','wa',''],['anMail','mail',''],['anBas9','bas','dokuz'],['anOgle','ogle','on iki otuz ile on üç otuz'],['anHi','hi','09:00 - 17:00'],['anIl','il',''],['anKay','kay',''],['anSaat','saat',''],['anDah','dah','']]) $(i).value=k[f]||d;
   anTusCiz(Object.assign({op:k.op,opc:k.opc},k.tus||{})); anOtomatik(!k.oku,!k.dosya); anSecCiz(k.sec&&k.sec.map(tire)); anMetin(); }
-function anAc(firma,id){ anFa=firma||null; let k={}; try{ k=JSON.parse(localStorage.getItem(anAnahtar())||'{}'); }catch(e){}
+function anAc(firma,id,is){ anFa=firma||null; anIs=is||null; let k={}; try{ k=JSON.parse(localStorage.getItem(anAnahtar())||'{}'); }catch(e){}
   const fa=anAd(); $('anBas').textContent='Anons Formu: '+fa; anPf=null; anSesD=null; $('anSes').innerHTML='';
   $('anDurum').textContent=CANLI?'Portföy firma kaydı aranıyor…':'Formu doldurun; metinler şablondan kendiliğinden oluşur.';
   anDoldur(k); $('anDlg').showModal(); if(CANLI) id?anPfYukle(id,fa):anPortfoy(fa); }
-window.dsAnonsAc=(firma,id)=>{ document.querySelectorAll('dialog[open]').forEach(d=>d.close()); anAc(firma,id); };
+window.dsAnonsAc=(firma,id,is)=>{ document.querySelectorAll('dialog[open]').forEach(d=>d.close()); anAc(firma,id,is); };
 // opened from a job card: closing the form (or the task window after it) goes back to that card and refreshes it
 function anDon(){ if(anFa==null||$('anDlg').open||$('gDlg').open) return; anFa=null; try{ parent.dsAnonsBitti(); }catch(e){} }
 setTimeout(()=>['anDlg','gDlg'].forEach(i=>$(i)&&$(i).addEventListener('close',()=>setTimeout(anDon,50))));
@@ -1501,9 +1501,16 @@ async function anPortfoy(fa){ const f=FIRMA[fa]||{};
   return anPfYukle(id,fa); }
 async function anPfYukle(id,fa){
   const {data}=await sb.from('portfoy_musteri').select('anons_ayar').eq('id',id).maybeSingle();
-  if(anAd()!==fa) return; anPf=id;
+  if(anAd()!==fa) return; anPf=id; anSon(id,fa);
   if(data&&data.anons_ayar&&Object.keys(data.anons_ayar).length){ anDoldur(data.anons_ayar); $('anDurum').textContent='Bilgiler Portföy firma kaydından geldi; değişiklikler oraya kaydedilir.'; }
   else $('anDurum').textContent='Portföy firma kaydı bulundu; doldurdukça oraya kaydedilir.'; }
+// the firm's voiced announcements kept in Portföy (decision 612): shown again whenever the form opens, newest first
+async function anSon(id,fa){ try{ const {data}=await sb.from('portfoy_dosya').select('ad,yol,zaman').eq('musteri_id',id).eq('tur','anons').order('zaman',{ascending:false}).limit(30);
+    if(!data||!data.length||anAd()!==fa||anSesD) return;
+    const {data:u}=await sb.storage.from('portfoy-dosya').createSignedUrls(data.map(d=>d.yol),3600); if(!u||anAd()!==fa||anSesD) return;
+    const t=z=>{ const d=new Date(z); return d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}); };
+    $('anSes').innerHTML='<div><b>Son Okutulan Anonslar</b></div>'+data.map((d,i)=>u[i]&&u[i].signedUrl?`<div><span>${$e(d.ad)}<small style="display:block;color:var(--muted)">${t(d.zaman)}</small></span><audio controls preload="none" src="${$e(u[i].signedUrl)}"></audio></div>`:'').join('');
+  }catch(e){} }
 function anOtomatik(oku,dosya){ const s=$('anSek').value, f=$('anFirma').value.trim();
   if(oku) $('anOku').value=f?(s==='eksper'?f+' Sigorta Ekspertiz Hizmetlerine':yonelme(f)):'';
   if(dosya) $('anDosya').value=f?(s==='eksper'?slug(f.split(/\s+/)[0])+'-ekspertiz':slug(f.split(/\s+/).filter(w=>!['anonim','limited','şirketi','ltd.','ltd','şti.','şti','a.ş.','ticaret','sanayi','ve'].includes(trKucuk(w))).join(' '))):''; }

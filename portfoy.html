@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=90"></script>
+<script src="moduller.js?v=91"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2360,7 +2360,7 @@ const Isler = (() => {
         ${kargoAd && yon() ? kargoKutu(i, kg) : ''}
         ${teknikAd && g.includes('cihaz_mac') ? `<div class="pf-krl"><b>Kurulacak:</b> ${[m?.santral_turu ? ST_[m.santral_turu] : '', `${kulD ?? m?.dahili ?? '–'} dahili`, i.cihaz_plan ? planOzet(i) : cihazsiz(i) ? CH[i.cihaz] : `${cih.length} cihaz`].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
         ${yon() && teknikSira(i.id) ? (() => { const z = haberZamani(i.id, ak); return bolum(z ? 'tamam' : 'bekle', `${kim} İçin Haber`, z ? `son gönderim ${saat(z)}` : 'henüz gönderilmedi; siz göndermeden gitmez', `<button class="pf-btn" data-haber="${i.id}">${z ? 'Yeniden Haber Ver' : 'Haber Ver'}</button>`, ''); })() : ''}
-        ${snGoster ? `${senaryoFormu(i.musteri_id)}<div class="pf-kb"><button class="pf-btn" data-kdosya="${i.id}" data-tur="anons">Anons Dosyası Ekle</button><span style="color:var(--muted);font-size:12.5px">Yalnız elinizde hazır bir ses dosyası varsa kullanın.</span></div>` : ''}
+        ${snGoster ? `${senaryoFormu(i.musteri_id, i.id)}<div class="pf-kb"><button class="pf-btn" data-kdosya="${i.id}" data-tur="anons">Anons Dosyası Ekle</button><span style="color:var(--muted);font-size:12.5px">Yalnız elinizde hazır bir ses dosyası varsa kullanın.</span></div>` : ''}
         ${ak.baslik === 'Numara Taşıma' ? (() => { const b = kd.tasima, N = b?.nums || [], kalan = N.filter((n) => !n.bitti).length, dg = '<button class="pf-btn" data-tasimaac="">Numara Taşıma\'yı Aç</button>';
           if (!b) return bolum('bekle', 'Numaralar', 'taşıma bilgisi okunamadı', dg, '');
           if (!b.kayit) return bolum('eksik', 'Numaralar', 'bu firma için Numara Taşıma\'da kayıt yok', dg, '<p class="pf-bos">Numara Taşıma\'da Yeni Müşteri ile kaydı açın ve taşınacak numaraları yazın.</p>');
@@ -2541,11 +2541,11 @@ const Isler = (() => {
   // the old portfoy_senaryo row, when a firm has one, is shown as it was. Owner, 15 Dec 2026: one place to fill, no second form here.
   const senaryo = (mid) => (S.senaryo || []).find((x) => x.musteri_id === mid);
   // opens the firm's own Anons Formu (decision 558); the form saves into portfoy_musteri.anons_ayar, so the card is reloaded when it closes
-  const OMNI = (mid) => { const m = S.musteri.find((x) => x.id === mid);
-    try { if (!m) throw 0; parent.dsAnonsAc(m.ad, m.id).catch(() => uyar('Anons Formu açılamadı. Omnichannel\'ı bir kez açıp yeniden deneyin.')); } catch { uyar('Anons Formu yalnız panelin içinde açılır.'); } };
+  const OMNI = (mid, isId) => { const m = S.musteri.find((x) => x.id === mid);
+    try { if (!m) throw 0; parent.dsAnonsAc(m.ad, m.id, isId || null).catch(() => uyar('Anons Formu açılamadı. Omnichannel\'ı bir kez açıp yeniden deneyin.')); } catch { uyar('Anons Formu yalnız panelin içinde açılır.'); } };
   window.dsAnonsYenile = () => yenile();
   const CALMA = { donerek: 'Dönerek (Adil)', sirayla: 'Sırayla', karisik: 'Karışık', hepsi: 'Hepsi Birden' };   // ring modes chosen in the Anons Formu (decision 610)
-  function senaryoFormu(mid) {
+  function senaryoFormu(mid, isId = '') {
     const m = S.musteri.find((x) => x.id === mid), a = m?.anons_ayar && typeof m.anons_ayar === 'object' ? m.anons_ayar : null, s = senaryo(mid), v = s?.veri || {};
     const sat = (l, x) => x ? `<div class="pf-kis"><span style="color:var(--muted)">${l}</span><span style="text-align:right">${esc(x)}</span></div>` : '';
     const tus = a?.tus && typeof a.tus === 'object' ? Object.entries(a.tus).map(([k, d]) => `${k}: ${Array.isArray(d) ? d.map((x, n) => n === 2 ? CALMA[x] || x : x).filter(Boolean).join(' — ') : d}`).join(' · ') : '';
@@ -2555,7 +2555,7 @@ const Isler = (() => {
     return `<div style="display:flex;flex-direction:column;gap:6px">
       ${yeni || eski ? '' : '<span style="color:var(--muted);font-size:13px">Anons bilgisi henüz girilmemiş. Omnichannel\'daki Anons Formu\'ndan doldurulur.</span>'}
       ${yeni}${eski ? `<h4 style="margin:6px 0 0">Eski Senaryo Kaydı</h4>${eski}` : ''}
-      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${snYazar() ? `<button type="button" class="pf-btn" data-omni="${mid}">Anonsu Düzenle ve Okut</button>` : ''}
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${snYazar() ? `<button type="button" class="pf-btn" data-omni="${mid}" data-ois="${isId}">Anonsu Düzenle ve Okut</button>` : ''}
         ${a?.guncelleme ? `<span style="color:var(--muted);font-size:12px">Son Değişiklik: ${esc(String(a.guncelleme).slice(0, 10).split('-').reverse().join('.'))}</span>` : ''}</div></div>`;
   }
   const snYazar = () => ['yonetici', 'teknik'].includes(S.rol);
@@ -2611,7 +2611,7 @@ const Isler = (() => {
     ayarla(); if (!d.open) d.showModal();
   }
   const belge = (ad, alt, dg) => `<div class="pf-kis pf-blg"><span class="im">${ik('evrak')}</span><span class="ad"><b>${ad}</b><small>${alt}</small></span><span class="dg">${dg}</span></div>`;
-  const dosyaSatir = (x) => belge(esc(x.ad), `${DT[x.tur] || 'Teslim Formu'} · ${gunKisa(x.zaman)}`, `<button type="button" class="pf-btn" data-dac="${esc(x.yol)}">Aç</button>`);
+  const dosyaSatir = (x) => belge(esc(x.ad), `${DT[x.tur] || 'Teslim Formu'} · ${gunKisa(x.zaman)}`, `<button type="button" class="pf-btn" data-dac="${esc(x.yol)}">Aç</button>${yon() ? `<button type="button" class="pf-sd link" data-dsil="${x.id}" aria-label="${esc(x.ad)} Sil">Sil</button>` : ''}`);   // delete: owner only, asks first (decision 613)
   // ---- company papers (tax plate, signature circular, ID, address record): several PDFs and photos become one PDF on the firm card.
   // The server shows them only to the owner and accounting (019). Merging happens in this browser.
   const evrakGorur = () => ['yonetici', 'muhasebe'].includes(S.rol);
@@ -2648,7 +2648,7 @@ const Isler = (() => {
   }
   async function evrakSil(id) {
     const x = (S.dosya || []).find((y) => y.id === id); if (!x || !confirm(`"${x.ad}" kalıcı olarak silinsin mi?`)) return;
-    try { await api.dosyaSil(x.yol); await api.sil('portfoy_dosya', { id }); S.dosya = S.dosya.filter((y) => y.id !== id); ciz(); uyar('Evrak silindi.', true); } catch (e) { uyar(kartHata(e)); }
+    try { await api.dosyaSil(x.yol); await api.sil('portfoy_dosya', { id }); S.dosya = S.dosya.filter((y) => y.id !== id); await yenile(); uyar(x.tur === 'evrak' ? 'Evrak silindi.' : 'Dosya silindi.', true); } catch (e) { uyar(kartHata(e)); }
   }
   async function tekPdf(dosyalar) {
     const { PDFDocument } = await kutup('PDFLib'), son = await PDFDocument.create(), W = 595.28, H = 841.89, K = 20;
@@ -3228,7 +3228,7 @@ const Isler = (() => {
     }
     const f = e.target.closest('[data-omni],[data-dac],[data-danons],[data-cbagla],[data-teslim],[data-dindir],[data-dsil],[data-cduzen],[data-kkart],[data-takipsec],[data-vpnhaber],[data-evmail],[data-evgetir]');
     if (f && !f.closest('dialog')) {
-      if (f.dataset.omni != null) return OMNI(f.dataset.omni);
+      if (f.dataset.omni != null) return OMNI(f.dataset.omni, f.dataset.ois);
       if (f.dataset.dac) return dosyaAc(f.dataset.dac);
       if (f.dataset.evmail) { delete EVM[f.dataset.evmail]; return evrakMail(f.dataset.evmail, false); }
       if (f.dataset.evgetir) return evrakGetir(f.dataset.evm, Number(f.dataset.evgetir), f);
