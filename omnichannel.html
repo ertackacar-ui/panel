@@ -909,7 +909,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-adim.kilit{opacity:.55;cursor:not-allowed}.o-adim.kilit i{background:var(--idle-soft);color:var(--muted);font-size:11px}
 .o-adek{display:flex;gap:5px;margin-top:5px}.o-adek .o-in{flex:1;min-width:0;padding:4px 8px}.o-adek>.o-sel:only-child{max-width:none;width:100%}
 .o-gec2{padding:4px 0;border-bottom:1px solid var(--line);font-size:12.5px;overflow-wrap:anywhere}.o-gec2 span{color:var(--muted);margin-right:6px}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);border-radius:999px;padding:9px 18px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);border-radius:14px;padding:12px 18px;font-size:15px;font-weight:600;line-height:1.4;text-align:center;width:max-content;max-width:min(560px,calc(100vw - 32px));box-shadow:0 8px 30px rgba(0,0,0,.35);opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 #toast.show{opacity:1}
 /* Calmer look (owner, 16 Dec 2026: "this cream is too heavy"): near-white cream ground, white fields, the gradient edge only on the main action and the selected card.
    Four :root parts / !important: the shared moduller.js and the shell's button rule are more specific than a plain class. */
@@ -960,7 +960,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 @media (max-width:760px){.o-alt{flex-wrap:wrap}.o-sec2{flex:1 1 100%}#hazirSec{flex:1 1 100%}.o-alt>.o-btn.main{flex:1}#fmAlan{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=88" defer></script>
+<script src="moduller.js?v=89" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1333,7 +1333,8 @@ const izin=s=>{const k=ROLLER[rol][1];return !k||k.includes(s.kt);};
 const gor=s=>izin(s)&&(!kanal||s.c===kanal)&&(!kutu||s.kt===kutu)&&(ara?araUyar(s):durumUyar(s));
 const $e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const ad=s=>s.f||BAG[s.kisi]||s.kim;
-function bildir(s){const e=$('toast');e.textContent=s;e.classList.add('show');clearTimeout(e.z);e.z=setTimeout(()=>e.classList.remove('show'),2400);}
+function bildir(s){const e=$('toast'), d=[...document.querySelectorAll('dialog[open]')].pop()||document.body; if(e.parentNode!==d) d.appendChild(e);
+  e.textContent=s;e.classList.add('show');clearTimeout(e.z);e.z=setTimeout(()=>e.classList.remove('show'),Math.min(9000,3500+String(s).length*60));}
 const sayi=k=>S.filter(s=>izin(s)&&(!kutu||s.kt===kutu)&&(!k||s.c===k)).length;
 const ksayi=k=>S.filter(s=>izin(s)&&(!k||s.kt===k)).length;
 let cizKim='';
@@ -1662,7 +1663,7 @@ async function canliBasla(){
   if(kurtarma&&data&&data.session) yeniSifreGoster(); else if(data&&data.session) canliAc(); else if(!kurtarma) girisGoster(); else setTimeout(()=>{ if(!$('giris')) girisGoster('Bağlantı geçersiz ya da süresi dolmuş. Şifremi Unuttum ile yeniden isteyin.'); },4000);
 }
 if(CANLI){
-  // read-only for now: anything that would write or send is stopped here
+  // read-only for now: anything that would write or send is stopped here (voicing and the task window are live since decision 559: each asks first)
   document.addEventListener('click',ev=>{
     const b=ev.target.closest('[data-a="yenile"],[data-a="cikis"]');
     if(b){ ev.stopPropagation(); if(b.dataset.a==='yenile') canliEsitle(false); else sb.auth.signOut().then(()=>location.reload()); return; }
@@ -1676,7 +1677,7 @@ if(CANLI){
         $('yanit').value=''; yEk={id:'',d:[]}; ekCiz(); s.msgs.push({k:'out',kn:'',m:kartMetin(t),z:'Şimdi',ek:ek.map(x=>x.ad)}); s.sonYon='out'; s.son=Date.now(); s.z='Şimdi';
         takipYaz(s,{durum:'musteri'}); bildir('Cevap gönderildi'); setTimeout(()=>canliEsitle(true),10000); });
       return; }
-    if(ev.target.closest('[data-akt],[data-a="aday"],[data-a="hatirlat"],[data-a="anYusuf"],[data-a="anOkut"]')){ ev.stopPropagation(); bildir('Bu işlem sonraki adımda bağlanacak. Şimdilik yalnız okuma.'); return; }
+    if(ev.target.closest('[data-akt],[data-a="aday"],[data-a="hatirlat"]')){ ev.stopPropagation(); bildir('Bu işlem sonraki adımda bağlanacak. Şimdilik yalnız okuma.'); return; }
     const k=ev.target.closest('.o-kar'); if(k){ const s=S[+k.dataset.i]; if(s){ const g=gorulen(); g[s.id]=Date.now(); try{ localStorage.setItem('omniGorulen',JSON.stringify(g)); }catch(e){} } }
   },true);
   document.addEventListener('change',ev=>{ if(ev.target.id==='bagSec'){ ev.stopPropagation(); ev.target.value=''; bildir('Bu işlem sonraki adımda bağlanacak. Şimdilik yalnız okuma.'); } },true);
