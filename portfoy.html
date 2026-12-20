@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=86"></script>
+<script src="moduller.js?v=87"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -3148,7 +3148,7 @@ const Isler = (() => {
     const cepBl = pp && pp.cep > 0 && pp.cepler ? `\n## Cep Yönlendirmeleri\n${pp.cepler.split('\n').map((x) => x.trim()).filter(Boolean).map((x) => '- ' + x).join('\n')}\n` : '';
     const kur = yok ? 'Cihaz kurulumu yok; çağrılar cep telefonlarına yönlendirilecek. Numaraları senaryoyla birlikte ileteceğiz.' : yer ? 'Cihazlar yerinde kuruldu. Adnan Bey\'in verdiği uzaktan bağlantıyla cihazları santrale tanıtabilirsiniz.'
       : kendi ? 'Firma WhatsApp destek hattına yazdığında kendi telefonlarını santrale tanıtabilirsiniz.' : 'Cihazlar firmaya ulaşınca destek hattına WhatsApp\'tan yazacaklar; yazdıklarında cihazları kurabilirsiniz.';
-    const makdos = /makdos/i.test(String(m.santral_turu || '') + ' ' + String(ST_[m.santral_turu] || '')) ? '\nKüçük bir not: Makdos\'ta santrali hangi sunucuda açtığınızı, IP adresini ve port bilgisini de yazarsanız firma kartına işleriz.\n' : '';
+    const makdos = /makdos/i.test(String(m.santral_turu || '') + ' ' + String(ST_[m.santral_turu] || '')) ? '\nKüçük bir rica: Makdos\'ta santrali açınca aşağıdaki üç satırı doldurup bu e-postaya yanıt olarak yazarsanız sistem firma kartına kendiliğinden kaydeder.\n\nSunucu:\nIP:\nPort:\n' : '';
     return `${ust}**${m.ad}** için santral kurulumunda sıra sizde. Bilgiler aşağıda:\n\n${sat('Kurulum', KS[i.kurulum_sekli])}${sat('Santral', ST_[m.santral_turu] || '-')}${sat('Açılacak Dahili', kul ?? '-')}${sat('Cihaz', cihaz)}${sat('Kargo', !yok && !kendi && !yer && kg ? [kg.kargo_firma, kg.takip_no].filter(Boolean).join(' · ') : '')}${sat('Yetkili', kime)}${cih.length ? `\n## Cihazlar\n${cih.map((c) => `- ${c.model} · ${c.mac || 'MAC yok'}`).join('\n')}\n` : ''}${cepBl}${is([...ekIs, `${ST_[m.santral_turu] ? ST_[m.santral_turu] + ' üzerinde santrali' : 'Santrali'} açıp${kul ? ` ${kul} dahiliyi tanımlayabilir` : ' hazırlayabilir'} misiniz?`, kur, 'Bitince bu mesaja **"Kurulum yapıldı"** diye yanıt verirseniz senaryo ve anonsları hemen göndeririz.'])}${makdos}${not}${son}`;
   }
   const anonsDosya = (isId) => (S.dosya || []).filter((x) => x.is_id === isId && x.tur === 'anons' && /\.(wav|mp3)$/i.test(x.ad)).sort((x, y) => x.ad.localeCompare(y.ad, 'tr'));
