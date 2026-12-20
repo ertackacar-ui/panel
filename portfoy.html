@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=96"></script>
+<script src="moduller.js?v=97"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2493,7 +2493,7 @@ const Isler = (() => {
     const rakam = (x) => String(x?.deger || '').replace(/\D/g, '');
     const posta = il.find((x) => x.tur === 'eposta' && /@/.test(x.deger || ''))?.deger || '';
     const wa = rakam(il.find((x) => x.tur === 'whatsapp' && rakam(x)) || il.find((x) => x.tur === 'cep' && ana && x.kisi_id === ana.id && rakam(x)) || il.find((x) => x.tur === 'cep' && rakam(x)));
-    if (msj.egitim && mesajUygun('egitim', i) && firmaCihaz(i.musteri_id).length) TO[isId] = await dene(() => api.rpc('portfoy_teslim_link', { p_is: isId, p_html: teslimHtml(isId) }), TO[isId] || '');
+    if (msj.egitim && mesajUygun('egitim', i) && firmaCihaz(i.musteri_id).length) TO[isId] = await dene(() => api.rpc('portfoy_teslim_link', { p_is: isId, p_html: teslimHtml(isId), p_veri: teslimVeri(isId) }), TO[isId] || '');
     const kod = a?.mesaj && msj[a.mesaj] && mesajUygun(a.mesaj, i) ? a.mesaj : ''; let kanal = 'kopya';
     const d = $('#dlg');
     d.innerHTML = `<div class="dlg"><h3>Müşteriye Mesaj</h3>
@@ -2913,6 +2913,10 @@ const Isler = (() => {
   // ---- delivery form (decision 499): the company's own look, same as the quote (navy, gradient strip, Google Sans). Text from moduller/sozlesmeler/02.
   // Firm, devices and how each device is given come from the records; no prices.
   const BIZ = { unvan: 'Dijital Santral Ticaret Limited Şirketi', vd: 'Yakacık', vkn: '2951054719' };
+  const teslimBeyan = (emanet) => ['Yukarıda yazılı cihazları eksiksiz, çalışır ve gözle görülür hasarsız teslim aldım.', 'Cihazların model, MAC ve seri numaralarının yukarıdaki kayıtla aynı olduğunu kontrol ettim.',
+      emanet && 'Kiralık ve ücretsiz kampanya kapsamındaki cihazların mülkiyeti, ilgili sözleşmedeki şartlar yerine gelene kadar Dijital Santral\'dadır. Bu cihazları satamam, devredemem, rehnedemem.',
+      'Cihazların bakım, onarım ve yazılım ayarlarının yalnız Dijital Santral ya da yetkilendirdiği kişilerce yapılmasını kabul ederim.', 'Teslim anından itibaren cihazların saklanması ve zarar görmemesi benim sorumluluğumdadır.',
+      'Teslim eksik ya da kusurluysa teslimden itibaren 3 iş günü içinde yazılı bildirmezsem cihazların eksiksiz teslim edildiğini kabul etmiş sayılırım.'].filter(Boolean);
   function teslimHtml(isId) {
     const i = S.is.find((x) => x.id === isId), m = i && S.musteri.find((x) => x.id === i.musteri_id), c = i ? firmaCihaz(i.musteri_id) : [], kg = KG[isId];
     const kisiler = S.kisi.filter((k) => k.musteri_id === m?.id), k = kisiler.find((x) => x.ana) || kisiler[0], il = S.iletisim.filter((x) => x.musteri_id === m?.id && x.deger);
@@ -2921,10 +2925,7 @@ const Isler = (() => {
     const sekil = i?.kurulum_sekli === 'yerinde' ? 'Kurulumda, Yerinde' : `Kargo${kg?.kargo_firma ? ' · ' + kg.kargo_firma : ''}${kg?.takip_no ? ' · ' + kg.takip_no : ''}`;
     const st = (x) => VR[x.verilis || (x.kiralik ? 'kiralik' : '')] || '', emanet = c.some((x) => ['ucretsiz', 'kiralik'].includes(x.verilis) || x.kiralik);
     const logo = document.querySelector('.side img.lg.l')?.src || '', sat = (l, v) => `<div><dt>${l}</dt><dd>${v ? esc(v) : '<span class="bos"></span>'}</dd></div>`;
-    const beyan = ['Yukarıda yazılı cihazları eksiksiz, çalışır ve gözle görülür hasarsız teslim aldım.', 'Cihazların model, MAC ve seri numaralarının yukarıdaki kayıtla aynı olduğunu kontrol ettim.',
-      emanet && 'Kiralık ve ücretsiz kampanya kapsamındaki cihazların mülkiyeti, ilgili sözleşmedeki şartlar yerine gelene kadar Dijital Santral\'dadır. Bu cihazları satamam, devredemem, rehnedemem.',
-      'Cihazların bakım, onarım ve yazılım ayarlarının yalnız Dijital Santral ya da yetkilendirdiği kişilerce yapılmasını kabul ederim.', 'Teslim anından itibaren cihazların saklanması ve zarar görmemesi benim sorumluluğumdadır.',
-      'Teslim eksik ya da kusurluysa teslimden itibaren 3 iş günü içinde yazılı bildirmezsem cihazların eksiksiz teslim edildiğini kabul etmiş sayılırım.'].filter(Boolean);
+    const beyan = teslimBeyan(emanet);
     return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cihaz Teslim Formu - ${esc(m?.ad || '')}</title>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=block"><style>
       @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:"Google Sans","Google Sans Flex",system-ui,-apple-system,"Segoe UI",sans-serif;color:#101A33;background:#F8F7F4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -2945,6 +2946,19 @@ const Isler = (() => {
       <h2>Teslim Alanın Beyanı</h2><div class="kutu"><ol>${beyan.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>
       <h2>Onay</h2><div class="imza"><div class="kutu"><b class="bs">Teslim Eden</b><small>Ad Soyad · İmza · Tarih</small></div><div class="kutu"><b class="bs">Teslim Alan</b><small>Ad Soyad · İmza · Kaşe · Tarih</small></div></div>
       </section></body></html>`;
+  }
+  // The form's facts as data, for the PDF the server draws at approval (decision 626). Same sources as teslimHtml above.
+  function teslimVeri(isId) {
+    const i = S.is.find((x) => x.id === isId), m = i && S.musteri.find((x) => x.id === i.musteri_id), c = i ? firmaCihaz(i.musteri_id) : [], kg = KG[isId];
+    const kisiler = S.kisi.filter((k) => k.musteri_id === m?.id), k = kisiler.find((x) => x.ana) || kisiler[0], il = S.iletisim.filter((x) => x.musteri_id === m?.id && x.deger);
+    const no = (il.find((x) => x.tur === 'cep' && k && x.kisi_id === k.id) || il.find((x) => x.tur === 'whatsapp') || il.find((x) => x.tur === 'cep') || il.find((x) => x.tur === 'sabit'))?.deger;
+    const bugun = new Date(), s = (x) => String(x ?? '').trim(), st = (x) => VR[x.verilis || (x.kiralik ? 'kiralik' : '')] || '', emanet = c.some((x) => ['ucretsiz', 'kiralik'].includes(x.verilis) || x.kiralik);
+    return { formNo: `T-${m?.musteri_no || ''}-${bugun.toISOString().slice(2, 10).replace(/-/g, '')}`, tarih: bugun.toLocaleDateString('tr-TR'),
+      sekil: i?.kurulum_sekli === 'yerinde' ? 'Kurulumda, Yerinde' : `Kargo${kg?.kargo_firma ? ' · ' + kg.kargo_firma : ''}${kg?.takip_no ? ' · ' + kg.takip_no : ''}`,
+      eden: [['Firma', BIZ.unvan], ['Vergi Dairesi', BIZ.vd], ['Vergi No', BIZ.vkn], ['Yetkili', s(kisi(benId()))]],
+      alan: [['Firma', s(m?.unvan || m?.ad)], ['Vergi Dairesi', s(m?.vergi_dairesi)], ['Vergi No', s(m?.vergi_no)], ['Yetkili', s(k?.ad)], ['Telefon', no ? telYaz(no) : ''], ['Adres', s(i?.teslim_adresi || m?.adres)]].map(([l, v]) => [l, v.slice(0, 300)]),
+      cihaz: c.slice(0, 200).map((x) => [s(x.model) + (x.tur === 'vpn' ? ' (VPN Cihazı)' : ''), s(x.mac), s(x.seri_no), st(x)].map((v) => v.slice(0, 120))),
+      beyan: teslimBeyan(emanet) };
   }
   function teslimFormu(isId) {
     const h = teslimHtml(isId), w = window.open('', '_blank');
