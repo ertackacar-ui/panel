@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=98"></script>
+<script src="moduller.js?v=99"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1394,7 +1394,7 @@ const ikon = (t) => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none"
 const VR = { ucretsiz: 'Ücretsiz Kampanya', kiralik: 'Kiralık', satis: 'Satış' }, vrEt = (c) => { const v = c.verilis || (c.kiralik ? 'kiralik' : ''); return v ? ` <span class="pf-et ${v === 'ucretsiz' ? 'iyi' : v === 'kiralik' ? 'mor' : ''}">${VR[v]}</span>` : ''; };   // how the device was given to the firm (sunucu/021)
 const ST = { makdos: 'Makdos', ncvav: 'NCVAV', ai: 'AI', diger: 'Diğer' }, NT = { sabit: 'Sabit', '0850': '0850', '444': '444', gsm: 'GSM' };
 const NTL = ['sabit', '0850', '444', 'gsm'];
-const AL = { ad: 'Firma Adı', unvan: 'Fatura Unvanı', sektor: 'Sektör', durum: 'Durum', il: 'İl', ilce: 'İlçe', adres: 'Adres', vergi_dairesi: 'Vergi Dairesi', vergi_no: 'Vergi / TC No', dahili: 'Dahili Sayısı', yazilim: 'Kullandığı Program', santral_turu: 'Santral Türü', mesai: 'Mesai Saatleri', anons: 'Anons', taahhut_bitis: 'Taahhüt Bitişi', son_zam: 'Son Fiyat Güncelleme', getiren: 'Kim Getirdi', ayrilma_nedeni: 'Ayrılma Nedeni', baslangic: 'Müşteri Olduğu Tarih', aylik: 'Aylık Tutar', maliyet: 'Maliyet', adet: 'Adet', konum: 'Nerede', model: 'Model', mac: 'MAC', seri_no: 'Seri No', kiralik: 'Kiralık', dahili_no: 'Bağlı Dahili', gorev: 'Görevi', ana: 'Ana Yetkili', deger: 'Değer', tur: 'Tür', operator: 'Operatör', numara: 'Numara', parasut_url: 'Paraşüt Bağlantısı' };
+const AL = { ad: 'Firma Adı', unvan: 'Fatura Unvanı', sektor: 'Sektör', durum: 'Durum', il: 'İl', ilce: 'İlçe', adres: 'Adres', vergi_dairesi: 'Vergi Dairesi', vergi_no: 'Vergi / TC No', dahili: 'Dahili Sayısı', yazilim: 'Kullandığı Program', parasut_url: 'Paraşüt Bağlantısı', santral_turu: 'Santral Türü', mesai: 'Mesai Saatleri', anons: 'Anons', taahhut_bitis: 'Taahhüt Bitişi', son_zam: 'Son Fiyat Güncelleme', getiren: 'Kim Getirdi', ayrilma_nedeni: 'Ayrılma Nedeni', baslangic: 'Müşteri Olduğu Tarih', aylik: 'Aylık Tutar', maliyet: 'Maliyet', adet: 'Adet', konum: 'Nerede', model: 'Model', mac: 'MAC', seri_no: 'Seri No', kiralik: 'Kiralık', dahili_no: 'Bağlı Dahili', gorev: 'Görevi', ana: 'Ana Yetkili', deger: 'Değer', tur: 'Tür', operator: 'Operatör', numara: 'Numara', parasut_url: 'Paraşüt Bağlantısı' };
 const TB = { portfoy_musteri: 'Firma', portfoy_kisi: 'Yetkili', portfoy_iletisim: 'İletişim', portfoy_hizmet: 'Hizmet', portfoy_hizmet_tutar: 'Tutar', portfoy_cihaz: 'Cihaz', portfoy_cihaz_tutar: 'Cihaz Tutarı', portfoy_numara: 'Numara' }, IS = { INSERT: 'Eklendi', UPDATE: 'Değişti', DELETE: 'Silindi' };
 const IL = { cep: 'Cep', sabit: 'Sabit', whatsapp: 'WhatsApp', eposta: 'E-posta' };
 const ALAN = [['unvan','Fatura Unvanı'],['vergi_no','Vergi / TC No'],['vergi_dairesi','Vergi Dairesi'],['adres','Adres'],['ilce','İlçe'],['il','İl'],['dahili','Dahili Sayısı'],['yazilim','Kullandığı Program']];
@@ -1784,7 +1784,7 @@ function firma() {
 
     <div class="pf-kart"><h3><span class="bi"><i></i>Kimlik ve Fatura</span></h3><dl class="pf-dl">
       <dt>Fatura Unvanı</dt><dd>${v(m.unvan)}</dd><dt>Vergi Dairesi</dt><dd>${v(m.vergi_dairesi)}</dd><dt>Vergi / TC No</dt><dd>${v(m.vergi_no)}</dd>
-      <dt>Adres</dt><dd>${v(m.adres)}</dd><dt>İl / İlçe</dt><dd>${v(m.il)} / ${v(m.ilce)}</dd><dt>Kullandığı Program</dt><dd>${v(m.yazilim)}</dd></dl></div>
+      <dt>Adres</dt><dd>${v(m.adres)}</dd><dt>İl / İlçe</dt><dd>${v(m.il)} / ${v(m.ilce)}</dd><dt>Kullandığı Program</dt><dd>${v(m.yazilim)}</dd><dt>Paraşüt</dt><dd>${/^https:\/\//.test(m.parasut_url || '') ? `<a href="${esc(m.parasut_url)}" target="_blank" rel="noopener">Müşteri Sayfasını Aç</a>` : '<span style="color:var(--bad)">Bağlantı Yok</span>'}</dd></dl></div>
 
     <div class="pf-kart"><h3><span class="bi"><i></i>Teknik</span></h3><dl class="pf-dl">
       <dt>Santral Türü</dt><dd>${ST[m.santral_turu] || yok}</dd><dt>Operatör</dt><dd>${m.operator ? esc(m.operator) : yok}</dd><dt>Dahili Sayısı</dt><dd>${m.dahili == null && !kullanilan(id) ? yok : `${kullanilan(id) ? `Kullanılan ${kullanilan(id)}` : 'Kullanılan girilmedi'}${paketYaz(m.dahili) ? ` · <b>${paketYaz(m.dahili)}</b>` : ''}`}</dd><dt>Anons</dt><dd>${m.anons == null ? '–' : m.anons ? 'Var' : 'Yok'}</dd>
@@ -1843,7 +1843,7 @@ async function santralDuzenle(id) {
 // ---- firm card ----
 function kart(id) {
   const m = S.musteri.find((x) => x.id === id), yeni = !m, d = $('#dlg');
-  const kilit = (k) => yeni ? !yon() : !(yon() || (S.rol === 'muhasebe' && ['adres', 'il', 'ilce', 'unvan', 'vergi_dairesi', 'vergi_no'].includes(k)) || (S.rol === 'teknik' && ['dahili', 'santral_turu', 'operator', 'anons'].includes(k)));
+  const kilit = (k) => yeni ? !yon() : !(yon() || (S.rol === 'muhasebe' && ['adres', 'il', 'ilce', 'unvan', 'vergi_dairesi', 'vergi_no', 'parasut_url'].includes(k)) || (S.rol === 'teknik' && ['dahili', 'santral_turu', 'operator', 'anons'].includes(k)));
   const inp = (k, l, t = 'text') => `<label>${l}<input name="${k}" type="${t}" value="${esc(m?.[k] ?? '')}" ${kilit(k) ? 'disabled' : ''}></label>`;
   const kp = yon() || S.rol === 'muhasebe', cz = yon() || S.rol === 'teknik';
   d.innerHTML = `<form class="dlg" id="fKart"><h3>${yeni ? 'Yeni Müşteri' : esc(m.ad) + ' · ' + no(m)}</h3>
@@ -1853,6 +1853,7 @@ function kart(id) {
     <div class="pf-g3">${inp('vergi_dairesi', 'Vergi Dairesi')}${inp('vergi_no', 'Vergi / TC No')}${inp('yazilim', 'Kullandığı Program')}</div>
     <div class="pf-g3">${inp('il', 'İl')}${inp('ilce', 'İlçe')}${inp('baslangic', 'Müşteri Olduğu Tarih', 'date')}</div>
     ${inp('adres', 'Adres')}
+    ${inp('parasut_url', 'Paraşüt Bağlantısı (Müşteri Sayfası)', 'url')}
     ${yeni ? '' : `<div class="pf-gncb"><label>Güncellenecek: Ne Değişecek?<input name="guncellenecek" value="${esc(m.guncellenecek ?? '')}" placeholder="Örnek: Yeni unvan ve belgeler bekleniyor" ${yon() ? '' : 'disabled'}></label>${m.guncellenecek && yon() ? '<button type="button" class="pf-btn" id="kGncT">Güncellendi</button>' : ''}</div><small class="pf-msj" style="margin-top:-6px">Yazıp kaydedince firma "Güncellenecek" olarak işaretlenir ve soldaki listede görünür.</small>`}
     <div class="pf-g3"><label>Santral Türü<select name="santral_turu" ${kilit('santral_turu') ? 'disabled' : ''}><option value="">–</option>${Object.entries(ST).map(([k, l]) => `<option value="${k}" ${m?.santral_turu === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label>Operatör<select name="operator" ${kilit('operator') ? 'disabled' : ''}><option value="">–</option>${[...new Set([...OPR, m?.operator].filter(Boolean))].map((o) => `<option ${m?.operator === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label><label>Anons<select name="anons" ${kilit('anons') ? 'disabled' : ''}><option value="">–</option><option value="1" ${m?.anons === true ? 'selected' : ''}>Var</option><option value="0" ${m?.anons === false ? 'selected' : ''}>Yok</option></select></label></div>
