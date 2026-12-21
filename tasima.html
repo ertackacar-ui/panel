@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=100"></script>
+<script src="moduller.js?v=101"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
@@ -525,6 +525,9 @@ button,.btn,select,.bar input[type=search],label input,label textarea,label sele
 .row.acik .num .no{align-self:end}
 .row.acik .num .ys{align-self:start}
 .row.acik .num .tips{grid-column:1;justify-self:start;margin-top:6px}
+.row.acik .num .anab{grid-column:1;justify-self:start;margin-top:6px;font:inherit;font-size:12px;min-height:32px;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);cursor:pointer;white-space:nowrap}
+.row.acik .num .anab.on{background:var(--send,#0F8B7A)!important;border-color:var(--send,#0F8B7A)!important;color:#fff!important;font-weight:700;box-shadow:none!important}.anab:focus-visible{outline:2px solid #896eef;outline-offset:2px}
+.pill.p-ana{background:var(--send-soft,#E3F4F1);color:var(--send,#0F8B7A);font-weight:700}
 .row.acik .num .neds{grid-column:2;grid-row:1/span 2;display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;padding:0}
 .row.acik .num .no:nth-last-child(2){grid-row:1/span 2;align-self:center}
 .ned{min-width:0} .ned select{min-width:0;width:100%;text-overflow:ellipsis}
@@ -1187,8 +1190,8 @@ function renderIc(){
         const ek2=[n.tarih?'Taşıma: '+trhS(n.tarih):'','Hat Sahibi: '+(n.yasal&&(n.ds||!dsAd(n.yasal))?n.yasal:'Yazılmamış')].filter(Boolean).join(' · ');
         // Kurumsal / Bireysel per number, from its own line owner (decision 501): one press saves it
         const tipB=(v,l)=>'<button type="button" class="tipb'+(n.tip===v?' on':'')+'" data-tip="'+v+'" data-fid="'+esc(f.id)+'" data-k="'+esc(n.k)+'" aria-pressed="'+(n.tip===v)+'">'+l+'</button>';
-        return '<div class="num'+(n.a==='iptal'?' x':'')+'"><span class="no">'+esc(fmtNo(n.no))+'</span><span class="ys">'+esc(ek2)+'</span><span class="tips" role="group" aria-label="Hat Türü">'+tipB('K','Kurumsal')+tipB('B','Bireysel')+'</span><div class="neds">'+secKutu(f,n,'op')+secKutu(f,n,'islem')+secKutu(f,n,'durum')+'</div></div>'; }
-      return '<div class="num'+(n.a==='iptal'?' x':'')+'"><span class="no">'+esc(fmtNo(n.no))+'</span><span class="opn">'+esc(OPAD[n.op]||n.op||'')+'</span>'+islemP+durum+(ek?'<span class="ys">'+esc(ek)+'</span>':'')+(ACIK.has(f.id)?'<div class="neds">'+secKutu(f,n,'op')+secKutu(f,n,'islem')+secKutu(f,n,'durum')+'</div>':'')+'</div>'; }).join('');
+        return '<div class="num'+(n.a==='iptal'?' x':'')+'"><span class="no">'+esc(fmtNo(n.no))+'</span><span class="ys">'+esc(ek2)+'</span><span class="tips" role="group" aria-label="Hat Türü">'+tipB('K','Kurumsal')+tipB('B','Bireysel')+'</span>'+(n.a==='iptal'?'':'<button type="button" class="anab'+(n.ana?' on':'')+'" data-ana="'+esc(n.k)+'" data-fid="'+esc(f.id)+'" aria-pressed="'+(!!n.ana)+'" title="Firmanın dışarıya görünen ana numarası">'+(n.ana?'Ana Numara':'Ana Numara Yap')+'</button>')+'<div class="neds">'+secKutu(f,n,'op')+secKutu(f,n,'islem')+secKutu(f,n,'durum')+'</div></div>'; }
+      return '<div class="num'+(n.a==='iptal'?' x':'')+'"><span class="no">'+esc(fmtNo(n.no))+'</span>'+(n.ana?'<span class="pill p-ana">Ana Numara</span>':'')+'<span class="opn">'+esc(OPAD[n.op]||n.op||'')+'</span>'+islemP+durum+(ek?'<span class="ys">'+esc(ek)+'</span>':'')+(ACIK.has(f.id)?'<div class="neds">'+secKutu(f,n,'op')+secKutu(f,n,'islem')+secKutu(f,n,'durum')+'</div>':'')+'</div>'; }).join('');
     const gizli=f.nums.length-f.hit.length, acik=ACIK.has(f.id), sd=numDurumlar(gizli?{nums:f.hit}:f), ys=yasallar(f), ysB=ys.filter(x=>!dsAd(x)); // filtreli listede sadece eşleşen numaraların durumu (ör. Devir Onaylandı'da iptaller görünmez)
     // Kapalı kart: firma adı, sektör · il · yetkili, son durum. Tıklayınca ayrıntı açılır.
     const ayniAd=(a,b)=>String(a||'').trim().toLocaleUpperCase('tr')===String(b||'').trim().toLocaleUpperCase('tr'); // phone hides a line that only repeats the title
@@ -1207,7 +1210,7 @@ function renderIc(){
         (f.kd==='kisitlanacak'||f.kd==='kisitli'?'<div class="mrow"><span class="mlbl">Kısıtlama Uyarısı<small>'+(f.kis.u?'Gönderildi '+esc(trh(f.kis.u.t)):'Gönderilmedi')+'</small></span><div class="mcon">'+(kisSends(f)||'<span class="yok">Cep numarası yok</span>')+'</div></div>':'')+
         '<div class="mrow"><span class="mlbl">SMS<small>Video Linkiyle</small></span><div class="mcon">'+(smsNolar(f).length?'<button type="button" class="send sms" data-sms="'+esc(f.id)+'">SMS Gönder'+(smsNolar(f).length>1?' ('+smsNolar(f).length+' numara)':'')+'<span>'+smsNolar(f).map(n=>esc(fmtNo(n))).join(', ')+'</span></button>':'<span class="miss">SMS<span>Cep Numarası Yok</span></span>')+'</div></div>'+
       '</div>':'<span class="yok">'+(f.nums.some(n=>n.a!=='iptal'&&(n.durum===SIFRE||n.edvOk&&n.op!=='NAC TELEKOM'))?'Müşteriye mesaj gönderilmez: e-Devlet onayı verildi, taşıma tarihi ve şifre bekleniyor.':'Müşteriye mesaj gerekmiyor (başka operatörden taşınacak numarası yok)')+'</span>')+
-      upDug(f)+kurDug(f)+acMesaj(f)+'<div class="kalt">'+kisDug(f)+'<button class="sm" data-edit="'+esc(f.id)+'">Firmayı Düzenle</button></div></div>'; }).join('');
+      upDug(f)+kurDug(f)+acMesaj(f)+'<div class="kalt">'+kisDug(f)+((f.nums||[]).some(n=>n.a!=='iptal'&&n.no)?'<button class="sm" data-nkop="'+esc(f.id)+'">Numaraları Kopyala</button>':'')+'<button class="sm" data-edit="'+esc(f.id)+'">Firmayı Düzenle</button></div></div>'; }).join('');
 }
 
 const queue={};
@@ -1218,7 +1221,10 @@ function kartKaydet(id){ const f=find(id), b=BEKLEYEN[id]; if(!f||!b) return; if
   for(const [k,p] of Object.entries(b)){ const n=f.nums.find(x=>x.k===k)||{}; const d={...p}; if(p.op==='NAC TELEKOM'&&n.op!=='NAC TELEKOM') d.tarih=now; if(aitDurum(p.durum)) d.yasal=DS_YASAL; nums[k]=d; }
   const say=Object.keys(nums).length; delete BEKLEYEN[id];
   write(f.cid,{f:{[f.id]:{nums}}}).then(()=>toast(baslikAd(f).slice(0,40)+': '+say+' numara kaydedildi.')); render(); }
-$('list').addEventListener('click',e=>{ const tb=e.target.closest('[data-tip]'); if(tb){ const f=find(tb.dataset.fid), n=f&&f.nums.find(x=>x.k===tb.dataset.k); if(!f||!n) return; if(!db) return toast('Veri deposuna ulaşılamıyor.');
+$('list').addEventListener('click',e=>{ const ab=e.target.closest('[data-ana]'); if(ab){ const f=find(ab.dataset.fid), n=f&&f.nums.find(x=>x.k===ab.dataset.ana); if(!f||!n) return; if(!db) return toast('Veri deposuna ulaşılamıyor.');
+    const sec=!n.ana, nums={}; f.nums.forEach(x=>{ if(x.k===n.k) nums[x.k]={ana:sec}; else if(x.ana) nums[x.k]={ana:false}; });
+    write(f.cid,{f:{[f.id]:{nums}}}).then(()=>toast((n.no?fmtNo(n.no):'Numara')+(sec?': Ana Numara Olarak Seçildi':': Ana Numara İşareti Kaldırıldı'))); return; }
+  const tb=e.target.closest('[data-tip]'); if(tb){ const f=find(tb.dataset.fid), n=f&&f.nums.find(x=>x.k===tb.dataset.k); if(!f||!n) return; if(!db) return toast('Veri deposuna ulaşılamıyor.');
     const v=n.tip===tb.dataset.tip?'':tb.dataset.tip; numYaz(f,[n.k],'tip',v).then(()=>toast((n.no?fmtNo(n.no):'Numara')+': '+(v==='K'?'Kurumsal':v==='B'?'Bireysel':'Tür Belirtilmemiş')+' olarak kaydedildi.')); return; }
   const k=e.target.closest('[data-kaydet]'); if(k) return kartKaydet(k.dataset.kaydet);
   const v=e.target.closest('[data-vazgec]'); if(v){ delete BEKLEYEN[v.dataset.vazgec]; render(); toast('Değişiklikler geri alındı.'); } });
@@ -1685,6 +1691,9 @@ const mesTik=e=>{ const t=new Date().toLocaleString('sv-SE'); let el;
     if(n){ write(f.cid,{f:{[f.id]:h.yaz(t)}}); toast(n+' numaraya SMS kuyruğa eklendi.'); } else toast('SMS eklenemedi.'); e.stopPropagation(); return; } };
 $('vHat').addEventListener('click',mesTik,true); $('list').addEventListener('click',mesTik,true);
 // Panoya kopyalama
+// "Numaraları Kopyala": the firm's own numbers as a short text to send to the customer (cancelled ones left out, each number once).
+function numaraMetni(f){ const L=[...new Set((f.nums||[]).filter(n=>n.a!=='iptal'&&n.no).map(n=>fmtNo(n.no)+(n.ana?' (Ana Numara)':'')))]; return {say:L.length, metin:(f.ad||'')+'\nNumaralarınız:\n'+L.join('\n')}; }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-nkop]'); if(!b) return; const f=find(b.dataset.nkop); if(!f) return; const r=numaraMetni(f); kopyala(r.metin, r.say+' Numara Kopyalandı'); });
 function kopyala(t,msg){ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg||'Kopyalandı')).catch(()=>toast('Kopyalanamadı, metni seçip Cmd+C ile kopyalayın')); }
 // Excel satırı yapıştırma: master tablo sütunları A Tür, B Fatura İsmi, C Yasal İsim, D Numara, E Operatör, F Tarih, G İşlem, H Durum, I Sektör, J Ad, K Soyad, L Santral, M İl
 const OPFIX={'TÜRKTELEKOM':'TÜRK TELEKOM','TURKTELEKOM':'TÜRK TELEKOM','TÜRK TELEKOM':'TÜRK TELEKOM'}, SEKFIX={'DİĞER SEKTÖR':'DIGER_SEKTOR','DİGER_SEKTOR':'DIGER_SEKTOR','Aİ':'AI'};

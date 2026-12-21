@@ -517,6 +517,9 @@ button,.btn,select,.bar input[type=search],label input,label textarea,label sele
 .row.acik .num .no{align-self:end}
 .row.acik .num .ys{align-self:start}
 .row.acik .num .tips{grid-column:1;justify-self:start;margin-top:6px}
+.row.acik .num .anab{grid-column:1;justify-self:start;margin-top:6px;font:inherit;font-size:12px;min-height:32px;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);cursor:pointer;white-space:nowrap}
+.row.acik .num .anab.on{background:var(--send,#0F8B7A)!important;border-color:var(--send,#0F8B7A)!important;color:#fff!important;font-weight:700;box-shadow:none!important}.anab:focus-visible{outline:2px solid #896eef;outline-offset:2px}
+.pill.p-ana{background:var(--send-soft,#E3F4F1);color:var(--send,#0F8B7A);font-weight:700}
 .row.acik .num .neds{grid-column:2;grid-row:1/span 2;display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;padding:0}
 .row.acik .num .no:nth-last-child(2){grid-row:1/span 2;align-self:center}
 .ned{min-width:0} .ned select{min-width:0;width:100%;text-overflow:ellipsis}
@@ -962,7 +965,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 @media (max-width:760px){.o-alt{flex-wrap:wrap}.o-sec2{flex:1 1 100%}#hazirSec{flex:1 1 100%}.o-alt>.o-btn.main{flex:1}#fmAlan{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=100" defer></script>
+<script src="moduller.js?v=101" defer></script>
 </head>
 <body>
 <div class="app" id="app">
