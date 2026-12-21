@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=99"></script>
+<script src="moduller.js?v=100"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2459,6 +2459,8 @@ const Isler = (() => {
     let t = String(S.mesajlar?.[kod] || ''); if (!L.length) t = t.replace(/[^\n]*\n?\{CIHAZLAR\}\n*/g, '');   // no device: the list and its title go
     if (!i || !vpnVar(i)) t = t.replace(/[^\n]*\{VPN_HAT\}[^\n]*\n?/g, '');   // the VPN line only where the VPN partner installs something
     d.VPN_HAT = v(S.mesajlar?.vpn_hat, '[VPN Hattı Yok]');
+    // The Paraşüt page goes as a button named "Ödeme Linki" in a mail and as a named link elsewhere (owner, 21 Dec 2026, decision 630).
+    if (/^https:\/\/\S+$/.test(d.PARASUT)) d.PARASUT = `[Ödeme Linki](${d.PARASUT})`;
     // Eğitim ve Teslim (decision 625): the guide of the phone model the firm has, and the form's approval link. A part whose link is missing is left out whole.
     const rh = rehber(L), ok2 = TO[isId];
     d.REHBER = rh ? `[Cihaz Kullanım Rehberini Aç](${rh.url})` : ''; d.ONAY = ok2 ? `[Teslim Formunu Gör ve Onayla](${SAYFA}teslim.html?k=${ok2})` : '';
