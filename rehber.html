@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cihaz Kullanım Rehberi · Dijital Santral</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
+<style>
+@page{size:A4;margin:12mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:#101A33;background:#FFF8EA;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sayfa{max-width:860px;margin:0 auto;padding:22px 16px 40px}
+.ust{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ust img{height:30px;width:auto;display:block}
+.yazdir{height:40px;padding:0 16px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;color:inherit;font:inherit;font-weight:500;cursor:pointer}
+.yazdir:focus-visible,a:focus-visible{outline:3px solid #896eef;outline-offset:2px}
+.serit{height:6px;margin-top:12px;background:linear-gradient(90deg,#5470FE,#FF66C4);border-radius:3px}
+h1{font-size:28px;line-height:1.2;margin:18px 0 4px;text-wrap:balance}
+.giris{margin:0 0 6px;color:#4a546b;font-size:15px;max-width:62ch}
+h2{font-size:17px;margin:0 0 8px;color:#183880}
+.izgara{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.kutu{background:#fff;border-radius:14px;padding:16px 18px;break-inside:avoid}
+.genis{grid-column:1/-1}
+ol,ul{margin:0;padding-left:20px;font-size:14.5px}
+li{margin-bottom:4px}
+p{margin:0 0 6px;font-size:14.5px}
+kbd{display:inline-block;padding:1px 7px;border:1px solid #cfc8b8;border-bottom-width:2px;border-radius:6px;background:#FBF7EC;font:inherit;font-size:13px;font-weight:700;white-space:nowrap}
+.ekran{display:inline-block;padding:1px 7px;border-radius:6px;background:#EEF0FF;color:#2A3FB8;font-size:13px;font-weight:700;white-space:nowrap}
+.ipucu{margin-top:8px;padding:8px 12px;border-radius:10px;background:#F3EEFF;font-size:13.5px;color:#3d2f7a}
+.port{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+.port div{border:1px solid #E3DBC8;border-radius:10px;padding:8px 6px;text-align:center;font-size:12.5px;color:#4a546b}
+.port b{display:block;font-size:13.5px;color:#101A33}
+.destek{background:#101A33;color:#fff}
+.destek h2{color:#fff}
+.destek a{color:#9FE3D8;font-weight:700;text-decoration:none;white-space:nowrap}
+.alt{margin-top:16px;font-size:12.5px;color:#5b5f73}
+.secim{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin:12px 0 4px;padding-bottom:4px;scrollbar-width:none}
+.secim a{flex:0 0 auto;height:38px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid #cfc8b8;border-radius:999px;background:#fff;color:inherit;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
+h2.cihaz{font-size:21px;color:#101A33;margin:22px 0 4px;scroll-margin-top:12px}
+article+article{margin-top:28px;padding-top:6px;border-top:1px solid #EADFC6}
+.bos{margin:16px 0;padding:14px 16px;border-radius:12px;background:#fff;font-size:15px}
+@media (max-width:640px){.izgara{grid-template-columns:1fr}.port{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:24px}}
+@media print{body{background:#fff}.yazdir{display:none}.sayfa{padding:0;max-width:none}.kutu{border:1px solid #E3DBC8}}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <div class="ust"><img src="logo-lacivert.png" alt="Dijital Santral"><button class="yazdir" onclick="print()">Yazdır / PDF Olarak Kaydet</button></div>
+  <div class="serit"></div>
+  <h1>Cihaz Kullanım Rehberi</h1>
+  <nav class="secim" id="secim" aria-label="Cihazlar" hidden></nav>
+  <p class="bos" id="bos" hidden>Bu cihaz için rehber henüz hazır değil. WhatsApp destek hattımıza (0850 515 0404) yazarsanız size yardımcı oluruz.</p>
+
+  <article data-m="t30" data-ad="Yealink T30 Masa Telefonu">
+  <h2 class="cihaz">Yealink T30 Masa Telefonu</h2>
+  <p class="giris">Masa telefonunuzda en çok kullanılan işlemler. <kbd>Gri kutular</kbd> telefonun üzerindeki tuşları, <span class="ekran">mavi kutular</span> ekranın hemen altındaki dört tuşun ekranda görünen adlarını gösterir.</p>
+
+  <div class="izgara">
+    <section class="kutu genis">
+      <h2>Bağlantılar</h2>
+      <div class="port">
+        <div><b>Internet</b>Modem ya da duvar prizinden gelen ağ kablosu</div>
+        <div><b>PC</b>İsterseniz bilgisayarınızı buradan ağa bağlarsınız</div>
+        <div><b>DC5V</b>Güç adaptörü</div>
+        <div><b>Ahize</b>Kıvrımlı ahize kablosu (ahize simgeli giriş)</div>
+        <div><b>Kulaklık</b>Kablolu kulaklık (kulaklık simgeli giriş)</div>
+      </div>
+      <p>Ağ kablosunu <b>Internet</b> girişine, adaptörü <b>DC5V</b> girişine takın. Telefon bir iki dakika içinde açılır; ekranda dahili numaranız görünüyorsa kullanıma hazırdır. Ayarlarınız tarafımızdan yapılmıştır, başka bir işlem gerekmez.</p>
+    </section>
+
+    <section class="kutu">
+      <h2>Arama Yapma ve Cevaplama</h2>
+      <ul>
+        <li><b>Aramak:</b> ahizeyi kaldırın, numarayı tuşlayın, <span class="ekran">Send</span> tuşuna basın. Dahilileri yalnız dahili numarasıyla ararsınız.</li>
+        <li><b>Cevaplamak:</b> ahizeyi kaldırın ya da hoparlör tuşuna basın.</li>
+        <li><b>Bitirmek:</b> ahizeyi yerine koyun ya da <span class="ekran">EndCall</span> tuşuna basın.</li>
+        <li><b>Son numarayı aramak:</b> <kbd>REDIAL</kbd> tuşuna iki kez basın.</li>
+      </ul>
+    </section>
+
+    <section class="kutu">
+      <h2>Bekletme ve Sessize Alma</h2>
+      <ul>
+        <li><b>Bekletmek:</b> görüşme sırasında <span class="ekran">Hold</span> tuşuna basın; karşı taraf bekleme müziği duyar.</li>
+        <li><b>Geri almak:</b> <span class="ekran">Resume</span> tuşuna basın.</li>
+        <li><b>Sessize almak:</b> <kbd>MUTE</kbd> tuşuna basın; karşı taraf sizi duymaz, siz onu duyarsınız. Açmak için yeniden basın.</li>
+      </ul>
+    </section>
+
+    <section class="kutu">
+      <h2>Çağrı Aktarma</h2>
+      <p><b>Danışarak aktarma</b> (önce karşıdakine haber verirsiniz):</p>
+      <ol>
+        <li>Görüşme sırasında <kbd>TRAN</kbd> tuşuna ya da <span class="ekran">Transfer</span> tuşuna basın.</li>
+        <li>Aktaracağınız dahiliyi tuşlayın, <span class="ekran">Send</span> tuşuna basın.</li>
+        <li>Karşı taraf açınca durumu anlatın, sonra yeniden <kbd>TRAN</kbd> tuşuna basın.</li>
+      </ol>
+      <p style="margin-top:8px"><b>Doğrudan aktarma</b> (danışmadan):</p>
+      <ol>
+        <li><kbd>TRAN</kbd> tuşuna basın, dahiliyi tuşlayın.</li>
+        <li>Hemen yeniden <kbd>TRAN</kbd> tuşuna basın.</li>
+      </ol>
+    </section>
+
+    <section class="kutu">
+      <h2>Üçlü Görüşme (Konferans)</h2>
+      <ol>
+        <li>Görüşme sırasında <span class="ekran">Conf</span> tuşuna basın; ilk kişi beklemeye alınır.</li>
+        <li>Eklemek istediğiniz numarayı tuşlayın, <span class="ekran">Send</span> tuşuna basın.</li>
+        <li>İkinci kişi açınca yeniden <span class="ekran">Conf</span> tuşuna basın; üçünüz birlikte konuşursunuz.</li>
+      </ol>
+      <div class="ipucu">Ahizeyi kapatırsanız görüşme herkes için biter.</div>
+    </section>
+
+    <section class="kutu">
+      <h2>Rehbere Kişi Kaydetme</h2>
+      <ol>
+        <li>Bekleme ekranında <span class="ekran">Dir</span> tuşuna basın.</li>
+        <li><b>All Contacts</b> bölümünü açın, <span class="ekran">Add</span> tuşuna basın.</li>
+        <li>Adı ve numarayı yazın, <span class="ekran">Save</span> tuşuna basın.</li>
+      </ol>
+      <div class="ipucu">Arayan bir numarayı kaydetmek için: <span class="ekran">History</span> → numaranın üzerinde <span class="ekran">Option</span> → <b>Add to Contacts</b>.</div>
+    </section>
+
+    <section class="kutu">
+      <h2>Ses, Geçmiş ve Yönlendirme</h2>
+      <ul>
+        <li><b>Ses düzeyi:</b> alttaki uzun <kbd>− +</kbd> tuşu. Görüşmedeyken konuşma sesini, beklemedeyken zil sesini ayarlar.</li>
+        <li><b>Arama geçmişi:</b> <span class="ekran">History</span> tuşu; cevapsız, gelen ve giden aramalar.</li>
+        <li><b>Çağrı yönlendirme:</b> <span class="ekran">Menu</span> → <b>Features</b> → <b>Call Forward</b>. Türü seçin, numarayı yazın, <span class="ekran">Save</span>.</li>
+      </ul>
+    </section>
+
+    <section class="kutu genis destek">
+      <h2>Bir Sorun mu Var?</h2>
+      <p>Telefon açılmıyor ya da ekranda dahili numaranız görünmüyorsa önce ağ ve güç kablosunu çıkarıp yeniden takın. Düzelmezse WhatsApp destek hattımıza yazın: <a href="https://wa.me/908505150404">0850 515 0404</a>. Sizden telefonun IP adresini isteyebiliriz: bekleme ekranında <b>OK</b> tuşuna basınca görünür.</p>
+    </section>
+  </div>
+  </article>
+
+  <p class="alt">Ekrandaki tuş adları telefonun yazılım sürümüne göre küçük farklar gösterebilir. Mesai dışı, çağrı çekme gibi santral özellikleri firmanıza özel ayarlanır; bunlar için WhatsApp destek hattımıza (0850 515 0404) yazabilirsiniz.</p>
+</div>
+<script>
+// ?m=t30,w73 shows only the guides of the devices the firm has; without it every guide is shown.
+(() => {
+  const ist = (new URLSearchParams(location.search).get('m') || '').toLowerCase().split(',').filter(Boolean), hepsi = [...document.querySelectorAll('article[data-m]')];
+  const gor = ist.length ? hepsi.filter((a) => ist.includes(a.dataset.m)) : hepsi;
+  hepsi.forEach((a) => { a.hidden = !gor.includes(a); a.id = 'c-' + a.dataset.m; });
+  document.getElementById('bos').hidden = gor.length > 0;
+  const s = document.getElementById('secim');
+  if (gor.length > 1) { s.hidden = false; gor.forEach((a) => { const l = document.createElement('a'); l.href = '#' + a.id; l.textContent = a.dataset.ad; s.append(l); }); }
+})();
+</script>
+</body>
+</html>

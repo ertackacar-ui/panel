@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=97"></script>
+<script src="moduller.js?v=98"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1318,6 +1318,7 @@ const api = (() => {
     // Task mail to our own technical desk; the server function fixes the address (destek@), the caller cannot choose it.
     gorev: async (konu, metin, ekler, ek) => { const { data, error } = await sb.functions.invoke('omnichannel-gonder', { body: { gorev: true, konu, metin, ekler, ...(ek || {}) } }); if (error || !data?.ok) throw new Error(data?.code || 'unavailable'); return data; },
     // A reply inside a running mail conversation; the server reads the recipient and the subject from the conversation itself.
+    yeniMail: async (musteri, kime, konu, metin) => { const { data, error } = await sb.functions.invoke('omnichannel-gonder', { body: { yeni: { musteri, kime, konu }, metin } }); if (error || !data?.ok) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); },
     cevap: async (yazisma, metin) => { const { data, error } = await sb.functions.invoke('omnichannel-gonder', { body: { yazisma, metin } }); if (error || !data?.ok) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); },
     // Papers the firm mailed to info@: list, or one file. The server checks role and sender.
     evrakMail: async (p) => { const { data, error } = await sb.functions.invoke('portfoy-evrak', { body: p }); if (error || !data || data.code) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); return data; },
@@ -2445,8 +2446,9 @@ const Isler = (() => {
   // The text with its placeholders filled for this job's firm; a missing value is written as a visible gap, never left as {…}.
   // Public pages the customer opens (guide, form approval) sit next to the panel's own pages.
   const SAYFA = 'https://ertackacar-ui.github.io/panel/', TO = {};
-  const REHBERLER = [{ re: /T30/i, ad: 'Yealink T30', url: SAYFA + 'rehber-yealink-t30.html' }];
-  const rehber = (L) => REHBERLER.find((r) => (L || []).some((c) => c.tur !== 'vpn' && r.re.test(c.model || '')));
+  // One guide page for every device the firm has (owner, 21 Dec 2026): a model with a guide adds its key to the link. New guide = a new <article> in rehber.html and a line here.
+  const REHBERLER = [{ re: /T30/i, m: 't30' }];
+  const rehber = (L) => { const m = REHBERLER.filter((r) => (L || []).some((c) => c.tur !== 'vpn' && r.re.test(c.model || ''))).map((r) => r.m); return m.length ? { url: SAYFA + 'rehber.html?m=' + m.join(',') } : null; };
   function mesajDoldur(kod, isId) {
     const i = S.is.find((x) => x.id === isId), m = i && S.musteri.find((x) => x.id === i.musteri_id), kg = KG[isId];
     const v = (x, yok) => String(x ?? '').trim() || yok;
@@ -2458,7 +2460,7 @@ const Isler = (() => {
     d.VPN_HAT = v(S.mesajlar?.vpn_hat, '[VPN Hattı Yok]');
     // Eğitim ve Teslim (decision 625): the guide of the phone model the firm has, and the form's approval link. A part whose link is missing is left out whole.
     const rh = rehber(L), ok2 = TO[isId];
-    d.REHBER = rh ? `[${rh.ad} Kullanım Rehberini Aç](${rh.url})` : ''; d.ONAY = ok2 ? `[Teslim Formunu Gör ve Onayla](${SAYFA}teslim.html?k=${ok2})` : '';
+    d.REHBER = rh ? `[Cihaz Kullanım Rehberini Aç](${rh.url})` : ''; d.ONAY = ok2 ? `[Teslim Formunu Gör ve Onayla](${SAYFA}teslim.html?k=${ok2})` : '';
     t = t.split(/\n{2,}/).filter((b) => !['REHBER', 'ONAY'].some((k) => b.includes(`{${k}}`) && !d[k])).join('\n\n');
     return t.replace(/\{(FIRMA|TAKIP_NO|KARGO|PARASUT|CIHAZLAR|VPN_HAT|REHBER|ONAY)\}/g, (_, k) => d[k]);
   }
@@ -2504,7 +2506,7 @@ const Isler = (() => {
       <span id="mAck" style="color:var(--muted);font-size:13px">Göndermeden önce metni düzeltebilirsiniz. WhatsApp'tan ya da kopyalayarak gönderdiyseniz sonra Gönderildi'ye basın; mesaj işin geçmişine yazılır.</span>
       <div class="note" id="mNot" hidden></div>
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="pf-btn" id="kKapat">Kapat</button><button type="button" class="pf-btn" data-mkopya="">Kopyala</button>
-        <button type="button" class="pf-btn" data-mwa="" ${wa ? '' : 'disabled title="Firmanın WhatsApp numarası yok"'}>WhatsApp'ta Aç</button><button type="button" class="pf-btn" data-mposta="" ${posta ? '' : 'disabled title="Firmanın e-posta adresi yok"'}>E-postada Aç</button><button type="button" class="pf-btn ana primary" data-mgonder="">Gönderildi</button></div></div>`;
+        <button type="button" class="pf-btn" data-mwa="" ${wa ? '' : 'disabled title="Firmanın WhatsApp numarası yok"'}>WhatsApp'ta Aç</button><button type="button" class="pf-btn" data-mposta="" ${posta ? '' : 'disabled title="Firmanın e-posta adresi yok"'}>Yeni Mail Gönder</button><button type="button" class="pf-btn ana primary" data-mgonder="">Gönderildi</button></div></div>`;
     const not = (t, iyi) => { const n = $('#mNot'); n.textContent = t; n.style.cssText = iyi ? 'background:var(--send-soft);color:var(--send)' : ''; n.hidden = false; };
     const metin = () => $('#mMetin').value.trim();
     // A text with an unfilled gap ("[Takip No Yok]") never leaves the window.
@@ -2518,19 +2520,19 @@ const Isler = (() => {
       kanal = 'whatsapp'; window.open(`https://wa.me/${wa}?text=${encodeURIComponent(waMetni(t))}`, '_blank', 'noopener'); };
     // A running conversation is chosen by itself; a new subject is opened only when the owner picks it.
     let YZ = [];
-    const yazCiz = () => { const y = YZ.find((x) => x.id === $('#mYaz')?.value), b = $('[data-mposta]', d), g = $('[data-mgonder]', d); if (!b || !posta) return; b.textContent = y ? 'Maile Cevap Yaz' : 'E-postada Aç'; b.classList.toggle('ana', !!y); b.classList.toggle('primary', !!y); g.classList.toggle('ana', !y); g.classList.toggle('primary', !y); };
-    if (posta) { $('#mYaz').onchange = yazCiz; $('[data-mposta]', d).disabled = true; yazismalar(i.musteri_id).then((L) => { if (!$('#mYaz')) return; YZ = L; $('#mYaz').innerHTML = L.map((y) => `<option value="${esc(y.id)}">Cevap: ${esc(y.konu)} · ${gunKisa(y.son)}</option>`).join('') + '<option value="">Yeni Konu Aç (Gmail\'de)</option>'; $('[data-mposta]', d).disabled = false; yazCiz(); }); }
+    const yazCiz = () => { const y = YZ.find((x) => x.id === $('#mYaz')?.value), b = $('[data-mposta]', d), g = $('[data-mgonder]', d); if (!b || !posta) return; b.textContent = y ? 'Maile Cevap Yaz' : 'Yeni Mail Gönder'; b.classList.add('ana', 'primary'); g.classList.remove('ana', 'primary'); };
+    if (posta) { $('#mYaz').onchange = yazCiz; $('[data-mposta]', d).disabled = true; yazismalar(i.musteri_id).then((L) => { if (!$('#mYaz')) return; YZ = L; $('#mYaz').innerHTML = L.map((y) => `<option value="${esc(y.id)}">Cevap: ${esc(y.konu)} · ${gunKisa(y.son)}</option>`).join('') + '<option value="">Yeni Konu Aç</option>'; $('[data-mposta]', d).disabled = false; yazCiz(); }); }
     const onizle = (y, t) => { const mm = mailMetni(t), eskiMetin = t, eskiKod = $('#mKod').value;
-      const o = document.createElement('div'); o.className = 'dlg pf-onz'; o.innerHTML = `<h3>Mail Önizleme</h3><dl class="pf-ozt"><div><dt>Kime</dt><dd>${esc(y.kime)}</dd></div><div><dt>Konu</dt><dd>Re: ${esc(y.konu)}</dd></div></dl>
+      const o = document.createElement('div'); o.className = 'dlg pf-onz'; o.innerHTML = `<h3>Mail Önizleme</h3><dl class="pf-ozt"><div><dt>Kime</dt><dd>${esc(y.kime)}</dd></div><div><dt>Konu</dt><dd>${y.yeni ? '' : 'Re: '}${esc(y.konu)}</dd></div></dl>
         <div class="pf-krt">${kartHtml(mm, 'imza/operasyon.png')}</div><div class="note" id="cvNot" hidden></div>
         <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="pf-btn" id="cvGeri">Geri Dön</button><button type="button" class="pf-btn ana primary" id="cvGit">Gönder</button></div>`;
       const eski = d.firstElementChild; eski.hidden = true; d.append(o); d.scrollTop = 0; const kapa = () => { o.remove(); eski.hidden = false; }, n = (x) => { const e = $('#cvNot'); e.textContent = x; e.hidden = false; };
       $('#cvGeri').onclick = kapa;
       $('#cvGit').onclick = async (ev) => { const b = ev.currentTarget; b.disabled = true; $('#cvGeri').disabled = true; b.textContent = 'Gönderiliyor…';
-        try { await api.cevap(y.id, mm); } catch (e) { $('#cvGeri').disabled = false; const k = CVH[e?.message]; b.textContent = 'Gönder'; b.disabled = !k; return n(k || 'Mailin gidip gitmediği anlaşılamadı. Gmail\'de Gönderilmiş Postalar\'a bakın; yoksa pencereyi kapatıp yeniden deneyin.'); }
+        try { await (y.yeni ? api.yeniMail(i.musteri_id, y.kime, y.konu, mm) : api.cevap(y.id, mm)); } catch (e) { $('#cvGeri').disabled = false; const k = CVH[e?.message]; b.textContent = 'Gönder'; b.disabled = !k; return n(k || 'Mailin gidip gitmediği anlaşılamadı. Gmail\'de Gönderilmiş Postalar\'a bakın; yoksa pencereyi kapatıp yeniden deneyin.'); }
         // It has left: from here on nothing may invite a second sending.
         let yazildi = true; try { await api.ekle('portfoy_is_mesaj', { is_id: isId, adim_id: a?.id || null, kod: eskiKod || null, metin: eskiMetin, kanal: 'eposta' }); } catch { yazildi = false; }
-        await yenile(); const iyi = yazildi ? 'Mail aynı yazışmaya cevap olarak gönderildi.' : 'Mail gönderildi ama işin geçmişine yazılamadı. Yeniden göndermeyin.'; uyar(iyi, yazildi); haberPenceresi(y, eskiKod, iyi); }; };
+        await yenile(); const iyi = yazildi ? (y.yeni ? 'Mail yeni konu olarak gönderildi.' : 'Mail aynı yazışmaya cevap olarak gönderildi.') : 'Mail gönderildi ama işin geçmişine yazılamadı. Yeniden göndermeyin.'; uyar(iyi, yazildi); haberPenceresi(y, eskiKod, iyi); }; };
     // Second half of the same window: the WhatsApp note about the mail that has just left.
     const haberPenceresi = (y, kod2, iyi) => { d.innerHTML = `<div class="dlg"><h3>Mail Gönderildi</h3><div class="note" style="background:var(--send-soft);color:var(--send)">${esc(iyi)}</div>
         <label>WhatsApp Haberi<textarea id="whM" rows="13">${esc(mailHaberi(m?.ad || '', y.konu, kod2, KG[isId]))}</textarea></label><span style="color:var(--muted);font-size:13px">${wa ? 'Müşteri maili görsün diye WhatsApp\'tan haber verin. Metni düzeltebilirsiniz.' : 'Firma kartında WhatsApp numarası yok; metni kopyalayıp gönderebilirsiniz.'}</span><div class="note" id="whN" hidden></div>
@@ -2541,9 +2543,8 @@ const Isler = (() => {
         api.ekle('portfoy_not', { musteri_id: i.musteri_id, is_id: isId, metin: `${m?.ad || 'Müşteri'} için mail haberi WhatsApp'ta açıldı: ${y.konu}`, yazan_rol: S.rol }).then(yenile).catch(() => {}); };
       if (!d.open) d.showModal(); };
     $('[data-mposta]', d).onclick = () => { if (!posta) return; const t = metin(); if (!t) return not('Önce mesajı yazın.'); if (eksikMi(t)) return;
-      const y = YZ.find((x) => x.id === $('#mYaz').value); if (y) return onizle(y, t);
-      kanal = 'eposta'; window.open('https://mail.google.com/mail/?authuser=info%40dijitalsantral.com&view=cm&fs=1&to=' + encodeURIComponent(posta) + '&su=' + encodeURIComponent('Dijital Santral - ' + (MSJ[$('#mKod').value] || 'Bilgilendirme')) + '&body=' + encodeURIComponent(duzLink(t)), '_blank', 'noopener');
-      not('E-posta Gmail\'de açıldı. Gönderdikten sonra burada Gönderildi\'ye basın.', true); };
+      // a new subject goes from the server with the same card design, never as plain text in a Gmail window (decision 627)
+      onizle(YZ.find((x) => x.id === $('#mYaz').value) || { yeni: true, kime: posta, konu: 'Dijital Santral - ' + (MSJ[$('#mKod').value] || 'Bilgilendirme') }, t); };
     $('[data-mgonder]', d).onclick = async (ev) => { const t = metin(), b = ev.currentTarget; if (!t) return not('Önce mesajı yazın.'); if (eksikMi(t)) return; b.disabled = true;
       try { await api.ekle('portfoy_is_mesaj', { is_id: isId, adim_id: a?.id || null, kod: $('#mKod').value || null, metin: t, kanal }); d.close(); await yenile(); uyar('Mesaj işin akışına yazıldı.', true); }
       catch (e) { b.disabled = false; not(kartHata(e)); } };
