@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=103"></script>
+<script src="moduller.js?v=104"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2222,7 +2222,7 @@ const Isler = (() => {
     const sonraki = ak && ad.find((a) => a.sira > ak.sira), sor = ak ? [(ak.kilit || ak.gerekli?.length) && ak, sonraki?.kilit && sonraki].filter(Boolean) : [];
     const m0 = S.musteri.find((x) => x.id === i.musteri_id);
     const [eksik, tasima, , mesaj, dosya, gecmis, sevk] = await Promise.all([Promise.all(sor.map(async (a) => [a, await dene(() => api.rpc('portfoy_is_eksikler', { p_adim: a.id }), [])])),
-      ['Numara Taşıma', 'Eğitim ve Teslim'].includes(ak?.baslik) && m0 ? dene(() => tasimaBilgi(m0), null) : null, dene(() => fotoHazirla(i.musteri_id), null),
+      ak?.baslik === 'Numara Taşıma' && m0 ? dene(() => tasimaBilgi(m0), null) : null, dene(() => fotoHazirla(i.musteri_id), null),
       dene(() => api.bul('portfoy_is_mesaj', { is_id: i.id }, 'zaman', 200), []), dene(() => api.bul('portfoy_dosya', { is_id: i.id }, 'zaman', 200), []),
       dene(() => api.bul('portfoy_gecmis', { musteri_id: i.musteri_id }, 'zaman', 500), []), dene(() => api.bul('satis_sevkiyat', { musteri_id: i.musteri_id }, 'olusturma', 1), [])]);
     const baslik = (k) => esc(ad.find((a) => a.id === k)?.baslik || 'Adım');
@@ -2363,7 +2363,7 @@ const Isler = (() => {
         ${kurIs && cihazGorur() && (!cihazsiz(i) || vpnVar(i)) && (cihazAd || kargoAd || yerAd || (teknikAd && g.includes('cihaz_mac')) || ak.mesaj === 'egitim') ? cihazBolumu(i, acikIs) : ''}
         ${kargoAd && yon() ? kargoKutu(i, kg) : ''}
         ${teknikAd && g.includes('cihaz_mac') ? `<div class="pf-krl"><b>Kurulacak:</b> ${[m?.santral_turu ? ST_[m.santral_turu] : '', `${kulD ?? m?.dahili ?? '–'} dahili`, i.cihaz_plan ? planOzet(i) : cihazsiz(i) ? CH[i.cihaz] : `${cih.length} cihaz`].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
-        ${yon() && ['Numara Taşıma', 'Eğitim ve Teslim'].includes(ak.baslik) && kd.tasima?.nums?.length ? (() => { const z = haberZamani(i.id, NUMH), an = anaNo(kd.tasima.nums), tk = esc(kisi(teknikKisi(i.id)) || 'Teknik Destek');
+        ${yon() && ak.baslik === 'Numara Taşıma' && kd.tasima?.nums?.length ? (() => { const z = haberZamani(i.id, NUMH), an = anaNo(kd.tasima.nums), tk = esc(kisi(teknikKisi(i.id)) || 'Teknik Destek');
           return bolum(z ? 'tamam' : an ? 'bekle' : 'eksik', `${tk} İçin Haber: Numaralar`, z ? `son gönderim ${saat(z)}` : an ? `ana numara ${telYaz(an.no)}; siz göndermeden gitmez` : 'ana numara seçilmedi; Numara Taşıma\'da seçin', `<button class="pf-btn" data-haber="${i.id}" data-hbtur="numara">${z ? 'Yeniden Haber Ver' : 'Haber Ver'}</button>`, ''); })() : ''}
         ${yon() && teknikSira(i.id) ? (() => { const z = haberZamani(i.id, ak); return bolum(z ? 'tamam' : 'bekle', `${kim} İçin Haber`, z ? `son gönderim ${saat(z)}` : 'henüz gönderilmedi; siz göndermeden gitmez', `<button class="pf-btn" data-haber="${i.id}">${z ? 'Yeniden Haber Ver' : 'Haber Ver'}</button>`, ''); })() : ''}
         ${snGoster ? `${senaryoFormu(i.musteri_id, i.id, true)}<div class="pf-kb"><button class="pf-btn" data-kdosya="${i.id}" data-tur="anons">Anons Dosyası Ekle</button><span style="color:var(--muted);font-size:12.5px">Yalnız elinizde hazır bir ses dosyası varsa kullanın.</span></div>` : ''}
