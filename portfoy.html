@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=101"></script>
+<script src="moduller.js?v=102"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2222,7 +2222,7 @@ const Isler = (() => {
     const sonraki = ak && ad.find((a) => a.sira > ak.sira), sor = ak ? [(ak.kilit || ak.gerekli?.length) && ak, sonraki?.kilit && sonraki].filter(Boolean) : [];
     const m0 = S.musteri.find((x) => x.id === i.musteri_id);
     const [eksik, tasima, , mesaj, dosya, gecmis, sevk] = await Promise.all([Promise.all(sor.map(async (a) => [a, await dene(() => api.rpc('portfoy_is_eksikler', { p_adim: a.id }), [])])),
-      ak?.baslik === 'Numara Taşıma' && m0 ? dene(() => tasimaBilgi(m0), null) : null, dene(() => fotoHazirla(i.musteri_id), null),
+      ['Numara Taşıma', 'Eğitim ve Teslim'].includes(ak?.baslik) && m0 ? dene(() => tasimaBilgi(m0), null) : null, dene(() => fotoHazirla(i.musteri_id), null),
       dene(() => api.bul('portfoy_is_mesaj', { is_id: i.id }, 'zaman', 200), []), dene(() => api.bul('portfoy_dosya', { is_id: i.id }, 'zaman', 200), []),
       dene(() => api.bul('portfoy_gecmis', { musteri_id: i.musteri_id }, 'zaman', 500), []), dene(() => api.bul('satis_sevkiyat', { musteri_id: i.musteri_id }, 'olusturma', 1), [])]);
     const baslik = (k) => esc(ad.find((a) => a.id === k)?.baslik || 'Adım');
@@ -2252,7 +2252,7 @@ const Isler = (() => {
     const duz = (x) => String(x || '').toLocaleUpperCase('tr').replace(/\s+/g, ' ').trim(), rak = (x) => String(x || '').replace(/\D/g, ''), L = await tasimaKayitlari(), ad = duz(m.ad), un = duz(m.unvan);
     const f = (rak(m.vergi_no).length >= 10 && L.find((x) => rak(x.vkn) === rak(m.vergi_no))) || (m.musteri_no && L.find((x) => String(x.musteriNo || '') === String(m.musteri_no))) || L.find((x) => [duz(x.ad), ...Object.values(x.nums || {}).map((n) => duz(n?.yasal))].some((y) => y && (y === ad || y === un)));
     if (!f) return { kayit: false, nums: [] };
-    const nums = Object.values(f.nums || {}).filter((n) => n && n.no && n.islem !== 'İPTAL' && n.a !== 'iptal').map((n) => ({ no: n.no, op: n.op || '', islem: n.islem || '', durum: n.durum || '', tarih: n.tarih || '', red: n.durum === 'TAŞIMA RED ALDI', bitti: TSB.has(n.islem) && n.durum !== 'TAŞIMA RED ALDI' }));
+    const nums = Object.values(f.nums || {}).filter((n) => n && n.no && n.islem !== 'İPTAL' && n.a !== 'iptal').map((n) => ({ no: n.no, op: n.op || '', islem: n.islem || '', durum: n.durum || '', tarih: n.tarih || '', ana: !!n.ana, red: n.durum === 'TAŞIMA RED ALDI', bitti: TSB.has(n.islem) && n.durum !== 'TAŞIMA RED ALDI' }));
     return { kayit: true, nums, bitti: nums.length > 0 && nums.every((n) => n.bitti), son: f.son || null };
   }
   const harf = (s) => String(s || '').toLocaleLowerCase('tr').replace(/(^|[\s(])(\S)/g, (_, a, b) => a + b.toLocaleUpperCase('tr'));
@@ -2363,6 +2363,8 @@ const Isler = (() => {
         ${kurIs && cihazGorur() && (!cihazsiz(i) || vpnVar(i)) && (cihazAd || kargoAd || yerAd || (teknikAd && g.includes('cihaz_mac')) || ak.mesaj === 'egitim') ? cihazBolumu(i, acikIs) : ''}
         ${kargoAd && yon() ? kargoKutu(i, kg) : ''}
         ${teknikAd && g.includes('cihaz_mac') ? `<div class="pf-krl"><b>Kurulacak:</b> ${[m?.santral_turu ? ST_[m.santral_turu] : '', `${kulD ?? m?.dahili ?? '–'} dahili`, i.cihaz_plan ? planOzet(i) : cihazsiz(i) ? CH[i.cihaz] : `${cih.length} cihaz`].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
+        ${yon() && ['Numara Taşıma', 'Eğitim ve Teslim'].includes(ak.baslik) && kd.tasima?.nums?.length ? (() => { const z = haberZamani(i.id, NUMH), an = anaNo(kd.tasima.nums), tk = esc(kisi(teknikKisi(i.id)) || 'Teknik Destek');
+          return bolum(z ? 'tamam' : an ? 'bekle' : 'eksik', `${tk} İçin Haber: Numaralar`, z ? `son gönderim ${saat(z)}` : an ? `ana numara ${telYaz(an.no)}; siz göndermeden gitmez` : 'ana numara seçilmedi; Numara Taşıma\'da seçin', `<button class="pf-btn" data-haber="${i.id}" data-hbtur="numara">${z ? 'Yeniden Haber Ver' : 'Haber Ver'}</button>`, ''); })() : ''}
         ${yon() && teknikSira(i.id) ? (() => { const z = haberZamani(i.id, ak); return bolum(z ? 'tamam' : 'bekle', `${kim} İçin Haber`, z ? `son gönderim ${saat(z)}` : 'henüz gönderilmedi; siz göndermeden gitmez', `<button class="pf-btn" data-haber="${i.id}">${z ? 'Yeniden Haber Ver' : 'Haber Ver'}</button>`, ''); })() : ''}
         ${snGoster ? `${senaryoFormu(i.musteri_id, i.id, true)}<div class="pf-kb"><button class="pf-btn" data-kdosya="${i.id}" data-tur="anons">Anons Dosyası Ekle</button><span style="color:var(--muted);font-size:12.5px">Yalnız elinizde hazır bir ses dosyası varsa kullanın.</span></div>` : ''}
         ${ak.baslik === 'Numara Taşıma' ? (() => { const b = kd.tasima, N = b?.nums || [], kalan = N.filter((n) => !n.bitti).length, dg = '<button class="pf-btn" data-tasimaac="">Numara Taşıma\'yı Aç</button>';
@@ -3173,6 +3175,14 @@ const Isler = (() => {
   const haberHatirlat = (isId) => { const a = yon() && teknikSira(isId); return a ? ` ${kisi(a.sorumlu) || 'Teknik Destek'} için haber gönderilmedi; hazır olunca Haber Ver'e basın.` : ''; };
   const haberZamani = (isId, a) => S.notlar.filter((n) => n.is_id === isId && n.metin.endsWith(': ' + a.baslik) && /için (e-posta gönderildi|WhatsApp mesajı açıldı)/.test(n.metin)).map((n) => n.zaman).sort().at(-1);
   const teknikSira = (isId) => { const a = aktifAdim(isId); return a && a.kilit && a.kuyruk === 'teknik_santral' ? a : null; };
+  // ---- "the numbers are ported": which numbers, and which one is to be set as the firm's main number (decision 633).
+  const NUMH = { baslik: 'Numara Taşıma' }, teknikKisi = (isId) => S.adim.filter((x) => x.is_id === isId && x.kuyruk === 'teknik_santral').sort((x, y) => y.sira - x.sira)[0]?.sorumlu;
+  const anaNo = (N) => N.find((n) => n.ana) || (N.length === 1 ? N[0] : null);   // a single number is the main number without asking
+  function numaraHaber(i) {
+    const m = S.musteri.find((x) => x.id === i.musteri_id), N = S.kk?.tasima?.nums || [], an = anaNo(N), ilk = (kisi(teknikKisi(i.id)) || '').split(' ')[0], biten = N.filter((n) => n.bitti).length;
+    const satir = (n) => `${telYaz(n.no)}${an && n.no === an.no ? ' (Ana Numara)' : ''} :: ${n.red ? 'Taşıma Red Aldı' : n.bitti ? 'Taşındı' : harf(n.islem) || 'Bekliyor'}`;
+    return `Merhaba${ilk ? ' ' + ilk : ''},\n\n**${m.ad}** için ${biten === N.length ? 'numara taşıma tamamlandı' : `numara taşımada ${N.length} numaradan ${biten} tanesi taşındı`}. Numaralar aşağıda:\n\n## Numaralar\n${N.map(satir).join('\n')}\n\n## Ana Numara\n${an ? `Ana numara olarak **${telYaz(an.no)}** tanımlanacaktır.` : 'Ana numara henüz seçilmedi.'}\n\n## Yapılacaklar\n1. Ana numarayı santralde firmanın dış arama numarası olarak tanımlayabilir misiniz?\n2. Taşınan numaraları santrale yönlendirdikten sonra bir deneme araması yaparsanız çok iyi olur.\n3. Bitince bu mesaja "Numaralar tanımlandı" diye yanıt verirseniz teslime geçeriz.\n\nElinize sağlık, teşekkürler.\n`;
+  }
   function haberMetni(i, a) {
     const m = S.musteri.find((x) => x.id === i.musteri_id), kg = KG[i.id], cih = telefonlar(i.musteri_id), yer = i.kurulum_sekli === 'yerinde', ilk = (kisi(a.sorumlu) || '').split(' ')[0];
     const eksik = ((S.kk?.eksik || []).find(([x]) => x.id === a.id)?.[1] || []).filter((x) => x !== "MAC'li Cihaz"), kul = S.hizmet.find((h) => h.musteri_id === m.id && h.tur === 'santral')?.adet ?? m.dahili;
@@ -3205,10 +3215,11 @@ const Isler = (() => {
   }
   const anonsDosya = (isId) => (S.dosya || []).filter((x) => x.is_id === isId && x.tur === 'anons' && /\.(wav|mp3)$/i.test(x.ad)).sort((x, y) => x.ad.localeCompare(y.ad, 'tr'));
   const duzMetin = (t) => t.replace(/\n?\[\[ZIP\]\]\n?/, '\n').replace(/^## (.+)$/gm, '*$1*').replace(/\*\*(.+?)\*\*/g, '*$1*').replace(/ :: /g, ': ');
-  async function haberVer(isId) {
-    const i = S.is.find((x) => x.id === isId), a = teknikSira(isId); if (!i || !a || !yon()) return;
+  async function haberVer(isId, tur) {
+    const num = tur === 'numara', i = S.is.find((x) => x.id === isId), a = num ? { ...NUMH, sorumlu: teknikKisi(isId), gerekli: [] } : teknikSira(isId); if (!i || !a || !yon()) return;
     if (S.v !== 'is' || S.kid !== isId) await kartAc(isId);
-    const d = $('#dlg'), metin = haberMetni(i, a), ad = kisi(a.sorumlu) || 'Teknik Destek', m = S.musteri.find((x) => x.id === i.musteri_id);
+    if (num && !anaNo(S.kk?.tasima?.nums || [])) return uyar('Önce Numara Taşıma\'da firmanın ana numarasını seçin (numaranın altındaki Ana Numara Yap).');
+    const d = $('#dlg'), metin = num ? numaraHaber(i) : haberMetni(i, a), ad = kisi(a.sorumlu) || 'Teknik Destek', m = S.musteri.find((x) => x.id === i.musteri_id);
     d.innerHTML = `<div class="dlg"><h3>${esc(ad)} · Haber Ver</h3><div class="note" id="hbNot" style="background:var(--idle-soft);color:var(--fg)"></div>
       <div style="white-space:pre-wrap;font-size:14px;line-height:1.55;border:1px solid var(--line);border-radius:10px;padding:16px 18px;max-height:46vh;overflow:auto">${esc(metin.replace(/\n?\[\[ZIP\]\]\n?/, '\n')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^## (.+)$/gm, '<b>$1</b>').replace(/ :: /g, ': ')}</div>
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="pf-btn" data-hb="kapat">Kapat</button><button type="button" class="pf-btn" data-hb="posta">E-posta Gönder</button><button type="button" class="pf-btn ana primary" data-hb="wa">WhatsApp'ta Aç</button></div></div>`;
@@ -3257,7 +3268,7 @@ const Isler = (() => {
       if (k.dataset.eksikle) return eksikle(k.dataset.eksikle);
       if (k.dataset.kcihaz) { const i0 = S.is.find((x) => x.id === S.kid), p = plan(i0), a = k.dataset.kcihaz, kalan = Math.max(1, planDahili(i0) - (p.bizden + p.kendi + p.soft + p.cep - p[a]));  // a tap fills the box with the extensions not yet placed, a second tap empties it
         p[a] = p[a] > 0 ? 0 : kalan; return isDegistir(S.kid, { cihaz: planCihaz(p), cihaz_plan: p }); }
-      if (k.dataset.haber) return haberVer(k.dataset.haber);
+      if (k.dataset.haber) return haberVer(k.dataset.haber, k.dataset.hbtur);
       if (k.dataset.kargoyaz) return kargoYaz(k.dataset.kargoyaz, true);
       if (k.dataset.tasimaac != null) { const m = S.musteri.find((x) => x.id === S.is.find((i) => i.id === S.kid)?.musteri_id);
         (async () => { try { await parent.dsGec('tasima'); const w = [...parent.document.querySelectorAll('iframe')].find((f) => /tasima/.test(f.getAttribute('src') || ''))?.contentWindow;
