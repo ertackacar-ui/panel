@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=102"></script>
+<script src="moduller.js?v=103"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -3180,8 +3180,12 @@ const Isler = (() => {
   const anaNo = (N) => N.find((n) => n.ana) || (N.length === 1 ? N[0] : null);   // a single number is the main number without asking
   function numaraHaber(i) {
     const m = S.musteri.find((x) => x.id === i.musteri_id), N = S.kk?.tasima?.nums || [], an = anaNo(N), ilk = (kisi(teknikKisi(i.id)) || '').split(' ')[0], biten = N.filter((n) => n.bitti).length;
-    const satir = (n) => `${telYaz(n.no)}${an && n.no === an.no ? ' (Ana Numara)' : ''} :: ${n.red ? 'Taşıma Red Aldı' : n.bitti ? 'Taşındı' : harf(n.islem) || 'Bekliyor'}`;
-    return `Merhaba${ilk ? ' ' + ilk : ''},\n\n**${m.ad}** için ${biten === N.length ? 'numara taşıma tamamlandı' : `numara taşımada ${N.length} numaradan ${biten} tanesi taşındı`}. Numaralar aşağıda:\n\n## Numaralar\n${N.map(satir).join('\n')}\n\n## Ana Numara\n${an ? `Ana numara olarak **${telYaz(an.no)}** tanımlanacaktır.` : 'Ana numara henüz seçilmedi.'}\n\n## Yapılacaklar\n1. Ana numarayı santralde firmanın dış arama numarası olarak tanımlayabilir misiniz?\n2. Taşınan numaraları santrale yönlendirdikten sonra bir deneme araması yaparsanız çok iyi olur.\n3. Bitince bu mesaja "Numaralar tanımlandı" diye yanıt verirseniz teslime geçeriz.\n\nElinize sağlık, teşekkürler.\n`;
+    // the porting date the operator gave, written in our own flow too (owner, 21 Dec 2026, decision 634): "2026-12-22 10:00" -> "22.12.2026 10:00"
+    const trh = (s) => { const x = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}:\d{2}))?/.exec(String(s || '').trim()); return x ? `${x[3]}.${x[2]}.${x[1]}${x[4] && x[4] !== '00:00' ? ' ' + x[4] : ''}` : String(s || '').trim(); };
+    const satir = (n) => `${telYaz(n.no)}${an && n.no === an.no ? ' (Ana Numara)' : ''} :: ${[n.red ? 'Taşıma Red Aldı' : n.bitti ? 'Taşındı' : harf(n.islem) || 'Bekliyor', n.tarih && !n.red ? trh(n.tarih) : ''].filter(Boolean).join(' · ')}`;
+    const bek = N.filter((n) => !n.bitti && !n.red), gunler = [...new Set(bek.map((n) => trh(n.tarih)).filter(Boolean))], tarihsiz = bek.filter((n) => !n.tarih).length;
+    const tarihB = !bek.length ? '' : `\n\n## Taşıma Tarihi\n${gunler.length === 1 && !tarihsiz ? `${bek.length > 1 ? 'Bekleyen numaralar' : 'Bekleyen numara'} **${gunler[0]}** tarihinde taşınacaktır.` : gunler.length ? `Numaralar farklı tarihlerde taşınacak; tarihler yukarıda her numaranın yanında yazıyor.${tarihsiz ? ` ${tarihsiz} numaranın tarihi henüz belli değil.` : ''}` : 'Taşıma tarihi henüz belli değil; belli olunca ayrıca iletilecek.'}`;
+    return `Merhaba${ilk ? ' ' + ilk : ''},\n\n**${m.ad}** için ${biten === N.length ? 'numara taşıma tamamlandı' : `numara taşımada ${N.length} numaradan ${biten} tanesi taşındı`}. Numaralar aşağıda:\n\n## Numaralar\n${N.map(satir).join('\n')}\n\n## Ana Numara\n${an ? `Ana numara olarak **${telYaz(an.no)}** tanımlanacaktır.` : 'Ana numara henüz seçilmedi.'}${tarihB}\n\n## Yapılacaklar\n1. Ana numarayı santralde firmanın dış arama numarası olarak tanımlayabilir misiniz?\n2. Taşınan numaraları santrale yönlendirdikten sonra bir deneme araması yaparsanız çok iyi olur.\n3. Bitince bu mesaja "Numaralar tanımlandı" diye yanıt verirseniz teslime geçeriz.\n\nElinize sağlık, teşekkürler.\n`;
   }
   function haberMetni(i, a) {
     const m = S.musteri.find((x) => x.id === i.musteri_id), kg = KG[i.id], cih = telefonlar(i.musteri_id), yer = i.kurulum_sekli === 'yerinde', ilk = (kisi(a.sorumlu) || '').split(' ')[0];
