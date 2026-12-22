@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=113"></script>
+<script src="moduller.js?v=114"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2717,13 +2717,13 @@ const Isler = (() => {
     const x = (S.dosya || []).find((y) => y.id === id); if (!x || !confirm(`"${x.ad}" kalıcı olarak silinsin mi?`)) return;
     try { await api.dosyaSil(x.yol); await api.sil('portfoy_dosya', { id }); S.dosya = S.dosya.filter((y) => y.id !== id); await yenile(); uyar(x.tur === 'evrak' ? 'Evrak silindi.' : 'Dosya silindi.', true); } catch (e) { uyar(kartHata(e)); }
   }
-  async function tekPdf(dosyalar) {
+  async function tekPdf(dosyalar, ilerle = () => {}) {
     const { PDFDocument } = await kutup('PDFLib'), son = await PDFDocument.create(), W = 595.28, H = 841.89, K = 20;
-    for (const f of dosyalar) {
+    for (const [n, f] of dosyalar.entries()) { ilerle(n + 1, dosyalar.length); await new Promise((r) => setTimeout(r, 30));   // let the screen show the step before the heavy work
       if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) { let k; try { k = await PDFDocument.load(await f.arrayBuffer()); } catch { throw new Error(`"${f.name}" açılamadı; şifreli ya da bozuk olabilir.`); }
         (await son.copyPages(k, k.getPageIndices())).forEach((s) => son.addPage(s)); continue; }
       let c; try { c = await tuval(f); } catch { throw new Error(`"${f.name}" açılamadı.`); }
-      const j = await son.embedJpg(await new Promise((ok) => c.toBlob(async (b) => ok(await b.arrayBuffer()), 'image/jpeg', .88))), yat = j.width > j.height * 1.2 && j.width > 1400, w = yat ? H : W, h = yat ? W : H, o = Math.min((w - 2 * K) / j.width, (h - 2 * K) / j.height, 1);
+      const j = await son.embedJpg(await new Promise((ok, no) => c.toBlob((b) => b ? b.arrayBuffer().then(ok, no) : no(new Error(`"${f.name}" işlenemedi; resim çok büyük olabilir.`)), 'image/jpeg', .88))), yat = j.width > j.height * 1.2 && j.width > 1400, w = yat ? H : W, h = yat ? W : H, o = Math.min((w - 2 * K) / j.width, (h - 2 * K) / j.height, 1);
       son.addPage([w, h]).drawImage(j, { x: (w - j.width * o) / 2, y: (h - j.height * o) / 2, width: j.width * o, height: j.height * o });
     }
     return new Blob([await son.save()], { type: 'application/pdf' });
@@ -2738,7 +2738,10 @@ const Isler = (() => {
       $('#kKapat').onclick = () => d.close();
       $('#fEvrak').onclick = (e) => { const y = e.target.closest('[data-evyukari]'), c = e.target.closest('[data-evcikar]'); if (y) { const n = Number(y.dataset.evyukari); [L[n - 1], L[n]] = [L[n], L[n - 1]]; ciz3(); } else if (c) { L.splice(Number(c.dataset.evcikar), 1); ciz3(); } };
       $('#fEvrak').onsubmit = async (ev) => { ev.preventDefault(); const b = ev.target.querySelector('.ana'); b.disabled = true; b.textContent = 'Birleştiriliyor…';
-        try { const ad2 = $('#evAd').value.trim().replace(/\.pdf$/i, '') + '.pdf', p = await tekPdf(L); await dosyaYukle({ musteriId: mid, tur: 'evrak', file: new File([p], ad2, { type: 'application/pdf' }), ad: ad2 });
+        try { const ad2 = $('#evAd').value.trim().replace(/\.pdf$/i, '') + '.pdf', sure = (is, sn, ne) => Promise.race([is, new Promise((_, no) => setTimeout(() => no(new Error(`${ne} ${sn} saniyede bitmedi. Dosyaları azaltıp ya da küçültüp yeniden deneyin.`)), sn * 1000))]);
+          const p = await sure(tekPdf(L, (n, top) => { b.textContent = `Birleştiriliyor… ${n} / ${top}`; }), 120, 'Birleştirme');
+          if (p.size > 15 * 1048576) throw new Error(`Birleşen PDF ${(p.size / 1048576).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} MB oldu; en fazla 15 MB yüklenebilir. Dosyaları iki parçaya bölün.`);
+          b.textContent = 'Yükleniyor…'; await sure(dosyaYukle({ musteriId: mid, tur: 'evrak', file: new File([p], ad2, { type: 'application/pdf' }), ad: ad2 }), 90, 'Yükleme');
           let kalan = 0; if ($('#evSil')?.checked) { for (const x of S.dosya.filter((y) => L.some((f) => f.eskiId === y.id))) try { await api.dosyaSil(x.yol); await api.sil('portfoy_dosya', { id: x.id }); S.dosya = S.dosya.filter((y) => y.id !== x.id); } catch { kalan++; } }
           d.close(); ciz(); uyar(kalan ? 'Evraklar birleşti, ama ayrı dosyaların bir kısmı silinemedi.' : 'Evraklar tek PDF olarak firma kartına eklendi.', !kalan); }
         catch (e) { ciz3(kartHata(e)); } }; };
@@ -2761,7 +2764,8 @@ const Isler = (() => {
   const macHata = (e) => /mac_tek/.test(e?.message || '') ? 'Bu MAC adresi başka bir cihazda kayıtlı.' : /seri_tek/.test(e?.message || '') ? 'Bu seri no başka bir cihazda kayıtlı.' : /mac_check/.test(e?.message || '') ? 'MAC adresi 12 haneli olmalı (örnek: 80:5E:C0:12:34:56).' : kartHata(e);
   // ---- MAC addresses from photos of the device label. Read in this browser: first the barcode, then the printed text. The photo is not uploaded or kept.
   const KUTUP = { PDFLib: ['https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js', 'sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI'], ZXingWASM: ['https://cdn.jsdelivr.net/npm/zxing-wasm@3.1.9/dist/iife/reader/index.js', 'sha384-4bgR7L4gLLFj4JAqkIitb1UdvY6YljSWi2e40joYsNNWINRFTKQuWvMBMVIeFOgh'], Tesseract: ['https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js', 'sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM'] };
-  const kutup = (ad) => window[ad] ? Promise.resolve(window[ad]) : new Promise((ok, no) => { const s = document.createElement('script'); [s.src, s.integrity] = KUTUP[ad]; s.crossOrigin = 'anonymous'; s.onload = () => ok(window[ad]); s.onerror = () => { s.remove(); no(new Error('Okuma aracı yüklenemedi. İnternet bağlantısını kontrol edin.')); }; document.head.append(s); });
+  const kutup = (ad) => window[ad] ? Promise.resolve(window[ad]) : new Promise((ok, no) => { const s = document.createElement('script'); [s.src, s.integrity] = KUTUP[ad]; s.crossOrigin = 'anonymous'; const son = (e) => { clearTimeout(z); s.remove(); no(new Error(e)); }, z = setTimeout(() => son('Okuma aracı 20 saniyede yüklenemedi. İnternet bağlantısını kontrol edip yeniden deneyin.'), 20000);
+    s.onload = () => { clearTimeout(z); window[ad] ? ok(window[ad]) : son('Okuma aracı yüklenemedi. Sayfayı yenileyip yeniden deneyin.'); }; s.onerror = () => son('Okuma aracı yüklenemedi. İnternet bağlantısını kontrol edin.'); document.head.append(s); });
   // Product barcodes (EAN/UPC) are 12-13 digits and would look like a MAC, so only label formats are read.
   const macBul = (t) => [...String(t).toUpperCase().matchAll(/(?<![0-9A-F])(?:[0-9A-F]{2}[:\-. ]?){5}[0-9A-F]{2}(?![0-9A-F])/g)].map((m) => mac(m[0])).filter(Boolean);
   // Printed text: only what stands after the word MAC or is written with separators; a serial number must never pass for a MAC.
