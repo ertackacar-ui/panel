@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=108"></script>
+<script src="moduller.js?v=109"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1223,6 +1223,7 @@ dialog.pf-genis{width:min(860px,calc(100vw - 24px))}
 .app.mAcik #btnExcel:not([hidden]),.app.mAcik #pfTema,.app.mAcik #cikis{display:flex}
 @media (max-width:700px){.pf-g2,.pf-g3{grid-template-columns:1fr}.pf-hz,.pf-hz5{grid-template-columns:1fr 1fr}}
 [data-rol="muhasebe"] #sbSatis,[data-rol="muhasebe"] .nv[data-v^="satis-"]{display:none!important}
+#fKart input:disabled,#fKart select:disabled{opacity:.45;cursor:not-allowed}
 </style>
 
 <div id="giris" class="pf-giris" hidden>
@@ -1847,6 +1848,7 @@ function kart(id) {
   const inp = (k, l, t = 'text') => `<label>${l}<input name="${k}" type="${t}" value="${esc(m?.[k] ?? '')}" ${kilit(k) ? 'disabled' : ''}></label>`;
   const kp = yon() || S.rol === 'muhasebe', cz = yon() || S.rol === 'teknik';
   d.innerHTML = `<form class="dlg" id="fKart"><h3>${yeni ? 'Yeni Müşteri' : esc(m.ad) + ' · ' + no(m)}</h3>
+    ${yon() ? '' : `<div class="note" id="kHesap">Soluk alanları yalnız yönetici değiştirebilir. Şu an <b>${esc(S.ad || '–')}</b> (${ROL[S.rol] || 'Yetki Yok'}) hesabıyla giriş yapılmış. Yöneticiyseniz Çıkış Yap'a basıp kendi hesabınızla girin.</div>`}
     <div class="pf-g2">${inp('ad', 'Firma Adı')}${inp('unvan', 'Fatura Unvanı')}</div>
     <div class="pf-g3"><label>Sektör<select name="sektor" ${kilit('sektor') ? 'disabled' : ''}>${Object.entries(SK).map(([k, l]) => `<option value="${k}" ${m?.sektor === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label>Durum<select name="durum" ${kilit('durum') ? 'disabled' : ''}><option value="aktif">Aktif</option><option value="pasif" ${m?.durum === 'pasif' ? 'selected' : ''}>Pasif</option></select></label>${inp('dahili', 'Dahili Sayısı', 'number')}</div>
