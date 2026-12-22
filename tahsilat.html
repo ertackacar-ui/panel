@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=119"></script>
+<script src="moduller.js?v=120"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -924,6 +924,8 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 .gd-tk td:first-child small{white-space:normal;max-width:520px}
 .gd-tk tr.gd-tkgr td{background:color-mix(in srgb,var(--tkr,var(--muted)) 10%,var(--surface));font-weight:700;border-top:1px solid var(--line)} .gd-tk tr.gd-tkgr td span{display:inline;margin-right:8px} .gd-tk tr.gd-tkgr td small{display:inline;font-weight:600;color:var(--tkr,var(--muted))}
 .gd-tk tr.gd-tkgr+tr td{border-top:0} .gd-tk:not(.gd-tkt) tr:not(.gd-tkgr) td:first-child{padding-left:22px}
+.gd-tk tr.gd-tkgr .gd-tka{display:flex;width:100%;gap:8px;align-items:center;font-weight:700} .gd-tk tr.gd-tkgr .gd-tka span{margin:0} .gd-tk tr.gd-tkgr .gd-tka i{margin-left:2px}
+.gd-tk tr.gd-tkgr:has(+tr.gd-tkr[hidden]) td, .gd-tk tr.gd-tkgr:last-child td{border-bottom:1px solid var(--line)}
 /* Üst çubuk: kurlar + tutarları gizle + gece/gündüz + ayarlar (tüm ekranlarda sağ üstte) */
 .mhead{display:flex;align-items:center;gap:8px}
 .mhead #gizle2,.mhead #tema2,.mhead #ayar2{display:flex;margin-left:0}
@@ -3180,7 +3182,7 @@ $('vGid').addEventListener('click',async e=>{ const b=e.target.closest('[data-ga
   else if(a==='kural-sil'){ const i=+b.dataset.i, K=(GDA.kurallar||[]).slice(), k=K[i]; if(!k||!confirm('Bu kural silinsin mi? Daha önce etiketlenen hareketler değişmez.')) return; K.splice(i,1); try{ await gdAyarYaz({kurallar:K}); gdLog('Kural silindi: "'+(k.k||k.i)+'"'); gdCiz(); }catch(er){ toast('Silinemedi'); } }
   else if(a==='onayla'){ const id=b.closest('[data-id]').dataset.id; const r=GDH[ym].r[id]; if(!gdKl(r.kl)) return toast('Önce etiketi seçin'); try{ await gdAyYaz(ym,{[id]:{ob:false}}); gdLog('Onaylandı: '+r.a); gdCiz(); }catch(er){ toast('Kaydedilemedi'); } }
   else if(a==='sil'){ const id=b.closest('[data-id]').dataset.id, r=GDH[ym].r[id]; if(!confirm('"'+r.a+'" silinsin mi?')) return; try{ await gdSatirSil(ym,id); gdLog('Silindi: '+r.a+' '+gdTl(r.tu)); gdCiz(); }catch(er){ toast('Silinemedi'); } }
-  else if(a==='bol') gdBolDlg(b.closest('[data-id]').dataset.id); else if(a==='duz') gdDuzDlg(b.closest('[data-id]').dataset.id); else if(a==='plan-yeni') gdPlanDlg(''); else if(a==='tk-ay'){ const d=b.closest('tr').nextElementSibling, ac=d.hidden; d.hidden=!ac; b.setAttribute('aria-expanded',ac); } else if(a==='alt-hepsi'){ const D=[...document.querySelectorAll('#gdIc details[data-kap]')], ac=D.some(d=>!d.open); D.forEach(d=>{ d.open=ac; }); } else if(a==='plan-duz') gdPlanDlg(b.closest('[data-pid]').dataset.pid);
+  else if(a==='bol') gdBolDlg(b.closest('[data-id]').dataset.id); else if(a==='duz') gdDuzDlg(b.closest('[data-id]').dataset.id); else if(a==='plan-yeni') gdPlanDlg(''); else if(a==='tk-gr'){ const ac=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',ac); for(let r=b.closest('tr').nextElementSibling;r&&r.classList.contains('gd-tkr');r=r.nextElementSibling) r.hidden=!ac; } else if(a==='tk-ay'){ const d=b.closest('tr').nextElementSibling, ac=d.hidden; d.hidden=!ac; b.setAttribute('aria-expanded',ac); } else if(a==='alt-hepsi'){ const D=[...document.querySelectorAll('#gdIc details[data-kap]')], ac=D.some(d=>!d.open); D.forEach(d=>{ d.open=ac; }); } else if(a==='plan-duz') gdPlanDlg(b.closest('[data-pid]').dataset.pid);
   else if(a==='plan-sil'){ const id=b.closest('[data-pid]').dataset.pid, p=GDA.planlar.find(x=>x.id===id); if(!p||!confirm('"'+p.ad+'" planı silinsin mi?')) return; try{ await gdAyarYaz({planlar:GDA.planlar.filter(x=>x.id!==id)}); gdLog('Plan silindi: '+p.ad); gdCiz(); }catch(er){ toast('Silinemedi'); } }
   else if(a==='kz-hepsi'){ const G=['gelir','santral','banka','aile','bilgi']; let L=[]; try{ L=JSON.parse(localStorage.getItem('kzAcik')||'[]'); }catch(er){} L=L.length>=G.length?[]:G; try{ localStorage.setItem('kzAcik',JSON.stringify(L)); }catch(er){} gdCiz(); }
   else if(a==='etk-ac'){ const e=b.closest('[data-eid]').dataset.eid, eb=gdEtkB; gdGit('har'); gdF.e=e; gdF.geri=eb; gdF.g=''; gdF.k=''; gdF.q=''; gdCiz(); window.scrollTo(0,0); } else if(a==='etk-temizle'){ gdF.e=''; gdF.geri=null; gdCiz(); } else if(a==='etk-geri'){ const e=gdF.e; gdGit('etk',gdF.geri||''); const x=document.querySelector('#vGid [data-eid="'+CSS.escape(e)+'"]'); if(x) x.scrollIntoView({block:'center'}); } else if(a==='etk-ad') gdEtkAdDlg(b.closest('[data-eid]').dataset.eid); });
@@ -3373,8 +3375,8 @@ function gdTaksit(ym){ const K=gdTkKaynaklar(ym); if(!K.length) return '';
   K.filter(x=>x.kart).forEach(x=>{ const T=x.T; let ic;
     if(T.bilgi&&T.L.length) ic='<div class="gd-tkw"><table class="gd-tk">'+bas.replace('#','Alışveriş')+'<tbody>'+
       (()=>{ const M={}; T.L.forEach(r=>{ const ad=(gdKl(r.kl)||{}).ad||'Etiketsiz'; (M[ad]=M[ad]||{ad,L:[],ay:0,borc:0,son:''}).L.push(r); M[ad].ay+=r.aylik; M[ad].borc+=r.borc; if(r.son>M[ad].son) M[ad].son=r.son; });   // by label, biggest debt first (decision 653)
-        return Object.values(M).sort((x,y)=>y.borc-x.borc).map(G=>'<tr class="gd-tkgr"><td><span>'+esc(G.ad)+'</span><small>'+G.L.length+' taksit</small></td><td>'+tl(G.ay)+' TL</td><td></td><td>'+ay(G.son)+'</td><td>'+tl(G.borc)+' TL</td></tr>'+
-          G.L.map(r=>'<tr><td><span>'+esc(r.ad)+'</span>'+(r.top?'<i class="gd-tkp" title="'+(r.top-r.kalan)+' / '+r.top+' ödendi"><i style="width:'+Math.round((r.top-r.kalan)*100/r.top)+'%"></i></i>':'')+'</td><td>'+tl(r.aylik)+' TL</td><td>'+r.kalan+(r.top?' / '+r.top:'')+'</td><td>'+ay(r.son)+'</td><td>'+tl(r.borc)+' TL</td></tr>').join('')).join(''); })()+'</tbody></table></div>';
+        return Object.values(M).sort((x,y)=>y.borc-x.borc).map(G=>'<tr class="gd-tkgr"><td><button type="button" class="gd-tka" data-ga="tk-gr" aria-expanded="false"><span>'+esc(G.ad)+'</span><small>'+G.L.length+' taksit</small><i aria-hidden="true"></i></button></td><td>'+tl(G.ay)+' TL</td><td></td><td>'+ay(G.son)+'</td><td>'+tl(G.borc)+' TL</td></tr>'+
+          G.L.map(r=>'<tr class="gd-tkr" hidden><td><span>'+esc(r.ad)+'</span>'+(r.top?'<i class="gd-tkp" title="'+(r.top-r.kalan)+' / '+r.top+' ödendi"><i style="width:'+Math.round((r.top-r.kalan)*100/r.top)+'%"></i></i>':'')+'</td><td>'+tl(r.aylik)+' TL</td><td>'+r.kalan+(r.top?' / '+r.top:'')+'</td><td>'+ay(r.son)+'</td><td>'+tl(r.borc)+' TL</td></tr>').join('')).join(''); })()+'</tbody></table></div>';
     else if(T.bilgi) ic='<p class="gd-not">Bu kartta devam eden taksit yok.</p>';
     else ic='<p class="gd-not"><b>Alışveriş dökümü henüz yok.</b> Toplam, Borcum planından geliyor. Dökümü görmek için '+esc(x.ad.replace(/ Kart$/,''))+' kartının son ekstre PDF\'ini (son ödeme ayı '+(T.ym?gdAyAd(T.ym):'bu ay')+') bir kez yeniden yükleyin; hareketler ikinci kez eklenmez.</p>';
     h+=gdTkBlok(x.k,x.ad,(T.ym?'Son ekstre '+gdAyAd(T.ym):'Ekstre yüklenmedi')+(x.son?' · son taksit '+gdAyAd(x.son):''),T.bilgi?T.L.length+' Taksit':'',tl(x.kalan)+' TL',ic); });

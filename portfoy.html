@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=119"></script>
+<script src="moduller.js?v=120"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -915,6 +915,8 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 .gd-tk td:first-child small{white-space:normal;max-width:520px}
 .gd-tk tr.gd-tkgr td{background:color-mix(in srgb,var(--tkr,var(--muted)) 10%,var(--surface));font-weight:700;border-top:1px solid var(--line)} .gd-tk tr.gd-tkgr td span{display:inline;margin-right:8px} .gd-tk tr.gd-tkgr td small{display:inline;font-weight:600;color:var(--tkr,var(--muted))}
 .gd-tk tr.gd-tkgr+tr td{border-top:0} .gd-tk:not(.gd-tkt) tr:not(.gd-tkgr) td:first-child{padding-left:22px}
+.gd-tk tr.gd-tkgr .gd-tka{display:flex;width:100%;gap:8px;align-items:center;font-weight:700} .gd-tk tr.gd-tkgr .gd-tka span{margin:0} .gd-tk tr.gd-tkgr .gd-tka i{margin-left:2px}
+.gd-tk tr.gd-tkgr:has(+tr.gd-tkr[hidden]) td, .gd-tk tr.gd-tkgr:last-child td{border-bottom:1px solid var(--line)}
 /* Üst çubuk: kurlar + tutarları gizle + gece/gündüz + ayarlar (tüm ekranlarda sağ üstte) */
 .mhead{display:flex;align-items:center;gap:8px}
 .mhead #gizle2,.mhead #tema2,.mhead #ayar2{display:flex;margin-left:0}
