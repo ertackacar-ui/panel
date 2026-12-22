@@ -273,7 +273,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 106;
+  const SURUM = 107;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -351,7 +351,6 @@
   };
   geriD.onclick = () => { if (detayKapat()) { window.dsGeriCiz(); return; } history.back(); };
   addEventListener('popstate', () => { if (detayKapat()) { history.pushState(null, '', location.hash); return; } geriGit(); });
-  let onYuk = false;
   // A Portföy job card opens Omnichannel's Anons Formu for its firm, and comes back to the same card when the form closes (decision 558).
   window.dsAnonsAc = (firma, id, is) => window.dsGec('omni').then(async () => { const w = cerceve['omnichannel.html'].contentWindow;
     for (let n = 0; n < 40 && !w.dsAnonsAc; n++) await new Promise((r) => setTimeout(r, 200));
@@ -376,8 +375,8 @@
     if (!geri) try { f.contentWindow.dsModulAc(MOD[anahtar] ? anahtar : 'tahsilat'); } catch {}
     if (sus !== Infinity) sus = Date.now() + 700;
     if (window.dsSol) window.dsSol(); window.dsGeriCiz();
-    // Once the first module is up, load the others in the background so the first click on them is instant too.
-    if (!onYuk) { onYuk = true; setTimeout(() => { for (const x of Object.values(MOD)) yukle(x[0], x[1]); }, 1200); }
+    // A module page is loaded the first time it is opened, not all at start (decision 638): five pages loaded together
+    // took about 675 MB in the owner's panel app and an 8 GB Mac ran out of memory.
   };
   // A module page that landed in a frame as the shell itself (it navigated to "./"): reset that frame, show Tahsilat.
   window.dsIcerdeAcildi = (f) => {
