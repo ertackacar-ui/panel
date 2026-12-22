@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=105"></script>
+<script src="moduller.js?v=106"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1720,7 +1720,7 @@ $('list').addEventListener('click',e=>{
 $('fBtn').onclick=()=>{ const b=$('fBtn').closest('.bar'), a=!b.classList.contains('fAc'); b.classList.toggle('fAc',a); $('fBtn').setAttribute('aria-expanded',a); };
 function fBtnCiz(){ $('fBtn').classList.toggle('on',$('sirala').value!=='borcAzalan'||!!$('sektor').value); }
 $('chips').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; filtreSec(b.dataset.f); });
-$('q').addEventListener('input',render);
+{ let qT; $('q').addEventListener('input',()=>{ clearTimeout(qT); qT=setTimeout(render,160); }); }   // redraw when typing pauses, not on every key
 $('sektor').addEventListener('change',()=>{ filtreSec(filtre); render(); });
 try{ const s0=localStorage.getItem('sirala'); if(s0) $('sirala').value=s0; }catch(e){}
 $('sirala').addEventListener('change',()=>{ try{ localStorage.setItem('sirala',$('sirala').value); }catch(e){} render(); });

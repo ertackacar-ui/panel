@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=105"></script>
+<script src="moduller.js?v=106"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2016,7 +2016,10 @@ document.addEventListener('click', (e) => {
   else if (t.dataset.v) Object.assign(S, { v: t.dataset.v, q: '' });
   menu(false); ciz();
 });
-document.addEventListener('input', (e) => { if (e.target.id !== 'q') return; S.q = e.target.value; const p = e.target.selectionStart; ciz(); const q = $('#q'); q.focus(); q.setSelectionRange(p, p); });
+// Search: the list is redrawn once typing pauses, not on every key (with ~370 firms each redraw rebuilds about 15,000 elements and typing stuttered).
+let qBek = 0;
+document.addEventListener('input', (e) => { if (e.target.id !== 'q') return; S.q = e.target.value; clearTimeout(qBek);
+  qBek = setTimeout(() => { const e0 = $('#q'), odak = document.activeElement === e0, p = e0 ? e0.selectionStart : 0; if (e0 && e0.value !== S.q) return; ciz(); const q = $('#q'); if (q && odak) { q.focus(); try { q.setSelectionRange(p, p); } catch {} } }, 160); });
 document.addEventListener('change', async (e) => {
   const m = { fSek: 'sek', fHz: 'hz', fDr: 'dr', fFhz: 'fhz', fFl: 'fl', fKd: 'kd', fIsk: 'isk' }[e.target.id];
   if (m) { S[m] = e.target.value; if (m === 'hz') S.dr = 'var'; return ciz(); }
