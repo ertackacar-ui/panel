@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=129"></script>
+<script src="moduller.js?v=130"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
@@ -516,7 +516,7 @@ button,.btn,select,.bar input[type=search],label input,label textarea,label sele
 .row-head .ok{width:8px;height:8px;margin:0 8px 0 2px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
 .row-head[aria-expanded=true] .ok{transform:rotate(45deg)}
 .row.acik{box-shadow:none}
-.row.acik>.row-head h2{color:var(--send)}
+.row.acik>.row-head h2{color:var(--fg)}
 .row.acik>.meta,.row.acik>.nums,.row.acik>.mpanel,.row.acik>.kalt,.row.acik>.yok,.row.acik>.kaydet-bar{margin-left:26px}
 .row.acik .meta:empty{display:none}
 .row.acik .meta{font-size:13px}
@@ -669,7 +669,7 @@ details.hk>summary:hover{background:var(--idle-soft)}
 @media (min-width:900px){ .ph{display:none} }
 
 /* Açık firma kartında firma adı geçişli renk (Tahsilat'taki bölüm adı gibi) */
-.row.acik>.row-head h2{background:var(--gecis);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+.row.acik>.row-head h2{color:var(--fg)} /* v5 (decision 665): an open firm's name keeps the neutral heading ink, no gradient text */
 
 /* Sürüm 105: düğme renkleri Tahsilat ile birebir (sahibin seçimi, 11 Ara 2026). Ana düğme dolu geçişli; diğer düğmeler ve gönder kutuları geçiş renkli ince çerçeveli, üstüne gelince dolar. Yeşil (--send) yalnız seçili satır, odak ve seçili durumlarda kalır. */
 button.primary,.btn.primary,a.primary,a.btn.primary,.adm a.btn.primary{background:var(--gecis)!important;color:var(--gecis-fg)!important;border-color:transparent!important;font-weight:600}

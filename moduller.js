@@ -53,7 +53,7 @@
 
   // lists that draw their row lines with a 1px gap over a line-coloured ground (.list, .gd-liste) are not in it: their ground must stay
   // the boxes of every module (decisions 471, 472) and the thin line that lights them up
-  const KUTU = ':is(.kart,.kutu,.adm,.hero,.lsum,.pf-kart,.pf-is,.pf-tw,.tz,.mpanel,.takvim,.gd-kasa,.gd-tw,.gd-hg,.gd-ne,details.hl-g,details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd),.o-pan,.o-em,.o-eo,.list,.gd-liste,.ot-uyari,.pf-fh,.pf-kt,.pf-simdi,.o-il,.pf-bolum>.row,#v>.row)';
+  const KUTU = ':is(.kart,.kutu,.adm,.hero,.lsum,.pf-kart,.pf-is,.pf-tw,.tz,.mpanel,.takvim,.gd-kasa,.gd-tw,.gd-hg,.gd-ne,details.hl-g,details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd),.o-pan,.o-em,.o-eo,.list,.gd-liste,.ot-uyari,.pf-fh,.pf-kt,.pf-simdi,.o-il,.pf-bolum>.row,#v>.row,.list>.row,.pf-ad,.gd-liste>.gd-r,.an-bant,details.an-tum)';
   // the light spreads from where the pointer is (--mx, --my) and travels with it
   const ISIK = (duz) => 'radial-gradient(620px circle at var(--mx) var(--my),' + ['#5470fe', '#a66ce6 34%', '#ff66c4 62%'].map((c) => { const [r, y] = c.split(' '); return 'color-mix(in srgb,' + r + ' var(--kp),' + duz + ') ' + (y || '0%'); }).join() + ',' + duz + ' 100%)';
   document.addEventListener('pointermove', (e) => {
@@ -83,19 +83,24 @@
   // ponytail: applied here, over each page's own stylesheet, so the three pages cannot drift apart;
   // move these values into the pages' stylesheets if the pages are ever merged into one.
   // 16 Dec 2026 (owner, decision 673): lighter cream, darker text everywhere.
-  const GUN = '--bg:#FFFAEF;--surface:#FFFFFF;--line:#E6DFCE;--fg:#0A1226;--muted:#333E58;--idle-soft:#F8F0DD;--tk1:#0e8f9a;--tk2:#7a5ce6;--tk3:#8a5a00';
+  const GUN = '--bg:#FFFAEF;--surface:#FFFFFF;--line:#E6DFCE;--fg:#15223B;--muted:#455671;--quiet:#596985;--idle-soft:#F8F0DD;--send:#6045B4;--send-fg:#FFFFFF;--send-soft:#ECE8F8;--tk1:#005A64;--tk2:#6045B4;--tk3:#8a5a00';
   // Night: the panel's own softer navy (owner, 14 Dec 2026: the website's night blue was too dark for all-day work); small text stays the brighter tone.
-  const GECE = '--bg:#0f1c2e;--surface:#16253b;--line:#2f4263;--fg:#fbf6ee;--muted:#c0cbdd;--idle-soft:#1d2c44;--tk1:#4fd1d9;--tk2:#a28bf5;--tk3:#e9b866';
-  // ONE text-size rule for every module (owner, 16 Dec 2026, decision 461; Numara Taşıma is the measure). Nothing in between:
-  // 12 secondary text and labels · 13 table and list text · 14 names, body, buttons · 16 headings · 20 numbers and the module title · 28 the one big number.
+  const GECE = '--bg:#0E1B2E;--surface:#16263B;--line:#31455F;--fg:#F7F9FE;--muted:#C2CFE3;--quiet:#A8B9D1;--idle-soft:#1d2c44;--send:#B9A6FF;--send-fg:#101A32;--send-soft:#2A2850;--tk1:#45B8C0;--tk2:#B9A6FF;--tk3:#e9b866';
+  // ONE text scale for every module (v5 standard, owner's brief 23 Dec 2026, decision 665; it replaces decision 461). Roles, size / line, weight:
+  // page 28/36 400 · section 20/28 500 · title 16/24 500 · body and field 16/24 400 · data, column, label 14/20 400 · control 14/20 500 ·
+  // meta 13/18 400 · count 24/32 500 · total 32/40 500. Only Google Sans 400 and 500 are drawn: heavier weights in page stylesheets become 500.
+  // Letter spacing is normal everywhere. Old sizes map as 12→13, 13 and 14→14, 16→16, 20→24, 28→32; the role rules below set the rest.
   // font-size:0 hides a label on purpose (group names in the narrow menu) and is left alone.
   // Page stylesheets may say other sizes: they are rounded to this scale here. Do not set sizes per module.
-  const BOLCEK = [[12.2, 12], [13.2, 13], [15.2, 14], [18.5, 16], [25, 20], [99, 28]];
+  const BOLCEK = [[12.2, 13], [15.2, 14], [18.5, 16], [22, 20], [26, 24], [30, 28], [99, 32]];
   const gorunum = () => {
     const boy = (kurallar) => { for (const k of kurallar) {
       if (k.cssRules && !k.style) { boy(k.cssRules); continue; }
       const m = k.style && /^([\d.]+)px$/.exec(k.style.fontSize);
       if (m && +m[1] > 0) { const n = BOLCEK.find((x) => m[1] <= x[0])[1]; if (n != m[1]) k.style.setProperty('font-size', n + 'px', k.style.getPropertyPriority('font-size')); }
+      if (k.style) { const w = k.style.fontWeight; if (w === 'bold' || +w >= 600) k.style.setProperty('font-weight', '500', k.style.getPropertyPriority('font-weight'));
+        if (k.style.letterSpacing && k.style.letterSpacing !== 'normal') k.style.setProperty('letter-spacing', 'normal', k.style.getPropertyPriority('letter-spacing'));
+        if (k.style.padding === '16px 18px') k.style.setProperty('padding', '16px', k.style.getPropertyPriority('padding')); }
       if (k.cssRules && k.cssRules.length) boy(k.cssRules);
     } };
     // Numara Taşıma: drop the looks Tahsilat does not have (list made by build_web.py), when the whole rule is about that element.
@@ -117,7 +122,7 @@
     // edge, no tint, labels in the muted ink. Teal is kept for what is chosen, for charts and progress bars and for the small title square.
     st2.textContent = don(TK) + don(KT) + don(BL) +
       '.wrap :is(details.kart,details.ist-bol):not(#vGid *)[open]>summary{background:color-mix(in srgb,var(--fg) 3%,var(--surface))}' +
-      '.wrap .pf-kart>h3 .bi i{background:var(--tkr)}' +
+      '.wrap .pf-kart>h3 .bi i{background:var(--muted)}' +
       // Omnichannel draws its own selected row and plain cards (approved layout, decisions 665-668)
       '';
     document.head.appendChild(st2);
@@ -131,18 +136,27 @@
       // the selected menu row reads white on the gradient, the same as a hovered one, day and night (owner, 14 Dec 2026)
       '.side .nv[aria-current=true],.side .nv[aria-current=true]>span,.side .nv[aria-current=true]>svg,.side a.nv:hover,.side button.nv:hover{color:#fff!important}' +
       // the open module looks like the open screen below it, so it is clear where one is; while Bugün or Asistan is open, the screen underneath is not lit (decision 473)
-      '.side .md-grp a.nv.ds-on,.side .md-grp a.nv.ds-on :is(span,svg){color:#fff!important}.side .md-grp a.nv.ds-on{font-weight:700;background:var(--gecis)}' +
+      '.side .md-grp a.nv.ds-on,.side .md-grp a.nv.ds-on :is(span,svg){color:#fff!important}.side .md-grp a.nv.ds-on{font-weight:500;background:var(--gecis)}' +
       '.ds-ustte .side .sb-nav>.nv[aria-current=true]:not(:hover),.ds-ustte .side .sb-nav>.nv[aria-current=true]:not(:hover)>:is(span,svg){color:var(--fg)!important}.ds-ustte .side .sb-nav>.nv[aria-current=true]:not(:hover){background:none;font-weight:500}' +
       '.sb-act #tema,.sb-act #gizle,.sb-act #btnSablon,.sb-act #btnAyar,.sb-act #pfTema,.sb-act a.nv[href="./"]{display:none!important}' +
       '.kpi .k{text-align:left}' +
-      // the same kind of text has the same size in every module (decision 461)
-      '.wrap.wrap{font-size:14px}.wrap.wrap :is(small,sub,sup){font-size:12px}' +
-      '.wrap.wrap :is(h1,h2,.bolum){font-size:16px}.wrap.wrap :is(h3,h4,.tz-b>h2,.rh>h2,summary>b){font-size:14px}' +
-      '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k b{font-size:20px}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k :is(span,em,small){font-size:12px}' +
-      '.wrap.wrap :is(.gd-kasa .top b){font-size:28px}.wrap.wrap :is(td){font-size:13px}.wrap.wrap :is(th){font-size:12px}' +
-      '.wrap.wrap :is(button,.btn,input,select,textarea):not(.k):not(.nv):not(.link):not(.sf):not([class^="o-"]){font-size:13px}' +
+      // v5 text roles (decision 665): the same kind of text is the same size, weight and ink in every module
+      '.wrap.wrap{font-size:.875rem;line-height:1.4286;font-synthesis:none}.wrap.wrap :is(small,sub,sup,time){font-size:.8125rem;line-height:1.3846}.wrap.wrap :is(small,time){color:var(--quiet,var(--muted))}' +
+      '.wrap.wrap :is(b,strong){font-weight:500}' +
+      '.wrap.wrap :is(h1,h2,.bolum){font-size:1.25rem;line-height:1.4;font-weight:500}.wrap.wrap :is(h3,h4,.tz-b>h2,.rh>h2,summary>b){font-size:1rem;line-height:1.5;font-weight:500}' +
+      '.wrap.wrap :is(h1,h2,h3,h4,.bolum,summary>b,th,label){color:var(--fg);-webkit-text-fill-color:currentColor;text-shadow:none}' +
+      '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k b{font-size:1.5rem;line-height:1.3333;font-weight:500}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k :is(span,em){font-size:.875rem;line-height:1.4286;font-weight:400}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k small{font-size:.8125rem}' +
+      '.wrap.wrap :is(.gd-kasa .top b){font-size:2rem;line-height:1.25;font-weight:500}.wrap.wrap :is(td,th){font-size:.875rem;line-height:1.4286}.wrap.wrap th{font-weight:400}' +
+      '.wrap.wrap :is(button,.btn,select):not(.k):not(.nv):not(.link):not(.sf):not([class^="o-"]){font-size:.875rem;line-height:1.4286;font-weight:500}' +
+      '.wrap.wrap :is(input,textarea):not([type=checkbox]):not([type=radio]):not([class^="o-"]){font-size:1rem;line-height:1.5;font-weight:400}' +
+      '.side .nv{font-size:.875rem;line-height:1.4286}' +
+      '.wrap.wrap details.kart.kart>summary>b{font-size:1rem!important;line-height:1.5!important}.wrap.wrap button.kutu b{line-height:1.3333}.wrap.wrap .pf-kart{padding:16px}.wrap.wrap.wrap th{font-weight:400}.wrap.wrap.wrap :is(small,time){font-weight:400}' +
+      '.wrap.wrap button.link{font-size:.875rem;line-height:1.4286;font-weight:500}' +
+      // v5 spacing: 24px between sections, main buttons at least 40px high, six tiles as 6 / 3 / 2 / 1 equal columns (never 5+1); .ds-alti is set by altiKutu()
+      '.wrap.wrap{gap:24px}.wrap.wrap :is(.btn.primary,button.primary,a.btn.primary){min-height:40px}' +
+      '.wrap .kpi.ds-alti{grid-template-columns:repeat(6,minmax(0,1fr))!important}@media (max-width:1199px){.wrap .kpi.ds-alti{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media (max-width:767px){.wrap .kpi.ds-alti{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media (max-width:419px){.wrap .kpi.ds-alti{grid-template-columns:minmax(0,1fr)!important}}' +
       // number tiles are one strip with thin lines, plain secondary buttons: the same in every module (Tahsilat has it in its own stylesheet)
-      (sayfa !== 'tahsilat' ? '.wrap .kpi{gap:0!important;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}.wrap .kpi .k.k.k{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;margin:0 -1px -1px 0;background:none;box-shadow:none;padding:16px 18px 14px}.wrap .kpi .k.k.k:hover{background:var(--idle-soft)}' : '') +
+      (sayfa !== 'tahsilat' ? '.wrap .kpi{gap:0!important;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}.wrap .kpi .k.k.k{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;margin:0 -1px -1px 0;background:none;box-shadow:none;padding:16px}.wrap .kpi .k.k.k:hover{background:var(--idle-soft)}' : '') +
       // Side menu: opening and closing it moves nothing (decision 466). The "d" of the wide and the small logo is drawn at the same size and
       // place, icons keep their column, group names and their thin line take the same height; only the width and the words change.
       '@media (min-width:900px){' +
@@ -154,16 +168,16 @@
       '.app.app .side .sb-brand img.lg{left:17.1px;top:4px;height:34px!important}.app.app .side .sb-brand img.sm{left:15.6px;top:2.2px;height:31.6px!important}' +
       '.app.app .side .sb-brand img.l{display:var(--dl)!important}.app.app .side .sb-brand img.d{display:var(--dd)!important}' +
       '.app.app:not(.dar) .side .sb-brand img.sm,.app.app.dar .side .sb-brand img.lg{opacity:0}' +
-      '.app.app .side .sb-brand .sb-t.ds-crm{position:absolute;left:18px;top:42px;margin:0;width:auto;visibility:visible;line-height:14px;font-size:12px;font-weight:600;letter-spacing:.06em;text-align:left;display:block!important;opacity:1!important;background:var(--gecis);-webkit-background-clip:text;background-clip:text;color:transparent!important}' +
+      '.app.app .side .sb-brand .sb-t.ds-crm{position:absolute;left:18px;top:42px;margin:0;width:auto;visibility:visible;line-height:14px;font-size:12px;font-weight:500;letter-spacing:.06em;text-align:left;display:block!important;opacity:1!important;background:var(--gecis);-webkit-background-clip:text;background-clip:text;color:transparent!important}' +
       '.md-grp{padding-top:8px}.app.app .side .nv,.app.app.dar .side .nv{justify-content:flex-start;padding:8px 10px 8px 15px;white-space:nowrap}.app.app .side .nv svg{flex:none}' +
-      '.app.app .side .sb-grp,.app.app.dar .side .sb-grp{box-sizing:border-box;height:32px;margin:0;padding:13px 0 0 15px;border:0;font-size:12px;line-height:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden}' +
+      '.app.app .side .sb-grp,.app.app.dar .side .sb-grp{box-sizing:border-box;height:32px;margin:0;padding:13px 0 0 15px;border:0;font-size:12px;line-height:15px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden}' +
       '.app.app.dar .side .sb-grp{color:transparent;background:linear-gradient(var(--line),var(--line)) 14px 18px/23px 1px no-repeat}.app.app .side .sb-grp:has(+ .nv[hidden]){display:none}' +
       // One slim top row: Geri, the module's name in regular Google Sans like the mail card, and the tools; no title band pushing the page down (decisions 466, 467).
-      '.wrap.wrap,.app.dar .wrap.wrap{padding-top:14px;padding-left:20px;padding-right:20px}' +
+      '.wrap.wrap,.app.dar .wrap.wrap{padding-top:14px;padding-left:24px;padding-right:24px}' /* v5: page edge 24px, given once here; 16px on the phone layout below (starts at 899px, decision 529) */ +
       '.mhead.mhead{display:flex!important;flex-wrap:nowrap;align-items:center;gap:8px;height:36px;min-height:36px;margin:0}.mhead>.ph,.mhead>span:empty{display:none!important}' +
       '.mhead>.mod{order:-1;margin-left:var(--geri,0px);line-height:36px;transition:margin-left .2s cubic-bezier(.22,1,.36,1)}.mhead>.sag{margin-left:auto}' +
       '}' +
-      '.mhead .mod.mod{font-family:"Google Sans",var(--sans);font-size:24px!important;font-weight:400;letter-spacing:-.02em;background:none;padding-bottom:0;text-align:left;color:var(--fg)}' +
+      '.mhead .mod.mod{font-family:"Google Sans",var(--sans);font-size:1.75rem!important;line-height:1.2857;font-weight:400;letter-spacing:normal;background:none;padding-bottom:0;text-align:left;color:var(--fg)}' +
       '@media (prefers-reduced-motion:reduce){.ds-hazir .app.app,.app.app .side .sb-brand img,.mhead>.mod{transition:none}}' +
       (sayfa === 'portfoy' ? '#v{display:flex;flex-direction:column;gap:14px}#v>*{margin-top:0;margin-bottom:0;min-width:0}#v>.pf-geri{align-self:flex-start}' : '') +
       // ONE box size for every module (owner, 16 Dec 2026, decision 471; Numara Taşıma's İstatistik is the measure): corner 10, inner space 16 by 18,
@@ -176,10 +190,11 @@
       '@property --kp{syntax:"<percentage>";inherits:false;initial-value:0%}@property --mx{syntax:"<length>";inherits:false;initial-value:140px}@property --my{syntax:"<length>";inherits:false;initial-value:0px}' +
       '.wrap.wrap ' + KUTU + '{border:1px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,' + ISIK('var(--line)') + ' border-box;transition:--kp .24s ease-out}' +
       '.wrap.wrap .kpi .k.k.k,.wrap.wrap :is(.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k.k{position:relative}' +
+      '.wrap.wrap :is(.list>.row,.gd-liste>.gd-r){background:linear-gradient(var(--surface),var(--surface)) padding-box,' + ISIK('var(--surface)') + ' border-box}' +
       // Colour (owner, 20 Dec 2026, decision 536): the İşler section of Portföy is the measure. One role, one colour in every module: the chosen
       // filter is teal (as "Bana Düşenler"), the main action keeps the purple gradient, notes are soft amber / lilac / teal pills, and green
       // is ONLY for money that came in (set on those figures in the pages; counts and other numbers stay in the text colour).
-      ':is(.wrap,dialog) :is(.chip,.pf-btn.chip)[aria-pressed=true],:is(.wrap,dialog) .pf-btn.chip.ana{background:var(--send,#0e8f9a)!important;color:var(--send-fg,#fff)!important;border-color:var(--send,#0e8f9a)!important;font-weight:700}' +
+      ':is(.wrap,dialog) :is(.chip,.pf-btn.chip)[aria-pressed=true],:is(.wrap,dialog) .pf-btn.chip.ana{background:var(--send,#0e8f9a)!important;color:var(--send-fg,#fff)!important;border-color:var(--send,#0e8f9a)!important;font-weight:500}' +
       // the same thin blue-to-pink line on every bordered button, and the purple of that line on every field, when the pointer is on it (owner, decision 537)
       '@media (hover:hover) and (pointer:fine){:is(.wrap,dialog) :is(.pf-btn:not(.ana):not(.primary),.btn:not(.primary),button.sm,.xls,.chip:not([aria-pressed=true]),.o-btn:not(.main),.gd-filt>button:not(.primary),button:not([class]),.kutu.opbtn,.kutu.stat):not(:disabled):hover{border-color:transparent!important;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#5470fe,#a66ce6 50%,#ff66c4) border-box!important}' +
       ':is(.wrap,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):not(:disabled):hover{border-color:#a66ce6}}' +
@@ -203,7 +218,7 @@
       '.mhead.mhead{display:flex!important;position:sticky;top:0;z-index:14;flex-wrap:nowrap;align-items:center;gap:2px;height:48px;min-height:48px;margin:0 -16px 4px;padding:0 8px;background:var(--bg);border-bottom:1px solid var(--line)}' +
       '.mhead>.ph,.mhead>span:empty,.mhead img,.mhead #kur{display:none!important}' +
       '.mhead #mMenu{display:flex!important;flex:none;width:44px;height:44px;align-items:center;justify-content:center;border:0;background:none;color:var(--fg);border-radius:10px;padding:0}' +
-      '.mhead .mod.mod{order:0;flex:1;min-width:0;margin-left:var(--geri,0px);font-size:18px!important;font-weight:600;letter-spacing:-.01em;line-height:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.mhead .mod.mod{order:0;flex:1;min-width:0;margin-left:var(--geri,0px);font-size:1.25rem!important;font-weight:500;letter-spacing:normal;line-height:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.mhead>.sag{margin-left:auto;display:flex;flex:none;align-items:center;gap:0}.mhead>.sag .tog{width:40px;height:44px;display:flex!important;align-items:center;justify-content:center;padding:0}' +
       // CRM-DEV-MOBILE-UI-01 (decision 530): filter rows are ONE line that scrolls sideways; group headers keep amount and arrow on the
       // first line; a firm's name is written once; fields are 16px so iOS does not zoom; fewer icons in the bar while Geri is there.
@@ -234,7 +249,7 @@
       (sayfa === 'tasima' ? '#chips.chips{display:none!important}' : '') +
       // the menu group labels, for the page whose stylesheet has no .sb-grp (Numara Taşıma)
       (sayfa !== 'tasima' && sayfa !== 'omni' ? '' : '.md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}' +
-        '@media (min-width:900px){.md-grp .sb-grp{margin:12px 10px 4px;border:0;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);overflow:hidden;white-space:nowrap}.app.dar .md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}}');  // narrow menu: a thin line, like the other pages
+        '@media (min-width:900px){.md-grp .sb-grp{margin:12px 10px 4px;border:0;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);overflow:hidden;white-space:nowrap}.app.dar .md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}}');  // narrow menu: a thin line, like the other pages
     document.body.append(st);
   };
   // Under the logo every module says "CRM" (owner, 14 Dec 2026). The page's own subtitle stays in the page, hidden
@@ -389,6 +404,9 @@
     if (x.s) setTimeout(() => { const b = document.querySelector('.side .sf[data-sf="' + CSS.escape(x.s) + '"]'); if (b && !b.classList.contains('on')) b.click(); }, 0);
     setTimeout(() => { scrollTo(0, x.y || 0); if (x.d) { const b = document.querySelector(x.d); if (b) b.click(); } }, 80);
   };
+  // v5: a tile row with exactly six tiles gets .ds-alti so it lays out as 6 / 3 / 2 / 1 columns. Checked when a screen is drawn, once per frame at most.
+  let altiSira = 0; const altiKutu = () => { if (altiSira) return; altiSira = requestAnimationFrame(() => { altiSira = 0;
+    document.querySelectorAll('.wrap .kpi').forEach((g) => { let n = 0; for (const c of g.children) if (!c.hidden) n++; g.classList.toggle('ds-alti', n === 6); }); }); };
   const isaretle = () => {
     if (kabuk && kabuk.dsIz) { izBirak(); kabuk.dsGeriCiz(); }
     const k = bugunAcik || simdiki();
@@ -427,6 +445,6 @@
   // One night sign for every page (owner, 18 Dec 2026): a plain crescent with a small star instead of the lopsided one drawn in each page.
   const ayIsareti = () => document.querySelectorAll('.t-gece').forEach((s) => { const w = s.querySelector('svg')?.getAttribute('width') || 18;
     s.innerHTML = `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/><path d="M19 3v4M17 5h4"/></svg>`; });
-  const basla = () => { ayIsareti(); kur(); gorunum(); altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
+  const basla = () => { ayIsareti(); kur(); gorunum(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();

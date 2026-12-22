@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=129"></script>
+<script src="moduller.js?v=130"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -984,28 +984,28 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 .wrap #vGid :is(details.gd-acil,.kart.tz):not([data-kap^="yol:"]) .gd-top{background:color-mix(in srgb,var(--fg) 3%,var(--surface))}
 /* summary tiles: a coloured top edge and a faint tint, as in Taksitlerim */
 .wrap #vGid :is(.gd-bas .k,.gd-ozet3 .k){--tkr:var(--send);--tkt:var(--tkr);background:color-mix(in srgb,var(--fg) 3%,var(--surface))}
-.wrap #vGid :is(.gd-bas .k,.gd-ozet3 .k)>span:first-child{color:var(--muted);font-weight:500}
+.wrap #vGid :is(.gd-bas .k,.gd-ozet3 .k)>span:first-child{color:var(--muted);font-weight:400}
 .wrap #vGid .gd-bas .k:has(.b-santral),.wrap #vGid .gd-ozet3 .k:nth-child(4n+2){--tkr:var(--bar)}
 .wrap #vGid .gd-bas .k:has(.b-banka){--tkr:var(--bank-fill);--tkt:var(--bank)} .wrap #vGid .gd-bas .k:has(.b-aile),.wrap #vGid .gd-ozet3 .k:nth-child(4n+3){--tkr:var(--bad)}
 .wrap #vGid .gd-bas .k:has(.b-gelir){--tkr:var(--good)} .wrap #vGid .gd-ozet3 .k:nth-child(4n+4){--tkr:var(--warn)}
 .wrap #vGid .gd-kasa{border-left:4px solid var(--send)}
 .wrap #vGid .kart.tz[data-tz^="Gün Gün"]{--tkr:var(--send)} .wrap #vGid .kart.tz[data-tz^="Kasaya Giren"]{--tkr:var(--good)} .wrap #vGid .kart.tz[data-tz^="Kasadan Çıkan"]{--tkr:var(--warn)}
 /* ONE THEME (owner's brief, 23 Dec 2026, decision 663). Everything above that gave a section its own colour is folded into two accents:
-   teal for every section, tile, chart bar and progress bar; purple only for the second of two things shown side by side (Akbank next to
+   v5 (decision 665): the chart teal (--tk1) for bars and the payment marks only; purple only for the second of two things shown side by side (Akbank next to
    Garanti). Green stays on money coming in, amber on warnings and on what is ending. Written last and with !important on the custom
    properties so no earlier per-section colour survives. */
-.wrap #vGid :is(details.gd-acil,.kart.tz,.gd-tks,.gd-tkm,.gd-borc),.wrap #vGid :is(.gd-bas .k,.gd-ozet3 .k),.wrap .gd-tko>div{--tkr:var(--send)!important;--tkt:var(--send)!important}
+.wrap #vGid :is(details.gd-acil,.kart.tz,.gd-tks,.gd-tkm,.gd-borc),.wrap #vGid :is(.gd-bas .k,.gd-ozet3 .k),.wrap .gd-tko>div{--tkr:var(--tk1)!important;--tkt:var(--tk1)!important}
 .wrap #vGid :is(.gd-tks,.gd-tkm).t-akbank,.wrap #vGid .gd-borc.k-akbank{--tkr:var(--bar)!important;--tkt:var(--bar)!important}
 .wrap #vGid :is(details.gd-acil,.kart.tz):has(>:is(summary,.tz-b) .b-gelir),.wrap #vGid details.gd-hkk,.wrap #vGid .kart.tz[data-tz^="Kasaya Giren"]{--tkr:var(--good)!important;--tkt:var(--good)!important}
 .wrap #vGid details.gd-hbek{--tkr:var(--warn)!important;--tkt:var(--warn)!important}
-.wrap .gd-tko>div{background:color-mix(in srgb,var(--send) 6%,var(--surface))!important} .wrap .gd-tko .o-banka>span{color:var(--send)}
-.wrap #vGid .gd-tkp i,.wrap #vGid .gd-borc .gd-mini i:not(.z){background:var(--send)!important}
-.wrap #vGid .gd-tks.t-diger .hap,.wrap #vGid .gd-tks.t-takvim .hap{color:var(--send);background:color-mix(in srgb,var(--send) 13%,var(--surface))}
+.wrap .gd-tko>div{background:color-mix(in srgb,var(--tk1) 6%,var(--surface))!important} .wrap .gd-tko .o-banka>span{color:var(--tk1)}
+.wrap #vGid .gd-tkp i,.wrap #vGid .gd-borc .gd-mini i:not(.z){background:var(--tk1)!important}
+.wrap #vGid .gd-tks.t-diger .hap,.wrap #vGid .gd-tks.t-takvim .hap{color:var(--tk1);background:color-mix(in srgb,var(--tk1) 13%,var(--surface))}
 :root:root{--tz:var(--send)}  /* chart marks of the clean look: teal (decision 663) */
-.wrap i.a1,.wrap i.g1{background:var(--send)!important} .wrap i.a2{background:var(--bar)!important}
+.wrap i.a1,.wrap i.g1{background:var(--tk1)!important} .wrap i.a2{background:var(--bar)!important}
 /* CALM (decision 664): summary tiles and count pills are plain; teal stays on bars, squares and what is chosen */
 .wrap #vGid .gd-tko>div{border-top:0!important;background:var(--surface)!important}
-.wrap #vGid .gd-tko>div>span,.wrap #vGid .gd-tko .o-banka>span{color:var(--muted)!important;font-weight:500}
+.wrap #vGid .gd-tko>div>span,.wrap #vGid .gd-tko .o-banka>span{color:var(--muted)!important;font-weight:400}
 .wrap #vGid .hap:not(.sari){color:var(--muted)!important;background:color-mix(in srgb,var(--fg) 5%,var(--surface))!important}
 /* Üst çubuk: kurlar + tutarları gizle + gece/gündüz + ayarlar (tüm ekranlarda sağ üstte) */
 .mhead{display:flex;align-items:center;gap:8px}
@@ -2004,7 +2004,7 @@ function istat(ms,o){
   const pts=vs.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
   $('gTrend').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Toplam alacağın günlük seyri">'+
     [lo+(hi-lo)*0.1,(lo+hi)/2,hi-(hi-lo)*0.1].map(v=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+kisa(v)+'</text>').join('')+
-    '<polyline points="'+pts+'" fill="none" stroke="var(--send)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+
+    '<polyline points="'+pts+'" fill="none" stroke="var(--tk1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+
     vs.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(i===vs.length-1?4:9)+'" fill="'+(i===vs.length-1?'var(--send)':'transparent')+'" stroke="'+(i===vs.length-1?'var(--surface)':'none')+'" stroke-width="2" data-tip="'+ks[i].slice(8)+'.'+ks[i].slice(5,7)+': '+tl(v)+' TL, '+gunluk[ks[i]].n+' borçlu firma"/>').join('')+
     '<text x="'+(X(vs.length-1)+8)+'" y="'+(Y(vs[vs.length-1])+4)+'" style="fill:var(--fg);font-weight:700">'+kisa(vs[vs.length-1])+'</text>'+
     '<text x="'+L+'" y="'+(H-5)+'">'+ks[0].slice(8)+'.'+ks[0].slice(5,7)+'</text><text x="'+(W-R)+'" y="'+(H-5)+'" text-anchor="end">'+ks[ks.length-1].slice(8)+'.'+ks[ks.length-1].slice(5,7)+'</text></svg>'; }
@@ -2541,7 +2541,7 @@ function istCiz(){ if($('vIst').hidden||!loaded) return;
     const fark=vs[vs.length-1]-vs[0];
     $('iTrend').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Açık alacağın günlük seyri">'+
       [lo+(hi-lo)*0.15,(lo+hi)/2,hi-(hi-lo)*0.15].map(v=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+kisa(v)+'</text>').join('')+
-      '<polygon points="'+X(0)+','+(H-B)+' '+pts+' '+X(vs.length-1)+','+(H-B)+'" fill="var(--send)" opacity=".08"/><polyline points="'+pts+'" fill="none" stroke="var(--send)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+
+      '<polygon points="'+X(0)+','+(H-B)+' '+pts+' '+X(vs.length-1)+','+(H-B)+'" fill="var(--tk1)" opacity=".08"/><polyline points="'+pts+'" fill="none" stroke="var(--tk1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+
       vs.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(i===vs.length-1?4:10)+'" fill="'+(i===vs.length-1?'var(--send)':'transparent')+'" stroke="'+(i===vs.length-1?'var(--surface)':'none')+'" stroke-width="2" data-tip="'+ks[i].slice(8)+'.'+ks[i].slice(5,7)+': '+tl(v)+' TL, '+gunluk[ks[i]].n+' borçlu firma"/>').join('')+
       '<text x="'+(X(vs.length-1)+8)+'" y="'+(Y(vs[vs.length-1])+4)+'" style="fill:var(--fg);font-weight:700">'+kisa(vs[vs.length-1])+'</text>'+
       '<text x="'+L+'" y="'+(H-6)+'">'+ks[0].slice(8)+'.'+ks[0].slice(5,7)+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end">'+ks[ks.length-1].slice(8)+'.'+ks[ks.length-1].slice(5,7)+'</text></svg>'+
@@ -2563,7 +2563,7 @@ function istCiz(){ if($('vIst').hidden||!loaded) return;
     $('iParT').textContent='Açık alacağın %80\'i firmaların %'+f80+'\'inde ('+(i80+1)+' firma)';
     $('iPar').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Alacak yoğunlaşma eğrisi">'+[0.25,0.5,0.75,1].map(v=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">%'+v*100+'</text>').join('')+
       '<line x1="'+X(0)+'" y1="'+Y(0)+'" x2="'+X(1)+'" y2="'+Y(1)+'" stroke="var(--muted)" stroke-dasharray="3 4" opacity=".6"/>'+
-      '<polyline points="'+pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'" fill="none" stroke="var(--send)" stroke-width="2"/>'+
+      '<polyline points="'+pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'" fill="none" stroke="var(--tk1)" stroke-width="2"/>'+
       '<line x1="'+X((i80+1)/sir.length)+'" x2="'+X((i80+1)/sir.length)+'" y1="'+Y(0.8)+'" y2="'+Y(0)+'" stroke="var(--warn)" stroke-dasharray="2 3"/><circle cx="'+X((i80+1)/sir.length)+'" cy="'+Y(0.8)+'" r="4" fill="var(--warn)" stroke="var(--surface)" stroke-width="2" data-tip="'+(i80+1)+' firma (%'+f80+') açık alacağın %80\'ini tutuyor"/>'+
       '<text x="'+L+'" y="'+(H-6)+'">firmaların %0</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end">%100</text></svg>'; } else $('iPar').innerHTML='<div class="bos2">Borçlu firma yok.</div>';
   // sektör / il
@@ -2774,7 +2774,7 @@ function gdKasaCizgi(G,as){ if(G.length<2) return '<div class="bos2">Seyir çizg
   return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Gün gün kasa">'+
     [lo+(hi-lo)*0.15,(lo+hi)/2,hi-(hi-lo)*0.15].map(v=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+kisaT(v)+'</text>').join('')+
     '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(as)+'" y2="'+Y(as)+'" stroke="var(--bad)" stroke-dasharray="5 4"/><text x="'+(W-R+6)+'" y="'+(Y(as)+4)+'" style="fill:var(--bad)">Alt Sınır</text>'+
-    '<polygon points="'+X(0)+','+(H-B)+' '+pts+' '+X(vs.length-1)+','+(H-B)+'" fill="var(--send)" opacity=".08"/><polyline points="'+pts+'" fill="none" stroke="var(--send)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+
+    '<polygon points="'+X(0)+','+(H-B)+' '+pts+' '+X(vs.length-1)+','+(H-B)+'" fill="var(--tk1)" opacity=".08"/><polyline points="'+pts+'" fill="none" stroke="var(--tk1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'+
     vs.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(i===mi||i===vs.length-1?4:10)+'" fill="'+(i===mi?(v<as?'var(--bad)':'var(--warn,var(--send))'):i===vs.length-1?'var(--send)':'transparent')+'" stroke="'+(i===mi||i===vs.length-1?'var(--surface)':'none')+'" stroke-width="2" data-tip="'+gdTr(G[i].g)+' gün sonu: '+tl(v)+' TL · giren '+tl(G[i].gir)+' · çıkan '+tl(G[i].cik)+(i===mi?' · ayın en düşük günü':'')+'"/>').join('')+
     '<text x="'+(X(vs.length-1)+8)+'" y="'+(Y(vs[vs.length-1])+4)+'" style="fill:var(--fg);font-weight:700">'+kisaT(vs[vs.length-1])+'</text>'+
     '<text x="'+L+'" y="'+(H-6)+'">'+gdTr(G[0].g).slice(0,5)+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end">'+gdTr(G[G.length-1].g).slice(0,5)+'</text></svg>'; }

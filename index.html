@@ -16,7 +16,7 @@
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--zemin); }
   :root { --zemin: #FFFAEF; }
-  :root[data-koyu] { --zemin: #0f1c2e; }
+  :root[data-koyu] { --zemin: #0E1B2E; }
   iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--zemin);
            visibility: hidden; opacity: 0; transition: opacity 140ms cubic-bezier(0.23, 1, 0.32, 1); }
   iframe.acik { visibility: visible; opacity: 1; }
@@ -24,8 +24,8 @@
            transition: width 600ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease; opacity: 0; }
   #cubuk.yuk { width: 70%; opacity: 1; }
   /* Asistan: one wide panel that slides in from the right over any module (owner, 14 Dec 2026) */
-  :root { --a-yuz: #fff; --a-yazi: #0A1226; --a-soluk: #333E58; --a-cizgi: #E6DFCE; --a-yumusak: #F8F0DD; }
-  :root[data-koyu] { --a-yuz: #16253b; --a-yazi: #fbf6ee; --a-soluk: #c0cbdd; --a-cizgi: #2f4263; --a-yumusak: #1d2c44; }
+  :root { --a-yuz: #fff; --a-yazi: #15223B; --a-soluk: #455671; --a-sessiz: #596985; --a-cizgi: #E6DFCE; --a-yumusak: #F8F0DD; }
+  :root[data-koyu] { --a-yuz: #16263B; --a-yazi: #F7F9FE; --a-soluk: #C2CFE3; --a-sessiz: #A8B9D1; --a-cizgi: #31455F; --a-yumusak: #1d2c44; }
   #asisArka { position: fixed; inset: 0; z-index: 20; background: rgba(10, 16, 32, .35); opacity: 0; visibility: hidden;
               transition: opacity 220ms ease, visibility 0s linear 220ms; }
   #asis { position: fixed; top: 0; right: 0; bottom: 0; z-index: 21; width: min(760px, 100vw); display: flex; flex-direction: column;
@@ -218,13 +218,13 @@
   .n-g.gec h2 { color: var(--uyari); } .n-g.bek h2 { color: var(--m-gid); }
   /* Section accents shared with the modules (decision 662): an inner 4px edge per section and a small square before its title.
      Drawn as an inset shadow so the travelling light edge of .b-k keeps working; hover never fills a box (decision 661). */
-  :root { --tk1: #0e8f9a; --tk2: #7a5ce6; --tk3: #8a5a00; } :root[data-koyu] { --tk1: #4fd1d9; --tk2: #a28bf5; --tk3: #e9b866; }
+  :root { --tk1: #005A64; --tk2: #6045B4; --tk3: #8a5a00; --secim: #6045B4; } :root[data-koyu] { --tk1: #45B8C0; --tk2: #B9A6FF; --tk3: #e9b866; --secim: #B9A6FF; }
   #bugun .b-k { --tkr: var(--tk1); }
   /* one theme (decision 663): every section carries the teal accent; red and amber only on the late and the waiting group below.
      Charts are teal; module icons use the two accents (expenses keep amber, their own meaning). */
   #bugun .b-sutun, #bugun .b-ciz { --vurgu: var(--tk1); }
   :root:root { --m-tas: var(--tk1); --m-stk: var(--tk1); --m-ep: var(--tk2); --m-por: var(--tk2); --m-sat: var(--tk2); }
-  #bugun .b-k .b-bas h2::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--tkr); margin-right: 8px; }
+  #bugun .b-k .b-bas h2::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--a-soluk); margin-right: 8px; }
   #bugun .n-g { --gr: var(--a-soluk); background: color-mix(in srgb, var(--gr) 7%, var(--a-yuz)); border-top: 1px solid var(--a-cizgi); padding-top: 10px; padding-bottom: 10px; }
   #bugun .n-ip > .n-g:first-child { border-top: 0; border-radius: 9px 9px 0 0; } #bugun .n-g.gec { --gr: var(--uyari); } #bugun .n-g.bek { --gr: var(--m-gid); }
   #bugun .n-g h2::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 3px; background: var(--gr); margin-right: 8px; }
@@ -260,7 +260,31 @@
     .b-bas, .b-plan form { padding-left: 16px; padding-right: 16px; } .b-suz { padding: 0 16px 12px; } .b-sat, .b-pl li, .b-yok { padding-left: 16px; padding-right: 16px; }
     .b-saat { grid-template-columns: 1fr; } .b-saat > time { padding: 8px 16px 0; font-weight: 600; } .b-o { padding: 8px 16px; } .b-ic2 { margin: 2px 16px 8px 32px; } .b-ay dd { font-size: 14px; } }
   @media (prefers-reduced-motion: reduce) { iframe, #cubuk, #asis, #asisArka { transition: none !important; } }
+  /* v5 text roles and inks (owner's brief 23 Dec 2026, decision 665); the same scale moduller.js gives the module pages.
+     page 28/36 400 · section 20/28 500 · title 16/24 500 · body 16/24 400 · data 14/20 400 · control 14/20 500 · meta 13/18 400 · total 32/40 500.
+     Headings are the neutral ink; teal is only the single chart series (--tk1); what is chosen is the selection purple (--secim). */
+  #bugun, #notlar, #asis { font-synthesis: none; }
+  #bugun .b-ust h1 { font-size: 1.75rem; line-height: 1.2857; font-weight: 400; letter-spacing: normal; color: var(--a-yazi); }
+  #bugun h2, #asis header b { font-size: 1.25rem; line-height: 1.4; font-weight: 500; letter-spacing: normal; color: var(--a-yazi); }
+  #bugun .b-cumle { font-size: 1rem; line-height: 1.5; }
+  #bugun .b-rk { font-size: 2rem; line-height: 1.25; font-weight: 500; letter-spacing: normal; }
+  #bugun .b-rk.yazi { font-size: 1.25rem; line-height: 1.4; }
+  #bugun .b-ay dd { font-size: 1rem; line-height: 1.5; font-weight: 500; }
+  #bugun { --cam: #6045B4; --cam-yazi: #fff; } :root[data-koyu] #bugun { --cam: #B9A6FF; --cam-yazi: #101A32; }
+  :root:root { --m-tah: var(--a-soluk); --m-tas: var(--a-soluk); --m-stk: var(--a-soluk); --m-ep: var(--a-soluk); --m-por: var(--a-soluk); --m-sat: var(--a-soluk); --m-gid: var(--a-soluk); }
+  @media (max-width: 899px) { #bugun .b-ust h1 { font-size: 1.25rem; line-height: 1.4; } }
 </style>
+<script>
+// v5 (decision 665): the shell's own stylesheet is rounded to the same scale as the module pages (moduller.js does it there):
+// sizes 12→13, 13 and 14→14, 16→16, 20→20, 28→28; weights above 500 become 500; letter spacing is normal.
+(() => { const O = [[12.2, 13], [15.2, 14], [18.5, 16], [22, 20], [26, 24], [30, 28], [99, 32]];
+  const yuru = (K) => { for (const k of K) { if (k.cssRules && !k.style) { yuru(k.cssRules); continue; } if (!k.style) continue;
+    const m = /^([\d.]+)px$/.exec(k.style.fontSize); if (m && +m[1] > 0) { const n = O.find((x) => m[1] <= x[0])[1]; if (n != m[1]) k.style.setProperty('font-size', n + 'px', k.style.getPropertyPriority('font-size')); }
+    const w = k.style.fontWeight; if (w === 'bold' || +w >= 600) k.style.setProperty('font-weight', '500', k.style.getPropertyPriority('font-weight'));
+    if (k.style.letterSpacing && k.style.letterSpacing !== 'normal') k.style.setProperty('letter-spacing', 'normal', k.style.getPropertyPriority('letter-spacing'));
+    if (k.cssRules && k.cssRules.length) yuru(k.cssRules); } };
+  for (const s of document.styleSheets) try { yuru(s.cssRules); } catch {} })();
+</script>
 <div id="cubuk"></div>
 <div id="giris" hidden><form id="girisF" method="post" action="#"><h1>Dijital Santral</h1><small>CRM Girişi</small><label for="girisE">E-posta Adresi<input id="girisE" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label><label for="girisS">Şifre<input id="girisS" name="password" type="password" autocomplete="current-password" required></label><button id="girisB">Giriş Yap</button><p role="alert" id="girisH"></p></form></div>
 <section id="bugun" aria-label="Bugün"><div class="b-tb"><button type="button" id="bMenu" aria-label="Menüyü Aç"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><b id="bAd">Bugün</b></div><div class="b-ic" id="bugunIc"></div></section>
@@ -288,7 +312,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 129;
+  const SURUM = 130;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
