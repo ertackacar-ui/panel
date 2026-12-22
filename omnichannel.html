@@ -918,8 +918,8 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 #toast.show{opacity:1}
 /* Calmer look (owner, 16 Dec 2026: "this cream is too heavy"): near-white cream ground, white fields, the gradient edge only on the main action and the selected card.
    Four :root parts / !important: the shared moduller.js and the shell's button rule are more specific than a plain class. */
-@media (prefers-color-scheme: light){:root:root:root:root:not([data-theme="dark"]){--bg:#FFFDF8;--line:#EEE9DD;--idle-soft:#FAF6EC}}
-:root:root:root:root[data-theme="light"]{--bg:#FFFDF8;--line:#EEE9DD;--idle-soft:#FAF6EC}
+@media (prefers-color-scheme: light){:root:root:root:root:not([data-theme="dark"]){--bg:#FFFAEF;--line:#EEE9DD;--idle-soft:#F8F0DD}}
+:root:root:root:root[data-theme="light"]{--bg:#FFFAEF;--line:#EEE9DD;--idle-soft:#F8F0DD}
 .o-in,.o-ta,.o-adim{background:var(--surface)}
 .o-in:focus,.o-ta:focus,.o-sel:focus{outline:2px solid var(--send-soft);border-color:var(--send)}
 .o-btn:not(.main),.o-mod button,.o-ets button,.o-adim,.o-kar:not(.sel),.o-seg button,.o-k,.o-menu>div button,.o-uz{background:var(--surface)!important;border:1px solid var(--line)!important}
@@ -965,7 +965,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 @media (max-width:760px){.o-alt{flex-wrap:wrap}.o-sec2{flex:1 1 100%}#hazirSec{flex:1 1 100%}.o-alt>.o-btn.main{flex:1}#fmAlan{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=112" defer></script>
+<script src="moduller.js?v=113" defer></script>
 </head>
 <body>
 <div class="app" id="app">

@@ -83,7 +83,7 @@
   // ponytail: applied here, over each page's own stylesheet, so the three pages cannot drift apart;
   // move these values into the pages' stylesheets if the pages are ever merged into one.
   // 16 Dec 2026 (owner, decision 673): lighter cream, darker text everywhere.
-  const GUN = '--bg:#FFFCF5;--surface:#FFFFFF;--line:#E6DFCE;--fg:#0A1226;--muted:#333E58;--idle-soft:#FAF4E6';
+  const GUN = '--bg:#FFFAEF;--surface:#FFFFFF;--line:#E6DFCE;--fg:#0A1226;--muted:#333E58;--idle-soft:#F8F0DD';
   // Night: the panel's own softer navy (owner, 14 Dec 2026: the website's night blue was too dark for all-day work); small text stays the brighter tone.
   const GECE = '--bg:#0f1c2e;--surface:#16253b;--line:#2f4263;--fg:#fbf6ee;--muted:#c0cbdd;--idle-soft:#1d2c44';
   // ONE text-size rule for every module (owner, 16 Dec 2026, decision 461; Numara Taşıma is the measure). Nothing in between:

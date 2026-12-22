@@ -15,7 +15,7 @@
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--zemin); }
-  :root { --zemin: #FFFCF5; }
+  :root { --zemin: #FFFAEF; }
   :root[data-koyu] { --zemin: #0f1c2e; }
   iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--zemin);
            visibility: hidden; opacity: 0; transition: opacity 140ms cubic-bezier(0.23, 1, 0.32, 1); }
@@ -24,7 +24,7 @@
            transition: width 600ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease; opacity: 0; }
   #cubuk.yuk { width: 70%; opacity: 1; }
   /* Asistan: one wide panel that slides in from the right over any module (owner, 14 Dec 2026) */
-  :root { --a-yuz: #fff; --a-yazi: #0A1226; --a-soluk: #333E58; --a-cizgi: #E6DFCE; --a-yumusak: #FAF4E6; }
+  :root { --a-yuz: #fff; --a-yazi: #0A1226; --a-soluk: #333E58; --a-cizgi: #E6DFCE; --a-yumusak: #F8F0DD; }
   :root[data-koyu] { --a-yuz: #16253b; --a-yazi: #fbf6ee; --a-soluk: #c0cbdd; --a-cizgi: #2f4263; --a-yumusak: #1d2c44; }
   #asisArka { position: fixed; inset: 0; z-index: 20; background: rgba(10, 16, 32, .35); opacity: 0; visibility: hidden;
               transition: opacity 220ms ease, visibility 0s linear 220ms; }
@@ -273,7 +273,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 112;
+  const SURUM = 113;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
