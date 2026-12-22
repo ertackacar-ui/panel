@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=127"></script>
+<script src="moduller.js?v=128"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -909,14 +909,14 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 .gd-tko>div{border-top:3px solid var(--tkr,var(--line))} .gd-tko>div>span{color:var(--tkr,var(--muted));font-weight:600}
 .gd-tko .o-mor{--tkr:var(--bar);background:color-mix(in srgb,var(--bar) 7%,var(--surface))} .gd-tko .o-cam{--tkr:var(--send);background:color-mix(in srgb,var(--send) 7%,var(--surface))} .gd-tko .o-sari{--tkr:var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--surface))}
 .gd-tkg{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.gd-tks{--tkr:var(--muted);border:1px solid var(--line);border-left:4px solid var(--tkr);border-radius:10px;background:var(--surface);overflow:hidden}
+.gd-tks{--tkr:var(--muted);border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
 .gd-tks.t-garanti{--tkr:var(--send)} .gd-tks.t-akbank{--tkr:var(--bar)} .gd-tks.t-diger{--tkr:var(--warn)} .gd-tks.t-takvim{--tkr:var(--fg)}
 .gd-tks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px 14px;padding:14px 16px;min-height:44px} .gd-tks>summary::-webkit-details-marker{display:none}
-.gd-tks>summary:focus-visible{outline:2px solid var(--send);outline-offset:-2px} .gd-tks[open]>summary{background:color-mix(in srgb,var(--tkr) 7%,var(--surface));border-bottom:1px solid var(--line)}
+.gd-tks>summary:focus-visible{outline:2px solid var(--send);outline-offset:-2px} .gd-tks[open]>summary{background:color-mix(in srgb,var(--fg) 3%,var(--surface));border-bottom:1px solid var(--line)}
 .gd-tkn{width:10px;height:10px;border-radius:3px;background:var(--tkr);flex:none} .gd-tks .ad{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .gd-tks .ad b{font-size:14px} .gd-tks .ad small{font-size:12px;color:var(--muted)}
 .gd-tks .v{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px} .gd-tks .ok{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);flex:none;transition:transform .15s ease} .gd-tks[open]>summary .ok{transform:rotate(225deg)}
 .hap{font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--tkr,var(--bar));background:color-mix(in srgb,var(--tkr,var(--bar)) 13%,var(--surface))} .hap.sari{--tkr:var(--warn);background:var(--warn-soft)}
-.gd-tki{padding:12px 14px 14px} .gd-tki .gd-tkw{border-radius:8px} .gd-tks .gd-tk thead th{background:color-mix(in srgb,var(--tkr) 8%,var(--surface));color:var(--fg)}
+.gd-tki{padding:12px 14px 14px} .gd-tki .gd-tkw{border-radius:8px} .gd-tks .gd-tk thead th{background:color-mix(in srgb,var(--fg) 3%,var(--surface));color:var(--fg)}
 .gd-tkp{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:6px;max-width:220px;overflow:hidden} .gd-tkp i{display:block;height:100%;border-radius:2px;background:var(--tkr)}
 .gd-tkl em.bit{color:var(--warn);font-weight:600}
 @media (max-width:899px){ .gd-tks>summary{flex-wrap:wrap;padding:12px 14px} .gd-tks .ad{flex-basis:calc(100% - 60px)} .gd-tks .hap{margin-left:20px} .gd-tks .v{margin-left:auto} .gd-tki{padding:10px} }
@@ -927,10 +927,10 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 .gd-tk tr.gd-tkgr .gd-tka{display:flex;width:100%;gap:8px;align-items:center;font-weight:700} .gd-tk tr.gd-tkgr .gd-tka span{margin:0} .gd-tk tr.gd-tkgr .gd-tka i{margin-left:2px}
 .gd-tk tr.gd-tkgr:has(+tr.gd-tkr[hidden]) td, .gd-tk tr.gd-tkgr:last-child td{border-bottom:1px solid var(--line)}
 /* month list: one closed group per source, same colours and bar as the blocks (decision 655) */
-.gd-tkl{gap:8px} .gd-tkm{--tkr:var(--muted);border:1px solid var(--line);border-left:4px solid var(--tkr);border-radius:8px;background:var(--surface);overflow:hidden}
+.gd-tkl{gap:8px} .gd-tkm{--tkr:var(--muted);border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
 .gd-tkm.t-garanti{--tkr:var(--send)} .gd-tkm.t-akbank{--tkr:var(--bar)} .gd-tkm.t-diger{--tkr:var(--warn)}
 .gd-tkm>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:40px} .gd-tkm>summary::-webkit-details-marker{display:none} .gd-tkm>summary:focus-visible{outline:2px solid var(--send);outline-offset:-2px}
-.gd-tkm>summary small{color:var(--tkr);font-weight:600;font-size:12px;flex:1} .gd-tkm>summary .v{font-variant-numeric:tabular-nums;white-space:nowrap} .gd-tkm[open]>summary{background:color-mix(in srgb,var(--tkr) 8%,var(--surface));border-bottom:1px solid var(--line)}
+.gd-tkm>summary small{color:var(--muted);font-weight:500;font-size:12px;flex:1} .gd-tkm>summary .v{font-variant-numeric:tabular-nums;white-space:nowrap} .gd-tkm[open]>summary{background:color-mix(in srgb,var(--fg) 3%,var(--surface));border-bottom:1px solid var(--line)}
 .gd-tkm .ok{width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);flex:none;transition:transform .15s ease} .gd-tkm[open]>summary .ok{transform:rotate(225deg)}
 .gd-tkm>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:baseline;padding:8px 12px;border-top:1px solid var(--line)} .gd-tkm>summary+div{border-top:0}
 .gd-tkm>div .gd-tkp{max-width:200px}
@@ -938,20 +938,20 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 @media (prefers-reduced-motion:reduce){ .gd-tkm .ok{transition:none} }
 /* Borcum: every section follows the Taksitlerim look (decision 657). One colour per section: summary teal, instalments navy,
    bank debts bank green, company fixed purple, family pink, variable amber. No green for amounts (money going out). */
-.wrap details.gd-ac[data-kap^="yol:"]{--tkr:var(--muted);--tkt:var(--tkr);border-left:4px solid var(--tkr)!important;overflow:hidden}
+.wrap details.gd-ac[data-kap^="yol:"]{--tkr:var(--muted);--tkt:var(--tkr);overflow:hidden}
 .wrap details.gd-ac[data-kap="yol:ozet"]{--tkr:var(--send)} .wrap details.gd-ac[data-kap="yol:taksit"]{--tkr:var(--fg)} .wrap details.gd-ac[data-kap="yol:banka"]{--tkr:var(--bank-fill);--tkt:var(--bank)}
 .wrap details.gd-ac[data-kap="yol:sabit-santral"]{--tkr:var(--bar)} .wrap details.gd-ac[data-kap="yol:sabit-aile"]{--tkr:var(--bad)} .wrap details.gd-ac[data-kap="yol:degisken"]{--tkr:var(--warn)}
 .wrap details.gd-ac[data-kap^="yol:"][open]>summary+*{margin-top:14px} .wrap details.gd-ac[data-kap^="yol:"] .gd-top.gd-top{padding:11px 14px;border-radius:8px;margin-top:12px}
 .wrap details.gd-ac[data-kap^="yol:"]>summary .gd-dot{display:none}
 .wrap details.gd-ac[data-kap^="yol:"]>summary::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--tkr);flex:none}
-.wrap details.gd-ac[data-kap^="yol:"][open]>summary{background:color-mix(in srgb,var(--tkr) 6%,var(--surface));border-bottom:1px solid var(--line);border-radius:6px 9px 0 0}
-.wrap details.gd-ac[data-kap^="yol:"]>summary .hap{color:var(--tkt);background:color-mix(in srgb,var(--tkr) 14%,var(--surface))}
-.wrap details.gd-ac[data-kap^="yol:"] .gd-top{background:color-mix(in srgb,var(--tkr) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--tkr) 22%,var(--line))}
+.wrap details.gd-ac[data-kap^="yol:"][open]>summary{background:color-mix(in srgb,var(--fg) 3%,var(--surface));border-bottom:1px solid var(--line);border-radius:6px 9px 0 0}
+.wrap details.gd-ac[data-kap^="yol:"]>summary .hap{color:var(--muted);background:color-mix(in srgb,var(--fg) 3%,var(--surface))}
+.wrap details.gd-ac[data-kap^="yol:"] .gd-top{background:color-mix(in srgb,var(--fg) 3%,var(--surface));border:1px solid var(--line)}
 .gd-tko.dort{grid-template-columns:repeat(4,minmax(0,1fr))} .gd-tko span small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
 .gd-tko .o-banka{--tkr:var(--bank-fill);background:color-mix(in srgb,var(--bank-fill) 9%,var(--surface))} .gd-tko .o-banka>span{color:var(--bank)} .gd-tko .o-aile{--tkr:var(--bad);background:color-mix(in srgb,var(--bad) 6%,var(--surface))}
-.wrap .gd-borc.gd-borc{--tkr:var(--warn);border-top:3px solid var(--tkr)} .wrap .gd-borc.k-garanti{--tkr:var(--send)} .wrap .gd-borc.k-akbank{--tkr:var(--bar)}
+.wrap .gd-borc.gd-borc{--tkr:var(--warn)} .wrap .gd-borc.k-garanti{--tkr:var(--send)} .wrap .gd-borc.k-akbank{--tkr:var(--bar)}
 .wrap .gd-borc .gd-mini i:not(.z){background:var(--tkr)} .wrap .gd-borc .bb>div:first-child>b{display:flex;align-items:center;gap:8px} .wrap .gd-borc .bb>div:first-child>b::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--tkr);flex:none}
-.wrap details.gd-ac[data-kap^="yol:"] .gd-plan .p{border-left:3px solid color-mix(in srgb,var(--tkr) 45%,var(--surface))}
+.wrap details.gd-ac[data-kap^="yol:"] .gd-plan .p{border-left:3px solid var(--line)}
 @media (max-width:1100px){ .gd-tko.dort{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:899px){ .gd-tko.dort{grid-template-columns:1fr}
   /* phone: title on its own line with the arrow, pill and total underneath */
@@ -963,8 +963,8 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
   .wrap details.gd-ac[data-kap^="yol:"] .gd-plan .p button{min-height:40px;padding:6px 14px} }
 /* month list: labels inside a card group (decision 658); and the group line always spans the full width */
 .gd-tkm>summary small,.gd-tke>summary small{max-width:none}
-.gd-tke{border-top:1px solid var(--line)} .gd-tkm>summary+.gd-tke{border-top:0} .gd-tke>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 12px 9px 32px;min-height:40px;background:color-mix(in srgb,var(--tkr) 4%,var(--surface))} .gd-tke>summary::-webkit-details-marker{display:none}
-.gd-tke>summary:focus-visible{outline:2px solid var(--send);outline-offset:-2px} .gd-tke>summary small{color:var(--tkr);font-weight:600;font-size:12px;flex:1} .gd-tke>summary .v{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.gd-tke{border-top:1px solid var(--line)} .gd-tkm>summary+.gd-tke{border-top:0} .gd-tke>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 12px 9px 32px;min-height:40px;background:color-mix(in srgb,var(--fg) 3%,var(--surface))} .gd-tke>summary::-webkit-details-marker{display:none}
+.gd-tke>summary:focus-visible{outline:2px solid var(--send);outline-offset:-2px} .gd-tke>summary small{color:var(--muted);font-weight:500;font-size:12px;flex:1} .gd-tke>summary .v{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 .gd-tke .ok{width:6px;height:6px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);flex:none;transition:transform .15s ease} .gd-tke[open]>summary .ok{transform:rotate(225deg)}
 .gd-tke>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:baseline;padding:8px 12px 8px 44px;border-top:1px solid var(--line)} .gd-tke>div .gd-tkp{max-width:200px}
 @media (max-width:899px){ .gd-tke>summary{padding-left:22px;flex-wrap:wrap} .gd-tke>div{grid-template-columns:minmax(0,1fr) auto;padding-left:28px} .gd-tke>div em{grid-column:1;grid-row:2} .gd-tke>div b{grid-row:1;grid-column:2} }
@@ -979,12 +979,12 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 .wrap #vGid :is(details.gd-acil,.kart.tz):not([data-kap^="yol:"]):has(>:is(summary,.tz-b) .b-gelir){--tkr:var(--good)}
 .wrap #vGid :is(details.gd-acil,.kart.tz):not([data-kap^="yol:"]):has(>:is(summary,.tz-b) .b-aktarim){--tkr:var(--muted)}
 .wrap #vGid details.gd-hkk{--tkr:var(--good)} .wrap #vGid details.gd-hbek{--tkr:var(--warn)} .wrap #vGid details.gd-yukd{--tkr:var(--send)}
-.wrap #vGid :is(details.kart.gd-acil,details.gd-hg,details.gd-yukd,.kart.tz):not([data-kap^="yol:"]){border-left:4px solid var(--tkr)!important}
-.wrap #vGid :is(details.kart.gd-acil,details.gd-hg,details.gd-yukd):not([data-kap^="yol:"])[open]>summary,.wrap #vGid .kart.tz.ac>.tz-b{background:color-mix(in srgb,var(--tkr) 6%,var(--surface));border-bottom:1px solid var(--line)}
-.wrap #vGid :is(details.gd-acil,.kart.tz):not([data-kap^="yol:"]) .gd-top{background:color-mix(in srgb,var(--tkr) 8%,var(--surface))}
+.wrap #vGid :is(details.kart.gd-acil,details.gd-hg,details.gd-yukd,.kart.tz):not([data-kap^="yol:"]){}
+.wrap #vGid :is(details.kart.gd-acil,details.gd-hg,details.gd-yukd):not([data-kap^="yol:"])[open]>summary,.wrap #vGid .kart.tz.ac>.tz-b{background:color-mix(in srgb,var(--fg) 3%,var(--surface));border-bottom:1px solid var(--line)}
+.wrap #vGid :is(details.gd-acil,.kart.tz):not([data-kap^="yol:"]) .gd-top{background:color-mix(in srgb,var(--fg) 3%,var(--surface))}
 /* summary tiles: a coloured top edge and a faint tint, as in Taksitlerim */
-.wrap #vGid :is(.gd-bas .k,.gd-ozet3 .k){--tkr:var(--send);--tkt:var(--tkr);border-top:3px solid var(--tkr);background:color-mix(in srgb,var(--tkr) 6%,var(--surface))}
-.wrap #vGid :is(.gd-bas .k,.gd-ozet3 .k)>span:first-child{color:var(--tkt);font-weight:600}
+.wrap #vGid :is(.gd-bas .k,.gd-ozet3 .k){--tkr:var(--send);--tkt:var(--tkr);background:color-mix(in srgb,var(--fg) 3%,var(--surface))}
+.wrap #vGid :is(.gd-bas .k,.gd-ozet3 .k)>span:first-child{color:var(--muted);font-weight:500}
 .wrap #vGid .gd-bas .k:has(.b-santral),.wrap #vGid .gd-ozet3 .k:nth-child(4n+2){--tkr:var(--bar)}
 .wrap #vGid .gd-bas .k:has(.b-banka){--tkr:var(--bank-fill);--tkt:var(--bank)} .wrap #vGid .gd-bas .k:has(.b-aile),.wrap #vGid .gd-ozet3 .k:nth-child(4n+3){--tkr:var(--bad)}
 .wrap #vGid .gd-bas .k:has(.b-gelir){--tkr:var(--good)} .wrap #vGid .gd-ozet3 .k:nth-child(4n+4){--tkr:var(--warn)}
@@ -1003,6 +1003,10 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 .wrap #vGid .gd-tks.t-diger .hap,.wrap #vGid .gd-tks.t-takvim .hap{color:var(--send);background:color-mix(in srgb,var(--send) 13%,var(--surface))}
 :root:root{--tz:var(--send)}  /* chart marks of the clean look: teal (decision 663) */
 .wrap i.a1,.wrap i.g1{background:var(--send)!important} .wrap i.a2{background:var(--bar)!important}
+/* CALM (decision 664): summary tiles and count pills are plain; teal stays on bars, squares and what is chosen */
+.wrap #vGid .gd-tko>div{border-top:0!important;background:var(--surface)!important}
+.wrap #vGid .gd-tko>div>span,.wrap #vGid .gd-tko .o-banka>span{color:var(--muted)!important;font-weight:500}
+.wrap #vGid .hap:not(.sari){color:var(--muted)!important;background:color-mix(in srgb,var(--fg) 5%,var(--surface))!important}
 /* Üst çubuk: kurlar + tutarları gizle + gece/gündüz + ayarlar (tüm ekranlarda sağ üstte) */
 .mhead{display:flex;align-items:center;gap:8px}
 .mhead #gizle2,.mhead #tema2,.mhead #ayar2{display:flex;margin-left:0}

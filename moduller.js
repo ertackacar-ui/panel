@@ -113,16 +113,13 @@
     const TK = '.wrap :is(.kpi,.gd-ozet3,.ot-kpi)>.k', KT = '.wrap button.kutu:is(.stat,.opbtn)', BL = '.wrap :is(.kart,.pf-kart,details.ist-bol):not(#vGid *):not(.kart .kart):not(.pf-kart .pf-kart)';
     const don = (s) => s + '{--tkr:var(--tk1)}';
     const st2 = document.createElement('style'); st2.id = 'ds-bolum';
-    st2.textContent = don(TK) + TK + '{border-top:3px solid var(--tkr)!important;background:color-mix(in srgb,var(--tkr) 6%,var(--surface))!important}' +
-      TK + '>span:first-child{color:var(--tkr);font-weight:600}' +
-      don(KT) + KT + '{border-top-color:var(--tkr)!important;border-top-width:3px}' + KT + '>:is(span,small):first-child{color:var(--tkr);font-weight:600}' +
-      don(BL) + BL + '{border-left:4px solid var(--tkr)!important}' +
-      '.wrap :is(details.kart,details.ist-bol):not(#vGid *)[open]>summary{background:color-mix(in srgb,var(--tkr) 6%,var(--surface))}' +
+    // CALM (decision 664, owner 23 Dec 2026: "everywhere is teal, my eyes are tired"): tiles and section cards are plain again, no coloured
+    // edge, no tint, labels in the muted ink. Teal is kept for what is chosen, for charts and progress bars and for the small title square.
+    st2.textContent = don(TK) + don(KT) + don(BL) +
+      '.wrap :is(details.kart,details.ist-bol):not(#vGid *)[open]>summary{background:color-mix(in srgb,var(--fg) 3%,var(--surface))}' +
       '.wrap .pf-kart>h3 .bi i{background:var(--tkr)}' +
-      // Omnichannel (decision 662): the four counters are tiles, the selected talk and the channel cards carry an accent edge
-      (sayfa === 'omni' ? don('.o-seg button') + '.o-seg button{border-top:3px solid var(--tkr)}.o-seg button[aria-pressed=true]{background:color-mix(in srgb,var(--tkr) 12%,var(--surface));color:var(--tkr)}.o-seg button[aria-pressed=true] em{color:var(--tkr)}' +
-        '.o-kar{border-left:4px solid var(--line)}.o-kar.sel{border-left-color:var(--tk1)}' +
-        '.o-il{--tkr:var(--tk1);border-left:4px solid var(--tkr)!important}' : '');
+      (sayfa === 'omni' ? '.o-seg button[aria-pressed=true]{background:color-mix(in srgb,var(--tk1) 12%,var(--surface));color:var(--tk1)}.o-seg button[aria-pressed=true] em{color:var(--tk1)}' +
+        '.o-kar{border-left:4px solid transparent}.o-kar.sel{border-left-color:var(--tk1)}' : '');
     document.head.appendChild(st2);
     const st = document.createElement('style');
     st.textContent = '@media (prefers-color-scheme: light){:root:root:not([data-theme="dark"]){' + GUN + '}}:root:root[data-theme="light"]{' + GUN + '}' +
