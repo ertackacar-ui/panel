@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=111"></script>
+<script src="moduller.js?v=112"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2413,13 +2413,15 @@ const Isler = (() => {
       ${o.not ? `<p class="pf-tkn" role="status">${esc(o.not)}</p>` : ''}${o.aday?.length > 1 ? `<span class="pf-adsec" role="group" aria-label="Fişte Okunan Numaralar">${o.aday.map((x) => `<button type="button" class="pf-mini" data-takipsec="${esc(x)}">${esc(x)}</button>`).join('')}</span>` : ''}${gelKutu(i)}`); };
   // ---- Geliver (decision 641): prices, label and tracking number for this job's box. The server keeps the key and, in test mode, opens free test shipments only.
   // A number that came in test mode is shown but never put in the tracking field, because that field goes to the customer.
-  const GELH = { no_sender: "Geliver'de gönderen adresi tanımlı değil.", no_balance: 'Geliver bakiyeniz yetersiz. Bakiye yükleyip yeniden deneyin.', needs_reauth: 'Geliver anahtarı kabul edilmedi.', server_not_connected: 'Geliver henüz bağlı değil.', price_changed: 'Fiyat değişti. Fiyatları yeniden getirin.', offer_gone: 'Bu teklif artık geçerli değil. Fiyatları yeniden getirin.', unauthorized: 'Bu işlem yalnız yönetici hesabıyla yapılır.', not_found: 'Gönderi bulunamadı. Fiyatları yeniden getirin.' };
+  const GELH = { unsure: "Geliver'den yanıt gelmedi, etiketin alınıp alınmadığı belli değil. Aynı kargoda Bu Kargoyu Seç'e yeniden basın; alınmışsa ikinci kez ücret kesilmez. Yeniden fiyat getirmeyin.", no_sender: "Geliver'de gönderen adresi tanımlı değil.", no_balance: 'Geliver bakiyeniz yetersiz. Bakiye yükleyip yeniden deneyin.', needs_reauth: 'Geliver anahtarı kabul edilmedi.', server_not_connected: 'Geliver henüz bağlı değil.', price_changed: 'Fiyat değişti. Fiyatları yeniden getirin.', offer_gone: 'Bu teklif artık geçerli değil. Fiyatları yeniden getirin.', unauthorized: 'Bu işlem yalnız yönetici hesabıyla yapılır.', not_found: 'Gönderi bulunamadı. Fiyatları yeniden getirin.' };
   const KUTU0 = { en: 25, boy: 30, yukseklik: 15, agirlik: 2 }, gelOlcu = () => { try { return { ...KUTU0, ...JSON.parse(localStorage.getItem('ds-kutu') || '{}') }; } catch { return KUTU0; } };
   const tlYaz = (n) => Number(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺', sureYaz = (s) => { const g = Number(String(s).match(/(\d+)\s*gün/)?.[1]); return g ? `Yaklaşık ${g} Gün` : String(s); };
-  const gelKutu = (i) => { const g = S.kk?.gel?.is === i.id ? S.kk.gel : {}, k = g.kutu || gelOlcu(), s = g.sonuc, al = (a, e) => `<label class="pf-lb">${e}<input class="pf-in" inputmode="decimal" data-gk="${a}" value="${esc(k[a])}"></label>`;
+  const GELD = { information_received: 'Kargo Kaydı Açıldı', package_accepted: 'Kargo Şubesi Teslim Aldı', package_departed: 'Aktarma Merkezinden Ayrıldı', package_processing: 'Aktarma Merkezinde', delivery_scheduled: 'Alıcı Şubede', out_for_delivery: 'Dağıtımda', package_damaged: 'Paket Hasarlı', package_forwarded_to_another_carrier: 'Aracı Firmaya Verildi', delivery_rescheduled: 'Dağıtım Zamanı Değişti', delivered: 'Teslim Edildi', package_lost: 'Paket Kayboldu', package_undeliverable: 'Dağıtılamıyor', return_to_sender: 'İade Edildi' };
+  const gelKutu = (i) => { if (i.kargo_gonderi && S.kk && S.kk.gel?.is !== i.id) setTimeout(() => S.kk && S.kk.gel?.is !== i.id && gelCagir(i.id, { islem: 'durum', gonderi: i.kargo_gonderi }, gelSonuc), 0);   // a label bought earlier comes back with the card
+    const g = S.kk?.gel?.is === i.id ? S.kk.gel : {}, k = g.kutu || gelOlcu(), s = g.sonuc, al = (a, e) => `<label class="pf-lb">${e}<input class="pf-in" inputmode="decimal" data-gk="${a}" value="${esc(k[a])}"></label>`;
     return `<div class="pf-gel"><b role="heading" aria-level="5">Geliver ile Gönder</b>
       ${g.deneme ? '<p class="pf-tkn pf-gdn" role="status">Deneme modu: gerçek gönderi açılmaz, ücret kesilmez, numara müşteriye gitmez.</p>' : ''}
-      ${s ? `<dl class="pf-gso"><dt>Kargo Firması</dt><dd>${esc(s.firma || '–')}</dd><dt>Barkod</dt><dd class="sy">${esc(s.barkod || '–')}</dd><dt>Takip Numarası</dt><dd class="sy">${esc(s.takip_no || 'Kutu Kargoya Verilince Gelir')}</dd></dl>
+      ${s ? `<dl class="pf-gso"><dt>Kargo Firması</dt><dd>${esc(s.firma || '–')}</dd><dt>Barkod</dt><dd class="sy">${esc(s.barkod || '–')}</dd><dt>Takip Numarası</dt><dd class="sy">${esc(s.takip_no || 'Kutu Kargoya Verilince Gelir')}</dd>${GELD[s.ayrinti] ? `<dt>Durum</dt><dd>${GELD[s.ayrinti]}</dd>` : ''}</dl>${s.kayit === false ? '<div class="pf-eksik" role="alert">Etiket alındı ama karta kaydedilemedi. Barkodu not alın ve Takip Durumunu Yenile\'ye basın.</div>' : ''}
         <div class="pf-kb">${/^https:\/\//.test(s.etiket || '') ? `<a class="pf-btn ana" href="${esc(s.etiket)}" target="_blank" rel="noopener">Etiketi Aç ve Yazdır</a>` : ''}<button type="button" class="pf-btn" data-geldurum="${i.id}" ${g.bekle ? 'disabled' : ''}>${g.bekle ? 'Soruluyor…' : 'Takip Durumunu Yenile'}</button></div>`
       : `<div class="pf-gol">${al('en', 'En (cm)')}${al('boy', 'Boy (cm)')}${al('yukseklik', 'Yükseklik (cm)')}${al('agirlik', 'Ağırlık (kg)')}<button type="button" class="pf-btn" data-gelfiyat="${i.id}" ${g.bekle ? 'disabled' : ''}>${g.bekle ? 'Fiyatlar Geliyor…' : 'Kargo Fiyatlarını Getir'}</button></div>
         ${g.teklifler ? (g.teklifler.length ? `<div class="pf-gtk">${g.teklifler.map((t) => `<div><span><b>${esc(t.firma)}</b>${t.sure ? `<small>${esc(sureYaz(t.sure))}</small>` : ''}</span><b class="sy">${tlYaz(t.tutar)}</b><button type="button" class="pf-btn" data-gelsec="${esc(t.id)}" data-gis="${i.id}" ${g.bekle ? 'disabled' : ''}>Bu Kargoyu Seç</button></div>`).join('')}</div>` : '<p class="pf-tkn">Bu adres ve kutu için teklif gelmedi. Ölçüleri ve adresi kontrol edin.</p>') : ''}`}
@@ -2435,15 +2437,16 @@ const Isler = (() => {
     if (S.kk?.gel !== g) return;   // another card was opened meanwhile
     g.bekle = false; if (r.code) g.hata = gelHata(r); else { g.deneme = !!r.deneme; sonra(g, r); } ciz();
   }
-  function gelFiyat(isId) { const i = S.is.find((x) => x.id === isId), kutu = {}; document.querySelectorAll('[data-gk]').forEach((e) => { kutu[e.dataset.gk] = e.value.trim().replace(',', '.'); });
+  function gelFiyat(isId) { const i = S.is.find((x) => x.id === isId), kutu = {}; if (i.kargo_gonderi && !confirm('Bu iş için daha önce kargo etiketi alındı. Yeni bir gönderi açılsın mı?')) return;   // one box, one label
+    document.querySelectorAll('[data-gk]').forEach((e) => { kutu[e.dataset.gk] = e.value.trim().replace(',', '.'); });
     if (S.kk.gel?.is !== isId) S.kk.gel = { is: isId }; S.kk.gel.kutu = kutu; try { localStorage.setItem('ds-kutu', JSON.stringify(kutu)); } catch { /* private mode */ }
     return gelCagir(isId, { islem: 'teklif', alici: gelAlici(i), kutu: { ...kutu, adet: Math.max(1, firmaCihaz(i.musteri_id).length) } }, (g, r) => { g.gonderi = r.gonderi; g.teklifler = r.teklifler || []; }); }
   // a real number goes to the tracking field above and the owner still presses Kaydet; a test number never does
-  const gelSonuc = (g, r) => { g.sonuc = r; g.teklifler = null; if (!r.deneme && r.takip_no) S.kk.takip = { f: r.firma, t: r.takip_no, not: "Takip numarası Geliver'den geldi. Kaydet'e basın." }; };
+  const gelSonuc = (g, r) => { g.sonuc = { ...r, kayit: r.kayit ?? g.sonuc?.kayit }; g.teklifler = null; g.gonderi = r.gonderi || g.gonderi; const i = S.is.find((x) => x.id === g.is); if (i && !r.deneme && r.gonderi && r.kayit !== false) i.kargo_gonderi = r.gonderi; if (!r.deneme && r.takip_no) S.kk.takip = { f: r.firma, t: r.takip_no, not: "Takip numarası Geliver'den geldi. Kaydet'e basın." }; };
   function gelSec(isId, teklifId) { const g = S.kk.gel, t = g?.is === isId && g.teklifler?.find((x) => x.id === teklifId); if (!t) return;
     if (!confirm(`${t.firma} ile ${tlYaz(t.tutar)} karşılığında kargo etiketi alınsın mı?\n\n${g.deneme ? 'Deneme modu: ücret kesilmez.' : 'Tutar Geliver bakiyenizden düşer.'}`)) return;
     return gelCagir(isId, { islem: 'kabul', gonderi: g.gonderi, teklif: t.id, tutar: t.tutar }, gelSonuc); }
-  const gelDurum = (isId) => S.kk.gel?.is === isId && gelCagir(isId, { islem: 'durum', gonderi: S.kk.gel.gonderi }, gelSonuc);
+  const gelDurum = (isId) => S.kk.gel?.is === isId && gelCagir(isId, { islem: 'durum', gonderi: S.kk.gel.gonderi || S.is.find((x) => x.id === isId)?.kargo_gonderi }, gelSonuc);
   // ---- tracking number from a photo of the courier's receipt (decision 495). Bars first, printed text only when no bar is read.
   // The number is put in the field for the owner to compare; it is never saved by itself, because it goes to the customer.
   const takipTemiz = (x) => String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), takipMi = (x) => /^(?:[A-Z]{0,4}\d{8,24}[A-Z]{0,2})$/.test(x) && !/^0?5\d{9}$|^905\d{9}$|^0?850\d{7}$/.test(x) && !/^86[89]\d{10}$/.test(x);   // not a mobile number, not a product barcode
