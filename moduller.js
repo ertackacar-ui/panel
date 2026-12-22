@@ -117,7 +117,11 @@
       don(KT) + KT + '{border-top-color:var(--tkr)!important;border-top-width:3px}' + KT + '>:is(span,small):first-child{color:var(--tkr);font-weight:600}' +
       don(BL) + BL + '{border-left:4px solid var(--tkr)!important}' +
       '.wrap :is(details.kart,details.ist-bol):not(#vGid *)[open]>summary{background:color-mix(in srgb,var(--tkr) 6%,var(--surface))}' +
-      '.wrap .pf-kart>h3 .bi i{background:var(--tkr)}';
+      '.wrap .pf-kart>h3 .bi i{background:var(--tkr)}' +
+      // Omnichannel (decision 662): the four counters are tiles, the selected talk and the channel cards carry an accent edge
+      (sayfa === 'omni' ? don('.o-seg button') + '.o-seg button{border-top:3px solid var(--tkr)}.o-seg button[aria-pressed=true]{background:color-mix(in srgb,var(--tkr) 12%,var(--surface));color:var(--tkr)}.o-seg button[aria-pressed=true] em{color:var(--tkr)}' +
+        '.o-kar{border-left:4px solid var(--line)}.o-kar.sel{border-left-color:var(--tk2)}' +
+        '.o-il{--tkr:var(--tk1);border-left:4px solid var(--tkr)!important}.o-il.ep{--tkr:var(--tk2)}.o-il.tl{--tkr:var(--tk3)}' : '');
     document.head.appendChild(st2);
     const st = document.createElement('style');
     st.textContent = '@media (prefers-color-scheme: light){:root:root:not([data-theme="dark"]){' + GUN + '}}:root:root[data-theme="light"]{' + GUN + '}' +
