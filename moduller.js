@@ -109,11 +109,12 @@
     // Section look shared by every module (decision 660; Tahsilat → Giderler → Borcum is the measure). A summary tile has a coloured top
     // edge and a faint tint; a section card has a 4px accent edge. Where a screen gives no meaning to a colour the accents simply rotate:
     // teal, purple, amber, navy. Giderler (#vGid) sets its own meaning-carrying colours and only borrows the shapes. Amounts stay plain.
-    const TK = '.wrap :is(:is(.kpi,.gd-ozet3,.ot-kpi)>.k,button.kutu:is(.stat,.opbtn))', BL = '.wrap :is(.kart,.pf-kart,details.ist-bol):not(#vGid *):not(.kart .kart):not(.pf-kart .pf-kart)';
+    const TK = '.wrap :is(.kpi,.gd-ozet3,.ot-kpi)>.k', KT = '.wrap button.kutu:is(.stat,.opbtn)', BL = '.wrap :is(.kart,.pf-kart,details.ist-bol):not(#vGid *):not(.kart .kart):not(.pf-kart .pf-kart)';
     const don = (s) => s + '{--tkr:var(--tk1)}' + s + ':nth-child(4n+2){--tkr:var(--tk2)}' + s + ':nth-child(4n+3){--tkr:var(--tk3)}' + s + ':nth-child(4n+4){--tkr:var(--fg)}';
     const st2 = document.createElement('style'); st2.id = 'ds-bolum';
     st2.textContent = don(TK) + TK + '{border-top:3px solid var(--tkr)!important;background:color-mix(in srgb,var(--tkr) 6%,var(--surface))!important}' +
       TK + '>span:first-child{color:var(--tkr);font-weight:600}' +
+      don(KT) + KT + '{border-top-color:var(--tkr)!important;border-top-width:3px}' + KT + '>:is(span,small):first-child{color:var(--tkr);font-weight:600}' +
       don(BL) + BL + '{border-left:4px solid var(--tkr)!important}' +
       '.wrap :is(details.kart,details.ist-bol):not(#vGid *)[open]>summary{background:color-mix(in srgb,var(--tkr) 6%,var(--surface))}' +
       '.wrap .pf-kart>h3 .bi i{background:var(--tkr)}';

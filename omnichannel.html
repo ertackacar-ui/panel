@@ -559,25 +559,16 @@ button,.btn,select,.bar input[type=search],label input,label textarea,label sele
 details.sk>summary{min-height:68px}
 details.sk>.hk-ic{display:flex;flex-direction:column;padding:4px 16px 14px;gap:6px}
 .sk .hk-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#vOzet .k,#vOzet .kutu,#vOzet .sk>summary{position:relative;isolation:isolate;transition:box-shadow .18s ease}
+/* Hovering never fills a box with the gradient (owner, 23 Dec 2026, decision 661): only the thin light edge of the shared look. */
 #vOzet .sk{overflow:hidden}
-#vOzet .k::before,#vOzet .kutu::before,#vOzet .sk>summary::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--gecis);opacity:0;transition:opacity .18s ease;pointer-events:none}
-#vOzet :is(.k,.kutu,.sk>summary):is(:hover,:focus-visible)::before{opacity:1}
-#vOzet .kpi .k.k.k:is(:hover,:focus-visible,:first-child){background:var(--surface)}
 #vOzet .kpi .k.k.k:first-child{border-color:var(--line);color:inherit}
 #vOzet .kpi .k.k.k:first-child :is(span,em){color:var(--muted)}
-#vOzet :is(.k,.kutu):is(:hover,:focus-visible){border-color:transparent!important;box-shadow:0 6px 18px rgba(137,110,239,.28)!important}
-#vOzet .k:is(:hover,:focus-visible) :is(span,b,em),#vOzet .kutu:is(:hover,:focus-visible) :is(strong,b,em),#vOzet .sk>summary:is(:hover,:focus-visible) .hk-t :is(b,small){color:var(--gecis-fg)!important}
-#vOzet .sk>summary:is(:hover,:focus-visible) .ok{border-color:var(--gecis-fg)}
-#vOzet .sk>summary:is(:hover,:focus-visible) .hk-n{background:#fff;color:var(--gecis-fg)}
-#vOzet .sk>summary:hover{background:none}
 #vOzet .kutu[aria-pressed=true]{border-color:var(--send);background:var(--send-soft)}
 #vOzet .gl .r{padding:9px 12px;margin:0 -12px;border-radius:8px}
 #vOzet .gl .r[hidden]{display:none}
-#vOzet .gl .r:is(:hover,:focus-visible){background:var(--gecis);border-bottom-color:transparent;outline:none}
-#vOzet .gl .r:is(:hover,:focus-visible) :is(span,small){color:var(--gecis-fg)!important}
+#vOzet .gl .r:is(:hover,:focus-visible){background:var(--idle-soft);outline:none}
 #nacUyari,#nacUyari:hover{background:var(--gecis)!important;color:var(--gecis-fg)!important}
-details.hk>summary:hover{background:var(--gecis)} details.hk>summary:hover .hk-t :is(b,small){color:var(--gecis-fg)} details.hk>summary:hover .ok{border-color:var(--gecis-fg)} details.hk>summary:hover .hk-n{background:#fff;color:var(--gecis-fg)}
+details.hk>summary:hover{background:var(--idle-soft)}
 .dbas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
 #vOzet .dbas h3{flex:1 1 200px;padding:0;border:0;background:none;font-size:16px} .dbas h3 small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
 .dbas input{flex:0 1 240px;min-width:0;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
@@ -965,7 +956,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 @media (max-width:760px){.o-alt{flex-wrap:wrap}.o-sec2{flex:1 1 100%}#hazirSec{flex:1 1 100%}.o-alt>.o-btn.main{flex:1}#fmAlan{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=124" defer></script>
+<script src="moduller.js?v=125" defer></script>
 </head>
 <body>
 <div class="app" id="app">
