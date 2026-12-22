@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=117"></script>
+<script src="moduller.js?v=118"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -896,6 +896,22 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 .gd-tkl span{font-weight:600;min-width:0;overflow-wrap:anywhere} .gd-tkl small{display:block;font-weight:400;color:var(--muted);font-size:12px} .gd-tkl em{font-style:normal;color:var(--muted);font-size:12px;white-space:nowrap} .gd-tkl b{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:899px){ .gd-tkl>div{grid-template-columns:minmax(0,1fr) auto} .gd-tkl em{grid-column:1;grid-row:2} .gd-tkl b{grid-row:1;grid-column:2} .gd-tka{min-height:40px} }
 @media (prefers-reduced-motion:reduce){ .gd-tka i{transition:none} }
+/* Taksitlerim: closed blocks and colour (decision 650). Teal = Garanti, purple = Akbank, amber = tax and loans; no green (money going out). */
+.gd-tko>div{border-top:3px solid var(--tkr,var(--line))} .gd-tko>div>span{color:var(--tkr,var(--muted));font-weight:600}
+.gd-tko .o-mor{--tkr:var(--bar);background:color-mix(in srgb,var(--bar) 7%,var(--surface))} .gd-tko .o-cam{--tkr:var(--send);background:color-mix(in srgb,var(--send) 7%,var(--surface))} .gd-tko .o-sari{--tkr:var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--surface))}
+.gd-tkg{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.gd-tks{--tkr:var(--muted);border:1px solid var(--line);border-left:4px solid var(--tkr);border-radius:10px;background:var(--surface);overflow:hidden}
+.gd-tks.t-garanti{--tkr:var(--send)} .gd-tks.t-akbank{--tkr:var(--bar)} .gd-tks.t-diger{--tkr:var(--warn)} .gd-tks.t-takvim{--tkr:var(--fg)}
+.gd-tks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px 14px;padding:14px 16px;min-height:44px} .gd-tks>summary::-webkit-details-marker{display:none}
+.gd-tks>summary:focus-visible{outline:2px solid var(--send);outline-offset:-2px} .gd-tks[open]>summary{background:color-mix(in srgb,var(--tkr) 7%,var(--surface));border-bottom:1px solid var(--line)}
+.gd-tkn{width:10px;height:10px;border-radius:3px;background:var(--tkr);flex:none} .gd-tks .ad{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .gd-tks .ad b{font-size:14px} .gd-tks .ad small{font-size:12px;color:var(--muted)}
+.gd-tks .v{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px} .gd-tks .ok{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);flex:none;transition:transform .15s ease} .gd-tks[open]>summary .ok{transform:rotate(225deg)}
+.hap{font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--tkr,var(--bar));background:color-mix(in srgb,var(--tkr,var(--bar)) 13%,var(--surface))} .hap.sari{--tkr:var(--warn);background:var(--warn-soft)}
+.gd-tki{padding:12px 14px 14px} .gd-tki .gd-tkw{border-radius:8px} .gd-tks .gd-tk thead th{background:color-mix(in srgb,var(--tkr) 8%,var(--surface));color:var(--fg)}
+.gd-tkp{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:6px;max-width:220px;overflow:hidden} .gd-tkp i{display:block;height:100%;border-radius:2px;background:var(--tkr)}
+.gd-tkl em.bit{color:var(--warn);font-weight:600}
+@media (max-width:899px){ .gd-tks>summary{flex-wrap:wrap;padding:12px 14px} .gd-tks .ad{flex-basis:calc(100% - 60px)} .gd-tks .hap{margin-left:20px} .gd-tks .v{margin-left:auto} .gd-tki{padding:10px} }
+@media (prefers-reduced-motion:reduce){ .gd-tks .ok{transition:none} }
 /* Üst çubuk: kurlar + tutarları gizle + gece/gündüz + ayarlar (tüm ekranlarda sağ üstte) */
 .mhead{display:flex;align-items:center;gap:8px}
 .mhead #gizle2,.mhead #tema2,.mhead #ayar2{display:flex;margin-left:0}

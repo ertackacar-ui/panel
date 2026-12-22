@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=117"></script>
+<script src="moduller.js?v=118"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -905,6 +905,22 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 .gd-tkl span{font-weight:600;min-width:0;overflow-wrap:anywhere} .gd-tkl small{display:block;font-weight:400;color:var(--muted);font-size:12px} .gd-tkl em{font-style:normal;color:var(--muted);font-size:12px;white-space:nowrap} .gd-tkl b{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:899px){ .gd-tkl>div{grid-template-columns:minmax(0,1fr) auto} .gd-tkl em{grid-column:1;grid-row:2} .gd-tkl b{grid-row:1;grid-column:2} .gd-tka{min-height:40px} }
 @media (prefers-reduced-motion:reduce){ .gd-tka i{transition:none} }
+/* Taksitlerim: closed blocks and colour (decision 650). Teal = Garanti, purple = Akbank, amber = tax and loans; no green (money going out). */
+.gd-tko>div{border-top:3px solid var(--tkr,var(--line))} .gd-tko>div>span{color:var(--tkr,var(--muted));font-weight:600}
+.gd-tko .o-mor{--tkr:var(--bar);background:color-mix(in srgb,var(--bar) 7%,var(--surface))} .gd-tko .o-cam{--tkr:var(--send);background:color-mix(in srgb,var(--send) 7%,var(--surface))} .gd-tko .o-sari{--tkr:var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--surface))}
+.gd-tkg{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.gd-tks{--tkr:var(--muted);border:1px solid var(--line);border-left:4px solid var(--tkr);border-radius:10px;background:var(--surface);overflow:hidden}
+.gd-tks.t-garanti{--tkr:var(--send)} .gd-tks.t-akbank{--tkr:var(--bar)} .gd-tks.t-diger{--tkr:var(--warn)} .gd-tks.t-takvim{--tkr:var(--fg)}
+.gd-tks>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px 14px;padding:14px 16px;min-height:44px} .gd-tks>summary::-webkit-details-marker{display:none}
+.gd-tks>summary:focus-visible{outline:2px solid var(--send);outline-offset:-2px} .gd-tks[open]>summary{background:color-mix(in srgb,var(--tkr) 7%,var(--surface));border-bottom:1px solid var(--line)}
+.gd-tkn{width:10px;height:10px;border-radius:3px;background:var(--tkr);flex:none} .gd-tks .ad{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .gd-tks .ad b{font-size:14px} .gd-tks .ad small{font-size:12px;color:var(--muted)}
+.gd-tks .v{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px} .gd-tks .ok{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);flex:none;transition:transform .15s ease} .gd-tks[open]>summary .ok{transform:rotate(225deg)}
+.hap{font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;padding:3px 9px;border-radius:999px;color:var(--tkr,var(--bar));background:color-mix(in srgb,var(--tkr,var(--bar)) 13%,var(--surface))} .hap.sari{--tkr:var(--warn);background:var(--warn-soft)}
+.gd-tki{padding:12px 14px 14px} .gd-tki .gd-tkw{border-radius:8px} .gd-tks .gd-tk thead th{background:color-mix(in srgb,var(--tkr) 8%,var(--surface));color:var(--fg)}
+.gd-tkp{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:6px;max-width:220px;overflow:hidden} .gd-tkp i{display:block;height:100%;border-radius:2px;background:var(--tkr)}
+.gd-tkl em.bit{color:var(--warn);font-weight:600}
+@media (max-width:899px){ .gd-tks>summary{flex-wrap:wrap;padding:12px 14px} .gd-tks .ad{flex-basis:calc(100% - 60px)} .gd-tks .hap{margin-left:20px} .gd-tks .v{margin-left:auto} .gd-tki{padding:10px} }
+@media (prefers-reduced-motion:reduce){ .gd-tks .ok{transition:none} }
 /* Üst çubuk: kurlar + tutarları gizle + gece/gündüz + ayarlar (tüm ekranlarda sağ üstte) */
 .mhead{display:flex;align-items:center;gap:8px}
 .mhead #gizle2,.mhead #tema2,.mhead #ayar2{display:flex;margin-left:0}
@@ -3345,25 +3361,28 @@ function gdTkKaynaklar(ym){ const K=[];
   GDA.planlar.filter(p=>p.tur==='taksit'&&!gdKartmi(p)).forEach(p=>{ const son=gdPlanSon(p), n=gdPlanKalanAdet(p,ym); if(!n) return;
     K.push({k:p.id,ad:p.ad,kart:false,p,v:m=>gdPlanTutar(p,m),son,kalan:gdPlanKalan(p,ym),adet:n,bas:ym}); });
   return K; }
+// one closed-by-default block inside Taksitlerim: the owner opens only the one they want to read (decision 650)
+const gdTkBlok=(renk,ad,alt,hap,tutar,ic)=>'<details class="gd-tks t-'+renk+'"><summary><i class="gd-tkn"></i><span class="ad"><b>'+esc(ad)+'</b><small>'+esc(alt)+'</small></span>'+(hap?'<em class="hap">'+esc(hap)+'</em>':'')+(tutar?'<b class="v">'+tutar+'</b>':'')+'<span class="ok" aria-hidden="true"></span></summary><div class="gd-tki">'+ic+'</div></details>';
 function gdTaksit(ym){ const K=gdTkKaynaklar(ym); if(!K.length) return '';
   const top=K.reduce((s,x)=>s+x.kalan,0), bu=K.reduce((s,x)=>s+x.v(ym),0), son=K.reduce((s,x)=>x.son>s?x.son:s,''), ay=m=>GD_AYAD[+m.slice(5)-1].slice(0,3)+' '+m.slice(0,4);
-  let h='<div class="gd-tko"><div><span>Kalan Taksit Borcu</span><b>'+tl(top)+' TL</b></div><div><span>'+gdAyAd(ym)+' Taksitleri</span><b>'+tl(bu)+' TL</b></div><div><span>Son Taksit</span><b>'+(son?gdAyAd(son):'—')+'</b></div></div>';
-  K.filter(x=>x.kart).forEach(x=>{ const T=x.T;
-    h+='<div class="gd-tkb"><h4><i class="gd-dot b-banka"></i>'+esc(x.ad)+'<small>'+(T.ym?'Son ekstre: '+gdAyAd(T.ym):'Ekstre yüklenmedi')+(x.son?' · son taksit '+gdAyAd(x.son):'')+'</small></h4><b>'+tl(x.kalan)+' TL</b></div>';
-    if(T.bilgi&&T.L.length) h+='<div class="gd-tkw"><table class="gd-tk"><thead><tr><th>Alışveriş</th><th>Aylık Taksit</th><th>Kalan Taksit</th><th>Bitiş</th><th>Kalan Borç</th></tr></thead><tbody>'+
-      T.L.map(r=>'<tr><td><span>'+esc(r.ad)+'</span>'+(gdKl(r.kl)?'<small>'+esc(gdKl(r.kl).ad)+'</small>':'')+'</td><td>'+tl(r.aylik)+' TL</td><td>'+r.kalan+(r.top?' / '+r.top:'')+'</td><td>'+ay(r.son)+'</td><td>'+tl(r.borc)+' TL</td></tr>').join('')+'</tbody></table></div>';
-    else if(T.bilgi) h+='<p class="gd-not">Bu kartta devam eden taksit yok.</p>';
-    else h+='<p class="gd-not"><b>Alışveriş dökümü henüz yok.</b> Toplam, Borcum planından geliyor. Dökümü görmek için '+esc(x.ad.replace(/ Kart$/,''))+' kartının son ekstre PDF\'ini (son ödeme ayı '+(T.ym?gdAyAd(T.ym):'bu ay')+') bir kez yeniden yükleyin; hareketler ikinci kez eklenmez.</p>'; });
+  const bas='<thead><tr><th>#</th><th>Aylık Taksit</th><th>Kalan Taksit</th><th>Bitiş</th><th>Kalan Borç</th></tr></thead>';
+  let h='<div class="gd-tko"><div class="o-mor"><span>Kalan Taksit Borcu</span><b>'+tl(top)+' TL</b></div><div class="o-cam"><span>'+gdAyAd(ym)+' Taksitleri</span><b>'+tl(bu)+' TL</b></div><div class="o-sari"><span>Son Taksit</span><b>'+(son?gdAyAd(son):'—')+'</b></div></div><div class="gd-tkg">';
+  K.filter(x=>x.kart).forEach(x=>{ const T=x.T; let ic;
+    if(T.bilgi&&T.L.length) ic='<div class="gd-tkw"><table class="gd-tk">'+bas.replace('#','Alışveriş')+'<tbody>'+
+      T.L.map(r=>'<tr><td><span>'+esc(r.ad)+'</span>'+(gdKl(r.kl)?'<small>'+esc(gdKl(r.kl).ad)+'</small>':'')+(r.top?'<i class="gd-tkp" title="'+(r.top-r.kalan)+' / '+r.top+' ödendi"><i style="width:'+Math.round((r.top-r.kalan)*100/r.top)+'%"></i></i>':'')+'</td><td>'+tl(r.aylik)+' TL</td><td>'+r.kalan+(r.top?' / '+r.top:'')+'</td><td>'+ay(r.son)+'</td><td>'+tl(r.borc)+' TL</td></tr>').join('')+'</tbody></table></div>';
+    else if(T.bilgi) ic='<p class="gd-not">Bu kartta devam eden taksit yok.</p>';
+    else ic='<p class="gd-not"><b>Alışveriş dökümü henüz yok.</b> Toplam, Borcum planından geliyor. Dökümü görmek için '+esc(x.ad.replace(/ Kart$/,''))+' kartının son ekstre PDF\'ini (son ödeme ayı '+(T.ym?gdAyAd(T.ym):'bu ay')+') bir kez yeniden yükleyin; hareketler ikinci kez eklenmez.</p>';
+    h+=gdTkBlok(x.k,x.ad,(T.ym?'Son ekstre '+gdAyAd(T.ym):'Ekstre yüklenmedi')+(x.son?' · son taksit '+gdAyAd(x.son):''),T.bilgi?T.L.length+' Taksit':'',tl(x.kalan)+' TL',ic); });
   const D=K.filter(x=>!x.kart);
-  if(D.length) h+='<div class="gd-tkb"><h4><i class="gd-dot b-banka"></i>Vergi ve Kredi Taksitleri<small>Kart dışında, bankadan ödenenler</small></h4><b>'+tl(D.reduce((s,x)=>s+x.kalan,0))+' TL</b></div><div class="gd-tkw"><table class="gd-tk"><thead><tr><th>Borç</th><th>Aylık Taksit</th><th>Kalan Taksit</th><th>Bitiş</th><th>Kalan Borç</th></tr></thead><tbody>'+
-    D.map(x=>{ let m=ym; while(x.son&&m<x.son&&!x.v(m)) m=gdAyEkle(m,1); return '<tr><td><span>'+esc(x.ad)+'</span></td><td>'+tl(x.v(m))+' TL</td><td>'+x.adet+'</td><td>'+(x.son?ay(x.son):'—')+'</td><td>'+tl(x.kalan)+' TL</td></tr>'; }).join('')+'</tbody></table></div>';
+  if(D.length) h+=gdTkBlok('diger','Vergi ve Kredi Taksitleri','Kart dışında, bankadan ödenenler',D.length+' Borç',tl(D.reduce((s,x)=>s+x.kalan,0))+' TL','<div class="gd-tkw"><table class="gd-tk">'+bas.replace('#','Borç')+'<tbody>'+
+    D.map(x=>{ let m=ym; while(x.son&&m<x.son&&!x.v(m)) m=gdAyEkle(m,1); return '<tr><td><span>'+esc(x.ad)+'</span></td><td>'+tl(x.v(m))+' TL</td><td>'+x.adet+'</td><td>'+(x.son?ay(x.son):'—')+'</td><td>'+tl(x.kalan)+' TL</td></tr>'; }).join('')+'</tbody></table></div>');
   if(son&&son>=ym){ const A=[]; for(let m=ym;m<=son&&A.length<36;m=gdAyEkle(m,1)) A.push(m);
-    h+='<div class="gd-tkb"><h4>Ay Ay Taksit Takvimi<small>Hangi ay ne ödenecek, hangi ay ne bitiyor</small></h4></div><div class="gd-tkw"><table class="gd-tk gd-tkt"><thead><tr><th>Ay</th>'+K.map(x=>'<th>'+esc(x.ad)+'</th>').join('')+'<th>Toplam</th><th>Biten</th></tr></thead><tbody>'+
+    h+=gdTkBlok('takvim','Ay Ay Taksit Takvimi','Hangi ay ne ödenecek, hangi ay ne bitiyor',A.length+' Ay','','<div class="gd-tkw"><table class="gd-tk gd-tkt"><thead><tr><th>Ay</th>'+K.map(x=>'<th>'+esc(x.ad)+'</th>').join('')+'<th>Toplam</th><th>Biten</th></tr></thead><tbody>'+
       A.map(m=>{ const vs=K.map(x=>x.v(m)), bit=K.reduce((s,x)=>s+(x.kart&&x.T.bilgi?x.T.L.filter(r=>r.son===m).length:x.son===m?1:0),0);
-        const D=gdTkAyKalem(K,m), det=D.map(d=>'<div><span>'+esc(d.ad)+'<small>'+esc(d.alt)+'</small></span><em>'+(d.son?(d.son===m?'Bu Ay Bitiyor':ay(d.son)+'\'de Bitiyor'):'')+'</em><b>'+tl(d.v)+' TL</b></div>').join('');
-        return '<tr><td>'+(D.length?'<button type="button" class="gd-tka" data-ga="tk-ay" aria-expanded="false">'+ay(m)+'<i aria-hidden="true"></i></button>':ay(m))+'</td>'+vs.map(v=>'<td>'+(v?tl(v):'—')+'</td>').join('')+'<td><b>'+tl(vs.reduce((a,b)=>a+b,0))+' TL</b></td><td>'+(bit?bit+' taksit bitiyor':'')+'</td></tr>'+
-          (D.length?'<tr class="gd-tkd" hidden><td colspan="'+(K.length+3)+'"><div class="gd-tkl"><p>'+ay(m)+' · '+D.length+' taksit</p>'+det+'</div></td></tr>':''); }).join('')+'</tbody></table></div><p class="gd-not">Bir aya basınca o ay ödenecek taksitler tek tek açılır.</p>'; }
-  return gdAc('yol:taksit','kart','Taksitlerim','Kartlar, vergi ve kredi: ne kaldı, ne zaman bitiyor',h,tl(top)+' TL'); }
+        const D=gdTkAyKalem(K,m), det=D.map(d=>'<div><span>'+esc(d.ad)+'<small>'+esc(d.alt)+'</small></span><em'+(d.son===m?' class="bit"':'')+'>'+(d.son?(d.son===m?'Bu Ay Bitiyor':ay(d.son)+'\'de Bitiyor'):'')+'</em><b>'+tl(d.v)+' TL</b></div>').join('');
+        return '<tr><td>'+(D.length?'<button type="button" class="gd-tka" data-ga="tk-ay" aria-expanded="false">'+ay(m)+'<i aria-hidden="true"></i></button>':ay(m))+'</td>'+vs.map(v=>'<td>'+(v?tl(v):'—')+'</td>').join('')+'<td><b>'+tl(vs.reduce((a,b)=>a+b,0))+' TL</b></td><td>'+(bit?'<em class="hap sari">'+bit+' Taksit Bitiyor</em>':'')+'</td></tr>'+
+          (D.length?'<tr class="gd-tkd" hidden><td colspan="'+(K.length+3)+'"><div class="gd-tkl"><p>'+ay(m)+' · '+D.length+' taksit</p>'+det+'</div></td></tr>':''); }).join('')+'</tbody></table></div><p class="gd-not">Bir aya basınca o ay ödenecek taksitler tek tek açılır.</p>'); }
+  return gdAc('yol:taksit','kart','Taksitlerim','Kartlar, vergi ve kredi: ne kaldı, ne zaman bitiyor',h+'</div>',tl(top)+' TL'); }
 // ----- Üst çubuk: Ayarlar kısayolu + dolar / euro kuru -----
 { const a=$('ayar2'), s=$('btnSablon'); if(a&&s) a.onclick=()=>s.click(); }
 // Kur: piyasa kuru (TCMB değil), saatte bir yenilenir; alınamazsa çubuk gizli kalır. Bilgi amaçlı.
