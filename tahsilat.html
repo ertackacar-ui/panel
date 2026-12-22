@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=116"></script>
+<script src="moduller.js?v=117"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2995,7 +2995,7 @@ function gdAkbankCoz(L){ const S={k:'akbank',banka:'Akbank',rows:[],odeme:0,odem
     if(!am) continue; const tutar=num(am[1]), eksi=!!am[2]; let kalan=am[4]?+am[4]:0; if(!kalan) for(let j=ai+1;j<seg.length;j++){ const q=seg[j].match(/^[\d,]+\.\d{2}x(\d+)/); if(q){ kalan=+q[1]; break; } }
     const a=gdEbcTr(d[4]+(ai>1?' '+seg.slice(1,ai).join(' '):'')).replace(/\s+/g,' ').trim(), it=d[3]+'-'+d[2]+'-'+d[1];
     if(eksi&&/demeniz/i.test(a)){ S.odeme+=tutar; S.odemeN++; continue; }
-    S.rows.push({it,a,tu:eksi?tutar:-tutar,kalan,tp:+((a.match(/(\d+)\/(\d+)\.taksit/i)||[])[2]||0)}); }
+    S.rows.push({it,a,tu:eksi?tutar:-tutar,kalan,tp:+((a.match(/(\d+)\/(\d+)\.taksit/i)||[])[1]||0)}); }
   return S; }
 function gdGarantiCoz(L){ const S={k:'garanti',banka:'Garanti',rows:[],odeme:0,odemeN:0,onceki:null,borc:null,sonOdeme:'',kesim:''}; const AY='(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)', trh=(g,a,y)=>y+'-'+String(Object.entries(GD_TRAY).find(([k])=>gdNz(k)===gdNz(a))[1]).padStart(2,'0')+'-'+String(g).padStart(2,'0');
   let bek='';
@@ -3314,16 +3314,20 @@ function istOzCiz(){ const v=$('vIst'); if(!v||v.hidden||!loaded) return; if(!gd
 // Labels are untouched; this is only another view of the card statements and the Borcum plans.
 const GD_TKART=['garanti','akbank'];
 // What a statement row says about its instalments: {kalan: payments left after this statement, top: total count}. Saved fields first
-// (kn / tp, written when a statement is saved); otherwise Garanti's own wording. Akbank's wording has no progress, so it needs kn.
+// (kn / tp, written when a statement is saved); otherwise the bank's own wording. Akbank writes "total/current.taksit" (3/1 = first of three),
+// Garanti "x6=... 2.Taksit" or "16/24 taksidi" (current/total).
 function gdTkBilgi(r){ if(r.kn!=null) return {kalan:+r.kn||0,top:+r.tp||0}; const a=r.a||''; let q;
+  if((q=a.match(/(\d+)\/(\d+)\.taksit/i))){ const top=Math.max(+q[1],+q[2]), sira=Math.min(+q[1],+q[2]); return {kalan:top-sira,top}; }
   if((q=a.match(/x(\d+)=[\d.,]+\s+(\d+)\.Taksit/))) return {kalan:Math.max(0,+q[1]-+q[2]),top:+q[1]};
   if((q=a.match(/(\d+)\/(\d+) taksidi/))) return {kalan:Math.max(0,+q[2]-+q[1]),top:+q[2]}; return null; }
-const gdTkAd=a=>String(a||'').replace(/\s*\(?[\d.,]+\s*TL[^)]*\)?\s*\d+\/\d+\.taksit.*$/i,'').replace(/\s+[\d.,]+x\d+=[\d.,]+\s+\d+\.Taksit.*$/,'').replace(/\s*\d+\s+\S+:[\d.,]+\s*TL\s+\d+\/\d+\s+taksidi.*$/i,'').trim()||String(a||'');
+const gdTkAd=a=>String(a||'').replace(/-iade$/i,'').replace(/\s*\(?[\d.,]+\s*TL[^)]*\)?\s*\d+\/\d+\.taksit.*$/i,'').replace(/\s+[\d.,]+x\d+=[\d.,]+\s+\d+\.Taksit.*$/,'').replace(/\s*\d+\s+\S+:[\d.,]+\s*TL\s+\d+\/\d+\s+taksidi.*$/i,'').trim()||String(a||'');
 // the newest statement of a card that is in the books
 function gdTkEkstre(k){ for(const ym of Object.keys(GDH).sort().reverse()){ const R=gdSatirlar(ym).filter(r=>r.k===k&&/^Ekstre/.test(r.i||'')); if(R.length) return {ym,R}; } return null; }
 // purchases of a card that still have payments from month `bu` on
 function gdTkListe(k,bu){ const e=gdTkEkstre(k); if(!e) return {ym:'',L:[],E:[],bilgi:false,buAy:0}; let bilgi=false, buAy=0; const E=[], L=[], ilk=gdAyEkle(e.ym,1), bas=bu>ilk?bu:ilk;
-  e.R.forEach(r=>{ const b=gdTkBilgi(r); if(!b||!(r.tu<0)) return; bilgi=true; if(b.top>1||b.kalan>0){ buAy+=-r.tu; E.push({ad:gdTkAd(r.a),aylik:-r.tu,son:gdAyEkle(e.ym,b.kalan),kl:r.kl}); } if(!(b.kalan>0)) return; const son=gdAyEkle(e.ym,b.kalan); if(son<bas) return; const n=gdAyFark(bas,son)+1;
+  // a purchase that was refunded ("...taksit-iade", same name and amount) has nothing left to pay
+  const iade={}; e.R.forEach(r=>{ if(r.tu>0&&/iade/i.test(r.a||'')){ const k=gdTkAd(r.a)+'|'+r.tu.toFixed(2); iade[k]=(iade[k]||0)+1; } });
+  e.R.forEach(r=>{ const b=gdTkBilgi(r); if(!b||!(r.tu<0)) return; bilgi=true; const ik=gdTkAd(r.a)+'|'+(-r.tu).toFixed(2); if(iade[ik]){ iade[ik]--; return; } if(b.top>1||b.kalan>0){ buAy+=-r.tu; E.push({ad:gdTkAd(r.a),aylik:-r.tu,son:gdAyEkle(e.ym,b.kalan),kl:r.kl}); } if(!(b.kalan>0)) return; const son=gdAyEkle(e.ym,b.kalan); if(son<bas) return; const n=gdAyFark(bas,son)+1;
     L.push({ad:gdTkAd(r.a),aylik:-r.tu,kalan:n,top:b.top,son,borc:-r.tu*n,kl:r.kl}); });
   return {ym:e.ym,L:L.sort((x,y)=>x.son.localeCompare(y.son)||y.aylik-x.aylik),E,bilgi,buAy}; }
 // what exactly is paid in month m: one line per purchase or plan, biggest first
