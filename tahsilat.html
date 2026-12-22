@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=118"></script>
+<script src="moduller.js?v=119"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -921,6 +921,9 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 .gd-tkl em.bit{color:var(--warn);font-weight:600}
 @media (max-width:899px){ .gd-tks>summary{flex-wrap:wrap;padding:12px 14px} .gd-tks .ad{flex-basis:calc(100% - 60px)} .gd-tks .hap{margin-left:20px} .gd-tks .v{margin-left:auto} .gd-tki{padding:10px} }
 @media (prefers-reduced-motion:reduce){ .gd-tks .ok{transition:none} }
+.gd-tk td:first-child small{white-space:normal;max-width:520px}
+.gd-tk tr.gd-tkgr td{background:color-mix(in srgb,var(--tkr,var(--muted)) 10%,var(--surface));font-weight:700;border-top:1px solid var(--line)} .gd-tk tr.gd-tkgr td span{display:inline;margin-right:8px} .gd-tk tr.gd-tkgr td small{display:inline;font-weight:600;color:var(--tkr,var(--muted))}
+.gd-tk tr.gd-tkgr+tr td{border-top:0} .gd-tk:not(.gd-tkt) tr:not(.gd-tkgr) td:first-child{padding-left:22px}
 /* Üst çubuk: kurlar + tutarları gizle + gece/gündüz + ayarlar (tüm ekranlarda sağ üstte) */
 .mhead{display:flex;align-items:center;gap:8px}
 .mhead #gizle2,.mhead #tema2,.mhead #ayar2{display:flex;margin-left:0}
@@ -3369,13 +3372,16 @@ function gdTaksit(ym){ const K=gdTkKaynaklar(ym); if(!K.length) return '';
   let h='<div class="gd-tko"><div class="o-mor"><span>Kalan Taksit Borcu</span><b>'+tl(top)+' TL</b></div><div class="o-cam"><span>'+gdAyAd(ym)+' Taksitleri</span><b>'+tl(bu)+' TL</b></div><div class="o-sari"><span>Son Taksit</span><b>'+(son?gdAyAd(son):'—')+'</b></div></div><div class="gd-tkg">';
   K.filter(x=>x.kart).forEach(x=>{ const T=x.T; let ic;
     if(T.bilgi&&T.L.length) ic='<div class="gd-tkw"><table class="gd-tk">'+bas.replace('#','Alışveriş')+'<tbody>'+
-      T.L.map(r=>'<tr><td><span>'+esc(r.ad)+'</span>'+(gdKl(r.kl)?'<small>'+esc(gdKl(r.kl).ad)+'</small>':'')+(r.top?'<i class="gd-tkp" title="'+(r.top-r.kalan)+' / '+r.top+' ödendi"><i style="width:'+Math.round((r.top-r.kalan)*100/r.top)+'%"></i></i>':'')+'</td><td>'+tl(r.aylik)+' TL</td><td>'+r.kalan+(r.top?' / '+r.top:'')+'</td><td>'+ay(r.son)+'</td><td>'+tl(r.borc)+' TL</td></tr>').join('')+'</tbody></table></div>';
+      (()=>{ const M={}; T.L.forEach(r=>{ const ad=(gdKl(r.kl)||{}).ad||'Etiketsiz'; (M[ad]=M[ad]||{ad,L:[],ay:0,borc:0,son:''}).L.push(r); M[ad].ay+=r.aylik; M[ad].borc+=r.borc; if(r.son>M[ad].son) M[ad].son=r.son; });   // by label, biggest debt first (decision 653)
+        return Object.values(M).sort((x,y)=>y.borc-x.borc).map(G=>'<tr class="gd-tkgr"><td><span>'+esc(G.ad)+'</span><small>'+G.L.length+' taksit</small></td><td>'+tl(G.ay)+' TL</td><td></td><td>'+ay(G.son)+'</td><td>'+tl(G.borc)+' TL</td></tr>'+
+          G.L.map(r=>'<tr><td><span>'+esc(r.ad)+'</span>'+(r.top?'<i class="gd-tkp" title="'+(r.top-r.kalan)+' / '+r.top+' ödendi"><i style="width:'+Math.round((r.top-r.kalan)*100/r.top)+'%"></i></i>':'')+'</td><td>'+tl(r.aylik)+' TL</td><td>'+r.kalan+(r.top?' / '+r.top:'')+'</td><td>'+ay(r.son)+'</td><td>'+tl(r.borc)+' TL</td></tr>').join('')).join(''); })()+'</tbody></table></div>';
     else if(T.bilgi) ic='<p class="gd-not">Bu kartta devam eden taksit yok.</p>';
     else ic='<p class="gd-not"><b>Alışveriş dökümü henüz yok.</b> Toplam, Borcum planından geliyor. Dökümü görmek için '+esc(x.ad.replace(/ Kart$/,''))+' kartının son ekstre PDF\'ini (son ödeme ayı '+(T.ym?gdAyAd(T.ym):'bu ay')+') bir kez yeniden yükleyin; hareketler ikinci kez eklenmez.</p>';
     h+=gdTkBlok(x.k,x.ad,(T.ym?'Son ekstre '+gdAyAd(T.ym):'Ekstre yüklenmedi')+(x.son?' · son taksit '+gdAyAd(x.son):''),T.bilgi?T.L.length+' Taksit':'',tl(x.kalan)+' TL',ic); });
   const D=K.filter(x=>!x.kart);
   if(D.length) h+=gdTkBlok('diger','Vergi ve Kredi Taksitleri','Kart dışında, bankadan ödenenler',D.length+' Borç',tl(D.reduce((s,x)=>s+x.kalan,0))+' TL','<div class="gd-tkw"><table class="gd-tk">'+bas.replace('#','Borç')+'<tbody>'+
-    D.map(x=>{ let m=ym; while(x.son&&m<x.son&&!x.v(m)) m=gdAyEkle(m,1); return '<tr><td><span>'+esc(x.ad)+'</span></td><td>'+tl(x.v(m))+' TL</td><td>'+x.adet+'</td><td>'+(x.son?ay(x.son):'—')+'</td><td>'+tl(x.kalan)+' TL</td></tr>'; }).join('')+'</tbody></table></div>');
+    D.map(x=>{ let m=ym; while(x.son&&m<x.son&&!x.v(m)) m=gdAyEkle(m,1); let sonra=0, sm=''; for(let n=gdAyEkle(m,1);x.son&&n<=x.son;n=gdAyEkle(n,1)){ const v=x.v(n); if(v&&Math.abs(v-x.v(m))>0.005){ sonra=v; sm=n; break; } }   // amounts that change: say so, a single figure would mislead
+      return '<tr><td><span>'+esc(x.ad)+'</span>'+(x.p&&x.p.not?'<small>'+esc(x.p.not)+'</small>':'')+'</td><td>'+tl(x.v(m))+' TL'+(sonra?'<small>'+ay(m)+' · '+ay(sm)+'\'den itibaren '+tl(sonra)+' TL</small>':'')+'</td><td>'+x.adet+'</td><td>'+(x.son?ay(x.son):'—')+'</td><td>'+tl(x.kalan)+' TL</td></tr>'; }).join('')+'</tbody></table></div>');
   if(son&&son>=ym){ const A=[]; for(let m=ym;m<=son&&A.length<36;m=gdAyEkle(m,1)) A.push(m);
     h+=gdTkBlok('takvim','Ay Ay Taksit Takvimi','Hangi ay ne ödenecek, hangi ay ne bitiyor',A.length+' Ay','','<div class="gd-tkw"><table class="gd-tk gd-tkt"><thead><tr><th>Ay</th>'+K.map(x=>'<th>'+esc(x.ad)+'</th>').join('')+'<th>Toplam</th><th>Biten</th></tr></thead><tbody>'+
       A.map(m=>{ const vs=K.map(x=>x.v(m)), bit=K.reduce((s,x)=>s+(x.kart&&x.T.bilgi?x.T.L.filter(r=>r.son===m).length:x.son===m?1:0),0);
