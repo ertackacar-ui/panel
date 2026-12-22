@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=120"></script>
+<script src="moduller.js?v=121"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -917,6 +917,16 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 .gd-tk tr.gd-tkgr+tr td{border-top:0} .gd-tk:not(.gd-tkt) tr:not(.gd-tkgr) td:first-child{padding-left:22px}
 .gd-tk tr.gd-tkgr .gd-tka{display:flex;width:100%;gap:8px;align-items:center;font-weight:700} .gd-tk tr.gd-tkgr .gd-tka span{margin:0} .gd-tk tr.gd-tkgr .gd-tka i{margin-left:2px}
 .gd-tk tr.gd-tkgr:has(+tr.gd-tkr[hidden]) td, .gd-tk tr.gd-tkgr:last-child td{border-bottom:1px solid var(--line)}
+/* month list: one closed group per source, same colours and bar as the blocks (decision 655) */
+.gd-tkl{gap:8px} .gd-tkm{--tkr:var(--muted);border:1px solid var(--line);border-left:4px solid var(--tkr);border-radius:8px;background:var(--surface);overflow:hidden}
+.gd-tkm.t-garanti{--tkr:var(--send)} .gd-tkm.t-akbank{--tkr:var(--bar)} .gd-tkm.t-diger{--tkr:var(--warn)}
+.gd-tkm>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:40px} .gd-tkm>summary::-webkit-details-marker{display:none} .gd-tkm>summary:focus-visible{outline:2px solid var(--send);outline-offset:-2px}
+.gd-tkm>summary small{color:var(--tkr);font-weight:600;font-size:12px;flex:1} .gd-tkm>summary .v{font-variant-numeric:tabular-nums;white-space:nowrap} .gd-tkm[open]>summary{background:color-mix(in srgb,var(--tkr) 8%,var(--surface));border-bottom:1px solid var(--line)}
+.gd-tkm .ok{width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);flex:none;transition:transform .15s ease} .gd-tkm[open]>summary .ok{transform:rotate(225deg)}
+.gd-tkm>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:baseline;padding:8px 12px;border-top:1px solid var(--line)} .gd-tkm>summary+div{border-top:0}
+.gd-tkm>div .gd-tkp{max-width:200px}
+@media (max-width:899px){ .gd-tkm>div{grid-template-columns:minmax(0,1fr) auto} .gd-tkm>div em{grid-column:1;grid-row:2} .gd-tkm>div b{grid-row:1;grid-column:2} .gd-tkm>summary{flex-wrap:wrap} }
+@media (prefers-reduced-motion:reduce){ .gd-tkm .ok{transition:none} }
 /* Üst çubuk: kurlar + tutarları gizle + gece/gündüz + ayarlar (tüm ekranlarda sağ üstte) */
 .mhead{display:flex;align-items:center;gap:8px}
 .mhead #gizle2,.mhead #tema2,.mhead #ayar2{display:flex;margin-left:0}
