@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=104"></script>
+<script src="moduller.js?v=105"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2637,7 +2637,7 @@ const Isler = (() => {
     const L = (S.dosya || []).filter((x) => x.musteri_id === mid && x.tur === 'evrak').sort((a, b) => String(b.zaman).localeCompare(String(a.zaman)));
     return `<div>${L.map((x) => belge(esc(x.ad), `${dugme ? 'Şirket Evrakı · ' : ''}${gunKisa(x.zaman)} · ${(x.boyut / 1048576).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} MB`, `<button type="button" class="pf-btn" data-dac="${esc(x.yol)}">Aç</button><button type="button" class="pf-btn" data-dindir="${x.id}">İndir</button>${yon() ? `<button type="button" class="pf-sd link" data-dsil="${x.id}" aria-label="${esc(x.ad)} Sil">Sil</button>` : ''}`)).join('') || '<p class="pf-bos">Henüz şirket evrakı yok. Vergi levhası, imza sirküleri, kimlik gibi dosyaları birlikte seçin; tek PDF olur.</p>'}${altSatir}</div>
       ${mailKutusu(mid, L.length > 0)}
-      <div class="pf-kb"><label class="pf-btn pf-fdg">Evrak Ekle<input type="file" accept="application/pdf,image/*" multiple data-evrak="${mid}"></label><button type="button" class="pf-btn" data-evmail="${mid}" ${EVM[mid]?.bekle ? 'disabled' : ''}>${EVM[mid]?.bekle ? 'Mailler Okunuyor…' : 'Mailden Getir'}</button>${dugme}</div>`;
+      <div class="pf-kb"><label class="pf-btn pf-fdg">Evrak Ekle<input type="file" accept="application/pdf,image/*" multiple data-evrak="${mid}"></label><button type="button" class="pf-btn" data-evmail="${mid}" ${EVM[mid]?.bekle ? 'disabled' : ''}>${EVM[mid]?.bekle ? 'Mailler Okunuyor…' : 'Mailden Getir'}</button>${L.length > 1 ? `<button type="button" class="pf-btn" data-evbir="${mid}">Evrakları Birleştir</button>` : ''}${dugme}</div>`;
   }
   // Papers the firm mailed to info@. The server looks only at mails from the addresses on the firm card (functions/portfoy-evrak); asked once per firm while it has no papers.
   const EVM = {}, EVH = { no_address: 'Firma kartında e-posta adresi yok; önce onu ekleyin.', needs_reauth: 'Posta kutusunun şifresi yenilenmeli.', too_large: 'Dosya çok büyük (en fazla 5,5 MB); mailden indirip Evrak Ekle ile yükleyin.', unauthorized: 'Bu işlem için yetkiniz yok.' };
@@ -2658,6 +2658,13 @@ const Isler = (() => {
     const x = EVM[mid]?.mailler[n]; if (!x) return; const yazi = dugme.textContent; dugme.disabled = true; const F = [];
     try { for (const [k, d] of x.dosyalar.entries()) { dugme.textContent = `Alınıyor… ${k + 1} / ${x.dosyalar.length}`; const r = await api.evrakMail({ musteri_id: mid, mesaj: x.mesaj, parca: d.parca }); F.push(new File([Uint8Array.from(atob(r.veri), (c) => c.charCodeAt(0))], r.ad, { type: r.tur })); }
       const s = (f) => { const i = EVS.findIndex((y) => y.test(f.name)); return i < 0 ? 9 : i; }; evrakEkle(mid, F.sort((a, b) => s(a) - s(b) || a.name.localeCompare(b.name, 'tr'))); } catch (e) { uyar(evHata(e).message); }
+    dugme.disabled = false; dugme.textContent = yazi;
+  }
+  // Papers already on the card, one by one: fetch them back and merge them in the same window (decision 635).
+  async function evrakBirlestir(mid, dugme) {
+    const L = S.dosya.filter((x) => x.musteri_id === mid && x.tur === 'evrak'), yazi = dugme.textContent, F = [], s = (f) => { const i = EVS.findIndex((y) => y.test(f.name)); return i < 0 ? 9 : i; }; dugme.disabled = true;
+    try { for (const [k, x] of L.entries()) { dugme.textContent = `Alınıyor… ${k + 1} / ${L.length}`; const r = await fetch(await api.dosyaUrl(x.yol)); if (!r.ok) throw new Error(); const b = await r.blob(), f = new File([b], x.ad, { type: b.type }); f.eskiId = x.id; F.push(f); }
+      evrakEkle(mid, F.sort((a, b) => s(a) - s(b) || a.name.localeCompare(b.name, 'tr'))); } catch { uyar('Evraklar alınamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.'); }
     dugme.disabled = false; dugme.textContent = yazi;
   }
   async function dosyaIndir(id) {
@@ -2684,14 +2691,16 @@ const Isler = (() => {
     const ciz3 = (hata) => { const ad = $('#evAd')?.value ?? `${m.ad} - Şirket Evrakları`;
       d.innerHTML = `<form class="dlg" id="fEvrak"><h3>Evrakları Tek PDF Yap</h3><span style="color:var(--muted);font-size:13px">${esc(m.ad)} · sayfalar bu sırayla birleşir. Yalnız yönetici ve muhasebe görür.</span>
         <div>${L.map((f, n) => `<div class="pf-kis"><span><b>${n + 1}.</b> ${esc(f.name)}</span><span style="display:flex;gap:6px"><button type="button" class="pf-btn" data-evyukari="${n}" ${n ? '' : 'disabled'}>Yukarı</button><button type="button" class="pf-btn" data-evcikar="${n}">Çıkar</button></span></div>`).join('')}</div>
-        <label>Dosya Adı<input id="evAd" required value="${esc(ad)}"></label><div class="note" id="kHata" ${hata ? '' : 'hidden'}>${esc(hata || '')}</div>
+        <label>Dosya Adı<input id="evAd" required value="${esc(ad)}"></label>${yon() && L.some((f) => f.eskiId) ? `<label style="display:flex;flex-direction:row;gap:8px;align-items:center"><input type="checkbox" id="evSil" style="width:auto;min-height:0" ${$('#evSil')?.checked ? 'checked' : ''}>Birleşince ayrı dosyaları karttan sil</label>` : ''}<div class="note" id="kHata" ${hata ? '' : 'hidden'}>${esc(hata || '')}</div>
         <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="pf-btn" id="kKapat">Kapat</button><button class="pf-btn ana primary" ${L.length ? '' : 'disabled'}>Birleştir ve Kaydet</button></div></form>`;
       $('#kKapat').onclick = () => d.close();
       $('#fEvrak').onclick = (e) => { const y = e.target.closest('[data-evyukari]'), c = e.target.closest('[data-evcikar]'); if (y) { const n = Number(y.dataset.evyukari); [L[n - 1], L[n]] = [L[n], L[n - 1]]; ciz3(); } else if (c) { L.splice(Number(c.dataset.evcikar), 1); ciz3(); } };
       $('#fEvrak').onsubmit = async (ev) => { ev.preventDefault(); const b = ev.target.querySelector('.ana'); b.disabled = true; b.textContent = 'Birleştiriliyor…';
-        try { const ad2 = $('#evAd').value.trim().replace(/\.pdf$/i, '') + '.pdf', p = await tekPdf(L); await dosyaYukle({ musteriId: mid, tur: 'evrak', file: new File([p], ad2, { type: 'application/pdf' }), ad: ad2 }); d.close(); ciz(); uyar('Evraklar tek PDF olarak firma kartına eklendi.', true); }
+        try { const ad2 = $('#evAd').value.trim().replace(/\.pdf$/i, '') + '.pdf', p = await tekPdf(L); await dosyaYukle({ musteriId: mid, tur: 'evrak', file: new File([p], ad2, { type: 'application/pdf' }), ad: ad2 });
+          let kalan = 0; if ($('#evSil')?.checked) { for (const x of S.dosya.filter((y) => L.some((f) => f.eskiId === y.id))) try { await api.dosyaSil(x.yol); await api.sil('portfoy_dosya', { id: x.id }); S.dosya = S.dosya.filter((y) => y.id !== x.id); } catch { kalan++; } }
+          d.close(); ciz(); uyar(kalan ? 'Evraklar birleşti, ama ayrı dosyaların bir kısmı silinemedi.' : 'Evraklar tek PDF olarak firma kartına eklendi.', !kalan); }
         catch (e) { ciz3(kartHata(e)); } }; };
-    ciz3(); if (!d.open) d.showModal();
+    d.innerHTML = ''; ciz3(); if (!d.open) d.showModal();   // start empty: the last opening's file name and delete tick must not carry over
   }
   // Firm card section: the form plus the firm's announcement files.
   function senaryoBolumu(mid) {
@@ -3285,12 +3294,13 @@ const Isler = (() => {
       if (k.dataset.knotkaydet != null) { const x = $('#kNot').value.trim(), i = S.is.find((y) => y.id === S.kid); if (!x) return uyar('Önce notu yazın.');
         return api.ekle('portfoy_not', { musteri_id: i.musteri_id, metin: x, is_id: i.id, yazan_rol: S.rol }).then(() => { S.kk.notAcik = false; return yenile(); }).then(() => uyar('Not eklendi.', true)).catch(hata); }
     }
-    const f = e.target.closest('[data-omni],[data-dac],[data-danons],[data-cbagla],[data-teslim],[data-dindir],[data-dsil],[data-cduzen],[data-kkart],[data-takipsec],[data-vpnhaber],[data-evmail],[data-evgetir]');
+    const f = e.target.closest('[data-omni],[data-dac],[data-danons],[data-cbagla],[data-teslim],[data-dindir],[data-dsil],[data-cduzen],[data-kkart],[data-takipsec],[data-vpnhaber],[data-evmail],[data-evgetir],[data-evbir]');
     if (f && !f.closest('dialog')) {
       if (f.dataset.omni != null) return OMNI(f.dataset.omni, f.dataset.ois);
       if (f.dataset.dac) return dosyaAc(f.dataset.dac);
       if (f.dataset.evmail) { delete EVM[f.dataset.evmail]; return evrakMail(f.dataset.evmail, false); }
       if (f.dataset.evgetir) return evrakGetir(f.dataset.evm, Number(f.dataset.evgetir), f);
+      if (f.dataset.evbir) return evrakBirlestir(f.dataset.evbir, f);
       if (f.dataset.takipsec) { $('#kgT').value = f.dataset.takipsec; if (S.kk.takip) S.kk.takip.t = f.dataset.takipsec; return; }
       if (f.dataset.kkart) return kargoKarti(f.dataset.kkart);
       if (f.dataset.cduzen) return cihazKart(f.dataset.cduzen);
