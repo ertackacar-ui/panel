@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=115"></script>
+<script src="moduller.js?v=116"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -891,13 +891,20 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 .gd-tko span{font-size:12px;color:var(--muted)} .gd-tko b{font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gd-tkb{display:flex;align-items:baseline;gap:12px;margin:18px 0 8px} .gd-tkb h4{flex:1;min-width:0;margin:0;font-size:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
 .gd-tkb h4 small{font-weight:400;color:var(--muted);font-size:12px} .gd-tkb>b{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
-.gd-tkw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+.gd-tkw{container-type:inline-size;overflow-x:auto;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
 .gd-tk{width:100%;border-collapse:collapse;font-size:13px} .gd-tk th,.gd-tk td{padding:9px 12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
 .gd-tk thead th{position:sticky;top:0;background:var(--idle-soft);font-size:12px;font-weight:600;color:var(--muted)} .gd-tk tbody tr:last-child td{border-bottom:0}
 .gd-tk th:first-child,.gd-tk td:first-child{text-align:left} .gd-tk:not(.gd-tkt) td:first-child{white-space:normal;min-width:180px}
 .gd-tk td span{display:block;font-weight:600} .gd-tk td small{display:block;color:var(--muted);font-size:12px}
 .gd-tkt td:last-child,.gd-tkt th:last-child{text-align:left;color:var(--muted)}
 @media (max-width:899px){ .gd-tko{grid-template-columns:1fr} .gd-tko>div{flex-direction:row;justify-content:space-between;align-items:baseline} .gd-tko b{font-size:16px} .gd-tk:not(.gd-tkt) td:first-child{min-width:150px} }
+.gd-tka.gd-tka{all:unset;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:600;min-height:28px;border-radius:6px} .gd-tka:focus-visible{outline:2px solid var(--send);outline-offset:2px}
+.gd-tka i{width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s ease} .gd-tka[aria-expanded=true] i{transform:rotate(45deg)}
+.gd-tkd>td{padding:0!important;text-align:left!important;white-space:normal!important;background:var(--idle-soft)} .gd-tkl{padding:10px 12px 12px;display:flex;flex-direction:column;gap:1px;position:sticky;left:0;box-sizing:border-box;width:100cqw;max-width:100%}
+.gd-tkl p{margin:0 0 6px;font-size:12px;color:var(--muted)} .gd-tkl>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.gd-tkl span{font-weight:600;min-width:0;overflow-wrap:anywhere} .gd-tkl small{display:block;font-weight:400;color:var(--muted);font-size:12px} .gd-tkl em{font-style:normal;color:var(--muted);font-size:12px;white-space:nowrap} .gd-tkl b{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:899px){ .gd-tkl>div{grid-template-columns:minmax(0,1fr) auto} .gd-tkl em{grid-column:1;grid-row:2} .gd-tkl b{grid-row:1;grid-column:2} .gd-tka{min-height:40px} }
+@media (prefers-reduced-motion:reduce){ .gd-tka i{transition:none} }
 /* Üst çubuk: kurlar + tutarları gizle + gece/gündüz + ayarlar (tüm ekranlarda sağ üstte) */
 .mhead{display:flex;align-items:center;gap:8px}
 .mhead #gizle2,.mhead #tema2,.mhead #ayar2{display:flex;margin-left:0}
@@ -3154,7 +3161,7 @@ $('vGid').addEventListener('click',async e=>{ const b=e.target.closest('[data-ga
   else if(a==='kural-sil'){ const i=+b.dataset.i, K=(GDA.kurallar||[]).slice(), k=K[i]; if(!k||!confirm('Bu kural silinsin mi? Daha önce etiketlenen hareketler değişmez.')) return; K.splice(i,1); try{ await gdAyarYaz({kurallar:K}); gdLog('Kural silindi: "'+(k.k||k.i)+'"'); gdCiz(); }catch(er){ toast('Silinemedi'); } }
   else if(a==='onayla'){ const id=b.closest('[data-id]').dataset.id; const r=GDH[ym].r[id]; if(!gdKl(r.kl)) return toast('Önce etiketi seçin'); try{ await gdAyYaz(ym,{[id]:{ob:false}}); gdLog('Onaylandı: '+r.a); gdCiz(); }catch(er){ toast('Kaydedilemedi'); } }
   else if(a==='sil'){ const id=b.closest('[data-id]').dataset.id, r=GDH[ym].r[id]; if(!confirm('"'+r.a+'" silinsin mi?')) return; try{ await gdSatirSil(ym,id); gdLog('Silindi: '+r.a+' '+gdTl(r.tu)); gdCiz(); }catch(er){ toast('Silinemedi'); } }
-  else if(a==='bol') gdBolDlg(b.closest('[data-id]').dataset.id); else if(a==='duz') gdDuzDlg(b.closest('[data-id]').dataset.id); else if(a==='plan-yeni') gdPlanDlg(''); else if(a==='alt-hepsi'){ const D=[...document.querySelectorAll('#gdIc details[data-kap]')], ac=D.some(d=>!d.open); D.forEach(d=>{ d.open=ac; }); } else if(a==='plan-duz') gdPlanDlg(b.closest('[data-pid]').dataset.pid);
+  else if(a==='bol') gdBolDlg(b.closest('[data-id]').dataset.id); else if(a==='duz') gdDuzDlg(b.closest('[data-id]').dataset.id); else if(a==='plan-yeni') gdPlanDlg(''); else if(a==='tk-ay'){ const d=b.closest('tr').nextElementSibling, ac=d.hidden; d.hidden=!ac; b.setAttribute('aria-expanded',ac); } else if(a==='alt-hepsi'){ const D=[...document.querySelectorAll('#gdIc details[data-kap]')], ac=D.some(d=>!d.open); D.forEach(d=>{ d.open=ac; }); } else if(a==='plan-duz') gdPlanDlg(b.closest('[data-pid]').dataset.pid);
   else if(a==='plan-sil'){ const id=b.closest('[data-pid]').dataset.pid, p=GDA.planlar.find(x=>x.id===id); if(!p||!confirm('"'+p.ad+'" planı silinsin mi?')) return; try{ await gdAyarYaz({planlar:GDA.planlar.filter(x=>x.id!==id)}); gdLog('Plan silindi: '+p.ad); gdCiz(); }catch(er){ toast('Silinemedi'); } }
   else if(a==='kz-hepsi'){ const G=['gelir','santral','banka','aile','bilgi']; let L=[]; try{ L=JSON.parse(localStorage.getItem('kzAcik')||'[]'); }catch(er){} L=L.length>=G.length?[]:G; try{ localStorage.setItem('kzAcik',JSON.stringify(L)); }catch(er){} gdCiz(); }
   else if(a==='etk-ac'){ const e=b.closest('[data-eid]').dataset.eid, eb=gdEtkB; gdGit('har'); gdF.e=e; gdF.geri=eb; gdF.g=''; gdF.k=''; gdF.q=''; gdCiz(); window.scrollTo(0,0); } else if(a==='etk-temizle'){ gdF.e=''; gdF.geri=null; gdCiz(); } else if(a==='etk-geri'){ const e=gdF.e; gdGit('etk',gdF.geri||''); const x=document.querySelector('#vGid [data-eid="'+CSS.escape(e)+'"]'); if(x) x.scrollIntoView({block:'center'}); } else if(a==='etk-ad') gdEtkAdDlg(b.closest('[data-eid]').dataset.eid); });
@@ -3315,10 +3322,14 @@ const gdTkAd=a=>String(a||'').replace(/\s*\(?[\d.,]+\s*TL[^)]*\)?\s*\d+\/\d+\.ta
 // the newest statement of a card that is in the books
 function gdTkEkstre(k){ for(const ym of Object.keys(GDH).sort().reverse()){ const R=gdSatirlar(ym).filter(r=>r.k===k&&/^Ekstre/.test(r.i||'')); if(R.length) return {ym,R}; } return null; }
 // purchases of a card that still have payments from month `bu` on
-function gdTkListe(k,bu){ const e=gdTkEkstre(k); if(!e) return {ym:'',L:[],bilgi:false,buAy:0}; let bilgi=false, buAy=0; const L=[], ilk=gdAyEkle(e.ym,1), bas=bu>ilk?bu:ilk;
-  e.R.forEach(r=>{ const b=gdTkBilgi(r); if(!b||!(r.tu<0)) return; bilgi=true; if(b.top>1||b.kalan>0) buAy+=-r.tu; if(!(b.kalan>0)) return; const son=gdAyEkle(e.ym,b.kalan); if(son<bas) return; const n=gdAyFark(bas,son)+1;
+function gdTkListe(k,bu){ const e=gdTkEkstre(k); if(!e) return {ym:'',L:[],E:[],bilgi:false,buAy:0}; let bilgi=false, buAy=0; const E=[], L=[], ilk=gdAyEkle(e.ym,1), bas=bu>ilk?bu:ilk;
+  e.R.forEach(r=>{ const b=gdTkBilgi(r); if(!b||!(r.tu<0)) return; bilgi=true; if(b.top>1||b.kalan>0){ buAy+=-r.tu; E.push({ad:gdTkAd(r.a),aylik:-r.tu,son:gdAyEkle(e.ym,b.kalan),kl:r.kl}); } if(!(b.kalan>0)) return; const son=gdAyEkle(e.ym,b.kalan); if(son<bas) return; const n=gdAyFark(bas,son)+1;
     L.push({ad:gdTkAd(r.a),aylik:-r.tu,kalan:n,top:b.top,son,borc:-r.tu*n,kl:r.kl}); });
-  return {ym:e.ym,L:L.sort((x,y)=>x.son.localeCompare(y.son)||y.aylik-x.aylik),bilgi,buAy}; }
+  return {ym:e.ym,L:L.sort((x,y)=>x.son.localeCompare(y.son)||y.aylik-x.aylik),E,bilgi,buAy}; }
+// what exactly is paid in month m: one line per purchase or plan, biggest first
+function gdTkAyKalem(K,m){ const S=[]; K.forEach(x=>{ if(x.kart&&x.T.bilgi) (m===x.T.ym?x.T.E:x.T.L.filter(r=>m>=x.bas&&m<=r.son)).forEach(r=>S.push({ad:r.ad,alt:[x.ad,(gdKl(r.kl)||{}).ad].filter(Boolean).join(' · '),v:r.aylik,son:r.son}));
+    else { const v=x.v(m); if(v) S.push({ad:x.kart?x.ad+' Taksitleri':x.ad,alt:x.kart?'Alışveriş dökümü için ekstreyi yeniden yükleyin':'Bankadan ödenir',v,son:x.kart?'':x.son}); } });
+  return S.sort((a,b)=>b.v-a.v); }
 // one source (a card, the tax office, a loan) for the summary and the calendar: v(m) = what is paid in month m
 function gdTkKaynaklar(ym){ const K=[];
   GD_TKART.forEach(k=>{ const P=GDA.planlar.filter(p=>p.kaynak===k&&(p.tur==='taksit'||p.tur==='kart')), T=gdTkListe(k,ym); if(!P.length&&!T.L.length&&!T.ym) return;
@@ -3345,7 +3356,9 @@ function gdTaksit(ym){ const K=gdTkKaynaklar(ym); if(!K.length) return '';
   if(son&&son>=ym){ const A=[]; for(let m=ym;m<=son&&A.length<36;m=gdAyEkle(m,1)) A.push(m);
     h+='<div class="gd-tkb"><h4>Ay Ay Taksit Takvimi<small>Hangi ay ne ödenecek, hangi ay ne bitiyor</small></h4></div><div class="gd-tkw"><table class="gd-tk gd-tkt"><thead><tr><th>Ay</th>'+K.map(x=>'<th>'+esc(x.ad)+'</th>').join('')+'<th>Toplam</th><th>Biten</th></tr></thead><tbody>'+
       A.map(m=>{ const vs=K.map(x=>x.v(m)), bit=K.reduce((s,x)=>s+(x.kart&&x.T.bilgi?x.T.L.filter(r=>r.son===m).length:x.son===m?1:0),0);
-        return '<tr><td>'+ay(m)+'</td>'+vs.map(v=>'<td>'+(v?tl(v):'—')+'</td>').join('')+'<td><b>'+tl(vs.reduce((a,b)=>a+b,0))+' TL</b></td><td>'+(bit?bit+' taksit bitiyor':'')+'</td></tr>'; }).join('')+'</tbody></table></div>'; }
+        const D=gdTkAyKalem(K,m), det=D.map(d=>'<div><span>'+esc(d.ad)+'<small>'+esc(d.alt)+'</small></span><em>'+(d.son?(d.son===m?'Bu Ay Bitiyor':ay(d.son)+'\'de Bitiyor'):'')+'</em><b>'+tl(d.v)+' TL</b></div>').join('');
+        return '<tr><td>'+(D.length?'<button type="button" class="gd-tka" data-ga="tk-ay" aria-expanded="false">'+ay(m)+'<i aria-hidden="true"></i></button>':ay(m))+'</td>'+vs.map(v=>'<td>'+(v?tl(v):'—')+'</td>').join('')+'<td><b>'+tl(vs.reduce((a,b)=>a+b,0))+' TL</b></td><td>'+(bit?bit+' taksit bitiyor':'')+'</td></tr>'+
+          (D.length?'<tr class="gd-tkd" hidden><td colspan="'+(K.length+3)+'"><div class="gd-tkl"><p>'+ay(m)+' · '+D.length+' taksit</p>'+det+'</div></td></tr>':''); }).join('')+'</tbody></table></div><p class="gd-not">Bir aya basınca o ay ödenecek taksitler tek tek açılır.</p>'; }
   return gdAc('yol:taksit','kart','Taksitlerim','Kartlar, vergi ve kredi: ne kaldı, ne zaman bitiyor',h,tl(top)+' TL'); }
 // ----- Üst çubuk: Ayarlar kısayolu + dolar / euro kuru -----
 { const a=$('ayar2'), s=$('btnSablon'); if(a&&s) a.onclick=()=>s.click(); }
