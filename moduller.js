@@ -83,9 +83,9 @@
   // ponytail: applied here, over each page's own stylesheet, so the three pages cannot drift apart;
   // move these values into the pages' stylesheets if the pages are ever merged into one.
   // 16 Dec 2026 (owner, decision 673): lighter cream, darker text everywhere.
-  const GUN = '--bg:#FFFAEF;--surface:#FFFFFF;--line:#E6DFCE;--fg:#0A1226;--muted:#333E58;--idle-soft:#F8F0DD';
+  const GUN = '--bg:#FFFAEF;--surface:#FFFFFF;--line:#E6DFCE;--fg:#0A1226;--muted:#333E58;--idle-soft:#F8F0DD;--tk1:#0e8f9a;--tk2:#7a5ce6;--tk3:#8a5a00';
   // Night: the panel's own softer navy (owner, 14 Dec 2026: the website's night blue was too dark for all-day work); small text stays the brighter tone.
-  const GECE = '--bg:#0f1c2e;--surface:#16253b;--line:#2f4263;--fg:#fbf6ee;--muted:#c0cbdd;--idle-soft:#1d2c44';
+  const GECE = '--bg:#0f1c2e;--surface:#16253b;--line:#2f4263;--fg:#fbf6ee;--muted:#c0cbdd;--idle-soft:#1d2c44;--tk1:#4fd1d9;--tk2:#a28bf5;--tk3:#e9b866';
   // ONE text-size rule for every module (owner, 16 Dec 2026, decision 461; Numara Taşıma is the measure). Nothing in between:
   // 12 secondary text and labels · 13 table and list text · 14 names, body, buttons · 16 headings · 20 numbers and the module title · 28 the one big number.
   // font-size:0 hides a label on purpose (group names in the narrow menu) and is left alone.
@@ -106,6 +106,18 @@
       for (const [se, oz] of sil) if (sec.length === 1 && sec[0] === se) k.style.removeProperty(oz);
     } } catch {}
     for (const s of document.styleSheets) try { boy(s.cssRules); } catch {} // a font stylesheet from another site cannot be read: skip it
+    // Section look shared by every module (decision 660; Tahsilat → Giderler → Borcum is the measure). A summary tile has a coloured top
+    // edge and a faint tint; a section card has a 4px accent edge. Where a screen gives no meaning to a colour the accents simply rotate:
+    // teal, purple, amber, navy. Giderler (#vGid) sets its own meaning-carrying colours and only borrows the shapes. Amounts stay plain.
+    const TK = '.wrap :is(:is(.kpi,.gd-ozet3,.ot-kpi)>.k,button.kutu:is(.stat,.opbtn))', BL = '.wrap :is(.kart,.pf-kart,details.ist-bol):not(#vGid *):not(.kart .kart):not(.pf-kart .pf-kart)';
+    const don = (s) => s + '{--tkr:var(--tk1)}' + s + ':nth-child(4n+2){--tkr:var(--tk2)}' + s + ':nth-child(4n+3){--tkr:var(--tk3)}' + s + ':nth-child(4n+4){--tkr:var(--fg)}';
+    const st2 = document.createElement('style'); st2.id = 'ds-bolum';
+    st2.textContent = don(TK) + TK + '{border-top:3px solid var(--tkr)!important;background:color-mix(in srgb,var(--tkr) 6%,var(--surface))!important}' +
+      TK + '>span:first-child{color:var(--tkr);font-weight:600}' +
+      don(BL) + BL + '{border-left:4px solid var(--tkr)!important}' +
+      '.wrap :is(details.kart,details.ist-bol):not(#vGid *)[open]>summary{background:color-mix(in srgb,var(--tkr) 6%,var(--surface))}' +
+      '.wrap .pf-kart>h3 .bi i{background:var(--tkr)}';
+    document.head.appendChild(st2);
     const st = document.createElement('style');
     st.textContent = '@media (prefers-color-scheme: light){:root:root:not([data-theme="dark"]){' + GUN + '}}:root:root[data-theme="light"]{' + GUN + '}' +
       '@media (prefers-color-scheme: dark){:root:root:not([data-theme="light"]){' + GECE + '}}:root:root[data-theme="dark"]{' + GECE + '}' +
