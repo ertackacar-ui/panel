@@ -9,7 +9,7 @@
   if (!icte && window.top === window && !/deneme/.test(dosya) && !/access_token=|type=(recovery|invite|signup|magiclink)|[?&]code=|error_description=/.test(location.hash + location.search)) {
     const k = { 'portfoy.html': 'portfoy', 'tasima.html': 'tasima', 'omnichannel.html': 'omni' }[dosya] || 'tahsilat';
     let n = 0; try { n = +sessionStorage.getItem('dsKabuk') || 0; sessionStorage.setItem('dsKabuk', n + 1); } catch {}
-    if (n < 2) { location.replace('index.html?y=' + Date.now() + '#' + k); return; } // at most twice per tab, never a loop
+    if (n < 2) { location.replace('index.html?y=' + Date.now() + '#' + k + (k === 'omni' && /^#eposta=/.test(location.hash) ? '/' + location.hash.slice(1) : '')); return; } // at most twice per tab, never a loop; Omnichannel's e-mail address is carried over
   }
   const ic = (d) => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   const sayfa = /portfoy\.html$/.test(location.pathname) ? 'portfoy' : /tasima\.html$/.test(location.pathname) ? 'tasima' : /omnichannel\.html$/.test(location.pathname) ? 'omni' : 'tahsilat';
@@ -53,7 +53,7 @@
 
   // lists that draw their row lines with a 1px gap over a line-coloured ground (.list, .gd-liste) are not in it: their ground must stay
   // the boxes of every module (decisions 471, 472) and the thin line that lights them up
-  const KUTU = ':is(.kart,.kutu,.adm,.hero,.lsum,.pf-kart,.pf-is,.pf-tw,.tz,.mpanel,.takvim,.gd-kasa,.gd-tw,.gd-hg,.gd-ne,details.hl-g,details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd),.o-kanal,.o-sohbet,.o-crm,.list,.gd-liste,.ot-uyari,.pf-fh,.pf-kt,.pf-simdi,.o-seg,.o-b,.o-il,.pf-bolum>.row,#v>.row)';
+  const KUTU = ':is(.kart,.kutu,.adm,.hero,.lsum,.pf-kart,.pf-is,.pf-tw,.tz,.mpanel,.takvim,.gd-kasa,.gd-tw,.gd-hg,.gd-ne,details.hl-g,details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd),.o-pan,.o-em,.o-eo,.list,.gd-liste,.ot-uyari,.pf-fh,.pf-kt,.pf-simdi,.o-il,.pf-bolum>.row,#v>.row)';
   // the light spreads from where the pointer is (--mx, --my) and travels with it
   const ISIK = (duz) => 'radial-gradient(620px circle at var(--mx) var(--my),' + ['#5470fe', '#a66ce6 34%', '#ff66c4 62%'].map((c) => { const [r, y] = c.split(' '); return 'color-mix(in srgb,' + r + ' var(--kp),' + duz + ') ' + (y || '0%'); }).join() + ',' + duz + ' 100%)';
   document.addEventListener('pointermove', (e) => {
@@ -118,8 +118,8 @@
     st2.textContent = don(TK) + don(KT) + don(BL) +
       '.wrap :is(details.kart,details.ist-bol):not(#vGid *)[open]>summary{background:color-mix(in srgb,var(--fg) 3%,var(--surface))}' +
       '.wrap .pf-kart>h3 .bi i{background:var(--tkr)}' +
-      (sayfa === 'omni' ? '.o-seg button[aria-pressed=true]{background:color-mix(in srgb,var(--tk1) 12%,var(--surface));color:var(--tk1)}.o-seg button[aria-pressed=true] em{color:var(--tk1)}' +
-        '.o-kar{border-left:4px solid transparent}.o-kar.sel{border-left-color:var(--tk1)}' : '');
+      // Omnichannel draws its own selected row and plain cards (approved layout, decisions 665-668)
+      '';
     document.head.appendChild(st2);
     const st = document.createElement('style');
     st.textContent = '@media (prefers-color-scheme: light){:root:root:not([data-theme="dark"]){' + GUN + '}}:root:root[data-theme="light"]{' + GUN + '}' +
@@ -162,7 +162,7 @@
       '.wrap.wrap,.app.dar .wrap.wrap{padding-top:14px;padding-left:20px;padding-right:20px}' +
       '.mhead.mhead{display:flex!important;flex-wrap:nowrap;align-items:center;gap:8px;height:36px;min-height:36px;margin:0}.mhead>.ph,.mhead>span:empty{display:none!important}' +
       '.mhead>.mod{order:-1;margin-left:var(--geri,0px);line-height:36px;transition:margin-left .2s cubic-bezier(.22,1,.36,1)}.mhead>.sag{margin-left:auto}' +
-      (sayfa === 'omni' ? '.wrap.wrap{gap:14px}' : '') + '}' +
+      '}' +
       '.mhead .mod.mod{font-family:"Google Sans",var(--sans);font-size:24px!important;font-weight:400;letter-spacing:-.02em;background:none;padding-bottom:0;text-align:left;color:var(--fg)}' +
       '@media (prefers-reduced-motion:reduce){.ds-hazir .app.app,.app.app .side .sb-brand img,.mhead>.mod{transition:none}}' +
       (sayfa === 'portfoy' ? '#v{display:flex;flex-direction:column;gap:14px}#v>*{margin-top:0;margin-bottom:0;min-width:0}#v>.pf-geri{align-self:flex-start}' : '') +
@@ -368,7 +368,7 @@
   };
   // A list opened in a window (e.g. "Toplam Alacak"): remember what opened it, so Geri can bring the same list back.
   let acan = '';
-  const yol = (e) => { const p = []; for (; e && e !== document.body && !e.id; e = e.parentElement) p.unshift(e.tagName + ':nth-child(' + ([...e.parentElement.children].indexOf(e) + 1) + ')'); return (e && e.id ? ['#' + CSS.escape(e.id), ...p] : ['body', ...p]).join('>'); };
+  const yol = (e) => { const p = []; for (; e && e !== document.body && !e.id && e.parentElement; e = e.parentElement) p.unshift(e.tagName + ':nth-child(' + ([...e.parentElement.children].indexOf(e) + 1) + ')'); return (e && e.id ? ['#' + CSS.escape(e.id), ...p] : ['body', ...p]).join('>'); };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button,a,[role=button],[data-kl],.k'); if (b && !b.closest('dialog, .side')) acan = yol(b); }, true);
   let sonYer = null, sonY = 0, izT = 0;
   addEventListener('scroll', () => { if (!izT) sonY = scrollY; }, { passive: true });
@@ -397,7 +397,7 @@
     const mod = document.querySelector('.mhead .mod');
     if (mod && (k === 'asistan' || (sayfa === 'tahsilat' && mod.textContent === 'Asistan'))) { const ad = AD[k]; if (mod.textContent !== ad) mod.textContent = ad; }
     if (kabuk && !bugunAcik && window.frameElement && window.frameElement.classList.contains('acik')) {
-      if (kabuk.location.hash !== '#' + k) kabuk.history.replaceState(null, '', '#' + k);
+      if (kabuk.location.hash !== '#' + k && !(k === 'omni' && kabuk.location.hash.startsWith('#omni/'))) kabuk.history.replaceState(null, '', '#' + k);
       kabuk.document.title = AD[k] + ' · Dijital Santral';
     }
   };
@@ -408,7 +408,7 @@
   if (sayfa === 'omni') window.dsYazismaAc = async (id) => {
     for (let n = 0; n < 40; n++) {
       const i = S.findIndex((x) => x.id === id);
-      if (i >= 0) { gorunumSec('kutu'); dur = ''; ara = ''; kutu = ''; kanal = ''; sec = i; S[i].ok = 0; acik = true; ciz(); return; }
+      if (i >= 0) { dur = ''; ara = ''; kutu = ''; kanal = ''; ilkK = ''; turF = ''; kis = ''; sec = i; S[i].ok = 0; acik = true; gorunumSec('kutu'); return; }
       await new Promise((r) => setTimeout(r, 200));
     }
   };
