@@ -13,7 +13,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=122"></script>
+<script src="moduller.js?v=123"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -970,6 +970,26 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 @media (max-width:899px){ .gd-tke>summary{padding-left:22px;flex-wrap:wrap} .gd-tke>div{grid-template-columns:minmax(0,1fr) auto;padding-left:28px} .gd-tke>div em{grid-column:1;grid-row:2} .gd-tke>div b{grid-row:1;grid-column:2} }
 @media (prefers-reduced-motion:reduce){ .gd-tke .ok{transition:none} }
 .gd-tkm>summary,.gd-tke>summary{flex-wrap:nowrap!important} .gd-tkm>summary>b:first-of-type,.gd-tke>summary>b:first-of-type{min-width:0;overflow-wrap:anywhere}
+/* Giderler, every tab: the Borcum section look (decision 659). A section takes its accent from its own dot; sections without one are navy.
+   Borcum's own sections ([data-kap^="yol:"]) keep the colours set above. */
+.wrap #vGid :is(details.gd-acil,.kart.tz):not([data-kap^="yol:"]){--tkr:var(--fg);--tkt:var(--tkr)}
+.wrap #vGid :is(details.gd-acil,.kart.tz):not([data-kap^="yol:"]):has(>:is(summary,.tz-b) .b-santral){--tkr:var(--bar)}
+.wrap #vGid :is(details.gd-acil,.kart.tz):not([data-kap^="yol:"]):has(>:is(summary,.tz-b) .b-banka){--tkr:var(--bank-fill);--tkt:var(--bank)}
+.wrap #vGid :is(details.gd-acil,.kart.tz):not([data-kap^="yol:"]):has(>:is(summary,.tz-b) .b-aile){--tkr:var(--bad)}
+.wrap #vGid :is(details.gd-acil,.kart.tz):not([data-kap^="yol:"]):has(>:is(summary,.tz-b) .b-gelir){--tkr:var(--good)}
+.wrap #vGid :is(details.gd-acil,.kart.tz):not([data-kap^="yol:"]):has(>:is(summary,.tz-b) .b-aktarim){--tkr:var(--muted)}
+.wrap #vGid details.gd-hkk{--tkr:var(--good)} .wrap #vGid details.gd-hbek{--tkr:var(--warn)} .wrap #vGid details.gd-yukd{--tkr:var(--send)}
+.wrap #vGid :is(details.kart.gd-acil,details.gd-hg,details.gd-yukd,.kart.tz):not([data-kap^="yol:"]){border-left:4px solid var(--tkr)!important}
+.wrap #vGid :is(details.kart.gd-acil,details.gd-hg,details.gd-yukd):not([data-kap^="yol:"])[open]>summary,.wrap #vGid .kart.tz.ac>.tz-b{background:color-mix(in srgb,var(--tkr) 6%,var(--surface));border-bottom:1px solid var(--line)}
+.wrap #vGid :is(details.gd-acil,.kart.tz):not([data-kap^="yol:"]) .gd-top{background:color-mix(in srgb,var(--tkr) 8%,var(--surface))}
+/* summary tiles: a coloured top edge and a faint tint, as in Taksitlerim */
+.wrap #vGid :is(.gd-bas .k,.gd-ozet3 .k){--tkr:var(--send);--tkt:var(--tkr);border-top:3px solid var(--tkr);background:color-mix(in srgb,var(--tkr) 6%,var(--surface))}
+.wrap #vGid :is(.gd-bas .k,.gd-ozet3 .k)>span:first-child{color:var(--tkt);font-weight:600}
+.wrap #vGid .gd-bas .k:has(.b-santral),.wrap #vGid .gd-ozet3 .k:nth-child(4n+2){--tkr:var(--bar)}
+.wrap #vGid .gd-bas .k:has(.b-banka){--tkr:var(--bank-fill);--tkt:var(--bank)} .wrap #vGid .gd-bas .k:has(.b-aile),.wrap #vGid .gd-ozet3 .k:nth-child(4n+3){--tkr:var(--bad)}
+.wrap #vGid .gd-bas .k:has(.b-gelir){--tkr:var(--good)} .wrap #vGid .gd-ozet3 .k:nth-child(4n+4){--tkr:var(--warn)}
+.wrap #vGid .gd-kasa{border-left:4px solid var(--send)}
+.wrap #vGid .kart.tz[data-tz^="Gün Gün"]{--tkr:var(--send)} .wrap #vGid .kart.tz[data-tz^="Kasaya Giren"]{--tkr:var(--good)} .wrap #vGid .kart.tz[data-tz^="Kasadan Çıkan"]{--tkr:var(--warn)}
 /* Üst çubuk: kurlar + tutarları gizle + gece/gündüz + ayarlar (tüm ekranlarda sağ üstte) */
 .mhead{display:flex;align-items:center;gap:8px}
 .mhead #gizle2,.mhead #tema2,.mhead #ayar2{display:flex;margin-left:0}
