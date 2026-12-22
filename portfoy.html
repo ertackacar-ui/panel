@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=109"></script>
+<script src="moduller.js?v=110"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1167,7 +1167,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-bl{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px}.pf-kt>.pf-bl:first-child{border-top:0;padding-top:0}.pf-kb>.pf-sd:first-child{margin-left:-10px}.pf-msj{font-size:13px;color:var(--muted);white-space:pre-wrap}.pf-msj>summary{cursor:pointer;font-size:12px;text-decoration:underline;text-underline-offset:3px;width:max-content}.pf-bl .ust{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.pf-bl .ust>.im{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}.pf-bl.tamam .ust>.im{background:var(--good);border-color:var(--good);color:var(--surface)}.pf-bl.tamam .ust>.im .pf-ik{width:13px;height:13px;stroke-width:3}.pf-bl.eksik .ust>.im{border-color:var(--bad);color:var(--bad)}
 .pf-bl .bs{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;flex:1 1 180px}.pf-bl .bs b{font-size:15px;font-weight:700}.pf-bl .bs em{font-style:normal;font-size:12px;font-weight:600;color:var(--good)}.pf-bl.eksik .bs em{color:var(--bad)}.pf-bl .bs small{font-size:13px;color:var(--muted)}
 .pf-chl{display:flex;flex-direction:column}.pf-chl>div,.pf-blg{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pf-chl>div:last-child{border-bottom:0}.pf-chl .im,.pf-blg .im{width:34px;height:34px;border-radius:9px;background:var(--idle-soft);color:var(--muted);display:inline-flex;align-items:center;justify-content:center}.pf-chl .ad b,.pf-blg .ad b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}.pf-chl small,.pf-blg small{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--muted)}.pf-chl .mc{font-variant-numeric:tabular-nums;color:var(--fg)}.pf-chl .dg,.pf-blg .dg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}.pf-chl .dg select{width:auto}
-.pf-krg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end}.pf-g2.tek,.yan .pf-krg{grid-template-columns:1fr}.pf-tkn{font-size:13px;margin:0!important}.pf-bl>.ic{display:flex;flex-direction:column;gap:12px}.yan .pf-bl{border-top:0;padding-top:4px}
+.pf-krg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end}.pf-g2.tek,.yan .pf-krg{grid-template-columns:1fr}.pf-tkn{font-size:13px;margin:0!important}.pf-gel{border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}.pf-gol{display:grid;grid-template-columns:repeat(4,minmax(0,110px)) auto;gap:10px;align-items:end}.yan .pf-gol{grid-template-columns:repeat(2,minmax(0,1fr))}.yan .pf-gol button{grid-column:1/-1}.pf-gtk>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pf-gtk span{display:flex;flex-direction:column;min-width:0}.pf-gtk span b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pf-gtk small,.pf-gdn,.pf-gso dt{color:var(--muted);font-size:12px}.pf-gel .sy{font-variant-numeric:tabular-nums;white-space:nowrap}.pf-gso{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:14px;align-items:baseline}.pf-gso dd{margin:0;font-weight:600}.pf-gel a.pf-btn{text-decoration:none}@media (max-width:700px){.pf-gol{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-gol button,.pf-gtk button{grid-column:1/-1;min-height:44px}.pf-gel .pf-kb .pf-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:1 1 100%}.pf-gtk>div{grid-template-columns:minmax(0,1fr) auto}}.pf-bl>.ic{display:flex;flex-direction:column;gap:12px}.yan .pf-bl{border-top:0;padding-top:4px}
 .pf-lb{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
 /* the fields of a step are one height; the address shows in full (decision 538) */
 /* the job's own name ("Santral Kurulumu (Uzaktan)", "Dahili ve Anons Değişikliği") reads as clearly as the firm's (owner: "silik gözüküyor") */
@@ -1322,6 +1322,7 @@ const api = (() => {
     yeniMail: async (musteri, kime, konu, metin) => { const { data, error } = await sb.functions.invoke('omnichannel-gonder', { body: { yeni: { musteri, kime, konu }, metin } }); if (error || !data?.ok) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); },
     cevap: async (yazisma, metin) => { const { data, error } = await sb.functions.invoke('omnichannel-gonder', { body: { yazisma, metin } }); if (error || !data?.ok) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); },
     // Papers the firm mailed to info@: list, or one file. The server checks role and sender.
+    geliver: async (p) => { const { data, error } = await sb.functions.invoke('geliver-kargo', { body: p }); if (error || !data) throw new Error(error?.context?.status === 401 ? 'unauthorized' : 'unavailable'); return data; },   // answers with {code} are the caller's to word
     evrakMail: async (p) => { const { data, error } = await sb.functions.invoke('portfoy-evrak', { body: p }); if (error || !data || data.code) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); return data; },
     dosyaYukle: async (yol, file) => ok(await sb.storage.from('portfoy-dosya').upload(yol, file, { upsert: false, contentType: file.type || undefined })),
     dosyaUrl: async (yol) => ok(await sb.storage.from('portfoy-dosya').createSignedUrl(yol, 300)).signedUrl,
@@ -2409,7 +2410,40 @@ const Isler = (() => {
   const kargoKutu = (i, kg) => { const o = S.kk?.takip || {}; return bolum(kg?.takip_no ? 'tamam' : 'bekle', 'Kargo', kg?.takip_no ? '' : 'numara gelince de yazabilirsiniz', `<button type="button" class="pf-btn" data-kkart="${i.id}">Manuel Bilgi Fişi</button>`, `<div class="pf-krg"><label class="pf-lb">Kargo Firması<input class="pf-in" id="kgF" value="${esc(o.f ?? (kg?.kargo_firma || ''))}" list="kgL"><datalist id="kgL"><option value="Yurtiçi Kargo"><option value="Aras Kargo"><option value="MNG Kargo"><option value="DHL"><option value="PTT Kargo"><option value="Sürat Kargo"></datalist></label>
       <label class="pf-lb">Takip Numarası<input class="pf-in" id="kgT" value="${esc(o.t ?? (kg?.takip_no || ''))}" placeholder="Elle Yazın ya da Fotoğraftan Okutun" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button class="pf-btn" data-kargoyaz="${i.id}">Kaydet</button></div>
       <div class="pf-kb"><label class="pf-btn pf-fdg">${o.bekle ? 'Okunuyor…' : 'Takip Numarasını Fotoğraftan Oku'}<input type="file" accept="image/*" data-takipfoto="${i.id}" ${o.bekle ? 'disabled' : ''}></label></div>
-      ${o.not ? `<p class="pf-tkn" role="status">${esc(o.not)}</p>` : ''}${o.aday?.length > 1 ? `<span class="pf-adsec" role="group" aria-label="Fişte Okunan Numaralar">${o.aday.map((x) => `<button type="button" class="pf-mini" data-takipsec="${esc(x)}">${esc(x)}</button>`).join('')}</span>` : ''}`); };
+      ${o.not ? `<p class="pf-tkn" role="status">${esc(o.not)}</p>` : ''}${o.aday?.length > 1 ? `<span class="pf-adsec" role="group" aria-label="Fişte Okunan Numaralar">${o.aday.map((x) => `<button type="button" class="pf-mini" data-takipsec="${esc(x)}">${esc(x)}</button>`).join('')}</span>` : ''}${gelKutu(i)}`); };
+  // ---- Geliver (decision 641): prices, label and tracking number for this job's box. The server keeps the key and, in test mode, opens free test shipments only.
+  // A number that came in test mode is shown but never put in the tracking field, because that field goes to the customer.
+  const GELH = { no_sender: "Geliver'de gönderen adresi tanımlı değil.", no_balance: 'Geliver bakiyeniz yetersiz. Bakiye yükleyip yeniden deneyin.', needs_reauth: 'Geliver anahtarı kabul edilmedi.', server_not_connected: 'Geliver henüz bağlı değil.', price_changed: 'Fiyat değişti. Fiyatları yeniden getirin.', offer_gone: 'Bu teklif artık geçerli değil. Fiyatları yeniden getirin.', unauthorized: 'Bu işlem yalnız yönetici hesabıyla yapılır.', not_found: 'Gönderi bulunamadı. Fiyatları yeniden getirin.' };
+  const KUTU0 = { en: 25, boy: 30, yukseklik: 15, agirlik: 2 }, gelOlcu = () => { try { return { ...KUTU0, ...JSON.parse(localStorage.getItem('ds-kutu') || '{}') }; } catch { return KUTU0; } };
+  const tlYaz = (n) => Number(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺', sureYaz = (s) => { const g = Number(String(s).match(/(\d+)\s*gün/)?.[1]); return g ? `Yaklaşık ${g} Gün` : String(s); };
+  const gelKutu = (i) => { const g = S.kk?.gel?.is === i.id ? S.kk.gel : {}, k = g.kutu || gelOlcu(), s = g.sonuc, al = (a, e) => `<label class="pf-lb">${e}<input class="pf-in" inputmode="decimal" data-gk="${a}" value="${esc(k[a])}"></label>`;
+    return `<div class="pf-gel"><b role="heading" aria-level="5">Geliver ile Gönder</b>
+      ${g.deneme ? '<p class="pf-tkn pf-gdn" role="status">Deneme modu: gerçek gönderi açılmaz, ücret kesilmez, numara müşteriye gitmez.</p>' : ''}
+      ${s ? `<dl class="pf-gso"><dt>Kargo Firması</dt><dd>${esc(s.firma || '–')}</dd><dt>Barkod</dt><dd class="sy">${esc(s.barkod || '–')}</dd><dt>Takip Numarası</dt><dd class="sy">${esc(s.takip_no || 'Kutu Kargoya Verilince Gelir')}</dd></dl>
+        <div class="pf-kb">${/^https:\/\//.test(s.etiket || '') ? `<a class="pf-btn ana" href="${esc(s.etiket)}" target="_blank" rel="noopener">Etiketi Aç ve Yazdır</a>` : ''}<button type="button" class="pf-btn" data-geldurum="${i.id}" ${g.bekle ? 'disabled' : ''}>${g.bekle ? 'Soruluyor…' : 'Takip Durumunu Yenile'}</button></div>`
+      : `<div class="pf-gol">${al('en', 'En (cm)')}${al('boy', 'Boy (cm)')}${al('yukseklik', 'Yükseklik (cm)')}${al('agirlik', 'Ağırlık (kg)')}<button type="button" class="pf-btn" data-gelfiyat="${i.id}" ${g.bekle ? 'disabled' : ''}>${g.bekle ? 'Fiyatlar Geliyor…' : 'Kargo Fiyatlarını Getir'}</button></div>
+        ${g.teklifler ? (g.teklifler.length ? `<div class="pf-gtk">${g.teklifler.map((t) => `<div><span><b>${esc(t.firma)}</b>${t.sure ? `<small>${esc(sureYaz(t.sure))}</small>` : ''}</span><b class="sy">${tlYaz(t.tutar)}</b><button type="button" class="pf-btn" data-gelsec="${esc(t.id)}" data-gis="${i.id}" ${g.bekle ? 'disabled' : ''}>Bu Kargoyu Seç</button></div>`).join('')}</div>` : '<p class="pf-tkn">Bu adres ve kutu için teklif gelmedi. Ölçüleri ve adresi kontrol edin.</p>') : ''}`}
+      ${g.hata ? `<div class="pf-eksik" role="alert">${esc(g.hata)}</div>` : ''}</div>`; };
+  const gelAlici = (i) => { const m = S.musteri.find((x) => x.id === i.musteri_id), il = S.iletisim.filter((x) => x.musteri_id === i.musteri_id && x.deger), kisiler = S.kisi.filter((x) => x.musteri_id === i.musteri_id), k = kisiler.find((x) => x.ana) || kisiler[0];
+    const no = (il.find((x) => x.tur === 'cep' && k && x.kisi_id === k.id) || il.find((x) => x.tur === 'whatsapp') || il.find((x) => x.tur === 'cep') || il.find((x) => x.tur === 'sabit'))?.deger || '';
+    return { ad: [k?.ad, m?.ad].filter(Boolean).join(' - '), telefon: no, adres: i.teslim_adresi || m?.adres || '', il: m?.il || '', ilce: m?.ilce || '', eposta: il.find((x) => x.tur === 'eposta')?.deger || '' }; };
+  const gelHata = (r) => r.code === 'missing' ? `Eksik: ${(r.eksik || []).join(', ')}. Tamamlayıp yeniden deneyin.` : r.code === 'refused' ? `Geliver isteği kabul etmedi${r.ek ? ': ' + r.ek : '.'}` : GELH[r.code] || "Geliver'e şu an ulaşılamıyor. Biraz sonra yeniden deneyin.";
+  async function gelCagir(isId, govde, sonra) {
+    if (S.kk.gel?.is !== isId) S.kk.gel = { is: isId }; const g = S.kk.gel; g.bekle = true; g.hata = '';
+    if (!S.kk.takip && $('#kgF')) S.kk.takip = { f: $('#kgF').value, t: $('#kgT').value };   // what was typed above must survive the redraw
+    ciz(); let r; try { r = await api.geliver({ is_id: isId, ...govde }); } catch (e) { r = { code: e?.message || 'unavailable' }; }
+    if (S.kk?.gel !== g) return;   // another card was opened meanwhile
+    g.bekle = false; if (r.code) g.hata = gelHata(r); else { g.deneme = !!r.deneme; sonra(g, r); } ciz();
+  }
+  function gelFiyat(isId) { const i = S.is.find((x) => x.id === isId), kutu = {}; document.querySelectorAll('[data-gk]').forEach((e) => { kutu[e.dataset.gk] = e.value.trim().replace(',', '.'); });
+    if (S.kk.gel?.is !== isId) S.kk.gel = { is: isId }; S.kk.gel.kutu = kutu; try { localStorage.setItem('ds-kutu', JSON.stringify(kutu)); } catch { /* private mode */ }
+    return gelCagir(isId, { islem: 'teklif', alici: gelAlici(i), kutu: { ...kutu, adet: Math.max(1, firmaCihaz(i.musteri_id).length) } }, (g, r) => { g.gonderi = r.gonderi; g.teklifler = r.teklifler || []; }); }
+  // a real number goes to the tracking field above and the owner still presses Kaydet; a test number never does
+  const gelSonuc = (g, r) => { g.sonuc = r; g.teklifler = null; if (!r.deneme && r.takip_no) S.kk.takip = { f: r.firma, t: r.takip_no, not: "Takip numarası Geliver'den geldi. Kaydet'e basın." }; };
+  function gelSec(isId, teklifId) { const g = S.kk.gel, t = g?.is === isId && g.teklifler?.find((x) => x.id === teklifId); if (!t) return;
+    if (!confirm(`${t.firma} ile ${tlYaz(t.tutar)} karşılığında kargo etiketi alınsın mı?\n\n${g.deneme ? 'Deneme modu: ücret kesilmez.' : 'Tutar Geliver bakiyenizden düşer.'}`)) return;
+    return gelCagir(isId, { islem: 'kabul', gonderi: g.gonderi, teklif: t.id, tutar: t.tutar }, gelSonuc); }
+  const gelDurum = (isId) => S.kk.gel?.is === isId && gelCagir(isId, { islem: 'durum', gonderi: S.kk.gel.gonderi }, gelSonuc);
   // ---- tracking number from a photo of the courier's receipt (decision 495). Bars first, printed text only when no bar is read.
   // The number is put in the field for the owner to compare; it is never saved by itself, because it goes to the customer.
   const takipTemiz = (x) => String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), takipMi = (x) => /^(?:[A-Z]{0,4}\d{8,24}[A-Z]{0,2})$/.test(x) && !/^0?5\d{9}$|^905\d{9}$|^0?850\d{7}$/.test(x) && !/^86[89]\d{10}$/.test(x);   // not a mobile number, not a product barcode
@@ -3299,7 +3333,7 @@ const Isler = (() => {
       if (k.dataset.knotkaydet != null) { const x = $('#kNot').value.trim(), i = S.is.find((y) => y.id === S.kid); if (!x) return uyar('Önce notu yazın.');
         return api.ekle('portfoy_not', { musteri_id: i.musteri_id, metin: x, is_id: i.id, yazan_rol: S.rol }).then(() => { S.kk.notAcik = false; return yenile(); }).then(() => uyar('Not eklendi.', true)).catch(hata); }
     }
-    const f = e.target.closest('[data-omni],[data-dac],[data-danons],[data-cbagla],[data-teslim],[data-dindir],[data-dsil],[data-cduzen],[data-kkart],[data-takipsec],[data-vpnhaber],[data-evmail],[data-evgetir],[data-evbir]');
+    const f = e.target.closest('[data-omni],[data-dac],[data-danons],[data-cbagla],[data-teslim],[data-dindir],[data-dsil],[data-cduzen],[data-kkart],[data-takipsec],[data-vpnhaber],[data-evmail],[data-evgetir],[data-evbir],[data-gelfiyat],[data-gelsec],[data-geldurum]');
     if (f && !f.closest('dialog')) {
       if (f.dataset.omni != null) return OMNI(f.dataset.omni, f.dataset.ois);
       if (f.dataset.dac) return dosyaAc(f.dataset.dac);
@@ -3307,6 +3341,9 @@ const Isler = (() => {
       if (f.dataset.evgetir) return evrakGetir(f.dataset.evm, Number(f.dataset.evgetir), f);
       if (f.dataset.evbir) return evrakBirlestir(f.dataset.evbir, f);
       if (f.dataset.takipsec) { $('#kgT').value = f.dataset.takipsec; if (S.kk.takip) S.kk.takip.t = f.dataset.takipsec; return; }
+      if (f.dataset.gelfiyat) return gelFiyat(f.dataset.gelfiyat);
+      if (f.dataset.gelsec) return gelSec(f.dataset.gis, f.dataset.gelsec);
+      if (f.dataset.geldurum) return gelDurum(f.dataset.geldurum);
       if (f.dataset.kkart) return kargoKarti(f.dataset.kkart);
       if (f.dataset.cduzen) return cihazKart(f.dataset.cduzen);
       if (f.dataset.vpnhaber) return vpnHaber(f.dataset.vpnhaber);
