@@ -217,8 +217,10 @@
      Drawn as an inset shadow so the travelling light edge of .b-k keeps working; hover never fills a box (decision 661). */
   :root { --tk1: #0e8f9a; --tk2: #7a5ce6; --tk3: #8a5a00; } :root[data-koyu] { --tk1: #4fd1d9; --tk2: #a28bf5; --tk3: #e9b866; }
   #bugun .b-k { --tkr: var(--tk1); box-shadow: inset 4px 0 0 var(--tkr); }
-  #bugun .b-uc > .b-yan:first-child > .b-k:nth-child(1), #bugun .b-uc > .b-yan:last-child > .b-k:nth-child(2), #bugun .n-ip { --tkr: var(--tk2); }
-  #bugun .b-k.b-plan { --tkr: var(--tk3); } #bugun .b-uc > .b-k { --tkr: var(--a-yazi); }
+  /* one theme (decision 663): every section carries the teal accent; red and amber only on the late and the waiting group below.
+     Charts are teal; module icons use the two accents (expenses keep amber, their own meaning). */
+  #bugun .b-sutun, #bugun .b-ciz { --vurgu: var(--tk1); }
+  :root:root { --m-tas: var(--tk1); --m-stk: var(--tk1); --m-ep: var(--tk2); --m-por: var(--tk2); --m-sat: var(--tk2); }
   #bugun .b-k .b-bas h2::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--tkr); margin-right: 8px; }
   #bugun .n-g { --gr: var(--a-soluk); background: color-mix(in srgb, var(--gr) 7%, var(--a-yuz)); border-top: 1px solid var(--a-cizgi); padding-top: 10px; padding-bottom: 10px; }
   #bugun .n-ip > .n-g:first-child { border-top: 0; border-radius: 9px 9px 0 0; } #bugun .n-g.gec { --gr: var(--uyari); } #bugun .n-g.bek { --gr: var(--m-gid); }
@@ -283,7 +285,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 126;
+  const SURUM = 127;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);

@@ -8,7 +8,7 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
-<script src="moduller.js?v=126"></script>
+<script src="moduller.js?v=127"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -981,6 +981,19 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 .wrap #vGid .gd-bas .k:has(.b-gelir){--tkr:var(--good)} .wrap #vGid .gd-ozet3 .k:nth-child(4n+4){--tkr:var(--warn)}
 .wrap #vGid .gd-kasa{border-left:4px solid var(--send)}
 .wrap #vGid .kart.tz[data-tz^="Gün Gün"]{--tkr:var(--send)} .wrap #vGid .kart.tz[data-tz^="Kasaya Giren"]{--tkr:var(--good)} .wrap #vGid .kart.tz[data-tz^="Kasadan Çıkan"]{--tkr:var(--warn)}
+/* ONE THEME (owner's brief, 23 Dec 2026, decision 663). Everything above that gave a section its own colour is folded into two accents:
+   teal for every section, tile, chart bar and progress bar; purple only for the second of two things shown side by side (Akbank next to
+   Garanti). Green stays on money coming in, amber on warnings and on what is ending. Written last and with !important on the custom
+   properties so no earlier per-section colour survives. */
+.wrap #vGid :is(details.gd-acil,.kart.tz,.gd-tks,.gd-tkm,.gd-borc),.wrap #vGid :is(.gd-bas .k,.gd-ozet3 .k),.wrap .gd-tko>div{--tkr:var(--send)!important;--tkt:var(--send)!important}
+.wrap #vGid :is(.gd-tks,.gd-tkm).t-akbank,.wrap #vGid .gd-borc.k-akbank{--tkr:var(--bar)!important;--tkt:var(--bar)!important}
+.wrap #vGid :is(details.gd-acil,.kart.tz):has(>:is(summary,.tz-b) .b-gelir),.wrap #vGid details.gd-hkk,.wrap #vGid .kart.tz[data-tz^="Kasaya Giren"]{--tkr:var(--good)!important;--tkt:var(--good)!important}
+.wrap #vGid details.gd-hbek{--tkr:var(--warn)!important;--tkt:var(--warn)!important}
+.wrap .gd-tko>div{background:color-mix(in srgb,var(--send) 6%,var(--surface))!important} .wrap .gd-tko .o-banka>span{color:var(--send)}
+.wrap #vGid .gd-tkp i,.wrap #vGid .gd-borc .gd-mini i:not(.z){background:var(--send)!important}
+.wrap #vGid .gd-tks.t-diger .hap,.wrap #vGid .gd-tks.t-takvim .hap{color:var(--send);background:color-mix(in srgb,var(--send) 13%,var(--surface))}
+:root:root{--tz:var(--send)}  /* chart marks of the clean look: teal (decision 663) */
+.wrap i.a1,.wrap i.g1{background:var(--send)!important} .wrap i.a2{background:var(--bar)!important}
 /* Üst çubuk: kurlar + tutarları gizle + gece/gündüz + ayarlar (tüm ekranlarda sağ üstte) */
 .mhead{display:flex;align-items:center;gap:8px}
 .mhead #gizle2,.mhead #tema2,.mhead #ayar2{display:flex;margin-left:0}
@@ -1200,7 +1213,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 @media (max-width:899px){.bar:has(#fSek){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.bar:has(#fSek) #q{grid-column:1/-1}.bar:has(#fSek) select{width:100%!important;min-width:0}.bar:has(#fSek) #fDr{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.pf-mt .tbl tbody tr{transition:none}}
 .pf-d{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--line)}
-.pf-d.var{background:var(--good)} .pf-d.yok{background:transparent;border:1.5px solid var(--muted)} .pf-d.baska{background:var(--bar)} .pf-d.dusunuyor{background:var(--warn)}
+.pf-d.var{background:var(--send)} .pf-d.yok{background:transparent;border:1.5px solid var(--muted)} .pf-d.baska{background:var(--bar)} .pf-d.dusunuyor{background:color-mix(in srgb,var(--send) 45%,var(--surface))}
 .pf-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)} .pf-leg span{display:flex;align-items:center;gap:5px}
 .pf-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .pf-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .dlg label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
@@ -1213,9 +1226,9 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-yig{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--idle-soft)} .pf-yig i{display:block;height:100%}
 .pf-hs{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:13px;padding:5px 6px;border-radius:6px;cursor:pointer}
 .pf-hs:hover{background:var(--idle-soft)} .pf-hs b{font-variant-numeric:tabular-nums;text-align:right} .pf-hs.sol{color:var(--muted)}
-.pf-r-var{background:var(--good)} .pf-r-dusunuyor{background:var(--warn)} .pf-r-baska{background:var(--bar)} .pf-r-yok{background:var(--muted);opacity:.45} .pf-r-bilinmiyor{background:transparent}
-.pf-s0{background:#5b72ff} .pf-s1{background:#a66ce6} .pf-s2{background:#ff66c4} .pf-s3{background:var(--send)}
-.pf-il{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:13px} .pf-il i{display:block;height:8px;border-radius:4px;background:var(--bar)} .pf-il b{text-align:right;font-variant-numeric:tabular-nums}
+.pf-r-var{background:var(--send)} .pf-r-dusunuyor{background:color-mix(in srgb,var(--send) 45%,var(--surface))} .pf-r-baska{background:var(--bar)} .pf-r-yok{background:var(--muted);opacity:.45} .pf-r-bilinmiyor{background:transparent}
+.pf-s0{background:var(--send)} .pf-s1{background:var(--bar)} .pf-s2{background:color-mix(in srgb,var(--send) 45%,var(--surface))} .pf-s3{background:color-mix(in srgb,var(--bar) 45%,var(--surface))}
+.pf-il{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:13px} .pf-il i{display:block;height:8px;border-radius:4px;background:var(--send)} .pf-il b{text-align:right;font-variant-numeric:tabular-nums}
 .pf-alt{font-size:12px;color:var(--muted);display:block;font-weight:400}
 .kpi.pf-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:900px){.pf-iki{grid-template-columns:1fr}.kpi.pf-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1238,7 +1251,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-hzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .pf-hzt{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0;border-left-width:4px}
 .pf-hzt span{font-size:12px;color:var(--muted)} .pf-hzt b{font-size:14px} .pf-hzt em{font-style:normal;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.pf-hzt.var{border-left-color:var(--good)} .pf-hzt.dusunuyor{border-left-color:var(--warn)} .pf-hzt.baska{border-left-color:var(--bar)} .pf-hzt.yok,.pf-hzt.bilinmiyor{opacity:.6}
+.pf-hzt.var{border-left-color:var(--send)} .pf-hzt.dusunuyor{border-left-color:color-mix(in srgb,var(--send) 45%,var(--surface))} .pf-hzt.baska{border-left-color:var(--bar)} .pf-hzt.yok,.pf-hzt.bilinmiyor{opacity:.6}
 .pf-kis{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px} .pf-kis:last-child{border-bottom:none}
 .pf-cb{display:flex;align-items:flex-end;gap:8px;height:120px;border-bottom:1px solid var(--line);position:relative}
 .pf-cb div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0;gap:4px}

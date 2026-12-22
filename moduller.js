@@ -106,11 +106,12 @@
       for (const [se, oz] of sil) if (sec.length === 1 && sec[0] === se) k.style.removeProperty(oz);
     } } catch {}
     for (const s of document.styleSheets) try { boy(s.cssRules); } catch {} // a font stylesheet from another site cannot be read: skip it
-    // Section look shared by every module (decision 660; Tahsilat → Giderler → Borcum is the measure). A summary tile has a coloured top
-    // edge and a faint tint; a section card has a 4px accent edge. Where a screen gives no meaning to a colour the accents simply rotate:
-    // teal, purple, amber, navy. Giderler (#vGid) sets its own meaning-carrying colours and only borrows the shapes. Amounts stay plain.
+    // ONE THEME (owner's brief, 23 Dec 2026, decision 663; the Kasa screen is the measure). Main accent teal (--tk1), second accent purple
+    // (--tk2). Every summary tile and section card carries the teal accent; purple marks the second of two things side by side. Green is
+    // money that came in, amber a warning or something ending, pink an alarm: never decoration. No rotating colours. Amounts stay plain.
+    // The purple-pink light edge (KUTU, ISIK) and the gradient on main buttons and the chosen menu row are untouched.
     const TK = '.wrap :is(.kpi,.gd-ozet3,.ot-kpi)>.k', KT = '.wrap button.kutu:is(.stat,.opbtn)', BL = '.wrap :is(.kart,.pf-kart,details.ist-bol):not(#vGid *):not(.kart .kart):not(.pf-kart .pf-kart)';
-    const don = (s) => s + '{--tkr:var(--tk1)}' + s + ':nth-child(4n+2){--tkr:var(--tk2)}' + s + ':nth-child(4n+3){--tkr:var(--tk3)}' + s + ':nth-child(4n+4){--tkr:var(--fg)}';
+    const don = (s) => s + '{--tkr:var(--tk1)}';
     const st2 = document.createElement('style'); st2.id = 'ds-bolum';
     st2.textContent = don(TK) + TK + '{border-top:3px solid var(--tkr)!important;background:color-mix(in srgb,var(--tkr) 6%,var(--surface))!important}' +
       TK + '>span:first-child{color:var(--tkr);font-weight:600}' +
@@ -120,8 +121,8 @@
       '.wrap .pf-kart>h3 .bi i{background:var(--tkr)}' +
       // Omnichannel (decision 662): the four counters are tiles, the selected talk and the channel cards carry an accent edge
       (sayfa === 'omni' ? don('.o-seg button') + '.o-seg button{border-top:3px solid var(--tkr)}.o-seg button[aria-pressed=true]{background:color-mix(in srgb,var(--tkr) 12%,var(--surface));color:var(--tkr)}.o-seg button[aria-pressed=true] em{color:var(--tkr)}' +
-        '.o-kar{border-left:4px solid var(--line)}.o-kar.sel{border-left-color:var(--tk2)}' +
-        '.o-il{--tkr:var(--tk1);border-left:4px solid var(--tkr)!important}.o-il.ep{--tkr:var(--tk2)}.o-il.tl{--tkr:var(--tk3)}' : '');
+        '.o-kar{border-left:4px solid var(--line)}.o-kar.sel{border-left-color:var(--tk1)}' +
+        '.o-il{--tkr:var(--tk1);border-left:4px solid var(--tkr)!important}' : '');
     document.head.appendChild(st2);
     const st = document.createElement('style');
     st.textContent = '@media (prefers-color-scheme: light){:root:root:not([data-theme="dark"]){' + GUN + '}}:root:root[data-theme="light"]{' + GUN + '}' +
