@@ -13,12 +13,12 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=140"></script>
+<script src="moduller.js?v=141"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=140">
+<link rel="stylesheet" href="kalip.css?v=141">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -1313,7 +1313,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   </section>
 
   <div class="gb3">
-    <div class="kart s2">
+    <div class="ds-bolum kart s2">
       <h3>Alacağın Dağılımı<small>Borçlu firmalar, mesaj gönderilebilirliğe göre</small></h3>
       <div class="seg" id="seg" role="img" aria-label="Alacağın gönderilebilirlik dağılımı"></div>
       <div class="leg leg5">
@@ -1325,7 +1325,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
       </div>
       <div hidden><span id="gbYapT"></span><div id="gbYap"></div></div>
     </div>
-    <div class="kart" id="gbHat">
+    <div class="ds-bolum kart" id="gbHat">
       <h3>Hatırlatma<small id="gbGun"></small></h3>
       <b id="gbHatT" style="font-size:14px">Hatırlatma durumu</b>
       <span id="gbHatA" class="sub"></span>
@@ -1333,21 +1333,21 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
       <div style="margin-top:auto"><button class="ds-dugme ana" id="gbHatGit">Hatırlatmaya Git</button></div>
     </div>
 
-    <div class="kart" style="grid-column:1/-1"><h3>Son Ödemeler<small>En son ödendi işaretlenenler</small></h3><div class="gl" id="gbOd"></div></div>
-    <div class="kart" style="display:none"><h3>Son Gönderilen Mesajlar<small id="gbSonT"></small></h3><div class="gl" id="gbSon"></div></div>
+    <div class="ds-bolum kart" style="grid-column:1/-1"><h3>Son Ödemeler<small>En son ödendi işaretlenenler</small></h3><div class="gl" id="gbOd"></div></div>
+    <div class="ds-bolum kart" style="display:none"><h3>Son Gönderilen Mesajlar<small id="gbSonT"></small></h3><div class="gl" id="gbSon"></div></div>
   </div>
 
   <div class="gb3" id="istBas" style="grid-template-columns:1fr">
-    <div class="kart s2"><h3>Toplam Alacağın Seyri<small>Her gün için kaydedilen toplam alacak (TL)</small></h3><div id="gTrend"></div></div>
-    <div class="kart" style="display:none"><h3>Son 14 Günde Tahsilat<small id="gTahT">Ödendi işaretlenen tutarlar (TL)</small></h3><div id="gTah"></div></div>
-    <div class="kart"><h3>En Yüksek Borçlu 10 Firma<small id="gTopT"></small></h3><div class="bl" id="gTop"></div></div>
-    <div class="kart" style="display:none"><h3>Borç Dilimleri<small>Borçlu firmaların tutara göre dağılımı</small></h3><div class="bl" id="gDil"></div></div>
-    <div class="kart" style="display:none"><h3>Ulaşılabilirlik<small>Borçlu firmalarda hangi iletişim bilgisi var</small></h3><div class="bl" id="gKan"></div></div>
+    <div class="ds-bolum kart s2"><h3>Toplam Alacağın Seyri<small>Her gün için kaydedilen toplam alacak (TL)</small></h3><div id="gTrend"></div></div>
+    <div class="ds-bolum kart" style="display:none"><h3>Son 14 Günde Tahsilat<small id="gTahT">Ödendi işaretlenen tutarlar (TL)</small></h3><div id="gTah"></div></div>
+    <div class="ds-bolum kart"><h3>En Yüksek Borçlu 10 Firma<small id="gTopT"></small></h3><div class="bl" id="gTop"></div></div>
+    <div class="ds-bolum kart" style="display:none"><h3>Borç Dilimleri<small>Borçlu firmaların tutara göre dağılımı</small></h3><div class="bl" id="gDil"></div></div>
+    <div class="ds-bolum kart" style="display:none"><h3>Ulaşılabilirlik<small>Borçlu firmalarda hangi iletişim bilgisi var</small></h3><div class="bl" id="gKan"></div></div>
   </div>
   </div>
 
   <div id="vHat" style="display:flex;flex-direction:column;gap:16px" hidden>
-  <section class="takvim" id="takvim">
+  <section class="ds-bolum takvim" id="takvim">
     <div class="ad"><b id="tkBas">Hatırlatma takvimi yükleniyor…</b><span id="tkAlt"></span></div>
     <div class="actions">
       <button class="ds-dugme" id="tkAyar" title="Takvim ve mesaj metinleri">Takvim Ayarları</button>
@@ -1362,43 +1362,43 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 
   <h2 class="bolum">Elle Gönderilenler</h2>
   <div class="adimlar">
-    <div class="adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></b><span>Fatura sonrası</span></div>
+    <div class="ds-bolum adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></b><span>Fatura sonrası</span></div>
       <div class="ic"><div class="bs"><b>Ödeme Bildirimi</b><span class="pill p-yok">Siz başlatırsınız</span></div>
         <div class="ac">Borçları güncelledikten sonra gönderin. Ödeme linki, kredi kartı ve havale bilgisi içerir.</div>
         <div class="sy" id="tkFbN"></div></div>
       <div class="bt"><button id="tkFb" class="ds-dugme ana">Gönder</button><button class="ds-dugme" data-onz="fb">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="fb" hidden></pre></div>
-    <div class="adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></b><span>Ödeme sonrası</span></div>
+    <div class="ds-bolum adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></b><span>Ödeme sonrası</span></div>
       <div class="ic"><div class="bs"><b>Teşekkür Mesajı</b><span class="pill p-yok">Siz başlatırsınız</span></div>
         <div class="ac">Bugün ödendi işaretlenen ya da Paraşüt dökümünde borcu kapanan firmalara teşekkür.</div>
         <div class="sy" id="tkTskN"></div></div>
       <div class="bt"><button id="tkTsk" class="ds-dugme ana">Gönder</button><button class="ds-dugme" data-onz="tsk">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="tsk" hidden></pre></div>
-    <div class="adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M3 3l18 18"/></svg></b><span>Hat Kesim</span></div>
+    <div class="ds-bolum adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M3 3l18 18"/></svg></b><span>Hat Kesim</span></div>
       <div class="ic"><div class="bs"><b>Hattı Kesilecek Firmalar</b><span class="pill p-yok">Teknik Desteğe Tek Mesaj</span></div>
         <div class="ac">Firmaları buradan ya da müşteri kartından listeye alın. İşaretli firmalar tek mesajla teknik destek hattına (0850) gider; daha önce gönderilenler işaretsiz gelir, tekrar göndermek isterseniz işaretleyin. Ödeme gelince firma "Hattı Açılacak" listesine kendiliğinden geçer.</div>
         <div class="sy" id="hatN"></div></div>
       <div class="bt"><a id="hatK" class="ds-dugme ana hl" target="_blank" rel="noopener" href="#">Gönder</a><a id="hatA" class="ds-dugme hl" target="_blank" rel="noopener" href="#">Gönder</a><button class="ds-dugme" id="hatGor">Mesajı Gör</button><button class="ds-dugme" id="hatKop" type="button">Mesajı Kopyala</button></div>
       <pre class="prev" id="hatPrev" hidden></pre><div id="hatLst" class="hl-wrap"></div><datalist id="hatFirmalar"></datalist></div>
-    <div class="adm" id="kisCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M16 2l6 6M22 2l-6 6"/></svg></b><span>Kısıtlı</span></div>
+    <div class="ds-bolum adm" id="kisCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M16 2l6 6M22 2l-6 6"/></svg></b><span>Kısıtlı</span></div>
       <div class="ic"><div class="bs"><b>Hattınız Kısıtlandı Mesajı</b><span class="pill p-sent">Müşteriye</span></div>
         <div class="ac">Hattı kesilen firmalara "hattınız kısıtlanmıştır" bilgisi ve ödeme linki. Firma, hat listesinde "Kesildi" denince buraya düşer; ödeyince kendiliğinden çıkar. WhatsApp Yetkili numarasına gider; SMS tüm cep numaralarına kuyruğa eklenir. Metin Ayarlar'da.</div>
         <div class="sy" id="kisN"></div></div>
       <div class="bt"><button class="ds-dugme" data-onz="kisit">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="kisit" hidden></pre><div id="kisLst" class="hl-wrap"></div></div>
-    <div class="adm" id="acCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M15 3l2 2 4-4"/></svg></b><span>Hat Açıldı</span></div>
+    <div class="ds-bolum adm" id="acCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M15 3l2 2 4-4"/></svg></b><span>Hat Açıldı</span></div>
       <div class="ic"><div class="bs"><b>Hattınız Kullanıma Açıldı Mesajı</b><span class="pill p-hazir">Müşteriye</span></div>
         <div class="ac">Hattı açılan firmalara "Hattınız kullanıma açılmıştır" mesajı. Firma, hat listesinde "Hat Açıldı" denince buraya düşer. WhatsApp Yetkili numarasına gider; SMS tüm cep numaralarına kuyruğa eklenir. Metin Ayarlar'da.</div>
         <div class="sy" id="acN"></div></div>
       <div class="bt"><button class="ds-dugme" data-onz="acildi">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="acildi" hidden></pre><div id="acLst" class="hl-wrap"></div></div>
-    <div class="adm" id="durCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9h6v6H9z"/></svg></b><span>Durduruldu</span></div>
+    <div class="ds-bolum adm" id="durCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9h6v6H9z"/></svg></b><span>Durduruldu</span></div>
       <div class="ic"><div class="bs"><b>Hizmet Durduruldu Mesajı</b><span class="pill p-krit">Müşteriye</span></div>
         <div class="ac">Santrali tamamen durdurulan ve kapatılan firmalara bilgi mesajı (link yok, ödeme için info@ adresi). Firma, kısıtlı listesinde "Hizmeti Durdur" denince buraya düşer; ödeyince Açılacaklar'a geçer. WhatsApp Yetkili numarasına gider; SMS tüm cep numaralarına kuyruğa eklenir. Metin Ayarlar'da.</div>
         <div class="sy" id="durN"></div></div>
       <div class="bt"><button class="ds-dugme" data-onz="dur">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="dur" hidden></pre><div id="durLst" class="hl-wrap"></div></div>
-    <div class="adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></b><span>SMS</span></div>
+    <div class="ds-bolum adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></b><span>SMS</span></div>
       <div class="ic"><div class="bs"><b>SMS Kuyruğu</b><span class="pill p-yok">Onaylı başlıkla gider</span></div>
         <div class="ac">Paneldeki SMS butonlarına basılan mesajlar firmanın kayıtlı tüm cep numaralarına (Yetkili, GSM 1-3, WhatsApp) ayrı ayrı sıraya girer ve SMS firmanızın API'si üzerinden onaylı başlığınızla gönderilir. Barter firmalar kuyruğa hiç giremez.</div>
         <div class="sy" id="smsN"></div></div>
@@ -1409,7 +1409,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   </div>
 
   <div id="vAsis" style="display:flex;flex-direction:column;gap:16px" hidden>
-    <section class="kart">
+    <section class="ds-bolum kart">
       <h3>Tahsilat Asistanı<small>Sistemdeki güncel verilere bakarak sorunuzu yanıtlar. Veride olmayan bir şeyi bilemez.</small></h3>
       <div class="hiz" id="asHiz">
         <button class="ds-cip" data-soru="Bugün ne oldu? Bugünün tahsilat raporunu çıkar: kimler ödedi, kimlere mesaj gönderildi, toplam ne değişti, bekleyen ne var.">Bugün ne oldu?</button>
@@ -1420,7 +1420,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
       </div>
       <div class="sor"><textarea id="asSoru" rows="2" placeholder="Bir soru yazın, örneğin: Bu hafta en çok kimden tahsilat yaptık?"></textarea><button class="ds-dugme ana" id="asGit">Sor</button></div>
     </section>
-    <section class="kart" id="asKart" hidden>
+    <section class="ds-bolum kart" id="asKart" hidden>
       <div class="foot" style="justify-content:space-between"><b id="asBas" style="font-size:14px"></b><span><button class="ds-dugme" id="asKop">Kopyala</button> <button class="ds-dugme" id="asDur">Durdur</button></span></div>
       <div class="cevap" id="asCev" aria-live="polite"></div>
     </section>
@@ -1428,7 +1428,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   </div>
 
   <div id="vTkv" style="display:flex;flex-direction:column;gap:16px" hidden>
-  <div class="kart" id="tkvKart"><h3>Tahsilat Takvimi<small id="tkvAlt">Güne dokunun, o gün ödeyen firmalar görünsün</small></h3>
+  <div class="ds-bolum kart" id="tkvKart"><h3>Tahsilat Takvimi<small id="tkvAlt">Güne dokunun, o gün ödeyen firmalar görünsün</small></h3>
     <div class="tkv-bas"><button class="ds-simge kucuk cerceve" type="button" id="tkvOnce" aria-label="Önceki Ay">‹</button><b id="tkvAy"></b><button class="ds-simge kucuk cerceve" type="button" id="tkvSonra" aria-label="Sonraki Ay">›</button><span id="tkvTop"></span></div>
     <div class="tkv" id="tkvGrid"></div><div id="tkvGun"></div></div>
   </div>
@@ -1440,12 +1440,12 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
     <div class="ot-uyari kotu" id="otDurNot" hidden>Tüm çekimler durduruldu. Yeniden başlatana kadar hiçbir karttan para çekilmez.</div>
     <div class="ot-uyari" id="otBayat" hidden></div>
     <section class="ds-serit ot-kpi" id="otKpi"></section>
-    <div class="kart"><h3 id="otBas"></h3>
+    <div class="ds-bolum kart"><h3 id="otBas"></h3>
       <input class="ot-ara" id="otAra" type="search" placeholder="Firma Ara" aria-label="Firma Ara">
       <div class="ot-lst" id="otLst"></div></div>
-    <div class="kart"><h3>Yaklaşan Çekimler<small id="otYakAlt"></small></h3>
+    <div class="ds-bolum kart"><h3>Yaklaşan Çekimler<small id="otYakAlt"></small></h3>
       <div id="otYak"></div></div>
-    <div class="kart"><h3>Çekim Sonuçları<small>Son 30 işlem</small></h3>
+    <div class="ds-bolum kart"><h3>Çekim Sonuçları<small>Son 30 işlem</small></h3>
       <div class="ot-lst" id="otSon"></div></div>
   </div>
 <!--OT-VIEW-END-->
@@ -1468,24 +1468,24 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 <!--GD-VIEW-END-->
   <div id="vIst" style="display:flex;flex-direction:column;gap:16px" hidden>
     <div class="ihead"><div><h2 class="bolum" style="margin:0">İstatistik</h2><div class="sub" id="iAlt"></div></div></div>
-    <details class="ist-bol" data-ik="tah"><summary><span class="iso" aria-hidden="true"></span><b>Tahsilat Analizi</b><span>Alacak, tahsilat, kanal, sektör ve yaşlandırma</span></summary><div class="ist-ic">
+    <details class="ds-bolum ist-bol" data-ik="tah"><summary><span class="iso" aria-hidden="true"></span><b>Tahsilat Analizi</b><span>Alacak, tahsilat, kanal, sektör ve yaşlandırma</span></summary><div class="ist-ic">
     <section class="ds-serit" id="iKpi"></section>
     <div class="gb3">
-      <div class="kart s2"><h3>Açık Alacağın Seyri<small>Her gün kaydedilen toplam açık alacak (TL). Düşen çizgi tahsilatın arttığını gösterir.</small></h3><div id="iTrend"></div></div>
-      <div class="kart"><h3>Haftalık Tahsilat<small id="iHafT">1 Aralık’tan beri, haftalık (TL)</small></h3><div id="iHaf"></div></div>
-      <div class="kart s2"><h3>Günlük Tahsilat<small id="iGunT">1 Aralık’tan beri (TL)</small></h3><div id="iGun"></div></div>
-      <div class="kart"><h3>Kanal Performansı<small>Son 30 günde mesaj açılan firmalar ve mesajdan sonra ödeyenler</small></h3><div class="kl" id="iKan"></div></div>
-      <div class="kart"><h3>Alacak Yoğunlaşması<small id="iParT">Firmaların ne kadarı alacağın ne kadarını tutuyor</small></h3><div id="iPar"></div></div>
-      <div class="kart"><h3>Sektöre Göre Açık Alacak<small>Firma sayısı ve tutar</small></h3><div class="kl" id="iSek"></div></div>
-      <div class="kart"><h3>İle Göre Açık Alacak<small>En yüksek 8 il</small></h3><div class="kl" id="iIl"></div></div>
-      <div class="kart"><h3>Borç Büyüklüğü Dağılımı<small>Borçlu firmaların tutar aralıklarına göre dağılımı</small></h3><div class="kl" id="iDil"></div></div>
-      <div class="kart"><h3>Bu Ayın Hatırlatma Hunisi<small id="iHunT"></small></h3><div class="kl" id="iHun"></div></div>
-      <div class="kart"><h3>Alacak Yaşlandırma<small>Vadesi geçen gün sayısına göre</small></h3><div id="iYas"></div></div>
-      <div class="kart s2"><h3>En Yüksek Borçlu 10 Firma<small>Tıklayınca müşteri açılır</small></h3><div class="gl" id="iTop"></div></div>
-      <div class="kart"><h3>İletişim Bilgisi Kapsamı<small>Borçlu firmalarda hangi bilgi var</small></h3><div class="kl" id="iKap"></div></div>
+      <div class="ds-bolum kart s2"><h3>Açık Alacağın Seyri<small>Her gün kaydedilen toplam açık alacak (TL). Düşen çizgi tahsilatın arttığını gösterir.</small></h3><div id="iTrend"></div></div>
+      <div class="ds-bolum kart"><h3>Haftalık Tahsilat<small id="iHafT">1 Aralık’tan beri, haftalık (TL)</small></h3><div id="iHaf"></div></div>
+      <div class="ds-bolum kart s2"><h3>Günlük Tahsilat<small id="iGunT">1 Aralık’tan beri (TL)</small></h3><div id="iGun"></div></div>
+      <div class="ds-bolum kart"><h3>Kanal Performansı<small>Son 30 günde mesaj açılan firmalar ve mesajdan sonra ödeyenler</small></h3><div class="kl" id="iKan"></div></div>
+      <div class="ds-bolum kart"><h3>Alacak Yoğunlaşması<small id="iParT">Firmaların ne kadarı alacağın ne kadarını tutuyor</small></h3><div id="iPar"></div></div>
+      <div class="ds-bolum kart"><h3>Sektöre Göre Açık Alacak<small>Firma sayısı ve tutar</small></h3><div class="kl" id="iSek"></div></div>
+      <div class="ds-bolum kart"><h3>İle Göre Açık Alacak<small>En yüksek 8 il</small></h3><div class="kl" id="iIl"></div></div>
+      <div class="ds-bolum kart"><h3>Borç Büyüklüğü Dağılımı<small>Borçlu firmaların tutar aralıklarına göre dağılımı</small></h3><div class="kl" id="iDil"></div></div>
+      <div class="ds-bolum kart"><h3>Bu Ayın Hatırlatma Hunisi<small id="iHunT"></small></h3><div class="kl" id="iHun"></div></div>
+      <div class="ds-bolum kart"><h3>Alacak Yaşlandırma<small>Vadesi geçen gün sayısına göre</small></h3><div id="iYas"></div></div>
+      <div class="ds-bolum kart s2"><h3>En Yüksek Borçlu 10 Firma<small>Tıklayınca müşteri açılır</small></h3><div class="gl" id="iTop"></div></div>
+      <div class="ds-bolum kart"><h3>İletişim Bilgisi Kapsamı<small>Borçlu firmalarda hangi bilgi var</small></h3><div class="kl" id="iKap"></div></div>
     </div>
     <div class="sub kural">Tahsilat rakamları, sistemde "Ödendi" işaretlenen ve Paraşüt dökümünde borcu kapanan ödemelerden hesaplanır; 19 Kasım 2026 öncesi ödeme kaydı yoktur. Mesaj rakamları buton tıklamalarıdır; WhatsApp'ta "Gönder"e basılıp basılmadığı bilinemez.</div></div></details>
-    <details class="ist-bol" data-ik="gid" hidden><summary><span class="iso" aria-hidden="true"></span><b>Gider Analizi</b><span>Aylık gider, en çok harcanan etiketler, kalan banka borcu</span></summary><div class="ist-ic" id="istGidIc"></div></details>
+    <details class="ds-bolum ist-bol" data-ik="gid" hidden><summary><span class="iso" aria-hidden="true"></span><b>Gider Analizi</b><span>Aylık gider, en çok harcanan etiketler, kalan banka borcu</span></summary><div class="ist-ic" id="istGidIc"></div></details>
   </div>
 
   <div id="vList" style="display:flex;flex-direction:column;gap:16px" hidden>
@@ -2148,7 +2148,7 @@ function durCiz(){ const el=$('durLst'); if(!el) return; const L=hatListe('kapan
 function hatLstCiz(){ const el=$('hatLst'); if(!el) return; const fm=s=>s?new Date(s.replace(' ','T')).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
   const G=[['kesilecek','Kesilecekler',[['kesildi','Kesildi'],['','Listeden Çıkar']],1],['kesildi','Kesilenler',[['acilacak','Açılacağa Al'],['kapandi','Hizmeti Durdur'],['','Listeden Çıkar']],0],['kapandi','Hizmeti Durdurulanlar',[['acilacak','Açılacağa Al'],['kesildi','Kısıtlıya Geri Al']],0],['acilacak','Açılacaklar',[['','Hat Açıldı'],['kesildi','Kesik Kalsın']],1]];
   el.innerHTML=(HPEND?'<div class="hl-onay"><b>WhatsApp\'ta mesajı gönderdiniz mi?</b> '+HPEND.ids.length+' firma ('+(HPEND.d==='kesilecek'?'Kesilecekler':'Açılacaklar')+')<span><button type="button" class="ds-dugme ana" data-hpok="1">Evet, Gönderdim</button><button class="ds-dugme" type="button" data-hpno="1">Hayır, Gönderilmedi</button></span></div>':'')+G.map(([d,ad,bt,sec])=>{ const L=hatListe(d);
-    return '<details class="hl-g" data-hg="'+d+'"'+(HAC.has(d)?' open':'')+'><summary><h4>'+ad+' <small>'+L.length+' firma'+(sec&&L.length?' · '+L.filter(m=>!hatBil(m)).length+' gönderilmedi':'')+'</small><i class="ok" aria-hidden="true"></i></h4></summary>'+(L.length?L.map(m=>{ const on=m.id in HSEL?HSEL[m.id]:!hatBil(m);
+    return '<details class="ds-bolum hl-g" data-hg="'+d+'"'+(HAC.has(d)?' open':'')+'><summary><h4>'+ad+' <small>'+L.length+' firma'+(sec&&L.length?' · '+L.filter(m=>!hatBil(m)).length+' gönderilmedi':'')+'</small><i class="ok" aria-hidden="true"></i></h4></summary>'+(L.length?L.map(m=>{ const on=m.id in HSEL?HSEL[m.id]:!hatBil(m);
       return '<div class="hl-r">'+(sec?'<label><input type="checkbox" data-hsel="'+esc(m.id)+'"'+(on?' checked':'')+'><span>'+esc(m.ad)+'</span></label>':'<label style="cursor:default"><span>'+esc(m.ad)+'</span></label>')+
         '<span class="amt2">'+tl(m.borc)+' TL</span>'+(sec?'<span class="dur'+(hatBil(m)?' ok2':'')+'">'+(hatBil(m)?'Yusuf\'a Gönderildi '+fm(m.hat.y.t):'Gönderilmedi')+'</span>':'')+
         bt.map(([nd,lb])=>'<button class="ds-dugme" type="button" data-hl="'+esc(m.id)+'" data-hd="'+nd+'">'+lb+'</button>').join('')+'</div>'; }).join(''):'<div class="hl-bos">Liste boş.</div>')+
@@ -2204,7 +2204,7 @@ function takvimCiz(ms){ const {A,akt,sonraki}=aktifAdim(); const fmt=g=>g+' '+ne
   const ayAd=new Date().toLocaleDateString('tr-TR',{month:'long'}); $('tkAy').textContent=new Date().toLocaleDateString('tr-TR',{month:'long',year:'numeric'});
   $('tkKart').innerHTML=A.liste.map(x=>{ const gon=say(x.sid), bek=x.gun<=A.bugun?adimHedef(ms,x.sid,A.ay).filter(y=>!y.neden).length:null, on=akt&&x.sid===akt.sid;
     const dur=on?['p-on','Şu an aktif']:x.gun<=A.bugun?['p-yok','Tarihi geçti']:x===sonraki?['p-sent','Sıradaki']:['p-yok','Bekliyor'];
-    return '<div class="adm'+(on?' on':x.gun<=A.bugun?' gec':'')+'"><div class="tar"><b>'+x.gun+'</b><span>'+esc(ayAd)+'</span></div><div class="ic"><div class="bs"><b>'+esc(x.ad)+'</b><span class="pill '+dur[0]+'">'+dur[1]+'</span></div><div class="ac">'+esc(ACK[x.sid]||'')+'</div><div class="sy">'+gon+' firmaya gönderildi'+(bek===null?' · tarihi gelince açılır':(on?' · '+bek+' firma bekliyor':' · '+bek+' firma almadı (aktif adım gönderilirse gerek kalmaz)'))+'</div></div>'+
+    return '<div class="ds-bolum adm'+(on?' on':x.gun<=A.bugun?' gec':'')+'"><div class="tar"><b>'+x.gun+'</b><span>'+esc(ayAd)+'</span></div><div class="ic"><div class="bs"><b>'+esc(x.ad)+'</b><span class="pill '+dur[0]+'">'+dur[1]+'</span></div><div class="ac">'+esc(ACK[x.sid]||'')+'</div><div class="sy">'+gon+' firmaya gönderildi'+(bek===null?' · tarihi gelince açılır':(on?' · '+bek+' firma bekliyor':' · '+bek+' firma almadı (aktif adım gönderilirse gerek kalmaz)'))+'</div></div>'+
       '<div class="bt">'+(bek&&on?'<button class="ds-dugme ana" data-gon="'+x.sid+'">Gönder ('+bek+')</button>':bek?'<button class="ds-dugme" data-gon="'+x.sid+'" title="Bu adımın tarihi geçti. Aynı firmaya kısa sürede birden fazla mesaj gitmemesi için önce aktif adımı gönderin.">Yine de Gönder ('+bek+')</button>':'')+'<button class="ds-dugme" data-onz="'+x.sid+'">Mesajı Gör</button></div><pre class="prev" data-onzk="'+x.sid+'" hidden></pre></div>'; }).join('');
   const fbn=fbHedef(ms,A.ay).filter(y=>!y.neden).length; $('tkFbN').textContent=say('fb')+' firmaya gönderildi · '+fbn+' firma bekliyor'; $('tkFb').textContent='Gönder ('+fbn+')'; $('tkFb').disabled=!fbn;
   $('tkTskN').textContent='Bugün ödeyen '+tskHedef(ms).filter(y=>!y.neden).length+' firma teşekkür bekliyor'; $('tkLim').textContent=(Number(TK.lim)||20)+' mesaj';
@@ -2387,14 +2387,14 @@ function asListe(L,alan,bos){ if(!L.length) return '<div class="bos2">'+bos+'</d
 function asOzetCiz(){ const el=$('asOzet'); if(!el||gorunum!=='asistan') return; const ms=all(), br=ms.filter(m=>Number(m.borc)>0&&!m.barter), top=br.reduce((s,m)=>s+Number(m.borc),0), ay=bugun().slice(0,7);
   const od=Object.values((LOG['log-'+ay]||{}).od||{}).filter(e=>e&&Number(e.tutar)>0), odT=od.reduce((s,e)=>s+Number(e.tutar),0), odF=new Set(od.map(e=>e.id)).size;
   const kutu=(a,v,alt)=>'<div class="ds-kutu"><span>'+a+'</span><b>'+v+'</b><em>'+alt+'</em></div>';
-  let h='<section class="kart as-bol"><h3>Bu Ay Durum<small>'+AS_AY[+ay.slice(5)-1]+' '+ay.slice(0,4)+', bugüne kadar</small></h3><div class="ds-serit gd-ozet3">'+kutu('Tahsil Edilen',asTl(odT)+' TL',odF+' firma ödedi')+kutu('Kalan Alacak',asTl(top)+' TL',br.length+' borçlu firma')+kutu('Kritik Firma',br.filter(m=>m.kritik).length,asTl(br.filter(m=>m.kritik).reduce((s,m)=>s+Number(m.borc),0))+' TL')+kutu('Ödeme Sözü Veren',br.filter(m=>m.soz&&m.soz.t).length,'borçlu firmalar içinde')+'</div></section>';
+  let h='<section class="ds-bolum kart as-bol"><h3>Bu Ay Durum<small>'+AS_AY[+ay.slice(5)-1]+' '+ay.slice(0,4)+', bugüne kadar</small></h3><div class="ds-serit gd-ozet3">'+kutu('Tahsil Edilen',asTl(odT)+' TL',odF+' firma ödedi')+kutu('Kalan Alacak',asTl(top)+' TL',br.length+' borçlu firma')+kutu('Kritik Firma',br.filter(m=>m.kritik).length,asTl(br.filter(m=>m.kritik).reduce((s,m)=>s+Number(m.borc),0))+' TL')+kutu('Ödeme Sözü Veren',br.filter(m=>m.soz&&m.soz.t).length,'borçlu firmalar içinde')+'</div></section>';
   h+=esKartlar();
-  if(!OH.bas){ el.innerHTML=h+'<section class="kart as-bol"><h3>Ödeme Alışkanlıkları</h3><div class="bos2">Ödeme geçmişi henüz yüklenmedi. Geçmiş yüklenince geciktirenler, düzenli ödeyenler, yıllık ödeme ve otomatik talimat adayları burada görünür.</div></section>'; return; }
-  const Z=ohAnaliz(), N=Z.N; if(N<3){ el.innerHTML=h+'<section class="kart as-bol"><h3>Ödeme Alışkanlıkları</h3><div class="bos2">Değerlendirme için en az 3 tam ay gerekir; şu an '+N+' ay var.</div></section>'; return; }
+  if(!OH.bas){ el.innerHTML=h+'<section class="ds-bolum kart as-bol"><h3>Ödeme Alışkanlıkları</h3><div class="bos2">Ödeme geçmişi henüz yüklenmedi. Geçmiş yüklenince geciktirenler, düzenli ödeyenler, yıllık ödeme ve otomatik talimat adayları burada görünür.</div></section>'; return; }
+  const Z=ohAnaliz(), N=Z.N; if(N<3){ el.innerHTML=h+'<section class="ds-bolum kart as-bol"><h3>Ödeme Alışkanlıkları</h3><div class="bos2">Değerlendirme için en az 3 tam ay gerekir; şu an '+N+' ay var.</div></section>'; return; }
   const don=AS_AY[+Z.A[0].slice(5)-1]+' – '+AS_AY[+Z.A[N-1].slice(5)-1]+' '+Z.A[N-1].slice(0,4), gT=Z.geciktiren.reduce((s,r)=>s+r.borc,0), yT=Z.yillik.reduce((s,r)=>s+r.ort,0), tT=Z.talimat.reduce((s,r)=>s+r.ort,0);
   const iT=Z.ilk10L.reduce((s,r)=>s+r.ort,0), iOd=Z.ilk10L.filter(r=>r.bu), iBek=Z.ilk10L.filter(r=>!r.bu), gunNo=+bugun().slice(8,10);
   const ad3=L=>L.slice(0,3).map(r=>esc(r.m.ad.replace(/\.+$/,''))).join(', ');
-  h+='<section class="kart as-bol"><h3>Yol Haritası<small>'+don+' ödemelerine ve bugünkü borçlara göre, sırayla yapılacaklar</small></h3><ol class="as-yol">'+
+  h+='<section class="ds-bolum kart as-bol"><h3>Yol Haritası<small>'+don+' ödemelerine ve bugünkü borçlara göre, sırayla yapılacaklar</small></h3><ol class="as-yol">'+
     (Z.geciktiren.length?'<li><b>Önce Geciktirenleri Arayın.</b> '+Z.geciktiren.length+' firma hem borçlu hem de son '+N+' ayda ödemesini aksatmış; toplam borçları '+asTl(gT)+' TL. En yüksek borçlular: '+ad3(Z.geciktiren)+'.</li>':'<li><b>Geciktiren Yok.</b> Borçlu firmalar içinde ödemesini sürekli aksatan görünmüyor.</li>')+
     (Z.yillik.length?'<li><b>Yıllık Peşin Ödeme Teklif Edin.</b> '+Z.yillik.length+' firma her ay, ayın ilk 10 gününde ödüyor; aylık ödemelerinin toplamı '+asTl(yT)+' TL. Hepsi yıllık öderse 12 aylık tutar '+asTl(yT*12)+' TL eder. En büyükleri: '+ad3(Z.yillik)+'.</li>':'')+
     (gunNo>15?(Z.carpi.length?'<li><b>Ayın 15\'ini Geçenler.</b> '+Z.carpi.length+' borçlu firma bu ay hâlâ ödemedi; toplam '+asTl(Z.carpi.reduce((s,r)=>s+r.borc,0))+' TL. En yüksek borçlular: '+ad3(Z.carpi)+'.</li>':'<li><b>Ayın 15\'ini Geçen Yok.</b> Borçlu firmaların hepsi bu ay ödeme yaptı.</li>'):'<li><b>Ayın 15\'i Sınır.</b> Bugün ayın '+gunNo+'\'i; şu an '+Z.carpi.length+' borçlu firma bu ay henüz ödemedi. 15\'inden sonra ödemeyenler ayrı listede işaretlenir.</li>')+
@@ -2403,7 +2403,7 @@ function asOzetCiz(){ const el=$('asOzet'); if(!el||gorunum!=='asistan') return;
     '<li><b>Hatırlatma Zamanı.</b> Son '+N+' ayda '+Z.odemeSay+' ödemenin %'+Z.ilk10+'\'i ayın ilk 10 gününde geldi. '+(Z.ilk10>=60?'Ödeme bildirimi ayın ilk günlerinde gitmeli; 10\'undan sonra ödemeyenler ayrı takip edilmeli.':'Ödemeler aya yayılıyor; hatırlatmaları ayın ortasında sıklaştırın.')+'</li>'+
     (Z.toplu.length?'<li><b>Yıllık ya da Toplu Ödeyenler.</b> '+Z.toplu.length+' firma yıllık ya da birkaç ayı tek seferde ödüyor; aylık listelerde sayılmadılar; bunlara aylık hatırlatma yerine dönem başında tek teklif gönderin.</li>':'')+'</ol></section>';
   let acikL=[]; try{ acikL=JSON.parse(localStorage.getItem('asAcik')||'[]'); }catch(e){}
-  const bol=(bas,alt,L,alan,bos,top)=>'<details class="kart as-bol gd-acil gd-ac" data-ask="'+esc(bas)+'"'+(acikL.includes(bas)?' open':'')+'><summary><h3>'+bas+' <em class="as-say">'+L.length+'</em><small>'+alt+'</small></h3>'+(top?'<b class="v">'+top+'</b>':'')+'<span class="ok" aria-hidden="true"></span></summary>'+asListe(L,alan,bos)+'</details>';
+  const bol=(bas,alt,L,alan,bos,top)=>'<details class="ds-bolum kart as-bol gd-acil gd-ac" data-ask="'+esc(bas)+'"'+(acikL.includes(bas)?' open':'')+'><summary><h3>'+bas+' <em class="as-say">'+L.length+'</em><small>'+alt+'</small></h3>'+(top?'<b class="v">'+top+'</b>':'')+'<span class="ok" aria-hidden="true"></span></summary>'+asListe(L,alan,bos)+'</details>';
   const tB=L=>asTl(L.reduce((s,r)=>s+r.borc,0))+' TL', tO=L=>'Ayda '+asTl(L.reduce((s,r)=>s+r.ort,0))+' TL';
   h+=bol('İlk 10 Günde Ödeyenler','Ödemesini genelde ayın ilk 10 gününde yapanlar; bu ay henüz ödemeyenler üstte',Z.ilk10L,r=>(r.bu?'Bu Ay Ödedi · ayın '+r.bu[0]+'. günü':(gunNo>10?'Bu Ay Gecikti':'Bu Ay Bekleniyor'))+' · genelde ayın '+r.gun+'. günü · ayda '+asTl(r.ort)+' TL','Aday yok.',tO(Z.ilk10L));
   h+=
@@ -2423,7 +2423,7 @@ function esKartlar(){ const ids=new Set(all().map(m=>m.id)), ad={}; all().forEac
     '<div class="es-s">'+(u.o||[]).filter(i=>ids.has(i)).map(i=>'<button type="button" class="ds-dugme ana" data-ese="'+esc(i)+'">Evet: '+esc(ad[i])+'</button>').join('')+
     '<input list="esFirmalar" placeholder="Firma Adı Yazın" aria-label="Firma Adı"><button class="ds-dugme" type="button" data-ese="">Eşleştir</button><button class="ds-dugme" type="button" data-ese="-">Müşteri Değil</button></div></div>';
   const G=esTum?L:L.slice(0,5);
-  return '<section class="kart as-bol"><h3>Kimin Adına Ödedi? <em class="as-say">'+L.length+'</em><small>Bu kişi ve firmaların ödemesi bir müşteri kartıyla eşleşmedi. Hangi firma adına ödediğini seçin; sistem bundan sonra hatırlar.</small></h3>'+G.map(kart).join('')+
+  return '<section class="ds-bolum kart as-bol"><h3>Kimin Adına Ödedi? <em class="as-say">'+L.length+'</em><small>Bu kişi ve firmaların ödemesi bir müşteri kartıyla eşleşmedi. Hangi firma adına ödediğini seçin; sistem bundan sonra hatırlar.</small></h3>'+G.map(kart).join('')+
     (L.length>5?'<button type="button" class="ds-dugme es-tum" data-estum="1">'+(esTum?'Daha Az Göster':'Tümünü Göster ('+L.length+')')+'</button>':'')+
     '<datalist id="esFirmalar">'+all().map(m=>'<option value="'+esc(m.ad)+'"></option>').join('')+'</datalist></section>'; }
 async function esEsle(k,id,yazi){ const u=(ES.b||{})[k]; if(!u) return;
@@ -2753,7 +2753,7 @@ function gdBorcKart(p,ym,n){ const ays=Array.from({length:n},(_,i)=>gdAyEkle(ym,
 function gdCizAy(ic,ym){ const o=gdAyOzet(ym), sonAy=gdAyEkle(ym,1)+'-01 00:00', bu=ym===gdBugunYm(), dv=GDA.devir, AP=gdAyPlani(ym), as=GDA.altSinir||200000, k=dv?gdKasa(sonAy):null, kal=AP.kalan+AP.kalanTah;
   let h='';
   if(dv){ const f=k.top-kal-as;
-    h+='<div class="gd-kasa gd-kasaO" data-gt="kasa" role="button" tabindex="0"><span>'+(bu?'Kasa (Şu An)':'Ay Sonu Kasa')+'<b>'+gdTl(k.top)+'</b></span><span>Ay Sonuna Kadar Ödenecek<b>'+tl(kal)+' TL</b></span><span>Birikime Gönderilebilir<b style="color:'+(f>0?'var(--good)':'var(--bad)')+'">'+(f>0?tl(f)+' TL':'Yok')+'</b></span><em>Kasa Ayrıntısı ›</em></div>'; }
+    h+='<div class="ds-bolum gd-kasa gd-kasaO" data-gt="kasa" role="button" tabindex="0"><span>'+(bu?'Kasa (Şu An)':'Ay Sonu Kasa')+'<b>'+gdTl(k.top)+'</b></span><span>Ay Sonuna Kadar Ödenecek<b>'+tl(kal)+' TL</b></span><span>Birikime Gönderilebilir<b style="color:'+(f>0?'var(--good)':'var(--bad)')+'">'+(f>0?tl(f)+' TL':'Yok')+'</b></span><em>Kasa Ayrıntısı ›</em></div>'; }
   // Bu ay çıkan: Dijital Santral, Banka Ödemeleri, Aile (ayrıntı kendi sayfasında)
   const B=GDA.planlar.filter(p=>gdPlanB(p)==='banka'&&(p.tur==='kart'||p.tur==='taksit')), bt=B.reduce((s,p)=>s+gdPlanTutar(p,ym),0), bk=B.reduce((s,p)=>s+gdPlanKalan(p,ym),0);
   const EM={santral:'İşletme giderleri · hareketleri gör',banka:'Bu ay planlanan '+tl(bt)+' TL · kalan borç '+tl(bk)+' TL',aile:'Şirket gideri sayılmaz · hareketleri gör'};
@@ -2761,7 +2761,7 @@ function gdCizAy(ic,ym){ const o=gdAyOzet(ym), sonAy=gdAyEkle(ym,1)+'-01 00:00',
   // Bu ayın ödemeleri: planlanan (silik) ve gerçekte ödenen yan yana
   const L=AP.P;
   if(L.length) h+='<div class="gd-2">'+['santral','banka','aile'].map(b=>{ const M=L.filter(x=>gdPlanB(x.p)===b); if(!M.length) return ''; const kl=x=>x.odendi?0:Math.max(0,x.v-x.od);
-    return '<div class="kart"><h3><i class="gd-dot b-'+b+'"></i> '+GD_BSL[b]+' · '+gdAyAd(ym)+' Ödemeleri<small>Ödeme girildikçe ya da banka dosyası yüklendikçe dolar</small></h3><div class="gl">'+
+    return '<div class="ds-bolum kart"><h3><i class="gd-dot b-'+b+'"></i> '+GD_BSL[b]+' · '+gdAyAd(ym)+' Ödemeleri<small>Ödeme girildikçe ya da banka dosyası yüklendikçe dolar</small></h3><div class="gl">'+
     M.map(x=>'<div class="r"><span class="a">'+(x.odendi?'✓ ':'')+esc(x.p.ad)+'</span><span class="s">'+esc([gdGunYaz(x.p.gun),x.odendi?'Ödendi':kl(x)>0?'Bekliyor: '+tl(kl(x)):x.tah?'tutar değişken':'Bekliyor'].filter(Boolean).join(' · '))+'</span><span class="v"><small class="gd-pl">Planlanan '+(x.v>0?(x.tah?'~ ':'')+tl(x.v):'—')+'</small>'+(x.od>0?'<span'+(x.odendi?' style="color:var(--good)"':'')+'>'+tl(x.od)+'</span>':'<span class="gd-pl">—</span>')+'</span></div>').join('')+'</div>'+
     (()=>{ const t=f=>M.reduce((s,x)=>s+f(x),0), tah=M.some(x=>x.tah); return gdToplamSat('Ödenen',tl(t(x=>x.od))+' TL','Planlanan '+(tah?'~ ':'')+tl(t(x=>x.v))+' · Bekleyen '+tl(t(kl))+(tah?' · değişkenler tahmini':'')); })()+'</div>'; }).join('')+'</div>';
   ic.innerHTML=h; }
@@ -2785,17 +2785,17 @@ function gdKasaCizgi(G,as){ if(G.length<2) return '<div class="bos2">Seyir çizg
     '<text x="'+L+'" y="'+(H-6)+'">'+gdTr(G[0].g).slice(0,5)+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end">'+gdTr(G[G.length-1].g).slice(0,5)+'</text></svg>'; }
 function gdCizKasa(ic,ym){ const dv=GDA.devir; if(!dv){ ic.innerHTML='<div class="gd-bos">Kasa, 1 Aralık 2026 kasa devri girilince görünür.<br><button type="button" class="ds-dugme ana" data-ga="devir" style="margin-top:10px">Kasa Devrini Gir</button></div>'; return; }
   const bu=ym===gdBugunYm(), sonAy=gdAyEkle(ym,1)+'-01 00:00', k=gdKasa(sonAy), kb=gdKasa(ym+'-01 00:00'), as=GDA.altSinir||200000, AP=gdAyPlani(ym), kal=AP.kalan+AP.kalanTah, f=k.top-kal-as, hs=gdHisse(sonAy), o=gdAyOzet(ym), fark=k.top-kb.top;
-  let h='<div class="gd-kasa"><div class="top"><span>'+(bu?'Kasa (Şu An)':'Ay Sonu Kasa')+'</span><b>'+gdTl(k.top)+'</b><span>Ay başı '+gdTl(kb.top)+' · <b style="font-size:13px;color:'+(fark>=0?'var(--good)':'var(--bad)')+'">'+(fark>=0?'+':'−')+tl(Math.abs(fark))+' TL</b></span><button class="ds-dugme" type="button" style="margin-left:auto" data-ga="devir">Devri Düzenle</button></div>'+
+  let h='<div class="ds-bolum gd-kasa"><div class="top"><span>'+(bu?'Kasa (Şu An)':'Ay Sonu Kasa')+'</span><b>'+gdTl(k.top)+'</b><span>Ay başı '+gdTl(kb.top)+' · <b style="font-size:13px;color:'+(fark>=0?'var(--good)':'var(--bad)')+'">'+(fark>=0?'+':'−')+tl(Math.abs(fark))+' TL</b></span><button class="ds-dugme" type="button" style="margin-left:auto" data-ga="devir">Devri Düzenle</button></div>'+
     '<div class="alt"><div>DenizBank Vadesiz<b>'+gdTl(k.banka)+'</b></div><div>Gecelik Vadeli<b>'+gdTl(k.kaptan)+'</b><small>Kasa içi, faiz işler</small></div><div>Elde Nakit<b>'+gdTl(k.nakit)+'</b></div>'+gdIyzKutu()+
     '<div>Hisse / Yatırım (Kasa Dışı)<b>'+gdTl(hs.v)+'</b><small>'+(hs.canli?'HEDGE FUND · '+esc(hs.t?gdTr(hs.t.slice(0,10))+' '+hs.t.slice(11,16):''):'Devir + aktarımlar')+(o.yatirim?' · bu ay '+tl(o.yatirim)+' TL gönderildi':'')+'</small></div></div></div>';
   if(bu) h+='<div class="ds-serit gd-bas gd-bas3"><div class="ds-kutu"><span>Ay Sonuna Kadar Ödenecek</span><b>'+tl(kal)+' TL</b><em>'+(AP.kalanTah?'Değişkenler tahmini · ':'')+'<button type="button" class="ds-bag" data-gt="ay">Ödemeler ›</button></em></div>'+
     '<div class="ds-kutu"><span>Alt Sınır</span><b>'+tl(as)+' TL</b><em>Kasa her gün bunun üstünde kalmalı · <button type="button" class="ds-bag" data-ga="alt-sinir">Değiştir</button></em></div>'+
     '<div class="ds-kutu"><span>Bugün Birikime Gönderilebilir</span><b style="color:'+(f>0?'var(--good)':'var(--bad)')+'">'+(f>0?tl(f)+' TL':'Yok')+'</b><em>Kasa − ödenecekler − alt sınır; gelmemiş tahsilat sayılmaz</em></div></div>';
   const G=gdKasaGun(ym), en=G.reduce((a,x)=>x.v<a.v?x:a,G[0]||{v:0,g:''});
-  h+='<div class="kart"><h3>Gün Gün Kasa<small>Her günün sonunda bankada ve elde olan para (hisse hariç). Kırmızı kesik çizgi alt sınır.'+(G.length?' En düşük gün '+gdTr(en.g)+': '+tl(en.v)+' TL'+(en.v<as?' — alt sınırın altında':''):'')+'</small></h3>'+gdKasaCizgi(G,as)+
+  h+='<div class="ds-bolum kart"><h3>Gün Gün Kasa<small>Her günün sonunda bankada ve elde olan para (hisse hariç). Kırmızı kesik çizgi alt sınır.'+(G.length?' En düşük gün '+gdTr(en.g)+': '+tl(en.v)+' TL'+(en.v<as?' — alt sınırın altında':''):'')+'</small></h3>'+gdKasaCizgi(G,as)+
     '<details class="gd-notd"><summary>Günlük Tablo</summary><div class="gl">'+G.slice().reverse().map(x=>'<div class="r"><span class="a">'+gdTr(x.g)+'</span><span class="s">Giren '+tl(x.gir)+' · Çıkan '+tl(x.cik)+'</span><span class="v"'+(x.v<as?' style="color:var(--bad)"':'')+'>'+tl(x.v)+'</span></div>').join('')+'</div></details></div>';
   const D={gir:{},cik:{}}; gdSatirlarP(ym).filter(r=>(r.k==='deniz'||r.k==='nakit')&&r.kl!=='kaptan').forEach(r=>{ const kl=gdKl(r.kl), ad=kl?kl.ad:'Etiketsiz', y=r.tu>0?'gir':'cik', o2=D[y][ad]||(D[y][ad]={v:0,n:0}); o2.v+=Math.abs(r.tu); o2.n++; });
-  const liste=(y,ad,renk)=>{ const E=Object.entries(D[y]).sort((a,b)=>b[1].v-a[1].v), top=E.reduce((s,x)=>s+x[1].v,0); return '<div class="kart"><h3>'+ad+'<small>'+gdAyAd(ym)+' · etikete göre</small></h3>'+(E.length?'<div class="gl">'+E.map(([a,x])=>'<div class="r"><span class="a">'+esc(a)+'</span><span class="s">'+x.n+' hareket · %'+Math.round(x.v*100/(top||1))+'</span><span class="v">'+tl(x.v)+'</span></div>').join('')+'</div>'+gdToplamSat('Toplam',tl(top)+' TL','',renk):'<div class="bos">Bu ay kayıt yok.</div>')+'</div>'; };
+  const liste=(y,ad,renk)=>{ const E=Object.entries(D[y]).sort((a,b)=>b[1].v-a[1].v), top=E.reduce((s,x)=>s+x[1].v,0); return '<div class="ds-bolum kart"><h3>'+ad+'<small>'+gdAyAd(ym)+' · etikete göre</small></h3>'+(E.length?'<div class="gl">'+E.map(([a,x])=>'<div class="r"><span class="a">'+esc(a)+'</span><span class="s">'+x.n+' hareket · %'+Math.round(x.v*100/(top||1))+'</span><span class="v">'+tl(x.v)+'</span></div>').join('')+'</div>'+gdToplamSat('Toplam',tl(top)+' TL','',renk):'<div class="bos">Bu ay kayıt yok.</div>')+'</div>'; };
   h+='<div class="gd-2">'+liste('gir','Kasaya Giren','var(--good)')+liste('cik','Kasadan Çıkan','var(--bad)')+'</div>';
   ic.innerHTML=h; }
 // ----- Tahsilat'ta yatan ödemeler (kart / hesap) -----
@@ -2866,7 +2866,7 @@ function gdNe(ym,bek){ const bugun=new Date().toISOString().slice(0,10), say=gdT
   else if(!dv){ t='1 Aralık kasanızı yazın'; d='Hareketler yüklendi ama başlangıç parası girilmedi; kasa hesaplanamıyor.'; b='<button type="button" class="ds-dugme ana" data-ga="devir">Kasayı Yaz</button>'; }
   else if(bek){ t=bek+' hareketin etiketi eksik'; d='Sarı satırların yanındaki listeden etiketini seçin. "Bundan Sonra Hep Böyle" derseniz panel aynısını bir daha sormaz.'; b='<button type="button" class="ds-dugme ana" data-ga="bekleyen">Etiketsizleri Göster</button>'; }
   else { t='Her şey güncel'; d=(son?'Son banka hareketi: '+gdTr(son.t)+'. ':'')+'Yeni hareketler için banka dosyasını yükleyin; nakit harcamayı "Elle Ekle" ile yazın.'; b='<button class="ds-dugme" type="button" data-ga="git-yuk">Banka Dosyası Yükle</button><button class="ds-dugme" type="button" data-ga="elle">+ Elle Ekle</button>'; }
-  return '<div class="gd-ne"><div><small>Ne Yapmalıyım?</small><b>'+t+'</b><span>'+d+'</span></div><div class="gd-sec">'+b+'</div></div>'; }
+  return '<div class="ds-bolum gd-ne"><div><small>Ne Yapmalıyım?</small><b>'+t+'</b><span>'+d+'</span></div><div class="gd-sec">'+b+'</div></div>'; }
 
 // ----- Etiketler -----
 function gdCizEtk(ic,ym){ const o=gdAyOzet(ym), say={}, top={}; gdSatirlarP(ym).forEach(r=>{ if(gdKl(r.kl)){ say[r.kl]=(say[r.kl]||0)+1; top[r.kl]=(top[r.kl]||0)+Math.abs(r.tu); } });
@@ -2874,7 +2874,7 @@ function gdCizEtk(ic,ym){ const o=gdAyOzet(ym), say={}, top={}; gdSatirlarP(ym).
   let h='<div class="gd-filt"><button class="ds-dugme" type="button" data-ga="alt-hepsi" style="margin-left:auto">Hepsini Aç / Kapat</button><button type="button" class="ds-dugme ana" data-ga="kalem-yeni">+ Etiket Ekle</button></div>';
   h+='<div class="gd-sec gd-cips">'+[['','Tümü']].concat(GD_BSS.map(b=>[b,GD_BSL[b]])).map(([b,a])=>'<button type="button" class="ds-cip" data-gt="etk" data-eb="'+b+'" aria-pressed="'+(gdEtkB===b)+'">'+(b?'<i class="gd-dot b-'+b+'"></i> ':'')+a+'</button>').join('')+'</div>';
   h+=GD_BSS.filter(b=>!gdEtkB||b===gdEtkB).map(b=>{ const K=gdKalemler().filter(k=>k.b===b), alts=[...new Set(K.map(k=>k.alt))], kb='b:'+b;
-    return '<details class="kart gd-acil" data-kap="'+esc(kb)+'"'+(!gdEtkB&&(kap.includes(kb)||(b==='aktarim'&&!kap.includes('!'+kb)))?'':' open')+'><summary><i class="gd-dot b-'+b+'"></i><b>'+GD_BSL[b]+'</b><span>'+K.length+' etiket</span><b class="v" style="margin-left:auto">'+(o.b[b]?tl(o.b[b])+' TL':'—')+'</b><span class="ok" aria-hidden="true" style="margin-left:8px"></span></summary><div class="gd-not">'+GD_BACK[b]+'</div>'+
+    return '<details class="ds-bolum kart gd-acil" data-kap="'+esc(kb)+'"'+(!gdEtkB&&(kap.includes(kb)||(b==='aktarim'&&!kap.includes('!'+kb)))?'':' open')+'><summary><i class="gd-dot b-'+b+'"></i><b>'+GD_BSL[b]+'</b><span>'+K.length+' etiket</span><b class="v" style="margin-left:auto">'+(o.b[b]?tl(o.b[b])+' TL':'—')+'</b><span class="ok" aria-hidden="true" style="margin-left:8px"></span></summary><div class="gd-not">'+GD_BACK[b]+'</div>'+
       alts.map(a=>{ const KA=K.filter(k=>k.alt===a), ta=KA.reduce((x,k)=>x+(top[k.id]||0),0), ka='a:'+b+':'+a;
         return '<details class="gd-altd" data-kap="'+esc(ka)+'"'+(kap.includes(ka)?'':' open')+'><summary class="gd-alt b'+b+'"><span>'+esc(a)+'</span><small>'+KA.length+' etiket</small><b>'+(ta?tl(ta)+' TL':'—')+'</b><i class="ok" aria-hidden="true"></i></summary><div class="gd-etk">'+
           KA.map(k=>'<div class="e" data-eid="'+esc(k.id)+'"><button type="button" class="ad" data-ga="etk-ac"><span>#'+esc(k.ad)+(k.g==='transfer'&&b==='banka'?' <em class="gd-kay">Gider Sayılmaz</em>':'')+'</span><small>'+(say[k.id]?say[k.id]+' hareket':'Bu ay hareket yok')+'</small></button><b>'+(say[k.id]?tl(top[k.id])+' TL':'—')+'</b><button type="button" class="ds-bag" data-ga="etk-ad">Düzenle</button></div>').join('')+'</div></details>'; }).join('')+'</details>'; }).join('');
@@ -2883,7 +2883,7 @@ function gdCizEtk(ic,ym){ const o=gdAyOzet(ym), say={}, top={}; gdSatirlarP(ym).
   gdKapBagla(ic); }
 function gdKapBagla(ic){ ic.querySelectorAll('details[data-kap]').forEach(d=>d.addEventListener('toggle',()=>{ let L=[]; try{ L=JSON.parse(localStorage.getItem('gdKapali')||'[]'); }catch(e){} const k=d.dataset.kap; L=L.filter(x=>x!==k&&x!=='!'+k); if(!d.open) L.push(k); else if(k==='b:aktarim') L.push('!'+k); try{ localStorage.setItem('gdKapali',JSON.stringify(L)); }catch(e){} })); }
 function gdKapaliMi(k){ try{ return JSON.parse(localStorage.getItem('gdKapali')||'[]').includes(k); }catch(e){ return false; } }
-const gdAc=(kap,cls,bas,alt,ic,top,hap)=>'<details class="'+cls+' gd-acil gd-ac" data-kap="'+kap+'"'+(gdKapaliMi(kap)?'':' open')+'><summary><h3>'+bas+(alt?'<small>'+alt+'</small>':'')+'</h3>'+(hap?'<em class="hap">'+hap+'</em>':'')+(top?'<b class="v">'+top+'</b>':'')+'<span class="ok" aria-hidden="true"></span></summary>'+ic+'</details>';
+const gdAc=(kap,cls,bas,alt,ic,top,hap)=>'<details class="ds-bolum '+cls+' gd-acil gd-ac" data-kap="'+kap+'"'+(gdKapaliMi(kap)?'':' open')+'><summary><h3>'+bas+(alt?'<small>'+alt+'</small>':'')+'</h3>'+(hap?'<em class="hap">'+hap+'</em>':'')+(top?'<b class="v">'+top+'</b>':'')+'<span class="ok" aria-hidden="true"></span></summary>'+ic+'</details>';
 const GD_BSEC=[['gelir','gelir','Gelir'],['santral','sirket','Dijital Santral'],['banka','sirket','Banka Ödemeleri – faiz ve masraf (gider)'],['banka','transfer','Banka Ödemeleri – kart kapama, kredi (gider sayılmaz)'],['aile','ortak','Aile'],['aktarim','transfer','Hesaplar Arası Aktarım (gider sayılmaz)']];
 function gdBasDlg(k){ const alts=[...new Set(gdKalemler().map(x=>x.alt))]; return '<label>Başlık<select id="gdKg">'+GD_BSEC.map(([b,g,a])=>'<option value="'+b+'|'+g+'"'+(k&&k.b===b&&k.g===g?' selected':'')+'>'+a+'</option>').join('')+'</select></label><label>Alt Başlık<input id="gdKalt" list="gdAltL" maxlength="40" value="'+esc(k?k.alt:'')+'" placeholder="Örn. Operatörler"><datalist id="gdAltL">'+alts.map(a=>'<option value="'+esc(a)+'">').join('')+'</datalist></label>'; }
 function gdEtkAdDlg(id){ const k=gdKl(id); if(!k) return; gdDlg('<h3>Etiketi Düzenle</h3><p class="gd-not">Ad ya da başlık değişince bu etiketle işaretli bütün hareketler yeni yerinde görünür; hareketler silinmez.</p><div class="grid"><label>Etiket Adı<input id="gdKa" maxlength="40" value="'+esc(k.ad)+'"></label>'+gdBasDlg(k)+'</div><div class="foot"><button class="ds-dugme" type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="ds-dugme ana" data-ga="etk-ad-kaydet" data-eid="'+esc(id)+'">Kaydet</button></div>'); }
@@ -2959,13 +2959,13 @@ async function gdGmailIsaret(ids){ const al=Object.assign({},GDG.al); const t=ne
 
 // ----- Yükle -----
 function gdYukSerit(){ const yok=!gdTum().length;
-  return '<details class="kart gd-yukd"'+(yok?' open':'')+'><summary><b>Dosya Yükle</b><span class="sub">'+(GDG.son?'Son Gmail kontrolü '+esc(String(GDG.son).slice(0,16).replace('T',' ')):'DenizBank Excel · kart ekstresi PDF · nakit')+'</span><span class="gd-sec" style="margin-left:auto"><button type="button" class="ds-dugme ana" data-ga="gmail-al">Gmail\'den Al</button><button class="ds-dugme" type="button" data-ga="dosya">Excel Dosyası</button><button class="ds-dugme" type="button" data-ga="pdf">Ekstre PDF</button><button class="ds-dugme" type="button" data-ga="elle">+ Elle Ekle</button></span><input type="file" id="gdDosya" accept=".xlsx,.xls" hidden><input type="file" id="gdPdf" accept=".pdf,application/pdf" hidden></summary>'+
+  return '<details class="ds-bolum kart gd-yukd"'+(yok?' open':'')+'><summary><b>Dosya Yükle</b><span class="sub">'+(GDG.son?'Son Gmail kontrolü '+esc(String(GDG.son).slice(0,16).replace('T',' ')):'DenizBank Excel · kart ekstresi PDF · nakit')+'</span><span class="gd-sec" style="margin-left:auto"><button type="button" class="ds-dugme ana" data-ga="gmail-al">Gmail\'den Al</button><button class="ds-dugme" type="button" data-ga="dosya">Excel Dosyası</button><button class="ds-dugme" type="button" data-ga="pdf">Ekstre PDF</button><button class="ds-dugme" type="button" data-ga="elle">+ Elle Ekle</button></span><input type="file" id="gdDosya" accept=".xlsx,.xls" hidden><input type="file" id="gdPdf" accept=".pdf,application/pdf" hidden></summary>'+
     '<div class="gd-yukn"><p><b>Gmail\'den Al:</b> DenizBank\'ın "Hesap Hareketleri" e-postalarını bulur, Excel eklerini okur, yalnız yeni satırları gösterir. İlk seferde Gmail izni sorulur.</p><p><b>Excel Dosyası:</b> İnternet şubeden indirilen "Hesap Hareketleri" dosyası. Aynı dosyayı tekrar yüklemek sorun değil; kaydedilen satırlar atlanır. 1 Aralık 2026 öncesi alınmaz.</p><p><b>Ekstre PDF:</b> Akbank ya da Garanti ekstresi. Harcamalar son ödeme tarihinin ayına yazılır; kalan taksitlerden Borcum güncellenir.</p><p><b>Elle Ekle:</b> Nakit harcama ya da dosyada olmayan bir hareket.</p></div></details>'; }
 function gdYukBagla(){ const P=$('gdPdf'), D=$('gdDosya'); if(P) P.onchange=async e=>{ const fl=e.target.files[0]; e.target.value=''; if(!fl) return; toast('Ekstre okunuyor…'); try{ gdEksOnizle(await gdPdfOku(fl)); }catch(er){ toast(er.message||'Ekstre okunamadı'); } };
   if(D) D.onchange=async e=>{ const fl=e.target.files[0]; e.target.value=''; if(!fl) return; try{ gdOnizle(await gdOku(fl)); }catch(er){ toast(er.message||'Dosya okunamadı'); } }; }
 function gdKuralKart(){ const kur=gdKurallar();
-  return '<details class="kart gd-acil"><summary><b>Otomatik Etiket Kuralları</b><span>'+kur.length+' kural</span><span class="ok" aria-hidden="true" style="margin-left:auto"></span></summary><div class="gd-not">Açıklamada geçen kelimeye göre etiket verilir; ilk uyan kural geçerli. Kural yoksa hareket onay bekler.</div><div class="gd-kural">'+kur.map((k,i)=>'<div><span>'+esc(gdKuralYazi(k))+' → <b>'+esc((gdKl(k.kl)||{}).ad||k.kl)+'</b></span>'+(i<(GDA.kurallar||[]).length?'<button class="ds-dugme" type="button" data-ga="kural-sil" data-i="'+i+'">Sil</button>':'<em class="gd-kay">Hazır Kural</em>')+'</div>').join('')+'</div><div><button class="ds-dugme" type="button" data-ga="kural-yeni">+ Kural Ekle</button></div></details>'; }
-function gdKayitKart(){ return '<details class="kart gd-acil"><summary><b>İşlem Kaydı</b><span>Son 20 değişiklik</span><span class="ok" aria-hidden="true" style="margin-left:auto"></span></summary>'+(GDK.length?'<div class="gl">'+GDK.slice(0,20).map(x=>'<div class="r"><span class="a w">'+esc(x.o)+'</span><span class="s">'+esc(String(x.t).slice(0,16).replace('T',' '))+'</span></div>').join('')+'</div>':'<div class="bos">Henüz kayıt yok.</div>')+'</details>'; }
+  return '<details class="ds-bolum kart gd-acil"><summary><b>Otomatik Etiket Kuralları</b><span>'+kur.length+' kural</span><span class="ok" aria-hidden="true" style="margin-left:auto"></span></summary><div class="gd-not">Açıklamada geçen kelimeye göre etiket verilir; ilk uyan kural geçerli. Kural yoksa hareket onay bekler.</div><div class="gd-kural">'+kur.map((k,i)=>'<div><span>'+esc(gdKuralYazi(k))+' → <b>'+esc((gdKl(k.kl)||{}).ad||k.kl)+'</b></span>'+(i<(GDA.kurallar||[]).length?'<button class="ds-dugme" type="button" data-ga="kural-sil" data-i="'+i+'">Sil</button>':'<em class="gd-kay">Hazır Kural</em>')+'</div>').join('')+'</div><div><button class="ds-dugme" type="button" data-ga="kural-yeni">+ Kural Ekle</button></div></details>'; }
+function gdKayitKart(){ return '<details class="ds-bolum kart gd-acil"><summary><b>İşlem Kaydı</b><span>Son 20 değişiklik</span><span class="ok" aria-hidden="true" style="margin-left:auto"></span></summary>'+(GDK.length?'<div class="gl">'+GDK.slice(0,20).map(x=>'<div class="r"><span class="a w">'+esc(x.o)+'</span><span class="s">'+esc(String(x.t).slice(0,16).replace('T',' '))+'</span></div>').join('')+'</div>':'<div class="bos">Henüz kayıt yok.</div>')+'</details>'; }
 
 async function gdOku(fl){ let X; try{ X=await xlsYukle(); }catch(e){ throw new Error('Excel okuyucu yüklenemedi; internet bağlantısını kontrol edin.'); }
   const wb=X.read(await fl.arrayBuffer(),{type:'array'}), ws=wb.Sheets[wb.SheetNames[0]], A=X.utils.sheet_to_json(ws,{header:1,raw:true,defval:null});
@@ -3193,8 +3193,8 @@ function gdAlacak(){ const ms=typeof all==='function'&&typeof loaded!=='undefine
   ms.filter(m=>m.barter&&Number(m.borc)>0&&!L.some(x=>x.m&&x.m.id===m.id)).forEach(m=>L.push({ad:m.ad,tur:'Barter',m,guncel:Number(m.borc)||0,oto:true}));
   const top=ms.reduce((s,m)=>s+Math.max(0,Number(m.borc)||0),0)+L.filter(x=>!x.m).reduce((s,x)=>s+x.guncel,0);   // a firm with no card (deleted, decision 513) still counts in the total it is taken out of
   const ayr=L.reduce((s,x)=>s+x.guncel,0); return {n:ms.length,top,L,ayr,net:top-ayr}; }
-function gdAlacakKart(){ const A=gdAlacak(); if(!A.n) return '<div class="kart"><h3>Alacaklar<small>Tahsilat verisi yükleniyor…</small></h3></div>';
-  return '<div class="kart"><h3>Alacaklar</h3><div class="gd-on"><div class="s"><span>Toplam Açık Alacak</span><b>'+tl(A.top)+' TL</b></div>'+
+function gdAlacakKart(){ const A=gdAlacak(); if(!A.n) return '<div class="ds-bolum kart"><h3>Alacaklar<small>Tahsilat verisi yükleniyor…</small></h3></div>';
+  return '<div class="ds-bolum kart"><h3>Alacaklar</h3><div class="gd-on"><div class="s"><span>Toplam Açık Alacak</span><b>'+tl(A.top)+' TL</b></div>'+
     A.L.map(x=>'<div class="s"><span>− '+esc(x.ad)+' <em class="gd-kay">'+esc(x.tur||'Şüpheli')+'</em>'+(x.m?'':' <small style="color:var(--warn)">(Tahsilat\'ta kartı yok, yazılan tutar)</small>')+'</span><b>'+tl(x.guncel)+' TL</b></div>').join('')+
     '<div class="s"><span><b>Tahsil Edilebilir Alacak</b></span><b class="ok2">'+tl(A.net)+' TL</b></div></div><div><button class="ds-dugme" type="button" data-ga="supheli">Şüpheli / Barter Listesini Düzenle</button></div></div>'; }
 function gdSupheliDlg(){ const L=GDA.supheli||[];
@@ -3209,7 +3209,7 @@ function gdYilEtk(ym){ let bas=gdAyEkle(ym,-11); if(bas<GD_BAS_AY) bas=GD_BAS_AY
   let h=''; const kl={}; oz.forEach(o=>Object.entries(o.kalem).forEach(([id,v])=>{ (kl[id]=kl[id]||{}).t=(kl[id].t||0)+v; kl[id][o.m]=v; }));
   const gTop={}; Object.entries(kl).forEach(([id,x])=>{ const g=gdKl(id).b; gTop[g]=(gTop[g]||0)+x.t; });
   const sat=Object.entries(kl).map(([id,x])=>{ const k=gdKl(id), vs=dolu.map(o=>x[o.m]||0).sort((a,b)=>a-b), n=vs.length, med=n?(n%2?vs[(n-1)/2]:(vs[n/2-1]+vs[n/2])/2):0, en=dolu.reduce((b,o)=>(x[o.m]||0)>(x[b]||0)?o.m:b,dolu[0]?dolu[0].m:''); return {k,t:x.t,ort:x.t/(n||1),med,en,env:x[en]||0}; }).sort((a,b)=>GD_BSS.indexOf(a.k.b)-GD_BSS.indexOf(b.k.b)||b.t-a.t);
-  h+='<details class="kart gd-acil"><summary><b>Etiket Bazında</b><span>Her etiketin ay ay tutarı, ortalaması ve medyanı</span><span class="ok" aria-hidden="true" style="margin-left:auto"></span></summary>'+(sat.length?'<div class="gd-tw" style="border:none"><table class="tbl"><thead><tr><th>Etiket</th><th>Başlık</th><th class="n">Toplam</th><th class="n">%</th><th class="n">Aylık Ortalama</th><th class="n">Medyan</th><th>En Yüksek Ay</th></tr></thead><tbody>'+sat.map(s=>'<tr><td><i class="gd-dot b-'+s.k.b+'"></i> '+esc(s.k.ad)+'</td><td>'+GD_BSL[s.k.b]+'</td><td class="n">'+tl(s.t)+'</td><td class="n">%'+Math.round(s.t*100/(gTop[s.k.b]||1))+'</td><td class="n">'+tl(s.ort)+'</td><td class="n">'+tl(s.med)+'</td><td>'+(s.en?gdAyAd(s.en,1)+' · '+tl(s.env):'')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="bos">Bu dönemde etiketli hareket yok.</div>')+'</details>';
+  h+='<details class="ds-bolum kart gd-acil"><summary><b>Etiket Bazında</b><span>Her etiketin ay ay tutarı, ortalaması ve medyanı</span><span class="ok" aria-hidden="true" style="margin-left:auto"></span></summary>'+(sat.length?'<div class="gd-tw" style="border:none"><table class="tbl"><thead><tr><th>Etiket</th><th>Başlık</th><th class="n">Toplam</th><th class="n">%</th><th class="n">Aylık Ortalama</th><th class="n">Medyan</th><th>En Yüksek Ay</th></tr></thead><tbody>'+sat.map(s=>'<tr><td><i class="gd-dot b-'+s.k.b+'"></i> '+esc(s.k.ad)+'</td><td>'+GD_BSL[s.k.b]+'</td><td class="n">'+tl(s.t)+'</td><td class="n">%'+Math.round(s.t*100/(gTop[s.k.b]||1))+'</td><td class="n">'+tl(s.ort)+'</td><td class="n">'+tl(s.med)+'</td><td>'+(s.en?gdAyAd(s.en,1)+' · '+tl(s.env):'')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="bos">Bu dönemde etiketli hareket yok.</div>')+'</details>';
   return h; }
 
 // ----- Gelirler: Tahsilat ödemeleri (kart / hesap) + faiz ve diğer gelir; devreden kasa, birikim, 12 ay istatistik -----
@@ -3231,13 +3231,13 @@ function gelCiz(){ if(gorunum!=='gelir') return; if(!gdBasladi) gdBasla(); const
   const kalem=(ad,alt,v,renk)=>'<div class="s"><span>'+ad+(alt?' <small>'+alt+'</small>':'')+'</span><b'+(renk?' style="color:'+renk+'"':'')+'>'+tl(v)+' TL</b></div>';
   let h='<div class="ds-serit gd-bas"><div class="ds-kutu net"><span>'+gdAyAd(ym)+' Toplam Gelir</span><b style="color:var(--good)">'+tl(o.top)+' TL</b><em>Bankaya Giren</em></div><div class="ds-kutu"><span>Hesaba (EFT / Havale)</span><b style="color:var(--good)">'+tl(o.eft)+' TL</b><em>'+o.neft+' Ödeme</em></div><div class="ds-kutu"><span>Kredi Kartı (iyzico)</span><b style="color:var(--good)">'+tl(o.kk)+' TL</b><em>'+o.nkk+' Aktarım</em></div><div class="ds-kutu"><span>Faiz ve Diğer</span><b>'+tl(o.faiz+o.diger)+' TL</b><em>Faiz '+tl(o.faiz)+' TL</em></div></div>';
   // nereden geldi + kasa / birikim
-  h+='<div class="gd-2"><div class="kart"><h3><i class="gd-dot b-gelir"></i> Nereden Geldi</h3><div class="gd-on">'+kalem('Hesaba (EFT / Havale)','',o.eft)+kalem('Kredi Kartı (iyzico)','',o.kk)+kalem('Faiz Geliri','',o.faiz)+(o.diger?kalem('Diğer Gelir','',o.diger):'')+'<div class="s"><span><b>Toplam</b></span><b class="ok2">'+tl(o.top)+' TL</b></div>'+gdIyzKomSatir(ym)+'</div></div>';
-  h+='<div class="kart"><h3>Kasa ve Birikim</h3>'+(o.kasaSon!=null?'<div class="gd-on">'+kalem('Ay Başı Kasa','',o.kasaBas)+kalem('Giren','',o.giren,'var(--good)')+kalem('Çıkan','',-o.cikan)+'<div class="s"><span><b>Ay Sonu Kasa</b></span><b>'+gdTl(o.kasaSon)+'</b></div>'+kalem('Birikim (Hisse)','',o.birikim)+'</div>':'<div class="bos">Kasa ve birikim 1 Aralık 2026 kasa devri girilince görünür.</div>')+'</div></div>';
+  h+='<div class="gd-2"><div class="ds-bolum kart"><h3><i class="gd-dot b-gelir"></i> Nereden Geldi</h3><div class="gd-on">'+kalem('Hesaba (EFT / Havale)','',o.eft)+kalem('Kredi Kartı (iyzico)','',o.kk)+kalem('Faiz Geliri','',o.faiz)+(o.diger?kalem('Diğer Gelir','',o.diger):'')+'<div class="s"><span><b>Toplam</b></span><b class="ok2">'+tl(o.top)+' TL</b></div>'+gdIyzKomSatir(ym)+'</div></div>';
+  h+='<div class="ds-bolum kart"><h3>Kasa ve Birikim</h3>'+(o.kasaSon!=null?'<div class="gd-on">'+kalem('Ay Başı Kasa','',o.kasaBas)+kalem('Giren','',o.giren,'var(--good)')+kalem('Çıkan','',-o.cikan)+'<div class="s"><span><b>Ay Sonu Kasa</b></span><b>'+gdTl(o.kasaSon)+'</b></div>'+kalem('Birikim (Hisse)','',o.birikim)+'</div>':'<div class="bos">Kasa ve birikim 1 Aralık 2026 kasa devri girilince görünür.</div>')+'</div></div>';
   if(!YIL){ h+=''+gdAlacakKart(); ic.innerHTML=h; return; }
   h='';
   // 12 ay grafik
   const mx=Math.max(1,...Y.map(x=>x.top));
-  h+='<div class="kart"><h3>Son '+Y.length+' Ay Gelir<small><i class="gd-dot" style="background:var(--bar)"></i> Kredi Kartı (iyzico) &nbsp; <i class="gd-dot" style="background:var(--good)"></i> Hesaba &nbsp; <i class="gd-dot" style="background:var(--muted)"></i> Faiz ve diğer</small></h3><div class="gd-cbar">'+Y.map(x=>'<div title="'+gdAyAd(x.ym)+': '+tlR(x.top)+' TL"><i style="height:'+((x.faiz+x.diger)*100/mx).toFixed(1)+'%;background:var(--muted)"></i><i style="height:'+(x.eft*100/mx).toFixed(1)+'%;background:var(--good)"></i><i style="height:'+(x.kk*100/mx).toFixed(1)+'%;background:var(--bar)"></i></div>').join('')+'</div><div class="gd-cx">'+Y.map(x=>'<span>'+gdAyAd(x.ym,1).replace(' 20',' ')+'</span>').join('')+'</div></div>';
+  h+='<div class="ds-bolum kart"><h3>Son '+Y.length+' Ay Gelir<small><i class="gd-dot" style="background:var(--bar)"></i> Kredi Kartı (iyzico) &nbsp; <i class="gd-dot" style="background:var(--good)"></i> Hesaba &nbsp; <i class="gd-dot" style="background:var(--muted)"></i> Faiz ve diğer</small></h3><div class="gd-cbar">'+Y.map(x=>'<div title="'+gdAyAd(x.ym)+': '+tlR(x.top)+' TL"><i style="height:'+((x.faiz+x.diger)*100/mx).toFixed(1)+'%;background:var(--muted)"></i><i style="height:'+(x.eft*100/mx).toFixed(1)+'%;background:var(--good)"></i><i style="height:'+(x.kk*100/mx).toFixed(1)+'%;background:var(--bar)"></i></div>').join('')+'</div><div class="gd-cx">'+Y.map(x=>'<span>'+gdAyAd(x.ym,1).replace(' 20',' ')+'</span>').join('')+'</div></div>';
   // 12 ay tablo
   const T=k=>Y.reduce((s,x)=>s+(x[k]||0),0);
   h+='<div class="gd-tw"><table class="tbl"><thead><tr><th>Ay</th><th class="n">Kredi Kartı (iyzico)</th><th class="n">Hesaba</th><th class="n">Faiz ve Diğer</th><th class="n">Toplam Gelir</th><th class="n">Devreden Kasa</th><th class="n">Birikim</th></tr></thead><tbody>'+
@@ -3247,8 +3247,8 @@ function gelCiz(){ if(gorunum!=='gelir') return; if(!gdBasladi) gdBasla(); const
   const vs=dolu.map(x=>x.top).sort((a,b)=>a-b), n=vs.length, med=n?(n%2?vs[(n-1)/2]:(vs[n/2-1]+vs[n/2])/2):0, en=dolu.reduce((b,x)=>!b||x.top>b.top?x:b,null), dus=dolu.reduce((b,x)=>!b||x.top<b.top?x:b,null), tt=T('tah');
   const F={}; Y.forEach(x=>Object.values(((typeof LOG!=='undefined'&&LOG['log-'+x.ym])||{}).od||{}).filter(e=>e&&!e.iptal&&Number(e.tutar)>0).forEach(e=>{ const k=e.id||e.ad; (F[k]=F[k]||{ad:e.ad||'Firma',t:0,n:0}); F[k].t+=Number(e.tutar)||0; F[k].n++; })); const FL=Object.values(F).sort((a,b)=>b.t-a.t), fmx=FL.length?FL[0].t:1;
   h+='<div class="ds-serit gd-ozet3"><div class="ds-kutu"><span>Aylık Ortalama</span><b>'+tl(n?T('top')/n:0)+' TL</b><em>'+n+' ay veri</em></div><div class="ds-kutu" title="Aylar gelire göre sıralanınca ortaya düşen ayın geliri. Tek bir çok iyi ya da çok kötü ay bu rakamı bozmaz."><span>Normal Bir Ay (Medyan)</span><b>'+tl(med)+' TL</b><em>Sıralayınca ortadaki ay; uç aylar etkilemez</em></div><div class="ds-kutu"><span>En Yüksek Ay</span><b>'+(en?tl(en.top)+' TL':'—')+'</b><em>'+(en?gdAyAd(en.ym):'')+'</em></div><div class="ds-kutu"><span>En Düşük Ay</span><b>'+(dus?tl(dus.top)+' TL':'—')+'</b><em>'+(dus?gdAyAd(dus.ym):'')+'</em></div></div>';
-  h+='<div class="gd-2"><div class="kart"><h3>Ödeme Yöntemi Payı<small>Son 12 ay tahsilat</small></h3><div class="kl">'+[['Kredi Kartı','kk','var(--send)'],['Hesaba (EFT / Havale)','eft','var(--good)'],['Yöntemi Girilmemiş','yok','var(--warn)']].map(([a,k,c])=>{ const v=T(k); return '<div class="kr"><div class="kt"><span>'+a+'</span><b>'+tl(v)+' TL · %'+(tt?Math.round(v*100/tt):0)+'</b></div><div class="t"><i style="width:'+(tt?v*100/tt:0).toFixed(1)+'%;background:'+c+'"></i></div></div>'; }).join('')+'</div></div>'+
-    '<div class="kart"><h3>En Çok Ödeyen 10 Firma<small>Son 12 ay</small></h3>'+(FL.length?'<div class="kl">'+FL.slice(0,10).map(f=>'<div class="kr"><div class="kt"><span>'+esc(f.ad)+'</span><b>'+tl(f.t)+' TL · '+f.n+' ödeme</b></div><div class="t"><i style="width:'+(f.t*100/fmx).toFixed(1)+'%"></i></div></div>').join('')+'</div>':'<div class="bos">Henüz ödeme kaydı yok.</div>')+'</div></div>';
+  h+='<div class="gd-2"><div class="ds-bolum kart"><h3>Ödeme Yöntemi Payı<small>Son 12 ay tahsilat</small></h3><div class="kl">'+[['Kredi Kartı','kk','var(--send)'],['Hesaba (EFT / Havale)','eft','var(--good)'],['Yöntemi Girilmemiş','yok','var(--warn)']].map(([a,k,c])=>{ const v=T(k); return '<div class="kr"><div class="kt"><span>'+a+'</span><b>'+tl(v)+' TL · %'+(tt?Math.round(v*100/tt):0)+'</b></div><div class="t"><i style="width:'+(tt?v*100/tt:0).toFixed(1)+'%;background:'+c+'"></i></div></div>'; }).join('')+'</div></div>'+
+    '<div class="ds-bolum kart"><h3>En Çok Ödeyen 10 Firma<small>Son 12 ay</small></h3>'+(FL.length?'<div class="kl">'+FL.slice(0,10).map(f=>'<div class="kr"><div class="kt"><span>'+esc(f.ad)+'</span><b>'+tl(f.t)+' TL · '+f.n+' ödeme</b></div><div class="t"><i style="width:'+(f.t*100/fmx).toFixed(1)+'%"></i></div></div>').join('')+'</div>':'<div class="bos">Henüz ödeme kaydı yok.</div>')+'</div></div>';
   ic.innerHTML=h; }
 $('gelOnce').onclick=()=>{ const y=gdAyEkle(gelAyRef(),-1); if(y>=GD_BAS_AY){ gelAyS=y; gelCiz(); } };
 $('gelSonra').onclick=()=>{ gelAyS=gdAyEkle(gelAyRef(),1); gelCiz(); };
@@ -3341,7 +3341,7 @@ function gdCizButce(ic){ const bas=ybBas(), bu=gdBugunYm(), dv=GDA.devir, A=[];
   const AL=gdAlacak(), alacak=AL.top-AL.L.filter(x=>x.tur==='Barter').reduce((s,x)=>s+x.guncel,0), yatacak=gdIyzBek().reduce((s,x)=>s+(+x.net||0),0), kasa=dv?gdKasa().top:0, AP=gdAyPlani(bu), hazir=dv&&AL.n;
   const {bekl,tahmin}=ybTahmin();
   let h='<div class="ds-serit gd-ozet3"><div class="ds-kutu"><span>Toplam Kasa</span><b style="color:var(--good)">'+(hazir?ybTl(kasa+yatacak+alacak)+' TL':'—')+'</b><em>'+(hazir?'Kasa '+ybTl(kasa)+' · Yatacak '+ybTl(yatacak)+' · Alacak '+ybTl(alacak)+' (barter hariç)':'Veri yükleniyor…')+'</em>'+(dv?'<em>Ay Sonunda Kalan: <strong style="color:var(--'+(tahmin<0?'bad':'good')+')">'+ybTl(tahmin)+' TL</strong> · iyzico\'dan yatacak '+ybTl(bekl)+' dahil</em>':'')+'</div><div class="ds-kutu"><span>Toplam Gidecek Para</span><b>'+ybTl(AP.kalan+AP.kalanTah)+' TL</b><em>Bu ay sonuna kadar ödenecek'+(AP.kalanTah>0?' · '+ybTl(AP.kalanTah)+' TL\'si tahmini':'')+'</em></div><div class="ds-kutu"><span>Dönemde Gelen</span><b style="color:var(--good)">'+ybTl(sumG(tGel))+' TL</b><em>'+G.length+' ay, gerçekleşen</em></div><div class="ds-kutu"><span>Dönemde Giden</span><b>'+ybTl(sumG(tGid))+' TL</b><em>Borç ödemeleri dahil</em></div></div>';
-  h+='<div class="kart yb-deg"><h3>Borçlar Ne Zaman Bitiyor</h3>'+(B.length||EK.length?'<ul>'+B.map(p=>'<li class="iyi"><b>'+gdAyAd(gdPlanSon(p))+'</b> · '+esc(p.ad)+' biter'+(gdPlanTutar(p,gdPlanSon(p))>0?'; ayda '+ybTl(gdPlanTutar(p,gdPlanSon(p)))+' TL ödeme kalkar':'')+(gdPlanKalan(p,bu)>0?' (kalan '+ybTl(gdPlanKalan(p,bu))+' TL)':'')+'.</li>').join('')+EK.map(p=>'<li class="uyar"><b>'+esc(p.ad)+'</b> · kart kullanılmaya devam ediyor, bitmez. Bu ay ekstre '+ybTl(gdPlanTutar(p,bu))+' TL; gelecek aylarda görünen tutarlar yalnız bugün bilinen taksitlerdir, yeni harcamalar ve yeni vergi taksitleri eklenecek.</li>').join('')+'</ul>':'<div class="bos">Borcum\'da bitiş tarihi olan borç yok.</div>')+'</div>';
+  h+='<div class="ds-bolum kart yb-deg"><h3>Borçlar Ne Zaman Bitiyor</h3>'+(B.length||EK.length?'<ul>'+B.map(p=>'<li class="iyi"><b>'+gdAyAd(gdPlanSon(p))+'</b> · '+esc(p.ad)+' biter'+(gdPlanTutar(p,gdPlanSon(p))>0?'; ayda '+ybTl(gdPlanTutar(p,gdPlanSon(p)))+' TL ödeme kalkar':'')+(gdPlanKalan(p,bu)>0?' (kalan '+ybTl(gdPlanKalan(p,bu))+' TL)':'')+'.</li>').join('')+EK.map(p=>'<li class="uyar"><b>'+esc(p.ad)+'</b> · kart kullanılmaya devam ediyor, bitmez. Bu ay ekstre '+ybTl(gdPlanTutar(p,bu))+' TL; gelecek aylarda görünen tutarlar yalnız bugün bilinen taksitlerdir, yeni harcamalar ve yeni vergi taksitleri eklenecek.</li>').join('')+'</ul>':'<div class="bos">Borcum\'da bitiş tarihi olan borç yok.</div>')+'</div>';
   h+='<div class="gd-filt"><span class="sub">'+gdAyAd(bas)+' – '+gdAyAd(A[12].m)+' · tutarlar TL, kasadan giren ve çıkan para. Gelecek aylarda yalnız Borcum\'daki bilinen ödemeler görünür; kartla yapılacak yeni harcamalar ve yeni vergi taksitleri bu aylarda yoktur, gerçek ödeme daha yüksek olur.</span></div>';
   h+='<div class="gd-tw gd-kz yb"><table class="tbl"><thead><tr><th></th>'+th+'<th class="n">Toplam / Son</th></tr></thead><tbody>'+
     bas2('Nakit')+satir('Ay Başı Kasa',x=>x.kb,'',false)+
@@ -3377,7 +3377,7 @@ function bkIsle(x){ const m=find(x.m.id); if(!m||!db) return false; const borc=N
   const hd=hatD(m), hat=tam&&(hd==='kesildi'||hd==='kesilecek'||hd==='kapandi')?{hat:{d:'acilacak',t:ts,o:hd}}:{};
   write(m.cid,{m:{[m.id]:Object.assign({borc:tam?0:kalan,odeme:{t:ts,tutar:x.tutar,yontem:'eft',kismi:!tam,fazla,kaynak:'banka',ev:{did,eid}}},fazla>0?{alacak:Math.round(((Number(m.alacak)||0)+fazla)*100)/100}:{},hat)}});
   return true; }
-function bkCiz(onay){ let k=$('bkKart'); if(!k){ k=document.createElement('section'); k.id='bkKart'; k.className='kart'; $('vOzet').prepend(k);
+function bkCiz(onay){ let k=$('bkKart'); if(!k){ k=document.createElement('section'); k.id='bkKart'; k.className='ds-bolum kart'; $('vOzet').prepend(k);
     k.addEventListener('click',e=>{ const b=e.target.closest('[data-bk]'); if(!b) return; const x=bkAdaylar().onay.find(o=>o.rid===b.dataset.rid); if(!x) return bkPlan();
       if(b.dataset.bk==='isle'){ if(bkIsle(x)) toast(x.m.ad.slice(0,40)+': '+tl(x.tutar)+' TL banka ödemesi işlendi.'); } else { bkAtla[x.rid]=1; db.doc('crm/banka').set({atla:bkAtla}).catch(()=>toast('Kaydedilemedi.')); }
       bkPlan(); }); }
@@ -3407,13 +3407,13 @@ function istOzCiz(){ const v=$('vIst'); if(!v||v.hidden||!loaded) return; if(!gd
   h+=bas('Kim Ödemedi?','Barter hariç, güncel borçlar')+'<div class="ds-serit gd-ozet3">'+kimKutu('br','Ödemeyen Firma',br.length,'Borcu açık')+kimKutu('acik','Açık Alacak',ybTl(acik)+' TL','Toplam')+kimKutu('gec','30 Günü Geçen',ybTl(G.reduce((s,m)=>s+gec(m),0))+' TL',ms.some(m=>m.fatura)?G.length+' firma':'Fatura dökümü yüklü değil',G.length?'bad':'')+kimKutu('kes','Hattı Kesilecek',kes.length,'firma')+'</div>';
   const kimL={br:['Ödemeyen Firmalar',br],acik:['Açık Alacağı Olan Firmalar',br],gec:['Vadesi 30 Günü Geçen Firmalar',G],kes:['Hattı Kesilecek Firmalar',kes]}[ioKim];
   const satirlar=L=>L.slice().sort((a,b)=>Number(b.borc)-Number(a.borc)).map(m=>{ const no=kanalNo(m); return '<div class="io-r"><button type="button" class="ds-bag" data-iof="'+esc(m.id)+'">'+esc(m.ad)+'</button><span>'+ybTl(Number(m.borc))+' TL'+(gec(m)>0?' <small>30+ gün '+ybTl(gec(m))+'</small>':'')+(m.asama&&m.asama[aktifAdim().A.ay]&&m.asama[aktifAdim().A.ay].fb?' <small>· bildirildi</small>':'')+'</span><span class="io-d">'+(no?'<a class="ds-dugme kucuk" href="tel:+'+esc(String(no).replace(/\D/g,''))+'">Ara</a>'+(linkOk(m.link)||!TK.fb.includes('{LINK}')?'<a class="ds-dugme kucuk" target="_blank" rel="noopener" data-iow="'+esc(m.id)+'" title="Ödeme Bildirimi mesajı hazır açılır" href="'+esc(waUrl(no,encodeURIComponent(doldur(TK.fb,m,m.borc))))+'">WhatsApp</a>':'<small>Ödeme linki eksik</small>')+'':'<small>Numara yok</small>')+'</span></div>'; }).join('');
-  const liste=(k,ad,alt,L)=>'<details class="kart io-l10" data-iok="'+k+'"'+(ioAcik.has(k)?' open':'')+'><summary><h3>'+ad+'<small>'+alt+'</small></h3><b>'+L.length+' firma · '+ybTl(L.reduce((s,m)=>s+Number(m.borc),0))+' TL</b></summary>'+(L.length?satirlar(L):'<div class="bos">Bu listede firma yok.</div>')+'</details>';
-  if(kimL) h+='<div class="kart io-l10 io-kim"><div class="io-kb"><h3>'+kimL[0]+'<small>En yüksek borç üstte</small></h3><b>'+kimL[1].length+' firma · '+ybTl(kimL[1].reduce((s,m)=>s+Number(m.borc),0))+' TL</b><button type="button" class="ds-dugme kucuk" data-iol="'+ioKim+'">Kapat</button></div>'+(kimL[1].length?satirlar(kimL[1]):'<div class="bos">Bu listede firma yok.</div>')+'</div>';
+  const liste=(k,ad,alt,L)=>'<details class="ds-bolum kart io-l10" data-iok="'+k+'"'+(ioAcik.has(k)?' open':'')+'><summary><h3>'+ad+'<small>'+alt+'</small></h3><b>'+L.length+' firma · '+ybTl(L.reduce((s,m)=>s+Number(m.borc),0))+' TL</b></summary>'+(L.length?satirlar(L):'<div class="bos">Bu listede firma yok.</div>')+'</details>';
+  if(kimL) h+='<div class="ds-bolum kart io-l10 io-kim"><div class="io-kb"><h3>'+kimL[0]+'<small>En yüksek borç üstte</small></h3><b>'+kimL[1].length+' firma · '+ybTl(kimL[1].reduce((s,m)=>s+Number(m.borc),0))+' TL</b><button type="button" class="ds-dugme kucuk" data-iol="'+ioKim+'">Kapat</button></div>'+(kimL[1].length?satirlar(kimL[1]):'<div class="bos">Bu listede firma yok.</div>')+'</div>';
   h+=liste('iki','2 ve Üzeri Açık Faturası Olanlar','Paraşüt fatura dökümüne göre; en yüksek borç üstte',br.filter(m=>fatAcik(m)>=2))+liste('buyuk','15.000 TL ve Üzeri Borcu Olanlar','Güncel borca göre',br.filter(m=>Number(m.borc)>=15000));
   const bu=gdBugunYm(), A=[5,4,3,2,1,0].map(i=>gdAyEkle(bu,-i)).map(m=>Object.assign({m},ybTahsilat(m))), mx=Math.max(1,...A.map(x=>x.eft+x.kk));
   const ev=tahsilatlar(ms), tAy=ev.filter(e=>String(e.t).slice(0,7)===bu).reduce((s,e)=>s+Number(e.tutar),0);
   h+=bas('İş Büyüyor mu?','Kasaya giren müşteri tahsilatı; bu ay henüz bitmedi')+'<div class="ds-serit gd-ozet3">'+kutu('Bu Ay Tahsilat',ybTl(tAy)+' TL','Panelde işlenen ödemeler')+kutu('Tahsilat Oranı','%'+yuz(tAy,tAy+acik),'toplanan / (toplanan + açık)')+kutu('Müşteri Sayısı',ms.length,br.length+' tanesinin borcu var')+'</div>'+
-    '<div class="kart"><div class="io-g">'+A.map(x=>{ const t=x.eft+x.kk; return '<div title="'+gdAyAd(x.m)+': EFT '+ybTl(x.eft)+' · Kart '+ybTl(x.kk)+'"><b>'+(t?ybTl(t/1000)+' B':'—')+'</b><span class="c"><i class="kk" style="height:'+(x.kk*100/mx).toFixed(1)+'%"></i><i class="eft" style="height:'+(x.eft*100/mx).toFixed(1)+'%"></i></span><small>'+gdAyAd(x.m,1)+'</small></div>'; }).join('')+'</div><div class="io-l"><span><i class="eft"></i>EFT / Havale</span><span><i class="kk"></i>Kredi Kartı</span></div></div>';
+    '<div class="ds-bolum kart"><div class="io-g">'+A.map(x=>{ const t=x.eft+x.kk; return '<div title="'+gdAyAd(x.m)+': EFT '+ybTl(x.eft)+' · Kart '+ybTl(x.kk)+'"><b>'+(t?ybTl(t/1000)+' B':'—')+'</b><span class="c"><i class="kk" style="height:'+(x.kk*100/mx).toFixed(1)+'%"></i><i class="eft" style="height:'+(x.eft*100/mx).toFixed(1)+'%"></i></span><small>'+gdAyAd(x.m,1)+'</small></div>'; }).join('')+'</div><div class="io-l"><span><i class="eft"></i>EFT / Havale</span><span><i class="kk"></i>Kredi Kartı</span></div></div>';
   el.innerHTML=h+'<h3 class="io-h">Ayrıntılar<small>Açmak için başlığa basın</small></h3>'; }
 { const _ri=render; render=function(){ _ri(); if(gorunum==='istatistik') istOzCiz(); }; }
 // ----- Taksitlerim (owner, 22 Dec 2026, decision 647): every instalment still running, purchase by purchase, with the month it ends. -----
@@ -3515,10 +3515,10 @@ function istGidCiz(){ const d=document.querySelector('#vIst details[data-ik="gid
   const B=GDA.planlar.filter(p=>gdPlanB(p)==='banka'&&(p.tur==='kart'||p.tur==='taksit')), kb=B.reduce((s,p)=>s+gdPlanKalan(p,son),0);
   let h='<div class="ds-serit gd-bas"><div class="ds-kutu"><span>'+gdAyAd(son)+' Gideri</span><b>'+tl(bu.top)+' TL</b><em>İşletme + banka faiz ve masraf + aile</em></div><div class="ds-kutu"><span>Aylık Ortalama</span><b>'+tl(ort)+' TL</b><em>'+dolu.length+' ay veri</em></div><div class="ds-kutu"><span>Ortalamaya Göre</span><b style="color:'+(fark>0?'var(--bad)':'var(--good)')+'">'+(dolu.length>1?(fark>0?'+':'')+fark+'%':'—')+'</b><em>'+(dolu.length>1?(fark>0?'Bu ay daha fazla harcandı':'Bu ay daha az harcandı'):'Karşılaştırma için en az 2 ay gerekir')+'</em></div><button type="button" class="ds-kutu" data-gt="yol"><span>Kalan Banka Borcu</span><b>'+tl(kb)+' TL</b><em>Ayrıntısı Borcum\'da ›</em></button></div>';
   const mx=Math.max(1,...O.map(x=>x.top));
-  h+='<div class="kart"><h3>Aylık Gider<small><i class="gd-dot b-santral"></i> İşletme &nbsp; <i class="gd-dot b-banka"></i> Banka faiz ve masraf &nbsp; <i class="gd-dot b-aile"></i> Aile</small></h3><div class="gd-cbar">'+O.map(x=>'<div title="'+gdAyAd(x.m)+': '+tlR(x.top)+' TL"><i style="height:'+(x.a*100/mx).toFixed(1)+'%" class="b-aile"></i><i style="height:'+(x.b*100/mx).toFixed(1)+'%" class="b-banka"></i><i style="height:'+(x.s*100/mx).toFixed(1)+'%" class="b-santral"></i></div>').join('')+'</div><div class="gd-cx">'+O.map(x=>'<span>'+gdAyAd(x.m,1).replace(' 20',' ')+'</span>').join('')+'</div></div>';
+  h+='<div class="ds-bolum kart"><h3>Aylık Gider<small><i class="gd-dot b-santral"></i> İşletme &nbsp; <i class="gd-dot b-banka"></i> Banka faiz ve masraf &nbsp; <i class="gd-dot b-aile"></i> Aile</small></h3><div class="gd-cbar">'+O.map(x=>'<div title="'+gdAyAd(x.m)+': '+tlR(x.top)+' TL"><i style="height:'+(x.a*100/mx).toFixed(1)+'%" class="b-aile"></i><i style="height:'+(x.b*100/mx).toFixed(1)+'%" class="b-banka"></i><i style="height:'+(x.s*100/mx).toFixed(1)+'%" class="b-santral"></i></div>').join('')+'</div><div class="gd-cx">'+O.map(x=>'<span>'+gdAyAd(x.m,1).replace(' 20',' ')+'</span>').join('')+'</div></div>';
   const kl={}; ays.forEach(m=>{ const o=gdAyOzet(m); Object.entries(o.kalem).forEach(([id,v])=>{ const k=gdKl(id); if(k&&k.g!=='gelir'&&v>0) kl[id]=(kl[id]||0)+v; }); });
   const L=Object.entries(kl).sort((a,b)=>b[1]-a[1]).slice(0,10), lm=L.length?L[0][1]:1, lt=Object.values(kl).reduce((s,v)=>s+v,0);
-  h+='<div class="kart"><h3>En Çok Harcanan 10 Etiket<small>'+gdAyAd(ays[0])+' – '+gdAyAd(son)+' · dokununca hareketleri açılır</small></h3>'+(L.length?'<div class="kl">'+L.map(([id,v])=>{ const k=gdKl(id); return '<div class="kr" data-eid="'+esc(id)+'"><div class="kt"><button type="button" class="ds-bag" data-ist-etk="'+esc(id)+'"><i class="gd-dot b-'+k.b+'"></i> '+esc(k.ad)+'</button><b>'+tl(v)+' TL · %'+Math.round(v*100/(lt||1))+'</b></div><div class="t"><i style="width:'+(v*100/lm).toFixed(1)+'%"></i></div></div>'; }).join('')+'</div>':'<div class="bos">Henüz etiketli gider yok. Hareketler yüklenince burada görünür.</div>')+'</div>';
+  h+='<div class="ds-bolum kart"><h3>En Çok Harcanan 10 Etiket<small>'+gdAyAd(ays[0])+' – '+gdAyAd(son)+' · dokununca hareketleri açılır</small></h3>'+(L.length?'<div class="kl">'+L.map(([id,v])=>{ const k=gdKl(id); return '<div class="kr" data-eid="'+esc(id)+'"><div class="kt"><button type="button" class="ds-bag" data-ist-etk="'+esc(id)+'"><i class="gd-dot b-'+k.b+'"></i> '+esc(k.ad)+'</button><b>'+tl(v)+' TL · %'+Math.round(v*100/(lt||1))+'</b></div><div class="t"><i style="width:'+(v*100/lm).toFixed(1)+'%"></i></div></div>'; }).join('')+'</div>':'<div class="bos">Henüz etiketli gider yok. Hareketler yüklenince burada görünür.</div>')+'</div>';
   ic.innerHTML=h; }
 $('vIst').addEventListener('click',e=>{ const b=e.target.closest('[data-ist-etk]'); if(!b) return; gdF={g:'',k:'',q:'',e:b.dataset.istEtk}; gdAyS=null; gdGit('har'); });
 { const _r2=render; render=function(){ _r2(); if(gorunum==='istatistik') istGidCiz(); }; }
@@ -3541,7 +3541,7 @@ const anListe=(bol,baslik,alt,satir)=>'<div class="an-l"><div class="an-lb"><h4>
 
 function anTahCiz(){ const d=document.querySelector('#vIst details[data-ik="tah"]'); if(!d||!d.open||!loaded) return; if(!gdBasladi) gdBasla();
   const ic=d.querySelector('.ist-ic'); let el=$('anTah');
-  if(!el){ el=document.createElement('div'); el.id='anTah'; el.className='an'; const tum=document.createElement('details'); tum.className='an-tum'; tum.innerHTML='<summary>Tüm Grafikler<small>Seyir, haftalık ve günlük tahsilat, kanal, sektör, il, huni ve diğerleri</small></summary>'; [...ic.children].forEach(c=>tum.append(c)); ic.append(el,tum); tum.addEventListener('toggle',()=>{ if(tum.open) render(); }); }
+  if(!el){ el=document.createElement('div'); el.id='anTah'; el.className='an'; const tum=document.createElement('details'); tum.className='ds-bolum an-tum'; tum.innerHTML='<summary>Tüm Grafikler<small>Seyir, haftalık ve günlük tahsilat, kanal, sektör, il, huni ve diğerleri</small></summary>'; [...ic.children].forEach(c=>tum.append(c)); ic.append(el,tum); tum.addEventListener('toggle',()=>{ if(tum.open) render(); }); }
   const ms=all(), ev=tahsilatlar(ms), A=anAylar(6), bu=A[5], gec=A[4], gun=new Date().toLocaleDateString('sv-SE').slice(8,10), tur=id=>{ const m=find(id); return m&&m.gelirTur&&m.gelirTur.tur; };
   const ay=A.map(m=>{ const L=ev.filter(e=>String(e.t).slice(0,7)===m), s=f=>L.filter(f).reduce((t,e)=>t+Number(e.tutar),0); return {m,L,eft:s(e=>e.yontem==='eft'),kk:s(e=>e.yontem==='kk'),dig:s(e=>e.yontem!=='eft'&&e.yontem!=='kk'),top:s(()=>true)}; });
   const B=ay[5], G=ay[4], gecAyni=G.L.filter(e=>String(e.t).slice(8,10)<=gun).reduce((t,e)=>t+Number(e.tutar),0);
@@ -3558,11 +3558,11 @@ function anTahCiz(){ const d=document.querySelector('#vIst details[data-ik="tah"
     +anKutu('Açık Alacak',anTl(acik),br.length+' firma · barter hariç')+anKutu('30 Günü Geçen',anTl(gec30),gec30>0?yas.slice(1).reduce((s,x)=>s+x.F.size,0)+' firma':'Geciken alacak yok',{renk:gec30>0?'bad':''})
     +anKutu('Tahsilat Oranı','%'+yuz(B.top,B.top+acik),'Bu ay tahsil edilen / (tahsil + açık)')+'</div>';
   const s=anSec.tah, ayS=ay.find(x=>x.m===s), yasS=yasL.find(x=>x.k===s);
-  h+='<div class="an-g"><div class="kart an-s2"><h3>Son 6 Ayın Tahsilatı<small>Bir aya basınca o ayın ödemeleri listelenir</small></h3>'+anCubuk('tah',ay,[['eft','EFT / Havale','a1'],['kk','Kredi Kartı','a2'],['dig','Diğer','a3']])
+  h+='<div class="an-g"><div class="ds-bolum kart an-s2"><h3>Son 6 Ayın Tahsilatı<small>Bir aya basınca o ayın ödemeleri listelenir</small></h3>'+anCubuk('tah',ay,[['eft','EFT / Havale','a1'],['kk','Kredi Kartı','a2'],['dig','Diğer','a3']])
     +(ayS?anListe('tah',gdAyAd(ayS.m)+' Ödemeleri',ayS.L.length+' ödeme · '+anTl(ayS.top),ayS.L.slice().sort((a,b)=>Number(b.tutar)-Number(a.tutar)).map(e=>'<div class="an-r"><button type="button" class="ds-bag" data-iof="'+esc(e.id||'')+'">'+esc(e.ad||(find(e.id)||{}).ad||'Firma')+'</button><span>'+esc(String(e.t).slice(8,10)+'.'+String(e.t).slice(5,7))+' · '+(e.yontem==='eft'?'EFT / Havale':e.yontem==='kk'?'Kredi Kartı':'Diğer')+'</span><b>'+anTl(Number(e.tutar))+'</b></div>')):'')+'</div>'
-    +'<div class="kart"><h3>Alacağın Yaşı<small>Açık faturaların vadesine göre · bir satıra basınca firmalar</small></h3>'+anYatay('tah',yasL)
+    +'<div class="ds-bolum kart"><h3>Alacağın Yaşı<small>Açık faturaların vadesine göre · bir satıra basınca firmalar</small></h3>'+anYatay('tah',yasL)
     +(yasS?anListe('tah',yasS.ad,yasS.F.size+' firma · '+anTl(yasS.v),[...yasS.F].sort((a,b)=>b[1]-a[1]).map(([id,v])=>'<div class="an-r"><button type="button" class="ds-bag" data-iof="'+esc(id)+'">'+esc((find(id)||{}).ad||'Firma')+'</button><span></span><b>'+anTl(v)+'</b></div>')):'')+'</div></div>';
-  h+='<div class="an-g2"><div class="kart"><h3>En Çok Ödeyen 10 Firma<small>Son 6 ay · firmaya basınca kartı açılır</small></h3>'+anYatay('tah',enOd,'a1')+'</div><div class="kart"><h3>En Borçlu 10 Firma<small>Güncel borca göre · firmaya basınca kartı açılır</small></h3>'+anYatay('tah',enBr,'y2')+'</div></div>';
+  h+='<div class="an-g2"><div class="ds-bolum kart"><h3>En Çok Ödeyen 10 Firma<small>Son 6 ay · firmaya basınca kartı açılır</small></h3>'+anYatay('tah',enOd,'a1')+'</div><div class="ds-bolum kart"><h3>En Borçlu 10 Firma<small>Güncel borca göre · firmaya basınca kartı açılır</small></h3>'+anYatay('tah',enBr,'y2')+'</div></div>';
   el.innerHTML=h; }
 
 function anGidCiz(){ const d=document.querySelector('#vIst details[data-ik="gid"]'), eski=$('istGidIc'); if(!d||!eski||!d.open||d.hidden||!gdYuklu) return;
@@ -3575,9 +3575,9 @@ function anGidCiz(){ const d=document.querySelector('#vIst details[data-ik="gid"
     +anKutu(net>=0?'Bu Ay Kalan':'Bu Ay Açık',anTl(Math.abs(net)),'Gelir − gider · ay henüz bitmedi',{renk:net>=0?'good':'bad'})
     +anKutu('Kalan Banka Borcu',anTl(kb),son?'Son taksit: '+gdAyAd(son)+' · ayrıntısı Borcum\'da ›':'Ayrıntısı Borcum\'da ›',{git:'yol'})+'</div>';
   const s=anSec.gid, ayS=ay.find(x=>x.m===s), mxN=Math.max(1,...ay.map(x=>Math.abs(x.gel-x.gid)));
-  h+='<div class="an-g"><div class="kart an-s2"><h3>Nereye Gitti? Son '+ay.length+' Ay<small>Bir aya basınca o ayın en büyük ödemeleri listelenir</small></h3>'+anCubuk('gid',ay,[['isl','İşletme','g1'],['ban','Banka Faiz ve Masraf','g2'],['ail','Aile','g3']])
+  h+='<div class="an-g"><div class="ds-bolum kart an-s2"><h3>Nereye Gitti? Son '+ay.length+' Ay<small>Bir aya basınca o ayın en büyük ödemeleri listelenir</small></h3>'+anCubuk('gid',ay,[['isl','İşletme','g1'],['ban','Banka Faiz ve Masraf','g2'],['ail','Aile','g3']])
     +(ayS?anListe('gid',gdAyAd(ayS.m)+' · En Büyük 10 Ödeme',ayS.K.length+' kalem · '+anTl(ayS.gid),ayS.K.slice().sort((a,b)=>b.v-a.v).slice(0,10).map(x=>'<div class="an-r"><span class="ad">'+esc(x.g)+(x.a?'<small>'+esc(String(x.a).slice(0,60))+'</small>':'')+'</span><span>'+(x.t?esc(String(x.t).slice(8,10)+'.'+String(x.t).slice(5,7)):'')+'</span><b>'+anTl(x.v)+'</b></div>')):'')+'</div>'
-    +'<div class="kart"><h3>Kazanç mı, Açık mı?<small>Her ay gelir − gider</small></h3><div class="an-net">'+ay.map(x=>{ const n=x.gel-x.gid; return '<div title="'+esc(gdAyAd(x.m)+': gelir '+tlR(x.gel)+' TL, gider '+tlR(x.gid)+' TL')+'"><em>'+gdAyAd(x.m,1).replace(/ 20\d\d/,'')+'</em><span class="cu '+(n>=0?'art':'eks')+'"><i style="width:'+(Math.abs(n)*50/mxN).toFixed(1)+'%"></i></span><b class="'+(n>=0?'iyi':'kotu')+'">'+(n>=0?'+':'−')+anTl(Math.abs(n))+'</b></div>'; }).join('')+'</div></div></div>';
+    +'<div class="ds-bolum kart"><h3>Kazanç mı, Açık mı?<small>Her ay gelir − gider</small></h3><div class="an-net">'+ay.map(x=>{ const n=x.gel-x.gid; return '<div title="'+esc(gdAyAd(x.m)+': gelir '+tlR(x.gel)+' TL, gider '+tlR(x.gid)+' TL')+'"><em>'+gdAyAd(x.m,1).replace(/ 20\d\d/,'')+'</em><span class="cu '+(n>=0?'art':'eks')+'"><i style="width:'+(Math.abs(n)*50/mxN).toFixed(1)+'%"></i></span><b class="'+(n>=0?'iyi':'kotu')+'">'+(n>=0?'+':'−')+anTl(Math.abs(n))+'</b></div>'; }).join('')+'</div></div></div>';
   el.innerHTML=h; }
 
 $('vIst').addEventListener('click',e=>{ const b=e.target.closest('[data-an]'); if(!b) return; const [bol,k]=b.dataset.an.split(':'); anSec[bol]=anSec[bol]===k?'':k; if(bol==='tah') anTahCiz(); else anGidCiz(); });
@@ -3625,7 +3625,7 @@ function psIsle(x){ const m=x.m&&find(x.m.id); if(!m||!db) return false; const b
   const hd=hatD(m), hat=tam&&(hd==='kesildi'||hd==='kesilecek'||hd==='kapandi')?{hat:{d:'acilacak',t:ts,o:hd}}:{};
   write(m.cid,{m:{[m.id]:Object.assign({borc:tam?0:kalan,odeme:{t:ts,tutar:x.tutar,yontem:'kk',kismi:!tam,fazla,kaynak:'parasut',ev:{did,eid}}},fazla>0?{alacak:Math.round(((Number(m.alacak)||0)+fazla)*100)/100}:{},hat)}});
   return true; }
-function psCiz(onay){ let k=$('psKart'); if(!k){ k=document.createElement('section'); k.id='psKart'; k.className='kart'; $('vOzet').prepend(k);
+function psCiz(onay){ let k=$('psKart'); if(!k){ k=document.createElement('section'); k.id='psKart'; k.className='ds-bolum kart'; $('vOzet').prepend(k);
     k.addEventListener('click',e=>{ const b=e.target.closest('[data-ps]'); if(!b) return; const x=psAdaylar().onay.find(o=>o.id===b.dataset.id); if(!x) return psPlan();
       if(b.dataset.ps==='isle'){ if(psIsle(x)) toast(x.m.ad.slice(0,40)+': '+tl(x.tutar)+' TL kart ödemesi işlendi.'); } else { psAtla[x.id]=1; db.doc('crm/parasut').set({atla:psAtla}).catch(()=>toast('Kaydedilemedi.')); }
       psPlan(); }); }
@@ -3697,7 +3697,7 @@ function vpnMesaj(d){ const L=vpnSecili(d), tar=new Date().toLocaleDateString('t
   const son=d==='kisilacak'?'Kısıtladıktan sonra Tahsilat\'a (0216 213 00 05) haber verir misin?':'Açtıktan sonra Tahsilat\'a (0216 213 00 05) haber verir misin?';
   return bas+'\n\n'+L.map((m,i)=>(i+1)+'. '+m.ad).join('\n')+'\n\nToplam: '+L.length+' firma\n'+son; }
 { const hk=$('hatLst')&&$('hatLst').closest('.adm');
-  if(hk) hk.insertAdjacentHTML('afterend','<div class="adm" id="vpnCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></b><span>VPN</span></div>'+
+  if(hk) hk.insertAdjacentHTML('afterend','<div class="ds-bolum adm" id="vpnCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></b><span>VPN</span></div>'+
     '<div class="ic"><div class="bs"><b>VPN Kısıtlanacak Firmalar</b><span class="pill p-yok">Hasan Alper\'e Tek Mesaj</span></div>'+
     '<div class="ac">VPN\'i kısıtlanacak firmaları aşağıdan listeye alın. İşaretli firmalar tek mesajla Hasan Alper\'e gider (yalnızca firma adları); daha önce gönderilenler işaretsiz gelir. Ödeme gelince firma "Açılacaklar" listesine kendiliğinden geçer. Numara Ayarlar\'da.</div>'+
     '<div class="sy" id="vpnN"></div></div>'+
@@ -3711,7 +3711,7 @@ function vpnCiz(){ if(!$('vpnLst')) return; const fm=s=>s?new Date(String(s).rep
   $('vpnPrev').textContent=[ks?vpnMesaj('kisilacak'):'',as?vpnMesaj('acilacak'):''].filter(Boolean).join('\n\n────────\n\n')||'Gönderilecek firma seçili değil.';
   const G=[['kisilacak','Kısıtlanacaklar',[['kisildi','Kısıtlandı'],['','Listeden Çıkar']],1],['kisildi','Kısıtlananlar',[['acilacak','Açılacağa Al'],['','Listeden Çıkar']],0],['acilacak','Açılacaklar',[['','VPN Açıldı']],1]];
   $('vpnLst').innerHTML=(VPEND?'<div class="hl-onay"><b>WhatsApp\'ta mesajı gönderdiniz mi?</b> '+VPEND.ids.length+' firma ('+(VPEND.d==='kisilacak'?'Kısıtlanacaklar':'Açılacaklar')+')<span><button type="button" class="ds-dugme ana" data-vpok="1">Evet, Gönderdim</button><button class="ds-dugme" type="button" data-vpno="1">Hayır, Gönderilmedi</button></span></div>':'')+G.map(([d,ad,bt,sec])=>{ const L=vpnListe(d);
-    return '<details class="hl-g" open><summary><h4>'+ad+' <small>'+L.length+' firma'+(sec&&L.length?' · '+L.filter(m=>!vpnBil(m)).length+' gönderilmedi':'')+'</small><i class="ok" aria-hidden="true"></i></h4></summary>'+(L.length?L.map(m=>{ const on=m.id in VSEL?VSEL[m.id]:!vpnBil(m);
+    return '<details class="ds-bolum hl-g" open><summary><h4>'+ad+' <small>'+L.length+' firma'+(sec&&L.length?' · '+L.filter(m=>!vpnBil(m)).length+' gönderilmedi':'')+'</small><i class="ok" aria-hidden="true"></i></h4></summary>'+(L.length?L.map(m=>{ const on=m.id in VSEL?VSEL[m.id]:!vpnBil(m);
       return '<div class="hl-r">'+(sec?'<label><input type="checkbox" data-vsel="'+esc(m.id)+'"'+(on?' checked':'')+'><span>'+esc(m.ad)+'</span></label>':'<label style="cursor:default"><span>'+esc(m.ad)+'</span></label>')+
         '<span class="amt2">'+tl(m.borc)+' TL</span>'+(sec?'<span class="dur'+(vpnBil(m)?' ok2':'')+'">'+(vpnBil(m)?'Hasan Alper\'e Gönderildi '+fm(m.vpn.y.t):'Gönderilmedi')+'</span>':'')+
         bt.map(([nd,lb])=>'<button class="ds-dugme" type="button" data-vl="'+esc(m.id)+'" data-vd="'+nd+'">'+lb+'</button>').join('')+'</div>'; }).join(''):'<div class="hl-bos">Liste boş.</div>')+
@@ -3867,7 +3867,7 @@ function sadeMenu(){
   const ACIK=new Set(['Alacağın Dağılımı','Davet Gönderilecek','Davet Bekliyor','Kart Talimatlı','EFT Talimatlı','Çekilemedi','Gün Gün Kasa','Etiketi Eksik']);
   const kart=(el)=>{ const h=q(el,':scope>h3')||q(el,':scope>.tz-b>h3'); if(!h) return; const a=ad(h); bolum(el,a,ACIK.has(a)||el.contains(document.getElementById('otLst')),CEVAP[a]||sonTop); };
   // İstatistik: each question and what follows it becomes one section
-  const sorular=()=>{ const o=document.getElementById('istOz'); if(!o) return; [...o.querySelectorAll(':scope>h3.io-h')].forEach(h=>{ if(!h.nextElementSibling) return h.remove(); const s=document.createElement('section'); s.className='kart'; h.before(s); let n=h.nextElementSibling; h.classList.remove('io-h'); s.append(h); while(n&&!n.matches('h3.io-h')){ const x=n.nextElementSibling; s.append(n); n=x; } }); o.querySelectorAll(':scope>.kart:not(details)').forEach(kart); };
+  const sorular=()=>{ const o=document.getElementById('istOz'); if(!o) return; [...o.querySelectorAll(':scope>h3.io-h')].forEach(h=>{ if(!h.nextElementSibling) return h.remove(); const s=document.createElement('section'); s.className='ds-bolum kart'; h.before(s); let n=h.nextElementSibling; h.classList.remove('io-h'); s.append(h); while(n&&!n.matches('h3.io-h')){ const x=n.nextElementSibling; s.append(n); n=x; } }); o.querySelectorAll(':scope>.kart:not(details)').forEach(kart); };
   // native details drawn open by the screen code: start closed unless it needs attention, then follow the person's choice
   const kutu=d=>{ if(d.dataset.tzk) return; const h=q(d,':scope>summary'); if(!h) return; const t=q(h,'h3')||q(h,'b')||h, a='d:'+(d.classList.contains('gd-hg')&&/^\d\d\./.test(m(t))?'gun '+m(t).slice(0,10):(d.closest('details.gd-acil')!==d&&d.parentElement.closest('details')?ad(q(d.parentElement.closest('details'),'summary h3,summary b')||d)+'/':'')+ad(t)); d.dataset.tzk=a;
     const ilkGun=d.classList.contains('gd-hg')&&/^\d\d\./.test(m(t))&&!d.parentElement.querySelector('details.gd-hg[data-tzk^="d:gun"]:not([data-tzk="'+CSS.escape(a)+'"])'); d.open=acikMi(a,d.classList.contains('gd-hbek')||ilkGun||/Ödeme Özeti/.test(a)); };

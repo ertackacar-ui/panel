@@ -53,7 +53,9 @@
 
   // lists that draw their row lines with a 1px gap over a line-coloured ground (.list, .gd-liste) are not in it: their ground must stay
   // the boxes of every module (decisions 471, 472) and the thin line that lights them up
-  const KUTU = ':is(.kart,.kutu,.adm,.hero,.lsum,.pf-kart,.pf-is,.pf-tw,.tz,.mpanel,.takvim,.gd-kasa,.gd-tw,.gd-hg,.gd-ne,details.hl-g,details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd),.o-pan,.o-em,.o-eo,.list,.gd-liste,.ot-uyari,.pf-fh,.pf-kt,.pf-simdi,.o-il,.pf-bolum>.row,#v>.row,.list>.row,.pf-ad,.gd-liste>.gd-r,details.an-tum,.ds-isik)';
+  // Sections, cards and collapsible sections are ONE name now: ds-bolum (decision 690, step 3 of moduller/TEK-YAPI-PLANI.md). The other names
+  // below are bands, tables, rows and Omnichannel panes that steps 4 and 5 will move to their patterns.
+  const KUTU = ':is(.ds-bolum,.lsum,.pf-tw,.gd-tw,.o-pan,.o-em,.o-eo,.list,.gd-liste,.ot-uyari,.o-il,.pf-bolum>.row,#v>.row,.list>.row,.gd-liste>.gd-r,.ds-isik)';
   // the light spreads from where the pointer is (--mx, --my) and travels with it
   const ISIK = (duz) => 'radial-gradient(620px circle at var(--mx) var(--my),' + ['#5470fe', '#a66ce6 34%', '#ff66c4 62%'].map((c) => { const [r, y] = c.split(' '); return 'color-mix(in srgb,' + r + ' var(--kp),' + duz + ') ' + (y || '0%'); }).join() + ',' + duz + ' 100%)';
   // No box is left without the light edge (owner, 23 Dec 2026, decision 673: "there are still places without it, you must see this yourself").

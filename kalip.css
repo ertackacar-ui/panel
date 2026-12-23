@@ -65,7 +65,7 @@
 .ds-bag { font: inherit; font-weight: 500; padding: 0; border: 0; background: none; color: var(--send); text-decoration: none; cursor: pointer; white-space: nowrap; }
 .ds-bag.tehlike { color: var(--bad); }
 .ds-bag:disabled { opacity: .45; cursor: not-allowed; }
-:is(.ds-dugme, .ds-simge, .ds-bag, .ds-cip, .ds-sekme, .ds-alan :is(input, select, textarea), .ds-satir, .ds-serit > button.ds-kutu, .ds-bolum > summary):focus-visible { outline: 2px solid var(--send); outline-offset: 2px; }
+:is(.ds-dugme, .ds-simge, .ds-bag, .ds-cip, .ds-sekme, .ds-alan :is(input, select, textarea), .ds-satir, .ds-serit > button.ds-kutu, .ds-bolum.acilir > summary):focus-visible { outline: 2px solid var(--send); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
   .ds-dugme:not(.ana):not(.sade):not(:disabled):hover { border-color: transparent; background: linear-gradient(var(--idle-soft), var(--idle-soft)) padding-box, var(--gecis) border-box; }
   .ds-dugme.ana:not(:disabled):hover { filter: brightness(1.07) saturate(1.05); }
@@ -118,18 +118,25 @@
 .ds-arac > .ds-alan.ara { flex: 1 1 260px; }
 
 /* ---------- sections and collapsible sections ---------- */
-.ds-bolum { padding: var(--ds-ara); display: flex; flex-direction: column; gap: 12px; min-width: 0; color: var(--fg); }
-details.ds-bolum { padding: 0; gap: 0; display: block; }
-details.ds-bolum > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 14px var(--ds-ara); border-radius: var(--ds-r); }
-details.ds-bolum > summary::-webkit-details-marker { display: none; }
-details.ds-bolum > summary > .ad { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-details.ds-bolum > summary > .ad b { font-size: 16px; line-height: 24px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-details.ds-bolum > summary > .ad small { font-size: 13px; line-height: 18px; color: var(--quiet); }
-details.ds-bolum > summary > .tutar, .ds-satir > .tutar { font-size: 14px; line-height: 20px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
-details.ds-bolum > summary > .ok, .ds-satir > .ok { width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 4px 4px; transition: transform .15s ease-out; }
-details.ds-bolum[open] > summary { border-bottom: 1px solid var(--line); border-radius: var(--ds-r) var(--ds-r) 0 0; }
-details.ds-bolum[open] > summary > .ok { transform: rotate(-135deg); margin-bottom: -2px; }
-details.ds-bolum > .ic { padding: var(--ds-ara); display: flex; flex-direction: column; gap: 12px; }
+/* ds-bolum is the FRAME of a section, card or collapsible section: border, corner, surface, light edge. Every module's sections carry it.
+   "dizi" adds the standard inside: 16px padding, content one under the other with 12px between. A section that still has its own
+   inner layout simply does not say "dizi". */
+.ds-bolum { min-width: 0; color: var(--fg); }
+.ds-bolum.dizi { padding: var(--ds-ara); display: flex; flex-direction: column; gap: 12px; }
+details.ds-bolum { display: block; }
+/* The collapsible section as the pattern draws it (name left, amount and arrow fixed on the right) is asked for with "acilir".
+   Older collapsible sections keep their own inner layout until they are rewritten with it. */
+details.ds-bolum.acilir { padding: 0; }
+details.ds-bolum.acilir > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 14px var(--ds-ara); border-radius: var(--ds-r); }
+details.ds-bolum.acilir > summary::-webkit-details-marker { display: none; }
+details.ds-bolum.acilir > summary > .ad { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+details.ds-bolum.acilir > summary > .ad b { font-size: 16px; line-height: 24px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+details.ds-bolum.acilir > summary > .ad small { font-size: 13px; line-height: 18px; color: var(--quiet); }
+details.ds-bolum.acilir > summary > .tutar, .ds-satir > .tutar { font-size: 14px; line-height: 20px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+details.ds-bolum.acilir > summary > .ok, .ds-satir > .ok { width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 4px 4px; transition: transform .15s ease-out; }
+details.ds-bolum.acilir[open] > summary { border-bottom: 1px solid var(--line); border-radius: var(--ds-r) var(--ds-r) 0 0; }
+details.ds-bolum.acilir[open] > summary > .ok { transform: rotate(-135deg); margin-bottom: -2px; }
+details.ds-bolum.acilir > .ic { padding: var(--ds-ara); display: flex; flex-direction: column; gap: 12px; }
 
 /* ---------- list rows: each row is its own box, text left, amount and arrow fixed on the right ---------- */
 .ds-liste { display: flex; flex-direction: column; gap: 8px; list-style: none; margin: 0; padding: 0; }
@@ -213,5 +220,5 @@ dialog.ds-pencere::backdrop { background: rgb(11 20 36 / .55); }
 @media (max-width: 480px) { .ds-serit > .ds-kutu > b { font-size: 20px; line-height: 28px; } .ds-serit > .ds-kutu > b.uz { font-size: min(20px, 12.5cqi); } }
 @media (max-width: 340px) { .ds-serit { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) {
-  :is(.ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari), details.ds-bolum > summary > .ok, .ds-serit > .ds-kutu::after { transition: none; }
+  :is(.ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari), details.ds-bolum.acilir > summary > .ok, .ds-serit > .ds-kutu::after { transition: none; }
 }

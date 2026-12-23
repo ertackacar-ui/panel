@@ -34,7 +34,7 @@ body { margin: 0; }
   <section class="kp-b" id="k-baslik">
     <h2 class="ds-bas buyuk">1 · Başlıklar</h2>
     <p>Sayfa adı orta kalınlıkta; bölüm ve kart başlıkları kalın. Başlık renkli olmaz.</p>
-    <div class="ds-bolum">
+    <div class="ds-bolum dizi">
       <div class="ds-sayfa"><span class="ad">Tahsilat</span></div>
       <h2 class="ds-bas buyuk">Bölüm Başlığı <small>12 kayıt</small></h2>
       <h3 class="ds-bas">Kart Başlığı <small>Son 30 gün</small></h3>
@@ -114,18 +114,18 @@ body { margin: 0; }
     <h2 class="ds-bas buyuk">6 · Bölüm ve Açılır Bölüm</h2>
     <p>Bölüm bir kutudur; içine başlık, metin, kutular ya da tablo girer. Açılır bölümde ad solda, tutar ve ok sağda. Bugün bu çerçeve için 34 ayrı ad var.</p>
     <div class="kp-iki">
-      <div class="ds-bolum">
+      <div class="ds-bolum dizi">
         <h3 class="ds-bas">Firma Bilgileri <small>DS-1001</small></h3>
         <div class="kp-sira"><span class="ds-etiket">Eksper</span><span class="ds-etiket secim">Yıllık Ödeme</span><span class="ds-etiket mor">NAC Telekom</span></div>
         <p style="margin:0;color:var(--muted)">Yetkili: Örnek Yetkili · 0500 000 00 00</p>
         <div class="kp-sira"><button class="ds-dugme kucuk" type="button">Düzenle</button><button class="ds-dugme kucuk sade" type="button">Geçmişi Gör</button></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px">
-        <details class="ds-bolum" open>
+        <details class="ds-bolum acilir" open>
           <summary><span class="ad"><b>Akbank Kart</b><small>6 taksit · Şubat 2027'de biter</small></span><span class="tutar giden">18.640 ₺</span><i class="ok" aria-hidden="true"></i></summary>
           <div class="ic"><p style="margin:0;color:var(--muted)">Açılan bölümün içi: metin, kutular ya da tablo.</p></div>
         </details>
-        <details class="ds-bolum">
+        <details class="ds-bolum acilir">
           <summary><span class="ad"><b>Evraklar ve Dosyalar</b><small>16 dosya</small></span><span class="tutar"></span><i class="ok" aria-hidden="true"></i></summary>
           <div class="ic"><p style="margin:0;color:var(--muted)">Kapalıyken yalnız başlık görünür.</p></div>
         </details>
@@ -160,7 +160,7 @@ body { margin: 0; }
   <section class="kp-b" id="k-alan">
     <h2 class="ds-bas buyuk">9 · Form Alanları</h2>
     <p>Etiket üstte, alan altta. Telefonda parmakla rahat basılacak yükseklikte ve ekran yakınlaşmaz.</p>
-    <div class="ds-bolum">
+    <div class="ds-bolum dizi">
       <div class="ds-form">
         <label class="ds-alan">Firma Adı<input type="text" value="Örnek Ekspertiz Hizmetleri Ltd. Şti."></label>
         <label class="ds-alan">Sektör<select><option>Eksper</option><option>Sigorta</option></select></label>
@@ -177,7 +177,7 @@ body { margin: 0; }
     <p>Uyarı düz bir kutudur; renkli şerit ya da zemin yok. Liste boşsa ne yapılacağı yazar.</p>
     <div class="kp-iki">
       <div class="ds-uyari"><span class="ds-etiket uyari">Dikkat</span><span><b>3 firmanın vadesi bu hafta doluyor.</b> Hatırlatma göndermek için listeyi açın.</span></div>
-      <div class="ds-bolum"><div class="ds-bos"><b>Bekleyen İş Yok</b><span>Yeni bir iş açıldığında burada görünür.</span><button class="ds-dugme kucuk" type="button">Yeni İş Aç</button></div></div>
+      <div class="ds-bolum dizi"><div class="ds-bos"><b>Bekleyen İş Yok</b><span>Yeni bir iş açıldığında burada görünür.</span><button class="ds-dugme kucuk" type="button">Yeni İş Aç</button></div></div>
     </div>
   </section>
 
