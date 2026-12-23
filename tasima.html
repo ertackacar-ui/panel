@@ -13,11 +13,11 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=142"></script>
+<script src="moduller.js?v=143"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=142">
+<link rel="stylesheet" href="kalip.css?v=143">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -139,7 +139,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px
 @media (max-width:700px){ .gb2{grid-template-columns:minmax(0,1fr)} }
 .bolum{font-size:16px;font-weight:700;margin:4px 0 -4px}
 .adimlar{display:flex;flex-direction:column;gap:10px}
-.adm{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:6px 16px;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 16px}
+.adm{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 16px}
 .adm .tar{text-align:center;border-right:1px solid var(--line);padding-right:12px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
 .adm .tar b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
 .adm .tar span{font-size:11px;color:var(--muted)}
@@ -157,7 +157,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px
 .adm .hl-wrap[hidden]{display:none}
 .hl-g h4{margin:0;font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap} .hl-g h4 small{font-weight:400;color:var(--muted)}
 .hl-bos{font-size:12px;color:var(--muted);padding:4px}
-details.hl-g{border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--surface)}
+details.hl-g{padding:0 10px}
 details.hl-g>summary{list-style:none;cursor:pointer;padding:10px 0} details.hl-g>summary::-webkit-details-marker{display:none}
 details.hl-g>summary .ok{margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);font-size:0}
 details.hl-g[open]>summary .ok{transform:rotate(225deg) translateY(-2px)} details.hl-g[open]{padding-bottom:10px}
@@ -182,7 +182,7 @@ details.hk[open]>summary{border-bottom:1px solid var(--line);border-radius:10px 
 .gb3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
 @media (max-width:1100px){ .gb3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
 @media (max-width:700px){ .gb3{grid-template-columns:minmax(0,1fr)} }
-.kart{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.kart{padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .kart h3{margin:0;font-size:14px;font-weight:700}
 .kart h3 small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
 .bl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:12px}
@@ -223,7 +223,7 @@ details.hk[open]>summary{border-bottom:1px solid var(--line);border-radius:10px 
 /* Videoyu indir düğmesi */
 .send.vid{background:var(--surface);color:var(--send);border:1px solid var(--send)}
 /* Karttaki mesaj bölümü: seçilen mesaj, WhatsApp ve SMS ayrı satırlarda, etiketler hizalı */
-.mpanel{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.mpanel{overflow:hidden}
 .mrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px}
 .mrow+.mrow{border-top:1px solid var(--line)}
 .mlbl{font-size:12px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:1px}
@@ -1936,12 +1936,9 @@ if(typeof loaded!=='undefined'&&loaded) render();
 .nv.primary{background:var(--gecis)!important;color:var(--gecis-fg)!important;border-color:transparent!important;font-weight:600}
 .nv.primary:hover{filter:brightness(1.07) saturate(1.05)}
 .wrap{gap:18px}
-.adm{border-radius:10px}
 .adm .tar span{font-size:12px}
 .adm .ac{font-size:12px}
 .adm .sy{color:var(--muted)}
-details.hl-g{border-radius:8px}
-.kart{border-radius:10px}
 .kart h3 small{font-size:12.5px}
 .bl .t{border-radius:4px}
 .bl .t i{border-radius:4px;background:var(--send)}
@@ -1971,4 +1968,4 @@ pre.prev{border-radius:6px}
 .side .sb-t{background:var(--gecis);-webkit-background-clip:text;background-clip:text;color:transparent!important;opacity:1!important;font-weight:700;font-size:12px;letter-spacing:.04em}
 .send.mail{font-size:12px;font-weight:600}
 </style>
-<script>window.dsStilSil=[[".nv em", "background"], [".nv em", "border-radius"], [".adm .tar b", "letter-spacing"], [".bl .v", "letter-spacing"], [".cols i", "opacity"], [".gl .v", "letter-spacing"], [".sf.sf-b", "font-weight"], [".sf.sf-b", "color"], [".row.acik", "box-shadow"], [".side .sf[aria-pressed=true]", "font-weight"], [":focus-visible)", "border-color"], [":focus-visible)", "box-shadow"], [".send.mail", "background"], [".send.mail", "color"]]</script>
+<script>window.dsStilSil=[[".nv em", "background"], [".nv em", "border-radius"], [".adm", "border-radius"], [".adm .tar b", "letter-spacing"], ["details.hl-g", "border-radius"], [".kart", "border-radius"], [".bl .v", "letter-spacing"], [".cols i", "opacity"], [".gl .v", "letter-spacing"], [".sf.sf-b", "font-weight"], [".sf.sf-b", "color"], [".row.acik", "box-shadow"], [".side .sf[aria-pressed=true]", "font-weight"], [":focus-visible)", "border-color"], [":focus-visible)", "box-shadow"], [".send.mail", "background"], [".send.mail", "color"]]</script>
