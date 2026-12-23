@@ -282,9 +282,15 @@
     const m = /^([\d.]+)px$/.exec(k.style.fontSize); if (m && +m[1] > 0) { const n = O.find((x) => m[1] <= x[0])[1]; if (n != m[1]) k.style.setProperty('font-size', n + 'px', k.style.getPropertyPriority('font-size')); }
     const w = k.style.fontWeight; if (w === 'bold' || +w >= 600) k.style.setProperty('font-weight', '500', k.style.getPropertyPriority('font-weight'));
     if (k.style.letterSpacing && k.style.letterSpacing !== 'normal') k.style.setProperty('letter-spacing', 'normal', k.style.getPropertyPriority('letter-spacing'));
+    if (k.style.textTransform === 'uppercase') k.style.setProperty('text-transform', 'none', k.style.getPropertyPriority('text-transform'));
     if (k.cssRules && k.cssRules.length) yuru(k.cssRules); } };
-  for (const s of document.styleSheets) try { yuru(s.cssRules); } catch {} })();
+  for (const s of document.styleSheets) try { if (s.ownerNode && s.ownerNode.id === 'ds-kalin') continue; yuru(s.cssRules); } catch {} })();
 </script>
+<style id="ds-kalin">
+  /* headings are Bold, the page title Medium (decision 678); own sheet so the rounding above leaves it alone */
+  #bugun h2, #asis header b, #bugun .b-rk, #bugun .b-ay dd, #notlar h2, #notlar h3 { font-weight: 700; }
+  #bugun .b-ust h1 { font-weight: 500; }
+</style>
 <div id="cubuk"></div>
 <div id="giris" hidden><form id="girisF" method="post" action="#"><h1>Dijital Santral</h1><small>CRM Girişi</small><label for="girisE">E-posta Adresi<input id="girisE" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label><label for="girisS">Şifre<input id="girisS" name="password" type="password" autocomplete="current-password" required></label><button id="girisB">Giriş Yap</button><p role="alert" id="girisH"></p></form></div>
 <section id="bugun" aria-label="Bugün"><div class="b-tb"><button type="button" id="bMenu" aria-label="Menüyü Aç"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><b id="bAd">Bugün</b></div><div class="b-ic" id="bugunIc"></div></section>
@@ -312,7 +318,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 132;
+  const SURUM = 133;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);

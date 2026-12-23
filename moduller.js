@@ -111,6 +111,7 @@
       const m = k.style && /^([\d.]+)px$/.exec(k.style.fontSize);
       if (m && +m[1] > 0) { const n = BOLCEK.find((x) => m[1] <= x[0])[1]; if (n != m[1]) k.style.setProperty('font-size', n + 'px', k.style.getPropertyPriority('font-size')); }
       if (k.style) { const w = k.style.fontWeight; if (w === 'bold' || +w >= 600) k.style.setProperty('font-weight', '500', k.style.getPropertyPriority('font-weight'));
+        if (k.style.textTransform === 'uppercase') k.style.setProperty('text-transform', 'none', k.style.getPropertyPriority('text-transform'));
         if (k.style.letterSpacing && k.style.letterSpacing !== 'normal') k.style.setProperty('letter-spacing', 'normal', k.style.getPropertyPriority('letter-spacing'));
         if (/tabular-nums/.test(k.style.fontVariantNumeric) && !k.style.fontWeight) k.style.setProperty('font-weight', '500');
         if (k.style.padding === '16px 18px') k.style.setProperty('padding', '16px', k.style.getPropertyPriority('padding')); }
@@ -123,7 +124,7 @@
       const sec = k.selectorText.split(',').map((x) => x.trim().replace(/\s+/g, ' '));
       for (const [se, oz] of sil) if (sec.length === 1 && sec[0] === se) k.style.removeProperty(oz);
     } } catch {}
-    for (const s of document.styleSheets) try { boy(s.cssRules); } catch {} // a font stylesheet from another site cannot be read: skip it
+    for (const s of document.styleSheets) try { if (s.ownerNode && s.ownerNode.id === 'ds-kalin') continue; boy(s.cssRules); } catch {} // a font stylesheet from another site cannot be read: skip it
     // ONE THEME (owner's brief, 23 Dec 2026, decision 663; the Kasa screen is the measure). Main accent teal (--tk1), second accent purple
     // (--tk2). Every summary tile and section card carries the teal accent; purple marks the second of two things side by side. Green is
     // money that came in, amber a warning or something ending, pink an alarm: never decoration. No rotating colours. Amounts stay plain.
@@ -139,6 +140,13 @@
       // Omnichannel draws its own selected row and plain cards (approved layout, decisions 665-668)
       '';
     document.head.appendChild(st2);
+    // Headings are Bold (owner, 23 Dec 2026, decision 678: "headings must be bold, they run into the normal text"). The page title is Medium.
+    // Kept in its own sheet so the weight rounding in gorunum() leaves it alone. Text is never forced into capitals (same decision).
+    const st3 = document.createElement('style'); st3.id = 'ds-kalin';
+    st3.textContent = '.wrap.wrap :is(h1,h2,h3,h4,.bolum,.tz-b>h2,.rh>h2,summary>b,summary>h3,.lsum>b,.pf-kart>h3,.row-head h2){font-weight:700}' +
+      '.wrap.wrap details.kart.kart>summary>b{font-weight:700}.mhead .mod.mod{font-weight:500}' +
+      '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k b,.wrap.wrap button.kutu b{font-weight:700}';
+    document.head.appendChild(st3);
     const st = document.createElement('style');
     st.textContent = '@media (prefers-color-scheme: light){:root:root:not([data-theme="dark"]){' + GUN + '}}:root:root[data-theme="light"]{' + GUN + '}' +
       '@media (prefers-color-scheme: dark){:root:root:not([data-theme="light"]){' + GECE + '}}:root:root[data-theme="dark"]{' + GECE + '}' +
@@ -183,7 +191,7 @@
       '.app.app:not(.dar) .side .sb-brand img.sm,.app.app.dar .side .sb-brand img.lg{opacity:0}' +
       '.app.app .side .sb-brand .sb-t.ds-crm{position:absolute;left:18px;top:42px;margin:0;width:auto;visibility:visible;line-height:14px;font-size:12px;font-weight:500;letter-spacing:.06em;text-align:left;display:block!important;opacity:1!important;background:var(--gecis);-webkit-background-clip:text;background-clip:text;color:transparent!important}' +
       '.md-grp{padding-top:8px}.app.app .side .nv,.app.app.dar .side .nv{justify-content:flex-start;padding:8px 10px 8px 15px;white-space:nowrap}.app.app .side .nv svg{flex:none}' +
-      '.app.app .side .sb-grp,.app.app.dar .side .sb-grp{box-sizing:border-box;height:32px;margin:0;padding:13px 0 0 15px;border:0;font-size:12px;line-height:15px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden}' +
+      '.app.app .side .sb-grp,.app.app.dar .side .sb-grp{box-sizing:border-box;height:32px;margin:0;padding:13px 0 0 15px;border:0;font-size:12px;line-height:15px;font-weight:500;letter-spacing:.06em;text-transform:none;color:var(--muted);white-space:nowrap;overflow:hidden}' +
       '.app.app.dar .side .sb-grp{color:transparent;background:linear-gradient(var(--line),var(--line)) 14px 18px/23px 1px no-repeat}.app.app .side .sb-grp:has(+ .nv[hidden]){display:none}' +
       // One slim top row: Geri, the module's name in regular Google Sans like the mail card, and the tools; no title band pushing the page down (decisions 466, 467).
       '.wrap.wrap,.app.dar .wrap.wrap{padding-top:14px;padding-left:24px;padding-right:24px}' /* v5: page edge 24px, given once here; 16px on the phone layout below (starts at 899px, decision 529) */ +
@@ -203,6 +211,8 @@
       '@property --kp{syntax:"<percentage>";inherits:false;initial-value:0%}@property --mx{syntax:"<length>";inherits:false;initial-value:140px}@property --my{syntax:"<length>";inherits:false;initial-value:0px}' +
       '.wrap.wrap ' + KUTU + '{border:1px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,' + ISIK('var(--line)') + ' border-box;transition:--kp .24s ease-out}' +
       '.wrap.wrap .kpi .k.k.k,.wrap.wrap :is(.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k.k{position:relative}' +
+      // the tile's own light edge. This rule was lost in a rewrite on 23 Dec 2026 and the tiles went dark; the hover check now tests it (decision 679)
+      '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k::after{content:"";--mx:inherit;--my:inherit;position:absolute;inset:0;border-radius:10px;padding:1px;background:' + ISIK('transparent').replace(/var\(--kp\)/g, '100%') + ';-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .24s ease-out;pointer-events:none}' +
       '.wrap.wrap :is(.list>.row,.gd-liste>.gd-r){background:linear-gradient(var(--surface),var(--surface)) padding-box,' + ISIK('var(--surface)') + ' border-box}' +
       // Colour (owner, 20 Dec 2026, decision 536): the İşler section of Portföy is the measure. One role, one colour in every module: the chosen
       // filter is teal (as "Bana Düşenler"), the main action keeps the purple gradient, notes are soft amber / lilac / teal pills, and green
@@ -262,7 +272,7 @@
       (sayfa === 'tasima' ? '#chips.chips{display:none!important}' : '') +
       // the menu group labels, for the page whose stylesheet has no .sb-grp (Numara Taşıma)
       (sayfa !== 'tasima' && sayfa !== 'omni' ? '' : '.md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}' +
-        '@media (min-width:900px){.md-grp .sb-grp{margin:12px 10px 4px;border:0;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);overflow:hidden;white-space:nowrap}.app.dar .md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}}');  // narrow menu: a thin line, like the other pages
+        '@media (min-width:900px){.md-grp .sb-grp{margin:12px 10px 4px;border:0;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:none;color:var(--muted);overflow:hidden;white-space:nowrap}.app.dar .md-grp .sb-grp{margin:8px 14px;font-size:0;border-top:1px solid var(--line)}}');  // narrow menu: a thin line, like the other pages
     document.body.append(st);
   };
   // Under the logo every module says "CRM" (owner, 14 Dec 2026). The page's own subtitle stays in the page, hidden
