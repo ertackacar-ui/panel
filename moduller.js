@@ -125,7 +125,7 @@
       const sec = k.selectorText.split(',').map((x) => x.trim().replace(/\s+/g, ' '));
       for (const [se, oz] of sil) if (sec.length === 1 && sec[0] === se) k.style.removeProperty(oz);
     } } catch {}
-    for (const s of document.styleSheets) try { if (s.ownerNode && s.ownerNode.id === 'ds-kalin') continue; boy(s.cssRules); } catch {} // a font stylesheet from another site cannot be read: skip it
+    for (const s of document.styleSheets) try { if (s.ownerNode && (s.ownerNode.id === 'ds-kalin' || /kalip\.css/.test(s.href || ''))) continue; boy(s.cssRules); } catch {} // a font stylesheet from another site cannot be read: skip it
     // ONE THEME (owner's brief, 23 Dec 2026, decision 663; the Kasa screen is the measure). Main accent teal (--tk1), second accent purple
     // (--tk2). Every summary tile and section card carries the teal accent; purple marks the second of two things side by side. Green is
     // money that came in, amber a warning or something ending, pink an alarm: never decoration. No rotating colours. Amounts stay plain.

@@ -11,7 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0f1535">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<script src="adlar.js?v=137" defer></script>
+<link rel="stylesheet" href="kalip.css?v=138">
+<script src="adlar.js?v=138" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -27,6 +28,9 @@
   /* Asistan: one wide panel that slides in from the right over any module (owner, 14 Dec 2026) */
   :root { --a-yuz: #fff; --a-yazi: #15223B; --a-soluk: #455671; --a-sessiz: #596985; --a-cizgi: #E6DFCE; --a-yumusak: #F8F0DD; }
   :root[data-koyu] { --a-yuz: #16263B; --a-yazi: #F7F9FE; --a-soluk: #C2CFE3; --a-sessiz: #A8B9D1; --a-cizgi: #31455F; --a-yumusak: #1d2c44; }
+  /* kalip.css reads the common colour names; here they follow the shell's own day and night values (decision 685) */
+  :root { --bg: var(--zemin); --surface: var(--a-yuz); --line: var(--a-cizgi); --fg: var(--a-yazi); --muted: var(--a-soluk); --quiet: var(--a-sessiz); --idle-soft: var(--a-yumusak); --send: #6045B4; --send-fg: #FFFFFF; --send-soft: #ECE8F8; --tk1: #005A64; --good: #12805c; --warn: #8a5a00; --warn-soft: #fbf0d6; --bad: #b0307e; --bad-soft: #fbe3f2; --bar: #7a5ce6; --bar-soft: #eee9fd; }
+  :root[data-koyu] { --send: #B9A6FF; --send-fg: #101A32; --send-soft: #2A2850; --tk1: #45B8C0; --good: #3fbf8f; --warn: #e9b866; --warn-soft: #3a2f18; --bad: #ff8fc0; --bad-soft: #40203a; --bar: #a28bf5; --bar-soft: #2b2652; }
   #asisArka { position: fixed; inset: 0; z-index: 20; background: rgba(10, 16, 32, .35); opacity: 0; visibility: hidden;
               transition: opacity 220ms ease, visibility 0s linear 220ms; }
   #asis { position: fixed; top: 0; right: 0; bottom: 0; z-index: 21; width: min(760px, 100vw); display: flex; flex-direction: column;
@@ -39,17 +43,17 @@
   #asis header b { font-size: 16px; }
   #asis header small { color: var(--a-soluk); font-size: 12px; }
   #asis header .bos { flex: 1; }
-  #asis button { font: inherit; cursor: pointer; }
-  .a-dug { border: 1px solid var(--a-cizgi); background: var(--a-yuz); color: var(--a-yazi); border-radius: 8px; padding: 6px 12px; font-size: 12px; }
-  .a-dug:hover { border-color: #896eef; }
-  #asisKapat { border: 0; background: none; color: var(--a-soluk); font-size: 20px; line-height: 1; padding: 4px 8px; border-radius: 8px; }
-  #asisKapat:hover { color: var(--a-yazi); background: var(--a-yumusak); }
+  #asis button:not([class*="ds-"]) { font: inherit; cursor: pointer; }
+  
+  
+  
+  
   #asisAkis { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
   .a-bos { margin: auto 0; display: grid; gap: 14px; }
   .a-bos p { margin: 0; color: var(--a-soluk); }
   .a-oneri { display: flex; flex-wrap: wrap; gap: 8px; }
-  .a-oneri button { border: 1px solid #b9a6f5; background: var(--a-yuz); color: var(--a-yazi); border-radius: 999px; padding: 7px 14px; font-size: 13px; }
-  .a-oneri button:hover { background: var(--a-yumusak); }
+  
+  
   .a-m { max-width: 92%; padding: 12px 16px; border-radius: 14px; white-space: normal; overflow-wrap: anywhere; }
   .a-m.k { align-self: flex-end; background: linear-gradient(90deg, #896eef, #cb6ad8); color: #fff; border-bottom-right-radius: 4px; }
   .a-m.a { align-self: flex-start; background: var(--a-yuz); border: 1px solid var(--a-cizgi); border-bottom-left-radius: 4px; }
@@ -63,8 +67,8 @@
   #asisSoru { flex: 1; resize: none; min-height: 48px; max-height: 160px; font: inherit; color: var(--a-yazi); background: var(--a-yuz);
               border: 1px solid var(--a-cizgi); border-radius: 12px; padding: 12px 14px; }
   #asisSoru:focus { outline: none; border-color: #896eef; }
-  #asisGit { border: 0; border-radius: 12px; padding: 0 20px; color: #fff; font-weight: 700; background: linear-gradient(90deg, #896eef, #cb6ad8); }
-  #asisGit:disabled { opacity: .5; cursor: default; }
+  
+  
   /* Bugün: the owner's daily screen (16 Dec 2026, third design): money on top, then customer e-mails, the company's flow hour by
      hour, and what waits for the owner. Hour groups keep 25 payments from becoming 25 rows. */
   :root { --m-tah: #0b7c86; --m-tas: #12805c; --m-por: #6a4fd6; --m-sat: #a8296f; --m-gid: #a3541a; --m-stk: #2f66ad; --m-ep: #4a5fd0; --vurgu: #7259e6; --uyari: #b02a5b; }
@@ -76,7 +80,7 @@
   #bugun :focus-visible, #asis :focus-visible { outline: 2px solid #896eef; outline-offset: 2px; }
   body.bugunAcik #bugun { display: block; }
   #bugun *, #dsGeri { box-sizing: border-box; }
-  #bugun button { font: inherit; color: inherit; cursor: pointer; }
+  #bugun button:not([class*="ds-"]) { font: inherit; color: inherit; cursor: pointer; }
   #bugun h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.005em; }
   .b-ic { padding: 26px 20px 48px; display: grid; gap: 16px; } /* full width, like every module page */
   .b-ust { display: flex; align-items: flex-start; gap: 20px 40px; flex-wrap: wrap; justify-content: space-between; }
@@ -94,7 +98,7 @@
   #dsYeni { position: fixed; z-index: 30; left: 50%; bottom: 20px; transform: translateX(-50%); box-sizing: border-box; width: max-content; max-width: calc(100vw - 24px); display: flex; align-items: center; gap: 16px;
             padding: 12px 12px 12px 18px; border-radius: 14px; border: 1px solid var(--a-cizgi); background: var(--a-yuz); color: var(--a-yazi); font: 400 14px/1.45 'Google Sans', system-ui, sans-serif; box-shadow: 0 10px 34px rgba(10, 16, 32, .22); }
   #dsYeni[hidden] { display: none; } #dsYeni b { display: block; font-weight: 700; }
-  #dsYenile { flex: none; min-height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: #6a4fd8; color: #fff; font: 700 14px 'Google Sans', system-ui, sans-serif; cursor: pointer; } #dsYenile:focus-visible { outline: 2px solid #896eef; outline-offset: 2px; }
+  #dsYenile { flex: none; } 
   #dsGeri { position: fixed; z-index: 12; top: 14px; height: 36px; left: calc(var(--sol, 296px) + 20px); display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px;
             border: 1px solid var(--a-cizgi); background: var(--a-yuz); color: var(--a-yazi); font: 600 13px/1.3 "Google Sans", system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 8px rgba(16, 26, 51, .12); }
   #dsGeri span { font-weight: 400; color: var(--a-soluk); } #dsGeri:hover { border-color: var(--vurgu); } #dsGeri:focus-visible { outline: 2px solid #896eef; outline-offset: 2px; } #dsGeri[hidden] { display: none; }
@@ -111,7 +115,7 @@
   #giris label { display: grid; gap: 4px; font-size: 13px; }
   #giris input { font: inherit; font-size: 16px; padding: 11px 12px; border: 1px solid #c9ccdc; border-radius: 10px; background: #fff; color: #0f1535; box-sizing: border-box; width: 100%; }
   #giris input:focus { outline: 2px solid #896eef; outline-offset: 1px; }
-  #giris button { font: inherit; font-weight: 700; padding: 12px; border: 0; border-radius: 10px; color: #fff; background: linear-gradient(90deg, #896eef, #cb6ad8); cursor: pointer; } #giris button:disabled { opacity: .6; cursor: default; }
+   
   #giris p { margin: 0; min-height: 1.4em; font-size: 13px; color: #b3261e; text-align: center; }
   @media (max-width: 899px) {
     #dsGeri { top: 6px; left: 52px; padding: 8px 14px 8px 8px; box-shadow: none; } #dsGeri span { display: none; }
@@ -122,7 +126,7 @@
     #bugun .b-ust h1 { font-size: 16px; } #bugun .n-ic .b-ust h1 { display: none; } #bugun .n-ic .b-cumle { margin-top: 0; }
     body.menuAcik #bugun, body.menuAcik #dsGeri { visibility: hidden; }
     .n-sec[role=group] { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px; margin-inline: -12px; padding: 0 28px 4px 12px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
-    .n-sec[role=group]::-webkit-scrollbar { display: none; } #bugun .n-sec[role=group] .n-c { flex: 0 0 auto; height: 34px; padding: 0 14px; }
+    .n-sec[role=group]::-webkit-scrollbar { display: none; } 
     #bugun :is(input:not([type=checkbox]), textarea, select) { font-size: 16px; } .b-ic { padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)); }
   }
   .b-k { --ci: var(--a-cizgi); border: 1px solid transparent; border-radius: 10px; min-width: 0; transition: --kp .24s ease-out;
@@ -153,9 +157,9 @@
   /* three columns */
   .b-uc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(320px, .85fr); gap: 24px; align-items: start; }
   .b-bas { display: flex; align-items: baseline; gap: 10px; padding: 14px 18px 12px; }
-  .b-bas small { color: var(--a-soluk); font-size: 13px; } .b-bas .git { margin-left: auto; }
-  #bugun .git { border: 0; background: none; padding: 0; font-size: 13px; font-weight: 500; color: var(--vurgu); white-space: nowrap; }
-  #bugun .git:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .b-bas small { color: var(--a-soluk); font-size: 13px; } .b-bas .ds-bag { margin-left: auto; }
+  
+  
   .b-sat { display: grid; width: 100%; border: 0; border-top: 1px solid var(--a-cizgi); background: none; text-align: left; padding: 11px 18px; }
   .b-k > .b-sat:last-child, .b-k > :last-child .b-sat:last-child { border-radius: 0 0 9px 9px; }
   .b-sat:hover { background: var(--a-yumusak); }
@@ -167,9 +171,9 @@
   .b-m1 small { flex: none; } .b-m2 { font-size: 13px; } .b-m3 { display: flex; gap: 12px; align-items: baseline; font-size: 13px; color: var(--a-soluk); min-width: 0; }
   .b-du { margin-left: auto; font-size: 12px; font-weight: 600; white-space: nowrap; color: var(--a-soluk); } .b-du.biz { color: var(--uyari); } .b-du.ok { color: var(--m-tas); }
   /* the flow */
-  .b-suz { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0 18px 12px; }
-  #bugun .b-suz button { border: 0; border-bottom: 2px solid transparent; background: none; padding: 2px 0; font-size: 13px; color: var(--a-soluk); }
-  #bugun .b-suz button:hover { color: var(--a-yazi); } #bugun .b-suz button[aria-pressed=true] { color: var(--a-yazi); font-weight: 700; border-color: var(--vurgu); }
+  .b-suz { margin: 0 18px 12px; }
+  
+   
   .b-saat { display: grid; grid-template-columns: 62px minmax(0, 1fr); border-top: 1px solid var(--a-cizgi); padding: 6px 0; }
   .b-saat > time { padding: 11px 0 0 18px; font-size: 13px; color: var(--a-soluk); font-variant-numeric: tabular-nums; }
   .b-o { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; width: 100%; padding: 8px 18px 8px 4px; border: 0; background: none; text-align: left; border-radius: 10px 0 0 10px; list-style: none; cursor: pointer; }
@@ -188,10 +192,10 @@
   .b-plan form { display: flex; gap: 8px; padding: 0 18px 14px; }
   .b-plan input[type=text] { flex: 1; min-width: 0; font: inherit; color: var(--a-yazi); background: var(--zemin); border: 1px solid var(--a-cizgi); border-radius: 10px; padding: 9px 13px; caret-color: var(--vurgu); }
   .b-plan input[type=text]::placeholder { color: var(--a-soluk); opacity: 1; } .b-plan input[type=text]:focus { outline: none; border-color: var(--vurgu); }
-  #bugun .b-plan form button { border: 0; border-radius: 10px; padding: 0 16px; font-weight: 700; color: var(--zemin); background: var(--a-yazi); }
+  
   .b-pl { margin: 0; padding: 0; list-style: none; } .b-pl li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 18px; border-top: 1px solid var(--a-cizgi); overflow-wrap: anywhere; }
   .b-pl input { width: 18px; height: 18px; accent-color: #896eef; margin: 0; cursor: pointer; } .b-pl .bitti span { color: var(--a-soluk); text-decoration: line-through; } .b-pl small { color: var(--a-soluk); font-size: 12px; white-space: nowrap; }
-  #bugun .b-pl .sil { border: 0; background: none; padding: 2px 4px; color: var(--a-soluk); font-size: 12px; } #bugun .b-pl .sil:hover { color: var(--a-yazi); text-decoration: underline; }
+   
   @media (max-width: 1500px) { .b-uc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .b-uc > .b-yan:last-child { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); align-items: start; } }
   @media (max-width: 1150px) { .b-uc, .b-uc > .b-yan:last-child, .b-para { grid-template-columns: minmax(0, 1fr); } .b-para > div + div { border-left: 0; border-top: 1px solid var(--a-cizgi); } }
 
@@ -202,12 +206,12 @@
   .n-ekle .ust { display: flex; gap: 8px; }
   .n-ekle input[type=text] { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--a-yazi); background: none; border: 0; padding: 8px 6px; caret-color: var(--vurgu); }
   .n-ekle input[type=text]:focus { outline: none; } .n-ekle input[type=text]::placeholder { color: var(--a-soluk); opacity: 1; }
-  #bugun .n-ekle .git { border: 0; border-radius: 10px; padding: 0 20px; min-height: 40px; font-weight: 700; color: var(--zemin); background: var(--a-yazi); }
+  
   .n-sec { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  #bugun .n-c { border: 1px solid var(--a-cizgi); background: none; border-radius: 999px; padding: 5px 13px; font-size: 13px; font-weight: 500; color: var(--a-soluk); white-space: nowrap; min-height: 32px; }
-  #bugun .n-c:hover { color: var(--a-yazi); border-color: var(--a-soluk); }
+  
+  
   #bugun { --cam: #0e8f9a; --cam-yazi: #fff; } :root[data-koyu] #bugun { --cam: #4fd1d9; --cam-yazi: #0f1c2e; }
-  #bugun .n-c[aria-pressed=true] { background: var(--cam); border-color: var(--cam); color: var(--cam-yazi); font-weight: 700; } /* the chosen filter is teal in every module (decision 536) */
+   /* the chosen filter is teal in every module (decision 536) */
   .n-c em { font-style: normal; font-weight: 700; margin-left: 6px; opacity: .75; font-variant-numeric: tabular-nums; }
   .n-sec input[type=date] { font: inherit; font-size: 13px; color: var(--a-yazi); background: var(--zemin); border: 1px solid var(--a-cizgi); border-radius: 999px; padding: 4px 10px; min-height: 32px; color-scheme: light; }
   :root[data-koyu] .n-sec input[type=date] { color-scheme: dark; }
@@ -248,17 +252,17 @@
   .n-ac textarea:focus, .n-ac input[type=text]:focus { outline: none; border-color: var(--vurgu); }
   .n-ac input[type=text] { font: inherit; font-size: 13px; color: var(--a-yazi); background: var(--zemin); border: 1px solid var(--a-cizgi); border-radius: 999px; padding: 5px 12px; min-height: 32px; width: 150px; }
   .n-alt { display: flex; gap: 8px; justify-content: space-between; align-items: center; }
-  #bugun .n-kay { border: 0; border-radius: 10px; padding: 8px 16px; font-weight: 700; color: var(--zemin); background: var(--a-yazi); }
-  #bugun .n-sil { border: 0; background: none; padding: 8px 4px; font-size: 13px; color: var(--uyari); } #bugun .n-sil:hover { text-decoration: underline; }
+  
+   
   .n-bos { padding: 28px 18px; color: var(--a-soluk); text-align: center; }
   .n-ip details > summary { list-style: none; cursor: pointer; } .n-ip details > summary::-webkit-details-marker { display: none; }
   .n-ip details > summary h2::after { content: " ▸"; } .n-ip details[open] > summary h2::after { content: " ▾"; }
-  #bugun .b-plan .git { margin-left: auto; }
-  @media (max-width: 899px) { .n-sat { padding: 12px 14px; grid-template-columns: 22px minmax(0, 1fr); } .n-et { grid-column: 2; justify-self: start; } .n-ac { padding: 4px 14px 16px 14px; } .n-g { padding: 14px 14px 8px; } .n-ekle .ust { flex-wrap: wrap; } #bugun .n-ekle .git { width: 100%; } }
+  #bugun .b-plan .ds-bag { margin-left: auto; }
+  @media (max-width: 899px) { .n-sat { padding: 12px 14px; grid-template-columns: 22px minmax(0, 1fr); } .n-et { grid-column: 2; justify-self: start; } .n-ac { padding: 4px 14px 16px 14px; } .n-g { padding: 14px 14px 8px; } .n-ekle .ust { flex-wrap: wrap; } #bugun .n-ekle .ds-dugme { width: 100%; } }
   @media (prefers-reduced-motion: reduce) { .n-sat input[type=checkbox] { transition: none; } }
   @media (max-width: 899px) { .b-ic { padding: 18px 16px 36px; gap: 18px; } .b-uc, .b-yan { gap: 16px; } .b-ust h1 { font-size: 20px; } .b-ust > div:first-child { flex-basis: 100%; } .b-cumle { font-size: 16px; }
     .b-para > div { padding: 18px 16px; } .b-rk { font-size: 28px; } .b-eks span:nth-child(even):not(.on) { visibility: hidden; } .b-sag { flex-wrap: wrap; gap: 6px 14px; } .b-sec button { padding: 7px 12px; }
-    .b-bas, .b-plan form { padding-left: 16px; padding-right: 16px; } .b-suz { padding: 0 16px 12px; } .b-sat, .b-pl li, .b-yok { padding-left: 16px; padding-right: 16px; }
+    .b-bas, .b-plan form { padding-left: 16px; padding-right: 16px; } .b-suz { margin: 0 16px 12px; } .b-sat, .b-pl li, .b-yok { padding-left: 16px; padding-right: 16px; }
     .b-saat { grid-template-columns: 1fr; } .b-saat > time { padding: 8px 16px 0; font-weight: 600; } .b-o { padding: 8px 16px; } .b-ic2 { margin: 2px 16px 8px 32px; } .b-ay dd { font-size: 14px; } }
   @media (prefers-reduced-motion: reduce) { iframe, #cubuk, #asis, #asisArka { transition: none !important; } }
   /* v5 text roles and inks (owner's brief 23 Dec 2026, decision 665); the same scale moduller.js gives the module pages.
@@ -285,7 +289,7 @@
     if (k.style.letterSpacing && k.style.letterSpacing !== 'normal') k.style.setProperty('letter-spacing', 'normal', k.style.getPropertyPriority('letter-spacing'));
     if (k.style.textTransform === 'uppercase') k.style.setProperty('text-transform', 'none', k.style.getPropertyPriority('text-transform'));
     if (k.cssRules && k.cssRules.length) yuru(k.cssRules); } };
-  for (const s of document.styleSheets) try { if (s.ownerNode && s.ownerNode.id === 'ds-kalin') continue; yuru(s.cssRules); } catch {} })();
+  for (const s of document.styleSheets) try { if (s.ownerNode && (s.ownerNode.id === 'ds-kalin' || /kalip\.css/.test(s.href || ''))) continue; yuru(s.cssRules); } catch {} })();
 </script>
 <style id="ds-kalin">
   /* headings are Bold, the page title Medium (decision 678); own sheet so the rounding above leaves it alone */
@@ -293,17 +297,17 @@
   #bugun .b-ust h1 { font-weight: 500; }
 </style>
 <div id="cubuk"></div>
-<div id="giris" hidden><form id="girisF" method="post" action="#"><h1>Dijital Santral</h1><small>CRM Girişi</small><label for="girisE">E-posta Adresi<input id="girisE" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label><label for="girisS">Şifre<input id="girisS" name="password" type="password" autocomplete="current-password" required></label><button id="girisB">Giriş Yap</button><p role="alert" id="girisH"></p></form></div>
+<div id="giris" hidden><form id="girisF" method="post" action="#"><h1>Dijital Santral</h1><small>CRM Girişi</small><label for="girisE">E-posta Adresi<input id="girisE" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label><label for="girisS">Şifre<input id="girisS" name="password" type="password" autocomplete="current-password" required></label><button class="ds-dugme ana" id="girisB">Giriş Yap</button><p role="alert" id="girisH"></p></form></div>
 <section id="bugun" aria-label="Bugün"><div class="b-tb"><button type="button" id="bMenu" aria-label="Menüyü Aç"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><b id="bAd">Bugün</b></div><div class="b-ic" id="bugunIc"></div></section>
 <div id="bIpucu" role="status" hidden></div>
 <button type="button" id="dsGeri" hidden></button>
-<div id="dsYeni" role="status" hidden><span><b>Panelin Yeni Sürümü Var</b> Yarım kalan yazınız varsa önce kaydedin.</span><button type="button" id="dsYenile">Yenile</button></div>
+<div id="dsYeni" role="status" hidden><span><b>Panelin Yeni Sürümü Var</b> Yarım kalan yazınız varsa önce kaydedin.</span><button type="button" class="ds-dugme ana" id="dsYenile">Yenile</button></div>
 <div id="asisArka"></div>
 <aside id="asis" aria-label="Asistan" aria-hidden="true">
   <header><div><b>Asistan</b><br><small>Bütün modülleri görür: Tahsilat, Portföy, Satış, Numara Taşıma</small></div><span class="bos"></span>
-    <button class="a-dug" id="asisYeni" type="button">Yeni Sohbet</button><button id="asisKapat" type="button" title="Kapat" aria-label="Kapat">×</button></header>
+    <button class="ds-dugme kucuk" id="asisYeni" type="button">Yeni Sohbet</button><button class="ds-simge" id="asisKapat" type="button" title="Kapat" aria-label="Kapat">×</button></header>
   <div id="asisAkis"></div>
-  <form id="asisForm"><textarea id="asisSoru" rows="1" placeholder="Bir soru yazın, örneğin: Bu ay kimler ödemedi ve numara taşıması bekleyenler hangileri?"></textarea><button id="asisGit">Sor</button></form>
+  <form id="asisForm"><textarea id="asisSoru" rows="1" placeholder="Bir soru yazın, örneğin: Bu ay kimler ödemedi ve numara taşıması bekleyenler hangileri?"></textarea><button class="ds-dugme ana" id="asisGit">Sor</button></form>
 </aside>
 <script>
 (() => {
@@ -319,7 +323,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 137;
+  const SURUM = 138;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -467,7 +471,7 @@
   };
   const ciz = () => {
     akis.innerHTML = gecmis.length ? gecmis.map((g) => '<div class="a-m ' + (g.rol === 'user' ? 'k' : 'a') + (g.hata ? ' hata' : '') + '">' + (g.rol === 'user' ? esc(g.metin) : md(g.metin)) + '</div>').join('')
-      : '<div class="a-bos"><p>Panelin bütün modüllerine bakarak cevap veririm. Hiçbir şeyi değiştirmem, yalnız okurum.</p><div class="a-oneri">' + ONERI.map((x) => '<button type="button">' + esc(x) + '</button>').join('') + '</div></div>';
+      : '<div class="a-bos"><p>Panelin bütün modüllerine bakarak cevap veririm. Hiçbir şeyi değiştirmem, yalnız okurum.</p><div class="a-oneri">' + ONERI.map((x) => '<button type="button" class="ds-cip">' + esc(x) + '</button>').join('') + '</div></div>';
     akis.scrollTop = akis.scrollHeight;
   };
   const MESAJ = { not_connected: 'Asistan henüz bağlı değil: sunucuya Claude anahtarının girilmesi gerekiyor.', rate_limited: 'Kısa sürede çok soru soruldu. Biraz sonra yeniden deneyin.',
@@ -584,7 +588,7 @@
     const sat = [...g.values()].slice(0, 12).map((m) => { const [a, s] = KIMDE[m.kimde] || KIMDE.biz, ad = m.firma || m.kim, d = new Date(m.z);
       return '<button type="button" class="b-sat b-m" data-y="' + esc(m.y) + '"><span class="b-har" aria-hidden="true">' + esc(harf(ad)) + '</span><span class="b-m1"><b class="b-tek">' + esc(ad) + '</b>' + (m.kac > 1 ? '<small class="b-alt">' + m.kac + ' e-posta</small>' : '') + '<time>' + (aralik === 'hafta' ? gunTR(d, { day: 'numeric', month: 'short' }) + ' ' : '') + saat(d) + '</time></span>' +
         '<span class="b-m2 b-tek">' + esc(konuT(m.konu)) + '</span><span class="b-m3"><span class="b-tek">' + esc(m.metin || 'Metin yok, yalnız ek var') + '</span><span class="b-du ' + (m.acil ? 'biz' : s) + '">' + (m.acil ? 'Acil · ' : '') + a + '</span></span></button>'; }).join('');
-    return '<section class="b-k"><div class="b-bas"><h2>Gelen E-postalar</h2>' + (g.size ? '<small>' + g.size + ' yazışma</small>' : '') + '<button type="button" class="git" data-git="omni">Gelen Kutusunu Aç</button></div>' +
+    return '<section class="b-k"><div class="b-bas"><h2>Gelen E-postalar</h2>' + (g.size ? '<small>' + g.size + ' yazışma</small>' : '') + '<button type="button" class="ds-bag" data-git="omni">Gelen Kutusunu Aç</button></div>' +
       (sat || '<p class="b-yok">' + { bugun: 'Bugün müşterilerden yeni e-posta gelmedi.', dun: 'Dün müşterilerden e-posta gelmedi.', hafta: 'Son yedi günde müşterilerden e-posta gelmedi.' }[aralik] + '</p>') + '</section>';
   };
   const akisKur = (rows, mail) => {
@@ -599,9 +603,9 @@
       const top = l.reduce((s, a) => s + Number(a.tutar || 0), 0), ad = [...new Set(l.map((a) => a.baslik).filter(Boolean))], id = k + x.tur;
       return '<details data-ak="' + esc(id) + '"' + (acikG.has(id) ? ' open' : '') + '><summary class="b-o">' + ik(x) + '<b>' + l.length + ' ' + (COKLU[x.tur] || 'bildirim geldi') + '</b><span class="t">' + (top ? para(top) : '') + '</span><small class="b-tek">' + esc(ad.slice(0, 2).join(', ')) + (ad.length > 2 ? ' ve ' + (ad.length - 2) + ' diğer' : '') + '</small><span class="ac">Hepsi</span></summary><div class="b-ic2">' +
         l.map((a) => '<button type="button" ' + git(a) + '><time>' + saat(new Date(a.zaman)) + '</time><span>' + esc(a.baslik || '') + '</span><em>' + (a.tutar != null ? para(a.tutar) : '') + '</em></button>').join('') + '</div></details>'; };
-    const SON = 6, hep = akisHep || kut.size <= SON + 1, liste = [...kut].slice(0, hep ? 999 : SON).map(([k, t]) => '<div class="b-saat"><time>' + esc(k) + '</time><div>' + [...t.values()].map((l) => satir(k, l)).join('') + '</div></div>').join('') + (hep ? '' : '<button type="button" class="b-sat" data-hep="1"><span class="git">' + (aralik === 'hafta' ? 'Önceki Günleri Göster' : 'Günün Önceki Saatlerini Göster') + '</span></button>');
+    const SON = 6, hep = akisHep || kut.size <= SON + 1, liste = [...kut].slice(0, hep ? 999 : SON).map(([k, t]) => '<div class="b-saat"><time>' + esc(k) + '</time><div>' + [...t.values()].map((l) => satir(k, l)).join('') + '</div></div>').join('') + (hep ? '' : '<button type="button" class="b-sat" data-hep="1"><span class="ds-bag">' + (aralik === 'hafta' ? 'Önceki Günleri Göster' : 'Günün Önceki Saatlerini Göster') + '</span></button>');
     return '<section class="b-k"><div class="b-bas"><h2>Şirketin Akışı</h2>' + (hepsi.length ? '<small>' + hepsi.length + ' hareket</small>' : '') + '</div>' +
-      (var_.length > 1 ? '<div class="b-suz" role="group" aria-label="Akışı Süz">' + ['', ...var_].map((m) => '<button type="button" data-suz="' + esc(m) + '" aria-pressed="' + (m === suz) + '">' + (m || 'Tümü') + '</button>').join('') + '</div>' : '') +
+      (var_.length > 1 ? '<div class="b-suz ds-sekmeler" role="tablist" aria-label="Akışı Süz">' + ['', ...var_].map((m) => '<button type="button" class="ds-sekme" role="tab" data-suz="' + esc(m) + '" aria-selected="' + (m === suz) + '">' + (m || 'Tümü') + '</button>').join('') + '</div>' : '') +
       (liste || '<p class="b-yok">' + { bugun: 'Bugün henüz hareket yok. Ödeme, e-posta, taşıma ve işler geldikçe saat saat burada sıralanır.', dun: 'Dün kayıtlı bir hareket olmadı.', hafta: 'Son yedi günde kayıtlı bir hareket olmadı.' }[aralik] + '</p>') + '</section>';
   };
   const yanKur = (mail) => {
@@ -613,12 +617,12 @@
     const b = (mail && mail.bekleyen) || []; b.forEach((x) => ekle('data-y="' + esc(x.y) + '"', x.firma || x.kim, konuT(x.konu), (x.acil ? 'Acil · ' : '') + once(x.z), x.acil || Date.now() - new Date(x.z) > 864e5));
     const fazla = mail ? mail.bekleyen_n - b.length : 0, dig = {}; (d.bekleyen || []).filter((x) => !x.benim).forEach((x) => { (dig[x.kisi] = dig[x.kisi] || []).push(x); });
     const ekip = Object.entries(dig).map(([k, a]) => '<button type="button" class="b-sat b-w" data-git="portfoy"><b class="b-tek">' + esc(k) + '</b><em>' + a.length + ' iş</em><small class="b-tek">' + esc(a.slice(0, 2).map((x) => (x.firma ? x.firma + ': ' : '') + x.adim).join(' · ')) + '</small></button>').join('');
-    const st = d.stok || {}, kendi = (planlar || []).filter((x) => x.tur !== 'not' && (x.durum === 'tamam' ? new Date(x.bitis) >= new Date(gunStr + 'T00:00:00+03:00') : x.tarih <= gunStr)).map((x) => '<li class="' + (x.bitti ? 'bitti' : '') + '"><input type="checkbox" data-plan="' + esc(x.id) + '"' + (x.bitti ? ' checked' : '') + ' aria-label="Tamamlandı"><span>' + esc(x.metin) + '</span><small>' + (x.durum === 'bekliyor' ? esc(x.bekleyen || 'Cevap Bekleniyor') + ' ' : x.tarih < gunStr && !x.bitti ? 'Önceki Günden ' : '') + '<button type="button" class="sil" data-plansil="' + esc(x.id) + '">Sil</button></small></li>').join('');
-    return ['<section class="b-k b-plan"><div class="b-bas"><h2>Not Defterim</h2><small>Bugün</small><button type="button" class="git" data-not>Tümünü Aç</button></div><form id="planForm"><input type="text" id="planYeni" maxlength="300" placeholder="Bugün ne yapacaksınız?" aria-label="Yeni Plan"><button>Ekle</button></form>' + (kendi ? '<ul class="b-pl">' + kendi + '</ul>' : '') + '</section>',
+    const st = d.stok || {}, kendi = (planlar || []).filter((x) => x.tur !== 'not' && (x.durum === 'tamam' ? new Date(x.bitis) >= new Date(gunStr + 'T00:00:00+03:00') : x.tarih <= gunStr)).map((x) => '<li class="' + (x.bitti ? 'bitti' : '') + '"><input type="checkbox" data-plan="' + esc(x.id) + '"' + (x.bitti ? ' checked' : '') + ' aria-label="Tamamlandı"><span>' + esc(x.metin) + '</span><small>' + (x.durum === 'bekliyor' ? esc(x.bekleyen || 'Cevap Bekleniyor') + ' ' : x.tarih < gunStr && !x.bitti ? 'Önceki Günden ' : '') + '<button type="button" class="ds-bag tehlike" data-plansil="' + esc(x.id) + '">Sil</button></small></li>').join('');
+    return ['<section class="b-k b-plan"><div class="b-bas"><h2>Not Defterim</h2><small>Bugün</small><button type="button" class="ds-bag" data-not>Tümünü Aç</button></div><form id="planForm"><input type="text" id="planYeni" maxlength="300" placeholder="Bugün ne yapacaksınız?" aria-label="Yeni Plan"><button class="ds-dugme ana">Ekle</button></form>' + (kendi ? '<ul class="b-pl">' + kendi + '</ul>' : '') + '</section>',
       '<div class="b-yan"><section class="b-k"><div class="b-bas"><h2>Sizi Bekleyenler</h2></div>' + (l.join('') || '<p class="b-yok">Bekleyen e-posta, iş ya da teklif yok.</p>') +
-      (fazla > 0 ? '<button type="button" class="b-sat" data-git="omni"><span class="git">Cevap bekleyen ' + fazla + ' e-posta daha</span></button>' : '') + '</section>' +
+      (fazla > 0 ? '<button type="button" class="b-sat" data-git="omni"><span class="ds-bag">Cevap bekleyen ' + fazla + ' e-posta daha</span></button>' : '') + '</section>' +
       (ekip ? '<section class="b-k"><div class="b-bas"><h2>Ekipte Bekleyen İşler</h2></div>' + ekip + '</section>' : '') +
-      (st.toplam ? '<section class="b-k"><div class="b-bas"><h2>Stok</h2><small>Depoda ' + st.depo + ' · Müşteride ' + st.musteri + (st.yolda ? ' · Yolda ' + st.yolda : '') + (st.servis ? ' · Serviste ' + st.servis : '') + '</small><button type="button" class="git" data-git="portfoy">Aç</button></div></section>' : '') + '</div>'];
+      (st.toplam ? '<section class="b-k"><div class="b-bas"><h2>Stok</h2><small>Depoda ' + st.depo + ' · Müşteride ' + st.musteri + (st.yolda ? ' · Yolda ' + st.yolda : '') + (st.servis ? ' · Serviste ' + st.servis : '') + '</small><button type="button" class="ds-bag" data-git="portfoy">Aç</button></div></section>' : '') + '</div>'];
   };
   const bugunBoya = () => {
     if (ekran === 'not') return notBoya();
@@ -651,7 +655,7 @@
     return { gec: is.filter((x) => x.durum === 'acik' && x.tarih < g), bugun: is.filter((x) => x.durum === 'acik' && x.tarih === g), bek: is.filter((x) => x.durum === 'bekliyor'),
       yak: is.filter((x) => x.durum === 'acik' && x.tarih > g), not: p.filter((x) => x.tur === 'not' && x.durum !== 'tamam'), tamam: p.filter((x) => x.durum === 'tamam').sort((a, b) => String(b.bitis).localeCompare(String(a.bitis))) };
   };
-  const cip = (ozn, d, ad, secili, n) => '<button type="button" class="n-c" ' + ozn + '="' + esc(d) + '" aria-pressed="' + !!secili + '">' + esc(ad) + (n == null ? '' : '<em>' + n + '</em>') + '</button>';
+  const cip = (ozn, d, ad, secili, n) => '<button type="button" class="ds-cip n-c" ' + ozn + '="' + esc(d) + '" aria-pressed="' + !!secili + '">' + esc(ad) + (n == null ? '' : '<em>' + n + '</em>') + '</button>';
   const nSatir = (x, g) => {
     const gf = gunFark(g, x.tarih), not = x.tur === 'not', acik = nAcik === x.id;
     const et = x.durum === 'tamam' ? ['ok', 'Tamamlandı'] : x.durum === 'bekliyor' ? ['bek', (x.bekleyen || 'Cevap Bekleniyor') + (gf > 0 ? ' · ' + gf + ' Gün' : '')] : not ? null : gf > 0 ? ['gec', gf + ' Gün Gecikti'] : gf < 0 ? ['', gunAd(x.tarih, g)] : null;
@@ -664,7 +668,7 @@
           '<input type="text" maxlength="60" placeholder="Başka Biri" aria-label="Başka Biri" data-nbaska value="' + (x.durum === 'bekliyor' && !BEK.includes(x.bekleyen) ? esc(String(x.bekleyen || '').replace(/ Bekleniyor$/, '')) : '') + '"></div></div>' +
           '<div><div class="bas">Hangi Gün?</div><div class="n-sec">' + cip('data-ngun', g, 'Bugün', x.tarih === g) + cip('data-ngun', gunEkle(g, 1), 'Yarın', x.tarih === gunEkle(g, 1)) + cip('data-ngun', pzt(g), 'Pazartesi', x.tarih === pzt(g)) +
           '<input type="date" aria-label="Tarih Seç" data-ntarih value="' + esc(x.tarih) + '"></div></div>') +
-        '<div class="n-alt"><button class="n-kay">Kaydet</button><button type="button" class="n-sil" data-nsil="' + esc(x.id) + '">Sil</button></div></form>' : '') + '</li>';
+        '<div class="n-alt"><button class="ds-dugme ana kucuk">Kaydet</button><button type="button" class="ds-dugme sade tehlike kucuk" data-nsil="' + esc(x.id) + '">Sil</button></div></form>' : '') + '</li>';
   };
   const notBoya = () => {
     const ic = $a('bugunIc'), g = bugunS(), G = nGrup(g), kutu = $a('notYeni'), yazilan = kutu ? [kutu.value, document.activeElement === kutu] : null;
@@ -676,7 +680,7 @@
       (goster('yak') ? bol('yak', 'Yaklaşanlar', G.yak) : '') + (goster('not') ? bol('not', 'Notlar', G.not) : '') +
       (nSuz === 'tamam' ? bol('tamam', 'Tamamlananlar', G.tamam) : nSuz === 'hepsi' && G.tamam.length ? '<details class="n-s"><summary class="n-g"><h2>Tamamlananlar</h2><small>' + G.tamam.length + '</small></summary><ul class="n-l">' + G.tamam.map((x) => nSatir(x, g)).join('') + '</ul></details>' : '');
     ic.innerHTML = '<div class="n-ic"><header class="b-ust"><div><h1>Not Defterim</h1><p class="b-cumle">' + cumle + '</p></div></header>' +
-      '<form class="n-ekle b-k" id="notForm"><div class="ust"><input type="text" id="notYeni" maxlength="2000" placeholder="' + (nTur === 'not' ? 'Aklınızdaki notu yazın' : 'Ne yapılacak? Örnek: Örnek firmayı ara, teklifi sor') + '" aria-label="Yeni Kayıt"><button class="git">Ekle</button></div>' +
+      '<form class="n-ekle b-k" id="notForm"><div class="ust"><input type="text" id="notYeni" maxlength="2000" placeholder="' + (nTur === 'not' ? 'Aklınızdaki notu yazın' : 'Ne yapılacak? Örnek: Örnek firmayı ara, teklifi sor') + '" aria-label="Yeni Kayıt"><button class="ds-dugme ana">Ekle</button></div>' +
       '<div class="n-sec">' + cip('data-nyg', 'bugun', 'Bugün', nGun === 'bugun') + cip('data-nyg', 'yarin', 'Yarın', nGun === 'yarin') + cip('data-nyg', 'pzt', 'Pazartesi', nGun === 'pzt') + '<input type="date" id="notTarih" aria-label="Başka Bir Gün" min="' + g + '" value="' + (nGun === 'tarih' ? esc(nTarih) : '') + '">' +
       '<span class="ayr" aria-hidden="true"></span>' + cip('data-nyt', 'is', 'İş', nTur === 'is') + cip('data-nyt', 'not', 'Not', nTur === 'not') + '</div></form>' +
       '<div class="n-sec" role="group" aria-label="Süzgeç">' + [['hepsi', 'Tümü', null], ['bugun', 'Bugün', G.bugun.length + G.gec.length], ['bek', 'Cevap Bekleniyor', G.bek.length], ['yak', 'Yaklaşanlar', G.yak.length], ['not', 'Notlar', G.not.length], ['tamam', 'Tamamlananlar', G.tamam.length]].map(([k, a, n]) => cip('data-nsuz', k, a, nSuz === k, n)).join('') + '</div>' +
