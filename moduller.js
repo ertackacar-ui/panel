@@ -59,6 +59,7 @@
   // No box is left without the light edge (owner, 23 Dec 2026, decision 673: "there are still places without it, you must see this yourself").
   // The list above names the known boxes; any other bordered, rounded box drawn on the surface colour is found the first time the pointer
   // comes over it and gets .ds-isik, which is in the list. Checked once per element (WeakMap), so moving the pointer costs nothing.
+  let st3 = null; // the heading-weight sheet, appended last in basla()
   const isikBak = new WeakMap(); let yuzeyRenk = '';
   const arkaRenk = (x) => { for (let y = x.parentElement; y; y = y.parentElement) { const c = getComputedStyle(y); if (c.backgroundImage !== 'none') return c.backgroundImage.includes('var(') ? '' : (y.matches(KUTU) ? yuzeyRenk : ''); if (c.backgroundColor !== 'rgba(0, 0, 0, 0)') return c.backgroundColor; } return ''; };
   document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse' || !e.target.closest || !e.target.closest('.wrap')) return;
@@ -142,11 +143,13 @@
     document.head.appendChild(st2);
     // Headings are Bold (owner, 23 Dec 2026, decision 678: "headings must be bold, they run into the normal text"). The page title is Medium.
     // Kept in its own sheet so the weight rounding in gorunum() leaves it alone. Text is never forced into capitals (same decision).
-    const st3 = document.createElement('style'); st3.id = 'ds-kalin';
-    st3.textContent = '.wrap.wrap :is(h1,h2,h3,h4,.bolum,.tz-b>h2,.rh>h2,summary>b,summary>h3,.lsum>b,.pf-kart>h3,.row-head h2){font-weight:700}' +
-      '.wrap.wrap details.kart.kart>summary>b{font-weight:700}.mhead .mod.mod{font-weight:500}' +
-      '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k b,.wrap.wrap button.kutu b{font-weight:700}';
-    document.head.appendChild(st3);
+    st3 = document.createElement('style'); st3.id = 'ds-kalin';
+    st3.textContent = '.wrap.wrap.wrap :is(h1,h2,h3,h4,.bolum,.tz-b>h2,.rh>h2,summary>b,summary>h3,summary>h4,.lsum>b,.pf-kart>h3,.row-head h2,.hk-t>b){font-weight:700}' +
+      '.wrap.wrap.wrap details.kart.kart>summary>b{font-weight:700}.mhead .mod.mod.mod{font-weight:500}' +
+      '.wrap.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k b,.wrap.wrap.wrap button.kutu b,.wrap.wrap.wrap :is(.an-k,.top,.tar,.lv,.lsum,.kim)>:is(b,a),.wrap.wrap.wrap .lsum b,.wrap.wrap.wrap :is(.gd-bas,.gd-kasa) span>b,.wrap.wrap.wrap tr.son td{font-weight:700}';
+    // The selectors carry one more .wrap than the role rules, so they win wherever the sheet sits. On 23 Dec they had the same weight, the role
+    // sheet came later, and only headings no other rule touched (Portföy's) came out bold: the owner saw the modules disagree. The weight
+    // audit (every text of 16px or more must be 700, the page name 500) is run on all modules before publishing (decision 681).
     const st = document.createElement('style');
     st.textContent = '@media (prefers-color-scheme: light){:root:root:not([data-theme="dark"]){' + GUN + '}}:root:root[data-theme="light"]{' + GUN + '}' +
       '@media (prefers-color-scheme: dark){:root:root:not([data-theme="light"]){' + GECE + '}}:root:root[data-theme="dark"]{' + GECE + '}' +
@@ -470,6 +473,6 @@
     s.innerHTML = `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/><path d="M19 3v4M17 5h4"/></svg>`; });
   // names stored in capitals are shown in title case (decision 680); adlar.js is shared with the shell
   const adlarYukle = () => { if (document.getElementById('ds-adlar')) return; const s = document.createElement('script'); s.id = 'ds-adlar'; s.src = 'adlar.js?v=' + ((document.currentScript && document.currentScript.src.split('v=')[1]) || (document.querySelector('script[src*="moduller.js"]') || { src: '' }).src.split('v=')[1] || '0'); document.head.appendChild(s); };
-  const basla = () => { ayIsareti(); kur(); gorunum(); adlarYukle(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
+  const basla = () => { ayIsareti(); kur(); gorunum(); document.head.appendChild(st3); adlarYukle(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();
