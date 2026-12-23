@@ -1,0 +1,6 @@
+/* Google Sans, served from the panel itself (decision 675, owner approved the download on 23 Dec 2026).
+   Files: official release v14.000 of github.com/googlefonts/googlesans (SIL Open Font License 1.1, see OFL.txt), the static
+   Regular (400) and Medium (500) builds. Only these two weights exist here: heavier text is drawn in 500, never faked. */
+@font-face{font-family:"Google Sans";font-style:normal;font-weight:400;font-display:swap;src:url(GoogleSans-Regular.ttf) format("truetype")}
+@font-face{font-family:"Google Sans";font-style:normal;font-weight:500 900;font-display:swap;src:url(GoogleSans-Medium.ttf) format("truetype")}
+html{font-synthesis:none}

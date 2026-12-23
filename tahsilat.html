@@ -13,12 +13,11 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=131"></script>
+<script src="moduller.js?v=132"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="fonts/google-sans.css">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -1007,6 +1006,8 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 .wrap #vGid .gd-tko>div{border-top:0!important;background:var(--surface)!important}
 .wrap #vGid .gd-tko>div>span,.wrap #vGid .gd-tko .o-banka>span{color:var(--muted)!important;font-weight:400}
 .wrap #vGid .hap:not(.sari){color:var(--muted)!important;background:color-mix(in srgb,var(--fg) 5%,var(--surface))!important}
+/* Money out is the pink ink, money in stays green (owner, 23 Dec 2026, decision 676) */
+.gd-hg>summary .v .eks,.gd-hsay .eks,.gd-r .tu:not(.art){color:var(--bad)}
 /* Üst çubuk: kurlar + tutarları gizle + gece/gündüz + ayarlar (tüm ekranlarda sağ üstte) */
 .mhead{display:flex;align-items:center;gap:8px}
 .mhead #gizle2,.mhead #tema2,.mhead #ayar2{display:flex;margin-left:0}
@@ -2834,7 +2835,7 @@ function gdCizHar(ic,ym){ const rs=gdSatirlar(ym), q=gdNz(gdF.q);
   let h=gdYukSerit()+'<div class="gd-filt"><input type="search" id="gdQ" placeholder="Açıklamada ara" value="'+esc(gdF.q)+'"><select id="gdFg"><option value="">Tüm Başlıklar</option><option value="bek"'+(gdF.g==='bek'?' selected':'')+'>Onay Bekleyenler</option>'+GD_BSS.map(g=>'<option value="'+g+'"'+(gdF.g===g?' selected':'')+'>'+GD_BSL[g]+'</option>').join('')+'</select><select id="gdFk"><option value="">Tüm Kaynaklar</option>'+Object.entries(GD_KAYNAK).map(([k,a])=>'<option value="'+k+'"'+(gdF.k===k?' selected':'')+'>'+a+'</option>').join('')+'</select></div>';
   if(gdF.e&&gdKl(gdF.e)) h+='<div class="gd-geri">'+(gdF.geri!=null?'<button type="button" data-ga="etk-geri">← Etiketlere Dön</button>':'')+'<b>#'+esc(gdKl(gdF.e).ad)+'</b><button type="button" class="link" data-ga="etk-temizle">Tüm Hareketleri Göster</button></div>';
   const gir=f.reduce((s,r)=>s+(r.tu>0?r.tu:0),0), cik=f.reduce((s,r)=>s+(r.tu<0?-r.tu:0),0);
-  h+='<div class="sub gd-hsay">'+f.length+' Hareket · <span class="art">Giren '+tl(gir)+' TL</span> · Çıkan '+tl(cik)+' TL'+(kSay?' · Gecelik Vadeli '+kSay+' hareket gizli':'')+'</div>';
+  h+='<div class="sub gd-hsay">'+f.length+' Hareket · <span class="art">Giren '+tl(gir)+' TL</span> · <span class="eks">Çıkan '+tl(cik)+' TL</span>'+(kSay?' · Gecelik Vadeli '+kSay+' hareket gizli':'')+'</div>';
   const satir=(r,gun)=>{ const b=gdBekliyor(r);
     return '<div class="gd-r'+(b?' bek':'')+'" data-id="'+esc(r.id)+'"><span class="tr">'+(gun?gdTr(r.t)+' ':'')+(r.t.slice(11)!=='00:00'?r.t.slice(11):'')+'</span><div class="ac"><span title="'+esc(r.a)+'">'+esc(r.a||'(açıklama yok)')+'</span><small><span class="gd-kay">'+esc(GD_KAYNAK[r.k]||r.k)+'</span>'+(r.i?'<span>'+esc(r.i)+'</span>':'')+(r.ob?'<span style="color:var(--warn)">Tutar ekstreyle karşılaştırılmalı</span> <button type="button" class="link" data-ga="onayla">Onayla</button>':'')+'<button type="button" class="link" data-ga="bol">'+(r.p&&r.p.length?'Bölmeyi Düzenle':'Böl')+'</button>'+(r.k!=='deniz'?'<button type="button" class="link" data-ga="duz">Düzenle</button><button type="button" class="link" data-ga="sil">Sil</button>':'')+(r.at?'<span>Alım: '+gdTr(r.at)+' '+esc(r.at.slice(11,16))+'</span>':'')+'</small>'+(r.p&&r.p.length?'<small class="gd-par">'+r.p.map(x=>'<span>#'+esc((gdKl(x.kl)||{ad:'Etiketsiz'}).ad)+' '+tl(Math.abs(x.tu))+'</span>').join('')+'</small>':'')+'</div>'+(r.p&&r.p.length?'<button type="button" class="gd-bolb" data-ga="bol">'+r.p.length+' Parçaya Bölündü</button>':'<select data-ga="kalem" class="'+(gdKl(r.kl)?'':'bos')+'" aria-label="Etiket">'+gdKlSec(r.kl)+'</select>')+'<span class="tu'+(r.tu>0?' art':'')+'">'+gdTl(r.tu)+'</span></div>'; };
   const liste=(L,gun)=>'<div class="gd-liste">'+L.map(r=>satir(r,gun)).join('')+'</div>';
@@ -2844,7 +2845,7 @@ function gdCizHar(ic,ym){ const rs=gdSatirlar(ym), q=gdNz(gdF.q);
   if(bek.length) h+=gdAc('h:bek','gd-hg gd-hbek','Etiketi Eksik','',liste(bek,true),bek.length+' Hareket');
   dig.forEach(r=>(gunler[r.t.slice(0,10)]=gunler[r.t.slice(0,10)]||[]).push(r));
   h+=Object.keys(gunler).sort().reverse().map(d=>{ const L=gunler[d], g=L.reduce((s,r)=>s+(r.tu>0?r.tu:0),0), c=L.reduce((s,r)=>s+(r.tu<0?-r.tu:0),0);
-    return gdAc('h:'+d,'gd-hg',gdTr(d)+' '+new Date(d+'T12:00').toLocaleDateString('tr-TR',{weekday:'long'}),'',liste(L,false),(g?'<span class="art">+'+tl(g)+'</span>':'')+(g&&c?' ':'')+(c?'<span>−'+tl(c)+'</span>':'')); }).join('');
+    return gdAc('h:'+d,'gd-hg',gdTr(d)+' '+new Date(d+'T12:00').toLocaleDateString('tr-TR',{weekday:'long'}),'',liste(L,false),(g?'<span class="art">+'+tl(g)+'</span>':'')+(g&&c?' ':'')+(c?'<span class="eks">−'+tl(c)+'</span>':'')); }).join('');
   h+=gdKayitKart(); ic.innerHTML=h; gdYukBagla(); gdKapBagla(ic);
   const qi=$('gdQ'); qi.oninput=()=>{ gdF.q=qi.value; clearTimeout(gdCizHar.t); gdCizHar.t=setTimeout(()=>{ gdCiz(); const n=$('gdQ'); if(n){ n.focus(); n.setSelectionRange(n.value.length,n.value.length); } },250); };
   $('gdFg').onchange=e=>{ gdF.g=e.target.value; gdF.e=''; gdCiz(); }; $('gdFk').onchange=e=>{ gdF.k=e.target.value; gdCiz(); }; }

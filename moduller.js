@@ -53,9 +53,21 @@
 
   // lists that draw their row lines with a 1px gap over a line-coloured ground (.list, .gd-liste) are not in it: their ground must stay
   // the boxes of every module (decisions 471, 472) and the thin line that lights them up
-  const KUTU = ':is(.kart,.kutu,.adm,.hero,.lsum,.pf-kart,.pf-is,.pf-tw,.tz,.mpanel,.takvim,.gd-kasa,.gd-tw,.gd-hg,.gd-ne,details.hl-g,details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd),.o-pan,.o-em,.o-eo,.list,.gd-liste,.ot-uyari,.pf-fh,.pf-kt,.pf-simdi,.o-il,.pf-bolum>.row,#v>.row,.list>.row,.pf-ad,.gd-liste>.gd-r,.an-bant,details.an-tum)';
+  const KUTU = ':is(.kart,.kutu,.adm,.hero,.lsum,.pf-kart,.pf-is,.pf-tw,.tz,.mpanel,.takvim,.gd-kasa,.gd-tw,.gd-hg,.gd-ne,details.hl-g,details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd),.o-pan,.o-em,.o-eo,.list,.gd-liste,.ot-uyari,.pf-fh,.pf-kt,.pf-simdi,.o-il,.pf-bolum>.row,#v>.row,.list>.row,.pf-ad,.gd-liste>.gd-r,.an-bant,details.an-tum,.ds-isik)';
   // the light spreads from where the pointer is (--mx, --my) and travels with it
   const ISIK = (duz) => 'radial-gradient(620px circle at var(--mx) var(--my),' + ['#5470fe', '#a66ce6 34%', '#ff66c4 62%'].map((c) => { const [r, y] = c.split(' '); return 'color-mix(in srgb,' + r + ' var(--kp),' + duz + ') ' + (y || '0%'); }).join() + ',' + duz + ' 100%)';
+  // No box is left without the light edge (owner, 23 Dec 2026, decision 673: "there are still places without it, you must see this yourself").
+  // The list above names the known boxes; any other bordered, rounded box drawn on the surface colour is found the first time the pointer
+  // comes over it and gets .ds-isik, which is in the list. Checked once per element (WeakMap), so moving the pointer costs nothing.
+  const isikBak = new WeakMap(); let yuzeyRenk = '';
+  const arkaRenk = (x) => { for (let y = x.parentElement; y; y = y.parentElement) { const c = getComputedStyle(y); if (c.backgroundImage !== 'none') return c.backgroundImage.includes('var(') ? '' : (y.matches(KUTU) ? yuzeyRenk : ''); if (c.backgroundColor !== 'rgba(0, 0, 0, 0)') return c.backgroundColor; } return ''; };
+  document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse' || !e.target.closest || !e.target.closest('.wrap')) return;
+    if (!yuzeyRenk) { const d = document.createElement('i'); d.style.cssText = 'position:absolute;visibility:hidden;background:var(--surface)'; document.body.appendChild(d); yuzeyRenk = getComputedStyle(d).backgroundColor; d.remove(); }
+    for (let x = e.target; x && x.classList && !x.classList.contains('wrap'); x = x.parentElement) { let v = isikBak.get(x);
+      if (v === undefined) { v = false; if (!/^(INPUT|TEXTAREA|SELECT|BUTTON|A|TABLE|TBODY|THEAD|TR|TD|TH|SVG|LABEL)$/i.test(x.tagName) && !x.matches(KUTU) && !x.matches('.k,.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi')) { const c = getComputedStyle(x);
+          if (parseFloat(c.borderTopWidth) >= 1 && c.borderTopStyle !== 'none' && parseFloat(c.borderTopLeftRadius) >= 6 && c.backgroundImage === 'none' && (c.backgroundColor === yuzeyRenk || (c.backgroundColor === 'rgba(0, 0, 0, 0)' && arkaRenk(x) === yuzeyRenk))) { const r = x.getBoundingClientRect(); v = r.width >= 120 && r.height >= 40; } }
+        isikBak.set(x, v); if (v) x.classList.add('ds-isik'); }
+      if (v) break; } }, { passive: true });
   document.addEventListener('pointermove', (e) => {
     const k = e.pointerType === 'mouse' && e.target.closest && e.target.closest('.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k,.wrap ' + KUTU); if (!k) return;
     const q = k.getBoundingClientRect(); k.style.setProperty('--mx', Math.round(e.clientX - q.left) + 'px'); k.style.setProperty('--my', Math.round(e.clientY - q.top) + 'px');
@@ -100,6 +112,7 @@
       if (m && +m[1] > 0) { const n = BOLCEK.find((x) => m[1] <= x[0])[1]; if (n != m[1]) k.style.setProperty('font-size', n + 'px', k.style.getPropertyPriority('font-size')); }
       if (k.style) { const w = k.style.fontWeight; if (w === 'bold' || +w >= 600) k.style.setProperty('font-weight', '500', k.style.getPropertyPriority('font-weight'));
         if (k.style.letterSpacing && k.style.letterSpacing !== 'normal') k.style.setProperty('letter-spacing', 'normal', k.style.getPropertyPriority('letter-spacing'));
+        if (/tabular-nums/.test(k.style.fontVariantNumeric) && !k.style.fontWeight) k.style.setProperty('font-weight', '500');
         if (k.style.padding === '16px 18px') k.style.setProperty('padding', '16px', k.style.getPropertyPriority('padding')); }
       if (k.cssRules && k.cssRules.length) boy(k.cssRules);
     } };
@@ -150,7 +163,7 @@
       '.wrap.wrap :is(button,.btn,select):not(.k):not(.nv):not(.link):not(.sf):not([class^="o-"]){font-size:.875rem;line-height:1.4286;font-weight:500}' +
       '.wrap.wrap :is(input,textarea):not([type=checkbox]):not([type=radio]):not([class^="o-"]){font-size:1rem;line-height:1.5;font-weight:400}' +
       '.side .nv{font-size:.875rem;line-height:1.4286}' +
-      '.wrap.wrap details.kart.kart>summary>b{font-size:1rem!important;line-height:1.5!important}.wrap.wrap button.kutu b{line-height:1.3333}.wrap.wrap .pf-kart{padding:16px}.wrap.wrap.wrap th{font-weight:400}.wrap.wrap.wrap :is(small,time){font-weight:400}' +
+      '.wrap.wrap details.kart.kart>summary>b{font-size:1rem!important;line-height:1.5!important}.wrap.wrap button.kutu b{line-height:1.3333}.wrap.wrap .pf-kart{padding:16px}.wrap.wrap.wrap th{font-weight:500}.wrap.wrap.wrap :is(small,time){font-weight:400}' +
       '.wrap.wrap button.link{font-size:.875rem;line-height:1.4286;font-weight:500}' +
       // v5 spacing: 24px between sections, main buttons at least 40px high, six tiles as 6 / 3 / 2 / 1 equal columns (never 5+1); .ds-alti is set by altiKutu()
       '.wrap.wrap{gap:24px}.wrap.wrap :is(.btn.primary,button.primary,a.btn.primary){min-height:40px}' +
@@ -196,7 +209,7 @@
       // is ONLY for money that came in (set on those figures in the pages; counts and other numbers stay in the text colour).
       ':is(.wrap,dialog) :is(.chip,.pf-btn.chip)[aria-pressed=true],:is(.wrap,dialog) .pf-btn.chip.ana{background:var(--send,#0e8f9a)!important;color:var(--send-fg,#fff)!important;border-color:var(--send,#0e8f9a)!important;font-weight:500}' +
       // the same thin blue-to-pink line on every bordered button, and the purple of that line on every field, when the pointer is on it (owner, decision 537)
-      '@media (hover:hover) and (pointer:fine){:is(.wrap,dialog) :is(.pf-btn:not(.ana):not(.primary),.btn:not(.primary),button.sm,.xls,.chip:not([aria-pressed=true]),.o-btn:not(.main),.gd-filt>button:not(.primary),button:not([class]),.kutu.opbtn,.kutu.stat):not(:disabled):hover{border-color:transparent!important;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#5470fe,#a66ce6 50%,#ff66c4) border-box!important}' +
+      '@media (hover:hover) and (pointer:fine){:is(.wrap,dialog) :is(.pf-btn:not(.ana):not(.primary),.btn:not(.primary),button.sm,.xls,.chip:not([aria-pressed=true]),.o-btn:not(.main),.gd-filt>button:not(.primary),button:not([class]),.kutu.opbtn,.kutu.stat,.send,button.act,.gd-bolb):not(:disabled):hover{border-color:transparent!important;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#5470fe,#a66ce6 50%,#ff66c4) border-box!important}' +
       ':is(.wrap,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):not(:disabled):hover{border-color:#a66ce6}}' +
       '.lsum .odf button[aria-pressed=true]{background:var(--send,#0e8f9a)!important;border-color:var(--send,#0e8f9a)!important;color:var(--send-fg,#fff)!important}' +
       '@media (hover:hover) and (pointer:fine){.wrap.wrap ' + KUTU + ':hover:not(:has(' + KUTU + ':hover)):not(:has(.k:hover)){--kp:100%}.wrap.wrap :is(.adm:hover>.tz-o,.tz-b:hover>.tz-o,summary:hover .ok,summary:hover .iso){border-color:#a66ce6}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k.k.k:hover{border-color:var(--line)!important}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k:hover::after{opacity:1}}' +
