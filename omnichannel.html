@@ -776,6 +776,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 #fmOn{background:#fff!important}
 /* İletişim merkezi: the approved layout (owner, 23 Dec 2026). Two columns, a wide e-mail view, a "Tüm Adımlar" drawer.
    Text follows Tasarım Standardı v3: 28/36 page title, 20/28 section, 16/24 card title and body, 14/20 list and buttons, 13/18 time.
+   List rows and message text are 14/20 on purpose (owner, 23 Dec 2026: "biraz büyük oldu", decision 674), below the standard's 16; titles stay.
    Colours come from the shared theme (teal --send, purple --tk2, amber --warn, pink --bad); green is never used here. */
 :root{--tk2:#7a5ce6}
 .o-i{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -868,8 +869,8 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-ki .o-i{width:18px;height:18px}
 .o-sat>.o-ki{grid-row:1/4}
 .o-sat.sel>.o-ki{background:var(--send-soft);color:var(--send)}
-.o-sat b{min-width:0;font-weight:500;font-size:16px;line-height:24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.o-sat time{font-size:13px;line-height:24px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.o-sat b{min-width:0;font-weight:500;font-size:14px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o-sat time{font-size:13px;line-height:20px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .o-sat.sel time{color:var(--send)}
 .o-sat .on{grid-column:2/4;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .o-sat .alt{grid-column:2;display:flex;align-items:center;gap:10px;min-width:0;margin-top:7px;font-size:13px;line-height:18px;color:var(--muted)}
@@ -909,7 +910,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-ol header small{font-weight:400;font-size:13px;color:var(--muted);margin-left:8px}
 .o-ol header time{flex:none;font:400 13px/24px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
 .o-ol .kn{margin-top:2px;font-size:14px;line-height:20px;color:var(--muted)}
-.o-ol .mt{margin-top:4px;font-size:16px;line-height:24px;color:color-mix(in srgb,var(--fg) 82%,var(--muted));white-space:pre-wrap;overflow-wrap:anywhere}
+.o-ol .mt{margin-top:4px;font-size:14px;line-height:20px;color:color-mix(in srgb,var(--fg) 82%,var(--muted));white-space:pre-wrap;overflow-wrap:anywhere}
 .o-ol .tk{display:flex;align-items:baseline;gap:6px 32px;flex-wrap:wrap;margin-top:4px}
 .o-ol .tk .mt{margin:0;flex:0 1 auto;min-width:0}
 .o-ol .tk .ekr{margin:0;flex:none}
@@ -1135,7 +1136,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=130" defer></script>
+<script src="moduller.js?v=131" defer></script>
 </head>
 <body>
 <div class="app" id="app">
