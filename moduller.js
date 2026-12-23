@@ -211,7 +211,7 @@
       // ONE box size for every module (owner, 16 Dec 2026, decision 471; Numara Taşıma's İstatistik is the measure): corner 10, inner space 16 by 18,
       // a closed section's row 14 by 18, title 14, second line 12. Tahsilat has the same numbers in giderler/temiz.css, Bugün in ana.html.
       '.wrap.wrap :is(.kart,.kutu,.adm,.hero,.lsum,.list,.note,.pf-kart,.pf-is,.pf-tw,.pf-ad,.mpanel,.nums,.dag,.ot-uyari,.gd-liste,.gd-hg,details.hk,details.hl-g){border-radius:10px}' +
-      '@media (min-width:900px){.wrap.wrap :is(.hero,.pf-kart,.pf-is,.lsum,.adm,.kutu){padding:16px 18px}.wrap.wrap details.hk>summary{padding:14px 18px}.wrap.wrap details.hk .hk-ic{padding-left:18px;padding-right:18px}}' +
+      '@media (min-width:900px){.wrap.wrap :is(.hero,.pf-kart,.pf-is,.lsum,.adm,.kutu){padding:16px}.wrap.wrap details.hk>summary{padding:14px 16px}.wrap.wrap details.hk .hk-ic{padding-left:18px;padding-right:18px}}' +
       (sayfa === 'omni' ? ':root{--r:10px!important}.wrap.wrap :is(.o-b,.o-icnot,.o-kart){border-radius:10px}' : '') +
       // a box lights up with a hair-thin line in the logo's blue to pink when the pointer comes near (owner, decision 472). --kp is the share of colour
       // in the border; registered so it can fade, not inherited so inner boxes stay plain. Only the innermost box under the pointer lights up.

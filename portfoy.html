@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=143">
-<script src="moduller.js?v=143"></script>
+<link rel="stylesheet" href="kalip.css?v=144">
+<script src="moduller.js?v=144"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -286,7 +286,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .p-on{background:var(--send);color:var(--send-fg)}
 @media (max-width:620px){ .adm{grid-template-columns:56px minmax(0,1fr)} .adm .bt{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;width:auto} .adm .bt button{width:auto;flex:1} .adm .tar b{font-size:20px} }
 @media (max-width:900px){  }
-.hero{padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.hero{padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .hero .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
 .hero .top b{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .hero .top span{color:var(--muted);font-size:13px}
@@ -405,13 +405,13 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
 .hl-add{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .hl-add input{flex:1 1 220px;min-width:0;font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
 .hl-bos{font-size:12px;color:var(--muted);padding:4px}
-details.hl-g{padding:0 10px}
-details.hl-g>summary{list-style:none;cursor:pointer;padding:10px 0}
+details.hl-g{padding:0 16px}
+details.hl-g>summary{list-style:none;cursor:pointer;padding:14px 0}
 details.hl-g>summary::-webkit-details-marker{display:none}
 details.hl-g>summary h4{margin:0}
 details.hl-g>summary .ok{margin-left:auto;width:8px;height:8px}
 details.hl-g[open]>summary .ok{transform:rotate(225deg) translateY(-2px)}
-details.hl-g[open]{padding-bottom:10px}
+details.hl-g[open]{padding-bottom:14px}
 .hl-onay{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border:1px solid var(--send);border-radius:8px;background:var(--send-soft);font-size:13px}
 .hl-onay span{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap} .hl-onay button{padding:6px 12px;font-size:13px}
 
@@ -772,7 +772,7 @@ details.gd-ac.gd-bolum>summary{padding:4px 2px}
 details.gd-ac>summary .v{margin-left:auto;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
 /* Hareketler: güne göre açılır gruplar, Etiketlere Dön çubuğu (v133) */
 details.gd-hg{margin:0 0 10px}
-details.gd-hg>summary h3{font-size:15px;font-weight:600}
+
 details.gd-hg[open]>summary{margin-bottom:8px}
 details.gd-hg>summary .v{font-size:14px;font-weight:600}
 details.gd-hg>summary .v .art,.gd-hsay .art{color:var(--good)}
@@ -1133,8 +1133,8 @@ button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):no
 .tz-ic>:is(.ds-serit,.gd-ozet3,.gd-bas){border-radius:10px} .tz-ic .kart:not(.tz){border-radius:10px}
 /* Var olan açılır kutular aynı görünüme */
 .wrap details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd){border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0;margin:0;display:block}
-.wrap details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd)>summary{padding:14px 18px;margin:0!important;border-radius:9px;align-items:center;gap:12px 18px} .wrap details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd)>summary:hover{background:var(--idle-soft)}
-.wrap details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd)>summary :is(h3,b:first-of-type){font-size:14px;font-weight:700}
+.wrap details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd)>summary{padding:14px 16px;margin:0!important;border-radius:9px;align-items:center;gap:12px 16px} .wrap details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd)>summary:hover{background:var(--idle-soft)}
+.wrap details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd)>summary :is(h3,b:first-of-type){font-size:16px;line-height:24px}.wrap details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd)>summary b.v{font-size:14px;line-height:21px}
 .wrap details:is(.gd-acil,.io-l10,.ist-bol,.gd-yukd)>summary :is(small,span:not(.ok):not(.iso):not(.v):not(.gd-dot)){font-size:12px} .wrap details.gd-acil>summary .v{padding:0;font-size:14px}
 .wrap details.gd-acil>summary .ok{margin-top:0} .wrap details:is(.gd-acil,.io-l10,.gd-yukd)[open]>:not(summary){margin-left:18px;margin-right:18px} .wrap details:is(.gd-acil,.io-l10,.gd-yukd)[open]>:last-child{margin-bottom:20px}
 .wrap details.gd-acil>.gd-liste{border-radius:10px} .io-l10 summary h3::before{content:none!important} .tz-ic details.io-l10{border-radius:10px}
@@ -1149,7 +1149,7 @@ button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):no
 /* Üst satır ve uyarılar */
 .wrap .gd-ust h2,.wrap .ot-ust h2{font-size:16px;letter-spacing:-.015em} .wrap .gd-ust .sub{font-size:12px} .wrap .gd-ay button{border-radius:9px}
 .wrap .gd-ne{padding:16px 18px} .wrap .gd-ne small{display:none} .wrap .gd-ne b{font-size:14px} .wrap .gd-ne span{font-size:12px;color:var(--muted)}
-.wrap .gd-kasa{padding:16px 18px} .wrap .gd-kasa .alt{font-size:12px;border-top:1px solid var(--line);padding-top:16px} .wrap .gd-kasa .alt b{font-size:14px} .wrap .gd-kasaO span{font-size:12px} .wrap .gd-kasaO em{color:var(--tz)} .wrap .gd-kasaO:hover{background:var(--idle-soft)}
+.wrap .gd-kasa{padding:16px} .wrap .gd-kasa .alt{font-size:12px;border-top:1px solid var(--line);padding-top:16px} .wrap .gd-kasa .alt b{font-size:14px} .wrap .gd-kasaO span{font-size:12px} .wrap .gd-kasaO em{color:var(--tz)} .wrap .gd-kasaO:hover{background:var(--idle-soft)}
 .wrap .gd-2{grid-template-columns:minmax(0,1fr);gap:12px} .wrap #gdIc svg{max-height:320px}
 #gdIc:has(>.gd-kz:not(.yb))>.gd-ozet3{order:-1} .wrap .gd-tw{border-radius:10px}
 .wrap .yb :is(tr.bas,tr.son) td.yb-bu{background:var(--idle-soft)} .wrap .gd-tw .tbl tr.on td{background:var(--idle-soft)} .wrap .gd-kz tr.son td{background:var(--idle-soft);border-top:1px solid var(--line)} .wrap .yb .yb-bu{background:var(--idle-soft)}
@@ -1167,7 +1167,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   #list .row:not(.acik):hover{background:var(--idle-soft)}
 }
 /* Hatırlatma adımları: kapalıyken ad, durum, sayı ve ana düğme */
-.wrap .takvim,.wrap .adm{padding:16px 18px} .wrap .adimlar{gap:10px} .wrap .takvim .ad b{font-size:16px} .wrap .takvim .ad span{font-size:12px}
+.wrap .takvim,.wrap .adm{padding:16px} .wrap .adimlar{gap:10px} .wrap .takvim .ad b{font-size:16px} .wrap .takvim .ad span{font-size:12px}
 .wrap .adm{grid-template-columns:64px minmax(0,1fr) auto 12px;gap:4px 18px;padding:14px 18px} .wrap .adm.on{border-color:var(--tz)} .adm .bs b{font-size:14px} .adm .sy{font-size:12px;color:var(--muted)} .adm .ac{font-size:12px;max-width:80ch} .adm .tar{border-right:0;padding-right:0} .adm .tar span{font-size:12px}
 .adm>:is(.tar,.ic,.tz-o){cursor:pointer} .adm .tz-o{grid-column:4;grid-row:1} .adm.ac .tz-o{transform:rotate(225deg) translate(-2px,-2px)}
 .adm:not(.ac) .ac,.adm:not(.ac) .bt>:not(.ds-dugme.ana),.adm:not(.ac)>:is(pre,.hl-wrap,.smsl){display:none!important} .wrap .adm .bt{width:auto;min-width:150px} .adm>:is(pre,.hl-wrap,.smsl){grid-column:1/-1}
@@ -1230,7 +1230,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-hz{display:grid;grid-template-columns:minmax(110px,1.2fr) 1.3fr .8fr .9fr;gap:6px;align-items:center;font-size:13px}
 .pf-hz5{grid-template-columns:minmax(100px,1.1fr) 1.2fr .7fr .8fr .8fr .8fr .8fr}
 .pf-bolum{display:flex;flex-direction:column;gap:10px}
-.pf-kart{padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pf-kart{padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .pf-iki{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
 .pf-yig{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--idle-soft)} .pf-yig i{display:block;height:100%}
 .pf-hs{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:13px;padding:5px 6px;border-radius:6px;cursor:pointer}
