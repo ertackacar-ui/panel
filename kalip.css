@@ -1,0 +1,202 @@
+/* kalip.css: the ONE set of building blocks for every module (owner, 23 Dec 2026, decisions 683 and 685: "tek modül, tek yapı").
+   A screen is drawn only with these classes. A module does not define its own button, chip, tile, section, row, table, field,
+   pill or window. Sizes and weights follow the v5 standard and decisions 672-684; colours follow decisions 536 and 664.
+   The pattern sheet that shows every block is kalip.html. Change a block here, never in one module. */
+
+@property --kp { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+
+/* Colour names. The module pages still get theirs from moduller.js and their own sheets; these are the same values in one place.
+   :where() keeps them the weakest rule, so a page never loses its own value to this list. */
+:where(:root) {
+  --bg: #FFFAEF; --surface: #FFFFFF; --line: #E6DFCE; --fg: #15223B; --muted: #455671; --quiet: #596985; --idle-soft: #F8F0DD;
+  --send: #6045B4; --send-fg: #FFFFFF; --send-soft: #ECE8F8; --tk1: #005A64;
+  --good: #12805c; --warn: #8a5a00; --warn-soft: #fbf0d6; --bad: #b0307e; --bad-soft: #fbe3f2; --bar: #7a5ce6; --bar-soft: #eee9fd;
+  --gecis: linear-gradient(90deg, #896eef, #a46de6 50%, #cb6ad8); --gecis-fg: #0b1424;
+  --ds-r: 10px;   /* boxes */
+  --ds-rk: 9px;   /* controls */
+  --ds-kenar: 24px; /* page edge and gap between sections */
+  --ds-ara: 16px;   /* inside a box and between boxes */
+}
+:where(:root[data-theme="dark"]) {
+  --bg: #0E1B2E; --surface: #16263B; --line: #31455F; --fg: #F7F9FE; --muted: #C2CFE3; --quiet: #A8B9D1; --idle-soft: #1d2c44;
+  --send: #B9A6FF; --send-fg: #101A32; --send-soft: #2A2850; --tk1: #45B8C0;
+  --good: #3fbf8f; --warn: #e9b866; --warn-soft: #3a2f18; --bad: #ff8fc0; --bad-soft: #40203a; --bar: #a28bf5; --bar-soft: #2b2652;
+}
+
+/* Every block measures itself with its border and padding inside its width, so nothing sticks out of its box. */
+[class^="ds-"], [class*=" ds-"], .ds-alan :is(input, select, textarea) { box-sizing: border-box; }
+
+/* ---------- light edge: one rule for every box ---------- */
+:is(.ds-kutu, .ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari) {
+  --mx: 50%; --my: 0px; --kp: 0%;
+  border: 1px solid transparent; border-radius: var(--ds-r);
+  background: linear-gradient(var(--surface), var(--surface)) padding-box,
+    radial-gradient(620px circle at var(--mx) var(--my), color-mix(in srgb, #5470fe var(--kp), var(--line)) 0%, color-mix(in srgb, #a66ce6 var(--kp), var(--line)) 34%, color-mix(in srgb, #ff66c4 var(--kp), var(--line)) 62%, var(--line) 100%) border-box;
+  transition: --kp .24s ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.ds-kutu, .ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari):hover { --kp: 100%; }
+}
+
+/* ---------- headings ---------- */
+.ds-sayfa { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin: 0; }
+.ds-sayfa > :is(h1, .ad) { margin: 0; font-size: 28px; line-height: 36px; font-weight: 500; color: var(--fg); text-wrap: balance; }
+.ds-bas { margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; color: var(--fg); display: flex; align-items: baseline; justify-content: space-between; gap: 8px 12px; }
+.ds-bas.buyuk { font-size: 20px; line-height: 28px; }
+.ds-bas small { font-size: 13px; line-height: 18px; font-weight: 400; color: var(--quiet); }
+
+/* ---------- buttons ---------- */
+.ds-dugme {
+  font: inherit; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: normal; text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: var(--ds-rk); background: var(--surface); color: var(--fg); cursor: pointer;
+}
+.ds-dugme.ana { background: var(--gecis); color: var(--gecis-fg); border-color: transparent; }
+.ds-dugme.sade { border-color: transparent; background: none; color: var(--send); padding: 0 8px; align-self: center; }
+.ds-dugme.tehlike { color: var(--bad); }
+.ds-dugme.kucuk { min-height: 32px; padding: 0 10px; }
+.ds-dugme:disabled { opacity: .45; cursor: not-allowed; }
+:is(.ds-dugme, .ds-bag, .ds-cip, .ds-sekme, .ds-simge)[hidden] { display: none; }
+.ds-simge { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; border: 0; border-radius: var(--ds-rk); background: none; color: var(--muted); cursor: pointer; }
+.ds-simge.kucuk { width: 32px; height: 32px; }
+.ds-simge.cerceve { border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.ds-simge { font: inherit; font-size: 18px; line-height: 1; }
+/* A link inside a sentence, a table cell or a row: text only, no box, in the size of the text around it, so it never makes its row taller. */
+.ds-bag { font: inherit; font-weight: 500; padding: 0; border: 0; background: none; color: var(--send); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.ds-bag.tehlike { color: var(--bad); }
+.ds-bag:disabled { opacity: .45; cursor: not-allowed; }
+:is(.ds-dugme, .ds-simge, .ds-bag, .ds-cip, .ds-sekme, .ds-alan :is(input, select, textarea), .ds-satir, button.ds-kutu, .ds-bolum > summary):focus-visible { outline: 2px solid var(--send); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .ds-dugme:not(.ana):not(.sade):not(:disabled):hover { border-color: transparent; background: linear-gradient(var(--idle-soft), var(--idle-soft)) padding-box, var(--gecis) border-box; }
+  .ds-dugme.ana:not(:disabled):hover { filter: brightness(1.07) saturate(1.05); }
+  .ds-dugme.sade:not(:disabled):hover, .ds-simge:hover { background: var(--idle-soft); color: var(--fg); }
+  .ds-bag:not(:disabled):hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* ---------- filter chips and tabs: one line that scrolls sideways ---------- */
+.ds-cipler, .ds-sekmeler { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
+.ds-cipler::-webkit-scrollbar, .ds-sekmeler::-webkit-scrollbar { display: none; }
+.ds-cip { font: inherit; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); cursor: pointer; }
+.ds-cip b { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--quiet); }
+.ds-cip[aria-pressed="true"] { background: var(--send); border-color: var(--send); color: var(--send-fg); }
+.ds-cip[aria-pressed="true"] b { color: inherit; }
+.ds-sekmeler { gap: 4px; border-bottom: 1px solid var(--line); padding: 0; margin: 0; }
+.ds-sekme { font: inherit; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; flex: none; min-height: 40px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--muted); cursor: pointer; }
+.ds-sekme[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--send); }
+
+/* ---------- summary tiles ---------- */
+.ds-serit { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--ds-ara); }
+.ds-serit.alti { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ds-kutu { font: inherit; text-align: left; color: var(--fg); padding: var(--ds-ara); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+button.ds-kutu { cursor: pointer; }
+.ds-kutu > span { font-size: 14px; line-height: 20px; font-weight: 400; color: var(--muted); }
+.ds-kutu > b { font-size: 24px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-kutu > small { font-size: 13px; line-height: 18px; color: var(--quiet); }
+.ds-kutu[aria-pressed="true"] { --kp: 100%; }
+:is(.ds-kutu, .ds-satir, .ds-ozet, .ds-tablo) .gelen { color: var(--good); }  /* money that came in, nothing else */
+:is(.ds-kutu, .ds-satir, .ds-ozet, .ds-tablo) .giden { color: var(--bad); }   /* money that went out */
+
+/* ---------- summary band above a list, and the one search and filter row ---------- */
+.ds-ozet { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: var(--ds-ara); }
+.ds-ozet > .ad { margin-right: auto; font-size: 16px; line-height: 24px; font-weight: 700; }
+.ds-ozet > .deger { display: flex; flex-direction: column; gap: 2px; }
+.ds-ozet > .deger small { font-size: 13px; line-height: 18px; color: var(--quiet); }
+.ds-ozet > .deger b { font-size: 20px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ds-arac { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ds-arac > .ds-alan { flex: 0 1 200px; }
+.ds-arac > .ds-alan.ara { flex: 1 1 260px; }
+
+/* ---------- sections and collapsible sections ---------- */
+.ds-bolum { padding: var(--ds-ara); display: flex; flex-direction: column; gap: 12px; min-width: 0; color: var(--fg); }
+details.ds-bolum { padding: 0; gap: 0; display: block; }
+details.ds-bolum > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 14px var(--ds-ara); border-radius: var(--ds-r); }
+details.ds-bolum > summary::-webkit-details-marker { display: none; }
+details.ds-bolum > summary > .ad { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+details.ds-bolum > summary > .ad b { font-size: 16px; line-height: 24px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+details.ds-bolum > summary > .ad small { font-size: 13px; line-height: 18px; color: var(--quiet); }
+details.ds-bolum > summary > .tutar, .ds-satir > .tutar { font-size: 14px; line-height: 20px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+details.ds-bolum > summary > .ok, .ds-satir > .ok { width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 4px 4px; transition: transform .15s ease-out; }
+details.ds-bolum[open] > summary { border-bottom: 1px solid var(--line); border-radius: var(--ds-r) var(--ds-r) 0 0; }
+details.ds-bolum[open] > summary > .ok { transform: rotate(-135deg); margin-bottom: -2px; }
+details.ds-bolum > .ic { padding: var(--ds-ara); display: flex; flex-direction: column; gap: 12px; }
+
+/* ---------- list rows: each row is its own box, text left, amount and arrow fixed on the right ---------- */
+.ds-liste { display: flex; flex-direction: column; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.ds-satir { font: inherit; text-align: left; text-decoration: none; color: var(--fg); cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 12px; padding: 12px var(--ds-ara); min-height: 56px; }
+.ds-satir > .ad { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ds-satir > .ad b { font-size: 16px; line-height: 24px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-satir > .ad small { font-size: 13px; line-height: 18px; color: var(--quiet); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-satir > .ok { transform: rotate(-45deg); margin: 0 4px 0 0; }
+
+/* ---------- tables ---------- */
+.ds-tablo-k { overflow: auto; max-width: 100%; }
+.ds-tablo { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; color: var(--fg); }
+.ds-tablo th { position: sticky; top: 0; z-index: 1; text-align: left; font-weight: 500; white-space: nowrap; padding: 10px 12px; background: var(--surface); box-shadow: inset 0 -1px 0 var(--line); }
+.ds-tablo td { padding: 10px 12px; font-weight: 400; white-space: nowrap; border-top: 1px solid var(--line); }
+.ds-tablo tbody tr:first-child td { border-top: 0; }
+.ds-tablo :is(th, td).n { text-align: right; font-variant-numeric: tabular-nums; }
+.ds-tablo td.n { font-weight: 500; }
+.ds-tablo :is(th, td).dar { width: 44px; text-align: center; }
+.ds-tablo tr.son td { font-weight: 700; border-top: 1px solid var(--muted); }
+@media (hover: hover) and (pointer: fine) { .ds-tablo tbody tr:not(.son):hover td { background: var(--idle-soft); } }
+
+/* ---------- pills: one role, one colour ---------- */
+.ds-etiket { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; padding: 2px 10px; border-radius: 999px; background: var(--idle-soft); color: var(--fg); }
+.ds-etiket.secim { background: var(--send-soft); color: var(--send); }
+.ds-etiket.mor { background: var(--bar-soft); color: var(--bar); }
+.ds-etiket.uyari { background: var(--warn-soft); color: var(--warn); }
+.ds-etiket.kotu { background: var(--bad-soft); color: var(--bad); }
+.ds-etiket.para { background: color-mix(in srgb, var(--good) 14%, var(--surface)); color: var(--good); }
+
+/* ---------- fields ---------- */
+.ds-alan { display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--muted); }
+.ds-alan :is(input, select, textarea) { font: inherit; font-size: 16px; line-height: 24px; font-weight: 400; color: var(--fg); width: 100%; min-height: 40px; padding: 7px 12px; border: 1px solid var(--line); border-radius: var(--ds-rk); background: var(--surface); }
+.ds-alan select { font-size: 14px; line-height: 20px; font-weight: 500; cursor: pointer; }
+.ds-alan textarea { min-height: 96px; resize: vertical; }
+.ds-alan :is(input, textarea)::placeholder { color: var(--quiet); }
+.ds-alan > small { font-size: 13px; line-height: 18px; color: var(--quiet); }
+.ds-alan.hata :is(input, select, textarea) { border-color: var(--bad); }
+.ds-alan.hata > small { color: var(--bad); }
+.ds-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-ara); }
+.ds-form > .tam { grid-column: 1 / -1; }
+
+/* ---------- warning and empty state ---------- */
+.ds-uyari { display: flex; align-items: flex-start; gap: 12px; padding: 12px var(--ds-ara); font-size: 14px; line-height: 20px; color: var(--fg); }
+.ds-uyari > b { font-weight: 700; }
+.ds-bos { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 32px var(--ds-ara); text-align: center; font-size: 14px; line-height: 20px; color: var(--muted); }
+.ds-bos > b { font-size: 16px; line-height: 24px; font-weight: 700; color: var(--fg); }
+
+/* ---------- windows ---------- */
+dialog.ds-pencere { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); }
+dialog.ds-pencere.genis { width: min(860px, calc(100vw - 24px)); }
+dialog.ds-pencere::backdrop { background: rgb(11 20 36 / .55); }
+.ds-pencere > form, .ds-pencere > .govde { display: flex; flex-direction: column; max-height: inherit; }
+.ds-pencere .ust { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 12px 12px 20px; }
+.ds-pencere .ust > :is(h2, b) { margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; }
+.ds-pencere .ic { padding: 4px 20px 20px; display: flex; flex-direction: column; gap: var(--ds-ara); overflow: auto; }
+.ds-pencere .alt { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line); }
+
+/* ---------- page frame ---------- */
+.ds-govde { display: flex; flex-direction: column; gap: var(--ds-kenar); padding: var(--ds-kenar); min-width: 0; }
+
+@media (max-width: 1280px) { .ds-serit.alti { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 899px) {
+  :root { --ds-kenar: 16px; }
+  .ds-govde { gap: 18px; }
+  .ds-sayfa > :is(h1, .ad) { font-size: 24px; line-height: 32px; }
+  .ds-serit, .ds-serit.alti { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .ds-cip { min-height: 40px; }
+  .ds-alan :is(input, select, textarea) { min-height: 44px; font-size: 16px; line-height: 24px; }
+  .ds-arac > .ds-alan, .ds-arac > .ds-alan.ara { flex: 1 1 100%; }
+  .ds-ozet > .ad { flex-basis: 100%; }
+  .ds-ozet { gap: 8px 20px; }
+  .ds-form { grid-template-columns: minmax(0, 1fr); }
+  .ds-satir { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .ds-satir > .ds-etiket { grid-column: 1; grid-row: 2; justify-self: start; }
+  dialog.ds-pencere, dialog.ds-pencere.genis { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 14px 14px 0 0; border-width: 1px 0 0; max-height: 92dvh; }
+  .ds-pencere .alt > .ds-dugme { flex: 1 1 0; min-height: 44px; }
+}
+@media (max-width: 340px) { .ds-serit, .ds-serit.alti { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) {
+  :is(.ds-kutu, .ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari), details.ds-bolum > summary > .ok { transition: none; }
+}

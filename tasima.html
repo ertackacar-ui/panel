@@ -13,10 +13,11 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=136"></script>
+<script src="moduller.js?v=137"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
+<link rel="stylesheet" href="kalip.css?v=137">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -101,7 +102,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px
   #btnYeni,#tema,#gizle{display:none}
   .wrap{padding-left:calc(60px + 12px + env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
   .app.dar .wrap{padding-left:calc(60px + 12px + env(safe-area-inset-left,0px))}
-  #chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-12px;padding:0 12px 4px;scrollbar-width:none} #chips::-webkit-scrollbar{display:none} #chips .chip{flex:none}
+  #chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-12px;padding:0 12px 4px;scrollbar-width:none} #chips::-webkit-scrollbar{display:none} #chips .ds-cip{flex:none}
   .mhead{display:flex;align-items:center;gap:12px}
   .mhead img{display:none}
   .mhead b{font-size:17px;border-left:none;padding-left:0}
@@ -147,10 +148,10 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px
 .adm .ac{font-size:13px;color:var(--muted)}
 .adm .sy{font-size:12px;font-variant-numeric:tabular-nums}
 .adm .bt{display:flex;flex-direction:column;gap:6px;width:160px;align-self:center}
-.adm .bt button,.adm .bt a.btn{white-space:nowrap;width:100%;justify-content:center;text-align:center}
-.adm a.btn{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:13px;color:var(--fg);text-decoration:none;background:var(--surface)}
-.adm a.btn.primary{background:var(--send);color:var(--send-fg);border-color:var(--send);font-weight:600}
-.adm a.btn[hidden]{display:none}
+.adm .bt button{white-space:nowrap;width:100%;justify-content:center;text-align:center}.adm .bt .ds-dugme{width:100%}
+.adm .ds-dugme{display:flex}
+
+.adm .ds-dugme[hidden]{display:none}
 .adm pre,.adm .adm-l,.adm .hl-wrap{grid-column:1/-1}
 .adm .hl-wrap{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
 .adm .hl-wrap[hidden]{display:none}
@@ -166,7 +167,7 @@ details.hl-g[open]>summary .ok{transform:rotate(225deg) translateY(-2px)} detail
 .adm .tar b{display:flex;justify-content:center}
 .adm .adm-l:empty{display:none}
 .adm .adm-l{border-top:1px solid var(--line);padding-top:6px;margin-top:4px}
-@media (max-width:620px){ .adm{grid-template-columns:56px minmax(0,1fr)} .adm .bt{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;width:auto} .adm .bt button,.adm .bt a.btn{width:auto;flex:1 1 40%} .adm .tar b{font-size:20px} }
+@media (max-width:620px){ .adm{grid-template-columns:56px minmax(0,1fr)} .adm .bt{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;width:auto} .adm .bt button{width:auto;flex:1 1 40%}.adm .bt .ds-dugme{width:auto;flex:1 1 40%} .adm .tar b{font-size:20px} }
 details.hk{padding:0;gap:0;display:block}
 details.hk>summary .ok{flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);margin:0 4px}
 details.hk>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;border-radius:10px}
@@ -258,7 +259,7 @@ details.hk[open]>summary{border-bottom:1px solid var(--line);border-radius:10px 
 .app.fAcik .sb-o{display:none} .app.oAcik .sb-o{display:flex} .app.dar .sb-o{display:none!important}
 @media (max-width:899px){ .app .sb-o{display:none!important} .app.mAcik.oAcik:not(.fAcik) .sb-o{display:flex!important;padding-left:28px} }
 .app.oAcik #nvOp .ok{transform:rotate(225deg) translateY(-2px)}
-#chips .chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
 .kapsam{display:inline-flex;align-items:center;gap:6px;font-size:13px}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 h1{font-size:22px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balance}
@@ -283,19 +284,19 @@ details.more{flex:1 1 100%} details.more summary{cursor:pointer;color:var(--mute
 @media (max-width:560px){ .durum{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:8px} .kutu{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:2px;padding:12px 14px} .kutu strong{grid-column:1;grid-row:1;font-size:14px;min-height:0} .kutu b{grid-column:2;grid-row:1/span 2;font-size:24px} .kutu em{grid-column:1;grid-row:2} }
 .msec{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .msec .lbl{font-size:12px;color:var(--muted);margin-right:2px}
-.chip{border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600}
-.chip[aria-pressed=true]{background:var(--send);color:var(--send-fg);border-color:var(--send)}
+
+
 .yok{font-size:12px;color:var(--muted)}
 .rule{height:3px;border-radius:2px;background:var(--grad)}
 .sub{color:var(--muted);font-size:13px}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
-button,.btn,select{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:7px 12px}
-button,.btn{cursor:pointer}
-button:hover,.btn:hover{border-color:var(--muted)}
+button,select{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:7px 12px}
+button{cursor:pointer}
+button:hover{border-color:var(--muted)}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--send);outline-offset:2px}
-button.primary{background:var(--send);color:var(--send-fg);border-color:var(--send);font-weight:600}
-button.sm,a.btn.sm{padding:5px 10px;font-size:12px}
-a.btn{text-decoration:none;display:inline-flex;align-items:center}
+
+
+
 
 /* Taşıma ilerlemesi: Can Telekom'dan NAC Telekom'a geçen numaralar */
 .prog{display:flex;flex-direction:column;gap:6px}
@@ -367,7 +368,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .miss{display:inline-flex;flex-direction:column;border:1px dashed var(--line);border-radius:6px;padding:5px 10px;font-size:12px;color:var(--muted);line-height:1.25}
 .miss.bad{border-color:var(--bad);color:var(--bad)}
 .miss span{font-size:11px}
-.link{background:none;border:none;padding:4px 6px;color:var(--muted);text-decoration:underline;font-size:12px}
+
 .empty{background:var(--surface);padding:32px 16px;text-align:center;color:var(--muted)}
 
 dialog{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);padding:0;width:min(720px,calc(100vw - 32px));max-height:calc(100% - 32px)}
@@ -470,8 +471,8 @@ details.kat .hk-n{font-style:normal} details.kat .hk-n:empty{display:none}
 .side .sf{color:var(--fg);opacity:.88} .side .sf:hover,.side .sf[aria-pressed=true]{opacity:1}
 .sb-t,.app.mAcik .sb-t{color:var(--fg);opacity:.75}
 /* Düğme ve alanlar Hedge köşesi */
-button,.btn,select,.bar input[type=search],label input,label textarea,label select,.dlg textarea,.sor textarea,.send,.miss,.adm a.btn,.note,.kaydet-bar{border-radius:8px}
-.chip,.hiz button{border-radius:999px}
+button,select,.bar input[type=search],label input,label textarea,label select,.dlg textarea,.sor textarea,.send,.miss,.note,.kaydet-bar{border-radius:8px}
+.hiz button{border-radius:999px}
 .nums,.mpanel,pre.prev,.box{border-radius:10px}
 @media (max-width:899px){
   .app .sb-brand img.sm{height:28px}
@@ -524,14 +525,14 @@ button,.btn,select,.bar input[type=search],label input,label textarea,label sele
 .row.acik .num .no{align-self:end}
 .row.acik .num .ys{align-self:start}
 .row.acik .num .tips{grid-column:1;justify-self:start;margin-top:6px}
-.row.acik .num .anab{grid-column:1;justify-self:start;margin-top:6px;font:inherit;font-size:12px;min-height:32px;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);cursor:pointer;white-space:nowrap}
-.row.acik .num .anab.on{background:var(--send,#0F8B7A)!important;border-color:var(--send,#0F8B7A)!important;color:#fff!important;font-weight:700;box-shadow:none!important}.anab:focus-visible{outline:2px solid #896eef;outline-offset:2px}
+.row.acik .num .anab{grid-column:1;justify-self:start;margin-top:6px}
+
 .pill.p-ana{background:var(--send-soft,#E3F4F1);color:var(--send,#0F8B7A);font-weight:700}
 .row.acik .num .neds{grid-column:2;grid-row:1/span 2;display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;padding:0}
 .row.acik .num .no:nth-last-child(2){grid-row:1/span 2;align-self:center}
 .ned{min-width:0} .ned select{min-width:0;width:100%;text-overflow:ellipsis}
 .row.acik .mcon .send,.row.acik .mcon .miss{min-width:148px}
-.nacp .btn,.nacp button{min-height:34px}
+.nacp button{min-height:34px}
 .dsl .r{padding-right:8px}
 .exc{border:1px solid var(--line);border-radius:10px;padding:0 12px} .exc summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:13px} .exc[open]{padding-bottom:12px} .exc .sub{margin-bottom:8px}
 #fEdit h4{margin:8px 0 -4px;font-size:14px}
@@ -552,7 +553,7 @@ button,.btn,select,.bar input[type=search],label input,label textarea,label sele
   .row.acik .mcon .send:not(.sms),.row.acik .mcon .miss{min-width:0;flex:1 1 calc(50% - 4px)}
   .row.acik .mcon .sms{flex:1 1 100%}
   .nacp .mcon>*{flex:1 1 calc(50% - 4px);justify-content:center;text-align:center;min-height:44px!important}
-  .chip,.kalt button{min-height:40px}
+  .kalt button{min-height:40px}
   #fEdit .grid,#eNums .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   #eTum .grid label:last-child{grid-column:1/-1}
   .foot .grow{flex-basis:100%} .foot .grow:empty{display:none} .foot button{flex:1 1 auto;min-height:42px}
@@ -671,15 +672,15 @@ details.hk>summary:hover{background:var(--idle-soft)}
 .row.acik>.row-head h2{color:var(--fg)} /* v5 (decision 665): an open firm's name keeps the neutral heading ink, no gradient text */
 
 /* Sürüm 105: düğme renkleri Tahsilat ile birebir (sahibin seçimi, 11 Ara 2026). Ana düğme dolu geçişli; diğer düğmeler ve gönder kutuları geçiş renkli ince çerçeveli, üstüne gelince dolar. Yeşil (--send) yalnız seçili satır, odak ve seçili durumlarda kalır. */
-button.primary,.btn.primary,a.primary,a.btn.primary,.adm a.btn.primary{background:var(--gecis)!important;color:var(--gecis-fg)!important;border-color:transparent!important;font-weight:600}
-button.primary:hover,.btn.primary:hover,a.primary:hover{filter:brightness(1.07) saturate(1.05)}
-:is(main,dialog) button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.row-head):not(.kutu):not(.stat):not(.tema):disabled{opacity:.45}
-:is(main,dialog) button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.row-head):not(.kutu):not(.stat):not(.tema),:is(main,dialog) .btn:not(.primary),.adm a.btn:not(.primary){background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--gecis) border-box;border:1px solid transparent;color:var(--fg)}
-:is(main,dialog) button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.row-head):not(.kutu):not(.stat):not(.tema):not(:disabled):hover,:is(main,dialog) .btn:not(.primary):hover,.adm a.btn:not(.primary):hover{background:var(--gecis);color:var(--gecis-fg)}
+
+
+:is(main,dialog) button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.row-head):not(.kutu):not(.stat):not(.tema):disabled{opacity:.45}
+:is(main,dialog) button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.row-head):not(.kutu):not(.stat):not(.tema),:is(main,dialog) .btn:not(.primary),.adm a.btn:not(.primary){background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--gecis) border-box;border:1px solid transparent;color:var(--fg)}
+:is(main,dialog) button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.row-head):not(.kutu):not(.stat):not(.tema):not(:disabled):hover,:is(main,dialog) .btn:not(.primary):hover,.adm a.btn:not(.primary):hover{background:var(--gecis);color:var(--gecis-fg)}
 .send,.send.sms,.send.vid,.send.mail{background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--gecis) border-box;border:1px solid transparent;color:var(--fg)}
 .send:hover,.send:focus-visible,.send.sms:hover,.send.vid:hover{background:var(--gecis);color:var(--gecis-fg)}
-.chip[aria-pressed=true],#chips .chip[aria-pressed=true]{background:var(--gecis);color:var(--gecis-fg);border-color:transparent}
-.tab[aria-selected=true]{border-bottom:2px solid transparent;border-image:var(--gecis) 1;border-image-width:0 0 2px 0}
+
+
 
 /* Sürüm 106: sol menüde açılan kategori belirgin (sahibin isteği, 11 Ara 2026): başlık kalın ve hafif zeminli, alt satırlar geçiş renkli ince çizgiyle gruplu */
 .side .sb-g.acik>.sf-b{font-weight:700;background:var(--idle-soft);opacity:1}
@@ -762,15 +763,15 @@ button.primary:hover,.btn.primary:hover,a.primary:hover{filter:brightness(1.07) 
   <h2 class="baslik">Ayrıntılar</h2>
   <div class="gb3 soru">
     <details class="kart hk sk" data-sk="qBug"><summary><span class="hk-t"><b>Bugün Ne Oldu?</b><small>Taşınanlar, NAC postaları, mesajlar</small></span><em class="hk-n" id="qBugN"></em><span class="ok" aria-hidden="true"></span></summary><div class="hk-ic"><div class="gl" id="qBug"></div></div></details>
-    <details class="kart hk sk" data-sk="qEdv"><summary><span class="hk-t"><b>Kimlerin e-Devlet Onayı Eksik?</b><small>Müşteriden onay bekleniyor</small></span><em class="hk-n" id="qEdvN"></em><span class="ok" aria-hidden="true"></span></summary><div class="hk-ic"><div class="gl" id="qEdv"></div><button type="button" class="link tum" data-git="edvt">Tümünü Gör</button></div></details>
-    <details class="kart hk sk" data-sk="qAkt"><summary><span class="hk-t"><b>Kimlerde Aktivasyon Bekleniyor?</b><small>NAC'ta aktivasyonu süren numaralar</small></span><em class="hk-n" id="qAktN"></em><span class="ok" aria-hidden="true"></span></summary><div class="hk-ic"><div class="gl" id="qAkt"></div><button type="button" class="link tum" data-git="t_akt">Tümünü Gör</button></div></details>
+    <details class="kart hk sk" data-sk="qEdv"><summary><span class="hk-t"><b>Kimlerin e-Devlet Onayı Eksik?</b><small>Müşteriden onay bekleniyor</small></span><em class="hk-n" id="qEdvN"></em><span class="ok" aria-hidden="true"></span></summary><div class="hk-ic"><div class="gl" id="qEdv"></div><button type="button" class="ds-bag tum" data-git="edvt">Tümünü Gör</button></div></details>
+    <details class="kart hk sk" data-sk="qAkt"><summary><span class="hk-t"><b>Kimlerde Aktivasyon Bekleniyor?</b><small>NAC'ta aktivasyonu süren numaralar</small></span><em class="hk-n" id="qAktN"></em><span class="ok" aria-hidden="true"></span></summary><div class="hk-ic"><div class="gl" id="qAkt"></div><button type="button" class="ds-bag tum" data-git="t_akt">Tümünü Gör</button></div></details>
   </div>
   </div>
 
   <div id="vList" style="display:flex;flex-direction:column;gap:16px" hidden>
   <div class="vhead"><span class="kapsam" id="kapsam" hidden></span></div>
   <div class="lsum" id="lsum"></div>
-  <div class="chips" id="chips"><button class="chip" data-f="g_tas" aria-pressed="false">Numara Taşıma</button><button class="chip" data-f="t_evr" aria-pressed="false">Evraklar Düzenlenecek</button><button class="chip" data-f="t_akt" aria-pressed="false">Aktivasyon</button><button class="chip" data-f="yeni" aria-pressed="false">Yeni Firmalar</button><button class="chip" data-f="t_sif" aria-pressed="false">Tarih ve Şifre</button><button class="chip" data-f="g_dev" aria-pressed="false">Devir</button><button class="chip" data-f="d_yap" aria-pressed="false">Devir Yapılacak</button><button class="chip" data-f="g_yt" aria-pressed="false">Yeni Tesis</button><button class="chip" data-f="g_edv" aria-pressed="false">e-Devlet Onayı</button><button class="chip" data-f="g_evr" aria-pressed="false">Eksik Evrak</button><button class="chip" data-f="g_ds" aria-pressed="false">Dijital Santral</button><button class="chip" data-f="g_kis" aria-pressed="false">Kısıtlı Firmalar</button><button class="chip" data-f="iptal" aria-pressed="false">İptal</button><button class="chip" data-f="hepsi" aria-pressed="false">Hepsi</button></div>
+  <div class="chips" id="chips"><button class="ds-cip" data-f="g_tas" aria-pressed="false">Numara Taşıma</button><button class="ds-cip" data-f="t_evr" aria-pressed="false">Evraklar Düzenlenecek</button><button class="ds-cip" data-f="t_akt" aria-pressed="false">Aktivasyon</button><button class="ds-cip" data-f="yeni" aria-pressed="false">Yeni Firmalar</button><button class="ds-cip" data-f="t_sif" aria-pressed="false">Tarih ve Şifre</button><button class="ds-cip" data-f="g_dev" aria-pressed="false">Devir</button><button class="ds-cip" data-f="d_yap" aria-pressed="false">Devir Yapılacak</button><button class="ds-cip" data-f="g_yt" aria-pressed="false">Yeni Tesis</button><button class="ds-cip" data-f="g_edv" aria-pressed="false">e-Devlet Onayı</button><button class="ds-cip" data-f="g_evr" aria-pressed="false">Eksik Evrak</button><button class="ds-cip" data-f="g_ds" aria-pressed="false">Dijital Santral</button><button class="ds-cip" data-f="g_kis" aria-pressed="false">Kısıtlı Firmalar</button><button class="ds-cip" data-f="iptal" aria-pressed="false">İptal</button><button class="ds-cip" data-f="hepsi" aria-pressed="false">Hepsi</button></div>
   <div class="bar suz">
     <input type="search" id="q" placeholder="Yasal İsim, Fatura İsmi ya da Numara Ara" autocomplete="off">
     <select id="fGrup" aria-label="Durum Süzgeci"></select>
@@ -799,7 +800,7 @@ button.primary:hover,.btn.primary:hover,a.primary:hover{filter:brightness(1.07) 
         <div class="ic"><div class="bs"><b>Aktivasyon İşlemleri NAC Telekom'a</b><span class="pill p-devir">Tek Mesaj</span></div>
           <div class="ac">Aktivasyon + Upload firmalarını seçin, NAC'a tek mesajla gönderin.</div>
           <div class="sy" id="aktN"></div></div>
-        <div class="bt"><a class="btn primary hl" id="aktGon" target="_blank" rel="noopener" href="#">NAC'a Gönder</a><button type="button" id="aktGor">Mesajı Gör</button><button type="button" id="aktKop">Mesajı Kopyala</button></div>
+        <div class="bt"><a class="ds-dugme ana hl" id="aktGon" target="_blank" rel="noopener" href="#">NAC'a Gönder</a><button class="ds-dugme" type="button" id="aktGor">Mesajı Gör</button><button class="ds-dugme" type="button" id="aktKop">Mesajı Kopyala</button></div>
         <pre class="prev" id="aktPrev" hidden></pre><div id="aktL" class="hl-wrap"></div></div>
     </div>
       </div></details>
@@ -823,7 +824,7 @@ button.primary:hover,.btn.primary:hover,a.primary:hover{filter:brightness(1.07) 
         <div class="ic"><div class="bs"><b>Hattı Kısıtlanacak Firmalar</b><span class="pill p-devir">Teknik Desteğe Tek Mesaj</span></div>
           <div class="ac">Firma kartından "Hattı Kısıtlanacak" ile eklenir; işaretliler teknik desteğe tek mesajla gider.</div>
           <div class="sy" id="kisN"></div></div>
-        <div class="bt"><a class="btn primary hl" id="kisGonK" target="_blank" rel="noopener" href="#">Kısıtlanacaklar</a><a class="btn hl" id="kisGonA" target="_blank" rel="noopener" href="#">Açılacaklar</a><button type="button" id="kisGor">Mesajı Gör</button><button type="button" id="kisKop">Mesajı Kopyala</button></div>
+        <div class="bt"><a class="ds-dugme ana hl" id="kisGonK" target="_blank" rel="noopener" href="#">Kısıtlanacaklar</a><a class="ds-dugme hl" id="kisGonA" target="_blank" rel="noopener" href="#">Açılacaklar</a><button class="ds-dugme" type="button" id="kisGor">Mesajı Gör</button><button class="ds-dugme" type="button" id="kisKop">Mesajı Kopyala</button></div>
         <pre class="prev" id="kisPrev" hidden></pre><div id="kisL" class="hl-wrap"></div></div>
     </div>
       </div></details>
@@ -834,7 +835,7 @@ button.primary:hover,.btn.primary:hover,a.primary:hover{filter:brightness(1.07) 
         <div class="ic"><div class="bs"><b>SMS Kuyruğu</b><span class="pill p-idle">Onaylı Başlıkla Gider</span></div>
           <div class="ac">SMS'ler sırada bekler; Foniva bağlanınca gider. Video gitmez.</div>
           <div class="sy" id="smsN"></div></div>
-        <div class="bt"><button type="button" id="smsGor">Kuyruğu Gör</button></div>
+        <div class="bt"><button class="ds-dugme" type="button" id="smsGor">Kuyruğu Gör</button></div>
         <div class="smsl hl-wrap" id="smsL" hidden></div></div>
     </div>
       </div></details>
@@ -844,21 +845,21 @@ button.primary:hover,.btn.primary:hover,a.primary:hover{filter:brightness(1.07) 
     <section class="kart">
       <h3>Taşıma Asistanı<small>Sistemdeki güncel verilere bakarak sorunuzu yanıtlar. Veride olmayan bir şeyi bilemez.</small></h3>
       <div class="hiz" id="asHiz">
-        <button data-soru="Numara taşımada genel durum nedir? Kaç numara taşındı, kaç numara kaldı, nerede takılı kalan var?">Genel Durum</button>
-        <button data-soru="Bugün öncelikle hangi 10 müşteriyle ilgilenmeliyim? Kimlik ve e-Devlet onayı bekleyenleri, son mesaj tarihine göre sırala ve her biri için ne yapmam gerektiğini tek cümleyle yaz.">Öncelikli 10 Müşteri</button>
-        <button data-soru="Dijital Santral'e devir işlerinde neredeyiz? Devredilecek, devir için e-Devlet onayı ve fatura ibrazı bekleyenleri özetle.">Devir Durumu</button>
-        <button data-soru="Telefonu eksik ya da hatalı olduğu için mesaj gönderemediğimiz müşterileri listele.">Eksik Telefonlar</button>
+        <button class="ds-cip" data-soru="Numara taşımada genel durum nedir? Kaç numara taşındı, kaç numara kaldı, nerede takılı kalan var?">Genel Durum</button>
+        <button class="ds-cip" data-soru="Bugün öncelikle hangi 10 müşteriyle ilgilenmeliyim? Kimlik ve e-Devlet onayı bekleyenleri, son mesaj tarihine göre sırala ve her biri için ne yapmam gerektiğini tek cümleyle yaz.">Öncelikli 10 Müşteri</button>
+        <button class="ds-cip" data-soru="Dijital Santral'e devir işlerinde neredeyiz? Devredilecek, devir için e-Devlet onayı ve fatura ibrazı bekleyenleri özetle.">Devir Durumu</button>
+        <button class="ds-cip" data-soru="Telefonu eksik ya da hatalı olduğu için mesaj gönderemediğimiz müşterileri listele.">Eksik Telefonlar</button>
       </div>
-      <div class="sor"><textarea id="asSoru" rows="2" placeholder="Bir soru yazın, örneğin: Eksper firmalarında kaç numara kaldı?"></textarea><button class="primary" id="asGit">Sor</button></div>
+      <div class="sor"><textarea id="asSoru" rows="2" placeholder="Bir soru yazın, örneğin: Eksper firmalarında kaç numara kaldı?"></textarea><button class="ds-dugme ana" id="asGit">Sor</button></div>
     </section>
     <section class="kart" id="asKart" hidden>
-      <div class="foot" style="justify-content:space-between"><b id="asBas" style="font-size:14px"></b><span><button id="asKop">Kopyala</button> <button id="asDur">Durdur</button></span></div>
+      <div class="foot" style="justify-content:space-between"><b id="asBas" style="font-size:14px"></b><span><button class="ds-dugme" id="asKop">Kopyala</button> <button class="ds-dugme" id="asDur">Durdur</button></span></div>
       <div class="cevap" id="asCev" aria-live="polite"></div>
     </section>
   </div>
 
   <div id="vIst" style="display:flex;flex-direction:column;gap:16px" hidden>
-    <div class="ist-sec" role="group" aria-label="Sayım Şekli"><button type="button" class="chip" data-ist="f">Firmaya Göre</button><button type="button" class="chip" data-ist="n">Numaraya Göre</button></div>
+    <div class="ist-sec" role="group" aria-label="Sayım Şekli"><button type="button" class="ds-cip" data-ist="f">Firmaya Göre</button><button type="button" class="ds-cip" data-ist="n">Numaraya Göre</button></div>
         <section class="kart"><div class="prog" aria-label="NAC Telekom'a Taşıma İlerlemesi">
     <div class="prog-top"><span>NAC Telekom'a Taşıma İlerlemesi</span><span><b id="pOran">–</b> <span class="sub" id="pAcik"></span></span></div>
     <div class="track"><i id="pBar"></i></div>
@@ -901,17 +902,17 @@ button.primary:hover,.btn.primary:hover,a.primary:hover{filter:brightness(1.07) 
     <div class="grid">
       <label>İşlem<input id="eTumIslem" list="dlIslem"></label>
       <label>Durum<input id="eTumDurum" list="dlDurum"></label>
-      <label>&nbsp;<button type="button" id="eTumBtn">Tümüne Uygula</button></label>
+      <label>&nbsp;<button class="ds-dugme" type="button" id="eTumBtn">Tümüne Uygula</button></label>
     </div>
   </div>
   <div id="eNums" style="display:flex;flex-direction:column;gap:8px"></div>
-  <div><button type="button" id="eNumEkle" class="sm">Numara Ekle</button></div>
+  <div><button type="button" id="eNumEkle" class="ds-dugme kucuk">Numara Ekle</button></div>
   <datalist id="dlIl"></datalist><datalist id="dlIslem"></datalist><datalist id="dlDurum"></datalist><datalist id="dlOp"></datalist>
   <div><div class="sub" style="margin-bottom:4px">Gidecek Mesaj (seçili şablon)</div><pre class="prev" id="ePrev"></pre></div>
-  <div class="foot"><button type="button" id="eSil" hidden style="color:var(--warn,#b42318)">Firmayı Sil</button><span class="grow" id="eInfo"></span>
-    <button type="button" id="eCopy">Mesajı Kopyala</button>
-    <button type="button" id="eCancel">Vazgeç</button>
-    <button class="primary" type="submit">Kaydet</button></div>
+  <div class="foot"><button class="ds-dugme tehlike" type="button" id="eSil" hidden>Firmayı Sil</button><span class="grow" id="eInfo"></span>
+    <button class="ds-dugme" type="button" id="eCopy">Mesajı Kopyala</button>
+    <button class="ds-dugme" type="button" id="eCancel">Vazgeç</button>
+    <button class="ds-dugme ana" type="submit">Kaydet</button></div>
 </form></dialog>
 
 <dialog id="dMail"><div class="dlg">
@@ -920,7 +921,7 @@ button.primary:hover,.btn.primary:hover,a.primary:hover{filter:brightness(1.07) 
   <label>Konu<input id="epKonu"></label>
   <label>Mesaj<textarea id="epMetin" rows="12"></textarea></label>
   <label style="flex-direction:row;align-items:center;gap:8px" id="epVidL"><input type="checkbox" id="epVid" checked style="width:auto"> Anlatım videosunu ekle (dosya olarak)</label>
-  <div class="foot"><span class="grow" id="epBilgi">Altına Operasyon Ekibi imzası eklenir.</span><button type="button" id="epIptal">İptal</button><button type="button" class="primary" id="epGonder">Gönder</button></div>
+  <div class="foot"><span class="grow" id="epBilgi">Altına Operasyon Ekibi imzası eklenir.</span><button class="ds-dugme" type="button" id="epIptal">İptal</button><button type="button" class="ds-dugme ana" id="epGonder">Gönder</button></div>
 </div></dialog>
 <dialog id="dAyar"><div class="dlg">
   <h3>Mesajlar ve Ayarlar</h3>
@@ -932,11 +933,11 @@ button.primary:hover,.btn.primary:hover,a.primary:hover{filter:brightness(1.07) 
   <label>Numara Taşıma Anlatım Videosunun Linki ({VIDEO} yerine yazılır)<input id="aVideo" placeholder="https://…"></label>
   <div class="sub">Mesaj şablonları: {FIRMA}, {YETKILI}, {NUMARALAR}, {HAT_TURU} (kurumsal ya da bireysel olduğuna göre), {NUMARA_SAYISI}, {SOZLESME_SAYISI} (numara sayısının 2 katı) ve {VIDEO} her firma için otomatik dolar.</div>
   <div id="aList" style="display:flex;flex-direction:column;gap:10px"></div>
-  <div><button type="button" id="aEkle" class="sm">Yeni Şablon Ekle</button></div>
+  <div><button type="button" id="aEkle" class="ds-dugme kucuk">Yeni Şablon Ekle</button></div>
   <h4>SMS Şablonları</h4>
   <div class="sub">SMS'te video gitmez. Karttaki seçili mesajla aynı adlı SMS şablonu kullanılır. Kısa tutun: Türkçe harfli SMS'te her 70 karakter ayrı SMS olarak ücretlendirilir. {HIZMET}: e-Devlet'teki hizmet adı (kurumsal hatta "Tüzel" yazanı).</div>
   <div id="aSms" style="display:flex;flex-direction:column;gap:10px"></div>
-  <div><button type="button" id="aSmsEkle" class="sm">Yeni SMS Şablonu Ekle</button></div>
+  <div><button type="button" id="aSmsEkle" class="ds-dugme kucuk">Yeni SMS Şablonu Ekle</button></div>
   <h4>Kısıtlama</h4>
   <label>Teknik Destek (Yusuf) WhatsApp Numarası<input id="aTek" type="tel" placeholder="05xx xxx xx xx"></label>
   <label>NAC Telekom WhatsApp Numarası<input id="aNac" type="tel" placeholder="0212 xxx xx xx"></label>
@@ -947,8 +948,8 @@ button.primary:hover,.btn.primary:hover,a.primary:hover{filter:brightness(1.07) 
   <label>Müşteriye "Hattınız Kısıtlandı" Mesajı<textarea id="aKisitlandi" rows="5"></textarea></label>
   <label>Müşteriye "Hattınız Açıldı" Mesajı<textarea id="aAcildi" rows="4"></textarea></label>
   <div class="foot"><span class="grow">Adı boş bırakılan şablon silinir.</span>
-    <button type="button" id="aCancel">Vazgeç</button>
-    <button type="button" class="primary" id="aSave">Kaydet</button></div>
+    <button class="ds-dugme" type="button" id="aCancel">Vazgeç</button>
+    <button type="button" class="ds-dugme ana" id="aSave">Kaydet</button></div>
 </div></dialog>
 
 <div id="toast" hidden></div>
@@ -1080,7 +1081,7 @@ function smsEkle(f,txt){ if(!db||!f) return 0; const nolar=smsNolar(f); if(!nola
 function smsIptal(eid){ if(!db||!SMSQ[eid]) return; SMSQ[eid]=Object.assign({},SMSQ[eid],{durum:'iptal'}); db.doc('tasima/sms').update({q:{[eid]:{durum:'iptal'}}}).catch(()=>toast('Çıkarılamadı.')); render(); }
 function smsCiz(){ const b=Object.entries(SMSQ).filter(([,v])=>v&&v.durum==='bekliyor').sort((a,b)=>String(a[1].t).localeCompare(String(b[1].t))), g=Object.values(SMSQ).filter(v=>v&&v.durum==='gonderildi').length;
   $('smsN').textContent=b.length+' SMS gönderilmeyi bekliyor'+(g?' · '+g+' gönderildi':'');
-  $('smsL').innerHTML=b.length?b.map(([k,v])=>'<div class="si"><span title="'+esc(v.metin)+'">'+esc(v.ad)+' · '+esc(v.tur)+'</span><em>+'+esc(v.no)+' · '+esc(String(v.t).slice(5,16))+'</em><button data-smsx="'+esc(k)+'" class="sm">Çıkar</button></div>').join(''):'<div class="sub">Kuyruk boş.</div>'; }
+  $('smsL').innerHTML=b.length?b.map(([k,v])=>'<div class="si"><span title="'+esc(v.metin)+'">'+esc(v.ad)+' · '+esc(v.tur)+'</span><em>+'+esc(v.no)+' · '+esc(String(v.t).slice(5,16))+'</em><button data-smsx="'+esc(k)+'" class="ds-dugme kucuk">Çıkar</button></div>').join(''):'<div class="sub">Kuyruk boş.</div>'; }
 
 function secenek(sel,vals,ilk){ const cur=sel.value; sel.innerHTML='<option value="">'+ilk+'</option>'+vals.map(v=>'<option value="'+esc(v)+'">'+esc(baslikHarf(v))+'</option>').join('')+'<option value="-">(Boş Olanlar)</option>'; sel.value=cur; if(sel.value!==cur) sel.value=''; }
 function sablonSec(){ if(sabIdx>=sablonlar.length) sabIdx=0; }
@@ -1157,7 +1158,7 @@ function renderIc(){
     if(filtre==='telyok'&&(cepVar(f)||!canHedef(f).length)) return false;
     if(fS&&f.sek!==fS) return false; if(fE==='telyok'&&f.telOk) return false; if(fE==='bugun'&&!f.sent) return false;
     f.hit=f.nums.filter(uyar); return f.hit.length>0||(!f.nums.length&&!opSec&&filtre==='hepsi'&&!fT&&!fI&&!fD); });
-  const kp=$('kapsam'); kp.hidden=!opSec; if(opSec) kp.innerHTML='Sadece: <b>'+esc({'NAC TELEKOM':'NAC Telekom','CAN TELEKOM':'Can Telekom',DS:'Dijital Santral'}[opSec])+'</b> <button class="link" id="kpTemiz">Kaldır</button>';
+  const kp=$('kapsam'); kp.hidden=!opSec; if(opSec) kp.innerHTML='Sadece: <b>'+esc({'NAC TELEKOM':'NAC Telekom','CAN TELEKOM':'Can Telekom',DS:'Dijital Santral'}[opSec])+'</b> <button class="ds-bag" id="kpTemiz">Kaldır</button>';
   $('say').textContent=rows.length+' Firma · '+rows.reduce((s,f)=>s+f.hit.length,0)+' Numara';
   { const g=$('fGrup'); if(![...g.options].some(o=>o.value===filtre)){ const sf=document.querySelector('.sf[data-sf="'+filtre+'"] span'); g.add(new Option(sf?sf.textContent.trim():filtre,filtre)); } g.value=filtre;
     $('lsum').innerHTML='<span class="lf">'+esc(filtre==='hepsi'?'Tüm Firmalar':g.selectedOptions[0].textContent)+'</span><div class="lv"><small>Firma</small><b>'+rows.length.toLocaleString('tr-TR')+'</b></div><div class="lv"><small>Numara</small><b>'+rows.reduce((s,f)=>s+f.hit.length,0).toLocaleString('tr-TR')+'</b></div>'; }
@@ -1180,7 +1181,7 @@ function renderIc(){
         const ek2=[n.tarih?'Taşıma: '+trhS(n.tarih):'','Hat Sahibi: '+(n.yasal&&(n.ds||!dsAd(n.yasal))?n.yasal:'Yazılmamış')].filter(Boolean).join(' · ');
         // Kurumsal / Bireysel per number, from its own line owner (decision 501): one press saves it
         const tipB=(v,l)=>'<button type="button" class="tipb'+(n.tip===v?' on':'')+'" data-tip="'+v+'" data-fid="'+esc(f.id)+'" data-k="'+esc(n.k)+'" aria-pressed="'+(n.tip===v)+'">'+l+'</button>';
-        return '<div class="num'+(n.a==='iptal'?' x':'')+'"><span class="no">'+esc(fmtNo(n.no))+'</span><span class="ys">'+esc(ek2)+'</span><span class="tips" role="group" aria-label="Hat Türü">'+tipB('K','Kurumsal')+tipB('B','Bireysel')+'</span>'+(n.a==='iptal'?'':'<button type="button" class="anab'+(n.ana?' on':'')+'" data-ana="'+esc(n.k)+'" data-fid="'+esc(f.id)+'" aria-pressed="'+(!!n.ana)+'" title="Firmanın dışarıya görünen ana numarası">'+(n.ana?'Ana Numara':'Ana Numara Yap')+'</button>')+'<div class="neds">'+secKutu(f,n,'op')+secKutu(f,n,'islem')+secKutu(f,n,'durum')+'</div></div>'; }
+        return '<div class="num'+(n.a==='iptal'?' x':'')+'"><span class="no">'+esc(fmtNo(n.no))+'</span><span class="ys">'+esc(ek2)+'</span><span class="tips" role="group" aria-label="Hat Türü">'+tipB('K','Kurumsal')+tipB('B','Bireysel')+'</span>'+(n.a==='iptal'?'':'<button type="button" class="ds-cip anab" data-ana="'+esc(n.k)+'" data-fid="'+esc(f.id)+'" aria-pressed="'+(!!n.ana)+'" title="Firmanın dışarıya görünen ana numarası">'+(n.ana?'Ana Numara':'Ana Numara Yap')+'</button>')+'<div class="neds">'+secKutu(f,n,'op')+secKutu(f,n,'islem')+secKutu(f,n,'durum')+'</div></div>'; }
       return '<div class="num'+(n.a==='iptal'?' x':'')+'"><span class="no">'+esc(fmtNo(n.no))+'</span>'+(n.ana?'<span class="pill p-ana">Ana Numara</span>':'')+'<span class="opn">'+esc(OPAD[n.op]||n.op||'')+'</span>'+islemP+durum+(ek?'<span class="ys">'+esc(ek)+'</span>':'')+(ACIK.has(f.id)?'<div class="neds">'+secKutu(f,n,'op')+secKutu(f,n,'islem')+secKutu(f,n,'durum')+'</div>':'')+'</div>'; }).join('');
     const gizli=f.nums.length-f.hit.length, acik=ACIK.has(f.id), sd=numDurumlar(gizli?{nums:f.hit}:f), ys=yasallar(f), ysB=ys.filter(x=>!dsAd(x)); // filtreli listede sadece eşleşen numaraların durumu (ör. Devir Onaylandı'da iptaller görünmez)
     // Kapalı kart: firma adı, sektör · il · yetkili, son durum. Tıklayınca ayrıntı açılır.
@@ -1192,15 +1193,15 @@ function renderIc(){
       (f.sent?'<span>Bugün '+esc(String(f.son.t).slice(11,16))+' açıldı'+(f.son.s?' · '+esc(f.son.s):'')+'</span>':(f.son?'<span>Son Mesaj: '+esc(trh(f.son.t))+(f.son.s?' · '+esc(f.son.s):'')+'</span>':''))+
       (f.adres?'<span>Adres: '+esc(f.adres)+'</span>':'')+(f.adresKontrol?'<span class="pill p-warn">Adres Kontrol</span>':'')+(f.not?'<span>Not: '+esc(f.not)+'</span>':'')+'</div>'+
       (nums?'<div class="nums">'+nums+'</div>':'')+
-      (BEKLEYEN[f.id]?'<div class="kaydet-bar"><span>Kaydedilmemiş değişiklik var</span><button type="button" class="sm" data-vazgec="'+esc(f.id)+'">Vazgeç</button><button type="button" class="sm primary" data-kaydet="'+esc(f.id)+'">Kaydet</button></div>':'')+
+      (BEKLEYEN[f.id]?'<div class="kaydet-bar"><span>Kaydedilmemiş değişiklik var</span><button type="button" class="ds-dugme kucuk" data-vazgec="'+esc(f.id)+'">Vazgeç</button><button type="button" class="ds-dugme kucuk ana" data-kaydet="'+esc(f.id)+'">Kaydet</button></div>':'')+
       (uygun?'<div class="mpanel">'+
-        '<div class="mrow"><span class="mlbl">Gidecek Mesaj</span><div class="mcon">'+kartSab(f).map(k=>{ const sb=sablonlar[k]; return '<button class="chip" data-sab="'+k+'" data-fid="'+esc(f.id)+'" aria-pressed="'+(k===si)+'">'+esc(sb.ad)+(/\{VIDEO\}/.test(sb.metin)&&video?' + Video':'')+'</button>'; }).join('')+'</div></div>'+
+        '<div class="mrow"><span class="mlbl">Gidecek Mesaj</span><div class="mcon">'+kartSab(f).map(k=>{ const sb=sablonlar[k]; return '<button class="ds-cip" data-sab="'+k+'" data-fid="'+esc(f.id)+'" aria-pressed="'+(k===si)+'">'+esc(sb.ad)+(/\{VIDEO\}/.test(sb.metin)&&video?' + Video':'')+'</button>'; }).join('')+'</div></div>'+
         '<div class="mrow"><span class="mlbl">WhatsApp</span><div class="mcon">'+(sends||'<span class="yok">Cep numarası yok</span>')+'</div></div>'+
         '<div class="mrow"><span class="mlbl">E-posta<small>info@ üzerinden</small></span><div class="mcon">'+(mailAdr(f)?'<button type="button" class="send sms" data-mail="'+esc(f.id)+'">E-posta Gönder<span>'+esc(mailAdr(f))+'</span></button>':'<span class="miss">E-posta<span>Adres Yok</span></span>')+'</div></div>'+
         (f.kd==='kisitlanacak'||f.kd==='kisitli'?'<div class="mrow"><span class="mlbl">Kısıtlama Uyarısı<small>'+(f.kis.u?'Gönderildi '+esc(trh(f.kis.u.t)):'Gönderilmedi')+'</small></span><div class="mcon">'+(kisSends(f)||'<span class="yok">Cep numarası yok</span>')+'</div></div>':'')+
         '<div class="mrow"><span class="mlbl">SMS<small>Video Linkiyle</small></span><div class="mcon">'+(smsNolar(f).length?'<button type="button" class="send sms" data-sms="'+esc(f.id)+'">SMS Gönder'+(smsNolar(f).length>1?' ('+smsNolar(f).length+' numara)':'')+'<span>'+smsNolar(f).map(n=>esc(fmtNo(n))).join(', ')+'</span></button>':'<span class="miss">SMS<span>Cep Numarası Yok</span></span>')+'</div></div>'+
       '</div>':'<span class="yok">'+(f.nums.some(n=>n.a!=='iptal'&&(n.durum===SIFRE||n.edvOk&&n.op!=='NAC TELEKOM'))?'Müşteriye mesaj gönderilmez: e-Devlet onayı verildi, taşıma tarihi ve şifre bekleniyor.':'Müşteriye mesaj gerekmiyor (başka operatörden taşınacak numarası yok)')+'</span>')+
-      upDug(f)+kurDug(f)+acMesaj(f)+'<div class="kalt">'+kisDug(f)+((f.nums||[]).some(n=>n.a!=='iptal'&&n.no)?'<button class="sm" data-nkop="'+esc(f.id)+'">Numaraları Kopyala</button>':'')+'<button class="sm" data-edit="'+esc(f.id)+'">Firmayı Düzenle</button></div></div>'; }).join('');
+      upDug(f)+kurDug(f)+acMesaj(f)+'<div class="kalt">'+kisDug(f)+((f.nums||[]).some(n=>n.a!=='iptal'&&n.no)?'<button class="ds-dugme kucuk" data-nkop="'+esc(f.id)+'">Numaraları Kopyala</button>':'')+'<button class="ds-dugme kucuk" data-edit="'+esc(f.id)+'">Firmayı Düzenle</button></div></div>'; }).join('');
 }
 
 const queue={};
@@ -1262,7 +1263,7 @@ function durCiz(fs){ const dt=$('detay'); document.querySelectorAll('#durum .kut
   const say=fn=>{ const o={}; N.forEach(([f,n])=>{ const k=fn(n,f); o[k]=(o[k]||0)+1; }); return '<div class="bl">'+barlar(o)+'</div>'; };
   const sat=([f,ns])=>{ const et={}; ns.forEach(n=>{ const k=numEt(n); et[k]=(et[k]||0)+1; }); const e=Object.entries(et);
     return '<div class="r" data-mus="'+esc(f.id)+'" data-no="'+esc(ns.map(n=>n.no).join(' '))+'" data-ara="'+esc([baslikAd(f),f.ad,f.kisi].join(' '))+'" role="button" tabindex="0"><span class="a">'+esc(baslikAd(f))+yeniE(f)+'</span><span class="s">'+esc(ns.slice(0,3).map(n=>fmtNo(n.no)).join(', ')+(ns.length>3?' ve '+(ns.length-3)+' numara daha':''))+'</span><span class="v">'+esc(numaraY(ns.length))+'<small>'+esc(e.map(([k,v])=>k+(e.length>1?' '+v:'')).join(' · '))+'</small></span></div>'; };
-  let h='<div class="dbas"><h3>'+esc(ad)+'<small>'+L.length+' Firma · '+N.length+' Numara</small></h3><input type="search" id="durQ" placeholder="Firma ya da Numara Ara" aria-label="Listede ara" autocomplete="off"><button type="button" id="durM">Müşteriler\'de Aç</button><button type="button" id="durX">Kapat</button></div>'+
+  let h='<div class="dbas"><h3>'+esc(ad)+'<small>'+L.length+' Firma · '+N.length+' Numara</small></h3><input type="search" id="durQ" placeholder="Firma ya da Numara Ara" aria-label="Listede ara" autocomplete="off"><button class="ds-dugme" type="button" id="durM">Müşteriler\'de Aç</button><button class="ds-dugme" type="button" id="durX">Kapat</button></div>'+
     '<div class="gl" id="durL">'+L.map(sat).join('')+'</div><div class="bos" id="durYok" hidden>Eşleşen firma yok.</div>';
   if(N.length) h+='<details class="dag"><summary>Dağılım</summary><div class="dgrid"><div class="dgrp"><h4>Aşama</h4>'+say(numEt)+'</div><div class="dgrp"><h4>İşlem</h4>'+say(n=>n.islem||'(Boş)')+'</div><div class="dgrp"><h4>Durum</h4>'+say(n=>n.durum||'(Boş)')+'</div><div class="dgrp"><h4>Sektör</h4>'+say((n,f)=>SEK[f.sek]||f.sek||'(Boş)')+'</div></div></details>';
   if(durSec==='DS'){ const s=N.filter(x=>x[1].ds).sort((a,b)=>String(b[1].tarih||'').localeCompare(String(a[1].tarih||''))||baslikAd(a[0]).localeCompare(baslikAd(b[0]),'tr'));
@@ -1389,16 +1390,16 @@ function goster(v){ const deg=gorunum!==v; if(v==='ozet') opSec=''; gorunum=v; f
 let acikGrup='';
 function grupAc(g){ acikGrup=g; document.querySelectorAll('#sbF .sb-g[data-g]').forEach(x=>x.classList.toggle('acik',x.dataset.g===g)); }
 function filtreSec(f){ const bas=document.querySelector('#sbF .sf-b[data-sf="'+f+'"]'); if(bas&&bas.closest('.sb-g[data-g]')) grupAc(acikGrup===f&&filtre===f?'':f); else { const alt=document.querySelector('#sbF .sb-alt .sf[data-sf="'+f+'"]'); if(alt) grupAc(alt.closest('.sb-g').dataset.g); }
-  filtre=f; $('app').classList.add('fAcik'); document.querySelectorAll('#chips .chip,.stat').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f)); document.querySelectorAll('.sf[data-sf]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.sf===f)); goster('musteri'); }
+  filtre=f; $('app').classList.add('fAcik'); document.querySelectorAll('#chips .ds-cip,.stat').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f)); document.querySelectorAll('.sf[data-sf]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.sf===f)); goster('musteri'); }
 $('nvOp').onclick=()=>$('app').classList.toggle('oAcik');
 document.querySelectorAll('[data-op2]').forEach(b=>b.onclick=()=>{ opSec=opSec===b.dataset.op2?'':b.dataset.op2; document.querySelectorAll('.opbtn').forEach(x=>x.setAttribute('aria-pressed',x.dataset.op===opSec)); $('app').classList.remove('fAcik'); goster('musteri'); });
 document.querySelectorAll('.nv[data-v]').forEach(b=>b.onclick=()=>{ const v=b.dataset.v, app=$('app');
   if(v==='musteri'){ if(gorunum==='musteri') app.classList.toggle('fAcik'); else app.classList.add('fAcik'); } else app.classList.remove('fAcik');
   goster(v); });
 document.querySelectorAll('.sf[data-sf]').forEach(b=>b.onclick=()=>filtreSec(b.dataset.sf));
-$('chips').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(b) filtreSec(b.dataset.f); });
+$('chips').addEventListener('click',e=>{ const b=e.target.closest('.ds-cip'); if(b) filtreSec(b.dataset.f); });
 // the same filters as a drop-down, like Portföy's (the chip row is no longer shown)
-$('fGrup').innerHTML='<option value="hepsi">Tüm Durumlar</option>'+[...document.querySelectorAll('#chips .chip')].filter(c=>c.dataset.f!=='hepsi').map(c=>'<option value="'+esc(c.dataset.f)+'">'+esc(c.textContent.trim())+'</option>').join('');
+$('fGrup').innerHTML='<option value="hepsi">Tüm Durumlar</option>'+[...document.querySelectorAll('#chips .ds-cip')].filter(c=>c.dataset.f!=='hepsi').map(c=>'<option value="'+esc(c.dataset.f)+'">'+esc(c.textContent.trim())+'</option>').join('');
 $('fGrup').addEventListener('change',e=>filtreSec(e.target.value));
 function daralt(d){ $('app').classList.toggle('dar',d); const tt=d?'Menüyü genişlet':'Menüyü daralt'; $('sbTog').title=tt; $('sbTog').setAttribute('aria-label',tt); try{ localStorage.setItem('menuDar',d?'1':'0'); }catch(e){} logoEt(); }
 document.querySelectorAll('.sf span').forEach(s=>s.title=s.textContent);
@@ -1423,7 +1424,7 @@ logoEt();
 try{ darKur(); logoEt(); const g=localStorage.getItem('tGorunum'); if(g in GOR) gorunum=g; }catch(e){}
 for(const [k,id] of Object.entries(GOR)) $(id).hidden=k!==gorunum; $('app').classList.toggle('fAcik',gorunum==='musteri'); document.querySelectorAll('.nv[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===gorunum));
 { const b=document.querySelector('#sbF .sf[data-sf="'+filtre+'"]'), g=b&&b.closest('.sb-g[data-g]'); if(g) grupAc(g.dataset.g); }
-document.querySelectorAll('.sf[data-sf]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.sf===filtre)); document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===filtre));
+document.querySelectorAll('.sf[data-sf]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.sf===filtre)); document.querySelectorAll('#chips .ds-cip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===filtre));
 
 // ---------- Gece / gündüz ----------
 const mq=window.matchMedia('(prefers-color-scheme: dark)');
@@ -1484,7 +1485,7 @@ function numKutu(k,n){ const v=x=>esc(n[x]||''); const tr=String(n.tarih||'').sl
     '<label>Tür<select id="en_'+k+'_tip"><option value="">Belirtilmemiş</option><option value="K"'+(n.tip==='K'?' selected':'')+'>Kurumsal</option><option value="B"'+(n.tip==='B'?' selected':'')+'>Bireysel</option></select></label>'+
     (()=>{ const hs=dsAd(n.yasal)?'DS':n.yasal?'X':''; return '<label>Hat Sahibi<select id="en_'+k+'_hs" data-hs="'+esc(k)+'"><option value="">Firmanın Kendisi</option><option value="DS"'+(hs==='DS'?' selected':'')+'>Dijital Santral</option><option value="X"'+(hs==='X'?' selected':'')+'>Başka Kişi</option></select><small>Dijital Santral\'e ait sayılması için Durum\'da seçin.</small></label>'+
     '<label'+(hs==='X'?'':' hidden')+' id="en_'+k+'_yl">Hat Sahibinin Adı<input id="en_'+k+'_yasal" value="'+(hs==='X'?v('yasal'):'')+'"></label>'; })()+'</div>'+
-    '<div class="nsil"><button type="button" class="sm" data-nsil="'+esc(k)+'">Numarayı Sil</button></div></div>'; }
+    '<div class="nsil"><button type="button" class="ds-dugme kucuk" data-nsil="'+esc(k)+'">Numarayı Sil</button></div></div>'; }
 function formVals(){ const up=s=>s.trim().replace(/[’‘`´]/g,"'").toLocaleUpperCase('tr-TR'); const nums={};
   editKeys.forEach(k=>{ const g=x=>$('en_'+k+'_'+x).value; if(!g('no').trim()) return;
     const no=telNorm(g('no')); nums[k]={no:no.length===12?no:g('no').trim(),op:up(g('op')),islem:up(g('islem')),durum:up(g('durum')),tarih:g('tarih').replace('T',' '),tip:g('tip'),yasal:g('hs')==='DS'||up(g('durum'))===AIT?DS_YASAL:g('hs')==='X'?g('yasal').trim():''}; });
@@ -1527,7 +1528,7 @@ let teknikTel='', kisitT=KISIT_VARS; const KSEL={};
 const kisMesajF=f=>mesaj(f,0,[{ad:'Kısıtlama Uyarısı',metin:kisitT}]);
 function kisSends(f){ const txt=encodeURIComponent(kisMesajF(f)); return KANAL.map(([k,lab])=>{ const n=telNorm(f.tel[k]); if(!n||n==='X'||!cepMi(n)) return '';
   return '<a class="send kisu" target="dswa" rel="noopener" data-id="'+esc(f.id)+'" data-k="'+k+'" href="'+esc(waUrl(n,txt))+'">'+lab+' Gönder<span>'+esc(fmtNo(n))+'</span></a>'; }).join(''); }
-function kisDug(f){ const d=f.kd, b=(a,t,c)=>'<button class="sm'+(c?' '+c:'')+'" data-kis="'+a+'" data-fid="'+esc(f.id)+'">'+t+'</button>';
+function kisDug(f){ const d=f.kd, b=(a,t,c)=>'<button class="ds-dugme kucuk'+(c==='primary'?' ana':c?' '+c:'')+'" data-kis="'+a+'" data-fid="'+esc(f.id)+'">'+t+'</button>';
   if(!d) return eksikVar(f.nums)?b('ekle','Hattı Kısıtlanacak'):'';
   if(d==='kisitlanacak') return '<span class="pill p-warn">Kısıtlanacak</span>'+b('kisitli','Kısıtlandı Olarak İşaretle')+b('cikar','Listeden Çıkar');
   // Sahip, evrak tamamlanmasa da hattı istediği zaman açtırır (karar 463)
@@ -1553,7 +1554,7 @@ function kisMesaj(tur){ const L=kisSecili(tur), tar=new Date().toLocaleDateStrin
 function kisBekleyen(f){ if(f.kd!=='kisitlanacak'&&f.kd!=='kisitli') return ''; const b=f.nums.filter(n=>n.a!=='iptal'&&(EVRAK.includes(n.durum)||n.edvt));
   return b.length?'<span class="dur bek" title="Bu numaraların durumu değişince firma Açılacaklar\'a geçer">Bekleyen: '+b.map(n=>esc(fmtNo(n.no))+' ('+esc(n.durum||'')+')').join(', ')+'</span>':''; }
 function kisCiz(){ const fs=all(), K=fs.filter(f=>f.kd==='kisitlanacak'||f.kd==='kisitli'), A=fs.filter(f=>f.kd==='acilacak');
-  const sat=f=>{ const sec=KSEL[f.id]!=null?KSEL[f.id]:!kisGitti(f); return '<div class="hl-r"><label><input type="checkbox" data-ksel="'+esc(f.id)+'"'+(sec?' checked':'')+'><span>'+esc(baslikAd(f))+'</span></label>'+kisBekleyen(f)+'<span class="dur'+(f.kis.y?' ok2':'')+'">'+(f.kis.y?'Teknik Desteğe Bildirildi '+esc(trh(f.kis.y.t)):'Bildirilmedi')+'</span>'+(f.kd==='kisitli'?'<button type="button" class="sm" data-kis="acilacak" data-fid="'+esc(f.id)+'">Hattı Açılacak</button>':'')+(f.kd!=='kisitlanacak'?'<button type="button" class="sm" data-kis="acildi" data-fid="'+esc(f.id)+'">Hat Açıldı</button>':'')+'</div>'; };
+  const sat=f=>{ const sec=KSEL[f.id]!=null?KSEL[f.id]:!kisGitti(f); return '<div class="hl-r"><label><input type="checkbox" data-ksel="'+esc(f.id)+'"'+(sec?' checked':'')+'><span>'+esc(baslikAd(f))+'</span></label>'+kisBekleyen(f)+'<span class="dur'+(f.kis.y?' ok2':'')+'">'+(f.kis.y?'Teknik Desteğe Bildirildi '+esc(trh(f.kis.y.t)):'Bildirilmedi')+'</span>'+(f.kd==='kisitli'?'<button type="button" class="ds-dugme kucuk" data-kis="acilacak" data-fid="'+esc(f.id)+'">Hattı Açılacak</button>':'')+(f.kd!=='kisitlanacak'?'<button type="button" class="ds-dugme kucuk" data-kis="acildi" data-fid="'+esc(f.id)+'">Hat Açıldı</button>':'')+'</div>'; };
   $('kisL').innerHTML=hlGrup('k_ed','Kısıtlanacaklar',K.filter(f=>f.kd==='kisitlanacak'),sat,'Liste boş. Firma kartında "Hattı Kısıtlanacak" ile eklenir.')+hlGrup('k_li','Kısıtlılar',K.filter(f=>f.kd==='kisitli'),sat,'Liste boş.')+hlGrup('k_ac','Açılacaklar',A,sat,'Liste boş.');
   const tel=telNorm(teknikTel), ok=tel&&tel!=='X';
   [['kisGonK','kisitlanacak'],['kisGonA','acilacak']].forEach(([id,tur])=>{ const n=kisSecili(tur).length, el=$(id); el.hidden=!(tur==='acilacak'?A.length:K.length);
@@ -1595,7 +1596,7 @@ function upMesaj(f){ const ns=tasNolar(f), s=upSan(f), cep=['y','g1','g2','g3','
     '\nE-posta Adresi: '+String(f.mail||'').split(/[\s,;]+/).filter(m=>/@/.test(m)).join(', ')+'\nCep Telefonu: '+cep; }
 function upDug(f){ if(!tasNolar(f).length) return ''; const s=upSan(f), ip=s==='ncv'?ipNcv:s==='mak'?ipMak:'';
   const uy=!s?'Santral yazılı değil: bağlantı tipi boş kalır':!ip?(s==='ncv'?'NCVAV':'MAKDOS')+' IP adresi Ayarlar\'da yok':(s==='ncv'?'NCVAV · IP to IP':'MAKDOS · Register')+(upPort(f)?' (Portföy)':'');
-  return '<div class="mpanel nacp"><div class="mrow"><span class="mlbl">NAC Upload Yazısı<small>'+esc(uy)+'</small></span><div class="mcon"><button type="button" class="sm" data-upkop="'+esc(f.id)+'">Yazıyı Kopyala</button><button type="button" class="sm" data-upgor="'+esc(f.id)+'">Yazıyı Gör</button></div></div><pre class="prev upprev" data-upp="'+esc(f.id)+'" hidden></pre></div>'; }
+  return '<div class="mpanel nacp"><div class="mrow"><span class="mlbl">NAC Upload Yazısı<small>'+esc(uy)+'</small></span><div class="mcon"><button type="button" class="ds-dugme kucuk" data-upkop="'+esc(f.id)+'">Yazıyı Kopyala</button><button type="button" class="ds-dugme kucuk" data-upgor="'+esc(f.id)+'">Yazıyı Gör</button></div></div><pre class="prev upprev" data-upp="'+esc(f.id)+'" hidden></pre></div>'; }
 document.addEventListener('click',e=>{ const k=e.target.closest('[data-upkop]'), g=e.target.closest('[data-upgor]'); if(!k&&!g) return; const f=find((k||g).dataset.upkop||(k||g).dataset.upgor); if(!f) return;
   if(k) return kopyala(upMesaj(f),'NAC upload yazısı kopyalandı');
   const p=document.querySelector('[data-upp="'+CSS.escape(f.id)+'"]'); if(!p) return; p.hidden=!p.hidden; p.textContent=upMesaj(f); g.textContent=p.hidden?'Yazıyı Gör':'Yazıyı Gizle'; });
@@ -1606,7 +1607,7 @@ const kurNolar=f=>f.nums.filter(kurUygun);
 function kurMesaj(f){ return 'Merhaba,\n\nAşağıdaki firmanın sistemde kayıtlı tüm numaralarına ulaşabilecekleri dijital kurye yönlendirmesinin oluşturulması gerekmektedir. Bilginize.\n\nFirma: '+baslikAd(f)+'\nAdres: '+(f.adres||'(adres kayıtlı değil)')+'\nNumaralar: '+kurNolar(f).map(n=>fmtNo(n.no)).join(', ')+(kurCep(f).length?'\n\nYetkili Cep Numaraları:\n'+kurCep(f).join('\n'):'')+'\n\nTeşekkürler,\nDijital Santral'; }
 function kurCep(f){ const g=new Set, out=[]; KANAL.forEach(([k,ad])=>{ const n=telNorm(f.tel[k]); if(!cepMi(n)||g.has(n)) return; g.add(n); out.push('- '+(k==='y'&&f.kisi?'Yetkili ('+f.kisi+')':ad)+': '+fmtNo(n)); }); return out; }
 function kurDug(f){ if(!kurNolar(f).length) return ''; const tel=telNorm(nacTel), ok=tel&&tel!=='X';
-  return '<div class="mpanel nacp"><div class="mrow"><span class="mlbl">Dijital Kurye<small>NAC Telekom\'a</small></span><div class="mcon"><a class="btn sm kurye" data-kurye="'+esc(f.id)+'"'+(ok?' target="dswa" rel="noopener" href="'+esc(waUrl(tel,encodeURIComponent(kurMesaj(f))))+'"':' href="#"')+' title="'+esc(f.kur?'Son gönderim: '+trh(f.kur.t):'NAC Telekom\'a WhatsApp ile bilgi gönder')+'">WhatsApp\'tan Bildir'+(f.kur?' · Gönderildi':'')+'</a><button type="button" class="sm" data-kmail="'+esc(f.id)+'" title="'+esc(f.kurm?'Son e-posta: '+trh(f.kurm.t):'NAC Telekom\'a e-posta ile bildir')+'">E-posta ile Bildir'+(f.kurm?' · Gönderildi':'')+'</button></div></div></div>'; }
+  return '<div class="mpanel nacp"><div class="mrow"><span class="mlbl">Dijital Kurye<small>NAC Telekom\'a</small></span><div class="mcon"><a class="ds-dugme kucuk kurye" data-kurye="'+esc(f.id)+'"'+(ok?' target="dswa" rel="noopener" href="'+esc(waUrl(tel,encodeURIComponent(kurMesaj(f))))+'"':' href="#"')+' title="'+esc(f.kur?'Son gönderim: '+trh(f.kur.t):'NAC Telekom\'a WhatsApp ile bilgi gönder')+'">WhatsApp\'tan Bildir'+(f.kur?' · Gönderildi':'')+'</a><button type="button" class="ds-dugme kucuk" data-kmail="'+esc(f.id)+'" title="'+esc(f.kurm?'Son e-posta: '+trh(f.kurm.t):'NAC Telekom\'a e-posta ile bildir')+'">E-posta ile Bildir'+(f.kurm?' · Gönderildi':'')+'</button></div></div></div>'; }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-kmail]'); if(!b) return; const f=find(b.dataset.kmail); if(!f) return;
   epAc(f,'Dijital Kurye Yönlendirmesi – '+baslikAd(f),kurMesaj(f),{f:{[f.id]:{kurm:{t:new Date().toLocaleString('sv-SE'),n:kurNolar(f).map(n=>n.no)}}}},nacMail); });
 document.addEventListener('click',e=>{ const a=e.target.closest('[data-kurye]'); if(!a) return; const f=find(a.dataset.kurye); if(!f) return;
@@ -1651,8 +1652,8 @@ const HM={bil:{ad:'Bilgilendirme',metin:f=>mesaj(f,sabBul(BIL_SAB)),kayit:f=>(f.
 const yetkiliCep=f=>{ for(const k of ['y','wa','g1','g2','g3']){ const n=telNorm(f.tel&&f.tel[k]); if(n&&n!=='X'&&cepMi(n)) return [k,n]; } return null; };
 function mesDug(f,tur){ const h=HM[tur], gitti=h.kayit(f), yc=yetkiliCep(f), sn=smsNolar(f).length;
   const wa=yc?'<a class="send hwa" target="dswa" rel="noopener" data-id="'+esc(f.id)+'" data-tur="'+tur+'" href="'+esc(waUrl(yc[1],encodeURIComponent(h.metin(f))))+'">WhatsApp ('+(KANAL.find(x=>x[0]===yc[0])||['',''])[1]+')</a>':'<span class="dur">Cep numarası yok</span>';
-  return (gitti?'<span class="dur ok2">Gönderildi '+esc(trh(gitti))+'</span><button type="button" class="sm" data-hgeri="'+esc(f.id)+'" data-tur="'+tur+'">Geri Al</button>':
-      wa+(mailAdr(f)?'<button type="button" class="sm" data-hmail="'+esc(f.id)+'" data-tur="'+tur+'">E-posta</button>':'')+(sn?'<button type="button" class="sm" data-hsms="'+esc(f.id)+'" data-tur="'+tur+'">SMS ('+sn+')</button>':'')+'<button type="button" class="sm" data-hok="'+esc(f.id)+'" data-tur="'+tur+'">Gönderildi</button>'); }
+  return (gitti?'<span class="dur ok2">Gönderildi '+esc(trh(gitti))+'</span><button type="button" class="ds-dugme kucuk" data-hgeri="'+esc(f.id)+'" data-tur="'+tur+'">Geri Al</button>':
+      wa+(mailAdr(f)?'<button type="button" class="ds-dugme kucuk" data-hmail="'+esc(f.id)+'" data-tur="'+tur+'">E-posta</button>':'')+(sn?'<button type="button" class="ds-dugme kucuk" data-hsms="'+esc(f.id)+'" data-tur="'+tur+'">SMS ('+sn+')</button>':'')+'<button type="button" class="ds-dugme kucuk" data-hok="'+esc(f.id)+'" data-tur="'+tur+'">Gönderildi</button>'); }
 const mesRow=(f,tur,ek)=>'<div class="hl-r"><span class="ad" data-mus="'+esc(f.id)+'" role="button" tabindex="0">'+esc(baslikAd(f))+yeniE(f)+'</span>'+(ek?'<span class="dur">'+esc(ek)+'</span>':'')+mesDug(f,tur)+'</div>';
 // Hatırlatma: Tahsilat'taki adım kartlarıyla aynı; firma listesi kartın içinde açılır-kapanır başlıkta
 const IKON={edv:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',uy:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',km:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M16 2l6 6M22 2l-6 6"/></svg>',am:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M15 3l2 2 4-4"/></svg>',tel:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2"/><path d="M17 14l5 5M22 14l-5 5"/></svg>',kes:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M3 3l18 18"/></svg>',sms:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>',kim:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 13h3"/></svg>',ikm:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',eo:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg>',nac:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',bil:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a3 3 0 0 1 0 6M19 6a7 7 0 0 1 0 12"/></svg>'};
@@ -1660,7 +1661,7 @@ const HAC=new Set(), HONZ=new Set();
 const hlGrup=(key,bas,liste,satir,bos)=>'<details class="hl-g" data-hg="'+key+'"'+(HAC.has(key)?' open':'')+'><summary><h4>'+bas+' <small>'+liste.length+' firma</small><i class="ok" aria-hidden="true"></i></h4></summary>'+(liste.length?liste.map(satir).join(''):'<div class="hl-bos">'+bos+'</div>')+'</details>';
 function admKart(key,tar,baslik,pill,ac,sy,liste,satir,bos,ornek){
   return '<div class="adm"><div class="tar"><b>'+IKON[key]+'</b><span>'+tar+'</span></div><div class="ic"><div class="bs"><b>'+baslik+'</b><span class="pill '+pill[0]+'">'+pill[1]+'</span></div><div class="ac">'+ac+'</div><div class="sy">'+sy+'</div></div>'+
-    '<div class="bt">'+(ornek?'<button type="button" data-honz="'+key+'">'+(HONZ.has(key)?'Mesajı Gizle':'Mesajı Gör')+'</button>':'')+'</div>'+
+    '<div class="bt">'+(ornek?'<button class="ds-dugme" type="button" data-honz="'+key+'">'+(HONZ.has(key)?'Mesajı Gizle':'Mesajı Gör')+'</button>':'')+'</div>'+
     (ornek&&HONZ.has(key)?'<pre class="prev">'+esc(ornek())+'</pre>':'')+
     '<div class="hl-wrap">'+hlGrup(key,'Firmalar',liste,satir,bos)+'</div></div>'; }
 const KSAY={};
@@ -1817,8 +1818,8 @@ function nacSatir([id,k]){ const nos=k.d.map(x=>fmtNo(x.no)).join(', ')||k.k.map
     ((k.r||[]).length&&!k.geri?'<span class="dur" style="color:var(--bad);font-weight:700">Taşıma Red Aldı: '+esc(k.r.map(x=>fmtNo(x.no)).join(', '))+'</span>':'')+
     (k.k.length?'<span class="dur" style="color:var(--warn)">'+esc(k.k.map(x=>(x.no?fmtNo(x.no)+': ':'')+x.neden).join(' · '))+'</span>':'')+
     (k.d.length?'<span class="dur'+(k.geri?'':' ok2')+'">'+esc(k.geri?'Geri alındı '+trh(k.geri):ne)+'</span>':'')+
-    (k.tur==='tas'&&k.d.length&&!k.geri?(k.devir?'<span class="dur ok2">Devir onaylandı '+esc(trh(k.devir))+'</span>':'<button type="button" class="sm primary" data-ndevir="'+esc(id)+'">Devri Onayla</button>'):'')+
-    (k.d.length&&!k.geri&&!k.devir?'<button type="button" class="sm" data-ngeri="'+esc(id)+'">Geri Al</button>':'')+'</div>'; }
+    (k.tur==='tas'&&k.d.length&&!k.geri?(k.devir?'<span class="dur ok2">Devir onaylandı '+esc(trh(k.devir))+'</span>':'<button type="button" class="ds-dugme kucuk ana" data-ndevir="'+esc(id)+'">Devri Onayla</button>'):'')+
+    (k.d.length&&!k.geri&&!k.devir?'<button type="button" class="ds-dugme kucuk" data-ngeri="'+esc(id)+'">Geri Al</button>':'')+'</div>'; }
 // Hatırlatma kategorileri: açılır-kapanır, açık olanlar hatırlanır (karar 184)
 function katSay(){ const s=(...k)=>new Set(k.flatMap(x=>KSAY[x]||[])).size, set=(id,n)=>{ const e=$('kat_'+id); if(!e) return; e.textContent=n||''; e.classList.toggle('sifir',!n); e.title=n?n+' firma bekliyor':''; };
   let nac=0; try{ nac=nacDevBekleyen().length+aktListe().filter(f=>!aktGitti(f)).length; }catch(e){}
@@ -1834,7 +1835,7 @@ function nacCiz(){ const el=$('nacAdm'); if(!el) return;
   el.innerHTML='<div class="adm"><div class="tar"><b>'+IKON.nac+'</b><span>NAC Postası</span></div><div class="ic"><div class="bs"><b>NAC Telekom Postaları</b><span class="pill p-devir">Otomatik</span></div>'+
     '<div class="ac">NAC postaları Gmail\'den okunur, numaraya işlenir. e-Devlet için iki onay postası gerekir. Devri sen onaylarsın.</div>'+
     '<div class="sy">'+esc(nacDurum)+(nacSon?' · son kontrol '+new Date(nacSon).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}):'')+' · '+dev.length+' devir onayı bekliyor · '+kon.length+' kontrol edilecek</div></div>'+
-    '<div class="bt"><button type="button" class="primary" id="nacBtn"'+(nacCalisiyor?' disabled':'')+'>'+(nacCalisiyor?'Kontrol Ediliyor…':'Şimdi Kontrol Et')+'</button></div>'+
+    '<div class="bt"><button type="button" class="ds-dugme ana" id="nacBtn"'+(nacCalisiyor?' disabled':'')+'>'+(nacCalisiyor?'Kontrol Ediliyor…':'Şimdi Kontrol Et')+'</button></div>'+
     '<div class="hl-wrap">'+hlGrup('n_dev','Devir Onayı Bekleyenler',dev,sat,'Devir onayı bekleyen taşıma yok.')+hlGrup('n_kon','Kontrol Edilecekler',kon,sat,'Kontrol edilecek posta yok.')+hlGrup('n_son','Son İşlenen Postalar',son,sat,'Henüz işlenen NAC postası yok.')+'</div></div>';
   const b=$('nacBtn'); if(b) b.onclick=()=>nacKontrol(true); }
 $('nacAdm').addEventListener('click',e=>{ const g=e.target.closest('[data-ngeri]'), d=e.target.closest('[data-ndevir]'); if(g){ e.stopPropagation(); nacGeri(g.dataset.ngeri); } else if(d){ e.stopPropagation(); nacDevir(d.dataset.ndevir); } },true);
@@ -1950,9 +1951,7 @@ details.hl-g{border-radius:8px}
 .cols i{background:var(--good)}
 .colx{gap:2px}
 .brand{gap:14px}
-.chip{font-size:13px}
 button{border-radius:6px}
-.btn{border-radius:6px}
 .bar input[type=search]{border-radius:6px}
 .note{border-radius:6px}
 .list{border-radius:8px}
@@ -1973,8 +1972,6 @@ pre.prev{border-radius:6px}
 .row.acik .meta{gap:8px 14px}
 em){font-size:12px}
 .side .sb-t{background:var(--gecis);-webkit-background-clip:text;background-clip:text;color:transparent!important;opacity:1!important;font-weight:700;font-size:12px;letter-spacing:.04em}
-a.btn.primary{background:var(--send);color:var(--send-fg);border-color:var(--send)}
 .send.mail{font-size:12px;font-weight:600}
-.tab[aria-selected=true]{color:var(--fg)}
 </style>
-<script>window.dsStilSil=[[".nv em", "background"], [".nv em", "border-radius"], [".kpi .k:first-child", "background"], [".kpi .k:first-child", "color"], [".adm .tar b", "letter-spacing"], [".bl .v", "letter-spacing"], [".cols i", "opacity"], [".gl .v", "letter-spacing"], [".sf.sf-b", "font-weight"], [".sf.sf-b", "color"], [".chip", "font-weight"], [".row.acik", "box-shadow"], [".side .sf[aria-pressed=true]", "font-weight"], [":focus-visible)", "border-color"], [":focus-visible)", "box-shadow"], ["em)", "color"], [".send.mail", "background"], [".send.mail", "color"]]</script>
+<script>window.dsStilSil=[[".nv em", "background"], [".nv em", "border-radius"], [".kpi .k:first-child", "background"], [".kpi .k:first-child", "color"], [".adm .tar b", "letter-spacing"], [".bl .v", "letter-spacing"], [".cols i", "opacity"], [".gl .v", "letter-spacing"], [".sf.sf-b", "font-weight"], [".sf.sf-b", "color"], [".row.acik", "box-shadow"], [".side .sf[aria-pressed=true]", "font-weight"], [":focus-visible)", "border-color"], [":focus-visible)", "box-shadow"], ["em)", "color"], [".send.mail", "background"], [".send.mail", "color"]]</script>

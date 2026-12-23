@@ -13,11 +13,12 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=136"></script>
+<script src="moduller.js?v=137"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
+<link rel="stylesheet" href="kalip.css?v=137">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -107,7 +108,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px
   #btnYeni,#tema,#gizle{display:none}
   .wrap{padding-left:calc(60px + 12px + env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
   .app.dar .wrap{padding-left:calc(60px + 12px + env(safe-area-inset-left,0px))}
-  #chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-12px;padding:0 12px 4px;scrollbar-width:none} #chips::-webkit-scrollbar{display:none} #chips .chip{flex:none}
+  #chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-12px;padding:0 12px 4px;scrollbar-width:none} #chips::-webkit-scrollbar{display:none} #chips .ds-cip{flex:none}
   .mhead{display:flex;align-items:center;gap:12px}
   .mhead img{display:none}
   .mhead b{font-size:17px;border-left:none;padding-left:0}
@@ -140,10 +141,10 @@ h1{font-size:22px;font-weight:700;margin:0;letter-spacing:-.01em}
 .rule{height:3px;border-radius:2px;background:var(--grad)}
 .sub{color:var(--muted);font-size:13px}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
-button,.btn{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:7px 12px;cursor:pointer}
-button:hover,.btn:hover{border-color:var(--muted)}
+button{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--muted)}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--send);outline-offset:2px}
-button.primary{background:var(--send);color:var(--send-fg);border-color:var(--send);font-weight:600}
+
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .stat{background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .stat b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -226,10 +227,10 @@ button.primary{background:var(--send);color:var(--send-fg);border-color:var(--se
 .cevap{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6;max-width:75ch}
 .cevap.bekle{color:var(--muted)}
 .kl{display:flex;flex-direction:column;gap:12px}
-a.btn.hl{display:block;text-align:center;text-decoration:none;white-space:nowrap;width:100%;box-sizing:border-box}
-@media (max-width:620px){ .adm .bt a.btn.hl{width:auto;flex:1} }
-a.btn.primary{background:var(--send);color:var(--send-fg);border-color:var(--send);font-weight:600}
-a.btn.hl[aria-disabled="true"]{opacity:.45;pointer-events:none}
+
+@media (max-width:620px){ .adm .bt .ds-dugme.hl{width:auto;flex:1} }
+
+
 .emls{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
 #eMails{display:flex;flex-direction:column;gap:6px}
 .eml{display:flex;gap:6px;align-items:center}
@@ -243,8 +244,8 @@ a.btn.hl[aria-disabled="true"]{opacity:.45;pointer-events:none}
 .ik{width:16px;height:16px;flex:none;vertical-align:-3px}
 .kan{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
 .kan i{display:inline-flex;align-items:center;gap:2px;font-style:normal;font-variant-numeric:tabular-nums}
-#dTop .foot button,#dTop .foot a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
-#dTop .foot a.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+#dTop .foot button{display:inline-flex;align-items:center;gap:6px;text-decoration:none}#dTop .foot .ds-dugme{display:inline-flex}
+#dTop .foot .ds-dugme[aria-disabled="true"]{opacity:.45;pointer-events:none}
 .smsl{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto;border-top:1px solid var(--line);padding-top:10px}
 .smsl .si{display:flex;gap:10px;align-items:center;font-size:13px}
 .smsl .si span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -324,8 +325,8 @@ a.btn.hl[aria-disabled="true"]{opacity:.45;pointer-events:none}
 .mini{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .mini .stat{flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
-.tab{border:none;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 14px;font-weight:500;color:var(--muted)}
-.tab[aria-selected=true]{color:var(--fg);border-bottom-color:var(--send)}
+
+
 .kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
 .kart{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
 #gbHat{gap:8px}
@@ -347,7 +348,7 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #fBtn{display:none;align-items:center;gap:6px;flex:none;padding:8px 12px}
 #fBtn i{display:none;width:7px;height:7px;border-radius:50%;background:var(--send)} #fBtn.on i{display:inline-block}
-.lsum .xls{padding:6px 12px;font-size:13px;white-space:nowrap}
+
 .lsum .lc{display:none;font-weight:600;font-variant-numeric:tabular-nums}
 @media (max-width:899px){
   .bar #sirala,.bar #sektor{display:none} .bar.fAc #sirala,.bar.fAc #sektor{display:block;flex:1 1 140px;min-width:0}
@@ -359,8 +360,8 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
 }
 .bar input[type=search]{flex:1 1 220px;min-width:0;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border-radius:999px;padding:5px 11px;font-size:13px}
-.chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+
 .note{background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:8px 12px;font-size:13px}
 .list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--line);gap:1px}
 .row{background:var(--surface);padding:10px 14px;display:flex;flex-direction:column;gap:8px}
@@ -423,7 +424,7 @@ details.hl-g[open]{padding-bottom:10px}
 .hl-onay{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border:1px solid var(--send);border-radius:8px;background:var(--send-soft);font-size:13px}
 .hl-onay span{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap} .hl-onay button{padding:6px 12px;font-size:13px}
 
-button:disabled,button.primary:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6)}
+button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6)}
 .leg5 > div[hidden]{display:none}
 .meta .not{font-size:12px;color:var(--muted)}
 .meta .vkn{flex-basis:100%;font-size:12px;color:var(--muted)}
@@ -439,7 +440,7 @@ button:disabled,button.primary:disabled{opacity:.4;cursor:not-allowed;filter:gra
 .miss{display:inline-flex;flex-direction:column;border:1px dashed var(--line);border-radius:6px;padding:5px 10px;font-size:12px;color:var(--muted);line-height:1.25}
 .miss.bad{border-color:var(--bad);color:var(--bad)}
 .miss span{font-size:11px}
-.link{background:none;border:none;padding:4px 6px;color:var(--muted);text-decoration:underline;font-size:12px}
+
 .empty{background:var(--surface);padding:32px 16px;text-align:center;color:var(--muted)}
 dialog{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);padding:0;width:min(640px,calc(100vw - 32px));max-height:calc(100% - 32px)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
@@ -555,8 +556,8 @@ pre.prev{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--b
 @media (max-width:899px){ .app:not(.mAcik) .sb-gd,.app:not(.mAcik) .sb-ge{display:none!important} .app.mAcik.lAcik #sbGl,.app.mAcik.gAcik #sbGd,.app.mAcik.hAcik #sbHr{display:flex;padding-left:28px} }
 .gd-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .gd-tabs::-webkit-scrollbar{display:none}
-.gd-tabs .tab{white-space:nowrap}
-.gd-tabs .tab em{font-style:normal;font-size:11px;background:var(--bad);color:#fff;border-radius:999px;padding:0 6px;margin-left:6px}
+
+.gd-tabs .ds-sekme em{margin-left:6px}
 .gd-ust{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .gd-ust h2{margin:0;font-size:20px}
 .gd-ust .sub{margin-right:auto}
@@ -689,7 +690,7 @@ details.gd-acil[open]>summary .ok{transform:rotate(225deg) translateY(-2px)}
 @media (max-width:1100px){ .gd-bas{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (min-width:900px){ #vGid .gd-tabs,#vGel .gd-tabs{display:none} }
 .gd-par{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:11px} .gd-par span{background:var(--send-soft);color:var(--send);border-radius:4px;padding:0 6px}
-.gd-bolb{font:inherit;font-size:12px;padding:5px 8px;border:1px solid var(--send);border-radius:6px;background:var(--send-soft);color:var(--send);width:100%}
+
 .gd-bols{display:grid;grid-template-columns:110px minmax(0,1.3fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}
 .gd-bols input,.gd-bols select{font:inherit;font-size:13px;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);min-width:0;width:100%}
 @media (max-width:620px){ .gd-bols{grid-template-columns:100px minmax(0,1fr) auto} .gd-bols .ba{grid-column:1/-1;grid-row:2} }
@@ -717,7 +718,7 @@ details.gd-altd .gd-etk .e{padding-left:12px}
 .gd-kz td.tt{font-weight:700;background:var(--idle-soft)}
 /* v110 cilalama */
 .gd-r .ac small{align-items:center;line-height:1.5}
-.gd-r .ac small .link{font-size:11px;padding:0;line-height:inherit}
+
 .gd-kz .tbl td:last-child,.gd-kz .tbl th:last-child{padding-right:14px}
 .gd-kz .tbl td:not(:first-child),.gd-kz .tbl th:not(:first-child){font-variant-numeric:tabular-nums;white-space:nowrap}
 details.gd-notd{margin-top:8px;font-size:12px}
@@ -728,7 +729,7 @@ details.gd-notd[open] summary::before{content:'▾ ';}
 details.gd-notd div{color:var(--warn);margin-top:4px;line-height:1.45}
 @media (max-width:640px){ .gd-kz .tbl td:first-child,.gd-kz .tbl th:first-child{min-width:170px} }
 .gd-r .ac small>*{margin:0;align-self:center}
-.gd-r .ac small .link{min-height:0;height:auto;border:0;background:none}
+
 .gd-r .ac small>span,.gd-r .ac small>button{display:inline-flex;align-items:center;height:18px;line-height:18px;vertical-align:middle}
 
 /* v111 düzen: Gelirler / Giderler / Hareketler / Kâr – Zarar */
@@ -743,7 +744,7 @@ details.gd-yukd>summary .sub{font-size:12px}
 .gd-yukn p b{color:var(--fg)}
 @media (max-width:700px){ .gd-yukn{grid-template-columns:minmax(0,1fr)} details.gd-yukd>summary .gd-sec{margin-left:0!important} }
 .gd-cips{flex-wrap:wrap}
-.gd-cips .chip{display:inline-flex;align-items:center;gap:6px}
+.gd-cips .ds-cip{display:inline-flex}
 #vGid .gd-tabs[hidden]{display:none}
 /* Kâr – Zarar açılır gruplar */
 .gd-kz tr.kzg{cursor:pointer}
@@ -763,7 +764,7 @@ details.ist-bol>summary:hover{background:var(--idle-soft);border-radius:12px}
 details.ist-bol .iso{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none}
 details.ist-bol[open] .iso{transform:rotate(45deg)}
 details.ist-bol .ist-ic{display:flex;flex-direction:column;gap:16px;padding:0 18px 18px}
-details.ist-bol .kr .link{display:inline-flex;align-items:center;gap:6px;color:var(--fg);text-decoration:none;padding:0;font:inherit}
+details.ist-bol .kr .ds-bag{display:inline-flex}
 #istGidIc .gd-cbar>div,#istGidIc .gd-cx>span{max-width:90px}
 
 :root{--bank:#1d7f66;--bank-fill:#73cfb6}
@@ -788,8 +789,8 @@ details.gd-hbek>summary h3{color:var(--warn)}
 .gd-hsay{margin:0 0 12px}
 .gd-geri{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .gd-geri b{font-size:15px}
-.gd-geri .link{margin-left:auto}
-@media (hover:hover){ .gd-r .ac small .link{opacity:0;transition:opacity .15s} .gd-r:hover .ac small .link,.gd-r:focus-within .ac small .link{opacity:1} }
+.gd-geri .ds-bag{margin-left:auto}
+@media (hover:hover){ .gd-r .ac small .ds-bag{opacity:0;transition:opacity .15s} .gd-r:hover .ac small .ds-bag,.gd-r:focus-within .ac small .ds-bag{opacity:1} }
 
 .gd-kasaO{flex-direction:row!important;flex-wrap:wrap;align-items:center;gap:10px 28px!important;text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
 .gd-kasaO span{display:flex;flex-direction:column;font-size:12px;color:var(--muted)}
@@ -830,7 +831,7 @@ details.gd-hbek>summary h3{color:var(--warn)}
 .gl .r .iyz-d{display:flex;gap:12px;justify-content:flex-end;white-space:nowrap}
 #istOz{display:flex;flex-direction:column;gap:12px} .io-h{margin:8px 0 0;font-size:17px} .io-h small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
 #istOz .gd-ozet3 button.k{font:inherit;text-align:left;cursor:pointer}
-.io-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:8px 0;font-size:13px} .io-r button{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .io-r small{color:var(--muted)} .io-d{display:flex;gap:8px} .io-d .btn{text-decoration:none;font-size:12px;padding:5px 10px}
+.io-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:8px 0;font-size:13px} .io-r button{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .io-r small{color:var(--muted)} .io-d{display:flex;gap:8px} 
 @media(max-width:640px){.io-r{grid-template-columns:minmax(0,1fr) auto}.io-d{grid-column:1/-1}}
 .io-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;text-align:center} .io-g b{display:block;font-size:12px;font-variant-numeric:tabular-nums} .io-g small{color:var(--muted);font-size:11px}
 .io-g .c{display:flex;flex-direction:column;justify-content:flex-end;height:150px;margin:6px auto;width:60%} .io-g .c i{display:block}
@@ -1020,13 +1021,13 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 @media (min-width:900px){ .mhead #mMenu,.mhead>img,.mhead>b{display:none} .mhead{margin-bottom:-8px} }
 @media (max-width:430px){ .mhead>b{display:none} .kur{gap:4px} .kur span{padding:2px 7px} }
 /* Düğmeler: sol menüdeki geçiş rengi (--gecis). Ana düğme dolu, diğerleri geçiş renkli ince çerçeveli; üstüne gelince dolar. */
-button.primary,.btn.primary,a.primary,.nv.primary{background:var(--gecis)!important;color:var(--gecis-fg)!important;border-color:transparent!important;font-weight:600}
-button.primary:hover,.btn.primary:hover,a.primary:hover,.nv.primary:hover{filter:brightness(1.07) saturate(1.05)}
-button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.gd-bolb):disabled{opacity:.45}
-button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.gd-bolb),.btn:not(.primary){background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--gecis) border-box;border:1px solid transparent}
-button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.gd-bolb):not(:disabled):hover,.btn:not(.primary):hover{background:var(--gecis);color:var(--gecis-fg)}
-.chip[aria-pressed=true]{background:var(--gecis);color:var(--gecis-fg);border-color:transparent}
-.tab[aria-selected=true]{border-bottom:2px solid transparent;border-image:var(--gecis) 1;border-image-width:0 0 2px 0}
+.nv.primary{background:var(--gecis)!important;color:var(--gecis-fg)!important;border-color:transparent!important;font-weight:600}
+.nv.primary:hover{filter:brightness(1.07) saturate(1.05)}
+button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.gd-bolb):disabled{opacity:.45}
+button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.gd-bolb),.btn:not(.primary){background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--gecis) border-box;border:1px solid transparent}
+button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.gd-bolb):not(:disabled):hover,.btn:not(.primary):hover{background:var(--gecis);color:var(--gecis-fg)}
+
+
 /* v127: tutarlar daha büyük ve okunaklı (firma sahibi istedi, 3 Ara 2026) */
 .gd-5 .k b,.gd-ozet3 .k b,.gd-bas .k b{font-size:clamp(19px,2vw,26px);letter-spacing:-.01em}
 .gd-kasa .top b{font-size:46px;letter-spacing:-.02em}
@@ -1114,11 +1115,11 @@ button:not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip)
 :root{--tz:#7259e6} :root[data-theme="dark"]{--tz:#a594f7} @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tz:#a594f7}}
 .wrap{gap:18px}
 /* Düğmeler: ana düğme renkli, diğerleri sade */
-:is(.wrap,dialog) :is(button,.btn):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.gd-bolb):not(.yb-h):not(.yb-ac){background:var(--surface);border:1px solid var(--line);color:var(--fg);border-radius:9px}
-:is(.wrap,dialog) :is(button,.btn):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.gd-bolb):not(.yb-h):not(.yb-ac):not(:disabled):hover{background:var(--idle-soft);color:var(--fg);border-color:var(--muted)}
+:is(.wrap,dialog) :is(button,.btn):not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.gd-bolb):not(.yb-h):not(.yb-ac){background:var(--surface);border:1px solid var(--line);color:var(--fg);border-radius:9px}
+:is(.wrap,dialog) :is(button,.btn):not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.gd-bolb):not(.yb-h):not(.yb-ac):not(:disabled):hover{background:var(--idle-soft);color:var(--fg);border-color:var(--muted)}
 .wrap :is(button,.btn).primary{border-radius:9px}
 .wrap .send{background:var(--surface);border:1px solid var(--line);border-radius:9px} .wrap .send:hover,.wrap .send:focus-visible{background:var(--idle-soft);color:var(--fg);border-color:var(--muted)}
-.wrap .link{color:var(--tz);text-decoration:none} .wrap .link:hover{text-decoration:underline;text-underline-offset:3px}
+ 
 /* Sayı şeritleri: tek kutu, aralarında ince çizgi */
 .wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi){gap:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k,.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k:first-child{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;margin:0 -1px -1px 0;background:none;box-shadow:none;padding:16px 18px 14px;gap:3px}
@@ -1175,7 +1176,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .wrap .takvim,.wrap .adm{border:1px solid var(--line);border-radius:10px;padding:16px 18px} .wrap .adimlar{gap:10px} .wrap .takvim .ad b{font-size:16px} .wrap .takvim .ad span{font-size:12px}
 .wrap .adm{grid-template-columns:64px minmax(0,1fr) auto 12px;gap:4px 18px;padding:14px 18px} .wrap .adm.on{border-color:var(--tz)} .adm .bs b{font-size:14px} .adm .sy{font-size:12px;color:var(--muted)} .adm .ac{font-size:12px;max-width:80ch} .adm .tar{border-right:0;padding-right:0} .adm .tar span{font-size:12px}
 .adm>:is(.tar,.ic,.tz-o){cursor:pointer} .adm .tz-o{grid-column:4;grid-row:1} .adm.ac .tz-o{transform:rotate(225deg) translate(-2px,-2px)}
-.adm:not(.ac) .ac,.adm:not(.ac) .bt>:not(.primary),.adm:not(.ac)>:is(pre,.hl-wrap,.smsl){display:none!important} .wrap .adm .bt{width:auto;min-width:150px} .adm>:is(pre,.hl-wrap,.smsl){grid-column:1/-1}
+.adm:not(.ac) .ac,.adm:not(.ac) .bt>:not(.ds-dugme.ana),.adm:not(.ac)>:is(pre,.hl-wrap,.smsl){display:none!important} .wrap .adm .bt{width:auto;min-width:150px} .adm>:is(pre,.hl-wrap,.smsl){grid-column:1/-1}
 .wrap .bolum{font-size:16px;margin-top:10px}
 /* Çubuklar */
 .wrap :is(.kl,.gd-cbar) .t i{background:var(--tz)} .wrap .gd-cx,.wrap .io-g small,.wrap .io-l{font-size:12px} .wrap .io-g b{font-size:12px} .wrap .kl{font-size:13px}
@@ -1226,7 +1227,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .ot-s .ad span{font-size:12px;color:var(--muted)}
 .ot-s .tu{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .ot-s .dg{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-.ot-s .btn{font-size:12px;padding:5px 10px}
+
 .ot-gun{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .ot-gun button{font:inherit;font-size:12px;border:none;background:var(--surface);color:var(--muted);padding:5px 9px;cursor:pointer;border-left:1px solid var(--line)}
 .ot-gun button:first-child{border-left:none}
@@ -1326,7 +1327,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
       <b id="gbHatT" style="font-size:14px">Hatırlatma durumu</b>
       <span id="gbHatA" class="sub"></span>
       <div class="adim" id="gbAdim"></div>
-      <div style="margin-top:auto"><button class="primary" id="gbHatGit">Hatırlatmaya Git</button></div>
+      <div style="margin-top:auto"><button class="ds-dugme ana" id="gbHatGit">Hatırlatmaya Git</button></div>
     </div>
 
     <div class="kart" style="grid-column:1/-1"><h3>Son Ödemeler<small>En son ödendi işaretlenenler</small></h3><div class="gl" id="gbOd"></div></div>
@@ -1346,8 +1347,8 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   <section class="takvim" id="takvim">
     <div class="ad"><b id="tkBas">Hatırlatma takvimi yükleniyor…</b><span id="tkAlt"></span></div>
     <div class="actions">
-      <button id="tkAyar" title="Takvim ve mesaj metinleri">Takvim Ayarları</button>
-      <button class="primary" id="tkGon">Aktif Adımı Gönder</button>
+      <button class="ds-dugme" id="tkAyar" title="Takvim ve mesaj metinleri">Takvim Ayarları</button>
+      <button class="ds-dugme ana" id="tkGon">Aktif Adımı Gönder</button>
     </div>
     <div class="adim" id="tkAdim" hidden></div>
   </section>
@@ -1362,43 +1363,43 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
       <div class="ic"><div class="bs"><b>Ödeme Bildirimi</b><span class="pill p-yok">Siz başlatırsınız</span></div>
         <div class="ac">Borçları güncelledikten sonra gönderin. Ödeme linki, kredi kartı ve havale bilgisi içerir.</div>
         <div class="sy" id="tkFbN"></div></div>
-      <div class="bt"><button id="tkFb" class="primary">Gönder</button><button data-onz="fb">Mesajı Gör</button></div>
+      <div class="bt"><button id="tkFb" class="ds-dugme ana">Gönder</button><button class="ds-dugme" data-onz="fb">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="fb" hidden></pre></div>
     <div class="adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></b><span>Ödeme sonrası</span></div>
       <div class="ic"><div class="bs"><b>Teşekkür Mesajı</b><span class="pill p-yok">Siz başlatırsınız</span></div>
         <div class="ac">Bugün ödendi işaretlenen ya da Paraşüt dökümünde borcu kapanan firmalara teşekkür.</div>
         <div class="sy" id="tkTskN"></div></div>
-      <div class="bt"><button id="tkTsk" class="primary">Gönder</button><button data-onz="tsk">Mesajı Gör</button></div>
+      <div class="bt"><button id="tkTsk" class="ds-dugme ana">Gönder</button><button class="ds-dugme" data-onz="tsk">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="tsk" hidden></pre></div>
     <div class="adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M3 3l18 18"/></svg></b><span>Hat Kesim</span></div>
       <div class="ic"><div class="bs"><b>Hattı Kesilecek Firmalar</b><span class="pill p-yok">Teknik Desteğe Tek Mesaj</span></div>
         <div class="ac">Firmaları buradan ya da müşteri kartından listeye alın. İşaretli firmalar tek mesajla teknik destek hattına (0850) gider; daha önce gönderilenler işaretsiz gelir, tekrar göndermek isterseniz işaretleyin. Ödeme gelince firma "Hattı Açılacak" listesine kendiliğinden geçer.</div>
         <div class="sy" id="hatN"></div></div>
-      <div class="bt"><a id="hatK" class="btn primary hl" target="_blank" rel="noopener" href="#">Gönder</a><a id="hatA" class="btn hl" target="_blank" rel="noopener" href="#">Gönder</a><button id="hatGor">Mesajı Gör</button><button id="hatKop" type="button">Mesajı Kopyala</button></div>
+      <div class="bt"><a id="hatK" class="ds-dugme ana hl" target="_blank" rel="noopener" href="#">Gönder</a><a id="hatA" class="ds-dugme hl" target="_blank" rel="noopener" href="#">Gönder</a><button class="ds-dugme" id="hatGor">Mesajı Gör</button><button class="ds-dugme" id="hatKop" type="button">Mesajı Kopyala</button></div>
       <pre class="prev" id="hatPrev" hidden></pre><div id="hatLst" class="hl-wrap"></div><datalist id="hatFirmalar"></datalist></div>
     <div class="adm" id="kisCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M16 2l6 6M22 2l-6 6"/></svg></b><span>Kısıtlı</span></div>
       <div class="ic"><div class="bs"><b>Hattınız Kısıtlandı Mesajı</b><span class="pill p-sent">Müşteriye</span></div>
         <div class="ac">Hattı kesilen firmalara "hattınız kısıtlanmıştır" bilgisi ve ödeme linki. Firma, hat listesinde "Kesildi" denince buraya düşer; ödeyince kendiliğinden çıkar. WhatsApp Yetkili numarasına gider; SMS tüm cep numaralarına kuyruğa eklenir. Metin Ayarlar'da.</div>
         <div class="sy" id="kisN"></div></div>
-      <div class="bt"><button data-onz="kisit">Mesajı Gör</button></div>
+      <div class="bt"><button class="ds-dugme" data-onz="kisit">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="kisit" hidden></pre><div id="kisLst" class="hl-wrap"></div></div>
     <div class="adm" id="acCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M15 3l2 2 4-4"/></svg></b><span>Hat Açıldı</span></div>
       <div class="ic"><div class="bs"><b>Hattınız Kullanıma Açıldı Mesajı</b><span class="pill p-hazir">Müşteriye</span></div>
         <div class="ac">Hattı açılan firmalara "Hattınız kullanıma açılmıştır" mesajı. Firma, hat listesinde "Hat Açıldı" denince buraya düşer. WhatsApp Yetkili numarasına gider; SMS tüm cep numaralarına kuyruğa eklenir. Metin Ayarlar'da.</div>
         <div class="sy" id="acN"></div></div>
-      <div class="bt"><button data-onz="acildi">Mesajı Gör</button></div>
+      <div class="bt"><button class="ds-dugme" data-onz="acildi">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="acildi" hidden></pre><div id="acLst" class="hl-wrap"></div></div>
     <div class="adm" id="durCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9h6v6H9z"/></svg></b><span>Durduruldu</span></div>
       <div class="ic"><div class="bs"><b>Hizmet Durduruldu Mesajı</b><span class="pill p-krit">Müşteriye</span></div>
         <div class="ac">Santrali tamamen durdurulan ve kapatılan firmalara bilgi mesajı (link yok, ödeme için info@ adresi). Firma, kısıtlı listesinde "Hizmeti Durdur" denince buraya düşer; ödeyince Açılacaklar'a geçer. WhatsApp Yetkili numarasına gider; SMS tüm cep numaralarına kuyruğa eklenir. Metin Ayarlar'da.</div>
         <div class="sy" id="durN"></div></div>
-      <div class="bt"><button data-onz="dur">Mesajı Gör</button></div>
+      <div class="bt"><button class="ds-dugme" data-onz="dur">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="dur" hidden></pre><div id="durLst" class="hl-wrap"></div></div>
     <div class="adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></b><span>SMS</span></div>
       <div class="ic"><div class="bs"><b>SMS Kuyruğu</b><span class="pill p-yok">Onaylı başlıkla gider</span></div>
         <div class="ac">Paneldeki SMS butonlarına basılan mesajlar firmanın kayıtlı tüm cep numaralarına (Yetkili, GSM 1-3, WhatsApp) ayrı ayrı sıraya girer ve SMS firmanızın API'si üzerinden onaylı başlığınızla gönderilir. Barter firmalar kuyruğa hiç giremez.</div>
         <div class="sy" id="smsN"></div></div>
-      <div class="bt"><button id="smsGor">Kuyruğu Gör</button></div>
+      <div class="bt"><button class="ds-dugme" id="smsGor">Kuyruğu Gör</button></div>
       <div class="smsl" id="smsL" hidden></div></div>
   </div>
   <div class="sub kural">Kritik ve barter firmalar hatırlatmalara dahil edilmez. Barter firmalara hiçbir mesaj gitmez. WhatsApp için günlük sınır Takvim Ayarları'ndan değişir (şu an <span id="tkLim"></span>).</div>
@@ -1408,16 +1409,16 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
     <section class="kart">
       <h3>Tahsilat Asistanı<small>Sistemdeki güncel verilere bakarak sorunuzu yanıtlar. Veride olmayan bir şeyi bilemez.</small></h3>
       <div class="hiz" id="asHiz">
-        <button data-soru="Bugün ne oldu? Bugünün tahsilat raporunu çıkar: kimler ödedi, kimlere mesaj gönderildi, toplam ne değişti, bekleyen ne var.">Bugün ne oldu?</button>
-        <button data-soru="Bu haftanın tahsilat özetini çıkar: ödeyenler, gönderilen mesajlar, öne çıkan riskler.">Bu hafta özeti</button>
-        <button data-soru="Bugün öncelikle hangi 10 firmayla ilgilenmeliyim? Borç tutarı, son mesaj tarihi ve eksik bilgiye göre sırala, her biri için ne yapmam gerektiğini tek cümleyle yaz.">Öncelikli 10 firma</button>
-        <button data-soru="Hatırlatma takviminde neredeyiz, bu ay hangi adımda kaç firma bekliyor, sırada ne var?">Hatırlatma durumu</button>
-        <button data-soru="Kritik ve barter firmaların durumunu özetle; numarası ya da linki eksik borçluları listele.">Riskler ve eksikler</button>
+        <button class="ds-cip" data-soru="Bugün ne oldu? Bugünün tahsilat raporunu çıkar: kimler ödedi, kimlere mesaj gönderildi, toplam ne değişti, bekleyen ne var.">Bugün ne oldu?</button>
+        <button class="ds-cip" data-soru="Bu haftanın tahsilat özetini çıkar: ödeyenler, gönderilen mesajlar, öne çıkan riskler.">Bu hafta özeti</button>
+        <button class="ds-cip" data-soru="Bugün öncelikle hangi 10 firmayla ilgilenmeliyim? Borç tutarı, son mesaj tarihi ve eksik bilgiye göre sırala, her biri için ne yapmam gerektiğini tek cümleyle yaz.">Öncelikli 10 firma</button>
+        <button class="ds-cip" data-soru="Hatırlatma takviminde neredeyiz, bu ay hangi adımda kaç firma bekliyor, sırada ne var?">Hatırlatma durumu</button>
+        <button class="ds-cip" data-soru="Kritik ve barter firmaların durumunu özetle; numarası ya da linki eksik borçluları listele.">Riskler ve eksikler</button>
       </div>
-      <div class="sor"><textarea id="asSoru" rows="2" placeholder="Bir soru yazın, örneğin: Bu hafta en çok kimden tahsilat yaptık?"></textarea><button class="primary" id="asGit">Sor</button></div>
+      <div class="sor"><textarea id="asSoru" rows="2" placeholder="Bir soru yazın, örneğin: Bu hafta en çok kimden tahsilat yaptık?"></textarea><button class="ds-dugme ana" id="asGit">Sor</button></div>
     </section>
     <section class="kart" id="asKart" hidden>
-      <div class="foot" style="justify-content:space-between"><b id="asBas" style="font-size:14px"></b><span><button id="asKop">Kopyala</button> <button id="asDur">Durdur</button></span></div>
+      <div class="foot" style="justify-content:space-between"><b id="asBas" style="font-size:14px"></b><span><button class="ds-dugme" id="asKop">Kopyala</button> <button class="ds-dugme" id="asDur">Durdur</button></span></div>
       <div class="cevap" id="asCev" aria-live="polite"></div>
     </section>
     <div id="asOzet" style="display:flex;flex-direction:column;gap:16px"></div>
@@ -1425,13 +1426,13 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 
   <div id="vTkv" style="display:flex;flex-direction:column;gap:16px" hidden>
   <div class="kart" id="tkvKart"><h3>Tahsilat Takvimi<small id="tkvAlt">Güne dokunun, o gün ödeyen firmalar görünsün</small></h3>
-    <div class="tkv-bas"><button type="button" id="tkvOnce" aria-label="Önceki Ay">‹</button><b id="tkvAy"></b><button type="button" id="tkvSonra" aria-label="Sonraki Ay">›</button><span id="tkvTop"></span></div>
+    <div class="tkv-bas"><button class="ds-simge kucuk cerceve" type="button" id="tkvOnce" aria-label="Önceki Ay">‹</button><b id="tkvAy"></b><button class="ds-simge kucuk cerceve" type="button" id="tkvSonra" aria-label="Sonraki Ay">›</button><span id="tkvTop"></span></div>
     <div class="tkv" id="tkvGrid"></div><div id="tkvGun"></div></div>
   </div>
 <!--OT-VIEW-->
   <div id="vTal" style="display:flex;flex-direction:column;gap:16px" hidden>
     <div class="ot-ust"><h2>Ödeme Talimatları</h2><span class="sub" id="otAlt"></span>
-      <button type="button" class="btn" id="otDur"></button></div>
+      <button type="button" class="ds-dugme" id="otDur"></button></div>
     <div class="ot-uyari" id="otDnm" hidden>Hazırlık Aşaması: iyzico henüz bağlı değil. Çekim günü seçebilir, EFT talimatlı firmaları işaretleyebilirsiniz; davet gönderilmez, karttan para çekilmez.</div>
     <div class="ot-uyari kotu" id="otDurNot" hidden>Tüm çekimler durduruldu. Yeniden başlatana kadar hiçbir karttan para çekilmez.</div>
     <div class="ot-uyari" id="otBayat" hidden></div>
@@ -1448,16 +1449,16 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 <!--GD-VIEW-->
   <div id="vGel" style="display:flex;flex-direction:column;gap:16px" hidden>
     <div class="gd-ust"><h2>Gelirler</h2><span class="sub" id="gelAlt"></span>
-      <div class="gd-ay"><button type="button" id="gelOnce" aria-label="Önceki Ay">‹</button><b id="gelAy"></b><button type="button" id="gelSonra" aria-label="Sonraki Ay">›</button></div></div>
+      <div class="gd-ay"><button class="ds-simge kucuk cerceve" type="button" id="gelOnce" aria-label="Önceki Ay">‹</button><b id="gelAy"></b><button class="ds-simge kucuk cerceve" type="button" id="gelSonra" aria-label="Sonraki Ay">›</button></div></div>
     <div class="gd-tabs" role="tablist">
-      <button class="tab" role="tab" data-gt="gay" aria-selected="true">Bu Ay</button>
-      <button class="tab" role="tab" data-gt="gyil" aria-selected="false">Yıllık Gelir</button>
+      <button class="ds-sekme" role="tab" data-gt="gay" aria-selected="true">Bu Ay</button>
+      <button class="ds-sekme" role="tab" data-gt="gyil" aria-selected="false">Yıllık Gelir</button>
     </div>
     <div id="gelIc" style="display:flex;flex-direction:column;gap:16px"></div>
   </div>
   <div id="vGid" style="display:flex;flex-direction:column;gap:16px" hidden>
     <div class="gd-ust"><h2>Giderler</h2><span class="sub" id="gdAlt"></span>
-      <div class="gd-ay"><button type="button" id="gdOnce" aria-label="Önceki Ay">‹</button><b id="gdAy"></b><button type="button" id="gdSonra" aria-label="Sonraki Ay">›</button></div></div>
+      <div class="gd-ay"><button class="ds-simge kucuk cerceve" type="button" id="gdOnce" aria-label="Önceki Ay">‹</button><b id="gdAy"></b><button class="ds-simge kucuk cerceve" type="button" id="gdSonra" aria-label="Sonraki Ay">›</button></div></div>
     <div class="gd-tabs" role="tablist"></div>
     <div id="gdIc" style="display:flex;flex-direction:column;gap:16px"></div>
   </div>
@@ -1486,7 +1487,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 
   <div id="vList" style="display:flex;flex-direction:column;gap:16px" hidden>
   <div class="bar">
-    <input type="search" id="q" placeholder="Firma Adı ya da Telefon Ara" autocomplete="off"><button type="button" id="fBtn" aria-expanded="false" aria-controls="sirala">Sırala<i aria-hidden="true"></i></button>
+    <input type="search" id="q" placeholder="Firma Adı ya da Telefon Ara" autocomplete="off"><button class="ds-dugme" type="button" id="fBtn" aria-expanded="false" aria-controls="sirala">Sırala<i aria-hidden="true"></i></button>
     <select id="sirala" aria-label="Sıralama" style="font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px">
       <option value="borcAzalan">Borç: Yüksekten Düşüğe</option>
       <option value="borcArtan">Borç: Düşükten Yükseğe</option>
@@ -1496,22 +1497,22 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
       <option value="">Tüm Sektörler</option><option value="Eksper">Eksper</option><option value="Sigorta">Sigorta</option><option value="Yapay Zekâ">Yapay Zekâ</option><option value="Diğer">Diğer</option><option value="Bilinmiyor">Bilinmeyen</option>
     </select>
     <div class="chips" id="chips">
-      <button class="chip" data-f="hazir" aria-pressed="true">Gönderilebilir</button>
-      <button class="chip" data-f="hepsi" aria-pressed="false">Hepsi</button>
-      <button class="chip" data-f="bekle" aria-pressed="false">Bugün Gönderilmeyen</button>
-      <button class="chip" data-f="linksiz" aria-pressed="false">Linki Eksik</button>
-      <button class="chip" data-f="numarasiz" aria-pressed="false">Numarası Eksik</button>
-      <button class="chip" data-f="kritik" aria-pressed="false">Kritik</button>
-      <button class="chip" data-f="f2" aria-pressed="false">2+ Açık Fatura</button>
-      <button class="chip" data-f="hatK" aria-pressed="false">Hattı Kesilecek</button>
-      <button class="chip" data-f="hatA" aria-pressed="false">Hattı Açılacak</button>
-      <button class="chip" data-f="barter" aria-pressed="false">Barter</button>
-      <button class="chip" data-f="yok" aria-pressed="false">Borç Yok</button>
-      <button class="chip" data-f="soz" aria-pressed="false">Ödeme Sözü Verenler</button>
-      <button class="chip" data-f="odBugun" aria-pressed="false">Bugün Ödeyenler</button>
-      <button class="chip" data-f="odHafta" aria-pressed="false">Bu Hafta Ödeyenler</button>
-      <button class="chip" data-f="eksik" aria-pressed="false">Eksik Kayıt (tüm firmalar)</button>
-      <button class="chip" data-f="vergi" aria-pressed="false">Vergi Bilgisi Eksik</button>
+      <button class="ds-cip" data-f="hazir" aria-pressed="true">Gönderilebilir</button>
+      <button class="ds-cip" data-f="hepsi" aria-pressed="false">Hepsi</button>
+      <button class="ds-cip" data-f="bekle" aria-pressed="false">Bugün Gönderilmeyen</button>
+      <button class="ds-cip" data-f="linksiz" aria-pressed="false">Linki Eksik</button>
+      <button class="ds-cip" data-f="numarasiz" aria-pressed="false">Numarası Eksik</button>
+      <button class="ds-cip" data-f="kritik" aria-pressed="false">Kritik</button>
+      <button class="ds-cip" data-f="f2" aria-pressed="false">2+ Açık Fatura</button>
+      <button class="ds-cip" data-f="hatK" aria-pressed="false">Hattı Kesilecek</button>
+      <button class="ds-cip" data-f="hatA" aria-pressed="false">Hattı Açılacak</button>
+      <button class="ds-cip" data-f="barter" aria-pressed="false">Barter</button>
+      <button class="ds-cip" data-f="yok" aria-pressed="false">Borç Yok</button>
+      <button class="ds-cip" data-f="soz" aria-pressed="false">Ödeme Sözü Verenler</button>
+      <button class="ds-cip" data-f="odBugun" aria-pressed="false">Bugün Ödeyenler</button>
+      <button class="ds-cip" data-f="odHafta" aria-pressed="false">Bu Hafta Ödeyenler</button>
+      <button class="ds-cip" data-f="eksik" aria-pressed="false">Eksik Kayıt (tüm firmalar)</button>
+      <button class="ds-cip" data-f="vergi" aria-pressed="false">Vergi Bilgisi Eksik</button>
       
     </div>
   </div>
@@ -1543,16 +1544,16 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
     <label>Sabit Telefon<input id="eS" class="mono" inputmode="tel"></label>
     <label>TL Borç<input id="eBorc" class="mono" inputmode="decimal"></label>
   </div>
-  <div class="emls"><span class="emh">E-posta Adresleri</span><div id="eMails"></div><button type="button" class="link" id="eMailEkle" style="align-self:flex-start;padding-left:0">+ E-posta Ekle</button></div>
+  <div class="emls"><span class="emh">E-posta Adresleri</span><div id="eMails"></div><button type="button" class="ds-bag" id="eMailEkle" style="align-self:flex-start;padding-left:0">+ E-posta Ekle</button></div>
   <label>Sektör<select id="eSek"><option value="">Seçilmedi</option><option value="Eksper">Eksper</option><option value="Sigorta">Sigorta</option><option value="Yapay Zekâ">Yapay Zekâ</option><option value="Diğer">Diğer</option></select></label>
   <label style="flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--fg)"><input type="checkbox" id="eBa" style="width:auto"> Barter (hiçbir mesaj, e-posta ya da hatırlatma gönderilmez)</label>
   <label style="flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--fg)"><input type="checkbox" id="eKr" style="width:auto"> Kritik borçlu (tahsili şüpheli; toplamlarda ayrı gösterilir)</label>
   <label>Not<textarea id="eNot" rows="2"></textarea></label>
   <div><div class="sub" style="margin-bottom:4px">Gidecek Mesaj</div><pre class="prev" id="ePrev"></pre></div>
-  <div class="foot"><button type="button" id="eSil" hidden style="color:var(--warn,#b42318)">Firmayı Sil</button><span class="grow" id="eInfo"></span>
-    <button type="button" id="eCopy">Mesajı Kopyala</button>
-    <button type="button" id="eCancel">Vazgeç</button>
-    <button class="primary" type="submit">Kaydet</button></div>
+  <div class="foot"><button class="ds-dugme" type="button" id="eSil" hidden style="color:var(--warn,#b42318)">Firmayı Sil</button><span class="grow" id="eInfo"></span>
+    <button class="ds-dugme" type="button" id="eCopy">Mesajı Kopyala</button>
+    <button class="ds-dugme" type="button" id="eCancel">Vazgeç</button>
+    <button class="ds-dugme ana" type="submit">Kaydet</button></div>
 </form></dialog>
 
 <dialog id="dBorc"><div class="dlg">
@@ -1561,14 +1562,14 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   <textarea id="bText" rows="8" class="mono" placeholder="Paraşüt dökümünü buraya yapıştırın"></textarea>
   <div class="note" id="bSonuc" hidden></div>
   <div class="foot"><span class="grow"></span>
-    <button type="button" id="bCancel">Kapat</button>
-    <button type="button" id="bCheck">Kontrol Et</button>
-    <button type="button" class="primary" id="bApply" disabled>Borçları Yaz</button></div>
+    <button class="ds-dugme" type="button" id="bCancel">Kapat</button>
+    <button class="ds-dugme" type="button" id="bCheck">Kontrol Et</button>
+    <button type="button" class="ds-dugme ana" id="bApply" disabled>Borçları Yaz</button></div>
   <h3 style="margin-top:18px">Fatura Detayı</h3>
   <div class="sub">Paraşüt'te Satışlar › Faturalar sayfasında tarih aralığını son 12 ay seçip "Dışa Aktar" ile Excel'i indirin, sonra buradan seçin. Her firmanın faturaları (hangi ay, ne için, tutar, vade, ödendi mi) firma kartında görünür. Yeni döküm eskisinin yerine geçer.</div>
   <input type="file" id="fdDosya" accept=".xlsx,.xls">
   <div class="note" id="fdSonuc" hidden></div>
-  <div class="foot"><span class="grow"></span><button type="button" class="primary" id="fdApply" disabled>Faturaları Yaz</button></div>
+  <div class="foot"><span class="grow"></span><button type="button" class="ds-dugme ana" id="fdApply" disabled>Faturaları Yaz</button></div>
 </div></dialog>
 
 <dialog id="dSablon"><div class="dlg">
@@ -1585,7 +1586,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
     <label>Teknik Destek WhatsApp Numarası<input id="sTek" type="tel" placeholder="05xx xxx xx xx"></label>
     <label>VPN Sorumlusu (Hasan Alper) WhatsApp Numarası<input id="sVpn" type="tel" placeholder="05xx xxx xx xx"></label>
   </div>
-  <div class="foot" style="justify-content:flex-start"><button type="button" id="sTest">Kendime Deneme E-postası Gönder</button><span class="grow">Gönderen hesabı doğrulamak için: e-posta yukarıdaki adrese gider, "Kimden" satırına bakın.</span></div>
+  <div class="foot" style="justify-content:flex-start"><button class="ds-dugme" type="button" id="sTest">Kendime Deneme E-postası Gönder</button><span class="grow">Gönderen hesabı doğrulamak için: e-posta yukarıdaki adrese gider, "Kimden" satırına bakın.</span></div>
 
   <h4 class="ah" id="ahTakvim">Hatırlatma Takvimi</h4>
   <div class="grid">
@@ -1608,8 +1609,8 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   <label>Hizmet Durduruldu (müşteriye) · {FIRMA}<textarea id="sDur" rows="6"></textarea></label>
   <label>Hattınız Açıldı (müşteriye) · {FIRMA}<textarea id="sAcildi" rows="4"></textarea></label>
   <div class="foot"><span class="grow"></span>
-    <button type="button" id="sCancel">Vazgeç</button>
-    <button type="button" class="primary" id="sSave">Kaydet</button></div>
+    <button class="ds-dugme" type="button" id="sCancel">Vazgeç</button>
+    <button type="button" class="ds-dugme ana" id="sSave">Kaydet</button></div>
 </div></dialog>
 
 <dialog id="dMail"><div class="dlg">
@@ -1618,9 +1619,9 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   <pre class="prev" id="mPrev"></pre>
   <div class="sub" id="mInfo">E-posta, Claude'a bağlı Gmail hesabınızdan hemen gönderilir.</div>
   <div class="foot"><span class="grow"></span>
-    <button type="button" id="mCancel">Vazgeç</button>
-    <a class="btn" id="mGmail" target="dsmail" rel="noopener" style="text-decoration:none">Gmail Penceresinde Aç</a>
-    <button type="button" class="primary" id="mSend">Gönder</button></div>
+    <button class="ds-dugme" type="button" id="mCancel">Vazgeç</button>
+    <a class="ds-dugme" id="mGmail" target="dsmail" rel="noopener" style="text-decoration:none">Gmail Penceresinde Aç</a>
+    <button type="button" class="ds-dugme ana" id="mSend">Gönder</button></div>
 </div></dialog>
 
 <dialog id="dTop"><div class="dlg">
@@ -1631,10 +1632,10 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   <pre class="prev" id="tPrev"></pre>
   <div class="note" id="tDur" hidden></div>
   <div class="foot"><span class="grow" id="tSay"></span>
-    <button type="button" id="tKapat">Kapat</button>
-    <a id="tWa" class="btn" target="_blank" rel="noopener" href="#">WhatsApp Sırası</a>
-    <button type="button" id="tSms">SMS Kuyruğuna Ekle</button>
-    <button type="button" class="primary" id="tMail">E-postaları Gönder</button></div>
+    <button class="ds-dugme" type="button" id="tKapat">Kapat</button>
+    <a id="tWa" class="ds-dugme" target="_blank" rel="noopener" href="#">WhatsApp Sırası</a>
+    <button class="ds-dugme" type="button" id="tSms">SMS Kuyruğuna Ekle</button>
+    <button type="button" class="ds-dugme ana" id="tMail">E-postaları Gönder</button></div>
 </div></dialog>
 
 
@@ -1644,7 +1645,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   <div id="lOzet"></div>
   <input type="search" id="lAra" placeholder="Bu listede ara" autocomplete="off" style="font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px">
   <div class="gl" id="lListe"></div>
-  <div class="foot"><span class="grow">Bir firmaya tıklayınca Müşteriler ekranında açılır.</span><button type="button" id="lKapat">Kapat</button></div>
+  <div class="foot"><span class="grow">Bir firmaya tıklayınca Müşteriler ekranında açılır.</span><button class="ds-dugme" type="button" id="lKapat">Kapat</button></div>
 </div></dialog>
 
 <div id="tip" hidden></div>
@@ -1736,7 +1737,7 @@ function fatDetay(m){ const L=fdListe(m); if(!L.length) return ''; const yuk=FD[
       '<div class="fd-u">'+(kt?'<b class="kc-'+kc+'">'+kt+'</b> · ':'')+(u||esc(f.k||''))+(f.n?' · <span class="mono">No '+esc(f.n)+'</span>':'')+'</div><div class="fd-v">'+(f.t?'Kesim '+esc(gunAd(f.t)):'')+(f.v?' · Vade '+esc(gunAd(f.v)):'')+'</div></div>'; }).join('');
   const AC=odendi?[]:L.filter(f=>!/iade/i.test(f.tur||'')&&Number(f.top)-Number(f.od||0)>=1), akt={}; AC.forEach(f=>{ const a=fdKat(f.k)||'Kategorisiz'; akt[a]=(akt[a]||0)+Number(f.top)-Number(f.od||0); }); const ozet=AC.length?'<div class="fd-o"><b>Açık Borç '+tl(AC.reduce((n,f)=>n+Number(f.top)-Number(f.od||0),0))+' TL</b>'+Object.entries(akt).map(([a,v])=>' · <span class="kc-'+fdKc(a)+'">'+esc(a)+' '+tl(v)+' TL</span>').join('')+'</div>':'';
   return '<div class="fd"><div class="fd-h">Faturalar <span>'+L.length+' fatura · Paraşüt dökümü '+esc(String(yuk).slice(0,10)?gunAd(String(yuk).slice(0,10)):'')+'</span>'+(m.link?'<a href="'+esc(m.link)+'" target="_blank" rel="noopener">Paraşüt\'te Aç</a>':'')+'</div>'+ozet+sat+
-    (L.length>6?'<div class="fd-m">'+(tum?'Tüm faturalar gösteriliyor':(L.length-6)+' eski fatura daha')+'<button type="button" data-fdtum="'+esc(m.id)+'">'+(tum?'Son 6\'yı Göster':'Tümünü Göster')+'</button></div>':'')+'</div>'; }
+    (L.length>6?'<div class="fd-m">'+(tum?'Tüm faturalar gösteriliyor':(L.length-6)+' eski fatura daha')+'<button class="ds-dugme" type="button" data-fdtum="'+esc(m.id)+'">'+(tum?'Son 6\'yı Göster':'Tümünü Göster')+'</button></div>':'')+'</div>'; }
 function rozet(m,ac){ const fa=fatAcik(m), ps=[]; { const sp=sozPill(m,ac); if(sp) ps.push(sp); }
   if(m.barter) ps.push('<span class="pill p-bar">Barter · Mesaj Gönderilmez</span>');
   if(m.gelirTur&&m.gelirTur.tur){ const gt=m.gelirTur, sy=gt.say||{}, N={aylik:['Aylık Gelir','ay'],yillik:['Yıllık Gelir','yil'],tek:['Tek Seferlik','tek'],ek:['Ek Gelir','ek']}, tt='Paraşüt fatura kategorisi · Açık faturalar: Aylık '+(sy.aylik||0)+' · Yıllık '+(sy.yillik||0)+' · Tek Seferlik '+(sy.tek||0)+' · Ek Gelir '+(sy.ek||0); let ks=Object.keys(N).filter(k=>sy[k]>0); if(!ks.length&&N[gt.tur]) ks=[gt.tur]; ks.forEach(k=>ps.push('<span class="pill kp-'+N[k][1]+'" title="'+tt+'">'+N[k][0]+'</span>')); }
@@ -1777,8 +1778,8 @@ function render(){ sbT();
     let h='<span class="lf">'+esc(ad)+(q?' · "'+esc(q)+'" araması':'')+'</span><span class="lv"><small>Firma</small><b>'+rows.length+'</b></span><span class="lv"><small>Toplam Borç ('+nb+' borçlu)</small><b>'+tl(tb)+' TL</b></span><span class="lc">'+rows.length+' Firma · '+tl(tb)+' TL</span>';
     if(filtre.startsWith('od')){ const to=rows.reduce((s,m)=>s+(m.odeme&&Number(m.odeme.tutar)>0?Number(m.odeme.tutar):0),0); h+='<span class="lv"><small>Tahsil Edilen</small><b style="color:var(--good)">'+tl(to)+' TL</b></span>'; }
     if(skv){ const nO=rows0.filter(borclu).length, nD=rows0.length-nO, ay=t.slice(0,7), ids=new Set(rows0.map(m=>m.id)), ev=tahsilatlar(ms).filter(e=>String(e.t).slice(0,7)===ay&&ids.has(e.id)), tA=ev.reduce((s,e)=>s+Number(e.tutar),0), nA=new Set(ev.map(e=>e.id)).size;
-      h+='<div class="odf" role="group" aria-label="Ödeme Durumu">'+[['','Tümü',rows0.length],['odemedi','Ödemeyen (Borcu Var)',nO],['odedi','Ödeyen (Borcu Yok)',nD]].map(x=>'<button type="button" data-odf="'+x[0]+'" aria-pressed="'+(odF===x[0])+'">'+x[1]+'<b>'+x[2]+'</b></button>').join('')+'<span class="odm">Bu Ay Tahsil Edilen: <b>'+nA+' firma · '+tl(tA)+' TL</b></span></div>'; }
-    h+='<button type="button" id="xlsBtn" class="xls" title="Bu listedeki firmaları ve tüm ödemeleri Excel dosyası olarak indir">Excel\'e Aktar</button>'; $('lSum').innerHTML=h; }
+      h+='<div class="odf" role="group" aria-label="Ödeme Durumu">'+[['','Tümü',rows0.length],['odemedi','Ödemeyen (Borcu Var)',nO],['odedi','Ödeyen (Borcu Yok)',nD]].map(x=>'<button class="ds-dugme" type="button" data-odf="'+x[0]+'" aria-pressed="'+(odF===x[0])+'">'+x[1]+'<b>'+x[2]+'</b></button>').join('')+'<span class="odm">Bu Ay Tahsil Edilen: <b>'+nA+' firma · '+tl(tA)+' TL</b></span></div>'; }
+    h+='<button type="button" id="xlsBtn" class="ds-dugme" title="Bu listedeki firmaları ve tüm ödemeleri Excel dosyası olarak indir">Excel\'e Aktar</button>'; $('lSum').innerHTML=h; }
   const sr=$('sirala').value; if(filtre==='soz') rows.sort((a,b)=>sozT(a).localeCompare(sozT(b))); else if(filtre.startsWith('od')) rows.sort((a,b)=>String(b.odeme.t).localeCompare(String(a.odeme.t))); else if(sr!=='ad') rows.sort((a,b)=>{ const x=Number(a.borc)||0,y=Number(b.borc)||0; return (sr==='borcAzalan'?y-x:x-y)||String(a.ad).localeCompare(String(b.ad),'tr'); });
   LSON={rows,ad:((document.querySelector('.sf[data-sf="'+filtre+'"] span')||{}).textContent||'Liste')};
   if(!rows.length){ $('list').innerHTML='<div class="empty">'+(ms.length?'Bu filtreye uyan müşteri yok.':'Henüz müşteri yok. "Yeni müşteri" ile ekleyin.')+'</div>'; return; }
@@ -1794,12 +1795,12 @@ function render(){ sbT();
       return '<a class="send" target="dswa" rel="noopener" data-id="'+esc(m.id)+'" data-k="'+k+'" href="'+esc(waUrl(n,txt))+'">'+lab+(tsk?' Teşekkür':' Gönder')+'<span>+'+esc(n)+'</span></a>'; }).join('');
     const ac=acik.has(m.id);
     return '<div class="row'+(ac?' acik':'')+'"><div class="rh" data-ac="'+esc(m.id)+'" role="button" tabindex="0" aria-expanded="'+ac+'"><h2>'+esc(m.ad)+'</h2><div class="amt">'+tl(m.borc)+'<small>TL</small></div><span class="ok" aria-hidden="true"></span></div>'+rozet(m,ac)+sonSatir(m)+(ac?fatDetay(m):'')+
-      '<div class="sends">'+(m.barter?'<span class="miss">Barter<span>Bu firmaya hiçbir mesaj gönderilmez</span></span>':sends+smsBtn+mailBtn)+'<button class="link" data-edit="'+esc(m.id)+'">Düzenle / Mesajı Gör</button>'+(m.odeme&&Number(m.odeme.tutar)>0&&m.odeme.t?(geriId===m.id?'<span class="miss bad">Emin misiniz?<span>'+tl(m.odeme.tutar)+' TL borca geri eklenecek</span></span><button type="button" data-odegeriok="'+esc(m.id)+'" class="primary" style="padding:5px 10px;font-size:12px">Evet, Geri Al</button><button type="button" data-odegerino="1" style="padding:5px 10px;font-size:12px">Vazgeç</button>':'<button type="button" data-odegeri="'+esc(m.id)+'" style="padding:5px 10px;font-size:12px">Ödemeyi Geri Al</button>'):'')+(Number(m.borc)>0?(odeId===m.id?'<span class="miss">Ödenen Tutar<span>Borç '+tl(m.borc)+' TL · eksik ya da fazla ödendiyse tutarı değiştirin</span></span><input type="text" inputmode="decimal" class="odetut" data-odetut="'+esc(m.id)+'" value="'+esc(ODETUT[m.id]!=null?ODETUT[m.id]:String(m.borc).replace('.',','))+'" aria-label="Ödenen Tutar" style="width:110px;padding:5px 8px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)"><input type="date" class="odetar" data-odetar="'+esc(m.id)+'" value="'+esc(ODETAR[m.id]||bugun())+'" max="'+bugun()+'" aria-label="Ödeme Tarihi" title="Para daha önce yattıysa o günü seçin" style="padding:4px 6px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)"><button data-odeok="'+esc(m.id)+'" data-y="eft" class="primary" style="padding:5px 10px;font-size:12px">EFT / Havale ile Ödedi</button><button data-odeok="'+esc(m.id)+'" data-y="kk" class="primary" style="padding:5px 10px;font-size:12px">Kredi Kartıyla Ödedi</button><button data-odeno="1" style="padding:5px 10px;font-size:12px">Vazgeç</button>':'<button data-ode="'+esc(m.id)+'" style="padding:5px 10px;font-size:12px">Ödendi</button>'):'')+sozBtn(m)+hatBtn(m)+'</div></div>'; }).join('');
+      '<div class="sends">'+(m.barter?'<span class="miss">Barter<span>Bu firmaya hiçbir mesaj gönderilmez</span></span>':sends+smsBtn+mailBtn)+'<button class="ds-bag" data-edit="'+esc(m.id)+'">Düzenle / Mesajı Gör</button>'+(m.odeme&&Number(m.odeme.tutar)>0&&m.odeme.t?(geriId===m.id?'<span class="miss bad">Emin misiniz?<span>'+tl(m.odeme.tutar)+' TL borca geri eklenecek</span></span><button type="button" data-odegeriok="'+esc(m.id)+'" class="ds-dugme ana" style="padding:5px 10px;font-size:12px">Evet, Geri Al</button><button class="ds-dugme" type="button" data-odegerino="1" style="padding:5px 10px;font-size:12px">Vazgeç</button>':'<button class="ds-dugme" type="button" data-odegeri="'+esc(m.id)+'" style="padding:5px 10px;font-size:12px">Ödemeyi Geri Al</button>'):'')+(Number(m.borc)>0?(odeId===m.id?'<span class="miss">Ödenen Tutar<span>Borç '+tl(m.borc)+' TL · eksik ya da fazla ödendiyse tutarı değiştirin</span></span><input type="text" inputmode="decimal" class="odetut" data-odetut="'+esc(m.id)+'" value="'+esc(ODETUT[m.id]!=null?ODETUT[m.id]:String(m.borc).replace('.',','))+'" aria-label="Ödenen Tutar" style="width:110px;padding:5px 8px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)"><input type="date" class="odetar" data-odetar="'+esc(m.id)+'" value="'+esc(ODETAR[m.id]||bugun())+'" max="'+bugun()+'" aria-label="Ödeme Tarihi" title="Para daha önce yattıysa o günü seçin" style="padding:4px 6px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)"><button data-odeok="'+esc(m.id)+'" data-y="eft" class="ds-dugme ana" style="padding:5px 10px;font-size:12px">EFT / Havale ile Ödedi</button><button data-odeok="'+esc(m.id)+'" data-y="kk" class="ds-dugme ana" style="padding:5px 10px;font-size:12px">Kredi Kartıyla Ödedi</button><button class="ds-dugme" data-odeno="1" style="padding:5px 10px;font-size:12px">Vazgeç</button>':'<button class="ds-dugme" data-ode="'+esc(m.id)+'" style="padding:5px 10px;font-size:12px">Ödendi</button>'):'')+sozBtn(m)+hatBtn(m)+'</div></div>'; }).join('');
 }
 
 const queue={};
 function write(cid,data){ queue[cid]=(queue[cid]||Promise.resolve()).then(()=>db.doc('crm/'+cid).update(data)).catch(e=>toast('Kaydedilemedi: '+(e&&e.code||'hata'))); return queue[cid]; }
-let tt, odeId=null, geriId=null, sozId=null; const ODETUT={}, ODETAR={}; function toast(s,lab,fn){ const t=$('toast'); t.textContent=s; if(lab){ const b=document.createElement('button'); b.textContent=lab; b.style.cssText='margin-left:12px;padding:3px 10px'; b.onclick=()=>{ t.hidden=true; fn(); }; t.appendChild(b); } t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,lab?9000:3500); }
+let tt, odeId=null, geriId=null, sozId=null; const ODETUT={}, ODETAR={}; function toast(s,lab,fn){ const t=$('toast'); t.textContent=s; if(lab){ const b=document.createElement('button'); b.textContent=lab; b.className='ds-dugme kucuk'; b.style.cssText='margin-left:12px'; b.onclick=()=>{ t.hidden=true; fn(); }; t.appendChild(b); } t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,lab?9000:3500); }
 function find(id){ return all().find(m=>m.id===id); }
 
 const acik=new Set();
@@ -1842,7 +1843,7 @@ $('list').addEventListener('click',e=>{
   const b=e.target.closest('[data-edit]'); if(b) openEdit(b.dataset.edit); });
 $('fBtn').onclick=()=>{ const b=$('fBtn').closest('.bar'), a=!b.classList.contains('fAc'); b.classList.toggle('fAc',a); $('fBtn').setAttribute('aria-expanded',a); };
 function fBtnCiz(){ $('fBtn').classList.toggle('on',$('sirala').value!=='borcAzalan'||!!$('sektor').value); }
-$('chips').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; filtreSec(b.dataset.f); });
+$('chips').addEventListener('click',e=>{ const b=e.target.closest('.ds-cip'); if(!b) return; filtreSec(b.dataset.f); });
 { let qT; $('q').addEventListener('input',()=>{ clearTimeout(qT); qT=setTimeout(render,160); }); }   // redraw when typing pauses, not on every key
 $('sektor').addEventListener('change',()=>{ filtreSec(filtre); render(); });
 try{ const s0=localStorage.getItem('sirala'); if(s0) $('sirala').value=s0; }catch(e){}
@@ -1887,7 +1888,7 @@ $('fEdit').addEventListener('submit',e=>{ e.preventDefault(); if(!db) return toa
   } else { cid=Object.keys(chunks).filter(k=>/^m\d+$/.test(k)).sort().pop()||'m0'; id='n'+Date.now().toString(36); }
   write(cid,{m:{[id]:v}}).then(()=>toast('Kaydedildi')); $('dEdit').close(); });
 let editOrig=null, odF='';
-function emlSatir(v){ const d=document.createElement('div'); d.className='eml'; d.innerHTML='<input type="email" autocomplete="off" placeholder="ornek@firma.com"><button type="button" class="link" aria-label="E-postayı Kaldır" title="Kaldır">Kaldır</button>'; d.querySelector('input').value=v||''; $('eMails').appendChild(d); return d; }
+function emlSatir(v){ const d=document.createElement('div'); d.className='eml'; d.innerHTML='<input type="email" autocomplete="off" placeholder="ornek@firma.com"><button type="button" class="ds-bag" aria-label="E-postayı Kaldır" title="Kaldır">Kaldır</button>'; d.querySelector('input').value=v||''; $('eMails').appendChild(d); return d; }
 function emlKur(s){ $('eMails').innerHTML=''; const a=String(s||'').trim().split(/[\s,;]+/).filter(Boolean); (a.length?a:['']).forEach(emlSatir); }
 $('eMailEkle').onclick=()=>{ emlSatir('').querySelector('input').focus(); };
 $('eMails').addEventListener('click',e=>{ const b=e.target.closest('.eml button'); if(!b) return; const r=b.parentElement; if($('eMails').children.length>1) r.remove(); else r.querySelector('input').value=''; prev(); });
@@ -2012,7 +2013,7 @@ function istat(ms,o){
 let gorunum='ozet';
 const GOR={ozet:'vOzet',musteri:'vList',hatirlatma:'vHat',asistan:'vAsis',istatistik:'vIst',takvim:'vTkv',gelir:'vGel',gider:'vGid',hareket:'vGid',kz:'vGid',kasa:'vGid',butce:'vGid'};
 function goster(v){ const deg=gorunum!==v; gorunum=v; for(const id of new Set(Object.values(GOR))) $(id).hidden=GOR[v]!==id; if(deg) window.scrollTo(0,0); document.querySelectorAll('.nv[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v)); try{ localStorage.setItem('gorunum',v); }catch(e){} render(); }
-function filtreSec(f){ { const b=document.querySelector('.sf[data-sf="'+f+'"]'), d=b&&b.closest('[data-gs]'); if(d&&!GA.has(d.dataset.gs)) gAc(d.dataset.gs,true); } if(f.startsWith('sk:')){ $('sektor').value=f.slice(3); f='hepsi'; } filtre=f; $('app').classList.add('fAcik'); document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f)); const sk=$('sektor').value; document.querySelectorAll('.sf[data-sf]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.sf.startsWith('sk:')?c.dataset.sf==='sk:'+sk:(c.dataset.sf===f&&!(f==='hepsi'&&sk)))); goster('musteri'); }
+function filtreSec(f){ { const b=document.querySelector('.sf[data-sf="'+f+'"]'), d=b&&b.closest('[data-gs]'); if(d&&!GA.has(d.dataset.gs)) gAc(d.dataset.gs,true); } if(f.startsWith('sk:')){ $('sektor').value=f.slice(3); f='hepsi'; } filtre=f; $('app').classList.add('fAcik'); document.querySelectorAll('.ds-cip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f)); const sk=$('sektor').value; document.querySelectorAll('.sf[data-sf]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.sf.startsWith('sk:')?c.dataset.sf==='sk:'+sk:(c.dataset.sf===f&&!(f==='hepsi'&&sk)))); goster('musteri'); }
 document.querySelectorAll('.nv[data-v]').forEach(b=>b.onclick=()=>{ let v=b.dataset.v, app=$('app');
 
   if(v==='musteri'){ if(gorunum==='musteri') app.classList.toggle('fAcik'); else app.classList.add('fAcik'); } else app.classList.remove('fAcik');
@@ -2076,11 +2077,11 @@ const IK={wa:'<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path fill=
 const YOL={eft:'EFT / Havale',kk:'Kredi Kartı'};
 const odYol=o=>o&&o.yontem&&YOL[o.yontem]?YOL[o.yontem]:o&&o.kaynak==='parasut'?'Paraşüt dökümü':'elle işaretlendi';
 const HATP={kesilecek:'<span class="pill p-sent">Hattı Kesilecek</span>',kesildi:'<span class="pill p-numara">Hattı Kesildi</span>',acilacak:'<span class="pill p-hazir">Hattı Açılacak</span>',kapandi:'<span class="pill p-krit">Hizmet Durduruldu</span>'};
-const hb2=(id,d,lab,pri)=>'<button data-hat="'+esc(id)+'" data-hd="'+d+'"'+(pri?' class="primary"':'')+' style="padding:5px 10px;font-size:12px">'+lab+'</button>';
+const hb2=(id,d,lab,pri)=>'<button data-hat="'+esc(id)+'" data-hd="'+d+'"'+(pri?' class="ds-dugme ana"':'')+' style="padding:5px 10px;font-size:12px">'+lab+'</button>';
 function sozBtn(m){ if(Number(m.borc)<=0||m.barter) return ''; const v=sozT(m), st='padding:4px 6px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)';
-  if(sozId!==m.id) return '<button type="button" data-soz="'+esc(m.id)+'" style="padding:5px 10px;font-size:12px">'+(v?'Sözü Değiştir':'Ödeme Sözü')+'</button>';
+  if(sozId!==m.id) return '<button class="ds-dugme" type="button" data-soz="'+esc(m.id)+'" style="padding:5px 10px;font-size:12px">'+(v?'Sözü Değiştir':'Ödeme Sözü')+'</button>';
   const yarin=new Date(Date.now()+864e5).toLocaleDateString('sv-SE');
-  return '<span class="miss">Ödeme Sözü<span>Firmanın ödeyeceğini söylediği gün</span></span><input type="date" data-soztar="'+esc(m.id)+'" value="'+esc(v||yarin)+'" min="'+bugun()+'" aria-label="Söz Tarihi" style="'+st+'"><input type="text" inputmode="decimal" data-soztut="'+esc(m.id)+'" value="'+esc(v&&Number(m.soz.tutar)>0?String(m.soz.tutar).replace('.',','):'')+'" placeholder="Tutar (İsteğe Bağlı)" aria-label="Söz Tutarı" style="width:150px;'+st+'"><button type="button" data-sozok="'+esc(m.id)+'" class="primary" style="padding:5px 10px;font-size:12px">Sözü Kaydet</button>'+(v?'<button type="button" data-sozsil="'+esc(m.id)+'" style="padding:5px 10px;font-size:12px">Sözü Kaldır</button>':'')+'<button type="button" data-sozno="1" style="padding:5px 10px;font-size:12px">Vazgeç</button>'; }
+  return '<span class="miss">Ödeme Sözü<span>Firmanın ödeyeceğini söylediği gün</span></span><input type="date" data-soztar="'+esc(m.id)+'" value="'+esc(v||yarin)+'" min="'+bugun()+'" aria-label="Söz Tarihi" style="'+st+'"><input type="text" inputmode="decimal" data-soztut="'+esc(m.id)+'" value="'+esc(v&&Number(m.soz.tutar)>0?String(m.soz.tutar).replace('.',','):'')+'" placeholder="Tutar (İsteğe Bağlı)" aria-label="Söz Tutarı" style="width:150px;'+st+'"><button type="button" data-sozok="'+esc(m.id)+'" class="ds-dugme ana" style="padding:5px 10px;font-size:12px">Sözü Kaydet</button>'+(v?'<button class="ds-dugme" type="button" data-sozsil="'+esc(m.id)+'" style="padding:5px 10px;font-size:12px">Sözü Kaldır</button>':'')+'<button class="ds-dugme" type="button" data-sozno="1" style="padding:5px 10px;font-size:12px">Vazgeç</button>'; }
 function hatBtn(m){ const d=hatD(m); if(m.barter) return '';
   if(d==='kesilecek') return hatMusBtn(m,uyariT,'Kesim Uyarısı','hat-uyari')+hb2(m.id,'kesildi','Kesildi Olarak İşaretle',1)+hb2(m.id,'','Kesim Listesinden Çıkar');
   if(d==='kesildi') return hatMusBtn(m,kisitT,'Hat Kısıtlandı','hat-kisit')+hb2(m.id,'acilacak','Hattı Açılacak')+hb2(m.id,'kapandi','Hizmeti Durdur');
@@ -2125,29 +2126,29 @@ function acListe(){ const g=new Date(Date.now()-14*864e5).toLocaleString('sv-SE'
 function acCiz(){ const el=$('acLst'); if(!el) return; const L=acListe(), bek=L.filter(m=>!m.hat.am).length, fm=s=>s?new Date(String(s).replace(' ','T')).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
   $('acN').textContent=bek?bek+' firmaya mesaj gönderilmedi':'Bekleyen mesaj yok';
   el.innerHTML='<div class="hl-g">'+(L.length?L.map(m=>{ const kn=hatKanal(m), sn=smsNolar(m), txt=doldur(acildiT,m,m.borc);
-    return '<div class="hl-r"><label style="cursor:default"><span>'+esc(m.ad)+'</span></label><span class="dur">Açıldı '+fm(m.hat.ac)+'</span>'+(m.hat.am?'<span class="dur ok2">Mesaj Gönderildi '+fm(m.hat.am)+'</span><button type="button" data-acgeri="'+esc(m.id)+'">Geri Al</button>':
-      (kn?'<a class="btn" style="padding:4px 10px;font-size:12px;text-decoration:none" target="_blank" rel="noopener" data-acwa="'+esc(m.id)+'" href="'+esc(waUrl(kn[1],encodeURIComponent(txt)))+'">WhatsApp · +'+esc(kn[1])+'</a>':'')+
-      (sn.length?'<button type="button" data-acsms="'+esc(m.id)+'">SMS ('+sn.length+')</button>':'')+'<button type="button" data-acok="'+esc(m.id)+'">Gönderildi</button>')+'</div>'; }).join(''):'<div class="hl-bos">Son 14 günde hattı açılan ve mesaj bekleyen firma yok.</div>')+
+    return '<div class="hl-r"><label style="cursor:default"><span>'+esc(m.ad)+'</span></label><span class="dur">Açıldı '+fm(m.hat.ac)+'</span>'+(m.hat.am?'<span class="dur ok2">Mesaj Gönderildi '+fm(m.hat.am)+'</span><button class="ds-dugme" type="button" data-acgeri="'+esc(m.id)+'">Geri Al</button>':
+      (kn?'<a class="ds-dugme" style="padding:4px 10px;font-size:12px;text-decoration:none" target="_blank" rel="noopener" data-acwa="'+esc(m.id)+'" href="'+esc(waUrl(kn[1],encodeURIComponent(txt)))+'">WhatsApp · +'+esc(kn[1])+'</a>':'')+
+      (sn.length?'<button class="ds-dugme" type="button" data-acsms="'+esc(m.id)+'">SMS ('+sn.length+')</button>':'')+'<button class="ds-dugme" type="button" data-acok="'+esc(m.id)+'">Gönderildi</button>')+'</div>'; }).join(''):'<div class="hl-bos">Son 14 günde hattı açılan ve mesaj bekleyen firma yok.</div>')+
     '<div class="hl-add"><input list="hatFirmalar" data-acadd="1" placeholder="Firma ekle: hattı açılan firmayı yazıp listeden seçin"></div></div>'; }
 function kisCiz(){ const el=$('kisLst'); if(!el) return; const L=hatListe('kesildi').filter(m=>!m.barter), bek=L.filter(m=>!(m.hat&&m.hat.km)).length, fm=s=>s?new Date(String(s).replace(' ','T')).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
   $('kisN').textContent=L.length?(bek?bek+' firmaya bildirilmedi · ':'')+L.length+' kısıtlı firma':'Kısıtlı firma yok';
   el.innerHTML='<div class="hl-g">'+(L.length?L.map(m=>{ const kn=hatKanal(m), sn=smsNolar(m), txt=doldur(kisitT,m,m.borc), km=m.hat&&m.hat.km;
-    return '<div class="hl-r"><label style="cursor:default"><span>'+esc(m.ad)+'</span></label><span class="amt2">'+tl(m.borc)+' TL</span><span class="dur">Kesildi '+fm(m.hat.t)+'</span>'+(km?'<span class="dur ok2">Bildirildi '+fm(km)+'</span><button type="button" data-kisgeri="'+esc(m.id)+'">Geri Al</button>':
-      (kn?'<a class="btn" style="padding:4px 10px;font-size:12px;text-decoration:none" target="_blank" rel="noopener" data-kiswa="'+esc(m.id)+'" href="'+esc(waUrl(kn[1],encodeURIComponent(txt)))+'">WhatsApp · +'+esc(kn[1])+'</a>':'')+
-      (sn.length?'<button type="button" data-kissms="'+esc(m.id)+'">SMS ('+sn.length+')</button>':'')+'<button type="button" data-kisok="'+esc(m.id)+'">Gönderildi</button>')+'</div>'; }).join(''):'<div class="hl-bos">Hattı kesilmiş firma yok.</div>')+'</div>'; }
+    return '<div class="hl-r"><label style="cursor:default"><span>'+esc(m.ad)+'</span></label><span class="amt2">'+tl(m.borc)+' TL</span><span class="dur">Kesildi '+fm(m.hat.t)+'</span>'+(km?'<span class="dur ok2">Bildirildi '+fm(km)+'</span><button class="ds-dugme" type="button" data-kisgeri="'+esc(m.id)+'">Geri Al</button>':
+      (kn?'<a class="ds-dugme" style="padding:4px 10px;font-size:12px;text-decoration:none" target="_blank" rel="noopener" data-kiswa="'+esc(m.id)+'" href="'+esc(waUrl(kn[1],encodeURIComponent(txt)))+'">WhatsApp · +'+esc(kn[1])+'</a>':'')+
+      (sn.length?'<button class="ds-dugme" type="button" data-kissms="'+esc(m.id)+'">SMS ('+sn.length+')</button>':'')+'<button class="ds-dugme" type="button" data-kisok="'+esc(m.id)+'">Gönderildi</button>')+'</div>'; }).join(''):'<div class="hl-bos">Hattı kesilmiş firma yok.</div>')+'</div>'; }
 function durCiz(){ const el=$('durLst'); if(!el) return; const L=hatListe('kapandi').filter(m=>!m.barter), bek=L.filter(m=>!(m.hat&&m.hat.dm)).length, fm=s=>s?new Date(String(s).replace(' ','T')).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
   $('durN').textContent=L.length?(bek?bek+' firmaya bildirilmedi · ':'')+L.length+' firmanın hizmeti durduruldu':'Hizmeti durdurulan firma yok';
   el.innerHTML='<div class="hl-g">'+(L.length?L.map(m=>{ const kn=hatKanal(m), sn=smsNolar(m), txt=doldur(durT,m,m.borc), dm=m.hat&&m.hat.dm;
-    return '<div class="hl-r"><label style="cursor:default"><span>'+esc(m.ad)+'</span></label><span class="amt2">'+tl(m.borc)+' TL</span><span class="dur">Durduruldu '+fm(m.hat.t)+'</span>'+(dm?'<span class="dur ok2">Bildirildi '+fm(dm)+'</span><button type="button" data-durgeri="'+esc(m.id)+'">Geri Al</button>':
-      (kn?'<a class="btn" style="padding:4px 10px;font-size:12px;text-decoration:none" target="_blank" rel="noopener" data-durwa="'+esc(m.id)+'" href="'+esc(waUrl(kn[1],encodeURIComponent(txt)))+'">WhatsApp · +'+esc(kn[1])+'</a>':'')+
-      (sn.length?'<button type="button" data-dursms="'+esc(m.id)+'">SMS ('+sn.length+')</button>':'')+'<button type="button" data-durok="'+esc(m.id)+'">Gönderildi</button>')+'</div>'; }).join(''):'<div class="hl-bos">Hizmeti durdurulan firma yok. Kısıtlı firmada "Hizmeti Durdur" ile buraya alınır.</div>')+'</div>'; }
+    return '<div class="hl-r"><label style="cursor:default"><span>'+esc(m.ad)+'</span></label><span class="amt2">'+tl(m.borc)+' TL</span><span class="dur">Durduruldu '+fm(m.hat.t)+'</span>'+(dm?'<span class="dur ok2">Bildirildi '+fm(dm)+'</span><button class="ds-dugme" type="button" data-durgeri="'+esc(m.id)+'">Geri Al</button>':
+      (kn?'<a class="ds-dugme" style="padding:4px 10px;font-size:12px;text-decoration:none" target="_blank" rel="noopener" data-durwa="'+esc(m.id)+'" href="'+esc(waUrl(kn[1],encodeURIComponent(txt)))+'">WhatsApp · +'+esc(kn[1])+'</a>':'')+
+      (sn.length?'<button class="ds-dugme" type="button" data-dursms="'+esc(m.id)+'">SMS ('+sn.length+')</button>':'')+'<button class="ds-dugme" type="button" data-durok="'+esc(m.id)+'">Gönderildi</button>')+'</div>'; }).join(''):'<div class="hl-bos">Hizmeti durdurulan firma yok. Kısıtlı firmada "Hizmeti Durdur" ile buraya alınır.</div>')+'</div>'; }
 function hatLstCiz(){ const el=$('hatLst'); if(!el) return; const fm=s=>s?new Date(s.replace(' ','T')).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
   const G=[['kesilecek','Kesilecekler',[['kesildi','Kesildi'],['','Listeden Çıkar']],1],['kesildi','Kesilenler',[['acilacak','Açılacağa Al'],['kapandi','Hizmeti Durdur'],['','Listeden Çıkar']],0],['kapandi','Hizmeti Durdurulanlar',[['acilacak','Açılacağa Al'],['kesildi','Kısıtlıya Geri Al']],0],['acilacak','Açılacaklar',[['','Hat Açıldı'],['kesildi','Kesik Kalsın']],1]];
-  el.innerHTML=(HPEND?'<div class="hl-onay"><b>WhatsApp\'ta mesajı gönderdiniz mi?</b> '+HPEND.ids.length+' firma ('+(HPEND.d==='kesilecek'?'Kesilecekler':'Açılacaklar')+')<span><button type="button" class="primary" data-hpok="1">Evet, Gönderdim</button><button type="button" data-hpno="1">Hayır, Gönderilmedi</button></span></div>':'')+G.map(([d,ad,bt,sec])=>{ const L=hatListe(d);
+  el.innerHTML=(HPEND?'<div class="hl-onay"><b>WhatsApp\'ta mesajı gönderdiniz mi?</b> '+HPEND.ids.length+' firma ('+(HPEND.d==='kesilecek'?'Kesilecekler':'Açılacaklar')+')<span><button type="button" class="ds-dugme ana" data-hpok="1">Evet, Gönderdim</button><button class="ds-dugme" type="button" data-hpno="1">Hayır, Gönderilmedi</button></span></div>':'')+G.map(([d,ad,bt,sec])=>{ const L=hatListe(d);
     return '<details class="hl-g" data-hg="'+d+'"'+(HAC.has(d)?' open':'')+'><summary><h4>'+ad+' <small>'+L.length+' firma'+(sec&&L.length?' · '+L.filter(m=>!hatBil(m)).length+' gönderilmedi':'')+'</small><i class="ok" aria-hidden="true"></i></h4></summary>'+(L.length?L.map(m=>{ const on=m.id in HSEL?HSEL[m.id]:!hatBil(m);
       return '<div class="hl-r">'+(sec?'<label><input type="checkbox" data-hsel="'+esc(m.id)+'"'+(on?' checked':'')+'><span>'+esc(m.ad)+'</span></label>':'<label style="cursor:default"><span>'+esc(m.ad)+'</span></label>')+
         '<span class="amt2">'+tl(m.borc)+' TL</span>'+(sec?'<span class="dur'+(hatBil(m)?' ok2':'')+'">'+(hatBil(m)?'Yusuf\'a Gönderildi '+fm(m.hat.y.t):'Gönderilmedi')+'</span>':'')+
-        bt.map(([nd,lb])=>'<button type="button" data-hl="'+esc(m.id)+'" data-hd="'+nd+'">'+lb+'</button>').join('')+'</div>'; }).join(''):'<div class="hl-bos">Liste boş.</div>')+
+        bt.map(([nd,lb])=>'<button class="ds-dugme" type="button" data-hl="'+esc(m.id)+'" data-hd="'+nd+'">'+lb+'</button>').join('')+'</div>'; }).join(''):'<div class="hl-bos">Liste boş.</div>')+
       (d==='kesildi'?'':'<div class="hl-add"><input list="hatFirmalar" data-hadd="'+d+'" placeholder="Firma ekle: adını yazıp listeden seçin"></div>')+'</details>'; }).join('');
   $('hatFirmalar').innerHTML=all().filter(m=>!m.barter).sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr')).map(m=>'<option value="'+esc(m.ad)+'">').join(''); }
 const KANAD={wa:['wa','WhatsApp'],y:['wa','WhatsApp'],g1:['wa','WhatsApp'],g2:['wa','WhatsApp'],g3:['wa','WhatsApp'],'wa-toplu':['wa','WhatsApp (Toplu)'],sms:['sms','SMS'],'sms-toplu':['sms','SMS (Toplu)'],mail:['mail','E-posta'],'mail-toplu':['mail','E-posta (Toplu)']};
@@ -2179,7 +2180,7 @@ function smsEkle(m,txt,tur){ if(!db||!m||m.barter) return 0; const nolar=[...new
 function smsIptal(eid){ if(!db||!SMSQ[eid]) return; SMSQ[eid]=Object.assign({},SMSQ[eid],{durum:'iptal'}); db.doc('crm/sms').update({q:{[eid]:{durum:'iptal'}}}).catch(()=>toast('Çıkarılamadı.')); render(); }
 function smsCiz(){ const b=Object.entries(SMSQ).filter(([,v])=>v&&v.durum==='bekliyor').sort((a,b)=>String(a[1].t).localeCompare(String(b[1].t))), g=Object.values(SMSQ).filter(v=>v&&v.durum==='gonderildi').length;
   if(!$('smsN')) return; $('smsN').textContent=b.length+' SMS gönderilmeyi bekliyor'+(g?' · '+g+' gönderildi':'');
-  $('smsL').innerHTML=b.length?b.map(([k,v])=>'<div class="si"><span title="'+esc(v.metin)+'">'+esc(v.ad)+'</span><em>+'+esc(v.no)+' · '+esc(String(v.t).slice(5,16))+'</em><button data-smsx="'+esc(k)+'" style="padding:3px 9px;font-size:12px">Çıkar</button></div>').join(''):'<div class="sub">Kuyruk boş.</div>'; }
+  $('smsL').innerHTML=b.length?b.map(([k,v])=>'<div class="si"><span title="'+esc(v.metin)+'">'+esc(v.ad)+'</span><em>+'+esc(v.no)+' · '+esc(String(v.t).slice(5,16))+'</em><button class="ds-dugme" data-smsx="'+esc(k)+'" style="padding:3px 9px;font-size:12px">Çıkar</button></div>').join(''):'<div class="sub">Kuyruk boş.</div>'; }
 const KANAL_SIRA=['y','wa','g1','g2','g3'];
 const kanalSec=m=>{ const t=m.tel||{}; for(const mob of [true,false]) for(const k of KANAL_SIRA){ const n=telNorm(t[k]); if(n.length===12&&(!mob||n.startsWith('905'))) return [k,n]; } return null; };
 const kanalNo=m=>{ const x=kanalSec(m); return x?x[1]:''; };
@@ -2201,7 +2202,7 @@ function takvimCiz(ms){ const {A,akt,sonraki}=aktifAdim(); const fmt=g=>g+' '+ne
   $('tkKart').innerHTML=A.liste.map(x=>{ const gon=say(x.sid), bek=x.gun<=A.bugun?adimHedef(ms,x.sid,A.ay).filter(y=>!y.neden).length:null, on=akt&&x.sid===akt.sid;
     const dur=on?['p-on','Şu an aktif']:x.gun<=A.bugun?['p-yok','Tarihi geçti']:x===sonraki?['p-sent','Sıradaki']:['p-yok','Bekliyor'];
     return '<div class="adm'+(on?' on':x.gun<=A.bugun?' gec':'')+'"><div class="tar"><b>'+x.gun+'</b><span>'+esc(ayAd)+'</span></div><div class="ic"><div class="bs"><b>'+esc(x.ad)+'</b><span class="pill '+dur[0]+'">'+dur[1]+'</span></div><div class="ac">'+esc(ACK[x.sid]||'')+'</div><div class="sy">'+gon+' firmaya gönderildi'+(bek===null?' · tarihi gelince açılır':(on?' · '+bek+' firma bekliyor':' · '+bek+' firma almadı (aktif adım gönderilirse gerek kalmaz)'))+'</div></div>'+
-      '<div class="bt">'+(bek&&on?'<button class="primary" data-gon="'+x.sid+'">Gönder ('+bek+')</button>':bek?'<button data-gon="'+x.sid+'" title="Bu adımın tarihi geçti. Aynı firmaya kısa sürede birden fazla mesaj gitmemesi için önce aktif adımı gönderin.">Yine de Gönder ('+bek+')</button>':'')+'<button data-onz="'+x.sid+'">Mesajı Gör</button></div><pre class="prev" data-onzk="'+x.sid+'" hidden></pre></div>'; }).join('');
+      '<div class="bt">'+(bek&&on?'<button class="ds-dugme ana" data-gon="'+x.sid+'">Gönder ('+bek+')</button>':bek?'<button class="ds-dugme" data-gon="'+x.sid+'" title="Bu adımın tarihi geçti. Aynı firmaya kısa sürede birden fazla mesaj gitmemesi için önce aktif adımı gönderin.">Yine de Gönder ('+bek+')</button>':'')+'<button class="ds-dugme" data-onz="'+x.sid+'">Mesajı Gör</button></div><pre class="prev" data-onzk="'+x.sid+'" hidden></pre></div>'; }).join('');
   const fbn=fbHedef(ms,A.ay).filter(y=>!y.neden).length; $('tkFbN').textContent=say('fb')+' firmaya gönderildi · '+fbn+' firma bekliyor'; $('tkFb').textContent='Gönder ('+fbn+')'; $('tkFb').disabled=!fbn;
   $('tkTskN').textContent='Bugün ödeyen '+tskHedef(ms).filter(y=>!y.neden).length+' firma teşekkür bekliyor'; $('tkLim').textContent=(Number(TK.lim)||20)+' mesaj';
   $('gbHatT').textContent=$('tkBas').textContent; $('gbHatA').textContent=$('tkAlt').textContent; $('nvHat').textContent=akt?adimHedef(ms,akt.sid,A.ay).filter(x=>!x.neden).length:'';
@@ -2217,10 +2218,10 @@ function topAc(tur,sidOver){ const ms=all(); ms.forEach(m=>{ const o=m.odeme&&Nu
   TOP={tur,sid,ay:A.ay,tpl,kn,hed,waI:0}; durdur=false;
   $('tTit').textContent=ad; $('tDur').hidden=true;
   $('tAlt').textContent=hed.length?'Bu adımın mesajı henüz gitmemiş '+hed.length+' firma. Göndermek istemediklerinizin işaretini kaldırın.':'Bu adım için bekleyen firma yok.';
-  $('tList').innerHTML=hed.map((x,i)=>'<label data-ti="'+i+'"><input type="checkbox" data-i="'+i+'"'+(x.neden?' disabled':' checked')+'><span>'+esc(x.m.ad)+'</span><button type="button" class="tkal" data-tkal="'+i+'" title="Listeden kaldır: bu firmaya bu mesaj gönderilmesin" aria-label="Listeden Kaldır">Kaldır</button><em>'+(x.neden?esc(x.neden):(x.mail.length||x.tel||smsNolar(x.m).length)?'<span class="kan">'+(x.tel?'<i title="WhatsApp">'+IK.wa+'</i>':'')+(smsNolar(x.m).length?'<i title="SMS: '+smsNolar(x.m).length+' numara">'+IK.sms+(smsNolar(x.m).length>1?smsNolar(x.m).length:'')+'</i>':'')+(x.mail.length?'<i title="E-posta">'+IK.mail+'</i>':'')+'</span>':'iletişim yok')+' · '+tl(tur==='tsk'?x.m.odeme.tutar:x.m.borc)+'</em></label>').join('')||'<div class="bos" style="padding:10px">Liste boş.</div>';
+  $('tList').innerHTML=hed.map((x,i)=>'<label data-ti="'+i+'"><input type="checkbox" data-i="'+i+'"'+(x.neden?' disabled':' checked')+'><span>'+esc(x.m.ad)+'</span><button type="button" class="ds-dugme tkal" data-tkal="'+i+'" title="Listeden kaldır: bu firmaya bu mesaj gönderilmesin" aria-label="Listeden Kaldır">Kaldır</button><em>'+(x.neden?esc(x.neden):(x.mail.length||x.tel||smsNolar(x.m).length)?'<span class="kan">'+(x.tel?'<i title="WhatsApp">'+IK.wa+'</i>':'')+(smsNolar(x.m).length?'<i title="SMS: '+smsNolar(x.m).length+' numara">'+IK.sms+(smsNolar(x.m).length>1?smsNolar(x.m).length:'')+'</i>':'')+(x.mail.length?'<i title="E-posta">'+IK.mail+'</i>':'')+'</span>':'iletişim yok')+' · '+tl(tur==='tsk'?x.m.odeme.tutar:x.m.borc)+'</em></label>').join('')||'<div class="bos" style="padding:10px">Liste boş.</div>';
   topSay(); topKalCiz(); if(!$('dTop').open) $('dTop').showModal(); }
 function topKal(){ if(!TOP) return []; const t=bugun(); return all().filter(m=>TOP.tur==='tsk'?m.tskAtla===t:(m.asama&&m.asama[TOP.ay]&&m.asama[TOP.ay][TOP.sid]&&m.asama[TOP.ay][TOP.sid].k==='atla')).sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr')); }
-function topKalCiz(){ const el=$('tKal'); if(!el) return; const L=topKal(); el.innerHTML=L.length?'<details><summary>Kaldırılanlar ('+L.length+')</summary>'+L.map(m=>'<div class="tkal-r"><span>'+esc(m.ad)+'</span><button type="button" data-tgeri="'+esc(m.id)+'">Listeye Geri Al</button></div>').join('')+'</details>':''; }
+function topKalCiz(){ const el=$('tKal'); if(!el) return; const L=topKal(); el.innerHTML=L.length?'<details><summary>Kaldırılanlar ('+L.length+')</summary>'+L.map(m=>'<div class="tkal-r"><span>'+esc(m.ad)+'</span><button class="ds-dugme" type="button" data-tgeri="'+esc(m.id)+'">Listeye Geri Al</button></div>').join('')+'</details>':''; }
 const secili=()=>TOP?[...$('tList').querySelectorAll('input:checked')].map(c=>TOP.hed[+c.dataset.i]):[];
 const tutarOf=x=>TOP.tur==='tsk'?x.m.odeme.tutar:x.m.borc;
 function waBugun(){ const t=bugun(); return all().filter(m=>m.son&&m.son.k==='wa-toplu'&&String(m.son.t).slice(0,10)===t).length; }
@@ -2316,7 +2317,7 @@ function tkvCiz(ms){ if(!$('tkvGrid')) return; const bug=bugun(); if(!TKV.ay) TK
     s+='<button type="button" class="g'+(L.length?(t>=mx*0.5?' cok':' var'):'')+(k===bug?' bugun':'')+(k===TKV.gun?' sec':'')+'" data-tkv="'+k+'" title="'+(L.length?L.length+' ödeme · '+tl(t)+' TL':'Ödeme yok')+'"><span class="n">'+d+'</span>'+(L.length?'<span class="t">'+tlK(t)+'</span><span class="f">'+new Set(L.map(e=>e.id)).size+' firma</span>':'')+'</button>'; }
   $('tkvGrid').innerHTML=s;
   const L=(TKV.gun&&G[TKV.gun])||[];
-  $('tkvGun').innerHTML=TKV.gun?'<h3 style="margin:8px 0 4px;font-size:14px">'+new Date(TKV.gun+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})+' · '+(L.length?L.length+' ödeme, '+tl(L.reduce((a,e)=>a+Number(e.tutar),0))+' TL':'ödeme yok')+'</h3><div class="gl">'+L.slice().sort((a,b)=>String(b.t).localeCompare(String(a.t))).map(e=>'<div class="r" data-mus="'+esc(e.id)+'"><span class="a">'+esc(e.ad||(find(e.id)||{}).ad||'')+'</span><span class="s">'+esc(String(e.t).slice(11,16))+' · '+esc(YOL[e.yontem]||(e.k==='parasut'?'Kredi Kartı (Paraşüt)':'Yöntem Girilmemiş'))+(!e.yontem&&e._eid?'</span><span class="s" style="display:flex;gap:6px"><button type="button" data-yfix="eft" data-did="'+esc(e._did)+'" data-eid="'+esc(e._eid)+'" data-id="'+esc(e.id)+'" data-t="'+esc(e.t)+'" style="padding:1px 8px;font-size:11px">EFT</button><button type="button" data-yfix="kk" data-did="'+esc(e._did)+'" data-eid="'+esc(e._eid)+'" data-id="'+esc(e.id)+'" data-t="'+esc(e.t)+'" style="padding:1px 8px;font-size:11px">Kredi Kartı</button>':'')+(e.kismi?' · Kısmi':'')+'</span><span class="v">'+tl(e.tutar)+'</span></div>').join('')+'</div>':''; }
+  $('tkvGun').innerHTML=TKV.gun?'<h3 style="margin:8px 0 4px;font-size:14px">'+new Date(TKV.gun+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})+' · '+(L.length?L.length+' ödeme, '+tl(L.reduce((a,e)=>a+Number(e.tutar),0))+' TL':'ödeme yok')+'</h3><div class="gl">'+L.slice().sort((a,b)=>String(b.t).localeCompare(String(a.t))).map(e=>'<div class="r" data-mus="'+esc(e.id)+'"><span class="a">'+esc(e.ad||(find(e.id)||{}).ad||'')+'</span><span class="s">'+esc(String(e.t).slice(11,16))+' · '+esc(YOL[e.yontem]||(e.k==='parasut'?'Kredi Kartı (Paraşüt)':'Yöntem Girilmemiş'))+(!e.yontem&&e._eid?'</span><span class="s" style="display:flex;gap:6px"><button class="ds-dugme" type="button" data-yfix="eft" data-did="'+esc(e._did)+'" data-eid="'+esc(e._eid)+'" data-id="'+esc(e.id)+'" data-t="'+esc(e.t)+'" style="padding:1px 8px;font-size:11px">EFT</button><button class="ds-dugme" type="button" data-yfix="kk" data-did="'+esc(e._did)+'" data-eid="'+esc(e._eid)+'" data-id="'+esc(e.id)+'" data-t="'+esc(e.t)+'" style="padding:1px 8px;font-size:11px">Kredi Kartı</button>':'')+(e.kismi?' · Kısmi':'')+'</span><span class="v">'+tl(e.tutar)+'</span></div>').join('')+'</div>':''; }
 function gbCiz(ms,o){ if(!$('vTkv').hidden) tkvCiz(ms); if($('vOzet').hidden) return;
   const {A,akt}=aktifAdim(); $('gbAdim').innerHTML=$('tkAdim').innerHTML; $('gbGun').textContent=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
   const Y=[];
@@ -2332,7 +2333,7 @@ function gbCiz(ms,o){ if(!$('vTkv').hidden) tkvCiz(ms); if($('vOzet').hidden) re
   else Y.push(['var(--muted)','Paraşüt borç dökümü bu sistemde hiç güncellenmedi','Güncelle',()=>$('btnBorc').click()]);
   $('gbYapT').textContent=borcGuncel?'Borçlar en son '+zm(borcGuncel)+' güncellendi':'Sistemin bulduğu bekleyen işler';
   window.__gbY=Y.map(y=>y[3]);
-  $('gbYap').innerHTML=Y.length?Y.map((y,i)=>'<div class="r"><span class="a w"><i class="dot" style="background:'+y[0]+'"></i>'+esc(y[1])+'</span><button data-gby="'+i+'">'+y[2]+'</button></div>').join(''):'<div class="bos">Bugün bekleyen iş yok.</div>';
+  $('gbYap').innerHTML=Y.length?Y.map((y,i)=>'<div class="r"><span class="a w"><i class="dot" style="background:'+y[0]+'"></i>'+esc(y[1])+'</span><button class="ds-dugme" data-gby="'+i+'">'+y[2]+'</button></div>').join(''):'<div class="bos">Bugün bekleyen iş yok.</div>';
   const od=ms.filter(m=>m.od).sort((a,b)=>String(b.odeme.t).localeCompare(String(a.odeme.t))).slice(0,5);
   $('gbOd').innerHTML=od.length?od.map(m=>'<div class="r" data-mus="'+esc(m.id)+'"><span class="a">'+esc(m.ad)+'</span><span class="s">'+zm(m.odeme.t)+' · '+esc(odYol(m.odeme))+'</span><span class="v">'+tl(m.odeme.tutar)+'</span></div>').join(''):'<div class="bos">Henüz ödendi işaretlenen firma yok.</div>';
   const sn=ms.filter(m=>m.son&&m.son.t).sort((a,b)=>String(b.son.t).localeCompare(String(a.son.t))).slice(0,5);
@@ -2416,11 +2417,11 @@ function esKartlar(){ const ids=new Set(all().map(m=>m.id)), ad={}; all().forEac
   const L=Object.entries(ES.b||{}).map(([k,u])=>({k,u,n:Object.keys(u.h||{}).length,t:Object.values(u.h||{}).reduce((s,x)=>s+(+x[1]||0),0)})).sort((a,b)=>((b.u.o||[]).length>0)-((a.u.o||[]).length>0)||b.n-a.n||b.t-a.t); if(!L.length) return '';
   const kart=({k,u,n,t})=>'<div class="es-k" data-esk="'+esc(k)+'"><div class="es-b"><b>'+esc(u.ad)+'</b><span class="pill '+(u.k==='k'?'p-sent':'p-hazir')+'">'+(u.k==='k'?'Kredi Kartı':'Havale')+'</span><small>'+n+' ay · toplam '+asTl(t)+' TL</small></div>'+
     '<div class="es-o">'+Object.keys(u.h).sort().map(ym=>'<span>'+AS_AY[+ym.slice(5)-1].slice(0,3)+' '+u.h[ym][0]+' · '+asTl(u.h[ym][1])+' TL</span>').join('')+'</div>'+
-    '<div class="es-s">'+(u.o||[]).filter(i=>ids.has(i)).map(i=>'<button type="button" class="primary" data-ese="'+esc(i)+'">Evet: '+esc(ad[i])+'</button>').join('')+
-    '<input list="esFirmalar" placeholder="Firma Adı Yazın" aria-label="Firma Adı"><button type="button" data-ese="">Eşleştir</button><button type="button" data-ese="-">Müşteri Değil</button></div></div>';
+    '<div class="es-s">'+(u.o||[]).filter(i=>ids.has(i)).map(i=>'<button type="button" class="ds-dugme ana" data-ese="'+esc(i)+'">Evet: '+esc(ad[i])+'</button>').join('')+
+    '<input list="esFirmalar" placeholder="Firma Adı Yazın" aria-label="Firma Adı"><button class="ds-dugme" type="button" data-ese="">Eşleştir</button><button class="ds-dugme" type="button" data-ese="-">Müşteri Değil</button></div></div>';
   const G=esTum?L:L.slice(0,5);
   return '<section class="kart as-bol"><h3>Kimin Adına Ödedi? <em class="as-say">'+L.length+'</em><small>Bu kişi ve firmaların ödemesi bir müşteri kartıyla eşleşmedi. Hangi firma adına ödediğini seçin; sistem bundan sonra hatırlar.</small></h3>'+G.map(kart).join('')+
-    (L.length>5?'<button type="button" class="es-tum" data-estum="1">'+(esTum?'Daha Az Göster':'Tümünü Göster ('+L.length+')')+'</button>':'')+
+    (L.length>5?'<button type="button" class="ds-dugme es-tum" data-estum="1">'+(esTum?'Daha Az Göster':'Tümünü Göster ('+L.length+')')+'</button>':'')+
     '<datalist id="esFirmalar">'+all().map(m=>'<option value="'+esc(m.ad)+'"></option>').join('')+'</datalist></section>'; }
 async function esEsle(k,id,yazi){ const u=(ES.b||{})[k]; if(!u) return;
   if(id===''){ const q=String(yazi||'').trim().toLocaleLowerCase('tr'); const L=all().filter(m=>String(m.ad||'').trim().toLocaleLowerCase('tr')===q); if(L.length!==1) return toast(q?'Firma bulunamadı; listeden seçin':'Önce firma adını yazın'); id=L[0].id; }
@@ -2730,7 +2731,7 @@ const gdTl=v=>(v<0?'−':'')+tl(Math.abs(v))+' TL';
 function gdCiz(){ if(!GD_ALAN[gorunum]) return; if(!gdBasladi) gdBasla(); const alan=gorunum, t=alan==='gider'?gdTab:alan==='hareket'?hrTab:alan==='kasa'?'kasa':alan==='butce'?'butce':'kz';
   const ym=gdAyRef(); $('gdAy').textContent=gdAyAd(ym); $('gdOnce').disabled=ym<=GD_BAS_AY; document.querySelector('#vGid .gd-ay').hidden=alan==='butce';
   document.querySelectorAll('.sf[data-gt]').forEach(b=>b.setAttribute('aria-pressed',alan!=='gelir'&&GD_ALAN[alan].tabs.some(x=>x[0]===b.dataset.gt)&&b.dataset.gt===t&&(b.dataset.eb||'')===(t==='etk'?gdEtkB:'')));
-  $('app').classList.toggle('eAcik',t==='etk'); const TB=GD_ALAN[alan].tabs, tw=document.querySelector('#vGid .gd-tabs'); tw.hidden=!TB.length; tw.innerHTML=TB.map(([k,a])=>'<button class="tab" role="tab" data-gt="'+k+'" aria-selected="'+(k===t)+'">'+a+(k==='har'?'<em id="gdBekSay" hidden></em>':'')+'</button>').join('');
+  $('app').classList.toggle('eAcik',t==='etk'); const TB=GD_ALAN[alan].tabs, tw=document.querySelector('#vGid .gd-tabs'); tw.hidden=!TB.length; tw.innerHTML=TB.map(([k,a])=>'<button class="ds-sekme" role="tab" data-gt="'+k+'" aria-selected="'+(k===t)+'">'+a+(k==='har'?'<em id="gdBekSay" hidden></em>':'')+'</button>').join('');
   document.querySelector('#vGid .gd-ust h2').textContent=GD_ALAN[alan].ad+(TB.length?' · '+(TB.find(x=>x[0]===t)||TB[0])[1]:'')+(t==='etk'&&gdEtkB?' · '+GD_BSL[gdEtkB]:'');
   const ic=$('gdIc');
   if(gdHata==='yetki'){ ic.innerHTML='<div class="gd-bos">Bu bölümü yalnızca yönetici ve muhasebe görebilir.</div>'; return; }
@@ -2745,7 +2746,7 @@ function gdBorcKart(p,ym,n){ const ays=Array.from({length:n},(_,i)=>gdAyEkle(ym,
   const alt=p.tur==='kart'&&p.devam?(()=>{ const ks=Object.keys(p.t).sort(), sm=ks[ks.length-1]; return gdAyAd(sm)+'\'dan sonra her ay '+tl(+p.t[sm])+' TL'; })():ka?(ka+' ödeme kaldı · son ödeme '+gdAyAd(son)):'Bitti';
   return '<div class="gd-borc k-'+esc(p.kaynak||'diger')+'" data-pid="'+esc(p.id)+'"><div class="bb"><div><b>'+esc(p.ad)+'</b><small>'+esc([GD_KAYNAK[p.kaynak]||'',gdGunYaz(p.gun)].filter(Boolean).join(' · '))+'</small></div><div class="bt"><small>'+gdAyAd(ym)+'</small><b>'+tl(v)+' TL</b></div></div>'+
     '<div class="gd-mini">'+vs.map((x,i)=>'<div title="'+gdAyAd(ays[i])+': '+tlR(x)+' TL"><i style="height:'+(x*100/mx).toFixed(1)+'%"'+(x?'':' class="z"')+'></i><span>'+GD_AYAD[+ays[i].slice(5)-1].slice(0,3)+'</span></div>').join('')+'</div>'+
-    '<div class="bf"><span>'+esc(alt)+'</span>'+(p.tur==='taksit'&&kal?'<span>Kalan borç <b>'+tl(kal)+' TL</b></span>':'')+'<span class="bd"><button type="button" class="link" data-ga="plan-duz">Düzenle</button><button type="button" class="link" data-ga="plan-sil">Sil</button></span></div>'+(p.not?'<details class="gd-notd"><summary>Not</summary><div>'+esc(p.not)+'</div></details>':'')+'</div>'; }
+    '<div class="bf"><span>'+esc(alt)+'</span>'+(p.tur==='taksit'&&kal?'<span>Kalan borç <b>'+tl(kal)+' TL</b></span>':'')+'<span class="bd"><button type="button" class="ds-bag" data-ga="plan-duz">Düzenle</button><button type="button" class="ds-bag" data-ga="plan-sil">Sil</button></span></div>'+(p.not?'<details class="gd-notd"><summary>Not</summary><div>'+esc(p.not)+'</div></details>':'')+'</div>'; }
 function gdCizAy(ic,ym){ const o=gdAyOzet(ym), sonAy=gdAyEkle(ym,1)+'-01 00:00', bu=ym===gdBugunYm(), dv=GDA.devir, AP=gdAyPlani(ym), as=GDA.altSinir||200000, k=dv?gdKasa(sonAy):null, kal=AP.kalan+AP.kalanTah;
   let h='';
   if(dv){ const f=k.top-kal-as;
@@ -2779,13 +2780,13 @@ function gdKasaCizgi(G,as){ if(G.length<2) return '<div class="bos2">Seyir çizg
     vs.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(i===mi||i===vs.length-1?4:10)+'" fill="'+(i===mi?(v<as?'var(--bad)':'var(--warn,var(--send))'):i===vs.length-1?'var(--send)':'transparent')+'" stroke="'+(i===mi||i===vs.length-1?'var(--surface)':'none')+'" stroke-width="2" data-tip="'+gdTr(G[i].g)+' gün sonu: '+tl(v)+' TL · giren '+tl(G[i].gir)+' · çıkan '+tl(G[i].cik)+(i===mi?' · ayın en düşük günü':'')+'"/>').join('')+
     '<text x="'+(X(vs.length-1)+8)+'" y="'+(Y(vs[vs.length-1])+4)+'" style="fill:var(--fg);font-weight:700">'+kisaT(vs[vs.length-1])+'</text>'+
     '<text x="'+L+'" y="'+(H-6)+'">'+gdTr(G[0].g).slice(0,5)+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end">'+gdTr(G[G.length-1].g).slice(0,5)+'</text></svg>'; }
-function gdCizKasa(ic,ym){ const dv=GDA.devir; if(!dv){ ic.innerHTML='<div class="gd-bos">Kasa, 1 Aralık 2026 kasa devri girilince görünür.<br><button type="button" class="primary" data-ga="devir" style="margin-top:10px">Kasa Devrini Gir</button></div>'; return; }
+function gdCizKasa(ic,ym){ const dv=GDA.devir; if(!dv){ ic.innerHTML='<div class="gd-bos">Kasa, 1 Aralık 2026 kasa devri girilince görünür.<br><button type="button" class="ds-dugme ana" data-ga="devir" style="margin-top:10px">Kasa Devrini Gir</button></div>'; return; }
   const bu=ym===gdBugunYm(), sonAy=gdAyEkle(ym,1)+'-01 00:00', k=gdKasa(sonAy), kb=gdKasa(ym+'-01 00:00'), as=GDA.altSinir||200000, AP=gdAyPlani(ym), kal=AP.kalan+AP.kalanTah, f=k.top-kal-as, hs=gdHisse(sonAy), o=gdAyOzet(ym), fark=k.top-kb.top;
-  let h='<div class="gd-kasa"><div class="top"><span>'+(bu?'Kasa (Şu An)':'Ay Sonu Kasa')+'</span><b>'+gdTl(k.top)+'</b><span>Ay başı '+gdTl(kb.top)+' · <b style="font-size:13px;color:'+(fark>=0?'var(--good)':'var(--bad)')+'">'+(fark>=0?'+':'−')+tl(Math.abs(fark))+' TL</b></span><button type="button" style="margin-left:auto" data-ga="devir">Devri Düzenle</button></div>'+
+  let h='<div class="gd-kasa"><div class="top"><span>'+(bu?'Kasa (Şu An)':'Ay Sonu Kasa')+'</span><b>'+gdTl(k.top)+'</b><span>Ay başı '+gdTl(kb.top)+' · <b style="font-size:13px;color:'+(fark>=0?'var(--good)':'var(--bad)')+'">'+(fark>=0?'+':'−')+tl(Math.abs(fark))+' TL</b></span><button class="ds-dugme" type="button" style="margin-left:auto" data-ga="devir">Devri Düzenle</button></div>'+
     '<div class="alt"><div>DenizBank Vadesiz<b>'+gdTl(k.banka)+'</b></div><div>Gecelik Vadeli<b>'+gdTl(k.kaptan)+'</b><small>Kasa içi, faiz işler</small></div><div>Elde Nakit<b>'+gdTl(k.nakit)+'</b></div>'+gdIyzKutu()+
     '<div>Hisse / Yatırım (Kasa Dışı)<b>'+gdTl(hs.v)+'</b><small>'+(hs.canli?'HEDGE FUND · '+esc(hs.t?gdTr(hs.t.slice(0,10))+' '+hs.t.slice(11,16):''):'Devir + aktarımlar')+(o.yatirim?' · bu ay '+tl(o.yatirim)+' TL gönderildi':'')+'</small></div></div></div>';
-  if(bu) h+='<div class="gd-bas gd-bas3"><div class="k"><span>Ay Sonuna Kadar Ödenecek</span><b>'+tl(kal)+' TL</b><em>'+(AP.kalanTah?'Değişkenler tahmini · ':'')+'<button type="button" class="link" data-gt="ay">Ödemeler ›</button></em></div>'+
-    '<div class="k"><span>Alt Sınır</span><b>'+tl(as)+' TL</b><em>Kasa her gün bunun üstünde kalmalı · <button type="button" class="link" data-ga="alt-sinir">Değiştir</button></em></div>'+
+  if(bu) h+='<div class="gd-bas gd-bas3"><div class="k"><span>Ay Sonuna Kadar Ödenecek</span><b>'+tl(kal)+' TL</b><em>'+(AP.kalanTah?'Değişkenler tahmini · ':'')+'<button type="button" class="ds-bag" data-gt="ay">Ödemeler ›</button></em></div>'+
+    '<div class="k"><span>Alt Sınır</span><b>'+tl(as)+' TL</b><em>Kasa her gün bunun üstünde kalmalı · <button type="button" class="ds-bag" data-ga="alt-sinir">Değiştir</button></em></div>'+
     '<div class="k"><span>Bugün Birikime Gönderilebilir</span><b style="color:'+(f>0?'var(--good)':'var(--bad)')+'">'+(f>0?tl(f)+' TL':'Yok')+'</b><em>Kasa − ödenecekler − alt sınır; gelmemiş tahsilat sayılmaz</em></div></div>';
   const G=gdKasaGun(ym), en=G.reduce((a,x)=>x.v<a.v?x:a,G[0]||{v:0,g:''});
   h+='<div class="kart"><h3>Gün Gün Kasa<small>Her günün sonunda bankada ve elde olan para (hisse hariç). Kırmızı kesik çizgi alt sınır.'+(G.length?' En düşük gün '+gdTr(en.g)+': '+tl(en.v)+' TL'+(en.v<as?' — alt sınırın altında':''):'')+'</small></h3>'+gdKasaCizgi(G,as)+
@@ -2808,7 +2809,7 @@ function gdCizKZ(ic,ym){ let ilk=[...Object.keys(typeof LOG!=='undefined'?LOG:{}
   const anapara=say(x=>gdSatirlarP(x.m).filter(r=>r.tu<0&&(r.kl==='kart-odeme'||r.kl==='borc-taksit'||r.kl==='ticari-kredi')&&(r.k==='deniz'||r.k==='nakit')).reduce((s,r)=>s-r.tu,0));
   let acik=[]; try{ acik=JSON.parse(localStorage.getItem('kzAcik')||'[]'); }catch(e){}
   const grup=(id,ad,dot,vals,rows)=>{ const ac=acik.includes(id); return '<tr class="bas kzg'+(ac?' acik':'')+'" data-kzg="'+id+'" tabindex="0" role="button" aria-expanded="'+ac+'"><td><span class="kzo" aria-hidden="true"></span>'+(dot?'<i class="gd-dot b-'+dot+'"></i> ':'')+ad+'</td>'+vals.map(v=>'<td class="n">'+(Math.abs(v)<0.005?'—':gdTl(v).replace(' TL',''))+'</td>').join('')+'<td class="n tt">'+(Math.abs(top(vals))<0.005?'—':gdTl(top(vals)).replace(' TL',''))+'</td></tr>'+(ac?rows.replace(/<tr class="/g,'<tr class="kzd '):''); };
-  let h='<div class="gd-filt"><span class="sub" style="margin-right:auto">'+gdAyAd(ays[0])+' – '+gdAyAd(ym)+' · tutarlar TL. Başlığa dokunun, altı açılsın. Kart kapama ve kredi anaparası gider değildir, en altta bilgi olarak durur.</span><button type="button" data-ga="kz-hepsi">Hepsini Aç / Kapat</button></div>';
+  let h='<div class="gd-filt"><span class="sub" style="margin-right:auto">'+gdAyAd(ays[0])+' – '+gdAyAd(ym)+' · tutarlar TL. Başlığa dokunun, altı açılsın. Kart kapama ve kredi anaparası gider değildir, en altta bilgi olarak durur.</span><button class="ds-dugme" type="button" data-ga="kz-hepsi">Hepsini Aç / Kapat</button></div>';
   h+='<div class="gd-tw gd-kz"><table class="tbl"><thead><tr><th></th>'+ays.map(m=>'<th class="n">'+gdAyAd(m,1)+'</th>').join('')+'<th class="n">Toplam</th></tr></thead><tbody>'+
     grup('gelir','Gelirler','gelir',gT,satir('Kredi Kartıyla Tahsilat',gKk)+satir('Hesaba Tahsilat (EFT / Havale)',gEft)+(top(gYok)?satir('Yöntemi Girilmemiş Tahsilat',gYok):'')+satir('Faiz Geliri',gFz)+(top(gDg)?satir('Diğer Gelir',gDg):''))+
     grup('santral','İşletme Giderleri (Dijital Santral)','santral',sT,sAlt.map(([a,v])=>satir(esc(a),v)).join(''))+
@@ -2833,11 +2834,11 @@ function gdCizHar(ic,ym){ const rs=gdSatirlar(ym), q=gdNz(gdF.q);
     .sort((a,b)=>(gdBekliyor(b)-gdBekliyor(a))||(a.t<b.t?1:a.t>b.t?-1:(b.q||0)-(a.q||0)));
   const top=f.reduce((s,r)=>s+r.tu,0);
   let h=gdYukSerit()+'<div class="gd-filt"><input type="search" id="gdQ" placeholder="Açıklamada ara" value="'+esc(gdF.q)+'"><select id="gdFg"><option value="">Tüm Başlıklar</option><option value="bek"'+(gdF.g==='bek'?' selected':'')+'>Onay Bekleyenler</option>'+GD_BSS.map(g=>'<option value="'+g+'"'+(gdF.g===g?' selected':'')+'>'+GD_BSL[g]+'</option>').join('')+'</select><select id="gdFk"><option value="">Tüm Kaynaklar</option>'+Object.entries(GD_KAYNAK).map(([k,a])=>'<option value="'+k+'"'+(gdF.k===k?' selected':'')+'>'+a+'</option>').join('')+'</select></div>';
-  if(gdF.e&&gdKl(gdF.e)) h+='<div class="gd-geri">'+(gdF.geri!=null?'<button type="button" data-ga="etk-geri">← Etiketlere Dön</button>':'')+'<b>#'+esc(gdKl(gdF.e).ad)+'</b><button type="button" class="link" data-ga="etk-temizle">Tüm Hareketleri Göster</button></div>';
+  if(gdF.e&&gdKl(gdF.e)) h+='<div class="gd-geri">'+(gdF.geri!=null?'<button class="ds-dugme" type="button" data-ga="etk-geri">← Etiketlere Dön</button>':'')+'<b>#'+esc(gdKl(gdF.e).ad)+'</b><button type="button" class="ds-bag" data-ga="etk-temizle">Tüm Hareketleri Göster</button></div>';
   const gir=f.reduce((s,r)=>s+(r.tu>0?r.tu:0),0), cik=f.reduce((s,r)=>s+(r.tu<0?-r.tu:0),0);
   h+='<div class="sub gd-hsay">'+f.length+' Hareket · <span class="art">Giren '+tl(gir)+' TL</span> · <span class="eks">Çıkan '+tl(cik)+' TL</span>'+(kSay?' · Gecelik Vadeli '+kSay+' hareket gizli':'')+'</div>';
   const satir=(r,gun)=>{ const b=gdBekliyor(r);
-    return '<div class="gd-r'+(b?' bek':'')+'" data-id="'+esc(r.id)+'"><span class="tr">'+(gun?gdTr(r.t)+' ':'')+(r.t.slice(11)!=='00:00'?r.t.slice(11):'')+'</span><div class="ac"><span title="'+esc(r.a)+'">'+esc(r.a||'(açıklama yok)')+'</span><small><span class="gd-kay">'+esc(GD_KAYNAK[r.k]||r.k)+'</span>'+(r.i?'<span>'+esc(r.i)+'</span>':'')+(r.ob?'<span style="color:var(--warn)">Tutar ekstreyle karşılaştırılmalı</span> <button type="button" class="link" data-ga="onayla">Onayla</button>':'')+'<button type="button" class="link" data-ga="bol">'+(r.p&&r.p.length?'Bölmeyi Düzenle':'Böl')+'</button>'+(r.k!=='deniz'?'<button type="button" class="link" data-ga="duz">Düzenle</button><button type="button" class="link" data-ga="sil">Sil</button>':'')+(r.at?'<span>Alım: '+gdTr(r.at)+' '+esc(r.at.slice(11,16))+'</span>':'')+'</small>'+(r.p&&r.p.length?'<small class="gd-par">'+r.p.map(x=>'<span>#'+esc((gdKl(x.kl)||{ad:'Etiketsiz'}).ad)+' '+tl(Math.abs(x.tu))+'</span>').join('')+'</small>':'')+'</div>'+(r.p&&r.p.length?'<button type="button" class="gd-bolb" data-ga="bol">'+r.p.length+' Parçaya Bölündü</button>':'<select data-ga="kalem" class="'+(gdKl(r.kl)?'':'bos')+'" aria-label="Etiket">'+gdKlSec(r.kl)+'</select>')+'<span class="tu'+(r.tu>0?' art':'')+'">'+gdTl(r.tu)+'</span></div>'; };
+    return '<div class="gd-r'+(b?' bek':'')+'" data-id="'+esc(r.id)+'"><span class="tr">'+(gun?gdTr(r.t)+' ':'')+(r.t.slice(11)!=='00:00'?r.t.slice(11):'')+'</span><div class="ac"><span title="'+esc(r.a)+'">'+esc(r.a||'(açıklama yok)')+'</span><small><span class="gd-kay">'+esc(GD_KAYNAK[r.k]||r.k)+'</span>'+(r.i?'<span>'+esc(r.i)+'</span>':'')+(r.ob?'<span style="color:var(--warn)">Tutar ekstreyle karşılaştırılmalı</span> <button type="button" class="ds-bag" data-ga="onayla">Onayla</button>':'')+'<button type="button" class="ds-bag" data-ga="bol">'+(r.p&&r.p.length?'Bölmeyi Düzenle':'Böl')+'</button>'+(r.k!=='deniz'?'<button type="button" class="ds-bag" data-ga="duz">Düzenle</button><button type="button" class="ds-bag" data-ga="sil">Sil</button>':'')+(r.at?'<span>Alım: '+gdTr(r.at)+' '+esc(r.at.slice(11,16))+'</span>':'')+'</small>'+(r.p&&r.p.length?'<small class="gd-par">'+r.p.map(x=>'<span>#'+esc((gdKl(x.kl)||{ad:'Etiketsiz'}).ad)+' '+tl(Math.abs(x.tu))+'</span>').join('')+'</small>':'')+'</div>'+(r.p&&r.p.length?'<button type="button" class="ds-dugme ana" data-ga="bol">'+r.p.length+' Parçaya Bölündü</button>':'<select data-ga="kalem" class="'+(gdKl(r.kl)?'':'bos')+'" aria-label="Etiket">'+gdKlSec(r.kl)+'</select>')+'<span class="tu'+(r.tu>0?' art':'')+'">'+gdTl(r.tu)+'</span></div>'; };
   const liste=(L,gun)=>'<div class="gd-liste">'+L.map(r=>satir(r,gun)).join('')+'</div>';
   if(!gdF.g&&!gdF.k&&!gdF.e) h+=gdKartGelen(ym,q);
   if(!f.length) h+='<div class="gd-liste">'+'<div class="gd-bos">'+(rs.length?'Filtreye uyan hareket yok.':'Bu ayda hareket yok. Yükle sekmesinden DenizBank dosyasını yükleyin ya da elle ekleyin.')+'</div></div>';
@@ -2856,24 +2857,24 @@ async function gdKalemDegis(ym,id,kl){ const r=GDH[ym]&&GDH[ym].r[id]; if(!r) re
 // ----- Ne Yapmalıyım? (sıradaki tek iş) -----
 function gdNe(ym,bek){ const bugun=new Date().toISOString().slice(0,10), say=gdTum().length, dv=GDA.devir; let t,d,b='';
   const son=gdTum().filter(r=>r.k==='deniz').sort(gdSira).pop();
-  if(bugun<GD_BAS.slice(0,10)&&!say){ t='Sistem 1 Aralık 2026\'da başlıyor'; d='O gün iki iş var: önce 1 Aralık kasanızı yazın, sonra DenizBank dosyasını yükleyin. Şimdilik "Borcum" bölümünde kart taksitlerinizin ay ay nasıl azaldığını görebilirsiniz.'; b=(dv?'':'<button type="button" data-ga="devir">Kasayı Şimdiden Yaz</button>')+'<button type="button" class="primary" data-ga="git-yol">Borcumu Göster</button>'; }
-  else if(!dv&&!say){ t='1. Adım: 1 Aralık kasanızı yazın'; d='Bankadaki para ve elinizdeki nakit. Banka dosyasını yüklerseniz bankadaki parayı panel dosyadan kendisi okur.'; b='<button type="button" class="primary" data-ga="devir">Kasayı Yaz</button><button type="button" data-ga="git-yuk">Banka Dosyası Yükle</button>'; }
-  else if(!say){ t='2. Adım: Banka dosyasını yükleyin'; d='DenizBank\'tan indirdiğiniz "Hesap Hareketleri" Excel dosyasını seçin. Gelirler ve giderler tek seferde girer.'; b='<button type="button" class="primary" data-ga="gmail-al">Gmail\'den Al</button><button type="button" data-ga="git-yuk">Banka Dosyası Yükle</button>'; }
-  else if(!dv){ t='1 Aralık kasanızı yazın'; d='Hareketler yüklendi ama başlangıç parası girilmedi; kasa hesaplanamıyor.'; b='<button type="button" class="primary" data-ga="devir">Kasayı Yaz</button>'; }
-  else if(bek){ t=bek+' hareketin etiketi eksik'; d='Sarı satırların yanındaki listeden etiketini seçin. "Bundan Sonra Hep Böyle" derseniz panel aynısını bir daha sormaz.'; b='<button type="button" class="primary" data-ga="bekleyen">Etiketsizleri Göster</button>'; }
-  else { t='Her şey güncel'; d=(son?'Son banka hareketi: '+gdTr(son.t)+'. ':'')+'Yeni hareketler için banka dosyasını yükleyin; nakit harcamayı "Elle Ekle" ile yazın.'; b='<button type="button" data-ga="git-yuk">Banka Dosyası Yükle</button><button type="button" data-ga="elle">+ Elle Ekle</button>'; }
+  if(bugun<GD_BAS.slice(0,10)&&!say){ t='Sistem 1 Aralık 2026\'da başlıyor'; d='O gün iki iş var: önce 1 Aralık kasanızı yazın, sonra DenizBank dosyasını yükleyin. Şimdilik "Borcum" bölümünde kart taksitlerinizin ay ay nasıl azaldığını görebilirsiniz.'; b=(dv?'':'<button class="ds-dugme" type="button" data-ga="devir">Kasayı Şimdiden Yaz</button>')+'<button type="button" class="ds-dugme ana" data-ga="git-yol">Borcumu Göster</button>'; }
+  else if(!dv&&!say){ t='1. Adım: 1 Aralık kasanızı yazın'; d='Bankadaki para ve elinizdeki nakit. Banka dosyasını yüklerseniz bankadaki parayı panel dosyadan kendisi okur.'; b='<button type="button" class="ds-dugme ana" data-ga="devir">Kasayı Yaz</button><button class="ds-dugme" type="button" data-ga="git-yuk">Banka Dosyası Yükle</button>'; }
+  else if(!say){ t='2. Adım: Banka dosyasını yükleyin'; d='DenizBank\'tan indirdiğiniz "Hesap Hareketleri" Excel dosyasını seçin. Gelirler ve giderler tek seferde girer.'; b='<button type="button" class="ds-dugme ana" data-ga="gmail-al">Gmail\'den Al</button><button class="ds-dugme" type="button" data-ga="git-yuk">Banka Dosyası Yükle</button>'; }
+  else if(!dv){ t='1 Aralık kasanızı yazın'; d='Hareketler yüklendi ama başlangıç parası girilmedi; kasa hesaplanamıyor.'; b='<button type="button" class="ds-dugme ana" data-ga="devir">Kasayı Yaz</button>'; }
+  else if(bek){ t=bek+' hareketin etiketi eksik'; d='Sarı satırların yanındaki listeden etiketini seçin. "Bundan Sonra Hep Böyle" derseniz panel aynısını bir daha sormaz.'; b='<button type="button" class="ds-dugme ana" data-ga="bekleyen">Etiketsizleri Göster</button>'; }
+  else { t='Her şey güncel'; d=(son?'Son banka hareketi: '+gdTr(son.t)+'. ':'')+'Yeni hareketler için banka dosyasını yükleyin; nakit harcamayı "Elle Ekle" ile yazın.'; b='<button class="ds-dugme" type="button" data-ga="git-yuk">Banka Dosyası Yükle</button><button class="ds-dugme" type="button" data-ga="elle">+ Elle Ekle</button>'; }
   return '<div class="gd-ne"><div><small>Ne Yapmalıyım?</small><b>'+t+'</b><span>'+d+'</span></div><div class="gd-sec">'+b+'</div></div>'; }
 
 // ----- Etiketler -----
 function gdCizEtk(ic,ym){ const o=gdAyOzet(ym), say={}, top={}; gdSatirlarP(ym).forEach(r=>{ if(gdKl(r.kl)){ say[r.kl]=(say[r.kl]||0)+1; top[r.kl]=(top[r.kl]||0)+Math.abs(r.tu); } });
   let kap=[]; try{ kap=JSON.parse(localStorage.getItem('gdKapali')||'[]'); }catch(e){}
-  let h='<div class="gd-filt"><button type="button" data-ga="alt-hepsi" style="margin-left:auto">Hepsini Aç / Kapat</button><button type="button" class="primary" data-ga="kalem-yeni">+ Etiket Ekle</button></div>';
-  h+='<div class="gd-sec gd-cips">'+[['','Tümü']].concat(GD_BSS.map(b=>[b,GD_BSL[b]])).map(([b,a])=>'<button type="button" class="chip" data-gt="etk" data-eb="'+b+'" aria-pressed="'+(gdEtkB===b)+'">'+(b?'<i class="gd-dot b-'+b+'"></i> ':'')+a+'</button>').join('')+'</div>';
+  let h='<div class="gd-filt"><button class="ds-dugme" type="button" data-ga="alt-hepsi" style="margin-left:auto">Hepsini Aç / Kapat</button><button type="button" class="ds-dugme ana" data-ga="kalem-yeni">+ Etiket Ekle</button></div>';
+  h+='<div class="gd-sec gd-cips">'+[['','Tümü']].concat(GD_BSS.map(b=>[b,GD_BSL[b]])).map(([b,a])=>'<button type="button" class="ds-cip" data-gt="etk" data-eb="'+b+'" aria-pressed="'+(gdEtkB===b)+'">'+(b?'<i class="gd-dot b-'+b+'"></i> ':'')+a+'</button>').join('')+'</div>';
   h+=GD_BSS.filter(b=>!gdEtkB||b===gdEtkB).map(b=>{ const K=gdKalemler().filter(k=>k.b===b), alts=[...new Set(K.map(k=>k.alt))], kb='b:'+b;
     return '<details class="kart gd-acil" data-kap="'+esc(kb)+'"'+(!gdEtkB&&(kap.includes(kb)||(b==='aktarim'&&!kap.includes('!'+kb)))?'':' open')+'><summary><i class="gd-dot b-'+b+'"></i><b>'+GD_BSL[b]+'</b><span>'+K.length+' etiket</span><b class="v" style="margin-left:auto">'+(o.b[b]?tl(o.b[b])+' TL':'—')+'</b><span class="ok" aria-hidden="true" style="margin-left:8px"></span></summary><div class="gd-not">'+GD_BACK[b]+'</div>'+
       alts.map(a=>{ const KA=K.filter(k=>k.alt===a), ta=KA.reduce((x,k)=>x+(top[k.id]||0),0), ka='a:'+b+':'+a;
         return '<details class="gd-altd" data-kap="'+esc(ka)+'"'+(kap.includes(ka)?'':' open')+'><summary class="gd-alt b'+b+'"><span>'+esc(a)+'</span><small>'+KA.length+' etiket</small><b>'+(ta?tl(ta)+' TL':'—')+'</b><i class="ok" aria-hidden="true"></i></summary><div class="gd-etk">'+
-          KA.map(k=>'<div class="e" data-eid="'+esc(k.id)+'"><button type="button" class="ad" data-ga="etk-ac"><span>#'+esc(k.ad)+(k.g==='transfer'&&b==='banka'?' <em class="gd-kay">Gider Sayılmaz</em>':'')+'</span><small>'+(say[k.id]?say[k.id]+' hareket':'Bu ay hareket yok')+'</small></button><b>'+(say[k.id]?tl(top[k.id])+' TL':'—')+'</b><button type="button" class="link" data-ga="etk-ad">Düzenle</button></div>').join('')+'</div></details>'; }).join('')+'</details>'; }).join('');
+          KA.map(k=>'<div class="e" data-eid="'+esc(k.id)+'"><button type="button" class="ad" data-ga="etk-ac"><span>#'+esc(k.ad)+(k.g==='transfer'&&b==='banka'?' <em class="gd-kay">Gider Sayılmaz</em>':'')+'</span><small>'+(say[k.id]?say[k.id]+' hareket':'Bu ay hareket yok')+'</small></button><b>'+(say[k.id]?tl(top[k.id])+' TL':'—')+'</b><button type="button" class="ds-bag" data-ga="etk-ad">Düzenle</button></div>').join('')+'</div></details>'; }).join('')+'</details>'; }).join('');
   h+=gdKuralKart();
   ic.innerHTML=h;
   gdKapBagla(ic); }
@@ -2882,15 +2883,15 @@ function gdKapaliMi(k){ try{ return JSON.parse(localStorage.getItem('gdKapali')|
 const gdAc=(kap,cls,bas,alt,ic,top,hap)=>'<details class="'+cls+' gd-acil gd-ac" data-kap="'+kap+'"'+(gdKapaliMi(kap)?'':' open')+'><summary><h3>'+bas+(alt?'<small>'+alt+'</small>':'')+'</h3>'+(hap?'<em class="hap">'+hap+'</em>':'')+(top?'<b class="v">'+top+'</b>':'')+'<span class="ok" aria-hidden="true"></span></summary>'+ic+'</details>';
 const GD_BSEC=[['gelir','gelir','Gelir'],['santral','sirket','Dijital Santral'],['banka','sirket','Banka Ödemeleri – faiz ve masraf (gider)'],['banka','transfer','Banka Ödemeleri – kart kapama, kredi (gider sayılmaz)'],['aile','ortak','Aile'],['aktarim','transfer','Hesaplar Arası Aktarım (gider sayılmaz)']];
 function gdBasDlg(k){ const alts=[...new Set(gdKalemler().map(x=>x.alt))]; return '<label>Başlık<select id="gdKg">'+GD_BSEC.map(([b,g,a])=>'<option value="'+b+'|'+g+'"'+(k&&k.b===b&&k.g===g?' selected':'')+'>'+a+'</option>').join('')+'</select></label><label>Alt Başlık<input id="gdKalt" list="gdAltL" maxlength="40" value="'+esc(k?k.alt:'')+'" placeholder="Örn. Operatörler"><datalist id="gdAltL">'+alts.map(a=>'<option value="'+esc(a)+'">').join('')+'</datalist></label>'; }
-function gdEtkAdDlg(id){ const k=gdKl(id); if(!k) return; gdDlg('<h3>Etiketi Düzenle</h3><p class="gd-not">Ad ya da başlık değişince bu etiketle işaretli bütün hareketler yeni yerinde görünür; hareketler silinmez.</p><div class="grid"><label>Etiket Adı<input id="gdKa" maxlength="40" value="'+esc(k.ad)+'"></label>'+gdBasDlg(k)+'</div><div class="foot"><button type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="primary" data-ga="etk-ad-kaydet" data-eid="'+esc(id)+'">Kaydet</button></div>'); }
+function gdEtkAdDlg(id){ const k=gdKl(id); if(!k) return; gdDlg('<h3>Etiketi Düzenle</h3><p class="gd-not">Ad ya da başlık değişince bu etiketle işaretli bütün hareketler yeni yerinde görünür; hareketler silinmez.</p><div class="grid"><label>Etiket Adı<input id="gdKa" maxlength="40" value="'+esc(k.ad)+'"></label>'+gdBasDlg(k)+'</div><div class="foot"><button class="ds-dugme" type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="ds-dugme ana" data-ga="etk-ad-kaydet" data-eid="'+esc(id)+'">Kaydet</button></div>'); }
 async function gdEtkAdKaydet(id){ const ad=$('gdKa').value.trim(), [b,g]=$('gdKg').value.split('|'), alt=$('gdKalt').value.trim()||'Diğer'; if(ad.length<2) return toast('Etiket adını yazın'); if(gdKalemler().some(k=>k.id!==id&&gdNz(k.ad)===gdNz(ad))) return toast('Bu adla başka bir etiket var');
   const eski=gdKl(id); try{ await gdAyarYaz({kalemler:gdKalemler().map(k=>k.id===id?{id,ad,g,b,alt}:k)}); gdLog('Etiket değişti: '+eski.ad+' → '+ad+' ('+GD_BSL[b]+' / '+alt+')'); $('dGd').close(); gdCiz(); }catch(e){ toast('Kaydedilemedi: '+(e&&e.code||e.message||'hata')); } }
 
 // ----- Tutarı böl: bir hareketi birden çok etikete ayır (ör. kira + aidat) -----
 function gdBolDlg(id){ const ym=gdAyRef(), r=GDH[ym]&&GDH[ym].r[id]; if(!r) return; const P=r.p&&r.p.length?r.p:[{tu:r.tu,kl:r.kl||'',a:''}];
-  gdDlg('<h3>Tutarı Böl</h3><p class="gd-not">'+esc(r.a)+' · '+gdTr(r.t)+'<br>Toplam <b>'+gdTl(r.tu)+'</b>. Her parçaya ayrı etiket verin; parçaların toplamı hareketin tutarına eşit olmalı.</p><div id="gdBolL" data-id="'+esc(id)+'">'+P.map(gdBolSat).join('')+'</div><div class="gd-sec"><button type="button" data-ga="bol-ekle">+ Parça Ekle</button><span id="gdBolK" class="sub" style="margin-left:auto"></span></div>'+
-    '<div class="foot">'+(r.p&&r.p.length?'<button type="button" data-ga="bol-kaldir" style="margin-right:auto">Bölmeyi Kaldır</button>':'')+'<button type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="primary" data-ga="bol-kaydet">Kaydet</button></div>'); gdBolKalan(); }
-function gdBolSat(x){ return '<div class="gd-bols"><input class="bt" inputmode="decimal" placeholder="Tutar" value="'+(x&&x.tu?tlR(Math.abs(x.tu)):'')+'"><select class="bk">'+gdKlSec(x?x.kl:'')+'</select><input class="ba" maxlength="60" placeholder="Not (isteğe bağlı)" value="'+esc(x&&x.a||'')+'"><button type="button" class="link" data-ga="bol-sil" aria-label="Parçayı Sil">✕</button></div>'; }
+  gdDlg('<h3>Tutarı Böl</h3><p class="gd-not">'+esc(r.a)+' · '+gdTr(r.t)+'<br>Toplam <b>'+gdTl(r.tu)+'</b>. Her parçaya ayrı etiket verin; parçaların toplamı hareketin tutarına eşit olmalı.</p><div id="gdBolL" data-id="'+esc(id)+'">'+P.map(gdBolSat).join('')+'</div><div class="gd-sec"><button class="ds-dugme" type="button" data-ga="bol-ekle">+ Parça Ekle</button><span id="gdBolK" class="sub" style="margin-left:auto"></span></div>'+
+    '<div class="foot">'+(r.p&&r.p.length?'<button class="ds-dugme" type="button" data-ga="bol-kaldir" style="margin-right:auto">Bölmeyi Kaldır</button>':'')+'<button class="ds-dugme" type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="ds-dugme ana" data-ga="bol-kaydet">Kaydet</button></div>'); gdBolKalan(); }
+function gdBolSat(x){ return '<div class="gd-bols"><input class="bt" inputmode="decimal" placeholder="Tutar" value="'+(x&&x.tu?tlR(Math.abs(x.tu)):'')+'"><select class="bk">'+gdKlSec(x?x.kl:'')+'</select><input class="ba" maxlength="60" placeholder="Not (isteğe bağlı)" value="'+esc(x&&x.a||'')+'"><button type="button" class="ds-bag" data-ga="bol-sil" aria-label="Parçayı Sil">✕</button></div>'; }
 function gdBolKalan(){ const L=$('gdBolL'); if(!L) return; const r=GDH[gdAyRef()].r[L.dataset.id], top=Math.abs(r.tu), s=[...L.querySelectorAll('.bt')].reduce((a,e)=>a+(gdSayi(e.value)||0),0), k=Math.round((top-s)*100)/100;
   $('gdBolK').innerHTML=Math.abs(k)<0.01?'<b style="color:var(--good)">Tamam, toplam eşit</b>':'Kalan: <b style="color:var(--bad)">'+tl(k)+' TL</b>'; return k; }
 async function gdBolKaydet(kaldir){ const ym=gdAyRef(), L=$('gdBolL'), id=L.dataset.id, r=GDH[ym].r[id], isr=r.tu<0?-1:1; let up;
@@ -2904,7 +2905,7 @@ function gdDuzDlg(id){ const ym=gdAyRef(), r=GDH[ym]&&GDH[ym].r[id]; if(!r) retu
   gdDlg('<h3>Hareketi Düzenle</h3>'+(kart?'<p class="gd-not">Bu satır kart ekstresinden geldi. Gider, ekstrenin ödendiği ayda ('+gdAyAd(ym)+') sayılmaya devam eder; burada yalnızca alım tarihini ve saatini düzeltirsiniz.</p>':'')+
     '<div class="grid"><label>'+(kart?'Alım Tarihi':'Tarih')+'<input type="date" id="gdDt" value="'+esc(d.slice(0,10))+'"'+(kart?'':' min="'+GD_BAS.slice(0,10)+'"')+'></label><label>'+(kart?'Alım Saati':'Saat')+'<input type="time" id="gdDs" value="'+esc(d.slice(11,16)||'12:00')+'"></label>'+
     (kart?'':'<label>Tutar (TL)<input id="gdDtu" inputmode="decimal" value="'+tlR(Math.abs(r.tu))+'"'+(r.p&&r.p.length?' disabled title="Bölünmüş hareketin tutarı değişmez; önce bölmeyi kaldırın"':'')+'></label>')+'</div>'+
-    '<label>Açıklama<input id="gdDa" maxlength="160" value="'+esc(r.a||'')+'"></label><div class="foot"><button type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="primary" data-ga="duz-kaydet" data-id="'+esc(id)+'">Kaydet</button></div>'); }
+    '<label>Açıklama<input id="gdDa" maxlength="160" value="'+esc(r.a||'')+'"></label><div class="foot"><button class="ds-dugme" type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="ds-dugme ana" data-ga="duz-kaydet" data-id="'+esc(id)+'">Kaydet</button></div>'); }
 async function gdDuzKaydet(id){ const ym=gdAyRef(), r=GDH[ym].r[id], kart=(r.k==='akbank'||r.k==='garanti')&&r.s!=='elle', g=$('gdDt').value, sa=/^\d{2}:\d{2}$/.test($('gdDs').value)?$('gdDs').value:'12:00', a=$('gdDa').value.trim();
   if(!g) return toast('Tarihi seçin'); if(!a) return toast('Açıklama yazın');
   try{ if(kart){ await gdAyYaz(ym,{[id]:{at:g+' '+sa,a}}); }
@@ -2934,10 +2935,10 @@ function gdMimeEk(s){ const L=[]; const tarih=((s.match(/^date:\s*([^\r\n]*)/im)
 async function gdGmailAl(){ let M; try{ M=await gdMcp(); }catch(e){ return toast('Gmail bağlantısı kullanılamıyor. Paneli claude.ai\'de açın ve Gmail bağlantısına izin verin.'); }
   toast('Gmail\'de DenizBank e-postaları aranıyor…');
   let ids=[]; try{ const r=await M.callTool('Gmail','search_threads',{query:GD_GM_SORGU,pageSize:20,view:'THREAD_VIEW_METADATA_ONLY'}); const P=r.payload||{}; (P.threads||[]).forEach(t=>(t.messages||[]).forEach(m=>{ if(m&&m.id&&!ids.includes(m.id)) ids.push(m.id); })); }
-  catch(e){ return gdDlg('<h3>Gmail\'e Ulaşılamadı</h3><p class="gd-not">Hata: '+esc(String(e&&e.code||e&&e.message||'bilinmiyor'))+'. Panelin Gmail izni kapalı olabilir: sayfanın sağ üstündeki menüden Permissions (İzinler) bölümünde Gmail\'e izin verin, sonra tekrar deneyin. claude.ai\'de Gmail bağlantısı hiç kurulmadıysa Ayarlar → Bağlantılar\'dan kurun.</p><div class="foot"><button type="button" data-ga="dlg-kapat">Kapat</button></div>'); }
+  catch(e){ return gdDlg('<h3>Gmail\'e Ulaşılamadı</h3><p class="gd-not">Hata: '+esc(String(e&&e.code||e&&e.message||'bilinmiyor'))+'. Panelin Gmail izni kapalı olabilir: sayfanın sağ üstündeki menüden Permissions (İzinler) bölümünde Gmail\'e izin verin, sonra tekrar deneyin. claude.ai\'de Gmail bağlantısı hiç kurulmadıysa Ayarlar → Bağlantılar\'dan kurun.</p><div class="foot"><button class="ds-dugme" type="button" data-ga="dlg-kapat">Kapat</button></div>'); }
   const yeni=ids.filter(id=>!GDG.al[id]).slice(0,12);
   if(!yeni.length){ await gdGmailIsaret([]); gdCiz(); if(ids.length) return toast('Yeni banka e-postası yok; bulunan '+ids.length+' e-posta daha önce alındı');
-    return gdDlg('<h3>DenizBank E-postası Bulunamadı</h3><p class="gd-not">Panel, claude.ai\'de bağlı olan Gmail hesabında son 60 günün DenizBank "Hesap Hareketleri" e-postalarını aradı ve bulamadı.</p><p class="gd-not"><b>En sık neden:</b> DenizBank e-postaları şirket adresine (info) geliyor, claude.ai\'deki Gmail bağlantısı ise başka bir hesaba bağlı. Çözüm iki yoldan biri:</p><p class="gd-not">1. claude.ai → Ayarlar → Bağlantılar → Gmail: bağlantıyı kesip şirket adresiyle yeniden bağlayın.<br>2. Ya da şirket adresinde, DenizBank\'tan gelen e-postaları bağlı hesaba ileten bir yönlendirme kuralı kurun.</p><p class="gd-not">Bu arada dosyayı e-postadan indirip "Excel Dosyası" ile yükleyebilirsiniz.</p><div class="foot"><button type="button" data-ga="dlg-kapat">Kapat</button><button type="button" class="primary" data-ga="dosya">Excel Dosyası Seç</button></div>'); }
+    return gdDlg('<h3>DenizBank E-postası Bulunamadı</h3><p class="gd-not">Panel, claude.ai\'de bağlı olan Gmail hesabında son 60 günün DenizBank "Hesap Hareketleri" e-postalarını aradı ve bulamadı.</p><p class="gd-not"><b>En sık neden:</b> DenizBank e-postaları şirket adresine (info) geliyor, claude.ai\'deki Gmail bağlantısı ise başka bir hesaba bağlı. Çözüm iki yoldan biri:</p><p class="gd-not">1. claude.ai → Ayarlar → Bağlantılar → Gmail: bağlantıyı kesip şirket adresiyle yeniden bağlayın.<br>2. Ya da şirket adresinde, DenizBank\'tan gelen e-postaları bağlı hesaba ileten bir yönlendirme kuralı kurun.</p><p class="gd-not">Bu arada dosyayı e-postadan indirip "Excel Dosyası" ile yükleyebilirsiniz.</p><div class="foot"><button class="ds-dugme" type="button" data-ga="dlg-kapat">Kapat</button><button type="button" class="ds-dugme ana" data-ga="dosya">Excel Dosyası Seç</button></div>'); }
   const S=[], hata=[];
   for(const id of yeni){ try{ const g=await M.callTool('Gmail','get_message',{messageId:id,messageFormat:'RAW'}); const P=g.payload||g.structuredContent||{}; const raw=gdRawBul(g,0);
       if(!raw){ hata.push({id,neden:'E-posta okunamadı',url:P.viewUrl}); continue; }
@@ -2945,7 +2946,7 @@ async function gdGmailAl(){ let M; try{ M=await gdMcp(); }catch(e){ return toast
       if(!ek){ hata.push({id,neden:'Excel eki yok',url:P.viewUrl}); continue; }
       const s=await gdOku(new File([gdB64Bayt(ek.b64)],ek.fn)); s.msgId=id; s.tarih=P.date||P.internalDate||ek.tarih||''; S.push(s); }
     catch(e){ hata.push({id,neden:(e&&(e.message||e.code))||'okunamadı'}); } }
-  if(!S.length){ return gdDlg('<h3>Gmail\'den Alınamadı</h3><p class="gd-not">'+yeni.length+' e-posta bulundu ama ekleri panelde açılamadı. E-postayı açıp Excel ekini indirin, sonra "Excel Dosyası Seç" ile yükleyin.</p><div class="gl">'+hata.map(h=>'<div class="r"><span class="a">'+esc(h.tarih?String(h.tarih).slice(0,10):'DenizBank e-postası')+'</span><span class="s">'+esc(h.neden)+'</span>'+(h.url&&/^https:\/\//.test(h.url)?'<a class="btn" href="'+esc(h.url)+'" target="_blank" rel="noopener">E-postayı Aç</a>':'')+'</div>').join('')+'</div><div class="foot"><button type="button" data-ga="dlg-kapat">Kapat</button></div>'); }
+  if(!S.length){ return gdDlg('<h3>Gmail\'den Alınamadı</h3><p class="gd-not">'+yeni.length+' e-posta bulundu ama ekleri panelde açılamadı. E-postayı açıp Excel ekini indirin, sonra "Excel Dosyası Seç" ile yükleyin.</p><div class="gl">'+hata.map(h=>'<div class="r"><span class="a">'+esc(h.tarih?String(h.tarih).slice(0,10):'DenizBank e-postası')+'</span><span class="s">'+esc(h.neden)+'</span>'+(h.url&&/^https:\/\//.test(h.url)?'<a class="ds-dugme" href="'+esc(h.url)+'" target="_blank" rel="noopener">E-postayı Aç</a>':'')+'</div>').join('')+'</div><div class="foot"><button class="ds-dugme" type="button" data-ga="dlg-kapat">Kapat</button></div>'); }
   // birleştir: aynı satır birden çok dosyada olabilir
   S.sort((a,b)=>String(a.son&&a.son.t).localeCompare(String(b.son&&b.son.t))); const G={ad:S.length+' e-posta (Gmail)',aralik:S.map(s=>s.aralik).filter(Boolean).join(' · '),n:0,once:0,tekrar:0,yeni:[],ayrSay:{},zincirVar:true,zincirHata:0,devir:null,msgIds:S.map(s=>s.msgId).concat(hata.filter(h=>h.neden==='Excel eki yok').map(h=>h.id))}, gor=new Set();
   S.forEach(s=>{ G.n+=s.n; G.once+=s.once; G.tekrar+=s.tekrar; G.zincirVar=G.zincirVar&&s.zincirVar; G.zincirHata+=s.zincirHata; if(s.devir&&(!G.devir||s.devir.emin&&!G.devir.emin)) G.devir=s.devir; s.yeni.forEach(r=>{ const k=gdDKey(r); if(gor.has(r.id)||(k&&gor.has(k))){ G.tekrar++; return; } gor.add(r.id); if(k) gor.add(k); G.yeni.push(r); const ym=r.t.slice(0,7); G.ayrSay[ym]=(G.ayrSay[ym]||0)+1; }); });
@@ -2955,12 +2956,12 @@ async function gdGmailIsaret(ids){ const al=Object.assign({},GDG.al); const t=ne
 
 // ----- Yükle -----
 function gdYukSerit(){ const yok=!gdTum().length;
-  return '<details class="kart gd-yukd"'+(yok?' open':'')+'><summary><b>Dosya Yükle</b><span class="sub">'+(GDG.son?'Son Gmail kontrolü '+esc(String(GDG.son).slice(0,16).replace('T',' ')):'DenizBank Excel · kart ekstresi PDF · nakit')+'</span><span class="gd-sec" style="margin-left:auto"><button type="button" class="primary" data-ga="gmail-al">Gmail\'den Al</button><button type="button" data-ga="dosya">Excel Dosyası</button><button type="button" data-ga="pdf">Ekstre PDF</button><button type="button" data-ga="elle">+ Elle Ekle</button></span><input type="file" id="gdDosya" accept=".xlsx,.xls" hidden><input type="file" id="gdPdf" accept=".pdf,application/pdf" hidden></summary>'+
+  return '<details class="kart gd-yukd"'+(yok?' open':'')+'><summary><b>Dosya Yükle</b><span class="sub">'+(GDG.son?'Son Gmail kontrolü '+esc(String(GDG.son).slice(0,16).replace('T',' ')):'DenizBank Excel · kart ekstresi PDF · nakit')+'</span><span class="gd-sec" style="margin-left:auto"><button type="button" class="ds-dugme ana" data-ga="gmail-al">Gmail\'den Al</button><button class="ds-dugme" type="button" data-ga="dosya">Excel Dosyası</button><button class="ds-dugme" type="button" data-ga="pdf">Ekstre PDF</button><button class="ds-dugme" type="button" data-ga="elle">+ Elle Ekle</button></span><input type="file" id="gdDosya" accept=".xlsx,.xls" hidden><input type="file" id="gdPdf" accept=".pdf,application/pdf" hidden></summary>'+
     '<div class="gd-yukn"><p><b>Gmail\'den Al:</b> DenizBank\'ın "Hesap Hareketleri" e-postalarını bulur, Excel eklerini okur, yalnız yeni satırları gösterir. İlk seferde Gmail izni sorulur.</p><p><b>Excel Dosyası:</b> İnternet şubeden indirilen "Hesap Hareketleri" dosyası. Aynı dosyayı tekrar yüklemek sorun değil; kaydedilen satırlar atlanır. 1 Aralık 2026 öncesi alınmaz.</p><p><b>Ekstre PDF:</b> Akbank ya da Garanti ekstresi. Harcamalar son ödeme tarihinin ayına yazılır; kalan taksitlerden Borcum güncellenir.</p><p><b>Elle Ekle:</b> Nakit harcama ya da dosyada olmayan bir hareket.</p></div></details>'; }
 function gdYukBagla(){ const P=$('gdPdf'), D=$('gdDosya'); if(P) P.onchange=async e=>{ const fl=e.target.files[0]; e.target.value=''; if(!fl) return; toast('Ekstre okunuyor…'); try{ gdEksOnizle(await gdPdfOku(fl)); }catch(er){ toast(er.message||'Ekstre okunamadı'); } };
   if(D) D.onchange=async e=>{ const fl=e.target.files[0]; e.target.value=''; if(!fl) return; try{ gdOnizle(await gdOku(fl)); }catch(er){ toast(er.message||'Dosya okunamadı'); } }; }
 function gdKuralKart(){ const kur=gdKurallar();
-  return '<details class="kart gd-acil"><summary><b>Otomatik Etiket Kuralları</b><span>'+kur.length+' kural</span><span class="ok" aria-hidden="true" style="margin-left:auto"></span></summary><div class="gd-not">Açıklamada geçen kelimeye göre etiket verilir; ilk uyan kural geçerli. Kural yoksa hareket onay bekler.</div><div class="gd-kural">'+kur.map((k,i)=>'<div><span>'+esc(gdKuralYazi(k))+' → <b>'+esc((gdKl(k.kl)||{}).ad||k.kl)+'</b></span>'+(i<(GDA.kurallar||[]).length?'<button type="button" data-ga="kural-sil" data-i="'+i+'">Sil</button>':'<em class="gd-kay">Hazır Kural</em>')+'</div>').join('')+'</div><div><button type="button" data-ga="kural-yeni">+ Kural Ekle</button></div></details>'; }
+  return '<details class="kart gd-acil"><summary><b>Otomatik Etiket Kuralları</b><span>'+kur.length+' kural</span><span class="ok" aria-hidden="true" style="margin-left:auto"></span></summary><div class="gd-not">Açıklamada geçen kelimeye göre etiket verilir; ilk uyan kural geçerli. Kural yoksa hareket onay bekler.</div><div class="gd-kural">'+kur.map((k,i)=>'<div><span>'+esc(gdKuralYazi(k))+' → <b>'+esc((gdKl(k.kl)||{}).ad||k.kl)+'</b></span>'+(i<(GDA.kurallar||[]).length?'<button class="ds-dugme" type="button" data-ga="kural-sil" data-i="'+i+'">Sil</button>':'<em class="gd-kay">Hazır Kural</em>')+'</div>').join('')+'</div><div><button class="ds-dugme" type="button" data-ga="kural-yeni">+ Kural Ekle</button></div></details>'; }
 function gdKayitKart(){ return '<details class="kart gd-acil"><summary><b>İşlem Kaydı</b><span>Son 20 değişiklik</span><span class="ok" aria-hidden="true" style="margin-left:auto"></span></summary>'+(GDK.length?'<div class="gl">'+GDK.slice(0,20).map(x=>'<div class="r"><span class="a w">'+esc(x.o)+'</span><span class="s">'+esc(String(x.t).slice(0,16).replace('T',' '))+'</span></div>').join('')+'</div>':'<div class="bos">Henüz kayıt yok.</div>')+'</details>'; }
 
 async function gdOku(fl){ let X; try{ X=await xlsYukle(); }catch(e){ throw new Error('Excel okuyucu yüklenemedi; internet bağlantısını kontrol edin.'); }
@@ -2995,7 +2996,7 @@ function gdOnizle(s){ gdOn=s; const oto=s.yeni.filter(r=>r.kl).length, bek=s.yen
    '<div class="s"><span>Bakiye Zinciri</span><b class="'+(s.zincirVar&&!s.zincirHata?'ok2':'no')+'">'+(!s.zincirVar?'Bakiye sütunu yok':s.zincirHata?s.zincirHata+' satırda tutmuyor: dosya eksik olabilir':'Tamam, satırlar birbirini tutuyor')+'</b></div>'+
    Object.entries(s.ayrSay).sort().map(([ym,n])=>'<div class="s"><span>'+gdAyAd(ym)+'</span><b>'+n+' yeni</b></div>').join('')+'</div>';
   if(s.devir) h+='<h3 style="margin-top:6px">1 Aralık 2026 Kasa Devri</h3><p class="gd-not">'+(s.devir.emin?'Banka bakiyesi dosyadan okundu.':'Dosyada Kasım hareketi yok: 30 Kasım gecesi Kaptan\'a giden para görülemiyor, bakiye eksik çıkabilir. Vazgeçip dosyayı 25 Kasım\'dan başlatarak indirin.')+' Elde nakit tutarını siz girin.</p><div class="grid"><label>DenizBank (1 Aralık)<input id="gdDvB" inputmode="decimal" value="'+tlR((+s.devir.banka||0)+(+s.devir.kaptan||0))+'"></label><input id="gdDvK" type="hidden" value="'+tlR(s.devir.kaptan||0)+'"><label>Elde Nakit<input id="gdDvN" inputmode="decimal" value="'+tlR(+(GDA.devir||{}).nakit||0)+'"></label></div>';
-  h+='<div class="foot"><span class="grow">Kaydettikten sonra etiketler Hareketler\'den değiştirilebilir.</span><button type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="primary" data-ga="yuk-kaydet"'+(s.yeni.length||s.devir||s.msgIds?'':' disabled')+'>'+(s.yeni.length?s.yeni.length+' Hareketi Kaydet':s.msgIds?'Tamam, Alındı Olarak İşaretle':'Kaydet')+'</button></div>';
+  h+='<div class="foot"><span class="grow">Kaydettikten sonra etiketler Hareketler\'den değiştirilebilir.</span><button class="ds-dugme" type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="ds-dugme ana" data-ga="yuk-kaydet"'+(s.yeni.length||s.devir||s.msgIds?'':' disabled')+'>'+(s.yeni.length?s.yeni.length+' Hareketi Kaydet':s.msgIds?'Tamam, Alındı Olarak İşaretle':'Kaydet')+'</button></div>';
   gdDlg(h); }
 async function gdYukKaydet(){ const s=gdOn; if(!s) return; const btn=document.querySelector('[data-ga="yuk-kaydet"]'); if(btn){ btn.disabled=true; btn.textContent='Kaydediliyor…'; }
   try{ if(s.devir){ const dv={banka:(gdSayi($('gdDvB').value)||0)-(gdSayi($('gdDvK').value)||0),kaptan:gdSayi($('gdDvK').value)||0,nakit:gdSayi($('gdDvN').value)||0,iyzico:+(GDA.devir||{}).iyzico||0,hisse:+(GDA.devir||{}).hisse||0,tarih:GD_BAS.slice(0,10),kaynak:'dosya'}; await gdAyarYaz({devir:dv}); gdLog('Kasa devri dosyadan girildi'); }
@@ -3012,15 +3013,15 @@ function gdIyzGeldi(x){ const g=new Date(x.t+'T12:00'), a=new Date(g-3*864e5).to
   return gdTum().some(r=>(r.kl==='iyzico-aktarim'||r.kl==='kart-tahsilat')&&r.tu>0&&r.t.slice(0,10)>=a&&r.t.slice(0,10)<=b&&Math.abs(r.tu-(+x.net||0))<=1); }
 function gdIyzBek(){ return (GDA.iyzicoBek||[]).filter(x=>!gdIyzGeldi(x)).sort((a,b)=>a.t.localeCompare(b.t)); }
 function gdIyzKutu(){ const L=gdIyzBek(), top=L.reduce((s,x)=>s+(+x.net||0),0);
-  return '<div>iyzico\'dan Hesaba Yatacak<b>'+(top?tl(top)+' TL':'Yok')+'</b><small>'+(L.length?esc(gdTr(L[0].t))+' tarihinde'+(L.length>1?' (+'+(L.length-1)+')':'')+' · ':'')+'<button type="button" class="link" data-ga="iyz">'+(L.length?'Düzenle':'Tutar Gir')+'</button></small></div>'; }
+  return '<div>iyzico\'dan Hesaba Yatacak<b>'+(top?tl(top)+' TL':'Yok')+'</b><small>'+(L.length?esc(gdTr(L[0].t))+' tarihinde'+(L.length>1?' (+'+(L.length-1)+')':'')+' · ':'')+'<button type="button" class="ds-bag" data-ga="iyz">'+(L.length?'Düzenle':'Tutar Gir')+'</button></small></div>'; }
 function gdIyzKomSatir(ym){ const L=(GDA.iyzicoBek||[]).filter(x=>x.t.slice(0,7)===ym&&+x.brut>+x.net); if(!L.length) return '';
   const k=L.reduce((s,x)=>s+(+x.brut-+x.net),0), b=L.reduce((s,x)=>s+(+x.brut),0);
   return '<div class="s"><span>iyzico Komisyonu <small>Müşteriler '+tl(b)+' TL ödedi; kesinti gelirden zaten düşük sayıldı</small></span><b style="color:var(--bad)">−'+tl(k)+' TL</b></div>'; }
 function gdIyzDlg(){ const L=(GDA.iyzicoBek||[]).map((x,i)=>Object.assign({i},x)).sort((a,b)=>b.t.localeCompare(a.t)), N=gdSimdi(), bek=gdIyzBek(), gun=bek.length?bek[bek.length-1].t:N.g;
   gdDlg('<h3>iyzico\'dan Hesaba Yatacak</h3><p class="gd-not">iyzico ekranında yazan, bankaya yatacak tutarı ve günü girin. Aynı güne yeni tutar eklerseniz üstüne toplanır; kayıtlı tutarı değiştirmek için satırdaki "Düzenle"yi kullanın. Kasaya eklenmez; para DenizBank\'a düşünce banka dosyasıyla girer ve bu kayıt "Hesaba Yattı" olur. Müşterilerin ödediği brüt tutarı da yazarsanız komisyon Gelirler\'de görünür.</p>'+
-    (L.length?'<div class="gl">'+L.map(x=>{ const g=gdIyzGeldi(x); return '<div class="r"><span class="a">'+esc(gdTr(x.t))+' · '+tl(x.net)+' TL'+(+x.brut>+x.net?' <small>(brüt '+tl(x.brut)+', komisyon '+tl(x.brut-x.net)+')</small>':'')+'</span><span class="s">'+(g?'Hesaba Yattı':'Bekliyor')+'</span><span class="iyz-d">'+(g?'':'<button type="button" class="link" data-ga="iyz-arti" data-t="'+esc(x.t)+'">+ Ekle</button>')+'<button type="button" class="link" data-ga="iyz-duz" data-i="'+x.i+'">Düzenle</button><button type="button" class="link" data-ga="iyz-sil" data-i="'+x.i+'">Sil</button></span></div>'; }).join('')+'</div>':'')+
+    (L.length?'<div class="gl">'+L.map(x=>{ const g=gdIyzGeldi(x); return '<div class="r"><span class="a">'+esc(gdTr(x.t))+' · '+tl(x.net)+' TL'+(+x.brut>+x.net?' <small>(brüt '+tl(x.brut)+', komisyon '+tl(x.brut-x.net)+')</small>':'')+'</span><span class="s">'+(g?'Hesaba Yattı':'Bekliyor')+'</span><span class="iyz-d">'+(g?'':'<button type="button" class="ds-bag" data-ga="iyz-arti" data-t="'+esc(x.t)+'">+ Ekle</button>')+'<button type="button" class="ds-bag" data-ga="iyz-duz" data-i="'+x.i+'">Düzenle</button><button type="button" class="ds-bag" data-ga="iyz-sil" data-i="'+x.i+'">Sil</button></span></div>'; }).join('')+'</div>':'')+
     '<div class="grid"><label>Yatacağı Gün<input id="gdIyT" type="date" value="'+gun+'"></label><label>Hesaba Yatacak (Net)<input id="gdIyN" inputmode="decimal" placeholder="0,00"></label><label>Müşterilerin Ödediği (Brüt, İsteğe Bağlı)<input id="gdIyB" inputmode="decimal" placeholder="0,00"></label></div>'+
-    '<div class="foot"><button type="button" data-ga="dlg-kapat">Kapat</button><button type="button" class="primary" data-ga="iyz-ekle" id="gdIyK">+ Ekle</button></div>'); }
+    '<div class="foot"><button class="ds-dugme" type="button" data-ga="dlg-kapat">Kapat</button><button type="button" class="ds-dugme ana" data-ga="iyz-ekle" id="gdIyK">+ Ekle</button></div>'); }
 // Kayıtlı satırı forma alır; kaydedince toplanmaz, o satır değişir
 function gdIyzDuz(i){ const x=(GDA.iyzicoBek||[])[+i]; if(!x) return; $('gdIyT').value=x.t; $('gdIyN').value=tlR(x.net); $('gdIyB').value=+x.brut?tlR(x.brut):''; const k=$('gdIyK'); k.dataset.i=i; k.textContent='Güncelle'; $('gdIyN').focus(); $('gdIyN').select(); }
 async function gdIyzEkle(){ const t=$('gdIyT').value, net=gdSayi($('gdIyN').value), brut=gdSayi($('gdIyB').value);
@@ -3033,11 +3034,11 @@ async function gdIyzEkle(){ const t=$('gdIyT').value, net=gdSayi($('gdIyN').valu
 async function gdIyzSil(i){ const L=(GDA.iyzicoBek||[]).filter((x,j)=>j!==+i);
   try{ await gdAyarYaz({iyzicoBek:L}); GDA.iyzicoBek=L; gdLog('iyzico kaydı silindi'); gdIyzDlg(); gdCiz(); }catch(e){ toast('Silinemedi: '+(e&&e.code||e.message||'hata')); } }
 function gdDevirDlg(){ const dv=GDA.devir||{};
-  gdDlg('<h3>1 Aralık 2026 Kasa Devri</h3><p class="gd-not">Sistem 1 Aralık 2026 sabahı elinizde olan parayla başlar. DenizBank bakiyesi Aralık dosyası yüklenince kendiliğinden okunur; burada düzeltebilirsiniz.</p><div class="grid"><label>DenizBank<input id="gdDvB" inputmode="decimal" value="'+tlR((+dv.banka||0)+(+dv.kaptan||0))+'"></label><input id="gdDvK" type="hidden" value="'+tlR(dv.kaptan||0)+'"><label>Elde Nakit<input id="gdDvN" inputmode="decimal" value="'+tlR(dv.nakit||0)+'"></label><label>iyzico\'da Bekleyen<input id="gdDvI" inputmode="decimal" value="'+tlR(dv.iyzico||0)+'"></label><label>Hisse / Yatırım Stoğu<input id="gdDvH" inputmode="decimal" value="'+tlR(dv.hisse||0)+'"></label></div><p class="gd-not">iyzico\'da bekleyen para bankaya geldiğinde tahsilat olarak sayılır; kasaya iki kez girmesin diye kasa toplamına katılmaz, bilgi olarak durur. Hisse stoğu kasa dışında, ayrı izlenir.</p><div class="foot"><button type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="primary" data-ga="devir-kaydet">Kaydet</button></div>'); }
+  gdDlg('<h3>1 Aralık 2026 Kasa Devri</h3><p class="gd-not">Sistem 1 Aralık 2026 sabahı elinizde olan parayla başlar. DenizBank bakiyesi Aralık dosyası yüklenince kendiliğinden okunur; burada düzeltebilirsiniz.</p><div class="grid"><label>DenizBank<input id="gdDvB" inputmode="decimal" value="'+tlR((+dv.banka||0)+(+dv.kaptan||0))+'"></label><input id="gdDvK" type="hidden" value="'+tlR(dv.kaptan||0)+'"><label>Elde Nakit<input id="gdDvN" inputmode="decimal" value="'+tlR(dv.nakit||0)+'"></label><label>iyzico\'da Bekleyen<input id="gdDvI" inputmode="decimal" value="'+tlR(dv.iyzico||0)+'"></label><label>Hisse / Yatırım Stoğu<input id="gdDvH" inputmode="decimal" value="'+tlR(dv.hisse||0)+'"></label></div><p class="gd-not">iyzico\'da bekleyen para bankaya geldiğinde tahsilat olarak sayılır; kasaya iki kez girmesin diye kasa toplamına katılmaz, bilgi olarak durur. Hisse stoğu kasa dışında, ayrı izlenir.</p><div class="foot"><button class="ds-dugme" type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="ds-dugme ana" data-ga="devir-kaydet">Kaydet</button></div>'); }
 
 const gdSimdi=()=>{ const d=new Date(), p=n=>String(n).padStart(2,'0'); return {g:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()),s:p(d.getHours())+':'+p(d.getMinutes())}; };
 function gdElleDlg(){ const ym=gdAyRef(), N=gdSimdi(), bg=gdBugunYm()===ym?N.g:ym+'-01';
-  gdDlg('<h3>Elle Hareket Ekle</h3><div class="grid"><label>Tarih<input type="date" id="gdEt" value="'+bg+'" min="'+GD_BAS.slice(0,10)+'"></label><label>Saat<input type="time" id="gdEs" value="'+(gdBugunYm()===ym?N.s:'12:00')+'"></label><label>Kaynak<select id="gdEk">'+Object.entries(GD_KAYNAK).map(([k,a])=>'<option value="'+k+'"'+(k==='nakit'?' selected':'')+'>'+a+'</option>').join('')+'</select></label><label>Yön<select id="gdEy"><option value="-">Çıkış (Gider)</option><option value="+">Giriş (Gelir)</option></select></label><label>Tutar (TL)<input id="gdEtu" inputmode="decimal" placeholder="0,00"></label></div><label>Açıklama<input id="gdEa" maxlength="160" placeholder="Örn. Sunucu kirası Aralık"></label><label>Etiket<select id="gdEkl">'+gdKlSec('')+'</select></label><div class="foot"><span class="grow">Kart satırları kasayı etkilemez; ekstre ödemesi bankadan "Kart Ödemesi" olarak düşer.</span><button type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="primary" data-ga="elle-kaydet">Ekle</button></div>'); }
+  gdDlg('<h3>Elle Hareket Ekle</h3><div class="grid"><label>Tarih<input type="date" id="gdEt" value="'+bg+'" min="'+GD_BAS.slice(0,10)+'"></label><label>Saat<input type="time" id="gdEs" value="'+(gdBugunYm()===ym?N.s:'12:00')+'"></label><label>Kaynak<select id="gdEk">'+Object.entries(GD_KAYNAK).map(([k,a])=>'<option value="'+k+'"'+(k==='nakit'?' selected':'')+'>'+a+'</option>').join('')+'</select></label><label>Yön<select id="gdEy"><option value="-">Çıkış (Gider)</option><option value="+">Giriş (Gelir)</option></select></label><label>Tutar (TL)<input id="gdEtu" inputmode="decimal" placeholder="0,00"></label></div><label>Açıklama<input id="gdEa" maxlength="160" placeholder="Örn. Sunucu kirası Aralık"></label><label>Etiket<select id="gdEkl">'+gdKlSec('')+'</select></label><div class="foot"><span class="grow">Kart satırları kasayı etkilemez; ekstre ödemesi bankadan "Kart Ödemesi" olarak düşer.</span><button class="ds-dugme" type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="ds-dugme ana" data-ga="elle-kaydet">Ekle</button></div>'); }
 async function gdElleKaydet(){ const t=$('gdEt').value, tu=gdSayi($('gdEtu').value), a=$('gdEa').value.trim(), k=$('gdEk').value, y=$('gdEy').value, kl=$('gdEkl').value;
   if(!t||t<GD_BAS.slice(0,10)) return toast('Tarih 1 Aralık 2026 veya sonrası olmalı'); if(!tu||tu<=0) return toast('Tutarı girin'); if(!a) return toast('Açıklama yazın');
   const v=y==='-'?-Math.abs(tu):Math.abs(tu), tt=t+' '+(/^\d{2}:\d{2}$/.test($('gdEs').value)?$('gdEs').value:'12:00'), id='e'+gdHash(tt+'|'+v+'|'+a+'|'+Date.now()), ym=t.slice(0,7);
@@ -3046,8 +3047,8 @@ async function gdElleKaydet(){ const t=$('gdEt').value, tu=gdSayi($('gdEtu').val
 function gdKuralDlg(r,kl){ const oner=r?String(r.a||'').replace(/[0-9#*]+/g,' ').replace(/\s+/g,' ').trim().split(' ').slice(0,3).join(' '):'';
   gdDlg('<h3>Otomatik Etiket Kuralı</h3><p class="gd-not">Açıklamasında bu kelime geçen (ve tutar yazdıysanız tutarı tutan) hareketler bundan sonra kendiliğinden bu etiketle işaretlenir. Kelime ya da tutardan en az biri gerekli. Aynı kişiye farklı ödemeler gidiyorsa (ör. aynı kişiye hem kira hem yaşam paketi) kelimeyle birlikte tutarı da yazın. Onay bekleyen benzer hareketlere de hemen uygulanır.</p>'+
     '<div class="grid"><label>Açıklamada Geçen Kelime<input id="gdRk" maxlength="60" value="'+esc(oner)+'" placeholder="ör. firma ya da kişi adı"></label><label>Tutar (TL, isteğe bağlı)<input id="gdRt" inputmode="decimal" placeholder="ör. 12.500"></label></div>'+
-    (r&&r.tu?'<div class="gd-sec"><button type="button" class="link" data-ga="kural-tutar" data-v="'+tlR(Math.abs(r.tu))+'">Bu Hareketin Tutarını Yaz ('+tlR(Math.abs(r.tu))+' TL)</button></div>':'')+
-    '<div class="grid"><label>Yön<select id="gdRy"><option value="">Hepsi</option><option value="+"'+(r&&r.tu>0?' selected':'')+'>Yalnız Giriş</option><option value="-"'+(r&&r.tu<0?' selected':'')+'>Yalnız Çıkış</option></select></label><label>Etiket<select id="gdRkl">'+gdKlSec(kl||'')+'</select></label></div><div id="gdRon" class="gd-not"></div><div class="foot"><button type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="primary" data-ga="kural-kaydet">Kuralı Kaydet</button></div>');
+    (r&&r.tu?'<div class="gd-sec"><button type="button" class="ds-bag" data-ga="kural-tutar" data-v="'+tlR(Math.abs(r.tu))+'">Bu Hareketin Tutarını Yaz ('+tlR(Math.abs(r.tu))+' TL)</button></div>':'')+
+    '<div class="grid"><label>Yön<select id="gdRy"><option value="">Hepsi</option><option value="+"'+(r&&r.tu>0?' selected':'')+'>Yalnız Giriş</option><option value="-"'+(r&&r.tu<0?' selected':'')+'>Yalnız Çıkış</option></select></label><label>Etiket<select id="gdRkl">'+gdKlSec(kl||'')+'</select></label></div><div id="gdRon" class="gd-not"></div><div class="foot"><button class="ds-dugme" type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="ds-dugme ana" data-ga="kural-kaydet">Kuralı Kaydet</button></div>');
   const on=()=>{ const k=gdKuralOku(true); $('gdRon').textContent=k&&!k.hata?'Kural: '+gdKuralYazi(k)+' → '+((gdKl(k.kl)||{}).ad||'etiket seçilmedi')+' · şu an '+gdTum().filter(x=>gdKuralUyar(k,x,gdNz(x.a),gdNz(x.i))).length+' harekete uyuyor':(k&&k.hata||''); };
   ['gdRk','gdRt','gdRy','gdRkl'].forEach(i=>{ $(i).oninput=on; $(i).onchange=on; }); on(); }
 // Pencereden kuralı okur. Listedeki kural yazısı ("x" · tutar 1.000,00 TL → Etiket) yapıştırılırsa da çözer.
@@ -3063,7 +3064,7 @@ async function gdKuralKaydet(){ const yeni=gdKuralOku(); if(yeni.hata) return to
     for(const ym of Object.keys(GDH)){ const up={}; gdSatirlar(ym).forEach(r=>{ const oto=!gdKl(r.kl)||(r.s!=='elle'&&r.s!=='plan'); if(oto&&!(r.p&&r.p.length)&&r.kl!==kl&&gdKuralBul(r)===kl){ up[r.id]={kl,s:'kural'}; n++; } }); if(Object.keys(up).length) await gdAyYaz(ym,up); }
     gdLog('Kural eklendi: '+gdKuralYazi(yeni)+' → '+gdKl(kl).ad+(n?' ('+n+' harekete uygulandı)':'')); $('dGd').close(); gdCiz(); toast('Kural kaydedildi'+(n?', '+n+' hareket etiketlendi':'')); }catch(e){ toast('Kaydedilemedi: '+(e&&e.code||e.message||'hata')); } }
 
-function gdKalemDlg(){ gdDlg('<h3>Yeni Etiket</h3><div class="grid"><label>Etiket Adı<input id="gdKa" maxlength="40"></label>'+gdBasDlg(null)+'</div><div class="foot"><button type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="primary" data-ga="kalem-kaydet">Ekle</button></div>'); }
+function gdKalemDlg(){ gdDlg('<h3>Yeni Etiket</h3><div class="grid"><label>Etiket Adı<input id="gdKa" maxlength="40"></label>'+gdBasDlg(null)+'</div><div class="foot"><button class="ds-dugme" type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="ds-dugme ana" data-ga="kalem-kaydet">Ekle</button></div>'); }
 async function gdKalemKaydet(){ const ad=$('gdKa').value.trim(), [b,g]=$('gdKg').value.split('|'), alt=$('gdKalt').value.trim()||'Diğer'; if(ad.length<2) return toast('Etiket adını yazın'); if(gdKalemler().some(k=>gdNz(k.ad)===gdNz(ad))) return toast('Bu etiket zaten var');
   const id='k'+gdHash(ad+Date.now()).slice(0,8); try{ await gdAyarYaz({kalemler:gdKalemler().concat([{id,ad,g,b,alt}])}); gdLog('Etiket eklendi: '+ad+' ('+GD_BSL[b]+' / '+alt+')'); $('dGd').close(); gdCiz(); }catch(e){ toast('Kaydedilemedi: '+(e&&e.code||e.message||'hata')); } }
 
@@ -3127,7 +3128,7 @@ function gdEksOnizle(S){ const ym=S.sonOdeme.slice(0,7), eski=S.sonOdeme<GD_BAS.
   if(eski) h+='<p class="gd-not"><b>Bu ekstrenin son ödeme tarihi 1 Aralık 2026 öncesi.</b> Harcamaları sisteme alınmaz; yalnızca kalan taksitler "Borcum" planına işlenebilir.</p>';
   const elle=GDA.planlar.filter(p=>p.kaynak===S.k&&(p.tur==='taksit'||p.tur==='kart')&&!p.oto);
   h+='<label style="flex-direction:row;align-items:center;gap:8px;color:var(--fg);font-size:13px"><input type="checkbox" id="gdEksPlan" style="width:auto"'+(elle.length?'':' checked')+'> "Borcum" planını bu ekstredeki kalan taksitlere göre güncelle'+(elle.length?' (elle girilmiş "'+esc(elle.map(p=>p.ad).join('", "'))+'" planının yerine geçer; o plan sabit giderleri de içeriyorsa işaretlemeyin)':'')+'</label>';
-  h+='<div class="foot"><button type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="primary" data-ga="eks-kaydet">'+(eski?'Yalnızca Planı Güncelle':yeni.length?yeni.length+' Hareketi Kaydet':S.tkGun.length?'Taksit Bilgisini Güncelle':'0 Hareketi Kaydet')+'</button></div>';
+  h+='<div class="foot"><button class="ds-dugme" type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="ds-dugme ana" data-ga="eks-kaydet">'+(eski?'Yalnızca Planı Güncelle':yeni.length?yeni.length+' Hareketi Kaydet':S.tkGun.length?'Taksit Bilgisini Güncelle':'0 Hareketi Kaydet')+'</button></div>';
   gdDlg(h); }
 async function gdEksKaydet(){ const S=gdOn; if(!S) return; const btn=document.querySelector('[data-ga="eks-kaydet"]'), plan=$('gdEksPlan').checked; if(btn){ btn.disabled=true; btn.textContent='Kaydediliyor…'; }
   try{ let n=0;
@@ -3158,10 +3159,10 @@ function gdCizYol(ic,ym){ const P=GDA.planlar;
       '</div>'+gdToplamSat('Bu Ay Toplam Çıkış',tl(top)+' TL',dt?'değişken tahmini dahil':'değişkenler hariç'),tl(top)+' TL'); }
   h+=gdTaksit(ym);
   if(B.length) h+=gdAc('yol:banka','kart','<i class="gd-dot b-banka"></i> Banka Borçları','Çubuklar: önümüzdeki 12 ay','<div class="gd-borclar">'+B.sort((a,b)=>gdPlanTutar(b,ym)-gdPlanTutar(a,ym)).map(p=>gdBorcKart(p,ym,12)).join('')+'</div>'+gdToplamSat(gdAyAd(ym)+' Banka Ödemeleri Toplamı',tl(bt)+' TL','Kalan banka borcu '+tl(bk)+' TL'),tl(bt)+' TL',B.length+' Borç');
-  const sat=p=>{ const v=gdPlanTutar(p,ym), tah=p.tur==='degisken'?gdTahmin(p,ym):null; return '<div class="p" data-pid="'+esc(p.id)+'"><span>'+esc(p.ad)+'<small>'+esc([GD_KAYNAK[p.kaynak]||'',gdGunYaz(p.gun),p.bit?gdAyAd(p.bit)+'\'a kadar':'',tah?(tah.n?'son '+tah.n+' ayın ortalaması':'tutar her ay değişir'):''].filter(Boolean).join(' · '))+'</small>'+(p.not?'<small style="color:var(--bank)">'+esc(p.not)+'</small>':'')+'</span><b>'+(tah?(tah.n?'~ '+tl(tah.v)+' TL':'Değişken'):tl(v)+' TL')+'</b><span style="display:flex;gap:6px"><button type="button" data-ga="plan-duz">Düzenle</button><button type="button" data-ga="plan-sil">Sil</button></span></div>'; };
+  const sat=p=>{ const v=gdPlanTutar(p,ym), tah=p.tur==='degisken'?gdTahmin(p,ym):null; return '<div class="p" data-pid="'+esc(p.id)+'"><span>'+esc(p.ad)+'<small>'+esc([GD_KAYNAK[p.kaynak]||'',gdGunYaz(p.gun),p.bit?gdAyAd(p.bit)+'\'a kadar':'',tah?(tah.n?'son '+tah.n+' ayın ortalaması':'tutar her ay değişir'):''].filter(Boolean).join(' · '))+'</small>'+(p.not?'<small style="color:var(--bank)">'+esc(p.not)+'</small>':'')+'</span><b>'+(tah?(tah.n?'~ '+tl(tah.v)+' TL':'Değişken'):tl(v)+' TL')+'</b><span style="display:flex;gap:6px"><button class="ds-dugme" type="button" data-ga="plan-duz">Düzenle</button><button class="ds-dugme" type="button" data-ga="plan-sil">Sil</button></span></div>'; };
   h+=['santral','aile'].map(b=>{ const L=S.filter(p=>gdPlanB(p)===b); return L.length?gdAc('yol:sabit-'+b,'kart','<i class="gd-dot b-'+b+'"></i> '+GD_BSL[b]+' · Sabit Aylık Ödemeler','','<div class="gd-plan">'+L.sort((a,c)=>String(a.gun||'').localeCompare(String(c.gun||''),'tr',{numeric:true})).map(sat).join('')+'</div>'+gdToplamSat('Aylık Toplam',tl(sb[b]||0)+' TL',L.length+' ödeme'),tl(sb[b]||0)+' TL',L.length+' Ödeme'):''; }).join('');
   if(D.length) h+=gdAc('yol:degisken','kart','<i class="gd-dot b-santral"></i> Değişken Ödemeler','Tutar, bankadan geçen gerçek ödemelerin ortalaması','<div class="gd-plan">'+D.map(sat).join('')+'</div>'+gdToplamSat('Tahmini Toplam',dt?'~ '+tl(dt)+' TL':'Henüz yok',dn+' / '+D.length+' ödemenin geçmişi var'),dt?'~ '+tl(dt)+' TL':'',D.length+' Ödeme');
-  h+='<div class="gd-sec"><button type="button" class="primary" data-ga="plan-yeni">+ Plan Ekle</button></div>';
+  h+='<div class="gd-sec"><button type="button" class="ds-dugme ana" data-ga="plan-yeni">+ Plan Ekle</button></div>';
   ic.innerHTML=h; gdKapBagla(ic); }
 function gdPlanDlg(id){ gdPlanDlgVeri(GDA.planlar.find(x=>x.id===id)||{tur:'sabit',kaynak:'deniz',bas:gdAyRef(),adet:'',aylik:''},id); }
 function gdPlanDlgVeri(p,id){ const ozel=!!gdT(p);
@@ -3170,7 +3171,7 @@ function gdPlanDlgVeri(p,id){ const ozel=!!gdT(p);
    '<div id="gdPtutar">'+(ozel||p.tur==='kart'?'<label>Ay Ay Tutarlar (her satır: AAAA-AA tutar)<textarea id="gdPtt" rows="8">'+esc(ozel?Object.entries(p.t).sort().map(([k,v])=>k+' '+tlR(v)).join('\n'):'')+'</textarea></label><label style="flex-direction:row;align-items:center;gap:8px;color:var(--fg)"><input type="checkbox" id="gdPdv" style="width:auto"'+(p.devam?' checked':'')+'> Son aydan sonra aynı tutarla devam etsin</label>':
    '<div class="grid"><label id="gdPayL">Aylık Tutar (TL)<input id="gdPay" inputmode="decimal" value="'+(p.aylik?tlR(p.aylik):'')+'"></label><label>Başlangıç Ayı<input type="month" id="gdPb" value="'+esc(p.bas||gdAyRef())+'"></label><label id="gdPadL">Kalan Taksit Sayısı (bu ay dahil)<input id="gdPad" inputmode="numeric" value="'+esc(p.adet||'')+'"></label><label id="gdPbitL">Bitiş Ayı (boşsa süresiz)<input type="month" id="gdPbit" value="'+esc(p.bit||'')+'"></label></div>')+'</div>'+
    '<label>Not<input id="gdPn" maxlength="140" value="'+esc(p.not||'')+'"></label>'+
-   '<div class="foot"><button type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="primary" data-ga="plan-kaydet" data-pid="'+esc(id||'')+'">Kaydet</button></div>'); gdPlanAlan(); }
+   '<div class="foot"><button class="ds-dugme" type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="ds-dugme ana" data-ga="plan-kaydet" data-pid="'+esc(id||'')+'">Kaydet</button></div>'); gdPlanAlan(); }
 function gdPlanAlan(){ const t=$('gdPt')&&$('gdPt').value; if(!t) return; const g=(i,v)=>{ const e=$(i); if(e) e.hidden=!v; }; g('gdPadL',t==='taksit'); g('gdPbitL',t==='sabit'); g('gdPayL',t!=='degisken'); }
 async function gdPlanKaydet(id){ const ad=$('gdPa').value.trim(); if(!ad) return toast('Plan adını yazın');
   const p={id:id||'p'+gdHash(ad+Date.now()).slice(0,8),ad,kaynak:$('gdPk').value,tur:$('gdPt').value,kl:$('gdPkl').value,gun:$('gdPg').value.trim(),not:$('gdPn').value.trim()};
@@ -3180,7 +3181,7 @@ async function gdPlanKaydet(id){ const ad=$('gdPa').value.trim(); if(!ad) return
   const P=GDA.planlar.filter(x=>x.id!==p.id).concat([p]);
   try{ await gdAyarYaz({planlar:P}); gdLog((id?'Plan güncellendi: ':'Plan eklendi: ')+ad); $('dGd').close(); gdCiz(); }catch(e){ toast('Kaydedilemedi: '+(e&&e.code||e.message||'hata')); } }
 function gdAltSinirDlg(){ const as=GDA.altSinir||200000, sec=[180000,200000,280000];
-  gdDlg('<h3>Kasa Alt Sınırı</h3><p class="gd-not">Ay sonunda bütün ödemeler çıktıktan sonra kasada en az bu kadar kalsın. Üstündeki tutar "Yatırıma Gönderilebilir" olarak gösterilir.</p><label>Alt Sınır<select id="gdAsSec">'+sec.map(v=>'<option value="'+v+'"'+(v===as?' selected':'')+'>'+tl(v)+' TL</option>').join('')+'<option value="elle"'+(sec.includes(as)?'':' selected')+'>Başka Tutar</option></select></label><label id="gdAsEl"'+(sec.includes(as)?' hidden':'')+'>Tutar (TL)<input id="gdAsT" inputmode="decimal" value="'+tlR(as)+'"></label><div class="foot"><button type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="primary" data-ga="alt-kaydet">Kaydet</button></div>'); }
+  gdDlg('<h3>Kasa Alt Sınırı</h3><p class="gd-not">Ay sonunda bütün ödemeler çıktıktan sonra kasada en az bu kadar kalsın. Üstündeki tutar "Yatırıma Gönderilebilir" olarak gösterilir.</p><label>Alt Sınır<select id="gdAsSec">'+sec.map(v=>'<option value="'+v+'"'+(v===as?' selected':'')+'>'+tl(v)+' TL</option>').join('')+'<option value="elle"'+(sec.includes(as)?'':' selected')+'>Başka Tutar</option></select></label><label id="gdAsEl"'+(sec.includes(as)?' hidden':'')+'>Tutar (TL)<input id="gdAsT" inputmode="decimal" value="'+tlR(as)+'"></label><div class="foot"><button class="ds-dugme" type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="ds-dugme ana" data-ga="alt-kaydet">Kaydet</button></div>'); }
 async function gdAltKaydet(){ const s=$('gdAsSec').value, v=s==='elle'?gdSayi($('gdAsT').value):+s; if(!(v>=0)) return toast('Tutarı girin'); try{ await gdAyarYaz({altSinir:v}); gdLog('Kasa alt sınırı: '+tlR(v)+' TL'); $('dGd').close(); gdCiz(); }catch(e){ toast('Kaydedilemedi'); } }
 
 // ----- Alacaklar: şüpheli / barter firmalar ayrı, net sağlam alacak -----
@@ -3192,9 +3193,9 @@ function gdAlacak(){ const ms=typeof all==='function'&&typeof loaded!=='undefine
 function gdAlacakKart(){ const A=gdAlacak(); if(!A.n) return '<div class="kart"><h3>Alacaklar<small>Tahsilat verisi yükleniyor…</small></h3></div>';
   return '<div class="kart"><h3>Alacaklar</h3><div class="gd-on"><div class="s"><span>Toplam Açık Alacak</span><b>'+tl(A.top)+' TL</b></div>'+
     A.L.map(x=>'<div class="s"><span>− '+esc(x.ad)+' <em class="gd-kay">'+esc(x.tur||'Şüpheli')+'</em>'+(x.m?'':' <small style="color:var(--warn)">(Tahsilat\'ta kartı yok, yazılan tutar)</small>')+'</span><b>'+tl(x.guncel)+' TL</b></div>').join('')+
-    '<div class="s"><span><b>Tahsil Edilebilir Alacak</b></span><b class="ok2">'+tl(A.net)+' TL</b></div></div><div><button type="button" data-ga="supheli">Şüpheli / Barter Listesini Düzenle</button></div></div>'; }
+    '<div class="s"><span><b>Tahsil Edilebilir Alacak</b></span><b class="ok2">'+tl(A.net)+' TL</b></div></div><div><button class="ds-dugme" type="button" data-ga="supheli">Şüpheli / Barter Listesini Düzenle</button></div></div>'; }
 function gdSupheliDlg(){ const L=GDA.supheli||[];
-  gdDlg('<h3>Şüpheli ve Barter Alacaklar</h3><p class="gd-not">Her satır: Firma Adı ; Tür (Şüpheli ya da Barter) ; Tutar. Firma Tahsilat\'ta bulunursa güncel borcu kullanılır, bulunamazsa yazdığınız tutar. Barter işaretli firmalar zaten kendiliğinden ayrılır.</p><label>Liste<textarea id="gdSl" rows="8">'+esc(L.map(x=>x.ad+' ; '+(x.tur||'Şüpheli')+' ; '+tlR(x.tutar||0)).join('\n'))+'</textarea></label><div class="foot"><button type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="primary" data-ga="supheli-kaydet">Kaydet</button></div>'); }
+  gdDlg('<h3>Şüpheli ve Barter Alacaklar</h3><p class="gd-not">Her satır: Firma Adı ; Tür (Şüpheli ya da Barter) ; Tutar. Firma Tahsilat\'ta bulunursa güncel borcu kullanılır, bulunamazsa yazdığınız tutar. Barter işaretli firmalar zaten kendiliğinden ayrılır.</p><label>Liste<textarea id="gdSl" rows="8">'+esc(L.map(x=>x.ad+' ; '+(x.tur||'Şüpheli')+' ; '+tlR(x.tutar||0)).join('\n'))+'</textarea></label><div class="foot"><button class="ds-dugme" type="button" data-ga="dlg-kapat">Vazgeç</button><button type="button" class="ds-dugme ana" data-ga="supheli-kaydet">Kaydet</button></div>'); }
 async function gdSupheliKaydet(){ const L=$('gdSl').value.split('\n').map(l=>l.split(';').map(x=>x.trim())).filter(p=>p[0]).map(p=>({ad:p[0],tur:/barter/i.test(p[1]||'')?'Barter':'Şüpheli',tutar:gdSayi(p[2])||0}));
   try{ await gdAyarYaz({supheli:L}); gdLog('Şüpheli / barter listesi: '+L.length+' firma'); $('dGd').close(); gdCiz(); }catch(e){ toast('Kaydedilemedi'); } }
 
@@ -3220,7 +3221,7 @@ function gelAy(ym){ const o={ym,kk:0,eft:0,yok:0,nkk:0,neft:0,nyok:0,faiz:0,dige
   if(GDA.devir&&ym>=GD_BAS_AY){ const a=gdKasa(ym+'-01 00:00'), b=gdKasa(gdAyEkle(ym,1)+'-01 00:00'), hs=(+GDA.devir.hisse||0)+gdTum().filter(r=>r.kl==='yatirim'&&r.t<gdAyEkle(ym,1)+'-01 00:00').reduce((s,r)=>s-r.tu,0);
     o.kasaBas=a.top; o.kasaSon=b.top; o.birikim=hs; const oz=gdAyOzet(ym); o.giren=oz.giren+oz.faiz; o.cikan=oz.cikan; }
   return o; }
-function gelCiz(){ if(gorunum!=='gelir') return; if(!gdBasladi) gdBasla(); const ym=gelAyRef(), YIL=gelTab==='yil'; $('gelAy').textContent=gdAyAd(ym); document.querySelector('#vGel .gd-ust h2').textContent='Gelirler · '+(YIL?'Yıllık Gelir':'Bu Ay'); document.querySelectorAll('#vGel .tab[data-gt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.gt==='g'+gelTab)); document.querySelectorAll('.sf[data-gt^="g"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gt==='g'+gelTab)); $('app').classList.add('lAcik'); $('gelOnce').disabled=ym<=GD_BAS_AY;
+function gelCiz(){ if(gorunum!=='gelir') return; if(!gdBasladi) gdBasla(); const ym=gelAyRef(), YIL=gelTab==='yil'; $('gelAy').textContent=gdAyAd(ym); document.querySelector('#vGel .gd-ust h2').textContent='Gelirler · '+(YIL?'Yıllık Gelir':'Bu Ay'); document.querySelectorAll('#vGel .ds-sekme[data-gt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.gt==='g'+gelTab)); document.querySelectorAll('.sf[data-gt^="g"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gt==='g'+gelTab)); $('app').classList.add('lAcik'); $('gelOnce').disabled=ym<=GD_BAS_AY;
   const ic=$('gelIc'); if(gdHata==='yetki'){ ic.innerHTML='<div class="gd-bos">Bu bölümü yalnızca yönetici ve muhasebe görebilir.</div>'; return; }
   const o=gelAy(ym), ilk=[...Object.keys(typeof LOG!=='undefined'?LOG:{}).filter(k=>/^log-\d{4}-\d{2}$/.test(k)).map(k=>k.slice(4)),...Object.keys(GDH),GD_BAS_AY].filter(m=>m>=GD_BAS_AY).sort()[0], ays=[]; for(let i=11;i>=0;i--){ const m=gdAyEkle(ym,-i); if(m>=ilk) ays.push(m); } const Y=ays.map(gelAy), dolu=Y.filter(x=>x.top>0);
   $('gelAlt').textContent=dolu.length?dolu.length+' ayda gelir kaydı · 1 Aralık 2026\'dan itibaren':'1 Aralık 2026\'da başlar · bankaya giren paradan';
@@ -3305,7 +3306,7 @@ function ybDokum(kova,m){ const bu=gdBugunYm(), aylar=m?[m]:Array.from({length:1
   const top=a=>a.reduce((s,x)=>s+x.v,0), sira=Object.keys(G).sort((a,b)=>Math.abs(top(G[b]))-Math.abs(top(G[a])));
   gdDlg('<h3>'+YB_SAT[kova]+' · '+(m?gdAyAd(m):'Dönem Toplamı')+'</h3><p class="gd-not">'+(gel?'Bilinen ödemeler':!m&&L.some(x=>x.ay)?'Gerçekleşen ve bilinen ödemeler':L.length+' hareket')+' · Toplam '+ybTl(top(L))+' TL</p>'+
     (sira.map(g=>'<details class="yb-dk"'+(sira.length===1?' open':'')+'><summary><span>'+esc(g)+' <em>'+G[g].length+'</em></span><b>'+ybTl(top(G[g]))+' TL</b></summary>'+G[g].slice().sort((a,b)=>b.t.localeCompare(a.t)).map(x=>'<div class="yb-dks"><span>'+(x.t?gdTr(x.t):x.ay||'')+'</span><span>'+esc(x.a)+'</span><b>'+ybTl(x.v)+'</b></div>').join('')+'</details>').join('')||'<p class="gd-not">Kayıt yok.</p>')+
-    '<div><button type="button" onclick="document.getElementById(\'dGd\').close()">Kapat</button></div>'); }
+    '<div><button class="ds-dugme" type="button" onclick="document.getElementById(\'dGd\').close()">Kapat</button></div>'); }
 // Ay sonu kasa tahmini (Yıllık Bütçe kutusu ve İstatistik aynı hesabı kullanır): kasa + beklenen tahsilat − kalan ödemeler.
 // Beklenen = son 3 ayın ortalama tahsilatı − bu ay gelen; en az iyzico'dan yatacak kadar.
 const ybTahsilat=m=>{ if(m>=GD_BAS_AY&&GDH[m]){ const g=ybGercek(m); return {eft:g.eft,kk:g.kk}; } const g=(GDA.gecmis||{})[m]; return g?{eft:+g.eft||0,kk:+g.kk||0}:{eft:0,kk:0}; };
@@ -3378,7 +3379,7 @@ function bkCiz(onay){ let k=$('bkKart'); if(!k){ k=document.createElement('secti
       if(b.dataset.bk==='isle'){ if(bkIsle(x)) toast(x.m.ad.slice(0,40)+': '+tl(x.tutar)+' TL banka ödemesi işlendi.'); } else { bkAtla[x.rid]=1; db.doc('crm/banka').set({atla:bkAtla}).catch(()=>toast('Kaydedilemedi.')); }
       bkPlan(); }); }
   k.hidden=!onay.length; if(!onay.length) return;
-  k.innerHTML='<h3>Banka Ödemeleri · Onayınızı Bekliyor<small>Firma adı eşleşti, tutar borca eşit değil ya da ad birden çok firmaya uyuyor.</small></h3>'+onay.map(x=>'<div class="bk-r"><div><b>'+esc(x.m.ad)+'</b><small>'+gdTr(x.t)+' · yatan '+tl(x.tutar)+' TL · borç '+tl(Number(x.m.borc))+' TL</small><small>'+esc(String(x.aciklama).slice(0,90))+'</small></div><div class="bk-d"><button type="button" class="primary" data-bk="isle" data-rid="'+esc(x.rid)+'">Ödendi İşle</button><button type="button" data-bk="atla" data-rid="'+esc(x.rid)+'">Bu Değil</button></div></div>').join(''); }
+  k.innerHTML='<h3>Banka Ödemeleri · Onayınızı Bekliyor<small>Firma adı eşleşti, tutar borca eşit değil ya da ad birden çok firmaya uyuyor.</small></h3>'+onay.map(x=>'<div class="bk-r"><div><b>'+esc(x.m.ad)+'</b><small>'+gdTr(x.t)+' · yatan '+tl(x.tutar)+' TL · borç '+tl(Number(x.m.borc))+' TL</small><small>'+esc(String(x.aciklama).slice(0,90))+'</small></div><div class="bk-d"><button type="button" class="ds-dugme ana" data-bk="isle" data-rid="'+esc(x.rid)+'">Ödendi İşle</button><button class="ds-dugme" type="button" data-bk="atla" data-rid="'+esc(x.rid)+'">Bu Değil</button></div></div>').join(''); }
 async function bkCalis(){ if(!db||!loaded||!gdYuklu||!borcGuncel) return;
   if(!bkAtlaOkundu){ try{ const s=await db.doc('crm/banka').get(); bkAtla=(s&&s.exists&&s.data().atla)||{}; bkAtlaOkundu=true; }catch(e){ return; } }
   const {oto,onay}=bkAdaylar(); const n=oto.filter(bkIsle).length; if(n) toast(n+' firmanın banka ödemesi işlendi.'); bkCiz(onay); }
@@ -3402,9 +3403,9 @@ function istOzCiz(){ const v=$('vIst'); if(!v||v.hidden||!loaded) return; if(!gd
   const gec=m=>fatAcik(m)?(m.fatura.f||[]).reduce((s,[vd,k])=>s+(fatGun(vd)>30?Number(k):0),0):0, G=br.filter(m=>gec(m)>0), kes=br.filter(m=>hatD(m)==='kesilecek');
   h+=bas('Kim Ödemedi?','Barter hariç, güncel borçlar')+'<div class="gd-ozet3">'+kimKutu('br','Ödemeyen Firma',br.length,'Borcu açık')+kimKutu('acik','Açık Alacak',ybTl(acik)+' TL','Toplam')+kimKutu('gec','30 Günü Geçen',ybTl(G.reduce((s,m)=>s+gec(m),0))+' TL',ms.some(m=>m.fatura)?G.length+' firma':'Fatura dökümü yüklü değil',G.length?'bad':'')+kimKutu('kes','Hattı Kesilecek',kes.length,'firma')+'</div>';
   const kimL={br:['Ödemeyen Firmalar',br],acik:['Açık Alacağı Olan Firmalar',br],gec:['Vadesi 30 Günü Geçen Firmalar',G],kes:['Hattı Kesilecek Firmalar',kes]}[ioKim];
-  const satirlar=L=>L.slice().sort((a,b)=>Number(b.borc)-Number(a.borc)).map(m=>{ const no=kanalNo(m); return '<div class="io-r"><button type="button" class="link" data-iof="'+esc(m.id)+'">'+esc(m.ad)+'</button><span>'+ybTl(Number(m.borc))+' TL'+(gec(m)>0?' <small>30+ gün '+ybTl(gec(m))+'</small>':'')+(m.asama&&m.asama[aktifAdim().A.ay]&&m.asama[aktifAdim().A.ay].fb?' <small>· bildirildi</small>':'')+'</span><span class="io-d">'+(no?'<a class="btn" href="tel:+'+esc(String(no).replace(/\D/g,''))+'">Ara</a>'+(linkOk(m.link)||!TK.fb.includes('{LINK}')?'<a class="btn" target="_blank" rel="noopener" data-iow="'+esc(m.id)+'" title="Ödeme Bildirimi mesajı hazır açılır" href="'+esc(waUrl(no,encodeURIComponent(doldur(TK.fb,m,m.borc))))+'">WhatsApp</a>':'<small>Ödeme linki eksik</small>')+'':'<small>Numara yok</small>')+'</span></div>'; }).join('');
+  const satirlar=L=>L.slice().sort((a,b)=>Number(b.borc)-Number(a.borc)).map(m=>{ const no=kanalNo(m); return '<div class="io-r"><button type="button" class="ds-bag" data-iof="'+esc(m.id)+'">'+esc(m.ad)+'</button><span>'+ybTl(Number(m.borc))+' TL'+(gec(m)>0?' <small>30+ gün '+ybTl(gec(m))+'</small>':'')+(m.asama&&m.asama[aktifAdim().A.ay]&&m.asama[aktifAdim().A.ay].fb?' <small>· bildirildi</small>':'')+'</span><span class="io-d">'+(no?'<a class="ds-dugme kucuk" href="tel:+'+esc(String(no).replace(/\D/g,''))+'">Ara</a>'+(linkOk(m.link)||!TK.fb.includes('{LINK}')?'<a class="ds-dugme kucuk" target="_blank" rel="noopener" data-iow="'+esc(m.id)+'" title="Ödeme Bildirimi mesajı hazır açılır" href="'+esc(waUrl(no,encodeURIComponent(doldur(TK.fb,m,m.borc))))+'">WhatsApp</a>':'<small>Ödeme linki eksik</small>')+'':'<small>Numara yok</small>')+'</span></div>'; }).join('');
   const liste=(k,ad,alt,L)=>'<details class="kart io-l10" data-iok="'+k+'"'+(ioAcik.has(k)?' open':'')+'><summary><h3>'+ad+'<small>'+alt+'</small></h3><b>'+L.length+' firma · '+ybTl(L.reduce((s,m)=>s+Number(m.borc),0))+' TL</b></summary>'+(L.length?satirlar(L):'<div class="bos">Bu listede firma yok.</div>')+'</details>';
-  if(kimL) h+='<div class="kart io-l10 io-kim"><div class="io-kb"><h3>'+kimL[0]+'<small>En yüksek borç üstte</small></h3><b>'+kimL[1].length+' firma · '+ybTl(kimL[1].reduce((s,m)=>s+Number(m.borc),0))+' TL</b><button type="button" class="sm" data-iol="'+ioKim+'">Kapat</button></div>'+(kimL[1].length?satirlar(kimL[1]):'<div class="bos">Bu listede firma yok.</div>')+'</div>';
+  if(kimL) h+='<div class="kart io-l10 io-kim"><div class="io-kb"><h3>'+kimL[0]+'<small>En yüksek borç üstte</small></h3><b>'+kimL[1].length+' firma · '+ybTl(kimL[1].reduce((s,m)=>s+Number(m.borc),0))+' TL</b><button type="button" class="ds-dugme kucuk" data-iol="'+ioKim+'">Kapat</button></div>'+(kimL[1].length?satirlar(kimL[1]):'<div class="bos">Bu listede firma yok.</div>')+'</div>';
   h+=liste('iki','2 ve Üzeri Açık Faturası Olanlar','Paraşüt fatura dökümüne göre; en yüksek borç üstte',br.filter(m=>fatAcik(m)>=2))+liste('buyuk','15.000 TL ve Üzeri Borcu Olanlar','Güncel borca göre',br.filter(m=>Number(m.borc)>=15000));
   const bu=gdBugunYm(), A=[5,4,3,2,1,0].map(i=>gdAyEkle(bu,-i)).map(m=>Object.assign({m},ybTahsilat(m))), mx=Math.max(1,...A.map(x=>x.eft+x.kk));
   const ev=tahsilatlar(ms), tAy=ev.filter(e=>String(e.t).slice(0,7)===bu).reduce((s,e)=>s+Number(e.tutar),0);
@@ -3514,7 +3515,7 @@ function istGidCiz(){ const d=document.querySelector('#vIst details[data-ik="gid
   h+='<div class="kart"><h3>Aylık Gider<small><i class="gd-dot b-santral"></i> İşletme &nbsp; <i class="gd-dot b-banka"></i> Banka faiz ve masraf &nbsp; <i class="gd-dot b-aile"></i> Aile</small></h3><div class="gd-cbar">'+O.map(x=>'<div title="'+gdAyAd(x.m)+': '+tlR(x.top)+' TL"><i style="height:'+(x.a*100/mx).toFixed(1)+'%" class="b-aile"></i><i style="height:'+(x.b*100/mx).toFixed(1)+'%" class="b-banka"></i><i style="height:'+(x.s*100/mx).toFixed(1)+'%" class="b-santral"></i></div>').join('')+'</div><div class="gd-cx">'+O.map(x=>'<span>'+gdAyAd(x.m,1).replace(' 20',' ')+'</span>').join('')+'</div></div>';
   const kl={}; ays.forEach(m=>{ const o=gdAyOzet(m); Object.entries(o.kalem).forEach(([id,v])=>{ const k=gdKl(id); if(k&&k.g!=='gelir'&&v>0) kl[id]=(kl[id]||0)+v; }); });
   const L=Object.entries(kl).sort((a,b)=>b[1]-a[1]).slice(0,10), lm=L.length?L[0][1]:1, lt=Object.values(kl).reduce((s,v)=>s+v,0);
-  h+='<div class="kart"><h3>En Çok Harcanan 10 Etiket<small>'+gdAyAd(ays[0])+' – '+gdAyAd(son)+' · dokununca hareketleri açılır</small></h3>'+(L.length?'<div class="kl">'+L.map(([id,v])=>{ const k=gdKl(id); return '<div class="kr" data-eid="'+esc(id)+'"><div class="kt"><button type="button" class="link" data-ist-etk="'+esc(id)+'"><i class="gd-dot b-'+k.b+'"></i> '+esc(k.ad)+'</button><b>'+tl(v)+' TL · %'+Math.round(v*100/(lt||1))+'</b></div><div class="t"><i style="width:'+(v*100/lm).toFixed(1)+'%"></i></div></div>'; }).join('')+'</div>':'<div class="bos">Henüz etiketli gider yok. Hareketler yüklenince burada görünür.</div>')+'</div>';
+  h+='<div class="kart"><h3>En Çok Harcanan 10 Etiket<small>'+gdAyAd(ays[0])+' – '+gdAyAd(son)+' · dokununca hareketleri açılır</small></h3>'+(L.length?'<div class="kl">'+L.map(([id,v])=>{ const k=gdKl(id); return '<div class="kr" data-eid="'+esc(id)+'"><div class="kt"><button type="button" class="ds-bag" data-ist-etk="'+esc(id)+'"><i class="gd-dot b-'+k.b+'"></i> '+esc(k.ad)+'</button><b>'+tl(v)+' TL · %'+Math.round(v*100/(lt||1))+'</b></div><div class="t"><i style="width:'+(v*100/lm).toFixed(1)+'%"></i></div></div>'; }).join('')+'</div>':'<div class="bos">Henüz etiketli gider yok. Hareketler yüklenince burada görünür.</div>')+'</div>';
   ic.innerHTML=h; }
 $('vIst').addEventListener('click',e=>{ const b=e.target.closest('[data-ist-etk]'); if(!b) return; gdF={g:'',k:'',q:'',e:b.dataset.istEtk}; gdAyS=null; gdGit('har'); });
 { const _r2=render; render=function(){ _r2(); if(gorunum==='istatistik') istGidCiz(); }; }
@@ -3533,7 +3534,7 @@ function anCubuk(bol,A,seri){ const mx=Math.max(1,...A.map(x=>seri.reduce((s,[k]
     return '<button type="button" class="an-c'+(anSec[bol]===x.m?' sec':'')+'" data-an="'+bol+':'+x.m+'" aria-pressed="'+(anSec[bol]===x.m)+'" title="'+esc(gdAyAd(x.m)+': '+seri.map(([k,l])=>l+' '+tlR(x[k]||0)+' TL').join(' · '))+'"><small>'+(top>0?anK(top):'')+'</small><span class="st">'+seri.map(([k,,c])=>(x[k]||0)>0?'<i class="'+c+'" style="height:'+((x[k]||0)*100/mx).toFixed(1)+'%"></i>':'').join('')+'</span><em>'+gdAyAd(x.m,1).replace(/ 20\d\d/,'')+'</em></button>'; }).join('')+'</div>'; }
 // Horizontal bars: [{ad, v, alt, id?, k?}]; id opens the firm card, k opens a list.
 function anYatay(bol,L,cls){ const mx=Math.max(1,...L.map(x=>x.v)); return L.length?'<div class="an-y">'+L.map(x=>'<'+(x.id||x.k?'button type="button" '+(x.id?'data-iof="'+esc(x.id)+'"':'data-an="'+bol+':'+x.k+'" aria-pressed="'+(anSec[bol]===x.k)+'"'):'div')+' class="an-yr'+(x.k&&anSec[bol]===x.k?' sec':'')+'"><span class="ad">'+esc(x.ad)+(x.alt?'<small>'+x.alt+'</small>':'')+'</span><span class="cu"><i class="'+(x.c||cls)+'" style="width:'+(x.v*100/mx).toFixed(1)+'%"></i></span><b>'+anTl(x.v)+'</b></'+(x.id||x.k?'button':'div')+'>').join('')+'</div>':'<div class="bos">Gösterilecek kayıt yok.</div>'; }
-const anListe=(bol,baslik,alt,satir)=>'<div class="an-l"><div class="an-lb"><h4>'+baslik+'<small>'+alt+'</small></h4><button type="button" class="sm" data-an="'+bol+':">Kapat</button></div>'+(satir.length?satir.join(''):'<div class="bos">Bu dönemde kayıt yok.</div>')+'</div>';
+const anListe=(bol,baslik,alt,satir)=>'<div class="an-l"><div class="an-lb"><h4>'+baslik+'<small>'+alt+'</small></h4><button type="button" class="ds-dugme kucuk" data-an="'+bol+':">Kapat</button></div>'+(satir.length?satir.join(''):'<div class="bos">Bu dönemde kayıt yok.</div>')+'</div>';
 
 function anTahCiz(){ const d=document.querySelector('#vIst details[data-ik="tah"]'); if(!d||!d.open||!loaded) return; if(!gdBasladi) gdBasla();
   const ic=d.querySelector('.ist-ic'); let el=$('anTah');
@@ -3555,9 +3556,9 @@ function anTahCiz(){ const d=document.querySelector('#vIst details[data-ik="tah"
     +anKutu('Tahsilat Oranı','%'+yuz(B.top,B.top+acik),'Bu ay tahsil edilen / (tahsil + açık)')+'</div>';
   const s=anSec.tah, ayS=ay.find(x=>x.m===s), yasS=yasL.find(x=>x.k===s);
   h+='<div class="an-g"><div class="kart an-s2"><h3>Son 6 Ayın Tahsilatı<small>Bir aya basınca o ayın ödemeleri listelenir</small></h3>'+anCubuk('tah',ay,[['eft','EFT / Havale','a1'],['kk','Kredi Kartı','a2'],['dig','Diğer','a3']])
-    +(ayS?anListe('tah',gdAyAd(ayS.m)+' Ödemeleri',ayS.L.length+' ödeme · '+anTl(ayS.top),ayS.L.slice().sort((a,b)=>Number(b.tutar)-Number(a.tutar)).map(e=>'<div class="an-r"><button type="button" class="link" data-iof="'+esc(e.id||'')+'">'+esc(e.ad||(find(e.id)||{}).ad||'Firma')+'</button><span>'+esc(String(e.t).slice(8,10)+'.'+String(e.t).slice(5,7))+' · '+(e.yontem==='eft'?'EFT / Havale':e.yontem==='kk'?'Kredi Kartı':'Diğer')+'</span><b>'+anTl(Number(e.tutar))+'</b></div>')):'')+'</div>'
+    +(ayS?anListe('tah',gdAyAd(ayS.m)+' Ödemeleri',ayS.L.length+' ödeme · '+anTl(ayS.top),ayS.L.slice().sort((a,b)=>Number(b.tutar)-Number(a.tutar)).map(e=>'<div class="an-r"><button type="button" class="ds-bag" data-iof="'+esc(e.id||'')+'">'+esc(e.ad||(find(e.id)||{}).ad||'Firma')+'</button><span>'+esc(String(e.t).slice(8,10)+'.'+String(e.t).slice(5,7))+' · '+(e.yontem==='eft'?'EFT / Havale':e.yontem==='kk'?'Kredi Kartı':'Diğer')+'</span><b>'+anTl(Number(e.tutar))+'</b></div>')):'')+'</div>'
     +'<div class="kart"><h3>Alacağın Yaşı<small>Açık faturaların vadesine göre · bir satıra basınca firmalar</small></h3>'+anYatay('tah',yasL)
-    +(yasS?anListe('tah',yasS.ad,yasS.F.size+' firma · '+anTl(yasS.v),[...yasS.F].sort((a,b)=>b[1]-a[1]).map(([id,v])=>'<div class="an-r"><button type="button" class="link" data-iof="'+esc(id)+'">'+esc((find(id)||{}).ad||'Firma')+'</button><span></span><b>'+anTl(v)+'</b></div>')):'')+'</div></div>';
+    +(yasS?anListe('tah',yasS.ad,yasS.F.size+' firma · '+anTl(yasS.v),[...yasS.F].sort((a,b)=>b[1]-a[1]).map(([id,v])=>'<div class="an-r"><button type="button" class="ds-bag" data-iof="'+esc(id)+'">'+esc((find(id)||{}).ad||'Firma')+'</button><span></span><b>'+anTl(v)+'</b></div>')):'')+'</div></div>';
   h+='<div class="an-g2"><div class="kart"><h3>En Çok Ödeyen 10 Firma<small>Son 6 ay · firmaya basınca kartı açılır</small></h3>'+anYatay('tah',enOd,'a1')+'</div><div class="kart"><h3>En Borçlu 10 Firma<small>Güncel borca göre · firmaya basınca kartı açılır</small></h3>'+anYatay('tah',enBr,'y2')+'</div></div>';
   el.innerHTML=h; }
 
@@ -3626,7 +3627,7 @@ function psCiz(onay){ let k=$('psKart'); if(!k){ k=document.createElement('secti
       if(b.dataset.ps==='isle'){ if(psIsle(x)) toast(x.m.ad.slice(0,40)+': '+tl(x.tutar)+' TL kart ödemesi işlendi.'); } else { psAtla[x.id]=1; db.doc('crm/parasut').set({atla:psAtla}).catch(()=>toast('Kaydedilemedi.')); }
       psPlan(); }); }
   k.hidden=!onay.length; if(!onay.length) return;
-  k.innerHTML='<h3>Kart Ödemeleri · Onayınızı Bekliyor<small>Paraşüt postasındaki tutar borca eşit değil, firma bulunamadı ya da ad birden çok firmaya uyuyor.</small></h3>'+onay.map(x=>'<div class="bk-r"><div><b>'+esc(x.m?x.m.ad:x.unvan)+'</b><small>'+gdTr(x.t)+' · ödenen '+tl(x.tutar)+' TL · '+(x.m?'borç '+tl(Number(x.m.borc))+' TL':'firma panelde bulunamadı')+'</small></div><div class="bk-d">'+(x.m?'<button type="button" class="primary" data-ps="isle" data-id="'+esc(x.id)+'">Ödendi İşle</button>':'')+'<button type="button" data-ps="atla" data-id="'+esc(x.id)+'">'+(x.m?'Bu Değil':'Gizle')+'</button></div></div>').join(''); }
+  k.innerHTML='<h3>Kart Ödemeleri · Onayınızı Bekliyor<small>Paraşüt postasındaki tutar borca eşit değil, firma bulunamadı ya da ad birden çok firmaya uyuyor.</small></h3>'+onay.map(x=>'<div class="bk-r"><div><b>'+esc(x.m?x.m.ad:x.unvan)+'</b><small>'+gdTr(x.t)+' · ödenen '+tl(x.tutar)+' TL · '+(x.m?'borç '+tl(Number(x.m.borc))+' TL':'firma panelde bulunamadı')+'</small></div><div class="bk-d">'+(x.m?'<button type="button" class="ds-dugme ana" data-ps="isle" data-id="'+esc(x.id)+'">Ödendi İşle</button>':'')+'<button class="ds-dugme" type="button" data-ps="atla" data-id="'+esc(x.id)+'">'+(x.m?'Bu Değil':'Gizle')+'</button></div></div>').join(''); }
 async function psAl(){ const M=await gdMcp(); const r=await M.callTool('Gmail','search_threads',{query:PS_SORGU,pageSize:50,view:'THREAD_VIEW_METADATA_ONLY'});
   // listedeki tarih, elle işlenen ya da borca yansımış postaları hiç indirmeden elemeye yeter
   const eski=d=>{ const x=d?new Date(d):null; if(!x||isNaN(x)) return false; const t=x.toLocaleString('sv-SE'); return t<PS_BASLANGIC||!(t>borcGuncel); };
@@ -3649,7 +3650,7 @@ function psPlan(){ if(!loaded) return; clearTimeout(psZaman); psZaman=setTimeout
 // ----- Borçları Paraşüt'ten getir: listeyi yapıştırma kutusuna doldurur, gerisi aynı "Kontrol Et → Borçları Yaz" yolu -----
 const PS_HATA={server_not_connected:'Paraşüt bağlantısı kurulmamış.',needs_reauth:'Paraşüt izni sona ermiş; yeniden bağlanması gerekiyor.',forbidden:'Paraşüt yetki vermedi ("Uygulama Entegrasyonları" yetkisini kontrol edin).',unauthorized:'Oturumunuz düşmüş; çıkış yapıp yeniden girin.'};
 function psBorcDokumu(L){ return 'İsim\tTL Bakiye\tVergi No\n'+L.map(m=>String(m.ad).replace(/["\t\r\n]+/g,' ').trim()+'\t'+Number(m.bakiye).toFixed(2).replace('.',',')+'\t'+String(m.vkn||'').replace(/\D/g,'')).join('\n'); }   // the tax number finds a firm whose name is spelt differently (decision 517)
-if(typeof window!=='undefined'&&window.dsParasutBorc){ const k=$('bCheck'), g=document.createElement('button'); g.type='button'; g.id='bParasut'; g.textContent='Paraşüt\'ten Getir'; k.parentNode.insertBefore(g,k);
+if(typeof window!=='undefined'&&window.dsParasutBorc){ const k=$('bCheck'), g=document.createElement('button'); g.type='button'; g.className='ds-dugme'; g.id='bParasut'; g.textContent='Paraşüt\'ten Getir'; k.parentNode.insertBefore(g,k);
   g.onclick=async()=>{ g.disabled=true; g.textContent='Getiriliyor… (yaklaşık 1 dakika)'; const s=$('bSonuc'); $('bApply').disabled=true; borcPlan=null;
     try{ const L=await window.dsParasutBorc(); $('bText').value=psBorcDokumu(L); $('bCheck').click(); }
     catch(e){ s.hidden=false; s.textContent='Getirilemedi. '+(PS_HATA[e&&e.code]||'Biraz sonra yeniden deneyin.'); }
@@ -3660,7 +3661,7 @@ function araBul(q){ const k=nz(q), r=q.replace(/\D/g,'').replace(/^0/,''); if(k.
     .sort((a,b)=>Number(b.borc||0)-Number(a.borc||0)); }
 function araCiz(){ const q=$('araQ').value.trim(), L=araBul(q);
   $('araS').innerHTML=nz(q).length<2?'':!L.length?'<p class="ara-yok">Müşteri bulunamadı.</p>':L.slice(0,8).map(m=>{ const s=telNorm((m.tel||{}).s), no=kanalNo(m)||(s.length===12?s:'');
-    return '<div class="ara-r"><div><button type="button" class="link" data-araf="'+esc(m.id)+'">'+esc(m.ad)+'</button><small>'+esc([m.yad,no&&'+'+no].filter(Boolean).join(' · '))+'</small></div><span>'+tl(Number(m.borc||0))+' TL</span>'+(no?'<a class="btn primary" href="tel:+'+no+'">Telefonla Ara</a>':'<em>Numara Yok</em>')+'</div>'; }).join('')+(L.length>8?'<p class="ara-yok">'+(L.length-8)+' sonuç daha var; aramayı daraltın.</p>':''); }
+    return '<div class="ara-r"><div><button type="button" class="ds-bag" data-araf="'+esc(m.id)+'">'+esc(m.ad)+'</button><small>'+esc([m.yad,no&&'+'+no].filter(Boolean).join(' · '))+'</small></div><span>'+tl(Number(m.borc||0))+' TL</span>'+(no?'<a class="ds-dugme ana" href="tel:+'+no+'">Telefonla Ara</a>':'<em>Numara Yok</em>')+'</div>'; }).join('')+(L.length>8?'<p class="ara-yok">'+(L.length-8)+' sonuç daha var; aramayı daraltın.</p>':''); }
 { const k=document.createElement('section'); k.id='araKart'; k.innerHTML='<input type="search" id="araQ" placeholder="Müşteri Ara: Firma, Kişi ya da Telefon" aria-label="Müşteri Ara" autocomplete="off"><div id="araS"></div>';
   $('vOzet').prepend(k); $('araQ').addEventListener('input',araCiz);
   k.addEventListener('click',e=>{ const b=e.target.closest('[data-araf]'); if(b) asFirmaAc(b.dataset.araf); }); }
@@ -3697,7 +3698,7 @@ function vpnMesaj(d){ const L=vpnSecili(d), tar=new Date().toLocaleDateString('t
     '<div class="ic"><div class="bs"><b>VPN Kısıtlanacak Firmalar</b><span class="pill p-yok">Hasan Alper\'e Tek Mesaj</span></div>'+
     '<div class="ac">VPN\'i kısıtlanacak firmaları aşağıdan listeye alın. İşaretli firmalar tek mesajla Hasan Alper\'e gider (yalnızca firma adları); daha önce gönderilenler işaretsiz gelir. Ödeme gelince firma "Açılacaklar" listesine kendiliğinden geçer. Numara Ayarlar\'da.</div>'+
     '<div class="sy" id="vpnN"></div></div>'+
-    '<div class="bt"><a id="vpnK" class="btn primary hl" target="_blank" rel="noopener" href="#">Gönder</a><a id="vpnA" class="btn hl" target="_blank" rel="noopener" href="#">Gönder</a><button id="vpnGor" type="button">Mesajı Gör</button></div>'+
+    '<div class="bt"><a id="vpnK" class="ds-dugme ana hl" target="_blank" rel="noopener" href="#">Gönder</a><a id="vpnA" class="ds-dugme hl" target="_blank" rel="noopener" href="#">Gönder</a><button class="ds-dugme" id="vpnGor" type="button">Mesajı Gör</button></div>'+
     '<pre class="prev" id="vpnPrev" hidden></pre><div id="vpnLst" class="hl-wrap"></div></div>'); }
 function vpnLink(id,d,n){ const el=$(id), tel=telNorm(vpnTel), ok=n&&tel&&tel!=='X'; el.setAttribute('aria-disabled',n?'false':'true'); el.setAttribute('href',ok?waUrl(tel,encodeURIComponent(vpnMesaj(d))):'#'); el.setAttribute('target',ok?'_blank':''); el.dataset.d=d; }
 function vpnCiz(){ if(!$('vpnLst')) return; const fm=s=>s?new Date(String(s).replace(' ','T')).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
@@ -3706,11 +3707,11 @@ function vpnCiz(){ if(!$('vpnLst')) return; const fm=s=>s?new Date(String(s).rep
   vpnLink('vpnK','kisilacak',ks); vpnLink('vpnA','acilacak',as); $('vpnK').textContent='Kısıtlanacaklar ('+ks+')'; $('vpnA').textContent='Açılacaklar ('+as+')';
   $('vpnPrev').textContent=[ks?vpnMesaj('kisilacak'):'',as?vpnMesaj('acilacak'):''].filter(Boolean).join('\n\n────────\n\n')||'Gönderilecek firma seçili değil.';
   const G=[['kisilacak','Kısıtlanacaklar',[['kisildi','Kısıtlandı'],['','Listeden Çıkar']],1],['kisildi','Kısıtlananlar',[['acilacak','Açılacağa Al'],['','Listeden Çıkar']],0],['acilacak','Açılacaklar',[['','VPN Açıldı']],1]];
-  $('vpnLst').innerHTML=(VPEND?'<div class="hl-onay"><b>WhatsApp\'ta mesajı gönderdiniz mi?</b> '+VPEND.ids.length+' firma ('+(VPEND.d==='kisilacak'?'Kısıtlanacaklar':'Açılacaklar')+')<span><button type="button" class="primary" data-vpok="1">Evet, Gönderdim</button><button type="button" data-vpno="1">Hayır, Gönderilmedi</button></span></div>':'')+G.map(([d,ad,bt,sec])=>{ const L=vpnListe(d);
+  $('vpnLst').innerHTML=(VPEND?'<div class="hl-onay"><b>WhatsApp\'ta mesajı gönderdiniz mi?</b> '+VPEND.ids.length+' firma ('+(VPEND.d==='kisilacak'?'Kısıtlanacaklar':'Açılacaklar')+')<span><button type="button" class="ds-dugme ana" data-vpok="1">Evet, Gönderdim</button><button class="ds-dugme" type="button" data-vpno="1">Hayır, Gönderilmedi</button></span></div>':'')+G.map(([d,ad,bt,sec])=>{ const L=vpnListe(d);
     return '<details class="hl-g" open><summary><h4>'+ad+' <small>'+L.length+' firma'+(sec&&L.length?' · '+L.filter(m=>!vpnBil(m)).length+' gönderilmedi':'')+'</small><i class="ok" aria-hidden="true"></i></h4></summary>'+(L.length?L.map(m=>{ const on=m.id in VSEL?VSEL[m.id]:!vpnBil(m);
       return '<div class="hl-r">'+(sec?'<label><input type="checkbox" data-vsel="'+esc(m.id)+'"'+(on?' checked':'')+'><span>'+esc(m.ad)+'</span></label>':'<label style="cursor:default"><span>'+esc(m.ad)+'</span></label>')+
         '<span class="amt2">'+tl(m.borc)+' TL</span>'+(sec?'<span class="dur'+(vpnBil(m)?' ok2':'')+'">'+(vpnBil(m)?'Hasan Alper\'e Gönderildi '+fm(m.vpn.y.t):'Gönderilmedi')+'</span>':'')+
-        bt.map(([nd,lb])=>'<button type="button" data-vl="'+esc(m.id)+'" data-vd="'+nd+'">'+lb+'</button>').join('')+'</div>'; }).join(''):'<div class="hl-bos">Liste boş.</div>')+
+        bt.map(([nd,lb])=>'<button class="ds-dugme" type="button" data-vl="'+esc(m.id)+'" data-vd="'+nd+'">'+lb+'</button>').join('')+'</div>'; }).join(''):'<div class="hl-bos">Liste boş.</div>')+
       (d==='kisilacak'?'<div class="hl-add"><input list="hatFirmalar" data-vadd="kisilacak" placeholder="Firma ekle: adını yazıp listeden seçin"></div>':'')+'</details>'; }).join(''); }
 if($('vpnLst')){
   $('vpnGor').onclick=()=>{ const P=$('vpnPrev'); P.hidden=!P.hidden; $('vpnGor').textContent=P.hidden?'Mesajı Gör':'Gizle'; };
@@ -3724,7 +3725,7 @@ if($('vpnLst')){
     const b=e.target.closest('[data-vl]'); if(!b) return; const m=find(b.dataset.vl); if(!m) return; const d=b.dataset.vd; delete VSEL[m.id]; vpnYaz(m,d); toast(m.ad.slice(0,40)+': '+(d==='kisildi'?'VPN kısıtlandı olarak işaretlendi':d==='acilacak'?'açılacaklara alındı':'listeden çıkarıldı')+'.'); });
   const _hc=hatCiz; hatCiz=function(){ _hc.apply(this,arguments); vpnCiz(); }; vpnCiz(); }
 /* Müşteri kartında, "Hattı Kesilecek" düğmesinin yanında VPN düğmeleri: firmayı VPN listesine geçirir. */
-const vb=(id,d,lab,pri)=>'<button data-vpnk="'+esc(id)+'" data-vd="'+d+'"'+(pri?' class="primary"':'')+' style="padding:5px 10px;font-size:12px">'+lab+'</button>';
+const vb=(id,d,lab,pri)=>'<button data-vpnk="'+esc(id)+'" data-vd="'+d+'"'+(pri?' class="ds-dugme ana"':'')+' style="padding:5px 10px;font-size:12px">'+lab+'</button>';
 function vpnBtn(m){ if(m.barter) return ''; const d=vpnD(m), et=(c,t)=>'<span class="pill '+c+'" style="align-self:center">'+t+'</span>';
   if(d==='kisilacak') return et('p-numara','VPN Kısıtlanacak'+(vpnBil(m)?' · Hasan Alper\'e Gönderildi':''))+vb(m.id,'kisildi','VPN Kısıtlandı')+vb(m.id,'','VPN Listesinden Çıkar');
   if(d==='kisildi') return et('p-numara','VPN Kısıtlı')+vb(m.id,'acilacak','VPN Açılacak');
@@ -3924,7 +3925,7 @@ function otCiz(){ const v=$('vTal'); if(!v||v.hidden) return; const ms=all().fil
   $('otBas').innerHTML=esc(OT_AD[otTab])+'<small>'+({davet:bagli?'Talimatı olmayan firmalar. Önce çekim gününü seçin, sonra davet gönderin':'Talimatı olmayan firmalar. Çekim gününü şimdiden seçebilirsiniz; davet, iyzico bağlanınca açılır',bekliyor:'Davet gitti, kart henüz kaydedilmedi',kart:'Kartı iyzico\'da kayıtlı; borcu çekim gününde kendiliğinden çekilir',eft:'Bankasına düzenli ödeme talimatı verdiğini söyleyenler',hata:'Son çekimi başarısız; sonraki çekim gününde yeniden denenir',cik:'Davet listesinden çıkardıklarınız'})[otTab]+(say.cik&&otTab!=='cik'?' · <a href="#" data-ot="cik">Çıkarılanlar ('+say.cik+')</a>':'')+'</small>';
   const q=nz($('otAra').value), L=ms.filter(m=>otD(m)===otTab&&(!q||nz(m.ad).includes(q))).map(m=>(m._al=otAl(m),m)).sort((a,b)=>otTab==='davet'&&(b._al.kart>0)-(a._al.kart>0)||(Number(b.borc)||0)-(Number(a.borc)||0));
   const gunSec=(m,r)=>'<span class="ot-gun" role="group" aria-label="Çekim Günü">'+OT_GUN.map(g=>'<button type="button" data-oa="gun" data-g="'+g+'" aria-pressed="'+(r.gun===g)+'"'+(!r.gun&&m._al.oneri===g?' class="onr" title="Önerilen Gün"':'')+'>'+g+'</button>').join('')+'</span>';
-  const dg=(a,ad,ek)=>'<button type="button" class="btn'+(ek||'')+'" data-oa="'+a+'">'+ad+'</button>';
+  const dg=(a,ad,ek)=>'<button type="button" class="ds-dugme kucuk'+(ek===' primary'?' ana':ek||'')+'" data-oa="'+a+'">'+ad+'</button>';
   $('otLst').innerHTML=L.slice(0,150).map(m=>{ const r=OT.f[m.id]||{}, b=Number(m.borc)||0; let alt='', d='';
     if(otTab==='davet'){ alt=(r.gun?'Çekim Günü: '+otGunAd(r.gun):m._al.n?'Öneri: '+otGunAd(m._al.oneri)+' (genelde ayın '+m._al.gun+'. günü ödüyor)':'Çekim Günü Seçilmedi')+(m._al.kart?' <span class="pill p-hazir">Kartla Ödüyor</span>':''); d=(bagli&&r.gun&&b>0?dg('davet','Davet Gönder',' primary'):'')+dg('eft','EFT Talimatlı')+dg('cik','Listeden Çıkar'); }
     else if(otTab==='bekliyor'){ alt='Davet: '+otTr(r.dt)+' · '+otGunAd(r.gun); d=(bagli&&b>0&&hatD(m)!=='kapandi'?dg('davet','Tekrar Gönder'):'')+dg('iptal','İptal Et')+(otOniz?dg('sayfa','Müşterinin Göreceği Sayfa'):'')+(otOniz?dg('dnmKart','Deneme: Kart Kaydedildi',' ot-dnm'):''); }
