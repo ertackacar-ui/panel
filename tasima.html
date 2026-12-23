@@ -13,11 +13,11 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=144"></script>
+<script src="moduller.js?v=145"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=144">
+<link rel="stylesheet" href="kalip.css?v=145">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -346,7 +346,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .row:hover{background:var(--idle-soft)}
 .row.acik{background:var(--bg);box-shadow:inset 3px 0 0 var(--send)}
 .row.acik .nums,.row.acik .mpanel,.row.acik .neds.tum{background:var(--surface)}
-@media (max-width:560px){ .row-head{flex-wrap:wrap} .row-head .rh{flex:1 1 calc(100% - 40px)} .row-head .sd{max-width:none;flex-basis:100%;justify-content:flex-start;padding-left:28px} }
+@media (max-width:560px){ .row-head{flex-wrap:wrap} .row-head .rh{flex:1 1 calc(100% - 40px)} .row-head .sd{max-width:none;flex-basis:100%;justify-content:flex-start;padding-left:0} }
 
 .row h2{font-size:14px;font-weight:600;margin:0;overflow-wrap:break-word;min-width:0}
 .cnt{color:var(--muted);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -513,11 +513,11 @@ button,select,.bar input[type=search],label input,label textarea,label select,.d
 #vList>.bar:not(.suz){margin:-4px 0 -8px}
 .row{padding:14px 16px;gap:12px}
 .row-head{gap:8px}
-.row-head .ok{width:8px;height:8px;margin:0 8px 0 2px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
-.row-head[aria-expanded=true] .ok{transform:rotate(45deg)}
+.row-head .ok{order:9;width:8px;height:8px;margin:0 2px 0 8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.row-head[aria-expanded=true] .ok{transform:rotate(225deg) translateY(-2px)}
 .row.acik{box-shadow:none}
 .row.acik>.row-head h2{color:var(--fg)}
-.row.acik>.meta,.row.acik>.nums,.row.acik>.mpanel,.row.acik>.kalt,.row.acik>.yok,.row.acik>.kaydet-bar{margin-left:26px}
+.row.acik>.meta,.row.acik>.nums,.row.acik>.mpanel,.row.acik>.kalt,.row.acik>.yok,.row.acik>.kaydet-bar{margin-left:0}
 .row.acik .meta:empty{display:none}
 .row.acik .meta{font-size:13px}
 .row.acik .num{padding:12px;display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:2px 16px;align-items:center}
@@ -546,7 +546,7 @@ button,select,.bar input[type=search],label input,label textarea,label select,.d
    
   .suz{grid-template-columns:repeat(2,minmax(0,1fr))}
   .row{padding:14px 12px}
-  .row-head .sd{padding-left:26px}
+  .row-head .sd{padding-left:0}
   .row.acik>.meta,.row.acik>.nums,.row.acik>.mpanel,.row.acik>.kalt,.row.acik>.yok,.row.acik>.kaydet-bar{margin-left:0}
   .row.acik .num .neds{grid-template-columns:1fr 1fr} .row.acik .num .neds .ned:nth-child(3){grid-column:1/-1}
   .ned select,.suz select,.suz input[type=search],dialog input,dialog select,dialog textarea{font-size:16px!important}

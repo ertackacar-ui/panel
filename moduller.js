@@ -172,6 +172,8 @@
       '.wrap.wrap{font-size:.875rem;line-height:1.4286;font-synthesis:none}.wrap.wrap :is(small,sub,sup,time){font-size:.8125rem;line-height:1.3846}.wrap.wrap :is(small,time){color:var(--quiet,var(--muted))}' +
       '.wrap.wrap :is(b,strong):not(.ds-kutu>b){font-weight:500}' +
       '.wrap.wrap :is(h1,h2,.bolum){font-size:1.25rem;line-height:1.4;font-weight:500}.wrap.wrap :is(h3,h4,.tz-b>h2,.rh>h2,summary>b){font-size:1rem;line-height:1.5;font-weight:500}' +
+      // one list look (decision 694): a closed row's name is 14/20 bold, its side padding 16; an open row is a card and keeps the card title size
+      '.wrap.wrap .list>.row:not(.acik) h2{font-size:14px;line-height:20px}.wrap.wrap .list>.row:not(.acik){padding-left:16px;padding-right:16px}.wrap.wrap .list>.row>b:first-child,.wrap.wrap .list>.row>span:first-child>b:first-child,.wrap.wrap .pf-mt .tbl td>b:first-child{font-weight:700}' +
       '.wrap.wrap :is(h1,h2,h3,h4,.bolum,summary>b,th,label){color:var(--fg);-webkit-text-fill-color:currentColor;text-shadow:none}' +
       '' +
       '.wrap.wrap :is(.gd-kasa .top b){font-size:2rem;line-height:1.25;font-weight:500}.wrap.wrap :is(td,th){font-size:.875rem;line-height:1.4286}.wrap.wrap th{font-weight:400}' +
