@@ -230,6 +230,9 @@
       '@media (hover:hover) and (pointer:fine){:is(.wrap,dialog) :is(.pf-btn:not(.ana):not(.primary),.btn:not(.primary),button.sm,.xls,.chip:not([aria-pressed=true]),.o-btn:not(.main),.gd-filt>button:not(.primary),button:not([class]),.kutu.opbtn,.kutu.stat,.send,button.act,.gd-bolb):not(:disabled):hover{border-color:transparent!important;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#5470fe,#a66ce6 50%,#ff66c4) border-box!important}' +
       ':is(.wrap,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):not(:disabled):hover{border-color:#a66ce6}}' +
       '.lsum .odf button[aria-pressed=true]{background:var(--send,#0e8f9a)!important;border-color:var(--send,#0e8f9a)!important;color:var(--send-fg,#fff)!important}' +
+      // kalip.css lights a hovered ds-bolum by itself; it cannot know the older boxes listed in KUTU, so this line keeps a section dark while the
+      // pointer is on any lit box inside it (only the innermost lights). Published 141 missed this; icice.mjs tests it (decision 691).
+      '.wrap.wrap .ds-bolum:has(' + KUTU + ':hover),.wrap.wrap .ds-bolum:has(.ds-kutu:hover){--kp:0%}' +
       '@media (hover:hover) and (pointer:fine){.wrap.wrap ' + KUTU + ':hover:not(:has(' + KUTU + ':hover)):not(:has(.ds-kutu:hover)){--kp:100%}.wrap.wrap :is(.adm:hover>.tz-o,.tz-b:hover>.tz-o,summary:hover .ok,summary:hover .iso){border-color:#a66ce6}}' +
       // the step that is active now stays lit; its light goes to the box the pointer is on and comes back after
       '.wrap.wrap .adm.adm.on{--kp:100%}.wrap.wrap:has(.adm:not(.on):hover) .adm.adm.on{--kp:0%}' +

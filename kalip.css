@@ -35,7 +35,8 @@
   transition: --kp .24s ease-out;
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(.ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari):hover { --kp: 100%; }
+  /* only the innermost box lights: a section stays dark while the pointer is on a lit box inside it */
+  :is(.ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari):hover:not(:has(:is(.ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari, .ds-kutu, .ds-isik):hover)) { --kp: 100%; }
 }
 
 /* ---------- headings ---------- */
