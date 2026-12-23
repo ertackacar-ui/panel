@@ -13,11 +13,11 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=138"></script>
+<script src="moduller.js?v=139"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=138">
+<link rel="stylesheet" href="kalip.css?v=139">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -126,15 +126,15 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px
   .app.mAcik #mBack{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30}
 }
 /* Panoya özel: KPI kartları, grafik kartları, asistan (Tahsilat ile aynı) */
-.kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.kpi .k{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.kpi .k span{font-size:12px;color:var(--muted)}
-.kpi .k b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.kpi .k em{font-style:normal;font-size:12px;color:var(--muted)}
-.kpi .k:first-child{border-color:var(--send)}
-.kpi .k:hover,.kpi .k:focus-visible{border-color:var(--send);background:var(--send-soft)}
-@media (max-width:1180px){ .kpi{grid-template-columns:repeat(3,minmax(0,1fr))} }
-@media (max-width:700px){ .kpi{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.ds-serit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.ds-serit .ds-kutu{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.ds-serit .ds-kutu span{font-size:12px;color:var(--muted)}
+.ds-serit .ds-kutu b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ds-serit .ds-kutu em{font-style:normal;font-size:12px;color:var(--muted)}
+.ds-serit .ds-kutu:first-child{border-color:var(--send)}
+.ds-serit .ds-kutu:hover,.ds-serit .ds-kutu:focus-visible{border-color:var(--send);background:var(--send-soft)}
+@media (max-width:1180px){ .ds-serit{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:700px){ .ds-serit{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .gb2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
 @media (max-width:700px){ .gb2{grid-template-columns:minmax(0,1fr)} }
 .bolum{font-size:16px;font-weight:700;margin:4px 0 -4px}
@@ -273,15 +273,15 @@ h1{font-size:22px;font-weight:700;margin:0;letter-spacing:-.01em;text-wrap:balan
 details.more{flex:1 1 100%} details.more summary{cursor:pointer;color:var(--muted);font-size:13px;padding:4px 0;width:max-content} details.more .bar{margin-top:8px}
 .baslik{margin:8px 0 -4px;font-size:20px;font-weight:700;letter-spacing:-.01em}
 /* Güncel Durum: operatör ve iş kutuları aynı boyutta, 5 sütun */
-.durum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr;gap:12px}
-.kutu{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 18px;border-radius:10px;text-align:left;border:2px solid var(--line);background:var(--surface);cursor:pointer;min-width:0}
-.kutu:hover{border-color:var(--muted)}
-.kutu strong{font-size:16px;font-weight:700;line-height:1.25;min-height:2.5em;overflow-wrap:break-word}
-.kutu b{font-size:30px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
-.kutu em{font-style:normal;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.kutu[aria-pressed=true]{border-color:var(--send);background:var(--send-soft)}
+.durum{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:1fr}
+
+
+
+
+
+
 @media (max-width:900px){ .durum{grid-template-columns:repeat(3,minmax(0,1fr))} }
-@media (max-width:560px){ .durum{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:8px} .kutu{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:2px;padding:12px 14px} .kutu strong{grid-column:1;grid-row:1;font-size:14px;min-height:0} .kutu b{grid-column:2;grid-row:1/span 2;font-size:24px} .kutu em{grid-column:1;grid-row:2} }
+@media (max-width:560px){ .durum{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}     }
 .msec{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .msec .lbl{font-size:12px;color:var(--muted);margin-right:2px}
 
@@ -421,23 +421,23 @@ pre.prev{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--b
 .ph h1{font-size:22px;line-height:1.2}
 .ph .sub{font-size:13px}
 .mhead .kur,.mhead .kur[hidden]+#tema2{margin-left:0}
-.kur b,.kpi .k b,.kutu b,.adm .tar b,.num .no,.prog-top b,.drow b,.hk-n,.gl .v,.bl .v{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kur b,.ds-serit .ds-kutu b,.kutu b,.adm .tar b,.num .no,.prog-top b,.drow b,.hk-n,.gl .v,.bl .v{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 /* Bölüm başlıkları tek ölçü */
 .baslik,.bolum{font-size:15px;font-weight:700;margin:8px 0 -6px;letter-spacing:0}
 .kart h3{font-size:15px}
 /* Kartlar: Hedge ölçüsü (etiket 12, değer 24, alt satır 12.5) */
-.kpi .k,.kutu,.kart,.adm,.detay,.list,dialog,details.hk,details.hl-g{border-radius:var(--r)}
-.kpi .k{padding:14px 16px;gap:4px}
-.kpi .k span,.kutu strong{font-size:12px;font-weight:500;color:var(--muted);line-height:1.3}
-.kpi .k b,.kutu b{font-size:24px;line-height:1.15}
-.kpi .k em,.kutu em{font-size:12.5px}
-.kpi .k:first-child{background:var(--grad);border-color:transparent;color:#fff}
-.kpi .k:first-child span,.kpi .k:first-child em{color:rgba(255,255,255,.88)}
-.kpi .k:first-child:hover,.kpi .k:first-child:focus-visible{background:var(--grad);border-color:transparent;box-shadow:0 6px 18px rgba(91,114,255,.28)}
-.kutu{border-width:1px;padding:14px 16px;gap:4px}
-.kutu strong{min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.kutu:hover{border-color:var(--send)}
-.kutu[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--send)}
+.ds-serit .ds-kutu,.kutu,.kart,.adm,.detay,.list,dialog,details.hk,details.hl-g{border-radius:var(--r)}
+.ds-serit .ds-kutu{padding:14px 16px;gap:4px}
+.ds-serit .ds-kutu span,.kutu strong{font-size:12px;font-weight:500;color:var(--muted);line-height:1.3}
+.ds-serit .ds-kutu b,.kutu b{font-size:24px;line-height:1.15}
+.ds-serit .ds-kutu em,.kutu em{font-size:12.5px}
+.ds-serit .ds-kutu:first-child{background:var(--grad);border-color:transparent;color:#fff}
+.ds-serit .ds-kutu:first-child span,.ds-serit .ds-kutu:first-child em{color:rgba(255,255,255,.88)}
+.ds-serit .ds-kutu:first-child:hover,.ds-serit .ds-kutu:first-child:focus-visible{background:var(--grad);border-color:transparent;box-shadow:0 6px 18px rgba(91,114,255,.28)}
+
+
+
+
 /* Vurgu kartı: en acil iş, Hedge'deki geçişli kart */
 #nacUyari{background:var(--grad);color:#fff;border-radius:var(--r);padding:14px 16px;font-size:15px;font-weight:700;line-height:1.35;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
 #nacUyari[hidden]{display:none}
@@ -460,7 +460,7 @@ details.kat .adm{box-shadow:none}
 details.kat .hk-n{font-style:normal} details.kat .hk-n:empty{display:none}
 @media (max-width:560px){ details.kat>.hk-ic{padding:10px 8px 12px} }
 /* Genel Bakış: tek satır alt yazılar, Güncel Durum üstteki sayaçlarla aynı 6 sütun */
-.soru .gl .s,.kutu em,.kpi .k em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.soru .gl .s,.kutu em,.ds-serit .ds-kutu em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 @media (min-width:1181px){ .durum{grid-template-columns:repeat(6,minmax(0,1fr))} }
 /* Sol menü: simgeler ve yazılar net (gecede krem, gündüzde lacivert), seçili olan indigo (karar 186) */
 .side .nv,.side .tog{color:var(--fg)}
@@ -489,8 +489,8 @@ button,select,.bar input[type=search],label input,label textarea,label select,.d
   .adm .tar{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;border-right:0;padding:0 0 8px;border-bottom:1px solid var(--line);text-align:left}
   .adm .tar b{font-size:18px}
   .adm .tar span{font-size:12px}
-  .kutu strong{font-size:13.5px;font-weight:600;color:var(--fg);min-height:0}
-  .kutu b{font-size:22px}
+  
+  
   #nacUyari{font-size:14px}
   #nacUyari .git{flex:1 1 100%;text-align:center}
 }
@@ -499,10 +499,10 @@ button,select,.bar input[type=search],label input,label textarea,label select,.d
 .dsl h4{margin:0 0 4px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:baseline}
 .dsl h4 em{font-style:normal;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 /* Yerleşim toparlama (29 Kasım 2026, karar 190): 4'lük aralık ölçeği, tekrar eden sayaç yok, aynı tür alan aynı hizada */
-#nacUyari:not([hidden])~.kpi .k:first-child{background:var(--surface);border-color:var(--line);color:inherit}
-#nacUyari:not([hidden])~.kpi .k:first-child span,#nacUyari:not([hidden])~.kpi .k:first-child em{color:var(--muted)}
-#nacUyari:not([hidden])~.kpi .k:first-child:is(:hover,:focus-visible){border-color:var(--send);background:var(--send-soft);box-shadow:none}
-.kutu.cift{display:none}
+#nacUyari:not([hidden])~.ds-serit .ds-kutu:first-child{background:var(--surface);border-color:var(--line);color:inherit}
+#nacUyari:not([hidden])~.ds-serit .ds-kutu:first-child span,#nacUyari:not([hidden])~.ds-serit .ds-kutu:first-child em{color:var(--muted)}
+#nacUyari:not([hidden])~.ds-serit .ds-kutu:first-child:is(:hover,:focus-visible){border-color:var(--send);background:var(--send-soft);box-shadow:none}
+.ds-kutu.cift{display:none}
 #durum{grid-template-columns:repeat(4,minmax(0,1fr))}
 .baslik,.bolum{margin:12px 0 -4px}
 .vhead:not(:has(.kapsam:not([hidden]))){display:none}
@@ -541,9 +541,9 @@ button,select,.bar input[type=search],label input,label textarea,label select,.d
 #iKart{align-items:start}
 @media (max-width:899px){ .tog{min-width:40px;min-height:40px;align-items:center;justify-content:center} .suz{grid-template-columns:repeat(3,minmax(0,1fr))} .row.acik .num{grid-template-columns:minmax(0,1fr)} .row.acik .num .neds,.row.acik .num .ys,.row.acik .num .no,.row.acik .num .no:nth-last-child(2){grid-column:1;grid-row:auto} .row.acik .num .neds{margin-top:6px} .sf{min-height:40px;align-items:center} }
 @media (max-width:640px){
-  #durum{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  #durum .kutu:not(.cift){display:flex;padding:14px 16px;gap:4px}
-  #durum .kutu strong{font-size:12px;font-weight:500;color:var(--muted)} #durum .kutu b{font-size:24px}
+  #durum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  
+   
   .suz{grid-template-columns:repeat(2,minmax(0,1fr))}
   .row{padding:14px 12px}
   .row-head .sd{padding-left:26px}
@@ -559,7 +559,7 @@ button,select,.bar input[type=search],label input,label textarea,label select,.d
   .foot .grow{flex-basis:100%} .foot .grow:empty{display:none} .foot button{flex:1 1 auto;min-height:42px}
 }
 .gb3.soru{align-items:start}
-@media (max-width:640px){ #durum .kutu{align-items:flex-start} .ned select{padding-inline:8px 4px;font-size:16px;letter-spacing:-.02em} }
+@media (max-width:640px){  .ned select{padding-inline:8px 4px;font-size:16px;letter-spacing:-.02em} }
 /* Genel Bakış (karar 191): ayrıntı kartları altta ve açılır kapanır; üzerine gelince geçişli renk (renk firma sahibinin) */
 :root{--gecis:linear-gradient(90deg,#896eef,#a46de6 50%,#cb6ad8);--gecis-fg:#0b1424}
 .gb3.soru{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -569,9 +569,9 @@ details.sk>.hk-ic{display:flex;flex-direction:column;padding:4px 16px 14px;gap:6
 .sk .hk-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Hovering never fills a box with the gradient (owner, 23 Dec 2026, decision 661): only the thin light edge of the shared look. */
 #vOzet .sk{overflow:hidden}
-#vOzet .kpi .k.k.k:first-child{border-color:var(--line);color:inherit}
-#vOzet .kpi .k.k.k:first-child :is(span,em){color:var(--muted)}
-#vOzet .kutu[aria-pressed=true]{border-color:var(--send);background:var(--send-soft)}
+#vOzet .ds-serit .ds-kutu.ds-kutu.ds-kutu:first-child{border-color:var(--line);color:inherit}
+#vOzet .ds-serit .ds-kutu.ds-kutu.ds-kutu:first-child :is(span,em){color:var(--muted)}
+
 #vOzet .gl .r{padding:9px 12px;margin:0 -12px;border-radius:8px}
 #vOzet .gl .r[hidden]{display:none}
 #vOzet .gl .r:is(:hover,:focus-visible){background:var(--idle-soft);outline:none}
@@ -587,8 +587,8 @@ details.hk>summary:hover{background:var(--idle-soft)}
 #vOzet .dag{padding:0;border-top:1px solid var(--line)} .dag>summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:13px} .dag>summary em{font-style:normal;color:var(--muted);margin-left:8px}
 .dag .dgrid{grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
 @media (max-width:640px){ .dbas input{flex:1 1 100%;order:3;font-size:16px} .dbas button{min-height:40px} #durL,.dsl .gl{padding:4px 24px;max-height:60vh} .dag .dgrid{grid-template-columns:minmax(0,1fr)} #durL .v{white-space:normal;max-width:130px} }
-#vOzet :is(.k,.kutu):active{transform:translateY(1px)}
-@media (prefers-reduced-motion:reduce){ #vOzet .k,#vOzet .kutu,#vOzet summary,#vOzet ::before{transition:none!important} }
+#vOzet :is(.ds-kutu,.kutu):active{transform:translateY(1px)}
+@media (prefers-reduced-motion:reduce){ #vOzet .ds-kutu,#vOzet .kutu,#vOzet summary,#vOzet ::before{transition:none!important} }
 /* Sol menü Hedge gibi (karar 192): logo yerinden oynamaz, satırlar kaymaz, geçiş yumuşak, seçili satır geçişli renk */
 .app{--yan:296px;grid-template-columns:var(--yan) minmax(0,1fr)}
 .side{gap:10px;padding-top:16px;overflow-x:hidden;scrollbar-width:thin}
@@ -674,9 +674,9 @@ details.hk>summary:hover{background:var(--idle-soft)}
 /* Sürüm 105: düğme renkleri Tahsilat ile birebir (sahibin seçimi, 11 Ara 2026). Ana düğme dolu geçişli; diğer düğmeler ve gönder kutuları geçiş renkli ince çerçeveli, üstüne gelince dolar. Yeşil (--send) yalnız seçili satır, odak ve seçili durumlarda kalır. */
 
 
-:is(main,dialog) button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.row-head):not(.kutu):not(.stat):not(.tema):disabled{opacity:.45}
-:is(main,dialog) button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.row-head):not(.kutu):not(.stat):not(.tema),:is(main,dialog) .btn:not(.primary),.adm a.btn:not(.primary){background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--gecis) border-box;border:1px solid transparent;color:var(--fg)}
-:is(main,dialog) button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.row-head):not(.kutu):not(.stat):not(.tema):not(:disabled):hover,:is(main,dialog) .btn:not(.primary):hover,.adm a.btn:not(.primary):hover{background:var(--gecis);color:var(--gecis-fg)}
+:is(main,dialog) button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.ds-kutu):not(.row-head):not(.kutu):not(.stat):not(.tema):disabled{opacity:.45}
+:is(main,dialog) button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.ds-kutu):not(.row-head):not(.kutu):not(.stat):not(.tema),:is(main,dialog) .btn:not(.primary),.adm a.btn:not(.primary){background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--gecis) border-box;border:1px solid transparent;color:var(--fg)}
+:is(main,dialog) button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.ds-kutu):not(.row-head):not(.kutu):not(.stat):not(.tema):not(:disabled):hover,:is(main,dialog) .btn:not(.primary):hover,.adm a.btn:not(.primary):hover{background:var(--gecis);color:var(--gecis-fg)}
 .send,.send.sms,.send.vid,.send.mail{background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--gecis) border-box;border:1px solid transparent;color:var(--fg)}
 .send:hover,.send:focus-visible,.send.sms:hover,.send.vid:hover{background:var(--gecis);color:var(--gecis-fg)}
 
@@ -734,28 +734,28 @@ details.hk>summary:hover{background:var(--idle-soft)}
 
   <div id="vOzet" style="display:flex;flex-direction:column;gap:16px">
   <div class="note" id="nacUyari" role="button" tabindex="0" hidden></div>
-  <section class="kpi" id="kpi">
-    <button class="k" data-git="hepsi"><span>Toplam Firma</span><b id="kTop">–</b><em id="kTopN"></em></button>
-    <button class="k" data-git="nac"><span>NAC'a Taşınan</span><b id="kNac">–</b><em id="kNacN"></em></button>
-    <button class="k" data-git="tasinacak"><span>Taşınacak</span><b id="kTas">–</b><em id="kTasN"></em></button>
-    <button class="k" data-git="edvt"><span>e-Devlet Bekleyen</span><b id="kEdv">–</b><em id="kEdvN"></em></button>
-    <button class="k" data-git="kimlik"><span>Kimlik Bekleyen</span><b id="kKim">–</b><em id="kKimN"></em></button>
-    <button class="k" data-nav="hatirlatma"><span>Bugün Mesaj</span><b id="kMes">–</b><em>Firma</em></button>
+  <section class="ds-serit" id="kpi">
+    <button class="ds-kutu" data-git="hepsi"><span>Toplam Firma</span><b id="kTop">–</b><em id="kTopN"></em></button>
+    <button class="ds-kutu" data-git="nac"><span>NAC'a Taşınan</span><b id="kNac">–</b><em id="kNacN"></em></button>
+    <button class="ds-kutu" data-git="tasinacak"><span>Taşınacak</span><b id="kTas">–</b><em id="kTasN"></em></button>
+    <button class="ds-kutu" data-git="edvt"><span>e-Devlet Bekleyen</span><b id="kEdv">–</b><em id="kEdvN"></em></button>
+    <button class="ds-kutu" data-git="kimlik"><span>Kimlik Bekleyen</span><b id="kKim">–</b><em id="kKimN"></em></button>
+    <button class="ds-kutu" data-nav="hatirlatma"><span>Bugün Mesaj</span><b id="kMes">–</b><em>Firma</em></button>
   </section>
 
   <h2 class="baslik">Güncel Durum</h2>
-  <div class="durum" id="durum">
-    <button class="kutu opbtn" data-op="NAC TELEKOM" aria-pressed="false"><strong>NAC Telekom</strong><b id="oNac">–</b><em id="oNacN"></em></button>
-    <button class="kutu opbtn" data-op="CAN TELEKOM" aria-pressed="false"><strong>Can Telekom</strong><b id="oCan">–</b><em id="oCanN"></em></button>
-    <button class="kutu opbtn" data-op="DS" aria-pressed="false"><strong>Dijital Santral</strong><b id="oDs">–</b><em id="oDsN"></em></button>
-    <button class="kutu stat cift" data-f="tasinacak" aria-pressed="false"><strong>Taşınacak</strong><b id="sTas">–</b><em id="sTasN"></em></button>
-    <button class="kutu stat cift" data-f="edvt" aria-pressed="false"><strong>Taşıma Onayı</strong><b id="sEdvT">–</b><em id="sEdvTN"></em></button>
-    <button class="kutu stat cift" data-f="kimlik" aria-pressed="false"><strong>Kimlik Bekleyen</strong><b id="sKim">–</b><em id="sKimN"></em></button>
-    <button class="kutu stat" data-f="t_sif" aria-pressed="false"><strong>Tarih ve Şifre</strong><b id="sSif">–</b><em id="sSifN"></em></button>
-    <button class="kutu stat" data-f="devir" aria-pressed="false"><strong>Devredilecek</strong><b id="sDev">–</b><em id="sDevN"></em></button>
-    <button class="kutu stat" data-f="edvd" aria-pressed="false"><strong>Devir Onayı</strong><b id="sEdvD">–</b><em id="sEdvDN"></em></button>
-    <button class="kutu stat" data-f="fatura" aria-pressed="false"><strong>Devir Faturası</strong><b id="sFat">–</b><em id="sFatN"></em></button>
-    <button class="kutu stat" data-f="iptal" aria-pressed="false"><strong>İptal</strong><b id="sIpt">–</b><em id="sIptN"></em></button>
+  <div class="ds-serit durum" id="durum">
+    <button class="ds-kutu opbtn" data-op="NAC TELEKOM" aria-pressed="false"><span>NAC Telekom</span><b id="oNac">–</b><em id="oNacN"></em></button>
+    <button class="ds-kutu opbtn" data-op="CAN TELEKOM" aria-pressed="false"><span>Can Telekom</span><b id="oCan">–</b><em id="oCanN"></em></button>
+    <button class="ds-kutu opbtn" data-op="DS" aria-pressed="false"><span>Dijital Santral</span><b id="oDs">–</b><em id="oDsN"></em></button>
+    <button class="ds-kutu stat cift" data-f="tasinacak" aria-pressed="false"><span>Taşınacak</span><b id="sTas">–</b><em id="sTasN"></em></button>
+    <button class="ds-kutu stat cift" data-f="edvt" aria-pressed="false"><span>Taşıma Onayı</span><b id="sEdvT">–</b><em id="sEdvTN"></em></button>
+    <button class="ds-kutu stat cift" data-f="kimlik" aria-pressed="false"><span>Kimlik Bekleyen</span><b id="sKim">–</b><em id="sKimN"></em></button>
+    <button class="ds-kutu stat" data-f="t_sif" aria-pressed="false"><span>Tarih ve Şifre</span><b id="sSif">–</b><em id="sSifN"></em></button>
+    <button class="ds-kutu stat" data-f="devir" aria-pressed="false"><span>Devredilecek</span><b id="sDev">–</b><em id="sDevN"></em></button>
+    <button class="ds-kutu stat" data-f="edvd" aria-pressed="false"><span>Devir Onayı</span><b id="sEdvD">–</b><em id="sEdvDN"></em></button>
+    <button class="ds-kutu stat" data-f="fatura" aria-pressed="false"><span>Devir Faturası</span><b id="sFat">–</b><em id="sFatN"></em></button>
+    <button class="ds-kutu stat" data-f="iptal" aria-pressed="false"><span>İptal</span><b id="sIpt">–</b><em id="sIptN"></em></button>
   </div>
 
   <section class="detay" id="detay" hidden aria-live="polite"></section>
@@ -1129,14 +1129,14 @@ function renderIc(){
       if(n.islem) islemler.add(n.islem); if(n.durum) durumlar.add(n.durum); if(n.op) oplar.add(n.op); }); });
   const numara=n=>n+' Numara';
   
-  $('oNac').textContent=(of['NAC TELEKOM']||new Set).size; $('oNacN').textContent=numara(oc['NAC TELEKOM']||0); $('oCan').textContent=(of['CAN TELEKOM']||new Set).size; $('oCanN').textContent=numara(oc['CAN TELEKOM']||0); $('oDs').textContent=dsF.size; $('oDsN').textContent=numara(dsN); $('oDsN').closest('.kutu').title=dsA+' numaranın devri bitti, '+(dsN-dsA)+' numara devredilecek';
+  $('oNac').textContent=(of['NAC TELEKOM']||new Set).size; $('oNacN').textContent=numara(oc['NAC TELEKOM']||0); $('oCan').textContent=(of['CAN TELEKOM']||new Set).size; $('oCanN').textContent=numara(oc['CAN TELEKOM']||0); $('oDs').textContent=dsF.size; $('oDsN').textContent=numara(dsN); $('oDsN').closest('.ds-kutu').title=dsA+' numaranın devri bitti, '+(dsN-dsA)+' numara devredilecek';
   
   $('sTas').textContent=cf.tasinacak.size; $('sTasN').textContent=numara(c.tasinacak);
    $('sDev').textContent=cf.devir.size; $('sDevN').textContent=numara(c.devir);
   
   $('sEdvT').textContent=cf.edvt.size; $('sEdvTN').textContent=numara(c.edvt); $('sEdvD').textContent=cf.edvd.size; $('sEdvDN').textContent=numara(c.edvd);
   $('sKim').textContent=cf.kimlik.size; $('sKimN').textContent=numara(c.kimlik); $('sFat').textContent=cf.fatura.size; $('sFatN').textContent=numara(c.fatura);
-  { let sn=0; const sf=new Set(); fs.forEach(f=>f.nums.forEach(n=>{ if(n.a!=='iptal'&&n.durum===SIFRE){ sn++; sf.add(f.id); } })); $('sSif').textContent=sf.size; $('sSifN').textContent=numara(sn); $('sSifN').closest('.kutu').title='e-Devlet onayı tamam, son aşama'; }
+  { let sn=0; const sf=new Set(); fs.forEach(f=>f.nums.forEach(n=>{ if(n.a!=='iptal'&&n.durum===SIFRE){ sn++; sf.add(f.id); } })); $('sSif').textContent=sf.size; $('sSifN').textContent=numara(sn); $('sSifN').closest('.ds-kutu').title='e-Devlet onayı tamam, son aşama'; }
   $('sIpt').textContent=cf.iptal.size; $('sIptN').textContent=numara(c.iptal);
   const gNac=g.nac||0, gTas=g.tasinacak||0, hedef=gNac+gTas, oran=hedef?Math.round(gNac/hedef*100):0;
   
@@ -1255,9 +1255,9 @@ let durSec='', durAra='', durHtml='';
 const DUR={'NAC TELEKOM':['NAC Telekom',n=>n.op==='NAC TELEKOM'],'CAN TELEKOM':['Can Telekom',n=>n.op==='CAN TELEKOM'],DS:['Dijital Santral',n=>!!(n.ds||n.dev)],t_sif:['Tarih ve Şifre Bekleyen',n=>n.a!=='iptal'&&n.durum===SIFRE],devir:['Devredilecek',n=>!!n.devh],edvd:['Devir Onayı Bekleyen',n=>!!n.edvd],fatura:['Devir Faturası Bekleyen',n=>!!n.fat],iptal:['İptal',n=>n.a==='iptal']};
 const numEt=n=>n.a==='iptal'?'İptal':n.fat?'Devir Faturası':n.edvd?'Devir Onayı':n.edvt?'Taşıma Onayı':n.kim?'Kimlik':n.ds?'Dijital Santral\'e Ait':n.dev?'Devredilecek':n.a==='nac'?'NAC\'ta':n.a==='kalacak'?'Can\'da Kalacak':'Taşınacak';
 function durAc(k){ durSec=durSec===k?'':k; durAra=''; render(); if(durSec) $('detay').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); }
-$('durum').addEventListener('click',e=>{ const b=e.target.closest('.kutu'); if(b) durAc(b.dataset.op||b.dataset.f); });
+$('durum').addEventListener('click',e=>{ const b=e.target.closest('.ds-kutu'); if(b) durAc(b.dataset.op||b.dataset.f); });
 function durSuz(){ const q=nz(durAra), qd=durAra.replace(/\D/g,''); let g=0; document.querySelectorAll('#durL .r').forEach(x=>{ const m=!durAra.trim()||nz(x.dataset.ara).includes(q)||(qd.length>3&&x.dataset.no.includes(qd.replace(/^0/,''))); x.hidden=!m; if(m) g++; }); $('durYok').hidden=g>0; }
-function durCiz(fs){ const dt=$('detay'); document.querySelectorAll('#durum .kutu').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.op||b.dataset.f)===durSec));
+function durCiz(fs){ const dt=$('detay'); document.querySelectorAll('#durum .ds-kutu').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.op||b.dataset.f)===durSec));
   dt.hidden=!durSec; if(!durSec){ dt.innerHTML=''; durHtml=''; return; }
   const [ad,kos]=DUR[durSec], L=fs.map(f=>[f,f.nums.filter(kos)]).filter(x=>x[1].length).sort((a,b)=>baslikAd(a[0]).localeCompare(baslikAd(b[0]),'tr')), N=L.flatMap(([f,ns])=>ns.map(n=>[f,n]));
   const say=fn=>{ const o={}; N.forEach(([f,n])=>{ const k=fn(n,f); o[k]=(o[k]||0)+1; }); return '<div class="bl">'+barlar(o)+'</div>'; };
@@ -1298,7 +1298,7 @@ function panoCiz(fs,o){ try{ kisCiz(); }catch(e){} try{ aktCiz(); }catch(e){} co
   $('kNac').textContent=fs.filter(f=>f.nums.some(n=>n.a==='nac')).length; $('kNacN').textContent=numaraY(gNac);
   $('kTas').textContent=fs.filter(f=>f.nums.some(n=>n.a==='tasinacak')).length; const tasOp={}; fs.forEach(f=>f.nums.forEach(n=>{ if(n.a==='tasinacak'){ const k=OPAD[n.op]||n.op||'Operatör Yok'; tasOp[k]=(tasOp[k]||0)+1; } }));
   const tasOpYaz=Object.entries(tasOp).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v).join(' · ');
-  $('kTasN').textContent=numaraY(gTas); if(!opSec){ $('sTasN').textContent=numaraY(gTas); $('sTasN').closest('.kutu').title=tasOpYaz; }
+  $('kTasN').textContent=numaraY(gTas); if(!opSec){ $('sTasN').textContent=numaraY(gTas); $('sTasN').closest('.ds-kutu').title=tasOpYaz; }
   const edvF=fs.filter(f=>f.nums.some(n=>n.edvt)), kimF=fs.filter(f=>f.nums.some(n=>n.kim));
   $('kEdv').textContent=edvF.length; $('kEdvN').textContent=numaraY(fs.reduce((a,f)=>a+f.nums.filter(n=>n.edvt).length,0));
   $('kKim').textContent=kimF.length; $('kKimN').textContent=numaraY(fs.reduce((a,f)=>a+f.nums.filter(n=>n.kim).length,0));
@@ -1378,7 +1378,7 @@ window.dsFirmaAc=async(o)=>{ for(let n=0;n<60&&!loaded;n++) await new Promise(r=
 $('smsGor').onclick=()=>{ const L=$('smsL'); L.hidden=!L.hidden; $('smsGor').textContent=L.hidden?'Kuyruğu Gör':'Gizle'; smsCiz(); };
 $('smsL').addEventListener('click',e=>{ const b=e.target.closest('[data-smsx]'); if(b) smsIptal(b.dataset.smsx); });
 document.querySelector('.soru').addEventListener('click',e=>{ const b=e.target.closest('.tum'); if(b){ opTemiz(); filtreSec(b.dataset.git); } });
-$('kpi').addEventListener('click',e=>{ const b=e.target.closest('.k'); if(!b) return; if(b.dataset.nav) goster(b.dataset.nav); else { opTemiz(); filtreSec(b.dataset.git); } });
+$('kpi').addEventListener('click',e=>{ const b=e.target.closest('.ds-kutu'); if(!b) return; if(b.dataset.nav) goster(b.dataset.nav); else { opTemiz(); filtreSec(b.dataset.git); } });
 function opTemiz(){ opSec=''; document.querySelectorAll('.opbtn').forEach(x=>x.setAttribute('aria-pressed','false')); }
 
 // ---------- Menü ve görünümler (Tahsilat ile aynı düzen) ----------
@@ -1936,8 +1936,8 @@ if(typeof loaded!=='undefined'&&loaded) render();
 .nv.primary{background:var(--gecis)!important;color:var(--gecis-fg)!important;border-color:transparent!important;font-weight:600}
 .nv.primary:hover{filter:brightness(1.07) saturate(1.05)}
 .wrap{gap:18px}
-.kpi .k{border-radius:10px}
-.kpi .k:first-child{border-color:var(--send)}
+.ds-serit .ds-kutu{border-radius:10px}
+.ds-serit .ds-kutu:first-child{border-color:var(--send)}
 .adm{border-radius:10px}
 .adm .tar span{font-size:12px}
 .adm .ac{font-size:12px}
@@ -1974,4 +1974,4 @@ em){font-size:12px}
 .side .sb-t{background:var(--gecis);-webkit-background-clip:text;background-clip:text;color:transparent!important;opacity:1!important;font-weight:700;font-size:12px;letter-spacing:.04em}
 .send.mail{font-size:12px;font-weight:600}
 </style>
-<script>window.dsStilSil=[[".nv em", "background"], [".nv em", "border-radius"], [".kpi .k:first-child", "background"], [".kpi .k:first-child", "color"], [".adm .tar b", "letter-spacing"], [".bl .v", "letter-spacing"], [".cols i", "opacity"], [".gl .v", "letter-spacing"], [".sf.sf-b", "font-weight"], [".sf.sf-b", "color"], [".row.acik", "box-shadow"], [".side .sf[aria-pressed=true]", "font-weight"], [":focus-visible)", "border-color"], [":focus-visible)", "box-shadow"], ["em)", "color"], [".send.mail", "background"], [".send.mail", "color"]]</script>
+<script>window.dsStilSil=[[".nv em", "background"], [".nv em", "border-radius"], [".ds-serit .ds-kutu:first-child", "background"], [".ds-serit .ds-kutu:first-child", "color"], [".adm .tar b", "letter-spacing"], [".bl .v", "letter-spacing"], [".cols i", "opacity"], [".gl .v", "letter-spacing"], [".sf.sf-b", "font-weight"], [".sf.sf-b", "color"], [".row.acik", "box-shadow"], [".side .sf[aria-pressed=true]", "font-weight"], [":focus-visible)", "border-color"], [":focus-visible)", "box-shadow"], ["em)", "color"], [".send.mail", "background"], [".send.mail", "color"]]</script>

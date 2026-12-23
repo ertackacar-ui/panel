@@ -78,7 +78,7 @@ body { margin: 0; }
 
   <section class="kp-b" id="k-kutu">
     <h2 class="ds-bas buyuk">4 · Özet Kutuları</h2>
-    <p>Etiket üstte, sayı kalın. Yeşil yalnız gelen para, pembe giden para. Altı kutu geniş ekranda altı, daralınca üç, telefonda iki sütun.</p>
+    <p>Kutular tek çerçevede bitişik durur, aralarında ince çizgi vardır. Etiket üstte, sayı kalın. Yeşil yalnız gelen para, pembe giden para. Altı kutu geniş ekranda altı, daralınca üç, telefonda iki sütun.</p>
     <div class="ds-serit alti">
       <button class="ds-kutu" type="button" aria-pressed="false"><span>Toplam Firma</span><b>374</b><small>28 yeni</small></button>
       <button class="ds-kutu" type="button" aria-pressed="false"><span>Bekleyen İşler</span><b>12</b><small>4 bana düşen</small></button>
@@ -216,7 +216,7 @@ body { margin: 0; }
     if (e.target.closest('a.ds-satir')) e.preventDefault();
   });
   document.getElementById('kpAc').addEventListener('click', () => document.getElementById('kpPencere').showModal());
-  document.addEventListener('pointermove', (e) => { const k = e.pointerType === 'mouse' && e.target.closest && e.target.closest('.ds-kutu, .ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari'); if (!k) return; const r = k.getBoundingClientRect(); k.style.setProperty('--mx', Math.round(e.clientX - r.left) + 'px'); k.style.setProperty('--my', Math.round(e.clientY - r.top) + 'px'); }, { passive: true });
+  document.addEventListener('pointermove', (e) => { const k = e.pointerType === 'mouse' && e.target.closest && e.target.closest('.ds-serit > .ds-kutu, .ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari'); if (!k) return; const r = k.getBoundingClientRect(); k.style.setProperty('--mx', Math.round(e.clientX - r.left) + 'px'); k.style.setProperty('--my', Math.round(e.clientY - r.top) + 'px'); }, { passive: true });
 })();
 </script>
 </body>

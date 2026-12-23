@@ -27,7 +27,7 @@
 [class^="ds-"], [class*=" ds-"], .ds-alan :is(input, select, textarea) { box-sizing: border-box; }
 
 /* ---------- light edge: one rule for every box ---------- */
-:is(.ds-kutu, .ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari) {
+:is(.ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari) {
   --mx: 50%; --my: 0px; --kp: 0%;
   border: 1px solid transparent; border-radius: var(--ds-r);
   background: linear-gradient(var(--surface), var(--surface)) padding-box,
@@ -35,7 +35,7 @@
   transition: --kp .24s ease-out;
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(.ds-kutu, .ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari):hover { --kp: 100%; }
+  :is(.ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari):hover { --kp: 100%; }
 }
 
 /* ---------- headings ---------- */
@@ -65,7 +65,7 @@
 .ds-bag { font: inherit; font-weight: 500; padding: 0; border: 0; background: none; color: var(--send); text-decoration: none; cursor: pointer; white-space: nowrap; }
 .ds-bag.tehlike { color: var(--bad); }
 .ds-bag:disabled { opacity: .45; cursor: not-allowed; }
-:is(.ds-dugme, .ds-simge, .ds-bag, .ds-cip, .ds-sekme, .ds-alan :is(input, select, textarea), .ds-satir, button.ds-kutu, .ds-bolum > summary):focus-visible { outline: 2px solid var(--send); outline-offset: 2px; }
+:is(.ds-dugme, .ds-simge, .ds-bag, .ds-cip, .ds-sekme, .ds-alan :is(input, select, textarea), .ds-satir, .ds-serit > button.ds-kutu, .ds-bolum > summary):focus-visible { outline: 2px solid var(--send); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) {
   .ds-dugme:not(.ana):not(.sade):not(:disabled):hover { border-color: transparent; background: linear-gradient(var(--idle-soft), var(--idle-soft)) padding-box, var(--gecis) border-box; }
   .ds-dugme.ana:not(:disabled):hover { filter: brightness(1.07) saturate(1.05); }
@@ -84,15 +84,23 @@
 .ds-sekme { font: inherit; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; flex: none; min-height: 40px; padding: 0 8px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--muted); cursor: pointer; }
 .ds-sekme[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--send); }
 
-/* ---------- summary tiles ---------- */
-.ds-serit { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--ds-ara); }
+/* ---------- summary tiles: ONE joined strip, cells divided by lines (owner, 23 Dec 2026, decision 688) ---------- */
+.ds-serit { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--ds-r); overflow: hidden; }
 .ds-serit.alti { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.ds-kutu { font: inherit; text-align: left; color: var(--fg); padding: var(--ds-ara); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-button.ds-kutu { cursor: pointer; }
-.ds-kutu > span { font-size: 14px; line-height: 20px; font-weight: 400; color: var(--muted); }
-.ds-kutu > b { font-size: 24px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ds-kutu > small { font-size: 13px; line-height: 18px; color: var(--quiet); }
-.ds-kutu[aria-pressed="true"] { --kp: 100%; }
+.ds-serit > .ds-kutu { --mx: 50%; --my: 0px; position: relative; font: inherit; text-align: left; color: var(--fg); display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0 -1px -1px 0; padding: var(--ds-ara); border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+.ds-serit > button.ds-kutu, .ds-serit > .ds-kutu[data-kpi] { cursor: pointer; }
+.ds-serit > .ds-kutu > span { font-size: 14px; line-height: 20px; font-weight: 400; color: var(--muted); }
+.ds-serit > .ds-kutu > b { font-size: 24px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-serit > .ds-kutu > :is(small, em) { font-size: 14px; line-height: 20px; font-weight: 400; font-style: normal; color: var(--muted); }
+.ds-serit > .ds-kutu[aria-pressed="true"] { background: var(--send-soft); box-shadow: inset 0 0 0 1px var(--send); }
+/* the light edge of a cell: drawn over the dividing lines while the pointer is on it */
+.ds-serit > .ds-kutu::after { content: ""; position: absolute; inset: 0; border-radius: var(--ds-r); padding: 1px; pointer-events: none; opacity: 0; transition: opacity .24s ease-out;
+  background: radial-gradient(620px circle at var(--mx) var(--my), #5470fe 0%, #a66ce6 34%, #ff66c4 62%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+@media (hover: hover) and (pointer: fine) {
+  .ds-serit > :is(button.ds-kutu, .ds-kutu[data-kpi]):hover { background: var(--idle-soft); }
+  .ds-serit > .ds-kutu:hover::after { opacity: 1; }
+}
 :is(.ds-kutu, .ds-satir, .ds-ozet, .ds-tablo) .gelen { color: var(--good); }  /* money that came in, nothing else */
 :is(.ds-kutu, .ds-satir, .ds-ozet, .ds-tablo) .giden { color: var(--bad); }   /* money that went out */
 
@@ -184,7 +192,7 @@ dialog.ds-pencere::backdrop { background: rgb(11 20 36 / .55); }
   :root { --ds-kenar: 16px; }
   .ds-govde { gap: 18px; }
   .ds-sayfa > :is(h1, .ad) { font-size: 24px; line-height: 32px; }
-  .ds-serit, .ds-serit.alti { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .ds-serit, .ds-serit.alti { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ds-cip { min-height: 40px; }
   .ds-alan :is(input, select, textarea) { min-height: 44px; font-size: 16px; line-height: 24px; }
   .ds-arac > .ds-alan, .ds-arac > .ds-alan.ara { flex: 1 1 100%; }
@@ -198,5 +206,5 @@ dialog.ds-pencere::backdrop { background: rgb(11 20 36 / .55); }
 }
 @media (max-width: 340px) { .ds-serit, .ds-serit.alti { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) {
-  :is(.ds-kutu, .ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari), details.ds-bolum > summary > .ok { transition: none; }
+  :is(.ds-bolum, .ds-satir, .ds-ozet, .ds-tablo-k, .ds-uyari), details.ds-bolum > summary > .ok, .ds-serit > .ds-kutu::after { transition: none; }
 }

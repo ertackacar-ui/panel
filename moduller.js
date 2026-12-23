@@ -65,12 +65,12 @@
   document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse' || !e.target.closest || !e.target.closest('.wrap')) return;
     if (!yuzeyRenk) { const d = document.createElement('i'); d.style.cssText = 'position:absolute;visibility:hidden;background:var(--surface)'; document.body.appendChild(d); yuzeyRenk = getComputedStyle(d).backgroundColor; d.remove(); }
     for (let x = e.target; x && x.classList && !x.classList.contains('wrap'); x = x.parentElement) { let v = isikBak.get(x);
-      if (v === undefined) { v = false; if (!/^(INPUT|TEXTAREA|SELECT|BUTTON|A|TABLE|TBODY|THEAD|TR|TD|TH|SVG|LABEL)$/i.test(x.tagName) && !x.matches(KUTU) && !x.matches('.k,.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi')) { const c = getComputedStyle(x);
+      if (v === undefined) { v = false; if (!/^(INPUT|TEXTAREA|SELECT|BUTTON|A|TABLE|TBODY|THEAD|TR|TD|TH|SVG|LABEL)$/i.test(x.tagName) && !x.matches(KUTU) && !x.matches('.ds-kutu,.ds-serit,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi')) { const c = getComputedStyle(x);
           if (parseFloat(c.borderTopWidth) >= 1 && c.borderTopStyle !== 'none' && parseFloat(c.borderTopLeftRadius) >= 6 && c.backgroundImage === 'none' && (c.backgroundColor === yuzeyRenk || (c.backgroundColor === 'rgba(0, 0, 0, 0)' && arkaRenk(x) === yuzeyRenk))) { const r = x.getBoundingClientRect(); v = r.width >= 120 && r.height >= 40; } }
         isikBak.set(x, v); if (v) x.classList.add('ds-isik'); }
       if (v) break; } }, { passive: true });
   document.addEventListener('pointermove', (e) => {
-    const k = e.pointerType === 'mouse' && e.target.closest && e.target.closest('.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k,.wrap ' + KUTU); if (!k) return;
+    const k = e.pointerType === 'mouse' && e.target.closest && e.target.closest('.wrap :is(.ds-serit,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .ds-kutu,.wrap ' + KUTU); if (!k) return;
     const q = k.getBoundingClientRect(); k.style.setProperty('--mx', Math.round(e.clientX - q.left) + 'px'); k.style.setProperty('--my', Math.round(e.clientY - q.top) + 'px');
   }, { passive: true });
 
@@ -130,7 +130,7 @@
     // (--tk2). Every summary tile and section card carries the teal accent; purple marks the second of two things side by side. Green is
     // money that came in, amber a warning or something ending, pink an alarm: never decoration. No rotating colours. Amounts stay plain.
     // The purple-pink light edge (KUTU, ISIK) and the gradient on main buttons and the chosen menu row are untouched.
-    const TK = '.wrap :is(.kpi,.gd-ozet3,.ot-kpi)>.k', KT = '.wrap button.kutu:is(.stat,.opbtn)', BL = '.wrap :is(.kart,.pf-kart,details.ist-bol):not(#vGid *):not(.kart .kart):not(.pf-kart .pf-kart)';
+    const TK = '.wrap :is(.ds-serit,.gd-ozet3,.ot-kpi)>.ds-kutu', KT = '.wrap button.kutu:is(.stat,.opbtn)', BL = '.wrap :is(.kart,.pf-kart,details.ist-bol):not(#vGid *):not(.kart .kart):not(.pf-kart .pf-kart)';
     const don = (s) => s + '{--tkr:var(--tk1)}';
     const st2 = document.createElement('style'); st2.id = 'ds-bolum';
     // CALM (decision 664, owner 23 Dec 2026: "everywhere is teal, my eyes are tired"): tiles and section cards are plain again, no coloured
@@ -146,7 +146,7 @@
     st3 = document.createElement('style'); st3.id = 'ds-kalin';
     st3.textContent = '.wrap.wrap.wrap :is(h1,h2,h3,h4,.bolum,.tz-b>h2,.rh>h2,summary>b,summary>h3,summary>h4,.lsum>b,.pf-kart>h3,.row-head h2,.hk-t>b){font-weight:700}' +
       '.wrap.wrap.wrap details.kart.kart>summary>b{font-weight:700}.mhead .mod.mod.mod{font-weight:500}' +
-      '.wrap.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k b,.wrap.wrap.wrap button.kutu b,.wrap.wrap.wrap :is(.an-k,.top,.tar,.lv,.lsum,.kim)>:is(b,a),.wrap.wrap.wrap .lsum b,.wrap #vList .lsum .lv b,.wrap.wrap.wrap.wrap .gd-kasa .top b,.wrap.wrap.wrap.wrap tr.son td,.wrap.wrap.wrap :is(.gd-bas,.gd-kasa) span>b,.wrap.wrap.wrap tr.son td{font-weight:700}' +
+      '.wrap.wrap.wrap :is(.ds-serit,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .ds-kutu b,.wrap.wrap.wrap button.kutu b,.wrap.wrap.wrap :is(.an-k,.top,.tar,.lv,.lsum,.kim)>:is(b,a),.wrap.wrap.wrap .lsum b,.wrap #vList .lsum .lv b,.wrap.wrap.wrap.wrap .gd-kasa .top b,.wrap.wrap.wrap.wrap tr.son td,.wrap.wrap.wrap :is(.gd-bas,.gd-kasa) span>b,.wrap.wrap.wrap tr.son td{font-weight:700}' +
       // Omnichannel draws the same roles with its own elements: message heading, job summary values, the firm name of a list row
       (sayfa === 'omni' ? '.wrap.wrap.wrap :is(.ic>header>span,.o-oz5 strong,.o-sat>b){font-weight:700}.wrap.wrap.wrap .ic>header>span>small{font-weight:400}' : '');
     // The selectors carry one more .wrap than the role rules, so they win wherever the sheet sits. On 23 Dec they had the same weight, the role
@@ -165,24 +165,24 @@
       '.side .md-grp a.nv.ds-on,.side .md-grp a.nv.ds-on :is(span,svg){color:#fff!important}.side .md-grp a.nv.ds-on{font-weight:500;background:var(--gecis)}' +
       '.ds-ustte .side .sb-nav>.nv[aria-current=true]:not(:hover),.ds-ustte .side .sb-nav>.nv[aria-current=true]:not(:hover)>:is(span,svg){color:var(--fg)!important}.ds-ustte .side .sb-nav>.nv[aria-current=true]:not(:hover){background:none;font-weight:500}' +
       '.sb-act #tema,.sb-act #gizle,.sb-act #btnSablon,.sb-act #btnAyar,.sb-act #pfTema,.sb-act a.nv[href="./"]{display:none!important}' +
-      '.kpi .k{text-align:left}' +
+      '.ds-serit .ds-kutu{text-align:left}' +
       // v5 text roles (decision 665): the same kind of text is the same size, weight and ink in every module
       '.wrap.wrap{font-size:.875rem;line-height:1.4286;font-synthesis:none}.wrap.wrap :is(small,sub,sup,time){font-size:.8125rem;line-height:1.3846}.wrap.wrap :is(small,time){color:var(--quiet,var(--muted))}' +
       '.wrap.wrap :is(b,strong){font-weight:500}' +
       '.wrap.wrap :is(h1,h2,.bolum){font-size:1.25rem;line-height:1.4;font-weight:500}.wrap.wrap :is(h3,h4,.tz-b>h2,.rh>h2,summary>b){font-size:1rem;line-height:1.5;font-weight:500}' +
       '.wrap.wrap :is(h1,h2,h3,h4,.bolum,summary>b,th,label){color:var(--fg);-webkit-text-fill-color:currentColor;text-shadow:none}' +
-      '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k b{font-size:1.5rem;line-height:1.3333;font-weight:500}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k :is(span,em){font-size:.875rem;line-height:1.4286;font-weight:400}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k small{font-size:.8125rem}' +
+      '.wrap.wrap :is(.ds-serit,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .ds-kutu b{font-size:1.5rem;line-height:1.3333;font-weight:500}.wrap.wrap :is(.ds-serit,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .ds-kutu :is(span,em){font-size:.875rem;line-height:1.4286;font-weight:400}.wrap.wrap :is(.ds-serit,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .ds-kutu small{font-size:.8125rem}' +
       '.wrap.wrap :is(.gd-kasa .top b){font-size:2rem;line-height:1.25;font-weight:500}.wrap.wrap :is(td,th){font-size:.875rem;line-height:1.4286}.wrap.wrap th{font-weight:400}' +
-      '.wrap.wrap :is(button,.btn,select):not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.k):not(.nv):not(.link):not(.sf):not([class^="o-"]){font-size:.875rem;line-height:1.4286;font-weight:500}' +
+      '.wrap.wrap :is(button,.btn,select):not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.ds-kutu):not(.nv):not(.link):not(.sf):not([class^="o-"]){font-size:.875rem;line-height:1.4286;font-weight:500}' +
       '.wrap.wrap :is(input,textarea):not([type=checkbox]):not([type=radio]):not([class^="o-"]){font-size:1rem;line-height:1.5;font-weight:400}' +
       '.side .nv{font-size:.875rem;line-height:1.4286}' +
       '.wrap.wrap details.kart.kart>summary>b{font-size:1rem!important;line-height:1.5!important}.wrap.wrap button.kutu b{line-height:1.3333}.wrap.wrap .pf-kart{padding:16px}.wrap.wrap.wrap th{font-weight:500}.wrap.wrap.wrap :is(small,time){font-weight:400}' +
       '.wrap.wrap button.link{font-size:.875rem;line-height:1.4286;font-weight:500}' +
       // v5 spacing: 24px between sections, main buttons at least 40px high, six tiles as 6 / 3 / 2 / 1 equal columns (never 5+1); .ds-alti is set by altiKutu()
       '.wrap.wrap{gap:24px}.wrap.wrap :is(.btn.primary,button.primary,a.btn.primary){min-height:40px}' +
-      '.wrap .kpi.ds-alti{grid-template-columns:repeat(6,minmax(0,1fr))!important}@media (max-width:1199px){.wrap .kpi.ds-alti{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media (max-width:767px){.wrap .kpi.ds-alti{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media (max-width:419px){.wrap .kpi.ds-alti{grid-template-columns:minmax(0,1fr)!important}}' +
+      '.wrap .ds-serit.ds-alti{grid-template-columns:repeat(6,minmax(0,1fr))!important}@media (max-width:1199px){.wrap .ds-serit.ds-alti{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media (max-width:767px){.wrap .ds-serit.ds-alti{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media (max-width:419px){.wrap .ds-serit.ds-alti{grid-template-columns:minmax(0,1fr)!important}}' +
       // number tiles are one strip with thin lines, plain secondary buttons: the same in every module (Tahsilat has it in its own stylesheet)
-      (sayfa !== 'tahsilat' ? '.wrap .kpi{gap:0!important;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}.wrap .kpi .k.k.k{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;margin:0 -1px -1px 0;background:none;box-shadow:none;padding:16px}.wrap .kpi .k.k.k:hover{background:var(--idle-soft)}' : '') +
+      (sayfa !== 'tahsilat' ? '.wrap .ds-serit{gap:0!important;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}.wrap .ds-serit .ds-kutu.ds-kutu.ds-kutu{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;margin:0 -1px -1px 0;background:none;box-shadow:none;padding:16px}.wrap .ds-serit .ds-kutu.ds-kutu.ds-kutu:hover{background:var(--idle-soft)}' : '') +
       // Side menu: opening and closing it moves nothing (decision 466). The "d" of the wide and the small logo is drawn at the same size and
       // place, icons keep their column, group names and their thin line take the same height; only the width and the words change.
       '@media (min-width:900px){' +
@@ -215,9 +215,9 @@
       // in the border; registered so it can fade, not inherited so inner boxes stay plain. Only the innermost box under the pointer lights up.
       '@property --kp{syntax:"<percentage>";inherits:false;initial-value:0%}@property --mx{syntax:"<length>";inherits:false;initial-value:140px}@property --my{syntax:"<length>";inherits:false;initial-value:0px}' +
       '.wrap.wrap ' + KUTU + '{border:1px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,' + ISIK('var(--line)') + ' border-box;transition:--kp .24s ease-out}' +
-      '.wrap.wrap .kpi .k.k.k,.wrap.wrap :is(.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k.k{position:relative}' +
+      '.wrap.wrap .ds-serit .ds-kutu.ds-kutu.ds-kutu,.wrap.wrap :is(.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .ds-kutu.ds-kutu{position:relative}' +
       // the tile's own light edge. This rule was lost in a rewrite on 23 Dec 2026 and the tiles went dark; the hover check now tests it (decision 679)
-      '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k::after{content:"";--mx:inherit;--my:inherit;position:absolute;inset:0;border-radius:10px;padding:1px;background:' + ISIK('transparent').replace(/var\(--kp\)/g, '100%') + ';-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .24s ease-out;pointer-events:none}' +
+      '.wrap.wrap :is(.ds-serit,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .ds-kutu::after{content:"";--mx:inherit;--my:inherit;position:absolute;inset:0;border-radius:10px;padding:1px;background:' + ISIK('transparent').replace(/var\(--kp\)/g, '100%') + ';-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .24s ease-out;pointer-events:none}' +
       '.wrap.wrap :is(.list>.row,.gd-liste>.gd-r){background:linear-gradient(var(--surface),var(--surface)) padding-box,' + ISIK('var(--surface)') + ' border-box}' +
       // Colour (owner, 20 Dec 2026, decision 536): the İşler section of Portföy is the measure. One role, one colour in every module: the chosen
       // filter is teal (as "Bana Düşenler"), the main action keeps the purple gradient, notes are soft amber / lilac / teal pills, and green
@@ -227,17 +227,17 @@
       '@media (hover:hover) and (pointer:fine){:is(.wrap,dialog) :is(.pf-btn:not(.ana):not(.primary),.btn:not(.primary),button.sm,.xls,.chip:not([aria-pressed=true]),.o-btn:not(.main),.gd-filt>button:not(.primary),button:not([class]),.kutu.opbtn,.kutu.stat,.send,button.act,.gd-bolb):not(:disabled):hover{border-color:transparent!important;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#5470fe,#a66ce6 50%,#ff66c4) border-box!important}' +
       ':is(.wrap,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):not(:disabled):hover{border-color:#a66ce6}}' +
       '.lsum .odf button[aria-pressed=true]{background:var(--send,#0e8f9a)!important;border-color:var(--send,#0e8f9a)!important;color:var(--send-fg,#fff)!important}' +
-      '@media (hover:hover) and (pointer:fine){.wrap.wrap ' + KUTU + ':hover:not(:has(' + KUTU + ':hover)):not(:has(.k:hover)){--kp:100%}.wrap.wrap :is(.adm:hover>.tz-o,.tz-b:hover>.tz-o,summary:hover .ok,summary:hover .iso){border-color:#a66ce6}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k.k.k:hover{border-color:var(--line)!important}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k:hover::after{opacity:1}}' +
+      '@media (hover:hover) and (pointer:fine){.wrap.wrap ' + KUTU + ':hover:not(:has(' + KUTU + ':hover)):not(:has(.ds-kutu:hover)){--kp:100%}.wrap.wrap :is(.adm:hover>.tz-o,.tz-b:hover>.tz-o,summary:hover .ok,summary:hover .iso){border-color:#a66ce6}.wrap.wrap :is(.ds-serit,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .ds-kutu.ds-kutu.ds-kutu:hover{border-color:var(--line)!important}.wrap.wrap :is(.ds-serit,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .ds-kutu:hover::after{opacity:1}}' +
       // the step that is active now stays lit; its light goes to the box the pointer is on and comes back after
       '.wrap.wrap .adm.adm.on{--kp:100%}.wrap.wrap:has(.adm:not(.on):hover) .adm.adm.on{--kp:0%}' +
-      '@media (prefers-reduced-motion:reduce){.wrap.wrap ' + KUTU + ',.wrap.wrap .k::after{transition:none}}' +
+      '@media (prefers-reduced-motion:reduce){.wrap.wrap ' + KUTU + ',.wrap.wrap .ds-kutu::after{transition:none}}' +
       // inside the panel the shell's own Geri is the only one shown; the card's button stays for the trail (decision 459)
       (icte ? '.row.acik>.ds-geri,.pf-geri{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);padding:0!important;margin:0!important}' : '') +
-      (sayfa === 'tasima' ? ':is(.wrap,dialog) :is(button.sm,.btn):not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not([data-op]):not(.ds-geri):not(.ok){background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--fg)!important;border-radius:9px}:is(.wrap,dialog) :is(button.sm,.btn):not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not([data-op]):not(.ds-geri):not(.ok):not(:disabled):hover{background:var(--idle-soft)!important;border-color:var(--muted)!important}' : '') +
-      (sayfa === 'portfoy' ? ':is(.wrap,dialog) .pf-btn:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.gd-bolb):not(.ds-geri){background:var(--surface);border:1px solid var(--line);color:var(--fg);border-radius:9px}:is(.wrap,dialog) .pf-btn:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.k):not(.gd-bolb):not(.ds-geri):not(:disabled):hover{background:var(--idle-soft);color:var(--fg);border-color:var(--muted)}' : '') +
+      (sayfa === 'tasima' ? ':is(.wrap,dialog) :is(button.sm,.btn):not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.ds-kutu):not([data-op]):not(.ds-geri):not(.ok){background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--fg)!important;border-radius:9px}:is(.wrap,dialog) :is(button.sm,.btn):not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.ds-kutu):not([data-op]):not(.ds-geri):not(.ok):not(:disabled):hover{background:var(--idle-soft)!important;border-color:var(--muted)!important}' : '') +
+      (sayfa === 'portfoy' ? ':is(.wrap,dialog) .pf-btn:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.ds-kutu):not(.gd-bolb):not(.ds-geri){background:var(--surface);border:1px solid var(--line);color:var(--fg);border-radius:9px}:is(.wrap,dialog) .pf-btn:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.ds-kutu):not(.gd-bolb):not(.ds-geri):not(:disabled):hover{background:var(--idle-soft);color:var(--fg);border-color:var(--muted)}' : '') +
       // every screen uses the full width, like Omnichannel (owner, 16 Dec 2026); below 900px the pages' own phone layout stays
       '@media (min-width:900px){.wrap.wrap{max-width:none}}' +
-      '@media (min-width:1400px){.kpi.kpi{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}' +
+      '@media (min-width:1400px){.ds-serit.ds-serit{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}' +
       // Phone (decision 528): the menu is closed, a tap on the three lines opens it full width with its words; one slim bar on top with
       // the screen's name; Geri sits in that bar (drawn by the shell), nothing floats over the page; filter rows wrap instead of being cut.
       '@media (max-width:899px){' +
@@ -264,7 +264,7 @@
       '.row-head h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.row-head{display:grid!important;grid-template-columns:minmax(0,1fr) 20px;column-gap:10px;row-gap:6px;align-items:center}.row-head>.rh{grid-column:1;grid-row:1}.row-head>.sd{grid-column:1;grid-row:2;justify-content:flex-start;margin:0!important;padding-left:0!important}.row-head>.ok{grid-column:2;grid-row:1/3;align-self:center;justify-self:end}' +
       '.ds-gerili .mhead :is(#gizle2,#tema2){display:none!important}' +
       // air on the phone (owner: "ekranlar çok sıkışık", decision 535): wider side margins, more room between and inside boxes
-      '.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k.k{padding:18px 16px 16px}.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k b{margin:4px 0 2px;display:block}' +
+      '.wrap.wrap :is(.ds-serit,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .ds-kutu.ds-kutu{padding:18px 16px 16px}.wrap.wrap :is(.ds-serit,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .ds-kutu b{margin:4px 0 2px;display:block}' +
       '.wrap.wrap :is(.gd-kasa,.lsum,.hero,.pf-kart,.pf-is,.adm,.kutu){padding:18px 16px}.wrap.wrap details:is(.hk,.gd-acil,.ist-bol,.io-l10)>summary{padding-top:16px;padding-bottom:16px}.wrap.wrap :is(#v,#vList,.gd-sayfa,#vIst,#vOzet)>*+*{margin-top:4px}' +
       (sayfa === 'omni' ? '' : '.wrap.wrap{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))!important}') +
       '}' +
@@ -349,7 +349,7 @@
     const ekran = document.getElementById('vAsis'); if (!ekran || !kabuk) return;
     const belge = (s) => { const f = kabuk.document.querySelector('iframe[src^="' + s + '"]'); return f && f.dataset.hazir ? f.contentDocument : null; };
     const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
-    const kutular = (d) => [...d.querySelectorAll('.kpi .k')].filter((k) => !k.closest('.ds-ozet') && !/sırası gelmiş adım/.test(k.textContent)).map((k) => {
+    const kutular = (d) => [...d.querySelectorAll('.ds-serit .ds-kutu')].filter((k) => !k.closest('.ds-ozet') && !/sırası gelmiş adım/.test(k.textContent)).map((k) => {
       const c = document.importNode(k, true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id')); return c; });
     // Satış's tiles exist only while its screen is drawn: draw it in the hidden Portföy frame, copy, and put the old screen back.
     const satis = async (d) => {
@@ -359,7 +359,7 @@
     };
     const bolum = (ad, alt, anahtar, k) => {
       const s = document.createElement('section'); s.className = 'kart ds-ozet'; s.dataset.git = anahtar; s.style.cursor = 'pointer';
-      s.innerHTML = '<h3>' + ad + '<small>' + alt + '</small></h3><div class="kpi" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>';
+      s.innerHTML = '<h3>' + ad + '<small>' + alt + '</small></h3><div class="ds-serit" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>';
       const g = s.lastChild; k.forEach((x) => { x.style.pointerEvents = 'none'; g.append(x); });
       if (!k.length) g.outerHTML = '<p class="note" style="margin:0;background:var(--idle-soft);color:var(--muted)">Bu modülün özeti henüz yüklenmedi.</p>';
       return s;
@@ -412,7 +412,7 @@
   // A list opened in a window (e.g. "Toplam Alacak"): remember what opened it, so Geri can bring the same list back.
   let acan = '';
   const yol = (e) => { const p = []; for (; e && e !== document.body && !e.id && e.parentElement; e = e.parentElement) p.unshift(e.tagName + ':nth-child(' + ([...e.parentElement.children].indexOf(e) + 1) + ')'); return (e && e.id ? ['#' + CSS.escape(e.id), ...p] : ['body', ...p]).join('>'); };
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button,a,[role=button],[data-kl],.k'); if (b && !b.closest('dialog, .side')) acan = yol(b); }, true);
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button,a,[role=button],[data-kl],.ds-kutu'); if (b && !b.closest('dialog, .side')) acan = yol(b); }, true);
   let sonYer = null, sonY = 0, izT = 0;
   addEventListener('scroll', () => { if (!izT) sonY = scrollY; }, { passive: true });
   const izBirak = () => {
@@ -434,7 +434,7 @@
   };
   // v5: a tile row with exactly six tiles gets .ds-alti so it lays out as 6 / 3 / 2 / 1 columns. Checked when a screen is drawn, once per frame at most.
   let altiSira = 0; const altiKutu = () => { if (altiSira) return; altiSira = requestAnimationFrame(() => { altiSira = 0;
-    document.querySelectorAll('.wrap .kpi').forEach((g) => { let n = 0; for (const c of g.children) if (!c.hidden) n++; g.classList.toggle('ds-alti', n === 6); }); }); };
+    document.querySelectorAll('.wrap .ds-serit').forEach((g) => { let n = 0; for (const c of g.children) if (!c.hidden) n++; g.classList.toggle('ds-alti', n === 6); }); }); };
   const isaretle = () => {
     if (kabuk && kabuk.dsIz) { izBirak(); kabuk.dsGeriCiz(); }
     const k = bugunAcik || simdiki();
