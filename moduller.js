@@ -146,7 +146,9 @@
     st3 = document.createElement('style'); st3.id = 'ds-kalin';
     st3.textContent = '.wrap.wrap.wrap :is(h1,h2,h3,h4,.bolum,.tz-b>h2,.rh>h2,summary>b,summary>h3,summary>h4,.lsum>b,.pf-kart>h3,.row-head h2,.hk-t>b){font-weight:700}' +
       '.wrap.wrap.wrap details.kart.kart>summary>b{font-weight:700}.mhead .mod.mod.mod{font-weight:500}' +
-      '.wrap.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k b,.wrap.wrap.wrap button.kutu b,.wrap.wrap.wrap :is(.an-k,.top,.tar,.lv,.lsum,.kim)>:is(b,a),.wrap.wrap.wrap .lsum b,.wrap.wrap.wrap :is(.gd-bas,.gd-kasa) span>b,.wrap.wrap.wrap tr.son td{font-weight:700}';
+      '.wrap.wrap.wrap :is(.kpi,.gd-ozet3,.gd-bas,.gd-5,.ot-kpi) .k b,.wrap.wrap.wrap button.kutu b,.wrap.wrap.wrap :is(.an-k,.top,.tar,.lv,.lsum,.kim)>:is(b,a),.wrap.wrap.wrap .lsum b,.wrap #vList .lsum .lv b,.wrap.wrap.wrap.wrap .gd-kasa .top b,.wrap.wrap.wrap.wrap tr.son td,.wrap.wrap.wrap :is(.gd-bas,.gd-kasa) span>b,.wrap.wrap.wrap tr.son td{font-weight:700}' +
+      // Omnichannel draws the same roles with its own elements: message heading, job summary values, the firm name of a list row
+      (sayfa === 'omni' ? '.wrap.wrap.wrap :is(.ic>header>span,.o-oz5 strong,.o-sat>b){font-weight:700}.wrap.wrap.wrap .ic>header>span>small{font-weight:400}' : '');
     // The selectors carry one more .wrap than the role rules, so they win wherever the sheet sits. On 23 Dec they had the same weight, the role
     // sheet came later, and only headings no other rule touched (Portföy's) came out bold: the owner saw the modules disagree. The weight
     // audit (every text of 16px or more must be 700, the page name 500) is run on all modules before publishing (decision 681).
