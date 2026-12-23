@@ -13,11 +13,11 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=139"></script>
+<script src="moduller.js?v=140"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=139">
+<link rel="stylesheet" href="kalip.css?v=140">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -126,15 +126,15 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px
   .app.mAcik #mBack{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30}
 }
 /* Panoya özel: KPI kartları, grafik kartları, asistan (Tahsilat ile aynı) */
-.ds-serit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.ds-serit .ds-kutu{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:2px;min-width:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.ds-serit .ds-kutu span{font-size:12px;color:var(--muted)}
-.ds-serit .ds-kutu b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.ds-serit .ds-kutu em{font-style:normal;font-size:12px;color:var(--muted)}
-.ds-serit .ds-kutu:first-child{border-color:var(--send)}
-.ds-serit .ds-kutu:hover,.ds-serit .ds-kutu:focus-visible{border-color:var(--send);background:var(--send-soft)}
-@media (max-width:1180px){ .ds-serit{grid-template-columns:repeat(3,minmax(0,1fr))} }
-@media (max-width:700px){ .ds-serit{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+
+
+
+
+
+
+@media (max-width:1180px){  }
+@media (max-width:700px){  }
 .gb2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
 @media (max-width:700px){ .gb2{grid-template-columns:minmax(0,1fr)} }
 .bolum{font-size:16px;font-weight:700;margin:4px 0 -4px}
@@ -421,19 +421,19 @@ pre.prev{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--b
 .ph h1{font-size:22px;line-height:1.2}
 .ph .sub{font-size:13px}
 .mhead .kur,.mhead .kur[hidden]+#tema2{margin-left:0}
-.kur b,.ds-serit .ds-kutu b,.kutu b,.adm .tar b,.num .no,.prog-top b,.drow b,.hk-n,.gl .v,.bl .v{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kur b,.kutu b,.adm .tar b,.num .no,.prog-top b,.drow b,.hk-n,.gl .v,.bl .v{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 /* Bölüm başlıkları tek ölçü */
 .baslik,.bolum{font-size:15px;font-weight:700;margin:8px 0 -6px;letter-spacing:0}
 .kart h3{font-size:15px}
 /* Kartlar: Hedge ölçüsü (etiket 12, değer 24, alt satır 12.5) */
-.ds-serit .ds-kutu,.kutu,.kart,.adm,.detay,.list,dialog,details.hk,details.hl-g{border-radius:var(--r)}
-.ds-serit .ds-kutu{padding:14px 16px;gap:4px}
-.ds-serit .ds-kutu span,.kutu strong{font-size:12px;font-weight:500;color:var(--muted);line-height:1.3}
-.ds-serit .ds-kutu b,.kutu b{font-size:24px;line-height:1.15}
-.ds-serit .ds-kutu em,.kutu em{font-size:12.5px}
-.ds-serit .ds-kutu:first-child{background:var(--grad);border-color:transparent;color:#fff}
+.kutu,.kart,.adm,.detay,.list,dialog,details.hk,details.hl-g{border-radius:var(--r)}
+
+.kutu strong{font-size:12px;font-weight:500;color:var(--muted);line-height:1.3}
+.kutu b{font-size:24px;line-height:1.15}
+.kutu em{font-size:12.5px}
+
 .ds-serit .ds-kutu:first-child span,.ds-serit .ds-kutu:first-child em{color:rgba(255,255,255,.88)}
-.ds-serit .ds-kutu:first-child:hover,.ds-serit .ds-kutu:first-child:focus-visible{background:var(--grad);border-color:transparent;box-shadow:0 6px 18px rgba(91,114,255,.28)}
+
 
 
 
@@ -460,7 +460,7 @@ details.kat .adm{box-shadow:none}
 details.kat .hk-n{font-style:normal} details.kat .hk-n:empty{display:none}
 @media (max-width:560px){ details.kat>.hk-ic{padding:10px 8px 12px} }
 /* Genel Bakış: tek satır alt yazılar, Güncel Durum üstteki sayaçlarla aynı 6 sütun */
-.soru .gl .s,.kutu em,.ds-serit .ds-kutu em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.soru .gl .s,.kutu em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 @media (min-width:1181px){ .durum{grid-template-columns:repeat(6,minmax(0,1fr))} }
 /* Sol menü: simgeler ve yazılar net (gecede krem, gündüzde lacivert), seçili olan indigo (karar 186) */
 .side .nv,.side .tog{color:var(--fg)}
@@ -1936,8 +1936,6 @@ if(typeof loaded!=='undefined'&&loaded) render();
 .nv.primary{background:var(--gecis)!important;color:var(--gecis-fg)!important;border-color:transparent!important;font-weight:600}
 .nv.primary:hover{filter:brightness(1.07) saturate(1.05)}
 .wrap{gap:18px}
-.ds-serit .ds-kutu{border-radius:10px}
-.ds-serit .ds-kutu:first-child{border-color:var(--send)}
 .adm{border-radius:10px}
 .adm .tar span{font-size:12px}
 .adm .ac{font-size:12px}
@@ -1970,8 +1968,7 @@ label select{border-radius:6px}
 pre.prev{border-radius:6px}
 .side .nv em{background:var(--idle-soft);border-radius:999px;padding:1px 7px;font-size:12px}
 .row.acik .meta{gap:8px 14px}
-em){font-size:12px}
 .side .sb-t{background:var(--gecis);-webkit-background-clip:text;background-clip:text;color:transparent!important;opacity:1!important;font-weight:700;font-size:12px;letter-spacing:.04em}
 .send.mail{font-size:12px;font-weight:600}
 </style>
-<script>window.dsStilSil=[[".nv em", "background"], [".nv em", "border-radius"], [".ds-serit .ds-kutu:first-child", "background"], [".ds-serit .ds-kutu:first-child", "color"], [".adm .tar b", "letter-spacing"], [".bl .v", "letter-spacing"], [".cols i", "opacity"], [".gl .v", "letter-spacing"], [".sf.sf-b", "font-weight"], [".sf.sf-b", "color"], [".row.acik", "box-shadow"], [".side .sf[aria-pressed=true]", "font-weight"], [":focus-visible)", "border-color"], [":focus-visible)", "box-shadow"], ["em)", "color"], [".send.mail", "background"], [".send.mail", "color"]]</script>
+<script>window.dsStilSil=[[".nv em", "background"], [".nv em", "border-radius"], [".adm .tar b", "letter-spacing"], [".bl .v", "letter-spacing"], [".cols i", "opacity"], [".gl .v", "letter-spacing"], [".sf.sf-b", "font-weight"], [".sf.sf-b", "color"], [".row.acik", "box-shadow"], [".side .sf[aria-pressed=true]", "font-weight"], [":focus-visible)", "border-color"], [":focus-visible)", "box-shadow"], [".send.mail", "background"], [".send.mail", "color"]]</script>
