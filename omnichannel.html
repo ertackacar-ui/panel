@@ -165,7 +165,7 @@ details.hk>summary{list-style:none;display:flex;align-items:center;gap:12px;padd
 details.hk>summary::-webkit-details-marker{display:none}
 details.hk>summary:hover{background:var(--idle-soft)}
 details.hk>summary:focus-visible{outline:2px solid var(--send);outline-offset:-2px}
-.hk-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .hk-t b{font-size:15px;font-weight:700} .hk-t small{font-size:12px;color:var(--muted);font-weight:400}
+.hk-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .hk-t b{font-size:16px;line-height:24px;font-weight:700} .hk-t small{font-size:13px;line-height:18px;color:var(--muted);font-weight:400}
 .hk-n{flex:none;min-width:32px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;font-size:13px;padding:3px 9px;border-radius:999px;background:var(--send-soft);color:var(--send)} .hk-n.sifir{background:var(--idle-soft);color:var(--muted)}
 details.hk>summary .ok{transform:rotate(45deg) translateY(-2px)} details.hk>summary .ok{font-size:0} details.hk[open]>summary .ok{transform:rotate(225deg) translateY(-2px)}
 details.hk[open]>summary{border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
@@ -430,10 +430,10 @@ pre.prev{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--b
 
 
 /* Vurgu kartı: en acil iş, Hedge'deki geçişli kart */
-#nacUyari{background:var(--grad);color:#fff;border-radius:var(--r);padding:14px 16px;font-size:15px;font-weight:700;line-height:1.35;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+#nacUyari{color:var(--fg);border-radius:10px;padding:12px 16px;font-size:14px;font-weight:500;line-height:20px;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
 #nacUyari[hidden]{display:none}
-#nacUyari .git{background:#fff;color:#111d2e;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700;white-space:nowrap}
-#nacUyari:hover{box-shadow:0 6px 18px rgba(91,114,255,.28)}
+#nacUyari .git{background:var(--gecis);color:var(--gecis-fg);border-radius:9px;padding:10px 16px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap}
+
 /* Grafikler Hedge gibi tek renk ailesi: yatay çubuklar geçişli, aylık sütunlar indigo */
 .bl .t,.track{border-radius:999px} .bl .t i,.track i{background:var(--grad);border-radius:999px}
 .cols i{background:var(--send);opacity:.85} .cols div:last-child i{opacity:1}
@@ -490,9 +490,9 @@ button,select,.bar input[type=search],label input,label textarea,label select,.d
 .dsl h4{margin:0 0 4px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:baseline}
 .dsl h4 em{font-style:normal;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 /* Yerleşim toparlama (29 Kasım 2026, karar 190): 4'lük aralık ölçeği, tekrar eden sayaç yok, aynı tür alan aynı hizada */
-#nacUyari:not([hidden])~.ds-serit .ds-kutu:first-child{background:var(--surface);border-color:var(--line);color:inherit}
-#nacUyari:not([hidden])~.ds-serit .ds-kutu:first-child span,#nacUyari:not([hidden])~.ds-serit .ds-kutu:first-child em{color:var(--muted)}
-#nacUyari:not([hidden])~.ds-serit .ds-kutu:first-child:is(:hover,:focus-visible){border-color:var(--send);background:var(--send-soft);box-shadow:none}
+
+
+
 .ds-kutu.cift{display:none}
 #durum{grid-template-columns:repeat(4,minmax(0,1fr))}
 .baslik,.bolum{margin:12px 0 -4px}
@@ -566,7 +566,7 @@ details.sk>.hk-ic{display:flex;flex-direction:column;padding:4px 16px 14px;gap:6
 #vOzet .gl .r{padding:9px 12px;margin:0 -12px;border-radius:8px}
 #vOzet .gl .r[hidden]{display:none}
 #vOzet .gl .r:is(:hover,:focus-visible){background:var(--idle-soft);outline:none}
-#nacUyari,#nacUyari:hover{background:var(--gecis)!important;color:var(--gecis-fg)!important}
+
 details.hk>summary:hover{background:var(--idle-soft)}
 .dbas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
 #vOzet .dbas h3{flex:1 1 200px;padding:0;border:0;background:none;font-size:16px} .dbas h3 small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
@@ -1135,7 +1135,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=146" defer></script>
+<script src="moduller.js?v=147" defer></script>
 </head>
 <body>
 <div class="app" id="app">

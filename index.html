@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0f1535">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=146">
-<script src="adlar.js?v=146" defer></script>
+<link rel="stylesheet" href="kalip.css?v=147">
+<script src="adlar.js?v=147" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -322,7 +322,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 146;
+  const SURUM = 147;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -418,17 +418,24 @@
     const f = yukle(sayfa, m[1]), ben = ++bekleyen;
     if (!f.dataset.hazir) {
       // Keep the current module on screen until the new one is ready: no blank page in between.
-      cubuk.classList.add('yuk');
       await f.hazirP;
       if (ben !== bekleyen) return; // the user already went somewhere else
-      cubuk.classList.remove('yuk');
     }
     goster(f); document.body.dataset.mod = MOD[anahtar] ? anahtar : 'tahsilat';
     if (!geri) try { f.contentWindow.dsModulAc(MOD[anahtar] ? anahtar : 'tahsilat'); } catch {}
     if (sus !== Infinity) sus = Date.now() + 700;
     if (window.dsSol) window.dsSol(); window.dsGeriCiz();
-    // A module page is loaded the first time it is opened, not all at start (decision 638): five pages loaded together
-    // took about 675 MB in the owner's panel app and an 8 GB Mac ran out of memory.
+  };
+  // Every module page is loaded in the background once the first screen is up, ONE at a time and only while the browser is idle, so a click
+  // on a module shows it at once (owner, 23 Dec 2026, decision 697: "it must come the moment I press"). Loading all five together at start
+  // is what took an 8 GB Mac down (decision 638); by the end of a working day the owner has every module open anyway.
+  const bosta = (ms) => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: ms }) : setTimeout(r, ms)));
+  const onYukle = async () => {
+    for (const s of ['portfoy.html', 'tasima.html', 'omnichannel.html', 'tahsilat.html']) {
+      if (!cerceve[s]) { await new Promise((r) => setTimeout(r, 1500)); await bosta(4000);
+        if (document.hidden) await new Promise((r) => document.addEventListener('visibilitychange', r, { once: true })); }
+      try { await yukle(s, (Object.values(MOD).find((m) => m[0] === s) || [])[1] || '').hazirP; } catch {}
+    }
   };
   // A module page that landed in a frame as the shell itself (it navigated to "./"): reset that frame, show Tahsilat.
   window.dsIcerdeAcildi = (f) => {
@@ -804,7 +811,7 @@
     });
     return;
   }
-  window.dsGec(ilk in MOD && ilk !== 'asistan' ? ilk : 'tahsilat').then(() => { if (!ilk || ilk === 'bugun') window.dsBugun(true); else if (ilk === 'not') window.dsBugun(true, 'not'); else if (ilkEp) try { cerceve['omnichannel.html'].contentWindow.dsEpostaAc(decodeURIComponent(ilkEp)); } catch {} sus = Date.now() + 2500; });
+  window.dsGec(ilk in MOD && ilk !== 'asistan' ? ilk : 'tahsilat').then(() => { if (!ilk || ilk === 'bugun') window.dsBugun(true); else if (ilk === 'not') window.dsBugun(true, 'not'); else if (ilkEp) try { cerceve['omnichannel.html'].contentWindow.dsEpostaAc(decodeURIComponent(ilkEp)); } catch {} sus = Date.now() + 2500; onYukle(); });
   if (ilk === 'asistan') window.dsAsistan(true);
 })();
 </script>

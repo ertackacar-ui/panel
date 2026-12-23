@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=146">
-<script src="moduller.js?v=146"></script>
+<link rel="stylesheet" href="kalip.css?v=147">
+<script src="moduller.js?v=147"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1211,7 +1211,10 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
  
 .ds-serit.pf-kpi{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
 .pf-tw{overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
-.pf-tw .tbl tr{cursor:pointer} .pf-tw .tbl tbody tr:hover td{background:var(--idle-soft)}
+.pf-tw .tbl tr{cursor:pointer}
+/* the action column stays in view when a wide table scrolls sideways: Düzenle and Sil are never cut at the right edge */
+.pf-tw .tbl :is(td,th).sabit{position:sticky;right:0;background:var(--surface);box-shadow:-1px 0 0 var(--line)}
+.pf-tw .tbl th.sabit{z-index:6} .pf-tw .tbl tbody tr:hover td{background:var(--idle-soft)}
 .pf-tw .tbl th{position:sticky;top:0;z-index:5;background:var(--surface);box-shadow:inset 0 -1px 0 var(--line)}
 /* Tüm Müşteriler table (decision 531): the service dots sit under their headings, the heading stays while the rows scroll */
 /* 19 columns must fit one screen: this table keeps 8px side padding (the shared cell padding is 8px 10px) */
@@ -1224,7 +1227,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 @media (max-width:899px){.bar:has(#fSek){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.bar:has(#fSek) #q{grid-column:1/-1}.bar:has(#fSek) select{width:100%!important;min-width:0}.bar:has(#fSek) #fDr{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.pf-mt .tbl tbody tr{transition:none}}
 .pf-d{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--line)}
-.pf-d.var{background:var(--tk1)} .pf-d.yok{background:transparent;border:1.5px solid var(--muted)} .pf-d.baska{background:var(--bar)} .pf-d.dusunuyor{background:color-mix(in srgb,var(--tk1) 45%,var(--surface))}
+.pf-d.var{background:var(--tk1)} .pf-d.yok{background:transparent;border:1.5px solid var(--muted)} .pf-d.baska{background:var(--warn)} .pf-d.dusunuyor{background:color-mix(in srgb,var(--tk1) 45%,var(--surface))}
 .pf-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)} .pf-leg span{display:flex;align-items:center;gap:5px}
 .pf-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .pf-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .dlg label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
@@ -1237,7 +1240,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-yig{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--idle-soft)} .pf-yig i{display:block;height:100%}
 .pf-hs{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:13px;padding:5px 6px;border-radius:6px;cursor:pointer}
 .pf-hs:hover{background:var(--idle-soft)} .pf-hs b{font-variant-numeric:tabular-nums;text-align:right} .pf-hs.sol{color:var(--muted)}
-.pf-r-var{background:var(--tk1)} .pf-r-dusunuyor{background:color-mix(in srgb,var(--tk1) 45%,var(--surface))} .pf-r-baska{background:var(--bar)} .pf-r-yok{background:var(--muted);opacity:.45} .pf-r-bilinmiyor{background:transparent}
+.pf-r-var{background:var(--tk1)} .pf-r-dusunuyor{background:color-mix(in srgb,var(--tk1) 45%,var(--surface))} .pf-r-baska{background:var(--warn)} .pf-r-yok{background:var(--muted);opacity:.45} .pf-r-bilinmiyor{background:transparent}
 .pf-s0{background:var(--tk1)} .pf-s1{background:var(--bar)} .pf-s2{background:color-mix(in srgb,var(--tk1) 45%,var(--surface))} .pf-s3{background:color-mix(in srgb,var(--bar) 45%,var(--surface))}
 .pf-il{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:13px} .pf-il i{display:block;height:8px;border-radius:4px;background:var(--tk1)} .pf-il b{text-align:right;font-variant-numeric:tabular-nums}
 .pf-alt{font-size:12px;color:var(--muted);display:block;font-weight:400}
@@ -1262,7 +1265,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-hzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .pf-hzt{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0;border-left-width:4px}
 .pf-hzt span{font-size:12px;color:var(--muted)} .pf-hzt b{font-size:14px} .pf-hzt em{font-style:normal;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.pf-hzt.var{border-left-color:var(--tk1)} .pf-hzt.dusunuyor{border-left-color:color-mix(in srgb,var(--tk1) 45%,var(--surface))} .pf-hzt.baska{border-left-color:var(--bar)} .pf-hzt.yok,.pf-hzt.bilinmiyor{opacity:.6}
+.pf-hzt.var{border-left-color:var(--tk1)} .pf-hzt.dusunuyor{border-left-color:color-mix(in srgb,var(--tk1) 45%,var(--surface))} .pf-hzt.baska{border-left-color:var(--warn)} .pf-hzt.yok,.pf-hzt.bilinmiyor{opacity:.6}
 .pf-kis{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px} .pf-kis:last-child{border-bottom:none}
 .pf-cb{display:flex;align-items:flex-end;gap:8px;height:120px;border-bottom:1px solid var(--line);position:relative}
 .pf-cb div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0;gap:4px}
@@ -1767,7 +1770,7 @@ function dakika() {
     <div class="list">${S.bek.map((b, i) => `<div class="row" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px"><span style="flex:1 1 220px"><b>${esc(b.ad)}</b> <span style="color:var(--muted)">· ${Math.round(b.dakika)} dk</span></span>
       <input class="pf-in" list="frm" placeholder="Firma Adı Yazın" data-bi="${i}" style="flex:1 1 220px;width:auto"><button class="ds-dugme" data-bes="${i}">Eşleştir</button><button class="ds-dugme" data-bat="${i}">Müşteri Değil</button></div>`).join('')}</div>` : ''}
   ${ds.length ? `<div class="bar"><select class="pf-in" id="fKd" style="width:auto">${ds.map((d) => `<option value="${d}" ${S.kd === d ? 'selected' : ''}>${donemAd(d)}</option>`).join('')}</select>
-    ${[['asan', 'Paketini Aşanlar'], ['yakin', 'Sınıra Yaklaşanlar'], ['hepsi', 'Hepsi'], ['yok', 'Paketi Yazılı Olmayanlar']].map(([k, l]) => `<button class="ds-cip" aria-pressed="${S.kf === k}" data-kf="${k}">${l} · ${hepsi.filter(f[k]).length}</button>`).join('')}</div>
+    <select class="pf-in" id="fKf" style="width:auto" aria-label="Kullanım Durumu">${[['asan', 'Paketini Aşanlar'], ['yakin', 'Sınıra Yaklaşanlar'], ['hepsi', 'Hepsi'], ['yok', 'Paketi Yazılı Olmayanlar']].map(([k, l]) => `<option value="${k}" ${S.kf === k ? 'selected' : ''}>${l} · ${hepsi.filter(f[k]).length}</option>`).join('')}</select></div>
   <div class="pf-tw"><table class="tbl"><thead><tr><th>Firma</th><th class="n">Paket</th><th class="n">Kullanılan</th><th class="n">Fark</th><th class="n">Oran</th><th>Öneri</th></tr></thead>
   <tbody>${r.map((x) => `<tr data-m="${x.m.id}"><td style="white-space:normal;min-width:200px">${esc(x.m.ad)}</td><td class="n">${x.paket ? x.paket.toLocaleString('tr-TR') + ' dk' : '–'}</td><td class="n">${Math.round(x.dk).toLocaleString('tr-TR')} dk</td>
     <td class="n" style="color:var(--${x.oran > 1 ? 'bad' : 'muted'})">${x.paket ? (x.dk > x.paket ? '+' : '') + Math.round(x.dk - x.paket).toLocaleString('tr-TR') : ''}</td><td class="n">${x.oran != null ? '%' + Math.round(x.oran * 100) : ''}</td>
@@ -1830,17 +1833,17 @@ function cihazlar() {
   const stok = Object.entries(S.cihaz.filter((c) => c.konum === 'depo').reduce((o, c) => (o[c.model] = (o[c.model] || 0) + 1, o), {}));
   const yaz = S.rol === 'yonetici' || S.rol === 'teknik';
   return `<div class="bar"><input type="search" id="q" placeholder="Model, MAC, Seri No ya da Firma Ara" value="${esc(S.q)}">
-    ${[['', 'Hepsi'], ['depo', 'Depoda'], ['musteri', 'Müşteride'], ['kiralik', 'Kiralık'], ['ucretsiz', 'Ücretsiz Kampanya'], ['yolda', 'Yolda'], ['servis', 'Serviste'], ['hurda', 'Hurda'], ['vpn', 'VPN Cihazı']].map(([k, l]) => `<button class="ds-cip" aria-pressed="${S.ck === k}" data-ck="${k}">${l} · ${S.cihaz.filter(f[k]).length}</button>`).join('')}
+    <select class="pf-in" id="fCk" style="width:auto" aria-label="Cihazın Yeri">${[['', 'Tüm Cihazlar'], ['depo', 'Depoda'], ['musteri', 'Müşteride'], ['kiralik', 'Kiralık'], ['ucretsiz', 'Ücretsiz Kampanya'], ['yolda', 'Yolda'], ['servis', 'Serviste'], ['hurda', 'Hurda'], ['vpn', 'VPN Cihazı']].map(([k, l]) => `<option value="${k}" ${(S.ck || '') === k ? 'selected' : ''}>${l} · ${S.cihaz.filter(f[k]).length}</option>`).join('')}</select>
     ${yaz ? '<button class="ds-dugme ana" id="cYeni">Cihaz Ekle</button>' : ''}</div>
   ${stok.length ? `<div class="pf-leg">${stok.map(([m, n]) => `<span ${n <= 2 ? 'class="pf-eks"' : ''}><b>${esc(m)}</b> depoda ${n} adet${n <= 2 ? ' · Azaldı' : ''}</span>`).join('')}</div>` : ''}
-  <div class="pf-tw"><table class="tbl"><thead><tr><th>Model</th><th>MAC Adresi</th><th>Seri No</th><th>Nerede</th><th>Firma</th><th>Dahili</th><th>Veriliş</th>${para() ? '<th class="n">Kira</th>' : ''}${yaz ? '<th></th>' : ''}</tr></thead>
-  <tbody>${r.map((c) => `<tr data-c="${c.id}"><td>${esc(c.model)}${c.tur === 'vpn' ? ' <span class="pill">VPN Cihazı</span>' : c.tur === 'kulaklik' ? ' <span class="pill">Kulaklık</span>' : ''}</td><td>${esc(c.mac || '')}</td><td>${esc(c.seri_no || '')}</td><td>${KN[c.konum]}</td><td style="white-space:normal">${esc(S.musteri.find((m) => m.id === c.musteri_id)?.ad || '')}</td><td>${esc(c.dahili_no || '')}</td><td>${vrEt(c)}</td>${para() ? `<td class="n">${tl(S.ctutar.find((t) => t.cihaz_id === c.id)?.kira_bedeli)}</td>` : ''}${yaz ? `<td style="text-align:right"><button type="button" class="ds-dugme" data-c="${c.id}" aria-label="${esc(c.model)} Düzenle">Düzenle</button>${yon() ? ` <button type="button" class="ds-dugme" data-csil="${c.id}" aria-label="${esc(c.model)} ${esc(c.mac || '')} Sil">Sil</button>` : ''}</td>` : ''}</tr>`).join('') || '<tr><td colspan="9" class="empty">Henüz cihaz girilmedi. Depodaki cihazları "Cihaz Ekle" ile kaydedin.</td></tr>'}</tbody></table></div>`;
+  <div class="pf-tw"><table class="tbl"><thead><tr><th>Model</th><th>MAC Adresi</th><th>Seri No</th><th>Nerede</th><th>Firma</th><th>Dahili</th><th>Veriliş</th>${para() ? '<th class="n">Kira</th>' : ''}${yaz ? '<th class="sabit"></th>' : ''}</tr></thead>
+  <tbody>${r.map((c) => `<tr data-c="${c.id}"><td style="white-space:normal;min-width:130px">${esc(c.model)}${c.tur === 'vpn' ? ' <span class="pill">VPN Cihazı</span>' : c.tur === 'kulaklik' ? ' <span class="pill">Kulaklık</span>' : ''}</td><td>${esc(c.mac || '')}</td><td>${esc(c.seri_no || '')}</td><td>${KN[c.konum]}</td><td style="white-space:normal;min-width:180px">${esc(S.musteri.find((m) => m.id === c.musteri_id)?.ad || '')}</td><td>${esc(c.dahili_no || '')}</td><td>${vrEt(c)}</td>${para() ? `<td class="n">${tl(S.ctutar.find((t) => t.cihaz_id === c.id)?.kira_bedeli)}</td>` : ''}${yaz ? `<td class="sabit" style="text-align:right;white-space:nowrap"><button type="button" class="ds-dugme kucuk" data-c="${c.id}" aria-label="${esc(c.model)} Düzenle">Düzenle</button>${yon() ? ` <button type="button" class="ds-dugme kucuk" data-csil="${c.id}" aria-label="${esc(c.model)} ${esc(c.mac || '')} Sil">Sil</button>` : ''}</td>` : ''}</tr>`).join('') || '<tr><td colspan="9" class="empty">Henüz cihaz girilmedi. Depodaki cihazları "Cihaz Ekle" ile kaydedin.</td></tr>'}</tbody></table></div>`;
 }
 
 function eksik() {
   const r = aktif().map((m) => [m, eksikler(m)]).filter(([, e]) => e.length && (!S.ek || e.includes(S.ek)));
   const tum = aktif().flatMap((m) => eksikler(m)), adlar = [...ALAN.map(([, l]) => l), 'Yetkili', 'Telefon', 'E-posta'];
-  return `<div class="bar">${[['', 'Hepsi'], ...adlar.map((l) => [l, l])].map(([k, l]) => `<button class="ds-cip" aria-pressed="${S.ek === k}" data-ek="${esc(k)}">${l}${k ? ' · ' + tum.filter((x) => x === k).length : ''}</button>`).join('')}</div>
+  return `<div class="bar"><select class="pf-in" id="fEk" style="width:auto" aria-label="Eksik Bilgi">${[['', 'Tüm Eksikler'], ...adlar.map((l) => [l, l])].map(([k, l]) => `<option value="${esc(k)}" ${(S.ek || '') === k ? 'selected' : ''}>${l}${k ? ' · ' + tum.filter((x) => x === k).length : ''}</option>`).join('')}</select></div>
   <div class="list">${r.map(([m, e]) => `<div class="row" data-m="${m.id}" style="cursor:pointer"><b>${esc(m.ad)}</b><span class="pf-eks">${e.join(' · ')}</span></div>`).join('') || '<div class="row">Eksik bilgi yok.</div>'}</div>`;
 }
 
@@ -2153,7 +2156,7 @@ let qBek = 0;
 document.addEventListener('input', (e) => { if (e.target.id !== 'q') return; S.q = e.target.value; clearTimeout(qBek);
   qBek = setTimeout(() => { const e0 = $('#q'), odak = document.activeElement === e0, p = e0 ? e0.selectionStart : 0; if (e0 && e0.value !== S.q) return; ciz(); const q = $('#q'); if (q && odak) { q.focus(); try { q.setSelectionRange(p, p); } catch {} } }, 160); });
 document.addEventListener('change', async (e) => {
-  const m = { fSek: 'sek', fHz: 'hz', fDr: 'dr', fFhz: 'fhz', fFl: 'fl', fKd: 'kd', fIsk: 'isk' }[e.target.id];
+  const m = { fSek: 'sek', fHz: 'hz', fDr: 'dr', fFhz: 'fhz', fFl: 'fl', fKd: 'kd', fIsk: 'isk', fCk: 'ck', fKf: 'kf', fEk: 'ek', fIsf: 'isf' }[e.target.id];
   if (m) { S[m] = e.target.value; if (m === 'hz') S.dr = 'var'; return ciz(); }
   if (e.target.id === 'dDosya' && e.target.files[0]) {
     const s = $('#dSonuc'); s.textContent = 'Rapor okunuyor…';
@@ -2321,7 +2324,7 @@ const Isler = (() => {
     if (!f[S.isf]) S.isf = 'bana';
     const r = f[S.isf]().filter((i) => !S.isk || kimde(i) === S.isk || (S.isf === 'tamam' && adimlar(i.id).some((a) => a.sorumlu === S.isk))).sort((a, b) => b.olusturma.localeCompare(a.olusturma));
     return `<div class="lsum"><span class="lf">İşler</span><div class="lv"><small>Bana Düşen</small><b>${bana.length}</b></div><div class="lv"><small>Açık İş</small><b>${ac.length}</b></div><div class="lv"><small>Tamamlanan</small><b>${S.is.filter((i) => i.durum === 'tamam').length}</b></div>${S.rol !== 'vpn' ? `${yon() ? '<button type="button" class="ds-dugme" data-kurac="">Yeni Kurulum</button>' : ''}<button type="button" class="ds-dugme" data-isac="">İş Aç</button>` : ''}</div>
-    <div class="bar">${[['bana', 'Bana Düşenler', bana.length], ['acik', 'Tüm Açık İşler', ac.length], ['tamam', 'Kapananlar', S.is.length - ac.length]].map(([k, l, n]) => `<button class="ds-cip" aria-pressed="${S.isf === k}" data-isf="${k}">${l} · ${n}</button>`).join('')}
+    <div class="bar"><select class="pf-in" id="fIsf" style="width:auto" aria-label="İş Durumu">${[['bana', 'Bana Düşenler', bana.length], ['acik', 'Tüm Açık İşler', ac.length], ['tamam', 'Kapananlar', S.is.length - ac.length]].map(([k, l, n]) => `<option value="${k}" ${S.isf === k ? 'selected' : ''}>${l} · ${n}</option>`).join('')}</select>
       <select class="pf-in" id="fIsk" style="width:auto"><option value="">Tüm Kişiler</option>${S.ekip.map((x) => `<option value="${x.user_id}" ${S.isk === x.user_id ? 'selected' : ''}>${esc(x.ad)} · ${ac.filter((i) => kimde(i) === x.user_id).length}</option>`).join('')}</select></div>
     ${r.map((i) => kart(i.id, true)).join('') || `<div class="note" style="background:var(--idle-soft);color:var(--muted)">${S.isf === 'bana' ? 'Şu an size düşen bir adım yok.' : 'Bu listede iş yok.'}</div>`}`;
   }

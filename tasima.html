@@ -13,11 +13,11 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=146"></script>
+<script src="moduller.js?v=147"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=146">
+<link rel="stylesheet" href="kalip.css?v=147">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -174,7 +174,7 @@ details.hk>summary{list-style:none;display:flex;align-items:center;gap:12px;padd
 details.hk>summary::-webkit-details-marker{display:none}
 details.hk>summary:hover{background:var(--idle-soft)}
 details.hk>summary:focus-visible{outline:2px solid var(--send);outline-offset:-2px}
-.hk-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .hk-t b{font-size:15px;font-weight:700} .hk-t small{font-size:12px;color:var(--muted);font-weight:400}
+.hk-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .hk-t b{font-size:16px;line-height:24px;font-weight:700} .hk-t small{font-size:13px;line-height:18px;color:var(--muted);font-weight:400}
 .hk-n{flex:none;min-width:32px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;font-size:13px;padding:3px 9px;border-radius:999px;background:var(--send-soft);color:var(--send)} .hk-n.sifir{background:var(--idle-soft);color:var(--muted)}
 details.hk>summary .ok{transform:rotate(45deg) translateY(-2px)} details.hk>summary .ok{font-size:0} details.hk[open]>summary .ok{transform:rotate(225deg) translateY(-2px)}
 details.hk[open]>summary{border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
@@ -439,10 +439,10 @@ pre.prev{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--b
 
 
 /* Vurgu kartı: en acil iş, Hedge'deki geçişli kart */
-#nacUyari{background:var(--grad);color:#fff;border-radius:var(--r);padding:14px 16px;font-size:15px;font-weight:700;line-height:1.35;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+#nacUyari{color:var(--fg);border-radius:10px;padding:12px 16px;font-size:14px;font-weight:500;line-height:20px;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
 #nacUyari[hidden]{display:none}
-#nacUyari .git{background:#fff;color:#111d2e;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:700;white-space:nowrap}
-#nacUyari:hover{box-shadow:0 6px 18px rgba(91,114,255,.28)}
+#nacUyari .git{background:var(--gecis);color:var(--gecis-fg);border-radius:9px;padding:10px 16px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap}
+
 /* Grafikler Hedge gibi tek renk ailesi: yatay çubuklar geçişli, aylık sütunlar indigo */
 .bl .t,.track{border-radius:999px} .bl .t i,.track i{background:var(--grad);border-radius:999px}
 .cols i{background:var(--send);opacity:.85} .cols div:last-child i{opacity:1}
@@ -499,9 +499,9 @@ button,select,.bar input[type=search],label input,label textarea,label select,.d
 .dsl h4{margin:0 0 4px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:baseline}
 .dsl h4 em{font-style:normal;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 /* Yerleşim toparlama (29 Kasım 2026, karar 190): 4'lük aralık ölçeği, tekrar eden sayaç yok, aynı tür alan aynı hizada */
-#nacUyari:not([hidden])~.ds-serit .ds-kutu:first-child{background:var(--surface);border-color:var(--line);color:inherit}
-#nacUyari:not([hidden])~.ds-serit .ds-kutu:first-child span,#nacUyari:not([hidden])~.ds-serit .ds-kutu:first-child em{color:var(--muted)}
-#nacUyari:not([hidden])~.ds-serit .ds-kutu:first-child:is(:hover,:focus-visible){border-color:var(--send);background:var(--send-soft);box-shadow:none}
+
+
+
 .ds-kutu.cift{display:none}
 #durum{grid-template-columns:repeat(4,minmax(0,1fr))}
 .baslik,.bolum{margin:12px 0 -4px}
@@ -575,7 +575,7 @@ details.sk>.hk-ic{display:flex;flex-direction:column;padding:4px 16px 14px;gap:6
 #vOzet .gl .r{padding:9px 12px;margin:0 -12px;border-radius:8px}
 #vOzet .gl .r[hidden]{display:none}
 #vOzet .gl .r:is(:hover,:focus-visible){background:var(--idle-soft);outline:none}
-#nacUyari,#nacUyari:hover{background:var(--gecis)!important;color:var(--gecis-fg)!important}
+
 details.hk>summary:hover{background:var(--idle-soft)}
 .dbas{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
 #vOzet .dbas h3{flex:1 1 200px;padding:0;border:0;background:none;font-size:16px} .dbas h3 small{display:block;font-size:12.5px;font-weight:400;color:var(--muted)}
@@ -733,7 +733,7 @@ details.hk>summary:hover{background:var(--idle-soft)}
   <div class="note" id="note" hidden></div>
 
   <div id="vOzet" style="display:flex;flex-direction:column;gap:16px">
-  <div class="note" id="nacUyari" role="button" tabindex="0" hidden></div>
+  <div class="ds-isik" id="nacUyari" role="button" tabindex="0" hidden></div>
   <section class="ds-serit" id="kpi">
     <button class="ds-kutu" data-git="hepsi"><span>Toplam Firma</span><b id="kTop">–</b><em id="kTopN"></em></button>
     <button class="ds-kutu" data-git="nac"><span>NAC'a Taşınan</span><b id="kNac">–</b><em id="kNacN"></em></button>
@@ -791,7 +791,7 @@ details.hk>summary:hover{background:var(--idle-soft)}
   <div class="list" id="list"><div class="empty">Müşteri listesi yükleniyor…</div></div>
   </div>
 
-  <div id="vHat" style="display:flex;flex-direction:column;gap:12px" hidden>
+  <div id="vHat" style="display:flex;flex-direction:column;gap:16px" hidden>
     <details class="ds-bolum kart hk kat" data-kat="nac"><summary><span class="hk-t"><b>NAC Telekom</b><small>Gelen e-Devlet onayı ve taşıma postaları, aktivasyon bildirimi</small></span><em class="hk-n sifir" id="kat_nac"></em><span class="ok" aria-hidden="true"></span></summary>
       <div class="hk-ic">
     <div class="adimlar" id="nacAdm"></div>
@@ -1138,6 +1138,8 @@ function renderIc(){
   $('sKim').textContent=cf.kimlik.size; $('sKimN').textContent=numara(c.kimlik); $('sFat').textContent=cf.fatura.size; $('sFatN').textContent=numara(c.fatura);
   { let sn=0; const sf=new Set(); fs.forEach(f=>f.nums.forEach(n=>{ if(n.a!=='iptal'&&n.durum===SIFRE){ sn++; sf.add(f.id); } })); $('sSif').textContent=sf.size; $('sSifN').textContent=numara(sn); $('sSifN').closest('.ds-kutu').title='e-Devlet onayı tamam, son aşama'; }
   $('sIpt').textContent=cf.iptal.size; $('sIptN').textContent=numara(c.iptal);
+  // a count that waits on someone is amber while it is above zero
+  ['kEdv','kKim','sEdvT','sKim','sSif','sEdvD','sFat'].forEach(id=>{ const b=$(id); if(b) b.classList.toggle('bekle',(parseInt(b.textContent,10)||0)>0); });
   const gNac=g.nac||0, gTas=g.tasinacak||0, hedef=gNac+gTas, oran=hedef?Math.round(gNac/hedef*100):0;
   
   durCiz(fs);
@@ -1968,4 +1970,4 @@ pre.prev{border-radius:6px}
 .side .sb-t{background:var(--gecis);-webkit-background-clip:text;background-clip:text;color:transparent!important;opacity:1!important;font-weight:700;font-size:12px;letter-spacing:.04em}
 .send.mail{font-size:12px;font-weight:600}
 </style>
-<script>window.dsStilSil=[[".nv em", "background"], [".nv em", "border-radius"], [".adm", "border-radius"], [".adm .tar b", "letter-spacing"], ["details.hl-g", "border-radius"], [".kart", "border-radius"], [".bl .v", "letter-spacing"], [".cols i", "opacity"], [".gl .v", "letter-spacing"], [".sf.sf-b", "font-weight"], [".sf.sf-b", "color"], [".row.acik", "box-shadow"], [".side .sf[aria-pressed=true]", "font-weight"], [":focus-visible)", "border-color"], [":focus-visible)", "box-shadow"], [".send.mail", "background"], [".send.mail", "color"]]</script>
+<script>window.dsStilSil=[[".nv em", "background"], [".nv em", "border-radius"], [".adm", "border-radius"], [".adm .tar b", "letter-spacing"], ["details.hl-g", "border-radius"], [".kart", "border-radius"], [".bl .v", "letter-spacing"], [".cols i", "opacity"], [".gl .v", "letter-spacing"], [".sf.sf-b", "font-weight"], [".sf.sf-b", "color"], [".row.acik", "box-shadow"], [".side .sf[aria-pressed=true]", "font-weight"], [".send.mail", "background"], [".send.mail", "color"]]</script>

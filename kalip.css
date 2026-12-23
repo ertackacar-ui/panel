@@ -71,6 +71,8 @@
   .ds-dugme:not(.ana):not(.sade):not(:disabled):hover { border-color: transparent; background: linear-gradient(var(--idle-soft), var(--idle-soft)) padding-box, var(--gecis) border-box; }
   .ds-dugme.ana:not(:disabled):hover { filter: brightness(1.07) saturate(1.05); }
   .ds-dugme.sade:not(:disabled):hover, .ds-simge:hover { background: var(--idle-soft); color: var(--fg); }
+  /* chips and framed icon buttons light their edge exactly like buttons (owner, 23 Dec 2026: no control without the light edge) */
+  .ds-cip:not([aria-pressed="true"]):not(:disabled):hover, .ds-simge.cerceve:not(:disabled):hover { border-color: transparent; background: linear-gradient(var(--idle-soft), var(--idle-soft)) padding-box, var(--gecis) border-box; color: var(--fg); }
   .ds-bag:not(:disabled):hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 
@@ -106,7 +108,8 @@
   .ds-serit > .ds-kutu:hover::after { opacity: 1; }
 }
 :is(.ds-kutu, .ds-satir, .ds-ozet, .ds-tablo) .gelen { color: var(--good); }  /* money that came in, nothing else */
-:is(.ds-kutu, .ds-satir, .ds-ozet, .ds-tablo) .giden { color: var(--bad); }   /* money that went out */
+:is(.ds-kutu, .ds-satir, .ds-ozet, .ds-tablo) .giden { color: var(--bad); }
+.ds-kutu > b.bekle { color: var(--warn); } /* a count that waits on someone, only while it is above zero */   /* money that went out */
 
 /* ---------- summary band above a list, and the one search and filter row ---------- */
 .ds-ozet { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: var(--ds-ara); }

@@ -45,7 +45,8 @@
     if (!m && u.hash === '#bugun') return;
     if (!k) return;
     e.preventDefault();
-    if (k === 'asistan' && kabuk.dsAsistan) { kabuk.dsAsistan(); return; }
+    // Asistan always brings its own screen (Tahsilat's Asistan view) and opens the question panel over it (owner, 23 Dec 2026, decision 697)
+    if (k === 'asistan' && kabuk.dsAsistan) { kabuk.dsGec('asistan'); kabuk.dsAsistan(true); return; }
     if ((k === 'bugun' || k === 'not') && kabuk.dsBugun) { kabuk.dsBugun(true, k); return; } // the Asistan panel opens over the current module
     if (m && m.sayfa === sayfa) { window.dsModulAc(k); return; }
     kabuk.dsGec(k);
@@ -173,6 +174,7 @@
       '.wrap.wrap :is(b,strong):not(.ds-kutu>b){font-weight:500}' +
       '.wrap.wrap :is(h1,h2,.bolum){font-size:1.25rem;line-height:1.4;font-weight:500}.wrap.wrap :is(h3,h4,.tz-b>h2,.rh>h2,summary>b){font-size:1rem;line-height:1.5;font-weight:500}' +
       // one list look (decision 694): a closed row's name is 14/20 bold, its side padding 16; an open row is a card and keeps the card title size
+      '@media (min-width:900px){.wrap.wrap :is(.gd-2,.gb3,#istOz,#vHat,.adimlar,.hl-wrap){gap:16px}.wrap.wrap #v{gap:16px}}' + // one gap between stacked boxes on desktop: 16 (it was 10, 12 or 14 in these groups)
       '.wrap.wrap :is(.gl>.r,.ot-lst>.ot-s,.as-l>.as-f){padding-top:10px;padding-bottom:10px}.wrap.wrap :is(.gl>.r>.a,.ot-s>.ad>b,.as-f>span:first-child){font-size:14px;line-height:20px;font-weight:700}' + // rows inside a card (decision 696): same height rhythm and a bold row name, like the customer lists
       '.wrap.wrap .list>.row:not(.acik) h2{font-size:14px;line-height:20px}.wrap.wrap .list>.row:not(.acik){padding-left:16px;padding-right:16px}.wrap.wrap .list>.row>b:first-child,.wrap.wrap .list>.row>span:first-child>b:first-child,.wrap.wrap .pf-mt .tbl td>b:first-child{font-weight:700}' +
       '.wrap.wrap :is(h1,h2,h3,h4,.bolum,summary>b,th,label){color:var(--fg);-webkit-text-fill-color:currentColor;text-shadow:none}' +
@@ -230,8 +232,10 @@
       // is ONLY for money that came in (set on those figures in the pages; counts and other numbers stay in the text colour).
       ':is(.wrap,dialog) :is(.chip,.pf-btn.chip)[aria-pressed=true],:is(.wrap,dialog) .pf-btn.chip.ana{background:var(--send,#0e8f9a)!important;color:var(--send-fg,#fff)!important;border-color:var(--send,#0e8f9a)!important;font-weight:500}' +
       // the same thin blue-to-pink line on every bordered button, and the purple of that line on every field, when the pointer is on it (owner, decision 537)
-      '@media (hover:hover) and (pointer:fine){:is(.wrap,dialog) :is(.pf-btn:not(.ana):not(.primary),.btn:not(.primary),button.sm,.xls,.chip:not([aria-pressed=true]),.o-btn:not(.main),.gd-filt>button:not(.primary),button:not([class]),.kutu.opbtn,.kutu.stat,.send,button.act,.gd-bolb):not(:disabled):hover{border-color:transparent!important;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#5470fe,#a66ce6 50%,#ff66c4) border-box!important}' +
+      '@media (hover:hover) and (pointer:fine){:is(.wrap,dialog) :is(.pf-btn:not(.ana):not(.primary),.btn:not(.primary),button.sm,.xls,.chip:not([aria-pressed=true]),.o-btn:not(.main),.gd-filt>button:not(.primary),button:not([class]),.kutu.opbtn,.kutu.stat,.send,button.act,.gd-bolb,button.g,.ot-gun>button):not(:disabled):hover{border-color:transparent!important;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#5470fe,#a66ce6 50%,#ff66c4) border-box!important}' +
       ':is(.wrap,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):not(:disabled):hover{border-color:#a66ce6}}' +
+      // Omnichannel's own buttons keep their dark ground on hover, so their text must not take the dark-on-gradient colour of the page's generic hover rule (it vanished at night)
+      ':is(.wrap,dialog) :is(.o-kb:not([aria-pressed=true]),.o-btn:not(.main),.o-ikb,.o-icb:not([aria-pressed=true]),.o-menu>div button):not(:disabled):hover{color:var(--fg)!important}:is(.wrap,dialog) :is(.o-kb[aria-pressed=true],.o-lnk):hover{color:var(--send)!important}:is(.wrap,dialog) .o-icb[aria-pressed=true]:hover{color:var(--warn)!important}' +
       '.lsum .odf button[aria-pressed=true]{background:var(--send,#0e8f9a)!important;border-color:var(--send,#0e8f9a)!important;color:var(--send-fg,#fff)!important}' +
       // kalip.css lights a hovered ds-bolum by itself; it cannot know the older boxes listed in KUTU, so this line keeps a section dark while the
       // pointer is on any lit box inside it (only the innermost lights). Published 141 missed this; icice.mjs tests it (decision 691).
