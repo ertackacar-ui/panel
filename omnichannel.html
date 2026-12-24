@@ -1135,7 +1135,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=152" defer></script>
+<script src="moduller.js?v=153" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1312,6 +1312,9 @@ const KART_KUTU = (ic, renk) => `<table cellpadding="0" cellspacing="0" width="1
 
 // A mail whose text has no "@" / "#" lines takes its label and title from here: the same rule on the server and in every preview.
 const kartOn = (konu, tur) => ({ etiket: tur || "BİLGİ", baslik: String(konu || "").replace(/^\s*(\[GÖREV\]\s*)?(?:(?:re|ynt|fwd?|ilt)\s*:\s*)*/i, "").trim() });
+
+// The firm in a label or title: the legal ending (Limited Şirketi, A.Ş.) is left out so the line stays short.
+const kartFirma = (ad) => String(ad || "").replace(/\s+(l[iİıI]m[iİıI]ted|ltd\.?|anon[iİıI]m|a\.?[şŞ]\.?)(\s+([şŞ][iİıI]rket[iİıI]|[şŞ]t[iİıI]\.?))?\s*$/i, "").trim();
 
 // Splits the text into label, title and body, and drops the typed sign-off.
 function kartBol(metin, on) {

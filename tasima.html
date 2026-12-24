@@ -13,11 +13,94 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=152"></script>
+<script>/* kart.js: the one mail template (decision 702), the same file the server sends with */
+// The one place the company mail design lives (decision 702): used by the server when sending and by every screen for the
+// preview (the builds inject this file into the pages, without the "export" words). One template for every mail the panel sends:
+// cream card, blue "KIND · SUBJECT" label, big navy title, brand line, white boxes, blue-framed total, "Saygılarımızla," + card.
+// Text marks: "@ Kind · Subject" label and "# Title" (top of the text), "## Section", "- item", "1. item",
+// "Label :: value" rows, "= Label :: value" total, "> info box", "! request box", **bold**, ==blue bold==, [text](https://…) button.
+const KART_ESC = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const KART_INLINE = (t) => KART_ESC(t)
+  .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+  .replace(/==(.+?)==/g, '<b style="color:#5470FE">$1</b>')
+  // [text](https://…): a button-like link (the address is already escaped; only https is linked)
+  .replace(/\[([^\]\n]{1,80})\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" style="display:inline-block;background:#5470FE;color:#ffffff;font-weight:bold;text-decoration:none;padding:10px 18px;border-radius:10px">$1</a>');
+const KART_AD = "Dijital Santral Operasyon Ekibi";
+// The typed sign-off is replaced by the template's own closing and the signature card, so a mail never carries two.
+const KART_ADSATIR = /^\s*(Dijital Santral( (Destek|Muhasebe|Operasyon Ekibi))?|Ertaç Kaçar|Havva Akdeniz|Dijital Santral Ticaret Ltd\. Şti\.|Saygılarım(ız)?la,?)\s*$/;
+// The brand line (#5470FE → #FF66C4) as coloured cells: Gmail removes CSS gradients, and an image would need a second attachment.
+const KART_SERIT = (() => {
+  const a = [0x54, 0x70, 0xFE], b = [0xFF, 0x66, 0xC4], n = 24; let s = "";
+  for (let i = 0; i < n; i++) s += `<td bgcolor="#${a.map((x, k) => Math.round(x + (b[k] - x) * i / (n - 1)).toString(16).padStart(2, "0")).join("").toUpperCase()}" height="5" style="height:5px;font-size:0;line-height:0">&nbsp;</td>`;
+  return `<table data-serit cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;max-width:620px;margin:0 0 18px"><tr>${s}</tr></table>`;
+})();
+const KART_KUTU = (ic, renk) => `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:separate;margin:0 0 14px"><tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border:1px solid #EEE9DD;border-left:4px solid ${renk};border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.65;color:#101A33">${ic}</td></tr></table>`;
+
+// A mail whose text has no "@" / "#" lines takes its label and title from here: the same rule on the server and in every preview.
+const kartOn = (konu, tur) => ({ etiket: tur || "BİLGİ", baslik: String(konu || "").replace(/^\s*(\[GÖREV\]\s*)?(?:(?:re|ynt|fwd?|ilt)\s*:\s*)*/i, "").trim() });
+
+// The firm in a label or title: the legal ending (Limited Şirketi, A.Ş.) is left out so the line stays short.
+const kartFirma = (ad) => String(ad || "").replace(/\s+(l[iİıI]m[iİıI]ted|ltd\.?|anon[iİıI]m|a\.?[şŞ]\.?)(\s+([şŞ][iİıI]rket[iİıI]|[şŞ]t[iİıI]\.?))?\s*$/i, "").trim();
+
+// Splits the text into label, title and body, and drops the typed sign-off.
+function kartBol(metin, on) {
+  const lines = metin.replace(/\r/g, "").trimEnd().split("\n"), govde = []; let etiket = "", baslik = "";
+  for (const l of lines) {
+    const bas = !govde.some((x) => x.trim());   // still at the top
+    if (bas && !etiket && /^@ /.test(l)) etiket = l.slice(2).trim();
+    else if (bas && !baslik && /^# /.test(l)) baslik = l.slice(2).trim();
+    else govde.push(l);
+  }
+  while (govde.length && (KART_ADSATIR.test(govde[govde.length - 1]) || !govde[govde.length - 1].trim())) govde.pop();
+  return { etiket: (etiket || on?.etiket || "").toLocaleUpperCase("tr"), baslik: baslik || on?.baslik || "", govde };
+}
+
+function kartHtml(metin, imzaSrc, on) {
+  const { etiket, baslik, govde: lines } = kartBol(metin, on);
+  const kind = (l) => !l.trim() ? "" : /^## /.test(l) ? "h" : /^> /.test(l) ? "bi" : /^! /.test(l) ? "bu" : /^- /.test(l) ? "ul" : /^\d+\. /.test(l) ? "ol" : / :: /.test(l) ? "tb" : "p";
+  let out = "";
+  for (let i = 0; i < lines.length;) {
+    const k = kind(lines[i]);
+    if (!k) { i++; continue; }
+    if (k === "h") { out += `<p style="margin:18px 0 6px;font-size:15px;font-weight:700;color:#0E1B4D">${KART_INLINE(lines[i].slice(3))}</p>`; i++; continue; }
+    const block = [];
+    while (i < lines.length && kind(lines[i]) === k) block.push(lines[i++]);
+    if (k === "p") out += `<p style="margin:0 0 12px">${block.map(KART_INLINE).join("<br>")}</p>`;
+    else if (k === "bi" || k === "bu") out += KART_KUTU(block.map((l) => KART_INLINE(l.slice(2))).join("<br>"), k === "bi" ? "#5470FE" : "#FF66C4");
+    else if (k === "tb") {
+      // plain rows: white cells with a thin cream border; a total row: its own box with a blue frame (never white text on a dark row)
+      let rows = ""; const bitir = () => { if (rows) out += `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;margin:4px 0 14px;font-size:14px">${rows}</table>`; rows = ""; };
+      for (const l of block) {
+        const total = /^= /.test(l), [a, ...b] = l.replace(/^= /, "").split(" :: "), v = KART_INLINE(b.join(" :: "));
+        if (!total) { rows += `<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;padding:8px 12px;border:1px solid #EEE9DD">${KART_INLINE(a)}</td><td bgcolor="#FFFFFF" align="right" style="background:#FFFFFF;padding:8px 12px;border:1px solid #EEE9DD">${v}</td></tr>`; continue; }
+        bitir();
+        out += `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:separate;margin:4px 0 14px"><tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border:2px solid #5470FE;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:700;color:#0E1B4D">${KART_INLINE(a)}</td><td bgcolor="#FFFFFF" align="right" style="background:#FFFFFF;border:2px solid #5470FE;border-left:0;border-radius:0 10px 10px 0;padding:12px 16px;font-size:20px;font-weight:700;color:#0E1B4D;white-space:nowrap">${v}</td></tr></table>`;
+      }
+      bitir();
+    }
+    else out += `<${k} style="margin:0 0 12px;padding-left:22px">${block.map((l) => `<li style="margin:2px 0">${KART_INLINE(l.replace(/^(- |\d+\. )/, ""))}</li>`).join("")}</${k}>`;
+  }
+  const ad = on?.imzaAd || KART_AD;
+  const bas = (etiket ? `<div style="font-size:12px;letter-spacing:1.5px;font-weight:700;color:#5470FE">${KART_ESC(etiket)}</div>` : "")
+    + (baslik ? `<div style="font-size:21px;font-weight:700;color:#0E1B4D;line-height:1.3;margin:2px 0 10px">${KART_ESC(baslik)}</div>` : "") + KART_SERIT;
+  const alt = `<p style="margin:14px 0 0">Saygılarımızla,</p>` + (imzaSrc
+    ? `<img src="${imzaSrc}" width="480" height="240" alt="${KART_ESC(ad)}" style="display:block;border:0;margin-top:14px;max-width:100%;height:auto">`
+    : `<p style="margin:14px 0 0"><b>${KART_ESC(ad)}</b><br>info@dijitalsantral.com · www.dijitalsantral.com · +90 216 213 00 05</p>`);
+  return `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;max-width:680px"><tr><td bgcolor="#FFFDF8" style="background:#FFFDF8;border:1px solid #EEE9DD;border-radius:14px;padding:24px 28px 26px;font-family:'Google Sans',Roboto,Arial,sans-serif;font-size:14px;line-height:1.65;color:#101A33">${bas}${out}${alt}</td></tr></table>`;
+}
+
+// Plain-text version for mail programs that show no design.
+function kartMetin(metin, on) {
+  const { baslik, govde } = kartBol(metin, on);
+  return (baslik ? baslik + "\n\n" : "") + govde.map((l) => l.replace(/^(## |= |> |! )/, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/==(.+?)==/g, "$1").replace(/\[([^\]\n]{1,80})\]\((https:\/\/[^\s)]+)\)/g, "$1: $2").replace(/ :: /g, ": ")).join("\n") +
+    `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
+}
+</script>
+<script src="moduller.js?v=153"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=152">
+<link rel="stylesheet" href="kalip.css?v=153">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -919,9 +1002,10 @@ details.hk>summary:hover{background:var(--idle-soft)}
   <h3>E-posta Gönder<small style="display:block;font-weight:400;color:var(--muted);font-size:12px">info@dijitalsantral.com hesabından gider</small></h3>
   <label>Kime<input id="epKime" type="email" multiple></label>
   <label>Konu<input id="epKonu"></label>
-  <label>Mesaj<textarea id="epMetin" rows="12"></textarea></label>
+  <label>Mesaj<textarea id="epMetin" rows="9"></textarea></label>
+  <label>Ön İzleme<div id="epOn" style="border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;max-height:44vh;overflow:auto"></div></label>
   <label style="flex-direction:row;align-items:center;gap:8px" id="epVidL"><input type="checkbox" id="epVid" checked style="width:auto"> Anlatım videosunu ekle (dosya olarak)</label>
-  <div class="foot"><span class="grow" id="epBilgi">Altına Operasyon Ekibi imzası eklenir.</span><button class="ds-dugme" type="button" id="epIptal">İptal</button><button type="button" class="ds-dugme ana" id="epGonder">Gönder</button></div>
+  <div class="foot"><span class="grow" id="epBilgi"></span><button class="ds-dugme" type="button" id="epIptal">İptal</button><button type="button" class="ds-dugme ana" id="epGonder">Gönder</button></div>
 </div></dialog>
 <dialog id="dAyar"><div class="dlg">
   <h3>Mesajlar ve Ayarlar</h3>
@@ -1731,20 +1815,23 @@ $('aSave').onclick=()=>{ waMod=$('aWa').value; try{ localStorage.setItem('waMod'
   db.doc('tasima/ayar').set({sablonlar:list,smsSablonlar:sl.length?sl:smsSablonlar,video:$('aVideo').value.trim(),teknikTel:$('aTek').value.trim(),nacTel:$('aNac').value.trim(),nacMail:$('aNacMail').value.trim(),ipMak:$('aIpMak').value.trim(),ipNcv:$('aIpNcv').value.trim(),kisit:$('aKisit').value.trim()||KISIT_VARS,kisitlandi:$('aKisitlandi').value.trim()||KISITLANDI_VARS,acildi:$('aAcildi').value.trim()||ACILDI_VARS}).then(()=>toast('Ayarlar kaydedildi')).catch(e=>toast('Kaydedilemedi: '+(e&&e.code||'hata'))); $('dAyar').close(); };
 
 // ---------- E-posta: panelden info@dijitalsantral.com Gmail'i ile gönderilir (karar 165) ----------
-let EP=null, epVideo=null, epImza=null;
-// Postanın altına Operasyon Ekibi imzası (görsel) eklenir (karar 167)
-async function dosyaB64(yol){ const r=await fetch(yol); if(!r.ok) throw {code:'dosya_yok'}; const b=await r.blob(); return await new Promise((ok,no)=>{ const fr=new FileReader(); fr.onload=()=>ok(String(fr.result).split(',')[1]); fr.onerror=no; fr.readAsDataURL(b); }); }
-const epHtml=(metin,cid)=>'<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55;color:#111">'+esc(metin).replace(/\n/g,'<br>')+'</div>'+(cid?'<br><img src="cid:'+cid+'" width="400" height="200" alt="Dijital Santral Operasyon Ekibi" style="display:block;border:0">':'<br><div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#555">Dijital Santral Operasyon Ekibi<br>info@dijitalsantral.com · +90 216 213 00 05</div>');
+let EP=null, epVideo=null;
+// Tek mail şablonu (karar 702): metin ortak çerçeveye (kart.js) girer; etiket "NUMARA TAŞIMA · FİRMA", başlık konudan gelir,
+// tek başına duran bağlantı düğme olur. İmza kartını sunucu ekler (imza), sayfa ek göndermez.
+const epKart=(konu,metin,f)=>{ const s=String(metin||'').split('\n').map(l=>{ const u=l.trim(); return /^https:\/\/[^\s()]+$/.test(u)?'['+(video&&u===video?'Videoyu İzle':'Bağlantıyı Aç')+']('+u+')':l; }).join('\n');
+  const on=kartOn(String(konu||'').replace(/^Dijital Santral\s*[-–]\s*(Numara Taşıma\s*:?\s*)?/,'')||'Numara Taşıma','Numara Taşıma'+(f&&f.ad?' · '+kartFirma(f.ad):'')); return {html:kartHtml(s,'cid:imza',on),text:kartMetin(s,on)}; };
+function epOnizle(){ if(!EP) return; const h=$('epOn'); (h.shadowRoot||h.attachShadow({mode:'open'})).innerHTML=epKart($('epKonu').value.trim(),$('epMetin').value,EP.f).html.replace('src="cid:imza"','src="imza/operasyon.png"'); }
 // Video ~5 MB: bağlantı çağrısı en çok 1 MB taşır, bu yüzden video platformun dosya yolundan ($file, 16 MB'a kadar) gider.
 async function epVidBlob(){ if(epVideo) return epVideo; const r=await fetch('edevlet-onay.mp4'); if(!r.ok) throw {code:'video_yok'}; epVideo=await r.blob(); return epVideo; }
 function epAc(f,konu,metinHam,kayit,kime){ const vidVar=!!(video&&metinHam.includes(video)); EP={f,kayit,vidVar,metinHam};
   $('epKime').value=kime??mailAdr(f); $('epKonu').value=konu; $('epMetin').value=vidVar?vidCikar(metinHam):metinHam; $('epVidL').hidden=!vidVar; $('epVid').checked=true;
-  $('epBilgi').textContent='Altına Operasyon Ekibi imzası eklenir.'; $('epGonder').disabled=false; $('epGonder').textContent='Gönder'; $('dMail').showModal();
+  $('epBilgi').textContent=''; $('epGonder').disabled=false; $('epGonder').textContent='Gönder'; epOnizle(); $('dMail').showModal();
   if(vidVar) epDosyaYolu().then(var_=>{ if(var_||EP!==ep) return; epLinkle(); }); const ep=EP; }
 // Videoyu dosya olarak eklemek platformun dosya yolunu ister; bu ekranda yoksa video bağlantısıyla (Drive) gider.
 let epDY=null; async function epDosyaYolu(){ if(epDY!==null) return epDY; try{ const M=await nacMcp(); const lt=await M.listTools(); epDY=!!(lt&&lt.fileArgs); }catch(e){ epDY=false; } return epDY; }
-function epLinkle(){ $('epVid').checked=false; $('epVidL').hidden=true; $('epMetin').value=EP.metinHam; $('epBilgi').textContent='Bu ekranda video dosya olarak eklenemiyor; mesajda videonun izleme bağlantısı var. Altına imza eklenir.'; }
-$('epVid').onchange=()=>{ if(!EP) return; $('epMetin').value=$('epVid').checked?vidCikar(EP.metinHam):EP.metinHam; };
+function epLinkle(){ $('epVid').checked=false; $('epVidL').hidden=true; $('epMetin').value=EP.metinHam; $('epBilgi').textContent='Bu ekranda video dosya olarak eklenemiyor; mesajda videonun izleme bağlantısı var.'; epOnizle(); }
+$('epVid').onchange=()=>{ if(!EP) return; $('epMetin').value=$('epVid').checked?vidCikar(EP.metinHam):EP.metinHam; epOnizle(); };
+$('epMetin').oninput=epOnizle; $('epKonu').oninput=epOnizle;
 $('epIptal').onclick=()=>$('dMail').close();
 $('epGonder').onclick=async()=>{ if(!EP) return; const to=$('epKime').value.trim().split(/[\s,;]+/).filter(x=>/@/.test(x)); if(!to.length) return $('epBilgi').textContent='Alıcı adresi yok.';
   const b=$('epGonder'); b.disabled=true; b.textContent='Gönderiliyor…'; $('epBilgi').textContent='';
@@ -1752,9 +1839,7 @@ $('epGonder').onclick=async()=>{ if(!EP) return; const to=$('epKime').value.trim
   try{ const M=await nacMcp();
     if(EP.vidVar&&$('epVid').checked){ $('epBilgi').textContent='Video ekleniyor…'; if(!await epDosyaYolu()){ epLinkle(); b.disabled=false; b.textContent='Gönder'; return; }
       arg.attachments=[{content:{$file:{data:await epVidBlob(),name:'edevlet-onay.mp4',type:'video/mp4'}},filename:'e-Devlet Onayi Nasil Verilir.mp4',mimeType:'video/mp4'}]; }
-    arg.attachments=arg.attachments||[]; let cid='';
-    try{ if(!epImza) epImza=await dosyaB64('imza-operasyon.png'); arg.attachments.push({content:epImza,filename:'imza.png',mimeType:'image/png',inline:true}); cid='att'+(arg.attachments.length-1); }catch(x){}
-    arg.htmlBody=epHtml(arg.body,cid); if(!arg.attachments.length) delete arg.attachments;
+    { const k=epKart(arg.subject,arg.body,EP.f); arg.htmlBody=k.html; arg.body=k.text; arg.imza='operasyon'; }
     await M.callTool('Gmail','send_message',arg);
     if(db&&EP.kayit) write(EP.f.cid,EP.kayit); $('dMail').close(); toast('E-posta gönderildi: '+to.join(', ')); EP=null; render(); }
   catch(e){ const k=e&&e.code||'hata'; b.disabled=false; b.textContent='Tekrar Dene'; $('epBilgi').textContent=k==='video_yok'?'Video dosyası bulunamadı; videosuz göndermek için kutuyu kaldırın.':(k==='not_granted'||k==='capability_disabled'?'Gmail izni yok: panelin izinlerinden Gmail\'e gönderme izni verin.':'Gönderilemedi ('+k+').'); } };

@@ -13,12 +13,95 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=152"></script>
+<script>/* kart.js: the one mail template (decision 702), the same file the server sends with */
+// The one place the company mail design lives (decision 702): used by the server when sending and by every screen for the
+// preview (the builds inject this file into the pages, without the "export" words). One template for every mail the panel sends:
+// cream card, blue "KIND · SUBJECT" label, big navy title, brand line, white boxes, blue-framed total, "Saygılarımızla," + card.
+// Text marks: "@ Kind · Subject" label and "# Title" (top of the text), "## Section", "- item", "1. item",
+// "Label :: value" rows, "= Label :: value" total, "> info box", "! request box", **bold**, ==blue bold==, [text](https://…) button.
+const KART_ESC = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const KART_INLINE = (t) => KART_ESC(t)
+  .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+  .replace(/==(.+?)==/g, '<b style="color:#5470FE">$1</b>')
+  // [text](https://…): a button-like link (the address is already escaped; only https is linked)
+  .replace(/\[([^\]\n]{1,80})\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" style="display:inline-block;background:#5470FE;color:#ffffff;font-weight:bold;text-decoration:none;padding:10px 18px;border-radius:10px">$1</a>');
+const KART_AD = "Dijital Santral Operasyon Ekibi";
+// The typed sign-off is replaced by the template's own closing and the signature card, so a mail never carries two.
+const KART_ADSATIR = /^\s*(Dijital Santral( (Destek|Muhasebe|Operasyon Ekibi))?|Ertaç Kaçar|Havva Akdeniz|Dijital Santral Ticaret Ltd\. Şti\.|Saygılarım(ız)?la,?)\s*$/;
+// The brand line (#5470FE → #FF66C4) as coloured cells: Gmail removes CSS gradients, and an image would need a second attachment.
+const KART_SERIT = (() => {
+  const a = [0x54, 0x70, 0xFE], b = [0xFF, 0x66, 0xC4], n = 24; let s = "";
+  for (let i = 0; i < n; i++) s += `<td bgcolor="#${a.map((x, k) => Math.round(x + (b[k] - x) * i / (n - 1)).toString(16).padStart(2, "0")).join("").toUpperCase()}" height="5" style="height:5px;font-size:0;line-height:0">&nbsp;</td>`;
+  return `<table data-serit cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;max-width:620px;margin:0 0 18px"><tr>${s}</tr></table>`;
+})();
+const KART_KUTU = (ic, renk) => `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:separate;margin:0 0 14px"><tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border:1px solid #EEE9DD;border-left:4px solid ${renk};border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.65;color:#101A33">${ic}</td></tr></table>`;
+
+// A mail whose text has no "@" / "#" lines takes its label and title from here: the same rule on the server and in every preview.
+const kartOn = (konu, tur) => ({ etiket: tur || "BİLGİ", baslik: String(konu || "").replace(/^\s*(\[GÖREV\]\s*)?(?:(?:re|ynt|fwd?|ilt)\s*:\s*)*/i, "").trim() });
+
+// The firm in a label or title: the legal ending (Limited Şirketi, A.Ş.) is left out so the line stays short.
+const kartFirma = (ad) => String(ad || "").replace(/\s+(l[iİıI]m[iİıI]ted|ltd\.?|anon[iİıI]m|a\.?[şŞ]\.?)(\s+([şŞ][iİıI]rket[iİıI]|[şŞ]t[iİıI]\.?))?\s*$/i, "").trim();
+
+// Splits the text into label, title and body, and drops the typed sign-off.
+function kartBol(metin, on) {
+  const lines = metin.replace(/\r/g, "").trimEnd().split("\n"), govde = []; let etiket = "", baslik = "";
+  for (const l of lines) {
+    const bas = !govde.some((x) => x.trim());   // still at the top
+    if (bas && !etiket && /^@ /.test(l)) etiket = l.slice(2).trim();
+    else if (bas && !baslik && /^# /.test(l)) baslik = l.slice(2).trim();
+    else govde.push(l);
+  }
+  while (govde.length && (KART_ADSATIR.test(govde[govde.length - 1]) || !govde[govde.length - 1].trim())) govde.pop();
+  return { etiket: (etiket || on?.etiket || "").toLocaleUpperCase("tr"), baslik: baslik || on?.baslik || "", govde };
+}
+
+function kartHtml(metin, imzaSrc, on) {
+  const { etiket, baslik, govde: lines } = kartBol(metin, on);
+  const kind = (l) => !l.trim() ? "" : /^## /.test(l) ? "h" : /^> /.test(l) ? "bi" : /^! /.test(l) ? "bu" : /^- /.test(l) ? "ul" : /^\d+\. /.test(l) ? "ol" : / :: /.test(l) ? "tb" : "p";
+  let out = "";
+  for (let i = 0; i < lines.length;) {
+    const k = kind(lines[i]);
+    if (!k) { i++; continue; }
+    if (k === "h") { out += `<p style="margin:18px 0 6px;font-size:15px;font-weight:700;color:#0E1B4D">${KART_INLINE(lines[i].slice(3))}</p>`; i++; continue; }
+    const block = [];
+    while (i < lines.length && kind(lines[i]) === k) block.push(lines[i++]);
+    if (k === "p") out += `<p style="margin:0 0 12px">${block.map(KART_INLINE).join("<br>")}</p>`;
+    else if (k === "bi" || k === "bu") out += KART_KUTU(block.map((l) => KART_INLINE(l.slice(2))).join("<br>"), k === "bi" ? "#5470FE" : "#FF66C4");
+    else if (k === "tb") {
+      // plain rows: white cells with a thin cream border; a total row: its own box with a blue frame (never white text on a dark row)
+      let rows = ""; const bitir = () => { if (rows) out += `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;margin:4px 0 14px;font-size:14px">${rows}</table>`; rows = ""; };
+      for (const l of block) {
+        const total = /^= /.test(l), [a, ...b] = l.replace(/^= /, "").split(" :: "), v = KART_INLINE(b.join(" :: "));
+        if (!total) { rows += `<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;padding:8px 12px;border:1px solid #EEE9DD">${KART_INLINE(a)}</td><td bgcolor="#FFFFFF" align="right" style="background:#FFFFFF;padding:8px 12px;border:1px solid #EEE9DD">${v}</td></tr>`; continue; }
+        bitir();
+        out += `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:separate;margin:4px 0 14px"><tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border:2px solid #5470FE;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:700;color:#0E1B4D">${KART_INLINE(a)}</td><td bgcolor="#FFFFFF" align="right" style="background:#FFFFFF;border:2px solid #5470FE;border-left:0;border-radius:0 10px 10px 0;padding:12px 16px;font-size:20px;font-weight:700;color:#0E1B4D;white-space:nowrap">${v}</td></tr></table>`;
+      }
+      bitir();
+    }
+    else out += `<${k} style="margin:0 0 12px;padding-left:22px">${block.map((l) => `<li style="margin:2px 0">${KART_INLINE(l.replace(/^(- |\d+\. )/, ""))}</li>`).join("")}</${k}>`;
+  }
+  const ad = on?.imzaAd || KART_AD;
+  const bas = (etiket ? `<div style="font-size:12px;letter-spacing:1.5px;font-weight:700;color:#5470FE">${KART_ESC(etiket)}</div>` : "")
+    + (baslik ? `<div style="font-size:21px;font-weight:700;color:#0E1B4D;line-height:1.3;margin:2px 0 10px">${KART_ESC(baslik)}</div>` : "") + KART_SERIT;
+  const alt = `<p style="margin:14px 0 0">Saygılarımızla,</p>` + (imzaSrc
+    ? `<img src="${imzaSrc}" width="480" height="240" alt="${KART_ESC(ad)}" style="display:block;border:0;margin-top:14px;max-width:100%;height:auto">`
+    : `<p style="margin:14px 0 0"><b>${KART_ESC(ad)}</b><br>info@dijitalsantral.com · www.dijitalsantral.com · +90 216 213 00 05</p>`);
+  return `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;max-width:680px"><tr><td bgcolor="#FFFDF8" style="background:#FFFDF8;border:1px solid #EEE9DD;border-radius:14px;padding:24px 28px 26px;font-family:'Google Sans',Roboto,Arial,sans-serif;font-size:14px;line-height:1.65;color:#101A33">${bas}${out}${alt}</td></tr></table>`;
+}
+
+// Plain-text version for mail programs that show no design.
+function kartMetin(metin, on) {
+  const { baslik, govde } = kartBol(metin, on);
+  return (baslik ? baslik + "\n\n" : "") + govde.map((l) => l.replace(/^(## |= |> |! )/, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/==(.+?)==/g, "$1").replace(/\[([^\]\n]{1,80})\]\((https:\/\/[^\s)]+)\)/g, "$1: $2").replace(/ :: /g, ": ")).join("\n") +
+    `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
+}
+</script>
+<script src="moduller.js?v=153"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=152">
+<link rel="stylesheet" href="kalip.css?v=153">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -455,6 +538,7 @@ textarea{resize:vertical}
 .dlg>.foot:last-child{position:sticky;bottom:0;background:var(--surface);margin:0 -18px -18px;padding:12px 18px 18px;border-top:1px solid var(--line);z-index:1}
 .ah{margin:10px 0 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 .foot .grow{flex:1;color:var(--muted);font-size:12px}
+div.prev{border:1px solid var(--line);border-radius:6px;padding:10px;background:#fff;max-height:56vh;overflow:auto}
 pre.prev{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font-family:var(--sans);font-size:13px;max-height:220px;overflow:auto}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:13px;max-width:calc(100vw - 32px)}
 @media (max-width:520px){ .rh h2{font-size:13px} .amt{font-size:14px} }
@@ -1619,11 +1703,10 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 <dialog id="dMail"><div class="dlg">
   <h3>E-posta Gönder</h3>
   <div class="grid"><label>Kime<input id="mTo" readonly></label><label>Konu<input id="mKonu" readonly></label></div>
-  <pre class="prev" id="mPrev"></pre>
+  <div class="prev" id="mPrev"></div>
   <div class="sub" id="mInfo">E-posta, Claude'a bağlı Gmail hesabınızdan hemen gönderilir.</div>
   <div class="foot"><span class="grow"></span>
     <button class="ds-dugme" type="button" id="mCancel">Vazgeç</button>
-    <a class="ds-dugme" id="mGmail" target="dsmail" rel="noopener" style="text-decoration:none">Gmail Penceresinde Aç</a>
     <button type="button" class="ds-dugme ana" id="mSend">Gönder</button></div>
 </div></dialog>
 
@@ -1668,7 +1751,6 @@ const mailOk=s=>/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(s);
 const mobil=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'');
 { const _sm=HTMLDialogElement.prototype.showModal; HTMLDialogElement.prototype.showModal=function(){ _sm.call(this); const ek=matchMedia('(pointer:coarse)').matches||mobil; if(ek){ const x=document.activeElement; if(x&&/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName)) x.blur(); } }; }
 const waUrl=(n,txt)=>mobil?'https://wa.me/'+n+'?text='+txt:(waMod==='app'?'https://api.whatsapp.com/send/?phone='+n+'&text='+txt+'&type=phone_number&app_absent=0':'https://web.whatsapp.com/send?phone='+n+'&text='+txt);
-const mailUrl=(to,txt)=>'https://mail.google.com/mail/?view=cm&fs=1'+(gonderen?'&authuser='+encodeURIComponent(gonderen):'')+'&to='+encodeURIComponent(to)+'&su='+encodeURIComponent(konu)+'&body='+txt;
 let konuT='Dijital Santral - Ödemeniz Alındı', tesekkur='Sayın {FIRMA},\n\n{TUTAR} TL tutarındaki ödemeniz alınmıştır. Teşekkür ederiz.\n\nİyi çalışmalar dileriz.\n\nDijital Santral';
 let db=null, chunks={}, sablon=VARS_SABLON, filtre='hazir', loaded=false, editId=null, borcPlan=null;
 
@@ -1953,22 +2035,24 @@ $('sSave').onclick=()=>{ waMod=$('sWa').value; try{ localStorage.setItem('waMod2
   Promise.all([db.doc('crm/ayar').set(a),db.doc('crm/takvim').set(t)]).then(()=>toast('Ayarlar kaydedildi')).catch(e=>toast('Kaydedilemedi: '+(e&&e.code||'hata'))); $('dSablon').close(); };
 
 let mcp=null, mailCur=null;
-const MAILERR={server_not_connected:'Gmail, Claude hesabınıza bağlı değil. claude.ai → Bağlayıcılar bölümünden Gmail\'i bağlayın.',needs_reauth:'Gmail bağlantısının süresi dolmuş. claude.ai → Bağlayıcılar bölümünden yeniden bağlayın.',consent_required:'Bu sayfanın Gmail\'i kullanmasına izin vermediniz. Tekrar deneyip izin verin.',not_granted:'Bu görünümde Gmail kullanılamıyor. "Gmail penceresinde aç" ile devam edin.',blocked_by_policy:'Kurum ayarı Gmail gönderimini engelliyor.',not_in_manifest:'Bu sayfa için Gmail izni kapalı ya da reddedilmiş. Sayfanın İzinler menüsünden Gmail\'i açın.',approval_required:'Gönderim onayı verilmedi. Tekrar deneyip çıkan onayı kabul edin.',selection_required:'Birden fazla Gmail bağlantınız var; çıkan pencerede hangisinin kullanılacağını seçin.',capability_disabled:'Bu görünümde Gmail kullanılamıyor. Sayfayı claude.ai üzerinden tarayıcıda açın.'};
+const MAILERR={server_not_connected:'Gmail, Claude hesabınıza bağlı değil. claude.ai → Bağlayıcılar bölümünden Gmail\'i bağlayın.',needs_reauth:'Gmail bağlantısının süresi dolmuş. claude.ai → Bağlayıcılar bölümünden yeniden bağlayın.',consent_required:'Bu sayfanın Gmail\'i kullanmasına izin vermediniz. Tekrar deneyip izin verin.',not_granted:'Bu görünümde e-posta gönderilemiyor. Paneli yenileyip yeniden deneyin.',blocked_by_policy:'Kurum ayarı Gmail gönderimini engelliyor.',not_in_manifest:'Bu sayfa için Gmail izni kapalı ya da reddedilmiş. Sayfanın İzinler menüsünden Gmail\'i açın.',approval_required:'Gönderim onayı verilmedi. Tekrar deneyip çıkan onayı kabul edin.',selection_required:'Birden fazla Gmail bağlantınız var; çıkan pencerede hangisinin kullanılacağını seçin.',capability_disabled:'Bu görünümde Gmail kullanılamıyor. Sayfayı claude.ai üzerinden tarayıcıda açın.'};
 async function tani(e){ let t='Kod: '+(e&&e.code||'yok')+(e&&e.message?' · '+String(e.message).slice(0,160):''); try{ const r=await Promise.race([mcp.listTools(),new Promise((_,j)=>setTimeout(()=>j(0),6000))]); t+=' · Bağlı: '+(r.servers.length?r.servers.map(s=>s.server+' ('+s.authStatus+': '+s.tools.map(x=>x.name).join(',')+')').join('; '):'hiç bağlayıcı yok'); }catch(x){ t+=' · Bağlayıcı listesi alınamadı'; } return t; }
-function htmlGovde(txt,link){ let s=esc(txt); if(link){ const l=esc(link), lab=/ödemeniz alınm/i.test(txt)?'Hesabımı Görüntüle':'Hemen Ödeme Yap'; s=s.split(l).join('<a href="'+l+'" style="display:inline-block;margin:8px 0 4px;background:#4f46e5;color:#ffffff;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:15px">'+lab+' →</a>'); } return '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#111">'+s.replace(/\n/g,'<br>')+'</div>'; }
-async function gmailGonder(to,subject,txt,link){ if(!window.claude||!window.claude.use) throw {code:'capability_disabled'}; if(!mcp) mcp=await window.claude.use('mcp'); if(!mcp) throw {code:'not_granted'};
-  return mcp.callTool('Gmail','send_message',{to,subject,body:txt,htmlBody:htmlGovde(txt,link)}); }
+// The one mail template (decision 702): the text goes into the shared frame (kart.js), the payment link becomes a button,
+// the label is "TAHSİLAT · FİRMA" and the title is the subject. The server adds the signature card (imza).
+function mailKart(txt,link,kn,firma){ let s=String(txt||''); if(/^https:\/\/\S+$/.test(link||'')) s=s.split(link).join('\n['+(/ödemeniz alınm/i.test(txt)?'Hesabımı Görüntüle':'Hemen Ödeme Yap')+']('+link+')').replace(/[ \t]+\n\[/g,'\n[');   // the button stands on its own line
+  const on=kartOn(String(kn||'').replace(/^(Deneme\s*-\s*)?Dijital Santral\s*[-–]\s*/,''),'Tahsilat'+(firma?' · '+kartFirma(firma):'')); return {html:kartHtml(s,'cid:imza',on),text:kartMetin(s,on)}; }
+async function gmailGonder(to,subject,txt,link,firma){ if(!window.claude||!window.claude.use) throw {code:'capability_disabled'}; if(!mcp) mcp=await window.claude.use('mcp'); if(!mcp) throw {code:'not_granted'};
+  const k=mailKart(txt,link,subject,firma); return mcp.callTool('Gmail','send_message',{to,subject,body:k.text,htmlBody:k.html,imza:'operasyon'}); }
 function openMail(id,t){ const m=find(id); if(!m) return; const to=String(m.mail||'').trim().split(/[\s,;]+/).filter(Boolean); const txt=t?mesajT(m):mesaj(m); const kn=t?konuT:konu;
-  mailCur={m,to,txt,kn}; $('mTo').value=to.join(', '); $('mKonu').value=kn; $('mPrev').textContent=txt; $('mSend').disabled=false; $('mSend').textContent='Gönder';
+  mailCur={m,to,txt,kn}; $('mTo').value=to.join(', '); $('mKonu').value=kn; { const h=$('mPrev'); (h.shadowRoot||h.attachShadow({mode:'open'})).innerHTML=mailKart(txt,m.link,kn,m.ad).html.replace('src="cid:imza"','src="imza/operasyon.png"'); } $('mSend').disabled=false; $('mSend').textContent='Gönder';
   $('mInfo').textContent='E-posta, Claude\'a bağlı Gmail hesabınızdan hemen gönderilir. Beklenen gönderen: '+(gonderen||'belirtilmedi')+'.';
-  $('mGmail').href=mailUrl(to.join(','),encodeURIComponent(txt.split(m.link).join('\n'+m.link+'\n'))); $('dMail').showModal(); }
+  $('dMail').showModal(); }
 $('mCancel').onclick=()=>$('dMail').close();
-$('mGmail').onclick=()=>{ if(mailCur&&db) write(mailCur.m.cid,{m:{[mailCur.m.id]:{son:{t:new Date().toLocaleString('sv-SE'),k:'mail',n:ilkMail(mailCur.m).join(',')}}}}); $('dMail').close(); };
 $('mSend').onclick=async()=>{ if(!mailCur) return; const c=mailCur; $('mSend').disabled=true; $('mSend').textContent='Gönderiliyor…';
-  try{ await gmailGonder(c.to,c.kn,c.txt,c.m.link); if(db) write(c.m.cid,{m:{[c.m.id]:{son:{t:new Date().toLocaleString('sv-SE'),k:'mail',n:[].concat(c.to||[]).join(',')}}}}); $('dMail').close(); toast('E-posta gönderildi: '+c.to.join(', ')); }
+  try{ await gmailGonder(c.to,c.kn,c.txt,c.m.link,c.m.ad); if(db) write(c.m.cid,{m:{[c.m.id]:{son:{t:new Date().toLocaleString('sv-SE'),k:'mail',n:[].concat(c.to||[]).join(',')}}}}); $('dMail').close(); toast('E-posta gönderildi: '+c.to.join(', ')); }
   catch(e){ $('mInfo').textContent='Gönderilemedi. '+(MAILERR[e&&e.code]||'Gönderilip gönderilmediğini Gmail "Gönderilmiş" klasöründen kontrol edin.')+' ['+(mcp?await tani(e):'Kod: '+(e&&e.code||'yok'))+']'; $('mSend').disabled=false; $('mSend').textContent='Tekrar Dene'; } };
 $('sTest').onclick=async()=>{ const to=$('sGon').value.trim(); if(!mailOk(to)) return toast('Önce gönderen hesap adresini yazın.'); $('sTest').disabled=true;
-  try{ await gmailGonder([to],'Deneme - '+($('sKonu').value.trim()||konu),$('sText').value.split('{FIRMA}').join('DENEME FİRMA').split('{TUTAR}').join('1.234,00').split('{LINK}').join('https://uygulama.parasut.com/'),'https://uygulama.parasut.com/'); toast('Deneme e-postası gönderildi: '+to); }
+  try{ await gmailGonder([to],'Deneme - '+($('sKonu').value.trim()||konu),$('sText').value.split('{FIRMA}').join('DENEME FİRMA').split('{TUTAR}').join('1.234,00').split('{LINK}').join('https://uygulama.parasut.com/'),'https://uygulama.parasut.com/','DENEME FİRMA'); toast('Deneme e-postası gönderildi: '+to); }
   catch(e){ const d=mcp?await tani(e):'Kod: '+(e&&e.code||'yok'); $('sTest').nextElementSibling.textContent='Gönderilemedi. '+(MAILERR[e&&e.code]||'')+' ['+d+']'; } $('sTest').disabled=false; };
 
 let gunluk={}, gyT=null;
@@ -2243,7 +2327,7 @@ function isaretle(x,k,topla){ const t=new Date().toLocaleString('sv-SE'), n=k===
 $('tMail').onclick=async()=>{ const s=secili().filter(x=>x.mail.length); if(!s.length) return; durdur=false; $('tMail').disabled=true; $('tKapat').textContent='Durdur';
   const D=$('tDur'); D.hidden=false; let ok=0, hata=0, son='';
   for(let i=0;i<s.length&&!durdur;i++){ const x=s[i]; D.textContent='Gönderiliyor '+(i+1)+'/'+s.length+': '+x.m.ad;
-    try{ await gmailGonder(x.mail,TOP.kn,doldur(TOP.tpl,x.m,tutarOf(x)),x.m.link); ok++; await isaretle(x,'mail-toplu'); }
+    try{ await gmailGonder(x.mail,TOP.kn,doldur(TOP.tpl,x.m,tutarOf(x)),x.m.link,x.m.ad); ok++; await isaretle(x,'mail-toplu'); }
     catch(e){ hata++; son=MAILERR[e&&e.code]||('Kod: '+(e&&e.code||'bilinmiyor')); if(['server_not_connected','needs_reauth','not_granted','consent_required','not_in_manifest','blocked_by_policy','capability_disabled','approval_required'].includes(e&&e.code)) break; }
     await new Promise(r=>setTimeout(r,800)); }
   D.textContent=ok+' e-posta gönderildi'+(hata?', '+hata+' gönderilemedi. '+son:'.')+(durdur?' Durduruldu.':'')+(hata?' Gönderilip gönderilmediğini Gmail "Gönderilmiş" klasöründen kontrol edin.':'');

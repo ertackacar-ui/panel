@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=152">
-<script src="moduller.js?v=152"></script>
+<link rel="stylesheet" href="kalip.css?v=153">
+<script src="moduller.js?v=153"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -446,6 +446,7 @@ textarea{resize:vertical}
 .dlg>.foot:last-child{position:sticky;bottom:0;background:var(--surface);margin:0 -18px -18px;padding:12px 18px 18px;border-top:1px solid var(--line);z-index:1}
 .ah{margin:10px 0 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 .foot .grow{flex:1;color:var(--muted);font-size:12px}
+div.prev{border:1px solid var(--line);border-radius:6px;padding:10px;background:#fff;max-height:56vh;overflow:auto}
 pre.prev{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font-family:var(--sans);font-size:13px;max-height:220px;overflow:auto}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:13px;max-width:calc(100vw - 32px)}
 @media (max-width:520px){ .rh h2{font-size:13px} .amt{font-size:14px} }
@@ -1452,6 +1453,8 @@ const api = (() => {
     gorev: async (konu, metin, ekler, ek) => { const { data, error } = await sb.functions.invoke('omnichannel-gonder', { body: { gorev: true, konu, metin, ekler, ...(ek || {}) } }); if (error || !data?.ok) throw new Error(data?.code || 'unavailable'); return data; },
     // A reply inside a running mail conversation; the server reads the recipient and the subject from the conversation itself.
     yeniMail: async (musteri, kime, konu, metin) => { const { data, error } = await sb.functions.invoke('omnichannel-gonder', { body: { yeni: { musteri, kime, konu }, metin } }); if (error || !data?.ok) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); },
+    // a framed mail to an address that is not a firm's (the operator): the page builds it with kart.js, the server adds the signature card
+    operatorMail: async (kime, cc, konu, metin, html) => { const { data, error } = await sb.functions.invoke('tahsilat-mail', { body: { to: [kime], cc, subject: konu, body: metin, htmlBody: html, imza: 'operasyon' } }); if (error || !data?.ok) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); },
     cevap: async (yazisma, metin) => { const { data, error } = await sb.functions.invoke('omnichannel-gonder', { body: { yazisma, metin } }); if (error || !data?.ok) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); },
     // Papers the firm mailed to info@: list, or one file. The server checks role and sender.
     geliver: async (p) => { const { data, error } = await sb.functions.invoke('geliver-kargo', { body: p }); if (error || !data) throw new Error(error?.context?.status === 401 ? 'unauthorized' : 'unavailable'); return data; },   // answers with {code} are the caller's to word
@@ -1488,6 +1491,9 @@ const KART_KUTU = (ic, renk) => `<table cellpadding="0" cellspacing="0" width="1
 
 // A mail whose text has no "@" / "#" lines takes its label and title from here: the same rule on the server and in every preview.
 const kartOn = (konu, tur) => ({ etiket: tur || "BİLGİ", baslik: String(konu || "").replace(/^\s*(\[GÖREV\]\s*)?(?:(?:re|ynt|fwd?|ilt)\s*:\s*)*/i, "").trim() });
+
+// The firm in a label or title: the legal ending (Limited Şirketi, A.Ş.) is left out so the line stays short.
+const kartFirma = (ad) => String(ad || "").replace(/\s+(l[iİıI]m[iİıI]ted|ltd\.?|anon[iİıI]m|a\.?[şŞ]\.?)(\s+([şŞ][iİıI]rket[iİıI]|[şŞ]t[iİıI]\.?))?\s*$/i, "").trim();
 
 // Splits the text into label, title and body, and drops the typed sign-off.
 function kartBol(metin, on) {
@@ -2688,16 +2694,34 @@ const Isler = (() => {
   // What goes to the operator. A missing value is a visible gap, and a text with a gap never leaves the card.
   const smsTalep = (i) => { const m = S.musteri.find((x) => x.id === i.musteri_id), { p, baslik } = smsSecim(i);
     return ['Merhaba,', '', 'Aşağıdaki firma için toplu SMS paketi tanımlanmasını rica ederiz.', '', `Firma: ${m?.unvan || m?.ad || '[Firma Adı Yok]'}`, ...(m?.vergi_no ? [`Vergi No: ${m.vergi_no}`] : []), `Paket: ${p ? smsAd(p.n) : '[Paket Yok]'}`, `SMS Başlığı: ${baslik || '[Başlık Yok]'}`, '', 'Teşekkür eder, iyi çalışmalar dileriz.', 'Dijital Santral'].join('\n'); };
+  // The request to the operator leaves from the panel in the one mail template, after a preview; a Gmail window cannot carry
+  // the template (decision 702). Recipient and copies come from Ayarlar (portfoy_ayar 'sms_paketleri'), never from code.
+  function nacPosta(isId) {
+    const i = S.is.find((x) => x.id === isId); if (!i || !yon()) return; const m = S.musteri.find((x) => x.id === i.musteri_id), d = $('#dlg'), talep = smsTalep(i), { p, baslik } = smsSecim(i);
+    const kime = String(S.sms?.nac_eposta || '').trim().toLowerCase(), cc = String(S.sms?.nac_cc || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(kime) || /\[[^\]]* Yok\]/.test(talep)) return;
+    const konu = 'Toplu SMS Paket Talebi - ' + (m?.unvan || m?.ad || ''), mm = `@ Talep · Toplu SMS Paketi\n# ${(window.dsAdYaz || adBas)(kartFirma(m?.unvan || m?.ad || ''))}\n` + talep.replace(/^(Firma|Vergi No|Paket|SMS Başlığı): (.+)$/gm, '$1 :: **$2**');
+    const html = kartHtml(mm, 'cid:imza'), metin = kartMetin(mm);
+    d.innerHTML = `<div class="dlg pf-onz"><h3>Mail Önizleme</h3><dl class="pf-ozt"><div><dt>Kime</dt><dd>${esc(kime)}</dd></div>${cc.length ? `<div><dt>Bilgi</dt><dd>${esc(cc.join(', '))}</dd></div>` : ''}<div><dt>Konu</dt><dd>${esc(konu)}</dd></div></dl>
+      <div class="pf-krt" data-ham>${html.replace('src="cid:imza"', 'src="imza/operasyon.png"')}</div><div class="note" id="cvNot" hidden></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ds-dugme" id="kKapat">Kapat</button><button type="button" class="ds-dugme ana" id="cvGit">Gönder</button></div></div>`;
+    $('#kKapat').onclick = () => d.close();
+    $('#cvGit').onclick = async (ev) => { const b = ev.currentTarget, n = (x) => { const e = $('#cvNot'); e.textContent = x; e.hidden = false; }; b.disabled = true; b.textContent = 'Gönderiliyor…';
+      try { await api.operatorMail(kime, cc, konu, metin, html); } catch (e) { const k = CVH[e?.message]; b.textContent = 'Gönder'; b.disabled = !k; return n(k || 'Mailin gidip gitmediği anlaşılamadı. Gmail\'de Gönderilmiş Postalar\'a bakın; yoksa pencereyi kapatıp yeniden deneyin.'); }
+      // It has left: nothing may invite a second sending.
+      try { await api.ekle('portfoy_not', { musteri_id: i.musteri_id, is_id: isId, metin: `NAC'a SMS talebi e-postayla gönderildi${p ? ` (${smsAd(p.n)}${baslik ? ' · ' + baslik : ''})` : ''}.`, yazan_rol: S.rol }); } catch {}
+      await yenile(); d.close(); uyar('Talep NAC\'a gönderildi. NAC tanımlayınca adımı bitirin.', true); };
+    if (!d.open) d.showModal(); d.scrollTop = 0;
+  }
   function smsKutu(i, ak) {
     if (ak.sira < 3) return '';
     const { p, baslik } = smsSecim(i), P = smsPaketler(), duz = yon() && i.durum === 'acik', yabanci = /[^\x20-\x7E]/.test(baslik), talep = smsTalep(i), bosluk = /\[[^\]]* Yok\]/.test(talep), nac = String(S.sms?.nac_eposta || '').trim(), cc = String(S.sms?.nac_cc || '').split(',').map((x) => x.trim()).filter(Boolean).join(','), m = S.musteri.find((x) => x.id === i.musteri_id);
-    const gmail = `https://mail.google.com/mail/?authuser=${encodeURIComponent('info@dijitalsantral.com')}&view=cm&fs=1&to=${encodeURIComponent(nac)}${cc ? '&cc=' + encodeURIComponent(cc) : ''}&su=${encodeURIComponent('Toplu SMS Paket Talebi - ' + (m?.unvan || m?.ad || ''))}&body=${encodeURIComponent(talep)}`;
     const secim = bolum(p && baslik ? 'tamam' : 'eksik', 'Paket ve Başlık', p ? `${smsAd(p.n)}${para() ? ' · ' + tl(p.f) + ' KDV Dahil' : ''}` : 'yazınca kendiliğinden kaydedilir', '',
       `<div class="pf-g2"><label class="pf-lb">Paket<select class="pf-in" data-ksms="paket" ${duz ? '' : 'disabled'}><option value="">Seçin</option>${P.map((x) => `<option value="${x.n}" ${p?.n === x.n ? 'selected' : ''}>${smsAd(x.n)}${para() ? ' · ' + tl(x.f) : ''}</option>`).join('')}</select></label>
         <label class="pf-lb">SMS Başlığı<input class="pf-in" data-ksms="baslik" maxlength="11" value="${esc(baslik)}" placeholder="En Fazla 11 Karakter" spellcheck="false" autocomplete="off" ${duz ? '' : 'disabled'}></label></div>
         ${yabanci ? '<div class="pf-eksik"><b>Dikkat:</b> Başlıkta Türkçe harf ya da özel işaret var; operatör kabul etmeyebilir.</div>' : ''}${P.length ? '' : '<div class="pf-eksik"><b>Eksik:</b> Paket fiyatları Ayarlar\'da tanımlı değil.</div>'}`);
     const istek = ak.baslik === "NAC'a SMS Talebi" && yon() ? bolum(bosluk ? 'eksik' : 'bekle', 'NAC İçin Talep', bosluk ? 'önce paketi ve başlığı girin' : '',
-      bosluk ? '' : `<button type="button" class="ds-dugme" data-ksmskopya="">Kopyala</button>${/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(nac) ? `<a class="ds-dugme ana" target="_blank" rel="noopener" data-ksmsposta="" href="${esc(gmail)}">E-posta Aç</a>` : ''}`,
+      bosluk ? '' : `<button type="button" class="ds-dugme" data-ksmskopya="">Kopyala</button>${/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(nac) ? '<button type="button" class="ds-dugme ana" data-ksmsposta="">E-posta Gönder</button>' : ''}`,
       `<textarea class="pf-in" id="smsTalep" rows="11" readonly aria-label="NAC İçin Talep Metni">${esc(talep)}</textarea>`) : '';
     return secim + istek;
   }
@@ -2728,8 +2752,6 @@ const Isler = (() => {
   }
   // The plain message text in the mail card's marks: titles, a device table, phone numbers in colour, the name not in capitals.
   const adBas = (s) => s === s.toLocaleUpperCase('tr') ? s.split(/(\s+)/).map((w) => w.length <= 3 && !/[AEIİOÖUÜ]/.test(w) ? w : w.charAt(0) + w.slice(1).toLocaleLowerCase('tr')).join('') : s;
-  // The firm in a mail label or title: the legal ending (Limited Şirketi, A.Ş.) is left out so the line stays short.
-  const kisaFirma = (ad) => String(ad || '').replace(/\s+(l[iİıI]m[iİıI]ted|ltd\.?|anon[iİıI]m|a\.?[şŞ]\.?)(\s+([şŞ][iİıI]rket[iİıI]|[şŞ]t[iİıI]\.?))?\s*$/i, '').trim();
   // A paragraph that opens with a line in capitals ("TEKNİK DESTEK") becomes a section title with its lines in an info box.
   const kutula = (t) => t.split(/\n{2,}/).map((p) => { const [b, ...g] = p.split('\n'); if (!g.length || !/^[A-ZÇĞİÖŞÜ][A-ZÇĞİÖŞÜ0-9 ]{2,39}$/.test(b) || !/[A-ZÇĞİÖŞÜ]{3}/.test(b)) return p;
     return `## ${(window.dsAdYaz || adBas)(b)}\n` + (g.some((l) => /^(- |\d+\. )/.test(l) || / :: /.test(l)) ? g.join('\n') : g.map((l) => '> ' + l).join('\n')); }).join('\n\n');
@@ -2784,7 +2806,7 @@ const Isler = (() => {
     const yazCiz = () => { const y = YZ.find((x) => x.id === $('#mYaz')?.value), b = $('[data-mposta]', d), g = $('[data-mgonder]', d); if (!b || !posta) return; b.textContent = y ? 'Maile Cevap Yaz' : 'Yeni Mail Gönder'; b.classList.add('ana', 'primary'); g.classList.remove('ana', 'primary'); };
     if (posta) { $('#mYaz').onchange = yazCiz; $('[data-mposta]', d).disabled = true; yazismalar(i.musteri_id).then((L) => { if (!$('#mYaz')) return; YZ = L; $('#mYaz').innerHTML = L.map((y) => `<option value="${esc(y.id)}">Cevap: ${esc(y.konu)} · ${gunKisa(y.son)}</option>`).join('') + '<option value="">Yeni Konu Aç</option>'; $('[data-mposta]', d).disabled = false; yazCiz(); }); }
     // One mail template (decision 702): the label is "JOB · FIRM", the title is the kind of message (or the subject of a free text).
-    const onizle = (y, t) => { const eskiMetin = t, eskiKod = $('#mKod').value, mm = `@ ${i.baslik.split(' · ')[0]} · ${kisaFirma(m?.ad)}\n# ${(MSJ[eskiKod] || y.konu).split(' · ').pop().replace(/\s*\(.*\)$/, '')}\n` + mailMetni(t);
+    const onizle = (y, t) => { const eskiMetin = t, eskiKod = $('#mKod').value, mm = `@ ${i.baslik.split(' · ')[0]} · ${kartFirma(m?.ad)}\n# ${(MSJ[eskiKod] || y.konu).split(' · ').pop().replace(/\s*\(.*\)$/, '')}\n` + mailMetni(t);
       const o = document.createElement('div'); o.className = 'dlg pf-onz'; o.innerHTML = `<h3>Mail Önizleme</h3><dl class="pf-ozt"><div><dt>Kime</dt><dd>${esc(y.kime)}</dd></div><div><dt>Konu</dt><dd>${y.yeni ? '' : 'Re: '}${esc(y.konu)}</dd></div></dl>
         <div class="pf-krt" data-ham>${kartHtml(mm, 'imza/operasyon.png')}</div><div class="note" id="cvNot" hidden></div>
         <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ds-dugme" id="cvGeri">Geri Dön</button><button type="button" class="ds-dugme ana" id="cvGit">Gönder</button></div>`;
@@ -3508,7 +3530,7 @@ const Isler = (() => {
     const posta = async () => { pb.disabled = true; not('E-posta gönderiliyor…');
       try { const A = (a.gerekli || []).includes('senaryo') ? anonsDosya(isId) : [], konu = `${m.ad} · ${a.baslik}`.slice(0, 180);
         if (A.length) not(`E-posta gönderiliyor… ${A.length} ses dosyası tek ZIP olarak ekleniyor, bir dakika sürebilir.`);
-        const r = await api.gorev(konu, `@ Görev · ${a.baslik}\n# ${(window.dsAdYaz || adBas)(kisaFirma(m.ad))}\n` + metin, [], A.length ? { anonsIs: isId, zipAd: guvenliAd(String(m.ad).split(/\s+/)[0]) + '-anonslar' } : undefined);
+        const r = await api.gorev(konu, `@ Görev · ${a.baslik}\n# ${(window.dsAdYaz || adBas)(kartFirma(m.ad))}\n` + metin, [], A.length ? { anonsIs: isId, zipAd: guvenliAd(String(m.ad).split(/\s+/)[0]) + '-anonslar' } : undefined);
         not(`E-posta${!A.length ? '' : r?.zip === 'baglanti' ? ` (${A.length} ses dosyalı ZIP e-postaya sığmadığı için indirme bağlantısıyla)` : ` (ekte ${A.length} ses dosyalı tek ZIP)`} destek@dijitalsantral.com adresine gitti. WhatsApp için aşağıdaki düğmeye basıp kişiyi seçin.`); pb.textContent = 'Yeniden Gönder'; await yaz(`${ad} için e-posta gönderildi (destek@): ${a.baslik}`); }
       catch (e) { not(e.message === 'needs_reauth' ? 'E-posta gitmedi: posta kutusunun şifresi yenilenmeli.' : e.message === 'too_large' ? 'E-posta gitmedi: ses dosyaları çok büyük (60 MB üstü). Gereksiz anons dosyalarını silip yeniden deneyin.' : e.message === 'bad_attachment' ? 'E-posta gitmedi: anons dosyaları okunamadı.' : 'E-posta gitmedi. Yeniden deneyin ya da WhatsApp\'tan gönderin.'); }
       pb.disabled = false; };
@@ -3543,13 +3565,14 @@ const Isler = (() => {
     if (t.dataset.kdahili) { const n = t.value === '' ? null : Number(t.value); if (n != null && !(Number.isInteger(n) && n >= 0)) return uyar('Dahili sayısını tam sayı yazın.'); return firmaDegistir(t.dataset.kdahili, { dahili: n }); }
   });
   document.addEventListener('click', (e) => {
-    const k = e.target.closest('[data-iskart],[data-isgeri],[data-knot],[data-knotkaydet],[data-kdosya],[data-kmesaj],[data-ksira],[data-eksikle],[data-kargoyaz],[data-tasimaac],[data-haber],[data-kcihaz],[data-ksmskopya]');
+    const k = e.target.closest('[data-iskart],[data-isgeri],[data-knot],[data-knotkaydet],[data-kdosya],[data-kmesaj],[data-ksira],[data-eksikle],[data-kargoyaz],[data-tasimaac],[data-haber],[data-kcihaz],[data-ksmskopya],[data-ksmsposta]');
     if (k && !k.closest('dialog')) {
       if (k.dataset.ksira) return sekilYap(S.kid, k.dataset.ksira);
       if (k.dataset.eksikle) return eksikle(k.dataset.eksikle);
       if (k.dataset.kcihaz) { const i0 = S.is.find((x) => x.id === S.kid), p = plan(i0), a = k.dataset.kcihaz, kalan = Math.max(1, planDahili(i0) - (p.bizden + p.kendi + p.soft + p.cep - p[a]));  // a tap fills the box with the extensions not yet placed, a second tap empties it
         p[a] = p[a] > 0 ? 0 : kalan; return isDegistir(S.kid, { cihaz: planCihaz(p), cihaz_plan: p }); }
       if (k.dataset.haber) return haberVer(k.dataset.haber, k.dataset.hbtur);
+      if (k.dataset.ksmsposta != null) return nacPosta(S.kid);
       if (k.dataset.ksmskopya != null) { const x = document.getElementById('smsTalep'); if (!x) return; return navigator.clipboard.writeText(x.value).then(() => uyar('Talep metni kopyalandı. NAC\'a ilettikten sonra, NAC tanımlayınca adımı bitirin.', true), () => { x.focus(); x.select(); uyar('Kopyalanamadı; metni seçip elle kopyalayın.'); }); }
       if (k.dataset.kargoyaz) return kargoYaz(k.dataset.kargoyaz, true);
       if (k.dataset.tasimaac != null) { const m = S.musteri.find((x) => x.id === S.is.find((i) => i.id === S.kid)?.musteri_id);
