@@ -13,7 +13,7 @@
   --good: #12805c; --warn: #8a5a00; --warn-soft: #fbf0d6; --bad: #b0307e; --bad-soft: #fbe3f2; --bar: #7a5ce6; --bar-soft: #eee9fd;
   --gecis: linear-gradient(90deg, #896eef, #a46de6 50%, #cb6ad8); --gecis-fg: #0b1424;
   /* role labels (decisions 707 and 708): one colour and one text colour per role, drawn as a flat soft fill; --et-notr is the label with no role (never beige) */
-  --et-notr: #EEF1F7; --e-d: 15%; --e-dolgu-s: 32%; --bekle: #C77700;
+  --et-notr: #EEF1F7; --e-d: 15%; --e-dolgu-s: 32%;
   --er: #D92D20; --er-y: #B42318; --ey: #0E9F6E; --ey-y: #0A6B49; --es: #E5A100; --es-y: #7A5200; --em: #7A5CE6; --em-y: #5B3FD1; --ep: #D6409F; --ep-y: #B0277F;
   --ds-r: 10px;   /* boxes */
   --ds-rk: 9px;   /* controls */
@@ -27,7 +27,7 @@
 }
 /* night values of the label roles; the shell marks night with data-koyu, the module pages with data-theme */
 :where(:root[data-theme="dark"], :root[data-koyu]) {
-  --et-notr: #24354F; --e-d: 22%; --e-dolgu-s: 22%; --bekle: #F5C451;
+  --et-notr: #24354F; --e-d: 22%; --e-dolgu-s: 22%;
   --er: #FF6B6B; --er-y: #FFA3A3; --ey: #3DDC97; --ey-y: #74E9B6; --es: #F5C451; --es-y: #F8D47E; --em: #A28BF5; --em-y: #C9BBFF; --ep: #FF7AC6; --ep-y: #FFA0D6;
 }
 
@@ -117,7 +117,7 @@
 }
 :is(.ds-kutu, .ds-satir, .ds-ozet, .ds-tablo) .gelen { color: var(--good); }  /* money that came in, nothing else */
 :is(.ds-kutu, .ds-satir, .ds-ozet, .ds-tablo) .giden { color: var(--bad); }
-.ds-kutu > b.bekle { color: var(--bekle); } /* a count that waits on someone, only while it is above zero */   /* money that went out */
+/* a count in a tile is never coloured (decision 710; owner, 25 Dec 2026: "sarıların anlamı nedir, düzelt"): only money that came in or went out has a colour */
 
 /* ---------- summary band above a list, and the one search and filter row ---------- */
 .ds-ozet { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: var(--ds-ara); }
