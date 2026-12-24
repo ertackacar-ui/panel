@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0f1535">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=157">
-<script src="adlar.js?v=157" defer></script>
+<link rel="stylesheet" href="kalip.css?v=158">
+<script src="adlar.js?v=158" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -29,7 +29,7 @@
   :root { --a-yuz: #fff; --a-yazi: #15223B; --a-soluk: #455671; --a-sessiz: #596985; --a-cizgi: #E6DFCE; --a-yumusak: #F8F0DD; }
   :root[data-koyu] { --a-yuz: #16263B; --a-yazi: #F7F9FE; --a-soluk: #C2CFE3; --a-sessiz: #A8B9D1; --a-cizgi: #31455F; --a-yumusak: #1d2c44; }
   /* kalip.css reads the common colour names; here they follow the shell's own day and night values (decision 685) */
-  :root { --bg: var(--zemin); --surface: var(--a-yuz); --line: var(--a-cizgi); --fg: var(--a-yazi); --muted: var(--a-soluk); --quiet: var(--a-sessiz); --idle-soft: var(--a-yumusak); --send: #6045B4; --send-fg: #FFFFFF; --send-soft: #ECE8F8; --tk1: #005A64; --good: #12805c; --warn: #8a5a00; --warn-soft: #fbf0d6; --bad: #b0307e; --bad-soft: #fbe3f2; --bar: #7a5ce6; --bar-soft: #eee9fd; }
+  :root { --bg: var(--zemin); --surface: var(--a-yuz); --line: var(--a-cizgi); --fg: var(--a-yazi); --muted: var(--a-soluk); --quiet: var(--a-sessiz); --idle-soft: var(--a-yumusak); --send: #6045B4; --send-fg: #FFFFFF; --send-soft: #ECE8F8; --tk1: #6045B4; --good: #12805c; --warn: #8a5a00; --warn-soft: #fbf0d6; --bad: #b0307e; --bad-soft: #fbe3f2; --bar: #7a5ce6; --bar-soft: #eee9fd; }
   :root[data-koyu] { --send: #B9A6FF; --send-fg: #101A32; --send-soft: #2A2850; --tk1: #45B8C0; --good: #3fbf8f; --warn: #e9b866; --warn-soft: #3a2f18; --bad: #ff8fc0; --bad-soft: #40203a; --bar: #a28bf5; --bar-soft: #2b2652; }
   #asisArka { position: fixed; inset: 0; z-index: 20; background: rgba(10, 16, 32, .35); opacity: 0; visibility: hidden;
               transition: opacity 220ms ease, visibility 0s linear 220ms; }
@@ -225,7 +225,7 @@
   .n-g.gec h2 { color: var(--uyari); } .n-g.bek h2 { color: var(--m-gid); }
   /* Section accents shared with the modules (decision 662): an inner 4px edge per section and a small square before its title.
      Drawn as an inset shadow so the travelling light edge of .b-k keeps working; hover never fills a box (decision 661). */
-  :root { --tk1: #005A64; --tk2: #6045B4; --tk3: #8a5a00; --secim: #6045B4; } :root[data-koyu] { --tk1: #45B8C0; --tk2: #B9A6FF; --tk3: #e9b866; --secim: #B9A6FF; }
+  :root { --tk1: #6045B4; --tk2: #6045B4; --tk3: #8a5a00; --secim: #6045B4; } :root[data-koyu] { --tk1: #45B8C0; --tk2: #B9A6FF; --tk3: #e9b866; --secim: #B9A6FF; }
   #bugun .b-k { --tkr: var(--tk1); }
   /* one theme (decision 663): every section carries the teal accent; red and amber only on the late and the waiting group below.
      Charts are teal; module icons use the two accents (expenses keep amber, their own meaning). */
@@ -325,7 +325,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 157;
+  const SURUM = 158;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);

@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=157">
-<script src="moduller.js?v=157"></script>
+<link rel="stylesheet" href="kalip.css?v=158">
+<script src="moduller.js?v=158"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -995,7 +995,7 @@ button.an-yr{cursor:pointer} button.an-yr:hover,.an-yr.sec{background:var(--idle
 .wrap #vGid .gd-tkp i,.wrap #vGid .gd-borc .gd-mini i:not(.z){background:var(--tk1)!important}
 .wrap #vGid .gd-tks.t-diger .hap,.wrap #vGid .gd-tks.t-takvim .hap{color:var(--tk1);background:color-mix(in srgb,var(--tk1) 13%,var(--surface))}
 :root:root{--tz:var(--send)}  /* chart marks of the clean look: teal (decision 663) */
-.wrap i.a1,.wrap i.g1{background:var(--tk1)!important} .wrap i.a2{background:var(--bar)!important}
+.wrap i.a1,.wrap i.g1{background:var(--tk1)!important} .wrap i.a2{background:var(--tk4,var(--bar))!important}
 /* CALM (decision 664): summary tiles and count pills are plain; teal stays on bars, squares and what is chosen */
 .wrap #vGid .gd-tko>div{border-top:0!important;background:var(--surface)!important}
 .wrap #vGid .gd-tko>div>span,.wrap #vGid .gd-tko .o-banka>span{color:var(--muted)!important;font-weight:400}
@@ -1243,7 +1243,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-hs{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:13px;padding:5px 6px;border-radius:6px;cursor:pointer}
 .pf-hs:hover{background:var(--idle-soft)} .pf-hs b{font-variant-numeric:tabular-nums;text-align:right} .pf-hs.sol{color:var(--muted)}
 .pf-r-var{background:var(--tk1)} .pf-r-dusunuyor{background:color-mix(in srgb,var(--tk1) 45%,var(--surface))} .pf-r-baska{background:var(--es)} .pf-r-yok{background:var(--muted);opacity:.45} .pf-r-bilinmiyor{background:transparent}
-.pf-s0{background:var(--tk1)} .pf-s1{background:var(--bar)} .pf-s2{background:color-mix(in srgb,var(--tk1) 45%,var(--surface))} .pf-s3{background:color-mix(in srgb,var(--bar) 45%,var(--surface))}
+.pf-s0{background:var(--tk1)} .pf-s1{background:var(--tk4,var(--bar))} .pf-s2{background:color-mix(in srgb,var(--tk1) 45%,var(--surface))} .pf-s3{background:color-mix(in srgb,var(--tk4,var(--bar)) 45%,var(--surface))}
 .pf-il{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:13px} .pf-il i{display:block;height:8px;border-radius:4px;background:var(--tk1)} .pf-il b{text-align:right;font-variant-numeric:tabular-nums}
 .pf-alt{font-size:12px;color:var(--muted);display:block;font-weight:400}
 .ds-serit.pf-4{grid-template-columns:repeat(4,minmax(0,1fr))}

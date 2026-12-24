@@ -99,9 +99,9 @@
   // ponytail: applied here, over each page's own stylesheet, so the three pages cannot drift apart;
   // move these values into the pages' stylesheets if the pages are ever merged into one.
   // 16 Dec 2026 (owner, decision 673): lighter cream, darker text everywhere.
-  const GUN = '--bg:#FFFAEF;--surface:#FFFFFF;--line:#E6DFCE;--fg:#15223B;--muted:#455671;--quiet:#596985;--idle-soft:#F8F0DD;--send:#6045B4;--send-fg:#FFFFFF;--send-soft:#ECE8F8;--tk1:#005A64;--tk2:#6045B4;--tk3:#8a5a00';
+  const GUN = '--bg:#FFFAEF;--surface:#FFFFFF;--line:#E6DFCE;--fg:#15223B;--muted:#455671;--quiet:#596985;--idle-soft:#F8F0DD;--send:#6045B4;--send-fg:#FFFFFF;--send-soft:#ECE8F8;--tk1:#6045B4;--tk2:#6045B4;--tk3:#8a5a00;--tk4:#C65BCF';
   // Night: the panel's own softer navy (owner, 14 Dec 2026: the website's night blue was too dark for all-day work); small text stays the brighter tone.
-  const GECE = '--bg:#0E1B2E;--surface:#16263B;--line:#31455F;--fg:#F7F9FE;--muted:#C2CFE3;--quiet:#A8B9D1;--idle-soft:#1d2c44;--send:#B9A6FF;--send-fg:#101A32;--send-soft:#2A2850;--tk1:#45B8C0;--tk2:#B9A6FF;--tk3:#e9b866';
+  const GECE = '--bg:#0E1B2E;--surface:#16263B;--line:#31455F;--fg:#F7F9FE;--muted:#C2CFE3;--quiet:#A8B9D1;--idle-soft:#1d2c44;--send:#B9A6FF;--send-fg:#101A32;--send-soft:#2A2850;--tk1:#45B8C0;--tk2:#B9A6FF;--tk3:#e9b866;--tk4:#a28bf5';
   // ONE text scale for every module (v5 standard, owner's brief 23 Dec 2026, decision 665; it replaces decision 461). Roles, size / line, weight:
   // page 28/36 400 · section 20/28 500 · title 16/24 500 · body and field 16/24 400 · data, column, label 14/20 400 · control 14/20 500 ·
   // meta 13/18 400 · count 24/32 500 · total 32/40 500. Only Google Sans 400 and 500 are drawn: heavier weights in page stylesheets become 500.

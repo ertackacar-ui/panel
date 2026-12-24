@@ -9,7 +9,7 @@
    :where() keeps them the weakest rule, so a page never loses its own value to this list. */
 :where(:root) {
   --bg: #FFFAEF; --surface: #FFFFFF; --line: #E6DFCE; --fg: #15223B; --muted: #455671; --quiet: #596985; --idle-soft: #F8F0DD;
-  --send: #6045B4; --send-fg: #FFFFFF; --send-soft: #ECE8F8; --tk1: #005A64;
+  --send: #6045B4; --send-fg: #FFFFFF; --send-soft: #ECE8F8; --tk1: #6045B4; --tk4: #C65BCF;
   --good: #12805c; --warn: #8a5a00; --warn-soft: #fbf0d6; --bad: #b0307e; --bad-soft: #fbe3f2; --bar: #7a5ce6; --bar-soft: #eee9fd;
   --gecis: linear-gradient(90deg, #896eef, #a46de6 50%, #cb6ad8); --gecis-fg: #0b1424;
   /* role labels (decisions 707 and 708): one colour and one text colour per role, drawn as a flat soft fill; --et-notr is the label with no role (never beige) */
@@ -22,7 +22,7 @@
 }
 :where(:root[data-theme="dark"]) {
   --bg: #0E1B2E; --surface: #16263B; --line: #31455F; --fg: #F7F9FE; --muted: #C2CFE3; --quiet: #A8B9D1; --idle-soft: #1d2c44;
-  --send: #B9A6FF; --send-fg: #101A32; --send-soft: #2A2850; --tk1: #45B8C0;
+  --send: #B9A6FF; --send-fg: #101A32; --send-soft: #2A2850; --tk1: #45B8C0; --tk4: #a28bf5;
   --good: #3fbf8f; --warn: #e9b866; --warn-soft: #3a2f18; --bad: #ff8fc0; --bad-soft: #40203a; --bar: #a28bf5; --bar-soft: #2b2652;
 }
 /* night values of the label roles; the shell marks night with data-koyu, the module pages with data-theme */
