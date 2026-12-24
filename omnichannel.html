@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dijital Santral Omnichannel </title>
 <link rel="stylesheet" href="fonts/google-sans.css">
+<link rel="stylesheet" href="kalip.css?v=155">
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.OMNI_CANLI=true</script>
@@ -344,7 +345,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:var(--muted);font-size:12px}
 .pill{border-radius:4px;padding:1px 7px;font-size:12px;font-weight:500;white-space:nowrap}
 .p-nac{background:var(--ok-soft);color:var(--ok)} .p-tasinacak,.p-warn{background:var(--warn-soft);color:var(--warn)}
-.p-kalacak,.p-idle{background:var(--idle-soft);color:var(--muted)} .p-iptal{background:var(--bad-soft);color:var(--bad)}
+.p-kalacak,.p-idle{background:var(--et-notr);color:var(--muted)} .p-iptal{background:var(--bad-soft);color:var(--bad)}
 .p-devir{background:var(--send-soft);color:var(--send)}
 .nums{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .num{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:6px 10px;font-size:13px}
@@ -802,7 +803,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-rz.mor{background:color-mix(in srgb,var(--tk2) 18%,var(--surface));color:var(--tk2)}
 .o-rz.sari{background:var(--warn-soft);color:var(--warn)}
 .o-rz.pem{background:var(--bad-soft);color:var(--bad)}
-.o-rz.duz{background:var(--idle-soft);color:var(--muted)}
+.o-rz.duz{background:var(--et-notr,var(--idle-soft));color:var(--muted)}
 .o-menu{position:relative}
 .o-menu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:6;display:none;min-width:270px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
 .o-menu.ac>div{display:block}
@@ -875,7 +876,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-sat .alt{grid-column:2;display:flex;align-items:center;gap:10px;min-width:0;margin-top:7px;font-size:13px;line-height:18px;color:var(--muted)}
 .o-sat .alt>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .o-nk{grid-column:3;align-self:center;justify-self:end;width:8px;height:8px;border-radius:50%;background:var(--send)}
-.o-nk.gec{background:var(--warn)}
+.o-nk.gec{background:var(--er,var(--warn))}
 
 .o-gb{flex:none;display:flex;align-items:flex-start;gap:16px;padding:17px 24px 16px;border-bottom:1px solid var(--line)}
 .o-gb .bt{min-width:0;flex:1}
@@ -895,7 +896,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-oz5 .et .o-i{width:17px;height:17px}
 .o-oz5 strong{display:block;margin-top:6px;font-weight:400;font-size:16px;line-height:24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .o-oz5 .akt .et{color:var(--send)}
-.o-oz5 .gec strong{color:var(--warn)}
+.o-oz5 .gec strong{color:var(--er-y,var(--warn))}
 .o-zc{flex:1;min-height:0;overflow:auto;padding:16px 24px 6px}
 .o-gun{display:flex;align-items:center;gap:16px;margin:4px 0 14px;font:500 14px/20px var(--sans);color:var(--muted)}
 .o-gun::after{content:"";flex:1;border-top:1px solid var(--line)}
@@ -965,7 +966,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-sk h3{margin:6px 0 14px;font:500 20px/28px var(--sans)}
 .o-sk .m{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:16px;line-height:24px}
 .o-sk .m span{display:flex;align-items:center;gap:10px;min-width:0}
-.o-sk .m .gec{color:var(--warn)}
+.o-sk .m .gec{color:var(--er-y,var(--warn))}
 .o-cb6{display:flex;gap:7px;margin-top:18px}
 .o-cb6 i{flex:1;height:4px;border-radius:999px;background:var(--line)}
 .o-cb6 i.b{background:var(--send)}
@@ -1007,7 +1008,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-eo>span>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .o-eo>span .o-i{color:var(--send);width:18px;height:18px}
 .o-eo b{font-weight:500}
-.o-eo .gec{color:var(--warn)}
+.o-eo .gec{color:var(--er-y,var(--warn))}
 .o-eo>.o-lnk{margin-left:auto;padding-left:16px}
 .o-em{padding:22px 26px 24px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .o-emh{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
@@ -1135,7 +1136,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=154" defer></script>
+<script src="moduller.js?v=155" defer></script>
 </head>
 <body>
 <div class="app" id="app">

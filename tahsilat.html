@@ -96,12 +96,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=154"></script>
+<script src="moduller.js?v=155"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=154">
+<link rel="stylesheet" href="kalip.css?v=155">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -403,7 +403,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .tlist label{flex-direction:row;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);font-size:13px;color:var(--fg)}
 .tlist label input{width:auto} .tlist label span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .tlist label em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
 .c-krit{background:var(--fg)} .p-krit{background:var(--fg);color:var(--bg)}
-.c-bar{background:var(--muted)} .p-bar{background:var(--idle-soft);color:var(--fg);border:1px solid var(--muted)}
+.c-bar{background:var(--muted)} .p-bar{background:var(--et-notr);color:var(--fg);border:1px solid var(--muted)}
 .c-send{background:var(--send)} .c-bad{background:var(--bad)} .c-warn{background:var(--warn)} .c-good{background:var(--good)}
 .mini{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .mini .stat{flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -512,7 +512,7 @@ button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6)}
 .meta .not{font-size:12px;color:var(--muted)}
 .meta .vkn{flex-basis:100%;font-size:12px;color:var(--muted)}
  .meta .vkn b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
-.p-hazir{background:var(--bar-soft);color:var(--bar)} .p-numara,.p-link{background:var(--bad-soft);color:var(--bad)} .p-yok{background:var(--idle-soft);color:var(--muted)} .p-sent{background:var(--warn-soft);color:var(--warn)}
+.p-hazir{background:var(--bar-soft);color:var(--bar)} .p-numara,.p-link{background:var(--bad-soft);color:var(--bad)} .p-yok{background:var(--et-notr);color:var(--muted)} .p-sent{background:var(--warn-soft);color:var(--warn)}
 .amt{font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;text-align:right;white-space:nowrap}
 .amt small{display:block;font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:400}
 .sends{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -1447,13 +1447,13 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   <h2 class="bolum">Elle Gönderilenler</h2>
   <div class="adimlar">
     <div class="ds-bolum adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></b><span>Fatura sonrası</span></div>
-      <div class="ic"><div class="bs"><b>Ödeme Bildirimi</b><span class="pill p-yok">Siz başlatırsınız</span></div>
+      <div class="ic"><div class="bs"><b>Ödeme Bildirimi</b><span class="pill p-yok e-mor">Siz başlatırsınız</span></div>
         <div class="ac">Borçları güncelledikten sonra gönderin. Ödeme linki, kredi kartı ve havale bilgisi içerir.</div>
         <div class="sy" id="tkFbN"></div></div>
       <div class="bt"><button id="tkFb" class="ds-dugme ana">Gönder</button><button class="ds-dugme" data-onz="fb">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="fb" hidden></pre></div>
     <div class="ds-bolum adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></b><span>Ödeme sonrası</span></div>
-      <div class="ic"><div class="bs"><b>Teşekkür Mesajı</b><span class="pill p-yok">Siz başlatırsınız</span></div>
+      <div class="ic"><div class="bs"><b>Teşekkür Mesajı</b><span class="pill p-yok e-mor">Siz başlatırsınız</span></div>
         <div class="ac">Bugün ödendi işaretlenen ya da Paraşüt dökümünde borcu kapanan firmalara teşekkür.</div>
         <div class="sy" id="tkTskN"></div></div>
       <div class="bt"><button id="tkTsk" class="ds-dugme ana">Gönder</button><button class="ds-dugme" data-onz="tsk">Mesajı Gör</button></div>
@@ -1483,7 +1483,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
       <div class="bt"><button class="ds-dugme" data-onz="dur">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="dur" hidden></pre><div id="durLst" class="hl-wrap"></div></div>
     <div class="ds-bolum adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></b><span>SMS</span></div>
-      <div class="ic"><div class="bs"><b>SMS Kuyruğu</b><span class="pill p-yok">Onaylı başlıkla gider</span></div>
+      <div class="ic"><div class="bs"><b>SMS Kuyruğu</b><span class="pill p-yok e-mor">Onaylı Başlıkla Gider</span></div>
         <div class="ac">Paneldeki SMS butonlarına basılan mesajlar firmanın kayıtlı tüm cep numaralarına (Yetkili, GSM 1-3, WhatsApp) ayrı ayrı sıraya girer ve SMS firmanızın API'si üzerinden onaylı başlığınızla gönderilir. Barter firmalar kuyruğa hiç giremez.</div>
         <div class="sy" id="smsN"></div></div>
       <div class="bt"><button class="ds-dugme" id="smsGor">Kuyruğu Gör</button></div>
@@ -1815,7 +1815,7 @@ const fdKc=a=>({'Aylık':'ay','Yıllık':'yil','Tek Seferlik':'tek','Ek Gelir':'
 function fdListe(m){ const d=FD[m.cid]; return (d&&d.f&&d.f[m.id])||[]; }
 function fatDetay(m){ const L=fdListe(m); if(!L.length) return ''; const yuk=FD[m.cid].t||'', odendi=Number(m.borc)<=0, tum=fdTum.has(m.id), G=tum?L:L.slice(0,6);
   const sat=G.map(f=>{ const ay=f.t?AYLAR[Number(f.t.slice(5,7))-1]+' '+f.t.slice(0,4):'', kal=Math.max(0,Number(f.top)-Number(f.od||0)), iade=/iade/i.test(f.tur||'');
-    const dr=iade?['p-hazir','İade']:(odendi||kal<1)?['p-hazir','Ödendi']:Number(f.od)>0?['p-sent','Kısmi · '+tl(kal)+' TL Kaldı']:(f.v&&f.v<bugun())?['p-numara','Açık · Vadesi Geçti']:['p-yok','Açık'];
+    const dr=iade?['p-hazir','İade']:(odendi||kal<1)?['p-hazir e-yesil','Ödendi']:Number(f.od)>0?['p-sent','Kısmi · '+tl(kal)+' TL Kaldı']:(f.v&&f.v<bugun())?['p-numara','Açık · Vadesi Geçti']:['p-yok','Açık'];
     const u=(f.u||[]).map(x=>esc(x[0])+(Number(x[1])>1?' × '+x[1]:'')).join(' · ');
     const kt=fdKat(f.k), kc=fdKc(kt);
     return '<div class="fd-r"><div><b>'+esc(ay)+'</b><span class="pill '+dr[0]+'">'+dr[1]+'</span></div><div class="fd-t'+(kc&&!odendi&&kal>=1?' kc-'+kc:'')+'">'+tl(!iade&&!odendi&&kal>=1?kal:f.top)+' TL</div>'+
@@ -2287,7 +2287,7 @@ function takvimCiz(ms){ const {A,akt,sonraki}=aktifAdim(); const fmt=g=>g+' '+ne
   const ACK={h1:'Nazik bir hatırlatma. Link vermez, yalnızca tutarı söyler.',k20:'Bilgilendirme: bir sonraki fatura da gecikirse hizmet kısıtlanabilir. Ödeme linki ve IBAN içerir.',h2:'Standart borç hatırlatması. Ödeme linki ve IBAN içerir.',u:'Ciddi ama nazik uyarı: katkılarına teşekkür eder, kısıtlama olabileceğini söyler. Link ve IBAN içerir. Yalnızca 2 ve üzeri açık faturası olan firmalara gider.'};
   const ayAd=new Date().toLocaleDateString('tr-TR',{month:'long'}); $('tkAy').textContent=new Date().toLocaleDateString('tr-TR',{month:'long',year:'numeric'});
   $('tkKart').innerHTML=A.liste.map(x=>{ const gon=say(x.sid), bek=x.gun<=A.bugun?adimHedef(ms,x.sid,A.ay).filter(y=>!y.neden).length:null, on=akt&&x.sid===akt.sid;
-    const dur=on?['p-on','Şu an aktif']:x.gun<=A.bugun?['p-yok','Tarihi geçti']:x===sonraki?['p-sent','Sıradaki']:['p-yok','Bekliyor'];
+    const dur=on?['p-on','Şu an aktif']:x.gun<=A.bugun?['p-yok e-kirmizi','Tarihi geçti']:x===sonraki?['p-sent','Sıradaki']:['p-yok','Bekliyor'];
     return '<div class="ds-bolum adm'+(on?' on':x.gun<=A.bugun?' gec':'')+'"><div class="tar"><b>'+x.gun+'</b><span>'+esc(ayAd)+'</span></div><div class="ic"><div class="bs"><b>'+esc(x.ad)+'</b><span class="pill '+dur[0]+'">'+dur[1]+'</span></div><div class="ac">'+esc(ACK[x.sid]||'')+'</div><div class="sy">'+gon+' firmaya gönderildi'+(bek===null?' · tarihi gelince açılır':(on?' · '+bek+' firma bekliyor':' · '+bek+' firma almadı (aktif adım gönderilirse gerek kalmaz)'))+'</div></div>'+
       '<div class="bt">'+(bek&&on?'<button class="ds-dugme ana" data-gon="'+x.sid+'">Gönder ('+bek+')</button>':bek?'<button class="ds-dugme" data-gon="'+x.sid+'" title="Bu adımın tarihi geçti. Aynı firmaya kısa sürede birden fazla mesaj gitmemesi için önce aktif adımı gönderin.">Yine de Gönder ('+bek+')</button>':'')+'<button class="ds-dugme" data-onz="'+x.sid+'">Mesajı Gör</button></div><pre class="prev" data-onzk="'+x.sid+'" hidden></pre></div>'; }).join('');
   const fbn=fbHedef(ms,A.ay).filter(y=>!y.neden).length; $('tkFbN').textContent=say('fb')+' firmaya gönderildi · '+fbn+' firma bekliyor'; $('tkFb').textContent='Gönder ('+fbn+')'; $('tkFb').disabled=!fbn;
