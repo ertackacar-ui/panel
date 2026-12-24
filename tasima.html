@@ -13,11 +13,11 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=148"></script>
+<script src="moduller.js?v=149"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=148">
+<link rel="stylesheet" href="kalip.css?v=149">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -821,7 +821,7 @@ details.hk>summary:hover{background:var(--idle-soft)}
     <div class="adimlar" id="hatKis"></div>
     <div class="adimlar">
       <div class="ds-bolum adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M3 3l18 18"/></svg></b><span>Hat Kısıtlama</span></div>
-        <div class="ic"><div class="bs"><b>Hattı Kısıtlanacak Firmalar</b><span class="pill p-devir">Teknik Desteğe Tek Mesaj</span></div>
+        <div class="ic"><div class="bs"><b>Hattı Kısıtlanacak Firmalar</b><span class="pill onemli">Teknik Desteğe Tek Mesaj</span></div>
           <div class="ac">Firma kartından "Hattı Kısıtlanacak" ile eklenir; işaretliler teknik desteğe tek mesajla gider.</div>
           <div class="sy" id="kisN"></div></div>
         <div class="bt"><a class="ds-dugme ana hl" id="kisGonK" target="_blank" rel="noopener" href="#">Kısıtlanacaklar</a><a class="ds-dugme hl" id="kisGonA" target="_blank" rel="noopener" href="#">Açılacaklar</a><button class="ds-dugme" type="button" id="kisGor">Mesajı Gör</button><button class="ds-dugme" type="button" id="kisKop">Mesajı Kopyala</button></div>
@@ -1667,7 +1667,7 @@ function admKart(key,tar,baslik,pill,ac,sy,liste,satir,bos,ornek){
     (ornek&&HONZ.has(key)?'<pre class="prev">'+esc(ornek())+'</pre>':'')+
     '<div class="hl-wrap">'+hlGrup(key,'Firmalar',liste,satir,bos)+'</div></div>'; }
 const KSAY={};
-const mesKartA=(key,tar,baslik,ac,liste,ek,bos)=>(KSAY[key]=liste.filter(f=>!HM[key].kayit(f)).map(f=>f.id), admKart(key,tar,baslik,['p-nac','Müşteriye'],ac,liste.length+' firma · '+liste.filter(f=>HM[key].kayit(f)).length+' gönderildi',liste,f=>mesRow(f,key,ek&&ek(f)),bos,()=>liste.length?vidCikar(HM[key].metin(liste[0])):'Listede firma yok.'));
+const mesKartA=(key,tar,baslik,ac,liste,ek,bos)=>(KSAY[key]=liste.filter(f=>!HM[key].kayit(f)).map(f=>f.id), admKart(key,tar,baslik,['onemli','Müşteriye'],ac,liste.length+' firma · '+liste.filter(f=>HM[key].kayit(f)).length+' gönderildi',liste,f=>mesRow(f,key,ek&&ek(f)),bos,()=>liste.length?vidCikar(HM[key].metin(liste[0])):'Listede firma yok.'));
 function kisMusCiz(fs){ const gun14=new Date(Date.now()-14*864e5).toLocaleString('sv-SE');
   const U=fs.filter(f=>f.kd==='kisitlanacak'), K=fs.filter(f=>f.kd==='kisitli'), A=fs.filter(f=>f.kd==='acildi'&&String(f.kis.t||'')>=gun14);
   return mesKartA('uy','Uyarı','Kısıtlama Uyarısı Mesajı','Onay verilmezse hattın kısıtlanacağı bildirilir.',U,null,'Kısıtlanacak firma yok.')+

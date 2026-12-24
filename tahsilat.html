@@ -13,12 +13,12 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=148"></script>
+<script src="moduller.js?v=149"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=148">
+<link rel="stylesheet" href="kalip.css?v=149">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -1375,25 +1375,25 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
       <div class="bt"><button id="tkTsk" class="ds-dugme ana">Gönder</button><button class="ds-dugme" data-onz="tsk">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="tsk" hidden></pre></div>
     <div class="ds-bolum adm"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M3 3l18 18"/></svg></b><span>Hat Kesim</span></div>
-      <div class="ic"><div class="bs"><b>Hattı Kesilecek Firmalar</b><span class="pill p-yok">Teknik Desteğe Tek Mesaj</span></div>
+      <div class="ic"><div class="bs"><b>Hattı Kesilecek Firmalar</b><span class="pill onemli">Teknik Desteğe Tek Mesaj</span></div>
         <div class="ac">Firmaları buradan ya da müşteri kartından listeye alın. İşaretli firmalar tek mesajla teknik destek hattına (0850) gider; daha önce gönderilenler işaretsiz gelir, tekrar göndermek isterseniz işaretleyin. Ödeme gelince firma "Hattı Açılacak" listesine kendiliğinden geçer.</div>
         <div class="sy" id="hatN"></div></div>
       <div class="bt"><a id="hatK" class="ds-dugme ana hl" target="_blank" rel="noopener" href="#">Gönder</a><a id="hatA" class="ds-dugme hl" target="_blank" rel="noopener" href="#">Gönder</a><button class="ds-dugme" id="hatGor">Mesajı Gör</button><button class="ds-dugme" id="hatKop" type="button">Mesajı Kopyala</button></div>
       <pre class="prev" id="hatPrev" hidden></pre><div id="hatLst" class="hl-wrap"></div><datalist id="hatFirmalar"></datalist></div>
     <div class="ds-bolum adm" id="kisCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M16 2l6 6M22 2l-6 6"/></svg></b><span>Kısıtlı</span></div>
-      <div class="ic"><div class="bs"><b>Hattınız Kısıtlandı Mesajı</b><span class="pill p-sent">Müşteriye</span></div>
+      <div class="ic"><div class="bs"><b>Hattınız Kısıtlandı Mesajı</b><span class="pill onemli">Müşteriye</span></div>
         <div class="ac">Hattı kesilen firmalara "hattınız kısıtlanmıştır" bilgisi ve ödeme linki. Firma, hat listesinde "Kesildi" denince buraya düşer; ödeyince kendiliğinden çıkar. WhatsApp Yetkili numarasına gider; SMS tüm cep numaralarına kuyruğa eklenir. Metin Ayarlar'da.</div>
         <div class="sy" id="kisN"></div></div>
       <div class="bt"><button class="ds-dugme" data-onz="kisit">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="kisit" hidden></pre><div id="kisLst" class="hl-wrap"></div></div>
     <div class="ds-bolum adm" id="acCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M15 3l2 2 4-4"/></svg></b><span>Hat Açıldı</span></div>
-      <div class="ic"><div class="bs"><b>Hattınız Kullanıma Açıldı Mesajı</b><span class="pill p-hazir">Müşteriye</span></div>
+      <div class="ic"><div class="bs"><b>Hattınız Kullanıma Açıldı Mesajı</b><span class="pill onemli">Müşteriye</span></div>
         <div class="ac">Hattı açılan firmalara "Hattınız kullanıma açılmıştır" mesajı. Firma, hat listesinde "Hat Açıldı" denince buraya düşer. WhatsApp Yetkili numarasına gider; SMS tüm cep numaralarına kuyruğa eklenir. Metin Ayarlar'da.</div>
         <div class="sy" id="acN"></div></div>
       <div class="bt"><button class="ds-dugme" data-onz="acildi">Mesajı Gör</button></div>
       <pre class="prev" data-onzk="acildi" hidden></pre><div id="acLst" class="hl-wrap"></div></div>
     <div class="ds-bolum adm" id="durCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9h6v6H9z"/></svg></b><span>Durduruldu</span></div>
-      <div class="ic"><div class="bs"><b>Hizmet Durduruldu Mesajı</b><span class="pill p-krit">Müşteriye</span></div>
+      <div class="ic"><div class="bs"><b>Hizmet Durduruldu Mesajı</b><span class="pill onemli">Müşteriye</span></div>
         <div class="ac">Santrali tamamen durdurulan ve kapatılan firmalara bilgi mesajı (link yok, ödeme için info@ adresi). Firma, kısıtlı listesinde "Hizmeti Durdur" denince buraya düşer; ödeyince Açılacaklar'a geçer. WhatsApp Yetkili numarasına gider; SMS tüm cep numaralarına kuyruğa eklenir. Metin Ayarlar'da.</div>
         <div class="sy" id="durN"></div></div>
       <div class="bt"><button class="ds-dugme" data-onz="dur">Mesajı Gör</button></div>
@@ -1747,7 +1747,7 @@ function rozet(m,ac){ const fa=fatAcik(m), ps=[]; { const sp=sozPill(m,ac); if(s
   if(m.od) ps.push('<span class="pill '+(!m.odeme.kismi&&Number(m.borc)>0?'p-yok':'p-hazir')+'">'+(m.odeme.kismi?'Kısmi Ödeme':Number(m.borc)>0?'Son Ödeme':'Ödendi')+' · '+tl(m.odeme.tutar)+' TL'+(ac?' · '+esc(String(m.odeme.t||'').slice(0,16))+' · '+esc(odYol(m.odeme)):'')+'</span>');
   if(Number(m.alacak)>0) ps.push('<span class="pill p-hazir" title="Fazla ödeme; bir sonraki faturadan düşülecek">Alacak · '+tl(m.alacak)+' TL</span>');
   if(HATP[hatD(m)]) ps.push(HATP[hatD(m)]);
-  if(m.kritik) ps.push('<span class="pill p-krit">Kritik</span>');
+  if(m.kritik) ps.push('<span class="pill p-krit onemli">Kritik</span>');
   if(fa) ps.push('<span class="pill '+(fa>=2?'p-sent':'p-yok')+'" title="Paraşüt satış faturaları · '+esc(m.fatura.t||'')+' · '+tl(m.fatura.tutar)+' TL">'+(ac?fa+' Açık Fatura · '+tl(m.fatura.tutar)+' TL · En Eski '+fatEski(m)+' Gün':fa+' Fatura · '+fatEski(m)+' Gün')+'</span>');
   if(m.d==='numara'||m.d==='link') ps.push('<span class="pill p-'+m.d+'">'+DL[m.d]+'</span>');
   let x;
@@ -2079,7 +2079,7 @@ const IK={wa:'<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path fill=
  mail:'<svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'};
 const YOL={eft:'EFT / Havale',kk:'Kredi Kartı'};
 const odYol=o=>o&&o.yontem&&YOL[o.yontem]?YOL[o.yontem]:o&&o.kaynak==='parasut'?'Paraşüt dökümü':'elle işaretlendi';
-const HATP={kesilecek:'<span class="pill p-sent">Hattı Kesilecek</span>',kesildi:'<span class="pill p-numara">Hattı Kesildi</span>',acilacak:'<span class="pill p-hazir">Hattı Açılacak</span>',kapandi:'<span class="pill p-krit">Hizmet Durduruldu</span>'};
+const HATP={kesilecek:'<span class="pill p-sent">Hattı Kesilecek</span>',kesildi:'<span class="pill p-numara">Hattı Kesildi</span>',acilacak:'<span class="pill p-hazir">Hattı Açılacak</span>',kapandi:'<span class="pill p-krit onemli">Hizmet Durduruldu</span>'};
 const hb2=(id,d,lab,pri)=>'<button data-hat="'+esc(id)+'" data-hd="'+d+'"'+(pri?' class="ds-dugme ana"':'')+' style="padding:5px 10px;font-size:12px">'+lab+'</button>';
 function sozBtn(m){ if(Number(m.borc)<=0||m.barter) return ''; const v=sozT(m), st='padding:4px 6px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)';
   if(sozId!==m.id) return '<button class="ds-dugme" type="button" data-soz="'+esc(m.id)+'" style="padding:5px 10px;font-size:12px">'+(v?'Sözü Değiştir':'Ödeme Sözü')+'</button>';
@@ -3698,7 +3698,7 @@ function vpnMesaj(d){ const L=vpnSecili(d), tar=new Date().toLocaleDateString('t
   return bas+'\n\n'+L.map((m,i)=>(i+1)+'. '+m.ad).join('\n')+'\n\nToplam: '+L.length+' firma\n'+son; }
 { const hk=$('hatLst')&&$('hatLst').closest('.adm');
   if(hk) hk.insertAdjacentHTML('afterend','<div class="ds-bolum adm" id="vpnCard"><div class="tar"><b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></b><span>VPN</span></div>'+
-    '<div class="ic"><div class="bs"><b>VPN Kısıtlanacak Firmalar</b><span class="pill p-yok">Hasan Alper\'e Tek Mesaj</span></div>'+
+    '<div class="ic"><div class="bs"><b>VPN Kısıtlanacak Firmalar</b><span class="pill onemli">Hasan Alper\'e Tek Mesaj</span></div>'+
     '<div class="ac">VPN\'i kısıtlanacak firmaları aşağıdan listeye alın. İşaretli firmalar tek mesajla Hasan Alper\'e gider (yalnızca firma adları); daha önce gönderilenler işaretsiz gelir. Ödeme gelince firma "Açılacaklar" listesine kendiliğinden geçer. Numara Ayarlar\'da.</div>'+
     '<div class="sy" id="vpnN"></div></div>'+
     '<div class="bt"><a id="vpnK" class="ds-dugme ana hl" target="_blank" rel="noopener" href="#">Gönder</a><a id="vpnA" class="ds-dugme hl" target="_blank" rel="noopener" href="#">Gönder</a><button class="ds-dugme" id="vpnGor" type="button">Mesajı Gör</button></div>'+

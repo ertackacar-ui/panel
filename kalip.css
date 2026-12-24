@@ -170,6 +170,9 @@ details.ds-bolum.acilir > .ic { padding: var(--ds-ara); display: flex; flex-dire
 .ds-etiket.uyari { background: var(--warn-soft); color: var(--warn); }
 .ds-etiket.kotu { background: var(--bad-soft); color: var(--bad); }
 .ds-etiket.para { background: color-mix(in srgb, var(--good) 14%, var(--surface)); color: var(--good); }
+/* the one solid label (decision 699): who a message goes to, or a hand-set critical flag. One per card header or row, never a count or a soft state.
+   The legacy label families take it by the same class until they become ds-etiket. */
+.ds-etiket.onemli, .pill.pill.onemli, .pf-et.pf-et.onemli, .o-rz.o-rz.onemli { background: var(--fg); color: var(--bg); border-color: transparent; }
 
 /* ---------- fields ---------- */
 .ds-alan { display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--muted); }
