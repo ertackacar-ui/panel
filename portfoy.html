@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=151">
-<script src="moduller.js?v=151"></script>
+<link rel="stylesheet" href="kalip.css?v=152">
+<script src="moduller.js?v=152"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1464,50 +1464,83 @@ const api = (() => {
 })();
 </script>
 <script>
-// The one place the company mail design lives: used by the server when sending and by the screen for the preview
-// (build_ekran.py injects this file into the page, without the "export" words).
-// Text marks: **bold**, ==blue bold==, "## Title", "- item", "1. item", "Label :: value" rows, "= Label :: value" total row.
+// The one place the company mail design lives (decision 702): used by the server when sending and by every screen for the
+// preview (the builds inject this file into the pages, without the "export" words). One template for every mail the panel sends:
+// cream card, blue "KIND · SUBJECT" label, big navy title, brand line, white boxes, blue-framed total, "Saygılarımızla," + card.
+// Text marks: "@ Kind · Subject" label and "# Title" (top of the text), "## Section", "- item", "1. item",
+// "Label :: value" rows, "= Label :: value" total, "> info box", "! request box", **bold**, ==blue bold==, [text](https://…) button.
 const KART_ESC = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const KART_INLINE = (t) => KART_ESC(t)
   .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
   .replace(/==(.+?)==/g, '<b style="color:#5470FE">$1</b>')
   // [text](https://…): a button-like link (the address is already escaped; only https is linked)
-  .replace(/\[([^\]\n]{1,80})\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" style="display:inline-block;background:#101A33;color:#ffffff;font-weight:bold;text-decoration:none;padding:10px 18px;border-radius:10px">$1</a>');
+  .replace(/\[([^\]\n]{1,80})\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" style="display:inline-block;background:#5470FE;color:#ffffff;font-weight:bold;text-decoration:none;padding:10px 18px;border-radius:10px">$1</a>');
 const KART_AD = "Dijital Santral Operasyon Ekibi";
-// The typed sign-off is replaced by the signature image, so a mail never carries two signatures.
-const KART_ADSATIR = /^\s*(Dijital Santral( (Destek|Muhasebe|Operasyon Ekibi))?|Ertaç Kaçar|Dijital Santral Ticaret Ltd\. Şti\.)\s*$/;
+// The typed sign-off is replaced by the template's own closing and the signature card, so a mail never carries two.
+const KART_ADSATIR = /^\s*(Dijital Santral( (Destek|Muhasebe|Operasyon Ekibi))?|Ertaç Kaçar|Havva Akdeniz|Dijital Santral Ticaret Ltd\. Şti\.|Saygılarım(ız)?la,?)\s*$/;
+// The brand line (#5470FE → #FF66C4) as coloured cells: Gmail removes CSS gradients, and an image would need a second attachment.
+const KART_SERIT = (() => {
+  const a = [0x54, 0x70, 0xFE], b = [0xFF, 0x66, 0xC4], n = 24; let s = "";
+  for (let i = 0; i < n; i++) s += `<td bgcolor="#${a.map((x, k) => Math.round(x + (b[k] - x) * i / (n - 1)).toString(16).padStart(2, "0")).join("").toUpperCase()}" height="5" style="height:5px;font-size:0;line-height:0">&nbsp;</td>`;
+  return `<table data-serit cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;max-width:620px;margin:0 0 18px"><tr>${s}</tr></table>`;
+})();
+const KART_KUTU = (ic, renk) => `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:separate;margin:0 0 14px"><tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border:1px solid #EEE9DD;border-left:4px solid ${renk};border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.65;color:#101A33">${ic}</td></tr></table>`;
 
-function kartHtml(metin, imzaSrc) {
-  const lines = metin.replace(/\r/g, "").trimEnd().split("\n");
-  while (lines.length && (KART_ADSATIR.test(lines[lines.length - 1]) || !lines[lines.length - 1].trim())) lines.pop();
-  const kind = (l) => !l.trim() ? "" : /^## /.test(l) ? "h" : /^- /.test(l) ? "ul" : /^\d+\. /.test(l) ? "ol" : / :: /.test(l) ? "tb" : "p";
+// A mail whose text has no "@" / "#" lines takes its label and title from here: the same rule on the server and in every preview.
+const kartOn = (konu, tur) => ({ etiket: tur || "BİLGİ", baslik: String(konu || "").replace(/^\s*(\[GÖREV\]\s*)?(?:(?:re|ynt|fwd?|ilt)\s*:\s*)*/i, "").trim() });
+
+// Splits the text into label, title and body, and drops the typed sign-off.
+function kartBol(metin, on) {
+  const lines = metin.replace(/\r/g, "").trimEnd().split("\n"), govde = []; let etiket = "", baslik = "";
+  for (const l of lines) {
+    const bas = !govde.some((x) => x.trim());   // still at the top
+    if (bas && !etiket && /^@ /.test(l)) etiket = l.slice(2).trim();
+    else if (bas && !baslik && /^# /.test(l)) baslik = l.slice(2).trim();
+    else govde.push(l);
+  }
+  while (govde.length && (KART_ADSATIR.test(govde[govde.length - 1]) || !govde[govde.length - 1].trim())) govde.pop();
+  return { etiket: (etiket || on?.etiket || "").toLocaleUpperCase("tr"), baslik: baslik || on?.baslik || "", govde };
+}
+
+function kartHtml(metin, imzaSrc, on) {
+  const { etiket, baslik, govde: lines } = kartBol(metin, on);
+  const kind = (l) => !l.trim() ? "" : /^## /.test(l) ? "h" : /^> /.test(l) ? "bi" : /^! /.test(l) ? "bu" : /^- /.test(l) ? "ul" : /^\d+\. /.test(l) ? "ol" : / :: /.test(l) ? "tb" : "p";
   let out = "";
   for (let i = 0; i < lines.length;) {
     const k = kind(lines[i]);
     if (!k) { i++; continue; }
-    if (k === "h") { out += `<p style="margin:18px 0 6px;font-size:15px;color:#183880"><b>${KART_INLINE(lines[i].slice(3))}</b></p>`; i++; continue; }
+    if (k === "h") { out += `<p style="margin:18px 0 6px;font-size:15px;font-weight:700;color:#0E1B4D">${KART_INLINE(lines[i].slice(3))}</p>`; i++; continue; }
     const block = [];
     while (i < lines.length && kind(lines[i]) === k) block.push(lines[i++]);
     if (k === "p") out += `<p style="margin:0 0 12px">${block.map(KART_INLINE).join("<br>")}</p>`;
-    else if (k === "tb") out += `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;margin:4px 0 14px;font-size:14px">${block.map((l) => {
-      const total = /^= /.test(l), [a, ...b] = l.replace(/^= /, "").split(" :: ");
-      const c = total ? "background:#101A33;color:#ffffff;font-weight:bold" : "background:#ffffff;border-bottom:1px solid #EEE9DD";
-      return `<tr><td style="padding:8px 12px;${c}">${KART_INLINE(a)}</td><td align="right" style="padding:8px 12px;${c}">${KART_INLINE(b.join(" :: "))}</td></tr>`;
-    }).join("")}</table>`;
+    else if (k === "bi" || k === "bu") out += KART_KUTU(block.map((l) => KART_INLINE(l.slice(2))).join("<br>"), k === "bi" ? "#5470FE" : "#FF66C4");
+    else if (k === "tb") {
+      // plain rows: white cells with a thin cream border; a total row: its own box with a blue frame (never white text on a dark row)
+      let rows = ""; const bitir = () => { if (rows) out += `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;margin:4px 0 14px;font-size:14px">${rows}</table>`; rows = ""; };
+      for (const l of block) {
+        const total = /^= /.test(l), [a, ...b] = l.replace(/^= /, "").split(" :: "), v = KART_INLINE(b.join(" :: "));
+        if (!total) { rows += `<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;padding:8px 12px;border:1px solid #EEE9DD">${KART_INLINE(a)}</td><td bgcolor="#FFFFFF" align="right" style="background:#FFFFFF;padding:8px 12px;border:1px solid #EEE9DD">${v}</td></tr>`; continue; }
+        bitir();
+        out += `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:separate;margin:4px 0 14px"><tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border:2px solid #5470FE;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:700;color:#0E1B4D">${KART_INLINE(a)}</td><td bgcolor="#FFFFFF" align="right" style="background:#FFFFFF;border:2px solid #5470FE;border-left:0;border-radius:0 10px 10px 0;padding:12px 16px;font-size:20px;font-weight:700;color:#0E1B4D;white-space:nowrap">${v}</td></tr></table>`;
+      }
+      bitir();
+    }
     else out += `<${k} style="margin:0 0 12px;padding-left:22px">${block.map((l) => `<li style="margin:2px 0">${KART_INLINE(l.replace(/^(- |\d+\. )/, ""))}</li>`).join("")}</${k}>`;
   }
-  const alt = imzaSrc
-    ? `<img src="${imzaSrc}" width="480" height="240" alt="${KART_AD}" style="display:block;border:0;margin-top:14px;max-width:100%;height:auto">`
-    : `<p style="margin:14px 0 0"><b>${KART_AD}</b><br>info@dijitalsantral.com · www.dijitalsantral.com · +90 216 213 00 05</p>`;
-  return `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;max-width:680px"><tr><td bgcolor="#FFFDF8" style="background:#FFFDF8;border:1px solid #EEE9DD;border-radius:14px;padding:26px 30px;font-family:'Google Sans',Roboto,Arial,sans-serif;font-size:14px;line-height:1.6;color:#101A33">${out}${alt}</td></tr></table>`;
+  const ad = on?.imzaAd || KART_AD;
+  const bas = (etiket ? `<div style="font-size:12px;letter-spacing:1.5px;font-weight:700;color:#5470FE">${KART_ESC(etiket)}</div>` : "")
+    + (baslik ? `<div style="font-size:21px;font-weight:700;color:#0E1B4D;line-height:1.3;margin:2px 0 10px">${KART_ESC(baslik)}</div>` : "") + KART_SERIT;
+  const alt = `<p style="margin:14px 0 0">Saygılarımızla,</p>` + (imzaSrc
+    ? `<img src="${imzaSrc}" width="480" height="240" alt="${KART_ESC(ad)}" style="display:block;border:0;margin-top:14px;max-width:100%;height:auto">`
+    : `<p style="margin:14px 0 0"><b>${KART_ESC(ad)}</b><br>info@dijitalsantral.com · www.dijitalsantral.com · +90 216 213 00 05</p>`);
+  return `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;max-width:680px"><tr><td bgcolor="#FFFDF8" style="background:#FFFDF8;border:1px solid #EEE9DD;border-radius:14px;padding:24px 28px 26px;font-family:'Google Sans',Roboto,Arial,sans-serif;font-size:14px;line-height:1.65;color:#101A33">${bas}${out}${alt}</td></tr></table>`;
 }
 
 // Plain-text version for mail programs that show no design.
-function kartMetin(metin) {
-  const lines = metin.replace(/\r/g, "").trimEnd().split("\n");
-  while (lines.length && (KART_ADSATIR.test(lines[lines.length - 1]) || !lines[lines.length - 1].trim())) lines.pop();
-  return lines.map((l) => l.replace(/^## /, "").replace(/^= /, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/==(.+?)==/g, "$1").replace(/\[([^\]\n]{1,80})\]\((https:\/\/[^\s)]+)\)/g, "$1: $2").replace(/ :: /g, ": ")).join("\n") +
-    `\n\n${KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
+function kartMetin(metin, on) {
+  const { baslik, govde } = kartBol(metin, on);
+  return (baslik ? baslik + "\n\n" : "") + govde.map((l) => l.replace(/^(## |= |> |! )/, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/==(.+?)==/g, "$1").replace(/\[([^\]\n]{1,80})\]\((https:\/\/[^\s)]+)\)/g, "$1: $2").replace(/ :: /g, ": ")).join("\n") +
+    `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 
 // Portföy screen for the shared panel. Talks to the server only through `api` (real: Supabase, deneme: in-memory).
@@ -1517,8 +1550,10 @@ const HZ = [['santral','Dahili','Dah'],['ses','Ses Paketi','Ses'],['vpn','VPN','
 const DR = { var: 'Var', yok: 'Yok', baska: 'Başka Sağlayıcı', dusunuyor: 'Düşünüyor', bilinmiyor: 'Bilinmiyor' };
 const SK = { eksper: 'Eksper', sigorta: 'Sigorta', diger: 'Diğer Sektör', ai: 'AI' };
 // Ready device names: always offered, also when no such device is in the records (they used to come from the records only).
-const MDL = ['Yealink SIP-T30 Classic IP Phone', 'Yealink SIP-T31P Classic IP Phone', 'Yealink SIP-T33G Classic IP Phone', 'Yealink W73P DECT IP Phone', 'MikroTik hEX S'], modeller = () => [...new Set([...MDL, ...S.cihaz.map((x) => x.model)])];
-const adSec = (tur) => `<span class="pf-adsec" role="group" aria-label="Hazır Cihaz Adları">${modeller().filter((x) => !tur || /mikrotik|teltonika/i.test(x) === (tur === 'vpn')).slice(0, 8).map((x) => `<button type="button" class="ds-dugme kucuk" data-adsec="${esc(x)}">${esc(x)}</button>`).join('')}</span>`;
+// Device kinds, in menu order. DECT is its own kind (decision 703); in a job it counts as a phone.
+const CTUR = { telefon: 'Telefon', dect: 'DECT', vpn: 'VPN Cihazı', kulaklik: 'Kulaklık' }, turEt = (c) => c.tur && c.tur !== 'telefon' && CTUR[c.tur] ? ` <span class="pill">${CTUR[c.tur]}</span>` : '';
+const MDL = ['Yealink SIP-T30 Classic IP Phone', 'Yealink SIP-T31P Classic IP Phone', 'Yealink SIP-T33G Classic IP Phone', 'Yealink W73P DECT IP Phone', 'Yealink W73H DECT IP Phone', 'MikroTik hEX S'], modeller = () => [...new Set([...MDL, ...S.cihaz.map((x) => x.model)])];
+const adSec = (tur) => `<span class="pf-adsec" role="group" aria-label="Hazır Cihaz Adları">${modeller().filter((x) => !tur || (/mikrotik|teltonika/i.test(x) === (tur === 'vpn') && (tur === 'vpn' || tur === 'kulaklik' || /dect/i.test(x) === (tur === 'dect')))).slice(0, 8).map((x) => `<button type="button" class="ds-dugme kucuk" data-adsec="${esc(x)}">${esc(x)}</button>`).join('')}</span>`;
 const KN = { depo: 'Depoda', musteri: 'Müşteride', yolda: 'Yolda', servis: 'Serviste', hurda: 'Hurda' };
 const OPR = ['NAC Telekom', 'Can Telekom', 'NAC + Can', 'Soft Telekom', 'Türk Telekom', 'TürkNet', 'Yalnız VPN (Hat Yok)', 'Diğer'];
 const bas = (ad) => String(ad || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toLocaleUpperCase('tr');
@@ -1828,16 +1863,16 @@ async function bekleyen(i, atla) {
 }
 
 function cihazlar() {
-  const f = { '': () => true, depo: (c) => c.konum === 'depo', musteri: (c) => c.konum === 'musteri', kiralik: (c) => c.kiralik && c.konum === 'musteri', ucretsiz: (c) => c.verilis === 'ucretsiz', yolda: (c) => c.konum === 'yolda', servis: (c) => c.konum === 'servis', hurda: (c) => c.konum === 'hurda', vpn: (c) => c.tur === 'vpn' };
+  const f = { '': () => true, depo: (c) => c.konum === 'depo', musteri: (c) => c.konum === 'musteri', kiralik: (c) => c.kiralik && c.konum === 'musteri', ucretsiz: (c) => c.verilis === 'ucretsiz', yolda: (c) => c.konum === 'yolda', servis: (c) => c.konum === 'servis', hurda: (c) => c.konum === 'hurda', vpn: (c) => c.tur === 'vpn', dect: (c) => c.tur === 'dect' };
   const q = tr(S.q).trim(), r = S.cihaz.filter(f[S.ck] || f['']).filter((c) => !q || tr(c.model).includes(q) || tr(c.mac).includes(q) || tr(c.seri_no).includes(q) || tr(S.musteri.find((m) => m.id === c.musteri_id)?.ad).includes(q));
   const stok = Object.entries(S.cihaz.filter((c) => c.konum === 'depo').reduce((o, c) => (o[c.model] = (o[c.model] || 0) + 1, o), {}));
   const yaz = S.rol === 'yonetici' || S.rol === 'teknik';
   return `<div class="bar"><input type="search" id="q" placeholder="Model, MAC, Seri No ya da Firma Ara" value="${esc(S.q)}">
-    <select class="pf-in" id="fCk" style="width:auto" aria-label="Cihazın Yeri">${[['', 'Tüm Cihazlar'], ['depo', 'Depoda'], ['musteri', 'Müşteride'], ['kiralik', 'Kiralık'], ['ucretsiz', 'Ücretsiz Kampanya'], ['yolda', 'Yolda'], ['servis', 'Serviste'], ['hurda', 'Hurda'], ['vpn', 'VPN Cihazı']].map(([k, l]) => `<option value="${k}" ${(S.ck || '') === k ? 'selected' : ''}>${l} · ${S.cihaz.filter(f[k]).length}</option>`).join('')}</select>
+    <select class="pf-in" id="fCk" style="width:auto" aria-label="Cihazın Yeri">${[['', 'Tüm Cihazlar'], ['depo', 'Depoda'], ['musteri', 'Müşteride'], ['kiralik', 'Kiralık'], ['ucretsiz', 'Ücretsiz Kampanya'], ['yolda', 'Yolda'], ['servis', 'Serviste'], ['hurda', 'Hurda'], ['vpn', 'VPN Cihazı'], ['dect', 'DECT']].map(([k, l]) => `<option value="${k}" ${(S.ck || '') === k ? 'selected' : ''}>${l} · ${S.cihaz.filter(f[k]).length}</option>`).join('')}</select>
     ${yaz ? '<button class="ds-dugme" id="cFoto">Fotoğraftan Ekle</button><button class="ds-dugme ana" id="cYeni">Cihaz Ekle</button>' : ''}</div>
   ${stok.length ? `<div class="pf-leg">${stok.map(([m, n]) => `<span ${n <= 2 ? 'class="pf-eks"' : ''}><b>${esc(m)}</b> depoda ${n} adet${n <= 2 ? ' · Azaldı' : ''}</span>`).join('')}</div>` : ''}
   <div class="pf-tw"><table class="tbl"><thead><tr><th>Model</th><th>MAC Adresi</th><th>Seri No</th><th>Nerede</th><th>Firma</th><th>Dahili</th><th>Veriliş</th>${para() ? '<th class="n">Kira</th>' : ''}${yaz ? '<th class="sabit"></th>' : ''}</tr></thead>
-  <tbody>${r.map((c) => `<tr data-c="${c.id}"><td style="white-space:normal;min-width:130px">${esc(c.model)}${c.tur === 'vpn' ? ' <span class="pill">VPN Cihazı</span>' : c.tur === 'kulaklik' ? ' <span class="pill">Kulaklık</span>' : ''}</td><td>${esc(c.mac || '')}</td><td>${esc(c.seri_no || '')}</td><td>${KN[c.konum]}</td><td style="white-space:normal;min-width:180px">${esc(S.musteri.find((m) => m.id === c.musteri_id)?.ad || '')}</td><td>${esc(c.dahili_no || '')}</td><td>${vrEt(c)}</td>${para() ? `<td class="n">${tl(S.ctutar.find((t) => t.cihaz_id === c.id)?.kira_bedeli)}</td>` : ''}${yaz ? `<td class="sabit" style="text-align:right;white-space:nowrap"><button type="button" class="ds-dugme kucuk" data-c="${c.id}" aria-label="${esc(c.model)} Düzenle">Düzenle</button>${yon() ? ` <button type="button" class="ds-dugme kucuk" data-csil="${c.id}" aria-label="${esc(c.model)} ${esc(c.mac || '')} Sil">Sil</button>` : ''}</td>` : ''}</tr>`).join('') || '<tr><td colspan="9" class="empty">Henüz cihaz girilmedi. Depodaki cihazları "Cihaz Ekle" ile kaydedin.</td></tr>'}</tbody></table></div>`;
+  <tbody>${r.map((c) => `<tr data-c="${c.id}"><td style="white-space:normal;min-width:130px">${esc(c.model)}${turEt(c)}</td><td>${esc(c.mac || '')}</td><td>${esc(c.seri_no || '')}</td><td>${KN[c.konum]}</td><td style="white-space:normal;min-width:180px">${esc(S.musteri.find((m) => m.id === c.musteri_id)?.ad || '')}</td><td>${esc(c.dahili_no || '')}</td><td>${vrEt(c)}</td>${para() ? `<td class="n">${tl(S.ctutar.find((t) => t.cihaz_id === c.id)?.kira_bedeli)}</td>` : ''}${yaz ? `<td class="sabit" style="text-align:right;white-space:nowrap"><button type="button" class="ds-dugme kucuk" data-c="${c.id}" aria-label="${esc(c.model)} Düzenle">Düzenle</button>${yon() ? ` <button type="button" class="ds-dugme kucuk" data-csil="${c.id}" aria-label="${esc(c.model)} ${esc(c.mac || '')} Sil">Sil</button>` : ''}</td>` : ''}</tr>`).join('') || '<tr><td colspan="9" class="empty">Henüz cihaz girilmedi. Depodaki cihazları "Cihaz Ekle" ile kaydedin.</td></tr>'}</tbody></table></div>`;
 }
 
 function eksik() {
@@ -2007,7 +2042,7 @@ function kart(id) {
         <select data-hz="${t}" data-a="durum" ${yon() ? '' : 'disabled'}>${Object.entries(DR).map(([k, x]) => `<option value="${k}" ${(h?.durum || 'bilinmiyor') === k ? 'selected' : ''}>${x}</option>`).join('')}</select>
         <input data-hz="${t}" data-a="adet" type="number" value="${h?.adet ?? ''}" ${yon() ? '' : 'disabled'}>
         ${para() ? `<input data-hz="${t}" data-a="aylik" type="number" step="0.01" value="${a ?? ''}" ${yon() ? '' : 'disabled'}><input data-hz="${t}" data-a="yillik" type="number" step="0.01" value="${tt?.yillik ?? ''}" ${yon() ? '' : 'disabled'}><input data-hz="${t}" data-a="tek_sefer" type="number" step="0.01" value="${tt?.tek_sefer ?? ''}" ${yon() ? '' : 'disabled'}><input data-hz="${t}" data-a="maliyet" type="number" step="0.01" value="${tt?.maliyet ?? ''}" ${yon() ? '' : 'disabled'}>` : '<span></span>'}`; }).join('')}</div>
-    <h4>Cihazlar</h4><div>${of(S.cihaz, id).map((c) => `<div class="pf-sat"><span>${esc(c.model)}${c.tur === 'vpn' ? ' <span class="pill">VPN Cihazı</span>' : c.tur === 'kulaklik' ? ' <span class="pill">Kulaklık</span>' : ''} · ${esc(c.mac || 'MAC yok')}${c.dahili_no ? ' · Dahili ' + esc(c.dahili_no) : ''}${vrEt(c)}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Bu firmada kayıtlı cihaz yok</span>'}</div>
+    <h4>Cihazlar</h4><div>${of(S.cihaz, id).map((c) => `<div class="pf-sat"><span>${esc(c.model)}${turEt(c)} · ${esc(c.mac || 'MAC yok')}${c.dahili_no ? ' · Dahili ' + esc(c.dahili_no) : ''}${vrEt(c)}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Bu firmada kayıtlı cihaz yok</span>'}</div>
     ${cz ? `<button type="button" class="ds-dugme" id="kCihaz" style="align-self:flex-start">Bu Firmaya Cihaz Ekle</button>` : ''}
     <h4>Notlar</h4><div>${of(S.notlar, id).sort((a, b) => b.zaman.localeCompare(a.zaman)).map((n) => `<div class="pf-sat"><span>${esc(n.metin)}</span><span style="color:var(--muted);white-space:nowrap">${new Date(n.zaman).toLocaleDateString('tr-TR')}</span></div>`).join('')}</div>
     ${S.rol !== 'vpn' ? `<div class="pf-g2"><input class="pf-in" id="nMetin" placeholder="Not Yazın"><button type="button" class="ds-dugme" id="nEkle">Not Ekle</button></div>` : ''}
@@ -2086,7 +2121,7 @@ function cihazKart(cid, mid) {
   const c = S.cihaz.find((x) => x.id === cid), d = $('#dlg'), t = S.ctutar.find((x) => x.cihaz_id === cid);
   const firma = c?.musteri_id || mid || '';
   d.innerHTML = `<form class="dlg" id="fCihaz"><h3>${c ? 'Cihazı Düzenle' : 'Cihaz Ekle'}</h3>
-    <label>Cihaz Türü<select name="tur"><option value="telefon">Telefon</option><option value="vpn" ${c?.tur === 'vpn' ? 'selected' : ''}>VPN Cihazı</option><option value="kulaklik" ${c?.tur === 'kulaklik' ? 'selected' : ''}>Kulaklık</option></select></label>
+    <label>Cihaz Türü<select name="tur">${Object.entries(CTUR).map(([k, l]) => `<option value="${k}" ${c?.tur === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
     <div class="pf-g3"><label>Cihaz Adı (Marka ve Model)<input name="model" value="${esc(c?.model || '')}" required list="mdl"><datalist id="mdl">${modeller().map((x) => `<option value="${esc(x)}">`).join('')}</datalist></label>
       <label>MAC Adresi<input name="mac" value="${esc(c?.mac || '')}" placeholder="AA:BB:CC:DD:EE:FF"></label><label>Seri No<input name="seri_no" value="${esc(c?.seri_no || '')}"></label></div>${adSec()}
     <div class="pf-g3"><label>Nerede<select name="konum">${Object.entries(KN).map(([k, l]) => `<option value="${k}" ${(c?.konum || (firma ? 'musteri' : 'depo')) === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
@@ -2492,7 +2527,9 @@ const Isler = (() => {
     const panel = () => {
       const g = ak.gerekli || [], cihazAd = g.includes('cihaz_mac') && !ak.kilit, kargoAd = ak.mesaj === 'kargo', teknikAd = ak.kilit && ak.kuyruk === 'teknik_santral', yerAd = /Yerinde Kurulumu/.test(ak.baslik), kim = esc(kisi(ak.sorumlu) || 'Teknik Destek');
       const son = !ad.some((a) => a.sira > ak.sira), sonra = ad.find((a) => a.sira > ak.sira);
-      const ne = cihazAd ? 'Kim neyle konuşacak? Bir kutuya basın ya da kaç dahili olduğunu yazın.' : kargoAd ? (cihazsiz(i) ? 'Telefon gitmiyor; VPN cihazını bağlayın ve kargo bilgisini yazın.' : 'Kutuya koyduğunuz cihazları bağlayın, kargo firmasını ve takip numarasını yazın.')
+      // Toplu SMS: one line per step saying what happens now (the owner asked what "NAC Firma Tanımı" means, 24 Dec 2026)
+      const SMSNE = { 'Başvuru Bilgisi': 'Müşteriye Mesaj ile başvuru bilgisini gönderin; müşteri evraklarını KEP ile NAC\'a iletir.', 'NAC Firma Tanımı': 'Bekleme adımı: müşteri evrakları KEP ile gönderir. NAC firmayı tanımlayınca adımı bitirin.', 'Paket ve Başlık': 'Müşteriye Mesaj ile fiyatları gönderin; cevap gelince paketi ve SMS başlığını aşağıya yazın.', 'NAC\'a SMS Talebi': 'Talebi NAC\'a gönderin; SMS tanımlanınca adımı bitirin.', 'Müşteriye Bilgi': 'SMS\'in tanımlandığını ve tutarı Müşteriye Mesaj ile bildirin.', 'Ödeme ve Muhasebe': 'Son adım: ödemeyi alın, faturayı Paraşüt\'te açın. Bitirince SMS firmanın kartına yazılır.' };
+      const ne = smsIs(i) ? SMSNE[ak.baslik] || '' : cihazAd ? 'Kim neyle konuşacak? Bir kutuya basın ya da kaç dahili olduğunu yazın.' : kargoAd ? (cihazsiz(i) ? 'Telefon gitmiyor; VPN cihazını bağlayın ve kargo bilgisini yazın.' : 'Kutuya koyduğunuz cihazları bağlayın, kargo firmasını ve takip numarasını yazın.')
         : yerAd ? `Adnan Bey cihazları yerinde kurar. Bitince adımı kapatın, sonra ${kisi(sonra?.sorumlu) || 'Teknik Destek'} için Haber Ver'e basın.`
         : teknikAd ? (yon() ? `Sıra ${kisi(ak.sorumlu) || 'Teknik Destek'} tarafında. Önce haber verin; "Yapıldı" cevabı gelince adımı kapatın.` : 'Kurulumu yapın, bitince düğmeye basın; sıra kendiliğinden ilerler.')
         : g.includes('senaryo') ? ''
@@ -2691,7 +2728,12 @@ const Isler = (() => {
   }
   // The plain message text in the mail card's marks: titles, a device table, phone numbers in colour, the name not in capitals.
   const adBas = (s) => s === s.toLocaleUpperCase('tr') ? s.split(/(\s+)/).map((w) => w.length <= 3 && !/[AEIİOÖUÜ]/.test(w) ? w : w.charAt(0) + w.slice(1).toLocaleLowerCase('tr')).join('') : s;
-  const mailMetni = (t) => selam(t)
+  // The firm in a mail label or title: the legal ending (Limited Şirketi, A.Ş.) is left out so the line stays short.
+  const kisaFirma = (ad) => String(ad || '').replace(/\s+(l[iİıI]m[iİıI]ted|ltd\.?|anon[iİıI]m|a\.?[şŞ]\.?)(\s+([şŞ][iİıI]rket[iİıI]|[şŞ]t[iİıI]\.?))?\s*$/i, '').trim();
+  // A paragraph that opens with a line in capitals ("TEKNİK DESTEK") becomes a section title with its lines in an info box.
+  const kutula = (t) => t.split(/\n{2,}/).map((p) => { const [b, ...g] = p.split('\n'); if (!g.length || !/^[A-ZÇĞİÖŞÜ][A-ZÇĞİÖŞÜ0-9 ]{2,39}$/.test(b) || !/[A-ZÇĞİÖŞÜ]{3}/.test(b)) return p;
+    return `## ${(window.dsAdYaz || adBas)(b)}\n` + (g.some((l) => /^(- |\d+\. )/.test(l) || / :: /.test(l)) ? g.join('\n') : g.map((l) => '> ' + l).join('\n')); }).join('\n\n');
+  const mailMetni = (t) => kutula(selam(t))
     .replace(/^([^\n:]{3,60}):[ \t]*$/gm, '## $1').replace(/^- (VPN cihazı: )?(.+?) · MAC (\S+)$/gm, (_, v, ad, m) => `${ad}${v ? ' (VPN cihazı)' : ''} :: ${m}`)
     .replace(/^- (Kargo Firması|Takip Numarası): (.+)$/gm, (_, a, b) => `${a} :: ${/\d/.test(b) ? `==${b}==` : `**${b}**`}`)
     .replace(/^- ([\d.]+ SMS|Paket|SMS Başlığı|Tutar): (.+)$/gm, (_, a, b) => `${a} :: **${b}**`)
@@ -2741,7 +2783,8 @@ const Isler = (() => {
     let YZ = [];
     const yazCiz = () => { const y = YZ.find((x) => x.id === $('#mYaz')?.value), b = $('[data-mposta]', d), g = $('[data-mgonder]', d); if (!b || !posta) return; b.textContent = y ? 'Maile Cevap Yaz' : 'Yeni Mail Gönder'; b.classList.add('ana', 'primary'); g.classList.remove('ana', 'primary'); };
     if (posta) { $('#mYaz').onchange = yazCiz; $('[data-mposta]', d).disabled = true; yazismalar(i.musteri_id).then((L) => { if (!$('#mYaz')) return; YZ = L; $('#mYaz').innerHTML = L.map((y) => `<option value="${esc(y.id)}">Cevap: ${esc(y.konu)} · ${gunKisa(y.son)}</option>`).join('') + '<option value="">Yeni Konu Aç</option>'; $('[data-mposta]', d).disabled = false; yazCiz(); }); }
-    const onizle = (y, t) => { const mm = mailMetni(t), eskiMetin = t, eskiKod = $('#mKod').value;
+    // One mail template (decision 702): the label is "JOB · FIRM", the title is the kind of message (or the subject of a free text).
+    const onizle = (y, t) => { const eskiMetin = t, eskiKod = $('#mKod').value, mm = `@ ${i.baslik.split(' · ')[0]} · ${kisaFirma(m?.ad)}\n# ${(MSJ[eskiKod] || y.konu).split(' · ').pop().replace(/\s*\(.*\)$/, '')}\n` + mailMetni(t);
       const o = document.createElement('div'); o.className = 'dlg pf-onz'; o.innerHTML = `<h3>Mail Önizleme</h3><dl class="pf-ozt"><div><dt>Kime</dt><dd>${esc(y.kime)}</dd></div><div><dt>Konu</dt><dd>${y.yeni ? '' : 'Re: '}${esc(y.konu)}</dd></div></dl>
         <div class="pf-krt" data-ham>${kartHtml(mm, 'imza/operasyon.png')}</div><div class="note" id="cvNot" hidden></div>
         <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ds-dugme" id="cvGeri">Geri Dön</button><button type="button" class="ds-dugme ana" id="cvGit">Gönder</button></div>`;
@@ -3040,11 +3083,11 @@ const Isler = (() => {
     if (!stk) await fotoHazirla(mid);
     const konum = stk ? 'depo' : i.kurulum_sekli === 'yerinde' ? 'musteri' : 'yolda';
     const satir = (c, stok) => `<div class="pf-csr">${stok ? `<b>${esc(c.model)}</b>` : `<input class="pf-in" data-cad="${c.id}" value="${esc(c.model)}" placeholder="Cihaz Adı" aria-label="Cihaz Adı" list="cbL">`}
-      <span class="bg"><span>${c.tur === 'vpn' ? 'VPN Cihazı' : c.tur === 'kulaklik' ? 'Kulaklık' : 'Telefon'} · ${KN[c.konum] || esc(c.konum)}</span><span>Seri No: ${esc(c.seri_no || 'Girilmedi')}</span></span>
+      <span class="bg"><span>${CTUR[c.tur] || 'Telefon'} · ${KN[c.konum] || esc(c.konum)}</span><span>Seri No: ${esc(c.seri_no || 'Girilmedi')}</span></span>
       <span class="dg">${fotolar(c.id)}<input class="pf-in" data-cmac="${c.id}" value="${esc(c.mac || '')}" placeholder="AA:BB:CC:DD:EE:FF" aria-label="MAC Adresi" style="width:170px">
         ${stok ? `<button type="button" class="ds-dugme ana" data-bagla="${c.id}">Bağla</button>` : `<button type="button" class="ds-dugme" data-cmackaydet="${c.id}">Kaydet</button><button type="button" class="ds-dugme" data-cfoto="${c.id}">Fotoğraf Ekle</button>`}</span></div>`;
     // One row per label found: the owner checks them, then all are linked at once.
-    let okunan = [], okuyor = '', ekTur = ilkTur || (!stk && cihazsiz(i) ? 'vpn' : 'telefon'), vpnEk = null; const modelim = {}, TR = { telefon: 'Telefon', vpn: 'VPN Cihazı', kulaklik: 'Kulaklık' };
+    let okunan = [], okuyor = '', ekTur = ilkTur || (!stk && cihazsiz(i) ? 'vpn' : 'telefon'), vpnEk = null; const modelim = {}, TR = CTUR;
     const durumu = (r) => { const m = mac(r.mac), c = m && S.cihaz.find((x) => x.mac === m); if (!m) return ['Okunamadı, Elle Yazın', 'kotu']; if (okunan.some((x) => x !== r && mac(x.mac) === m && okunan.indexOf(x) < okunan.indexOf(r))) return ['Listede İki Kez Var', 'tekrar'];
       if (stk && c) return ['Zaten Kayıtlı', 'tekrar'];
       if (c?.musteri_id === mid) return ['Bu Firmaya Bağlı', 'tekrar']; if (c && (c.musteri_id || c.konum !== 'depo')) return ['Başka Yerde Kayıtlı', 'kotu']; return c && r.kaynak !== 'yazi' ? ['Depodan Bağlanacak', 'iyi', c] : r.kaynak === 'yazi' ? ['Etikete Bakın', 'bak'] : [({ barkod: 'Barkoddan Okundu', etiket: 'Etiketten Okundu' })[r.kaynak] || 'Elle Yazıldı', 'iyi']; };
@@ -3055,8 +3098,8 @@ const Isler = (() => {
     // A router label may carry several addresses of one box: the first one is the device.
     const fotoEkle = async (L) => { const F = [...L].filter((x) => x.type.startsWith('image/') || /\.(jpe?g|png|heic|webp)$/i.test(x.name)); if (!F.length || okuyor) return; let hata = '';
       for (const [n, x] of F.entries()) { okuyor = `Okunuyor… ${n + 1} / ${F.length}`; if (d.open && $('#cbDlg')) ciz2();
-        try { const r = await fotoOku(x, ekTur === 'vpn'), model = r.model || modelim[ekTur] || ''; if (r.sifre && !stk) vpnEk = { sifre: r.sifre, sifreKesin: r.sifreKesin, kullanici: r.kullanici, resim: r.resim, dosya: x }; if (ekTur === 'vpn') r.mac.splice(1);
-          if (!r.mac.length && r.sifre) continue; if (r.mac.length) r.mac.forEach((m) => { if (!okunan.some((y) => mac(y.mac) === m)) okunan.push({ mac: m, model, seri: r.mac.length > 1 ? '' : r.seri, resim: r.resim, kaynak: r.kaynak, tur: ekTur }); }); else okunan.push({ mac: '', model, seri: r.seri, kaynak: '', tur: ekTur }); } catch (e) { hata = /Okuma aracı/.test(e?.message || '') ? e.message : 'Bu fotoğraf açılamadı.'; } }
+        try { const r = await fotoOku(x, ekTur === 'vpn'), tur = ekTur === 'telefon' && /DECT/i.test(r.model || '') ? 'dect' : ekTur, model = r.model || modelim[tur] || '';   // a label that names a DECT model is filed as DECT if (r.sifre && !stk) vpnEk = { sifre: r.sifre, sifreKesin: r.sifreKesin, kullanici: r.kullanici, resim: r.resim, dosya: x }; if (ekTur === 'vpn') r.mac.splice(1);
+          if (!r.mac.length && r.sifre) continue; if (r.mac.length) r.mac.forEach((m) => { if (!okunan.some((y) => mac(y.mac) === m)) okunan.push({ mac: m, model, seri: r.mac.length > 1 ? '' : r.seri, resim: r.resim, kaynak: r.kaynak, tur }); }); else okunan.push({ mac: '', model, seri: r.seri, kaynak: '', tur }); } catch (e) { hata = /Okuma aracı/.test(e?.message || '') ? e.message : 'Bu fotoğraf açılamadı.'; } }
       okuyor = ''; const eski = stk ? [] : vpnCihaz(mid); if (vpnEk && !hata && eski.length === 1 && !bagli().length && okunan.every((r) => r.tur === 'vpn')) { okunan = []; return vpnHaber(eski[0].id, vpnEk); }   // only the password was missing
       if (d.open && $('#cbDlg')) ciz2(hata ? [hata] : okunan.some((r) => !r.mac) ? ['Bazı fotoğraflarda MAC okunamadı. Etiketi düz ve yakından çekin ya da elle yazın.'] : null); };
     const ciz2 = (not) => { const f = stk ? [] : firmaCihaz(mid), st = S.cihaz.filter((c) => !c.musteri_id && c.konum === 'depo');
@@ -3089,7 +3132,7 @@ const Isler = (() => {
           for (const r of L) { const m = mac(r.mac), c = durumu(r)[2]; try { if (c) { if (!await api.degistir('portfoy_cihaz', { id: c.id, konum: 'depo' }, { musteri_id: mid, konum })) throw new Error('Bu cihaz az önce başka bir yere bağlandı.'); } else await api.ekle('portfoy_cihaz', { model: r.model, mac: m, seri_no: r.seri || null, musteri_id: mid, konum, tur: r.tur }); okunan = okunan.filter((x) => x !== r); n++; } catch (x) { hata = macHata(x); } }
           await yukle(); if (S.v === 'is') await kartYukle(); ciz(); const yeniV = !hata && S.cihaz.find((x) => vm.includes(x.mac) && x.musteri_id === mid); if (yeniV && !stk) { okunan = okunan.filter((r) => r.tur !== 'vpn' && r.mac); if (!okunan.length) return vpnHaber(yeniV.id, vpnEk); } return ciz2(hata ? [`${n} cihaz ${stk ? 'depoya eklendi' : 'bağlandı'}. ${hata}`] : [`${n} cihaz ${stk ? 'depoya eklendi' : 'firmaya bağlandı'}.`, true]); }
         if (b.dataset.cyeni != null) { const md = $('#cbM').value.trim(), ma = mac($('#cbA').value);
-          if (!md) return ciz2(['Cihazın adını yazın.']); if (!ma && $('#cbT').value !== 'kulaklik') return ciz2(['MAC adresi 12 haneli olmalı (örnek: 80:5E:C0:12:34:56).']);  // a headset has no MAC
+          if (!md) return ciz2(['Cihazın adını yazın.']); if (!ma && !['kulaklik', 'dect'].includes($('#cbT').value)) return ciz2(['MAC adresi 12 haneli olmalı (örnek: 80:5E:C0:12:34:56).']);  // a headset or a DECT handset has no MAC
           b.disabled = true; try { await api.ekle('portfoy_cihaz', { model: md, mac: ma || null, musteri_id: mid, konum, tur: $('#cbT').value }); await yukle(); if (S.v === 'is') await kartYukle(); ciz(); return ciz2(['Cihaz eklendi ve firmaya bağlandı.', true]); } catch (e) { return ciz2([macHata(e)]); } }
         if (b.dataset.dac) return dosyaAc(b.dataset.dac);
         if (b.dataset.cfoto) return dosyaEkle(isId, 'cihaz_foto', { cihazId: b.dataset.cfoto, sonra: () => cihazBagla(isId) });
@@ -3423,7 +3466,7 @@ const Isler = (() => {
   function haberMetni(i, a) {
     const m = S.musteri.find((x) => x.id === i.musteri_id), kg = KG[i.id], cih = telefonlar(i.musteri_id), yer = i.kurulum_sekli === 'yerinde', ilk = (kisi(a.sorumlu) || '').split(' ')[0];
     const eksik = ((S.kk?.eksik || []).find(([x]) => x.id === a.id)?.[1] || []).filter((x) => x !== "MAC'li Cihaz"), kul = S.hizmet.find((h) => h.musteri_id === m.id && h.tur === 'santral')?.adet ?? m.dahili;
-    const ust = `Merhaba${ilk ? ' ' + ilk : ''},\n\n`, not = eksik.length ? `\nHenüz gelmeyen bilgi: ${eksik.join(', ')}. Gelince ayrıca iletilecek.\n` : '';
+    const ust = `Merhaba${ilk ? ' ' + ilk : ''},\n\n`, not = eksik.length ? `\n! Henüz gelmeyen bilgi: ${eksik.join(', ')}. Gelince ayrıca iletilecek.\n` : '';
     const yet = S.kisi.filter((k) => k.musteri_id === m.id).sort((x, y2) => y2.ana - x.ana)[0]?.ad, tel = S.iletisim.filter((x) => x.musteri_id === m.id && ['whatsapp', 'cep'].includes(x.tur)).sort((x, y2) => (y2.tur === 'whatsapp') - (x.tur === 'whatsapp'))[0]?.deger, kime = [yet, tel && telYaz(tel)].filter(Boolean).join(' · ');
     // everyone else at the firm with a phone, so the technician can reach someone when the first contact does not answer (owner, 21 Dec 2026)
     const telK = (kid) => [...new Set(S.iletisim.filter((x) => x.musteri_id === m.id && x.kisi_id === kid && ['cep', 'whatsapp', 'sabit'].includes(x.tur)).map((x) => telYaz(x.deger)))].filter((t) => !tel || t !== telYaz(tel)).join(', ');
@@ -3447,25 +3490,25 @@ const Isler = (() => {
     const cepBl = pp && pp.cep > 0 && pp.cepler ? `\n## Cep Yönlendirmeleri\n${pp.cepler.split('\n').map((x) => x.trim()).filter(Boolean).map((x) => '- ' + x).join('\n')}\n` : '';
     const kur = yok ? 'Cihaz kurulumu yok; çağrılar cep telefonlarına yönlendirilecek. Numaraları senaryoyla birlikte ileteceğiz.' : yer ? 'Cihazlar yerinde kuruldu. Adnan Bey\'in verdiği uzaktan bağlantıyla cihazları santrale tanıtabilirsiniz.'
       : kendi ? 'Firma WhatsApp destek hattına yazdığında kendi telefonlarını santrale tanıtabilirsiniz.' : 'Cihazlar firmaya ulaşınca destek hattına WhatsApp\'tan yazacaklar; yazdıklarında cihazları kurabilirsiniz.';
-    const makdos = /makdos/i.test(String(m.santral_turu || '') + ' ' + String(ST_[m.santral_turu] || '')) ? '\nKüçük bir rica: Makdos\'ta santrali açınca aşağıdaki üç satırı doldurup bu e-postaya yanıt olarak yazarsanız sistem firma kartına kendiliğinden kaydeder.\n\nSunucu:\nIP:\nPort:\n' : '';
+    const makdos = /makdos/i.test(String(m.santral_turu || '') + ' ' + String(ST_[m.santral_turu] || '')) ? '\n! Küçük bir rica: Makdos\'ta santrali açınca aşağıdaki üç satırı doldurup bu e-postaya yanıt olarak yazarsanız sistem firma kartına kendiliğinden kaydeder.\n\nSunucu:\nIP:\nPort:\n' : '';
     return `${ust}**${m.ad}** için santral kurulumunda sıra sizde. Bilgiler aşağıda:\n\n${sat('Kurulum', KS[i.kurulum_sekli])}${sat('Santral', ST_[m.santral_turu] || '-')}${sat('Açılacak Dahili', kul ?? '-')}${sat('Cihaz', cihaz)}${sat('Kargo', !yok && !kendi && !yer && kg ? [kg.kargo_firma, kg.takip_no].filter(Boolean).join(' · ') : '')}${cih.length ? `\n## Cihazlar\n${cih.map((c) => `- ${c.model} · ${c.mac || 'MAC yok'}`).join('\n')}\n` : ''}${cepBl}${is([...ekIs, `${ST_[m.santral_turu] ? ST_[m.santral_turu] + ' üzerinde santrali' : 'Santrali'} açıp${kul ? ` ${kul} dahiliyi tanımlayabilir` : ' hazırlayabilir'} misiniz?`, kur, 'Bitince bu mesaja **"Kurulum yapıldı"** diye yanıt verirseniz senaryo ve anonsları hemen göndeririz.'])}${kisiler}${makdos}${not}${son}`;
   }
   const anonsDosya = (isId) => (S.dosya || []).filter((x) => x.is_id === isId && x.tur === 'anons' && /\.(wav|mp3)$/i.test(x.ad)).sort((x, y) => x.ad.localeCompare(y.ad, 'tr'));
-  const duzMetin = (t) => t.replace(/\n?\[\[ZIP\]\]\n?/, '\n').replace(/^## (.+)$/gm, '*$1*').replace(/\*\*(.+?)\*\*/g, '*$1*').replace(/ :: /g, ': ');
+  const duzMetin = (t) => t.replace(/\n?\[\[ZIP\]\]\n?/, '\n').replace(/^[!>] /gm, '').replace(/^## (.+)$/gm, '*$1*').replace(/\*\*(.+?)\*\*/g, '*$1*').replace(/ :: /g, ': ');
   async function haberVer(isId, tur) {
     const num = tur === 'numara', i = S.is.find((x) => x.id === isId), a = num ? { ...NUMH, sorumlu: teknikKisi(isId), gerekli: [] } : teknikSira(isId); if (!i || !a || !yon()) return;
     if (S.v !== 'is' || S.kid !== isId) await kartAc(isId);
     if (num && !anaNo(S.kk?.tasima?.nums || [])) return uyar('Önce Numara Taşıma\'da firmanın ana numarasını seçin (numaranın altındaki Ana Numara Yap).');
     const d = $('#dlg'), metin = num ? numaraHaber(i) : haberMetni(i, a), ad = kisi(a.sorumlu) || 'Teknik Destek', m = S.musteri.find((x) => x.id === i.musteri_id);
     d.innerHTML = `<div class="dlg"><h3>${esc(ad)} · Haber Ver</h3><div class="note" id="hbNot" style="background:var(--idle-soft);color:var(--fg)"></div>
-      <div style="white-space:pre-wrap;font-size:14px;line-height:1.55;border:1px solid var(--line);border-radius:10px;padding:16px 18px;max-height:46vh;overflow:auto">${esc(metin.replace(/\n?\[\[ZIP\]\]\n?/, '\n')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^## (.+)$/gm, '<b>$1</b>').replace(/ :: /g, ': ')}</div>
+      <div style="white-space:pre-wrap;font-size:14px;line-height:1.55;border:1px solid var(--line);border-radius:10px;padding:16px 18px;max-height:46vh;overflow:auto">${esc(metin.replace(/\n?\[\[ZIP\]\]\n?/, '\n').replace(/^[!>] /gm, '')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^## (.+)$/gm, '<b>$1</b>').replace(/ :: /g, ': ')}</div>
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="ds-dugme" data-hb="kapat">Kapat</button><button type="button" class="ds-dugme" data-hb="posta">E-posta Gönder</button><button type="button" class="ds-dugme ana" data-hb="wa">WhatsApp'ta Aç</button></div></div>`;
     const not = (t) => { $('#hbNot', d).textContent = t; }, yaz = (t) => api.ekle('portfoy_not', { musteri_id: i.musteri_id, is_id: isId, metin: t, yazan_rol: S.rol }).then(yenile).catch(() => {}), pb = d.querySelector('[data-hb=posta]');
     // one mail: the job's voiced files are zipped on the server into a single attachment (decision 615)
     const posta = async () => { pb.disabled = true; not('E-posta gönderiliyor…');
       try { const A = (a.gerekli || []).includes('senaryo') ? anonsDosya(isId) : [], konu = `${m.ad} · ${a.baslik}`.slice(0, 180);
         if (A.length) not(`E-posta gönderiliyor… ${A.length} ses dosyası tek ZIP olarak ekleniyor, bir dakika sürebilir.`);
-        const r = await api.gorev(konu, metin, [], A.length ? { anonsIs: isId, zipAd: guvenliAd(String(m.ad).split(/\s+/)[0]) + '-anonslar' } : undefined);
+        const r = await api.gorev(konu, `@ Görev · ${a.baslik}\n# ${(window.dsAdYaz || adBas)(kisaFirma(m.ad))}\n` + metin, [], A.length ? { anonsIs: isId, zipAd: guvenliAd(String(m.ad).split(/\s+/)[0]) + '-anonslar' } : undefined);
         not(`E-posta${!A.length ? '' : r?.zip === 'baglanti' ? ` (${A.length} ses dosyalı ZIP e-postaya sığmadığı için indirme bağlantısıyla)` : ` (ekte ${A.length} ses dosyalı tek ZIP)`} destek@dijitalsantral.com adresine gitti. WhatsApp için aşağıdaki düğmeye basıp kişiyi seçin.`); pb.textContent = 'Yeniden Gönder'; await yaz(`${ad} için e-posta gönderildi (destek@): ${a.baslik}`); }
       catch (e) { not(e.message === 'needs_reauth' ? 'E-posta gitmedi: posta kutusunun şifresi yenilenmeli.' : e.message === 'too_large' ? 'E-posta gitmedi: ses dosyaları çok büyük (60 MB üstü). Gereksiz anons dosyalarını silip yeniden deneyin.' : e.message === 'bad_attachment' ? 'E-posta gitmedi: anons dosyaları okunamadı.' : 'E-posta gitmedi. Yeniden deneyin ya da WhatsApp\'tan gönderin.'); }
       pb.disabled = false; };
