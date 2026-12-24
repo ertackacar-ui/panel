@@ -174,7 +174,11 @@
       '.wrap.wrap :is(b,strong):not(.ds-kutu>b){font-weight:500}' +
       '.wrap.wrap :is(h1,h2,.bolum){font-size:1.25rem;line-height:1.4;font-weight:500}.wrap.wrap :is(h3,h4,.tz-b>h2,.rh>h2,summary>b){font-size:1rem;line-height:1.5;font-weight:500}' +
       // one list look (decision 694): a closed row's name is 14/20 bold, its side padding 16; an open row is a card and keeps the card title size
-      '@media (min-width:900px){.wrap.wrap :is(.gd-2,.gb3,#istOz,#vHat,.adimlar,.hl-wrap){gap:16px}.wrap.wrap #v{gap:16px}}' + // one gap between stacked boxes on desktop: 16 (it was 10, 12 or 14 in these groups)
+      '@media (min-width:900px){.wrap.wrap :is(.gd-2,.gb3,#istOz,#vHat,.adimlar,.hl-wrap){gap:16px}.wrap.wrap #v{gap:16px}}' +
+      // ONE card header everywhere (owner, 23 Dec 2026, decision 698): title 16/24 bold, the line under it 13/18 quiet. These cards had 14 and medium.
+      '.wrap.wrap.wrap :is(.adm .bs>b,.takvim>.ad>b,.pf-kart>b:first-child,.gd-ne>div>b){font-size:16px;line-height:24px;font-weight:700}.wrap.wrap.wrap :is(.adm .sy,.takvim>.ad>span){font-size:13px;line-height:18px;font-weight:400;color:var(--quiet,var(--muted))}' +
+      // explanations of how a screen works are gone (same decision: "I will ask if I need it"); data lines and real warnings stay
+      '.wrap :is(.adm .ac,details.tz-not,.gd-yukn>p,.sub.kural,.gd-ne>div>span){display:none!important}' + // one gap between stacked boxes on desktop: 16 (it was 10, 12 or 14 in these groups)
       '.wrap.wrap :is(.gl>.r,.ot-lst>.ot-s,.as-l>.as-f){padding-top:10px;padding-bottom:10px}.wrap.wrap :is(.gl>.r>.a,.ot-s>.ad>b,.as-f>span:first-child){font-size:14px;line-height:20px;font-weight:700}' + // rows inside a card (decision 696): same height rhythm and a bold row name, like the customer lists
       '.wrap.wrap .list>.row:not(.acik) h2{font-size:14px;line-height:20px}.wrap.wrap .list>.row:not(.acik){padding-left:16px;padding-right:16px}.wrap.wrap .list>.row>b:first-child,.wrap.wrap .list>.row>span:first-child>b:first-child,.wrap.wrap .pf-mt .tbl td>b:first-child{font-weight:700}' +
       '.wrap.wrap :is(h1,h2,h3,h4,.bolum,summary>b,th,label){color:var(--fg);-webkit-text-fill-color:currentColor;text-shadow:none}' +
@@ -362,7 +366,7 @@
     const ekran = document.getElementById('vAsis'); if (!ekran || !kabuk) return;
     const belge = (s) => { const f = kabuk.document.querySelector('iframe[src^="' + s + '"]'); return f && f.dataset.hazir ? f.contentDocument : null; };
     const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
-    const kutular = (d) => [...d.querySelectorAll('.ds-serit .ds-kutu')].filter((k) => !k.closest('.ds-ozet') && !/sırası gelmiş adım/.test(k.textContent)).map((k) => {
+    const kutular = (d) => [...d.querySelectorAll('.ds-serit .ds-kutu')].filter((k) => !k.closest('.as-ozet') && !/sırası gelmiş adım/.test(k.textContent)).map((k) => {
       const c = document.importNode(k, true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id')); return c; });
     // Satış's tiles exist only while its screen is drawn: draw it in the hidden Portföy frame, copy, and put the old screen back.
     const satis = async (d) => {
@@ -371,7 +375,7 @@
       nv.click(); await bekle(500); const k = kutular(d); if (eski && eski !== nv) eski.click(); return k;
     };
     const bolum = (ad, alt, anahtar, k) => {
-      const s = document.createElement('section'); s.className = 'kart ds-ozet'; s.dataset.git = anahtar; s.style.cursor = 'pointer';
+      const s = document.createElement('section'); s.className = 'ds-bolum kart as-ozet'; // NOT ds-ozet: that name is the list band pattern in kalip.css and its rules squeezed these sections (decision 698) s.dataset.git = anahtar; s.style.cursor = 'pointer';
       s.innerHTML = '<h3>' + ad + '<small>' + alt + '</small></h3><div class="ds-serit" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>';
       const g = s.lastChild; k.forEach((x) => { x.style.pointerEvents = 'none'; g.append(x); });
       if (!k.length) g.outerHTML = '<p class="note" style="margin:0;background:var(--idle-soft);color:var(--muted)">Bu modülün özeti henüz yüklenmedi.</p>';
@@ -392,15 +396,15 @@
         }
         if (n) yeni.push(bolum('Numara Taşıma', 'Firmalar ve numaralar', 'tasima', kutular(n)));
         tamam = !!(p && n);
-        ekran.querySelectorAll('.ds-ozet').forEach((x) => x.remove());
+        ekran.querySelectorAll('.as-ozet').forEach((x) => x.remove());
         const ilk = ekran.querySelector('section'); (ilk ? ilk : ekran).after ? ilk.after(...yeni) : ekran.append(...yeni);
       } finally { calisiyor = false; }
     };
     const bas = ekran.querySelector('h3');
     if (bas && bas.firstChild && bas.firstChild.nodeType === 3) bas.firstChild.textContent = 'Asistan';
     for (const h of ekran.querySelectorAll('section:not(:first-of-type) > h3')) if (h.firstChild && h.firstChild.nodeType === 3 && !/^Tahsilat/.test(h.firstChild.textContent)) h.firstChild.textContent = 'Tahsilat · ' + h.firstChild.textContent;
-    if (bas && bas.querySelector('small')) bas.querySelector('small').textContent = 'Bütün modüllerin güncel durumu tek ekranda. Soruyla cevap, Claude sunucuya bağlanınca açılacak.';
-    ekran.addEventListener('click', (e) => { const s = e.target.closest('.ds-ozet'); if (s) kabuk.dsGec(s.dataset.git); });
+    if (bas && bas.querySelector('small')) bas.querySelector('small').textContent = 'Bütün modüllerin güncel durumu';
+    ekran.addEventListener('click', (e) => { const s = e.target.closest('.as-ozet'); if (s) kabuk.dsGec(s.dataset.git); });
     new MutationObserver(ciz).observe(ekran, { attributes: true, attributeFilter: ['hidden'] });
     // the other modules finish loading a little after this page: try again for a while
     let n = 0; const t = setInterval(() => { if (tamam || ++n > 12) return clearInterval(t); ciz(); }, 2500); ciz();
@@ -486,8 +490,35 @@
   // One night sign for every page (owner, 18 Dec 2026): a plain crescent with a small star instead of the lopsided one drawn in each page.
   const ayIsareti = () => document.querySelectorAll('.t-gece').forEach((s) => { const w = s.querySelector('svg')?.getAttribute('width') || 18;
     s.innerHTML = `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/><path d="M19 3v4M17 5h4"/></svg>`; });
+  // Edit windows show text that is stored in capitals in normal case, and hand the stored form back before the page reads the fields
+  // (owner, 23 Dec 2026, decision 698). A field nobody touched gives back exactly what was stored; a changed field is written in capitals
+  // again (Turkish rules), so what is stored never turns into mixed case. E-mail, link, phone, number and message fields are left alone.
+  const harfAlan = (e) => (e.tagName === 'TEXTAREA' || (e.tagName === 'INPUT' && (e.type === 'text' || !e.getAttribute('type')))) && !e.readOnly && !e.disabled
+    && !/tel|numeric|decimal|email|url/.test(e.getAttribute('inputmode') || '') && !/\bmono\b/.test(e.className)
+    && !/(link|url|mail|eposta|mac|seri|iban|vkn|sifre|parola|kod|saat|tarih|mesaj|metin|sablon|not)/i.test((e.id || '') + ' ' + (e.name || ''));
+  const harfGoster = (d) => { if (!window.dsAdYaz || !d.open) return; d.querySelectorAll('input, textarea').forEach((e) => { if (!harfAlan(e)) return;
+    if (e.dataset.yaz) return; // being typed in: never touch it, the caret would jump
+    if (e.dataset.gost !== undefined) { if (e.value === e.dataset.gost || e === document.activeElement) return; delete e.dataset.gost; delete e.dataset.asil; }
+    const v = e.value; if (!v || /@|https?:\/\//.test(v) || v.length > 200) return; const y = window.dsAdYaz(v); if (y === v) return;
+    e.dataset.asil = v; e.dataset.gost = y; e.value = y; }); };
+  const harfTek = (e) => { e.value = e.value === e.dataset.gost ? e.dataset.asil : e.value.toLocaleUpperCase('tr-TR'); delete e.dataset.gost; delete e.dataset.asil; };
+  const harfGeri = (d) => d.querySelectorAll('[data-gost]').forEach(harfTek);
+  // shown again a moment later, so a handler that reads the fields after a short wait still gets the stored form
+  const harfSonra = (d) => setTimeout(() => { if (d.isConnected && d.open) harfGoster(d); }, 250);
+  const harfKur = () => {
+    document.addEventListener('input', (e) => { if (e.target.closest && e.target.closest('dialog[open]') && harfAlan(e.target)) e.target.dataset.yaz = '1'; }, true);
+    document.addEventListener('focusout', (e) => { const d = e.target.closest && e.target.closest('dialog[open]'); if (!d) return; delete e.target.dataset.yaz; harfSonra(d); }, true);
+    for (const olay of ['click', 'change', 'submit']) document.addEventListener(olay, (e) => { const d = e.target.closest && e.target.closest('dialog[open]'); if (!d) return;
+      if (olay === 'change') { if (e.target.dataset && e.target.dataset.gost !== undefined) harfTek(e.target); harfSonra(d); return; } // only the field that changed: the others stay as shown, so the caret of the next field never jumps
+      if (olay === 'click' && !e.target.closest('button, a, [role=button], input[type=submit], input[type=button], input[type=checkbox], input[type=radio], label, summary')) return;
+      if (olay === 'click' && e.target.closest('label') && !e.target.closest('button') && e.target.closest('label').querySelector('input[type=text], input:not([type]), textarea')) return; // a click on a text field's own label only focuses it
+      harfGeri(d); harfSonra(d); }, true);
+    document.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.target.tagName === 'TEXTAREA') return; const d = e.target.closest && e.target.closest('dialog[open]'); if (d) { harfGeri(d); harfSonra(d); } }, true);
+    new MutationObserver((M) => { const A = new Set(); for (const m of M) { const d = m.target.nodeType === 1 ? m.target.closest('dialog') : null; if (d && d.open) A.add(d); } A.forEach((d) => requestAnimationFrame(() => harfGoster(d))); })
+      .observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['open'] });
+  };
   // names stored in capitals are shown in title case (decision 680); adlar.js is shared with the shell
   const adlarYukle = () => { if (document.getElementById('ds-adlar')) return; const s = document.createElement('script'); s.id = 'ds-adlar'; s.src = 'adlar.js?v=' + ((document.currentScript && document.currentScript.src.split('v=')[1]) || (document.querySelector('script[src*="moduller.js"]') || { src: '' }).src.split('v=')[1] || '0'); document.head.appendChild(s); };
-  const basla = () => { ayIsareti(); kur(); gorunum(); document.head.appendChild(st3); adlarYukle(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
+  const basla = () => { ayIsareti(); kur(); gorunum(); document.head.appendChild(st3); adlarYukle(); harfKur(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();

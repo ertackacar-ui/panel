@@ -13,12 +13,12 @@
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="bridge.js?v=25"></script>
-<script src="moduller.js?v=147"></script>
+<script src="moduller.js?v=148"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=147">
+<link rel="stylesheet" href="kalip.css?v=148">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -428,7 +428,7 @@ button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6)}
 .leg5 > div[hidden]{display:none}
 .meta .not{font-size:12px;color:var(--muted)}
 .meta .vkn{flex-basis:100%;font-size:12px;color:var(--muted)}
-#eYad,#eAdres,#eIl,#eIlce{text-transform:uppercase} .meta .vkn b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+ .meta .vkn b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
 .p-hazir{background:var(--bar-soft);color:var(--bar)} .p-numara,.p-link{background:var(--bad-soft);color:var(--bad)} .p-yok{background:var(--idle-soft);color:var(--muted)} .p-sent{background:var(--warn-soft);color:var(--warn)}
 .amt{font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;text-align:right;white-space:nowrap}
 .amt small{display:block;font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:400}
@@ -1410,7 +1410,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 
   <div id="vAsis" style="display:flex;flex-direction:column;gap:16px" hidden>
     <section class="ds-bolum kart">
-      <h3>Tahsilat Asistanı<small>Sistemdeki güncel verilere bakarak sorunuzu yanıtlar. Veride olmayan bir şeyi bilemez.</small></h3>
+      <h3>Tahsilat Asistanı<small>Güncel verilere bakarak yanıtlar</small></h3>
       <div class="hiz" id="asHiz">
         <button class="ds-cip" data-soru="Bugün ne oldu? Bugünün tahsilat raporunu çıkar: kimler ödedi, kimlere mesaj gönderildi, toplam ne değişti, bekleyen ne var.">Bugün ne oldu?</button>
         <button class="ds-cip" data-soru="Bu haftanın tahsilat özetini çıkar: ödeyenler, gönderilen mesajlar, öne çıkan riskler.">Bu hafta özeti</button>
@@ -1471,7 +1471,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
     <details class="ds-bolum ist-bol" data-ik="tah"><summary><span class="iso" aria-hidden="true"></span><b>Tahsilat Analizi</b><span>Alacak, tahsilat, kanal, sektör ve yaşlandırma</span></summary><div class="ist-ic">
     <section class="ds-serit" id="iKpi"></section>
     <div class="gb3">
-      <div class="ds-bolum kart s2"><h3>Açık Alacağın Seyri<small>Her gün kaydedilen toplam açık alacak (TL). Düşen çizgi tahsilatın arttığını gösterir.</small></h3><div id="iTrend"></div></div>
+      <div class="ds-bolum kart s2"><h3>Açık Alacağın Seyri<small>Günlük toplam açık alacak</small></h3><div id="iTrend"></div></div>
       <div class="ds-bolum kart"><h3>Haftalık Tahsilat<small id="iHafT">1 Aralık’tan beri, haftalık (TL)</small></h3><div id="iHaf"></div></div>
       <div class="ds-bolum kart s2"><h3>Günlük Tahsilat<small id="iGunT">1 Aralık’tan beri (TL)</small></h3><div id="iGun"></div></div>
       <div class="ds-bolum kart"><h3>Kanal Performansı<small>Son 30 günde mesaj açılan firmalar ve mesajdan sonra ödeyenler</small></h3><div class="kl" id="iKan"></div></div>
@@ -2198,7 +2198,7 @@ function takvimCiz(ms){ const {A,akt,sonraki}=aktifAdim(); const fmt=g=>g+' '+ne
   if(akt){ const b=adimHedef(ms,akt.sid,A.ay).filter(x=>!x.neden); $('tkBas').textContent=akt.ad+' dönemi ('+fmt(akt.gun)+'\'dan beri) · '+b.length+' firma bekliyor'; }
   else $('tkBas').textContent='Bu ay henüz hatırlatma zamanı gelmedi';
   const ts=tskHedef(ms).filter(x=>!x.neden).length;
-  $('tkAlt').textContent=(sonraki?'Sıradaki: '+sonraki.ad+', '+fmt(sonraki.gun)+'. ':'Bu ayın son adımı. ')+'Kritik ve barter firmalar toplu hatırlatmaya dahil edilmez.'+(ts?' Bugün ödeyen '+ts+' firmaya teşekkür gönderilmedi.':'');
+  $('tkAlt').textContent=(sonraki?'Sıradaki: '+sonraki.ad+', '+fmt(sonraki.gun)+'.':'Bu ayın son adımı.')+(ts?' Bugün ödeyen '+ts+' firmaya teşekkür gönderilmedi.':'');
   const say=sid=>ms.filter(m=>m.asama&&m.asama[A.ay]&&m.asama[A.ay][sid]&&m.asama[A.ay][sid].k!=='atla').length;
   const ACK={h1:'Nazik bir hatırlatma. Link vermez, yalnızca tutarı söyler.',k20:'Bilgilendirme: bir sonraki fatura da gecikirse hizmet kısıtlanabilir. Ödeme linki ve IBAN içerir.',h2:'Standart borç hatırlatması. Ödeme linki ve IBAN içerir.',u:'Ciddi ama nazik uyarı: katkılarına teşekkür eder, kısıtlama olabileceğini söyler. Link ve IBAN içerir. Yalnızca 2 ve üzeri açık faturası olan firmalara gider.'};
   const ayAd=new Date().toLocaleDateString('tr-TR',{month:'long'}); $('tkAy').textContent=new Date().toLocaleDateString('tr-TR',{month:'long',year:'numeric'});
@@ -2405,15 +2405,15 @@ function asOzetCiz(){ const el=$('asOzet'); if(!el||gorunum!=='asistan') return;
   let acikL=[]; try{ acikL=JSON.parse(localStorage.getItem('asAcik')||'[]'); }catch(e){}
   const bol=(bas,alt,L,alan,bos,top)=>'<details class="ds-bolum kart as-bol gd-acil gd-ac" data-ask="'+esc(bas)+'"'+(acikL.includes(bas)?' open':'')+'><summary><h3>'+bas+' <em class="as-say">'+L.length+'</em><small>'+alt+'</small></h3>'+(top?'<b class="v">'+top+'</b>':'')+'<span class="ok" aria-hidden="true"></span></summary>'+asListe(L,alan,bos)+'</details>';
   const tB=L=>asTl(L.reduce((s,r)=>s+r.borc,0))+' TL', tO=L=>'Ayda '+asTl(L.reduce((s,r)=>s+r.ort,0))+' TL';
-  h+=bol('İlk 10 Günde Ödeyenler','Ödemesini genelde ayın ilk 10 gününde yapanlar; bu ay henüz ödemeyenler üstte',Z.ilk10L,r=>(r.bu?'Bu Ay Ödedi · ayın '+r.bu[0]+'. günü':(gunNo>10?'Bu Ay Gecikti':'Bu Ay Bekleniyor'))+' · genelde ayın '+r.gun+'. günü · ayda '+asTl(r.ort)+' TL','Aday yok.',tO(Z.ilk10L));
+  h+=bol('İlk 10 Günde Ödeyenler','Bu ay henüz ödemeyenler üstte',Z.ilk10L,r=>(r.bu?'Bu Ay Ödedi · ayın '+r.bu[0]+'. günü':(gunNo>10?'Bu Ay Gecikti':'Bu Ay Bekleniyor'))+' · genelde ayın '+r.gun+'. günü · ayda '+asTl(r.ort)+' TL','Aday yok.',tO(Z.ilk10L));
   h+=
     bol('Geciktirenler','Borçlu ve son '+N+' ayda ödemesini aksatan firmalar, borca göre',Z.geciktiren,r=>'Borç '+asTl(r.borc)+' TL · '+asAySay(r,N)+' ödedi','Geciktiren firma yok.',tB(Z.geciktiren))+
     bol('En Düzenli Ödeyenler','Son '+N+' ayın hepsinde ödeyenler, en erken ödeyen üstte',Z.enDuzenli,r=>'Ayın '+r.gun+'. günü · ayda '+asTl(r.ort)+' TL','Her ay ödeyen firma yok.',tO(Z.enDuzenli))+
     bol('Yıllık Ödeme Teklif Edilecekler','Her ay ayın ilk 10 gününde ödeyenler, aylık tutara göre',Z.yillik,r=>'Ayda '+asTl(r.ort)+' TL · yıllık '+asTl(r.ort*12)+' TL · ayın '+r.gun+'. günü','Aday yok.',tO(Z.yillik))+
     bol('Kredi Kartı Ödeme Talimatı Alınacaklar','Son '+N+' ayda en az bir ayı ödemeden geçirenler; en çok ay atlayan üstte',Z.talimat,r=>r.eksik+' ay ödemedi · '+r.g15+' ay 15\'ini geçti · '+(r.kk>r.n/2?'kartla':'havaleyle')+' · ayda '+asTl(r.ort)+' TL','Aday yok.',tO(Z.talimat))+
     bol(gunNo>15?'Ayın 15\'ini Geçenler':'Bu Ay Henüz Ödemeyenler',gunNo>15?'Borçlu olup bu ay hâlâ ödemeyenler, borca göre':'Borçlu olup bu ay ödemeyenler; ayın 15\'inden sonra bu liste "15\'ini Geçenler" olur',Z.carpi,r=>'Borç '+asTl(r.borc)+' TL'+(r.n?' · son '+N+' ayda '+r.g15+' kez 15\'ini geçti':' · geçmişi yok'),'Borçlu olup bu ay ödemeyen yok.',tB(Z.carpi))+
-    bol('Yıllık ya da Toplu Ödeyenler','Bir seferde olağan aylığının çok üstünde ödeyenler; aylık listelerde sayılmazlar',Z.toplu,r=>'En büyük ödeme '+asTl(r.mx)+' TL · '+asAySay(r,N)+' ödedi','Toplu ödeyen yok.',asTl(Z.toplu.reduce((s,r)=>s+r.mx,0))+' TL')+
-    bol('Ödeme Geçmişi Olmayanlar','Son aylarda adına ödeme bulunamayan firmalar; Asistan bunları değerlendiremez',Z.gecmisYok,r=>r.borc>0?'Borç '+asTl(r.borc)+' TL':'Borcu yok','Bütün firmaların geçmişi var.',tB(Z.gecmisYok));
+    bol('Yıllık ya da Toplu Ödeyenler','Olağan aylığının çok üstünde ödeyenler',Z.toplu,r=>'En büyük ödeme '+asTl(r.mx)+' TL · '+asAySay(r,N)+' ödedi','Toplu ödeyen yok.',asTl(Z.toplu.reduce((s,r)=>s+r.mx,0))+' TL')+
+    bol('Ödeme Geçmişi Olmayanlar','Adına ödeme bulunamayan firmalar',Z.gecmisYok,r=>r.borc>0?'Borç '+asTl(r.borc)+' TL':'Borcu yok','Bütün firmaların geçmişi var.',tB(Z.gecmisYok));
   el.innerHTML=h; el.querySelectorAll('details[data-ask]').forEach(d=>d.addEventListener('toggle',()=>{ let L=[]; try{ L=JSON.parse(localStorage.getItem('asAcik')||'[]'); }catch(e){} L=L.filter(x=>x!==d.dataset.ask); if(d.open) L.push(d.dataset.ask); try{ localStorage.setItem('asAcik',JSON.stringify(L)); }catch(e){} })); }
 // Kimin Adına Ödedi: dökümde firmasıyla eşleşmeyen gönderenler (crm/es.b). Onaylanınca ödemeleri firmanın geçmişine (crm/oh) eklenir, eşleşme crm/es.a'da kalır.
 function esKartlar(){ const ids=new Set(all().map(m=>m.id)), ad={}; all().forEach(m=>{ ad[m.id]=m.ad; });
@@ -2792,7 +2792,7 @@ function gdCizKasa(ic,ym){ const dv=GDA.devir; if(!dv){ ic.innerHTML='<div class
     '<div class="ds-kutu"><span>Alt Sınır</span><b>'+tl(as)+' TL</b><em>Kasa her gün bunun üstünde kalmalı · <button type="button" class="ds-bag" data-ga="alt-sinir">Değiştir</button></em></div>'+
     '<div class="ds-kutu"><span>Bugün Birikime Gönderilebilir</span><b style="color:'+(f>0?'var(--good)':'var(--bad)')+'">'+(f>0?tl(f)+' TL':'Yok')+'</b><em>Kasa − ödenecekler − alt sınır; gelmemiş tahsilat sayılmaz</em></div></div>';
   const G=gdKasaGun(ym), en=G.reduce((a,x)=>x.v<a.v?x:a,G[0]||{v:0,g:''});
-  h+='<div class="ds-bolum kart"><h3>Gün Gün Kasa<small>Her günün sonunda bankada ve elde olan para (hisse hariç). Kırmızı kesik çizgi alt sınır.'+(G.length?' En düşük gün '+gdTr(en.g)+': '+tl(en.v)+' TL'+(en.v<as?' — alt sınırın altında':''):'')+'</small></h3>'+gdKasaCizgi(G,as)+
+  h+='<div class="ds-bolum kart"><h3>Gün Gün Kasa<small>'+(G.length?'En düşük gün '+gdTr(en.g)+': '+tl(en.v)+' TL'+(en.v<as?' — alt sınırın altında':''):'')+'</small></h3>'+gdKasaCizgi(G,as)+
     '<details class="gd-notd"><summary>Günlük Tablo</summary><div class="gl">'+G.slice().reverse().map(x=>'<div class="r"><span class="a">'+gdTr(x.g)+'</span><span class="s">Giren '+tl(x.gir)+' · Çıkan '+tl(x.cik)+'</span><span class="v"'+(x.v<as?' style="color:var(--bad)"':'')+'>'+tl(x.v)+'</span></div>').join('')+'</div></details></div>';
   const D={gir:{},cik:{}}; gdSatirlarP(ym).filter(r=>(r.k==='deniz'||r.k==='nakit')&&r.kl!=='kaptan').forEach(r=>{ const kl=gdKl(r.kl), ad=kl?kl.ad:'Etiketsiz', y=r.tu>0?'gir':'cik', o2=D[y][ad]||(D[y][ad]={v:0,n:0}); o2.v+=Math.abs(r.tu); o2.n++; });
   const liste=(y,ad,renk)=>{ const E=Object.entries(D[y]).sort((a,b)=>b[1].v-a[1].v), top=E.reduce((s,x)=>s+x[1].v,0); return '<div class="ds-bolum kart"><h3>'+ad+'<small>'+gdAyAd(ym)+' · etikete göre</small></h3>'+(E.length?'<div class="gl">'+E.map(([a,x])=>'<div class="r"><span class="a">'+esc(a)+'</span><span class="s">'+x.n+' hareket · %'+Math.round(x.v*100/(top||1))+'</span><span class="v">'+tl(x.v)+'</span></div>').join('')+'</div>'+gdToplamSat('Toplam',tl(top)+' TL','',renk):'<div class="bos">Bu ay kayıt yok.</div>')+'</div>'; };
@@ -2812,7 +2812,7 @@ function gdCizKZ(ic,ym){ let ilk=[...Object.keys(typeof LOG!=='undefined'?LOG:{}
   const anapara=say(x=>gdSatirlarP(x.m).filter(r=>r.tu<0&&(r.kl==='kart-odeme'||r.kl==='borc-taksit'||r.kl==='ticari-kredi')&&(r.k==='deniz'||r.k==='nakit')).reduce((s,r)=>s-r.tu,0));
   let acik=[]; try{ acik=JSON.parse(localStorage.getItem('kzAcik')||'[]'); }catch(e){}
   const grup=(id,ad,dot,vals,rows)=>{ const ac=acik.includes(id); return '<tr class="bas kzg'+(ac?' acik':'')+'" data-kzg="'+id+'" tabindex="0" role="button" aria-expanded="'+ac+'"><td><span class="kzo" aria-hidden="true"></span>'+(dot?'<i class="gd-dot b-'+dot+'"></i> ':'')+ad+'</td>'+vals.map(v=>'<td class="n">'+(Math.abs(v)<0.005?'—':gdTl(v).replace(' TL',''))+'</td>').join('')+'<td class="n tt">'+(Math.abs(top(vals))<0.005?'—':gdTl(top(vals)).replace(' TL',''))+'</td></tr>'+(ac?rows.replace(/<tr class="/g,'<tr class="kzd '):''); };
-  let h='<div class="gd-filt"><span class="sub" style="margin-right:auto">'+gdAyAd(ays[0])+' – '+gdAyAd(ym)+' · tutarlar TL. Başlığa dokunun, altı açılsın. Kart kapama ve kredi anaparası gider değildir, en altta bilgi olarak durur.</span><button class="ds-dugme" type="button" data-ga="kz-hepsi">Hepsini Aç / Kapat</button></div>';
+  let h='<div class="gd-filt"><span class="sub" style="margin-right:auto">'+gdAyAd(ays[0])+' – '+gdAyAd(ym)+'</span><button class="ds-dugme" type="button" data-ga="kz-hepsi">Hepsini Aç / Kapat</button></div>';
   h+='<div class="gd-tw gd-kz"><table class="tbl"><thead><tr><th></th>'+ays.map(m=>'<th class="n">'+gdAyAd(m,1)+'</th>').join('')+'<th class="n">Toplam</th></tr></thead><tbody>'+
     grup('gelir','Gelirler','gelir',gT,satir('Kredi Kartıyla Tahsilat',gKk)+satir('Hesaba Tahsilat (EFT / Havale)',gEft)+(top(gYok)?satir('Yöntemi Girilmemiş Tahsilat',gYok):'')+satir('Faiz Geliri',gFz)+(top(gDg)?satir('Diğer Gelir',gDg):''))+
     grup('santral','İşletme Giderleri (Dijital Santral)','santral',sT,sAlt.map(([a,v])=>satir(esc(a),v)).join(''))+
@@ -3342,7 +3342,7 @@ function gdCizButce(ic){ const bas=ybBas(), bu=gdBugunYm(), dv=GDA.devir, A=[];
   const {bekl,tahmin}=ybTahmin();
   let h='<div class="ds-serit gd-ozet3"><div class="ds-kutu"><span>Toplam Kasa</span><b style="color:var(--good)">'+(hazir?ybTl(kasa+yatacak+alacak)+' TL':'—')+'</b><em>'+(hazir?'Kasa '+ybTl(kasa)+' · Yatacak '+ybTl(yatacak)+' · Alacak '+ybTl(alacak)+' (barter hariç)':'Veri yükleniyor…')+'</em>'+(dv?'<em>Ay Sonunda Kalan: <strong style="color:var(--'+(tahmin<0?'bad':'good')+')">'+ybTl(tahmin)+' TL</strong> · iyzico\'dan yatacak '+ybTl(bekl)+' dahil</em>':'')+'</div><div class="ds-kutu"><span>Toplam Gidecek Para</span><b>'+ybTl(AP.kalan+AP.kalanTah)+' TL</b><em>Bu ay sonuna kadar ödenecek'+(AP.kalanTah>0?' · '+ybTl(AP.kalanTah)+' TL\'si tahmini':'')+'</em></div><div class="ds-kutu"><span>Dönemde Gelen</span><b style="color:var(--good)">'+ybTl(sumG(tGel))+' TL</b><em>'+G.length+' ay, gerçekleşen</em></div><div class="ds-kutu"><span>Dönemde Giden</span><b>'+ybTl(sumG(tGid))+' TL</b><em>Borç ödemeleri dahil</em></div></div>';
   h+='<div class="ds-bolum kart yb-deg"><h3>Borçlar Ne Zaman Bitiyor</h3>'+(B.length||EK.length?'<ul>'+B.map(p=>'<li class="iyi"><b>'+gdAyAd(gdPlanSon(p))+'</b> · '+esc(p.ad)+' biter'+(gdPlanTutar(p,gdPlanSon(p))>0?'; ayda '+ybTl(gdPlanTutar(p,gdPlanSon(p)))+' TL ödeme kalkar':'')+(gdPlanKalan(p,bu)>0?' (kalan '+ybTl(gdPlanKalan(p,bu))+' TL)':'')+'.</li>').join('')+EK.map(p=>'<li class="uyar"><b>'+esc(p.ad)+'</b> · kart kullanılmaya devam ediyor, bitmez. Bu ay ekstre '+ybTl(gdPlanTutar(p,bu))+' TL; gelecek aylarda görünen tutarlar yalnız bugün bilinen taksitlerdir, yeni harcamalar ve yeni vergi taksitleri eklenecek.</li>').join('')+'</ul>':'<div class="bos">Borcum\'da bitiş tarihi olan borç yok.</div>')+'</div>';
-  h+='<div class="gd-filt"><span class="sub">'+gdAyAd(bas)+' – '+gdAyAd(A[12].m)+' · tutarlar TL, kasadan giren ve çıkan para. Gelecek aylarda yalnız Borcum\'daki bilinen ödemeler görünür; kartla yapılacak yeni harcamalar ve yeni vergi taksitleri bu aylarda yoktur, gerçek ödeme daha yüksek olur.</span></div>';
+  h+='<div class="gd-filt"><span class="sub">'+gdAyAd(bas)+' – '+gdAyAd(A[12].m)+'</span></div>';
   h+='<div class="gd-tw gd-kz yb"><table class="tbl"><thead><tr><th></th>'+th+'<th class="n">Toplam / Son</th></tr></thead><tbody>'+
     bas2('Nakit')+satir('Ay Başı Kasa',x=>x.kb,'',false)+
     bas2('<i class="gd-dot b-gelir"></i> Gelirler')+gelS('eft')+gelS('kk')+gelS('dig')+satir('Toplam Gelir',tGel,'ara')+
@@ -3925,7 +3925,7 @@ function otCiz(){ const v=$('vTal'); if(!v||v.hidden) return; const ms=all().fil
     $('otAlt').textContent=(kartli.length?'Sonraki Çekim Günü: '+otTr(sn):'Henüz kart talimatı yok')+(ay.length?' · Bu Ay: '+ok.length+' Çekim '+top(ok)+' TL'+(ht.length?', '+ht.length+' Çekilemedi '+top(ht)+' TL':''):''); }
   if(otTab==='cik'&&!say.cik) otTab='davet';
   $('otKpi').innerHTML=['davet','bekliyor','kart','eft','hata'].map(k=>'<button type="button" class="ds-kutu" data-ot="'+k+'" aria-pressed="'+(k===otTab)+'"><span>'+OT_AD[k]+'</span><b>'+say[k]+'</b></button>').join('');
-  $('otBas').innerHTML=esc(OT_AD[otTab])+'<small>'+({davet:bagli?'Talimatı olmayan firmalar. Önce çekim gününü seçin, sonra davet gönderin':'Talimatı olmayan firmalar. Çekim gününü şimdiden seçebilirsiniz; davet, iyzico bağlanınca açılır',bekliyor:'Davet gitti, kart henüz kaydedilmedi',kart:'Kartı iyzico\'da kayıtlı; borcu çekim gününde kendiliğinden çekilir',eft:'Bankasına düzenli ödeme talimatı verdiğini söyleyenler',hata:'Son çekimi başarısız; sonraki çekim gününde yeniden denenir',cik:'Davet listesinden çıkardıklarınız'})[otTab]+(say.cik&&otTab!=='cik'?' · <a href="#" data-ot="cik">Çıkarılanlar ('+say.cik+')</a>':'')+'</small>';
+  $('otBas').innerHTML=esc(OT_AD[otTab])+'<small>'+({davet:bagli?'Talimatı olmayan firmalar':'Talimatı olmayan firmalar',bekliyor:'Davet gitti, kart henüz kaydedilmedi',kart:'Kartı iyzico\'da kayıtlı; borcu çekim gününde kendiliğinden çekilir',eft:'Bankasına düzenli ödeme talimatı verdiğini söyleyenler',hata:'Son çekimi başarısız; sonraki çekim gününde yeniden denenir',cik:'Davet listesinden çıkardıklarınız'})[otTab]+(say.cik&&otTab!=='cik'?' · <a href="#" data-ot="cik">Çıkarılanlar ('+say.cik+')</a>':'')+'</small>';
   const q=nz($('otAra').value), L=ms.filter(m=>otD(m)===otTab&&(!q||nz(m.ad).includes(q))).map(m=>(m._al=otAl(m),m)).sort((a,b)=>otTab==='davet'&&(b._al.kart>0)-(a._al.kart>0)||(Number(b.borc)||0)-(Number(a.borc)||0));
   const gunSec=(m,r)=>'<span class="ot-gun" role="group" aria-label="Çekim Günü">'+OT_GUN.map(g=>'<button type="button" data-oa="gun" data-g="'+g+'" aria-pressed="'+(r.gun===g)+'"'+(!r.gun&&m._al.oneri===g?' class="onr" title="Önerilen Gün"':'')+'>'+g+'</button>').join('')+'</span>';
   const dg=(a,ad,ek)=>'<button type="button" class="ds-dugme kucuk'+(ek===' primary'?' ana':ek||'')+'" data-oa="'+a+'">'+ad+'</button>';

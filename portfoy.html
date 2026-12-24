@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=147">
-<script src="moduller.js?v=147"></script>
+<link rel="stylesheet" href="kalip.css?v=148">
+<script src="moduller.js?v=148"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -419,7 +419,7 @@ button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6)}
 .leg5 > div[hidden]{display:none}
 .meta .not{font-size:12px;color:var(--muted)}
 .meta .vkn{flex-basis:100%;font-size:12px;color:var(--muted)}
-#eYad,#eAdres,#eIl,#eIlce{text-transform:uppercase} .meta .vkn b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+ .meta .vkn b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
 .p-hazir{background:var(--bar-soft);color:var(--bar)} .p-numara,.p-link{background:var(--bad-soft);color:var(--bad)} .p-yok{background:var(--idle-soft);color:var(--muted)} .p-sent{background:var(--warn-soft);color:var(--warn)}
 .amt{font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;text-align:right;white-space:nowrap}
 .amt small{display:block;font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:400}
@@ -1671,7 +1671,7 @@ function ozet() {
       ${Isler.kisiSayilari().map(([x, n]) => k(esc(x.ad), n, 'sırası gelmiş adım', { v: 'isler', isf: 'acik', isk: x.user_id })).join('')}
     </section></div>
 
-  <div class="pf-bolum"><h2 class="bolum">Kimde Ne Var?<small>Satıra tıklayınca o hizmeti alan firmalar açılır</small></h2>
+  <div class="pf-bolum"><h2 class="bolum">Kimde Ne Var?</h2>
     <div class="ds-bolum pf-kart"><div class="pf-leg"><span><i class="pf-d var"></i>Var</span><span><i class="pf-d dusunuyor"></i>Düşünüyor</span><span><i class="pf-d baska"></i>Başka Sağlayıcı</span><span><i class="pf-d yok"></i>Yok</span><span><i class="pf-d"></i>Bilinmiyor</span></div>
     ${HZ.map(([t, l]) => { const n = (d) => say((m) => durum(m.id, t) === d), v = n('var');
       return `<div class="pf-hs ${v ? '' : 'sol'}" data-git='${esc(JSON.stringify({ v: 'musteri', hz: t, dr: 'var', sek: '' }))}'><span>${l}</span><div class="pf-yig">${['var', 'dusunuyor', 'baska', 'yok'].map((d) => `<i class="pf-r-${d}" style="width:${yuzde(n(d), a.length)}%" title="${DR[d]}: ${n(d)}"></i>`).join('')}</div><b>${v} Firma</b></div>`; }).join('')}</div></div>
@@ -1763,7 +1763,7 @@ function dakika() {
   const r = hepsi.filter(f[S.kf] || f.asan).sort((a, b) => (b.oran ?? -1) - (a.oran ?? -1) || b.dk - a.dk);
   const onceki = new Date(new Date().getFullYear(), new Date().getMonth() - 1, 15).toISOString().slice(0, 7);
   return `${yon() ? `<div class="row" style="border:1px solid var(--line);border-radius:8px;gap:10px"><b>Operatör Raporu Yükle</b>
-      <span style="color:var(--muted);font-size:13px">Operatörün aylık Excel raporunu seçin. Dosya bu tarayıcıda okunur; sunucuya yalnız firma başına toplam giden dakika yazılır. Gelen aramalar ve şebeke içi aramalar sayılmaz.</span>
+      <span style="color:var(--muted);font-size:13px">Operatörün aylık Excel raporunu seçin.</span>
       <div class="bar"><input type="month" class="pf-in" id="dAy" value="${onceki}" style="width:auto"><input type="file" id="dDosya" accept=".xlsx"></div><div id="dSonuc"></div></div>` : ''}
   ${S.bek.length ? `<h3 style="margin:6px 0 0;font-size:14px">Firması Bulunamayan Rapor Satırları · ${S.bek.length}</h3><span style="color:var(--muted);font-size:13px">Her biri için firmayı bir kez seçin; sonraki aylarda kendiliğinden tanınır.</span>
     <datalist id="frm">${S.musteri.map((m) => `<option value="${esc(m.ad)}">`).join('')}</datalist>
@@ -1849,7 +1849,7 @@ function eksik() {
 
 function aktar() {
   return `<div class="row" style="border:1px solid var(--line);border-radius:8px;gap:12px"><b>Ana Listeden İçe Aktar</b>
-    <span style="color:var(--muted)">Mac'inizde hazırlanan <b>portfoy-aktar.json</b> dosyasını seçin. Dosya tarayıcınızdan doğrudan sunucuya gider. Adı zaten kayıtlı olan firma atlanır; var olan hiçbir bilgi değiştirilmez.</span>
+    <span style="color:var(--muted)">Mac'inizde hazırlanan <b>portfoy-aktar.json</b> dosyasını seçin.</span>
     <input type="file" id="aDosya" accept=".json,application/json"><div id="aSonuc"></div></div>`;
 }
 
