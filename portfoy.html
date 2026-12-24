@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=150">
-<script src="moduller.js?v=150"></script>
+<link rel="stylesheet" href="kalip.css?v=151">
+<script src="moduller.js?v=151"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1834,7 +1834,7 @@ function cihazlar() {
   const yaz = S.rol === 'yonetici' || S.rol === 'teknik';
   return `<div class="bar"><input type="search" id="q" placeholder="Model, MAC, Seri No ya da Firma Ara" value="${esc(S.q)}">
     <select class="pf-in" id="fCk" style="width:auto" aria-label="Cihazın Yeri">${[['', 'Tüm Cihazlar'], ['depo', 'Depoda'], ['musteri', 'Müşteride'], ['kiralik', 'Kiralık'], ['ucretsiz', 'Ücretsiz Kampanya'], ['yolda', 'Yolda'], ['servis', 'Serviste'], ['hurda', 'Hurda'], ['vpn', 'VPN Cihazı']].map(([k, l]) => `<option value="${k}" ${(S.ck || '') === k ? 'selected' : ''}>${l} · ${S.cihaz.filter(f[k]).length}</option>`).join('')}</select>
-    ${yaz ? '<button class="ds-dugme ana" id="cYeni">Cihaz Ekle</button>' : ''}</div>
+    ${yaz ? '<button class="ds-dugme" id="cFoto">Fotoğraftan Ekle</button><button class="ds-dugme ana" id="cYeni">Cihaz Ekle</button>' : ''}</div>
   ${stok.length ? `<div class="pf-leg">${stok.map(([m, n]) => `<span ${n <= 2 ? 'class="pf-eks"' : ''}><b>${esc(m)}</b> depoda ${n} adet${n <= 2 ? ' · Azaldı' : ''}</span>`).join('')}</div>` : ''}
   <div class="pf-tw"><table class="tbl"><thead><tr><th>Model</th><th>MAC Adresi</th><th>Seri No</th><th>Nerede</th><th>Firma</th><th>Dahili</th><th>Veriliş</th>${para() ? '<th class="n">Kira</th>' : ''}${yaz ? '<th class="sabit"></th>' : ''}</tr></thead>
   <tbody>${r.map((c) => `<tr data-c="${c.id}"><td style="white-space:normal;min-width:130px">${esc(c.model)}${c.tur === 'vpn' ? ' <span class="pill">VPN Cihazı</span>' : c.tur === 'kulaklik' ? ' <span class="pill">Kulaklık</span>' : ''}</td><td>${esc(c.mac || '')}</td><td>${esc(c.seri_no || '')}</td><td>${KN[c.konum]}</td><td style="white-space:normal;min-width:180px">${esc(S.musteri.find((m) => m.id === c.musteri_id)?.ad || '')}</td><td>${esc(c.dahili_no || '')}</td><td>${vrEt(c)}</td>${para() ? `<td class="n">${tl(S.ctutar.find((t) => t.cihaz_id === c.id)?.kira_bedeli)}</td>` : ''}${yaz ? `<td class="sabit" style="text-align:right;white-space:nowrap"><button type="button" class="ds-dugme kucuk" data-c="${c.id}" aria-label="${esc(c.model)} Düzenle">Düzenle</button>${yon() ? ` <button type="button" class="ds-dugme kucuk" data-csil="${c.id}" aria-label="${esc(c.model)} ${esc(c.mac || '')} Sil">Sil</button>` : ''}</td>` : ''}</tr>`).join('') || '<tr><td colspan="9" class="empty">Henüz cihaz girilmedi. Depodaki cihazları "Cihaz Ekle" ile kaydedin.</td></tr>'}</tbody></table></div>`;
@@ -2129,11 +2129,12 @@ function excel() {
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-adsec]'); if (!b) return; const i = b.closest('.pf-mfs')?.querySelector('[data-omodel]') || b.closest('form, .dlg')?.querySelector('[name=model], #cbM'); if (i) { i.value = b.dataset.adsec; i.dispatchEvent(new Event('change', { bubbles: true })); i.focus(); } });
 document.addEventListener('click', (e) => {
   const srb = e.target.closest('th[data-sr]'); if (srb && !srb.closest('dialog')) { const k = srb.dataset.sr; S.sr = S.sr && S.sr.k === k ? (S.sr.y > 0 ? { k, y: -1 } : null) : { k, y: 1 }; return ciz(); }
-  const t = e.target.closest('[data-csil],[data-sngoster],[data-snduz],[data-duz],[data-cekle],[data-notekle],[data-sek],#lsXls,[data-v],[data-git],[data-m],[data-c],[data-ck],[data-ek],[data-kf],[data-bes],[data-bat],#cYeni,#btnYeni'); if (!t || t.closest('dialog')) return;
+  const t = e.target.closest('[data-csil],[data-sngoster],[data-snduz],[data-duz],[data-cekle],[data-notekle],[data-sek],#lsXls,[data-v],[data-git],[data-m],[data-c],[data-ck],[data-ek],[data-kf],[data-bes],[data-bat],#cYeni,#cFoto,#btnYeni'); if (!t || t.closest('dialog')) return;
   if (t.id === 'lsXls') return excel();
   if (t.dataset.csil) return cihazSil(t.dataset.csil);
   if (t.dataset.sek != null) { Object.assign(S, { v: 'musteri', sek: t.dataset.sek, hz: '', q: '' }); menu(false); return ciz(); }
   if (t.id === 'cYeni') return cihazKart(null);
+  if (t.id === 'cFoto') return Isler.cihazBagla(null);
   if (t.dataset.bes != null) return bekleyen(Number(t.dataset.bes), false).catch(hata);
   if (t.dataset.bat != null) return bekleyen(Number(t.dataset.bat), true).catch(hata);
   if (t.dataset.kf) { S.kf = t.dataset.kf; return ciz(); }
@@ -3032,32 +3033,38 @@ const Isler = (() => {
     const y = await etiketOku(dosya, yon, seri);
     return y ? { ...y, seri: seri || y.seri } : { mac: [], model: '', seri, kaynak: '' };
   }
+  // Without a job (isId empty) this is the stock window of Stok ve Cihazlar: what is read goes to the depot, to no firm (decision 701).
   async function cihazBagla(isId, dosyalar, ilkTur) {
-    const i = S.is.find((x) => x.id === isId); if (!i) return; const d = $('#dlg'), mid = i.musteri_id;
-    if (!cihazYazar()) return uyar('Cihaz bağlamayı yalnız yönetici ve teknik yapabilir.');
-    await fotoHazirla(mid);
-    const konum = i.kurulum_sekli === 'yerinde' ? 'musteri' : 'yolda';
+    const stk = !isId, i = stk ? null : S.is.find((x) => x.id === isId); if (!stk && !i) return; const d = $('#dlg'), mid = i?.musteri_id || null;
+    if (!cihazYazar()) return uyar(stk ? 'Cihaz eklemeyi yalnız yönetici ve teknik yapabilir.' : 'Cihaz bağlamayı yalnız yönetici ve teknik yapabilir.');
+    if (!stk) await fotoHazirla(mid);
+    const konum = stk ? 'depo' : i.kurulum_sekli === 'yerinde' ? 'musteri' : 'yolda';
     const satir = (c, stok) => `<div class="pf-csr">${stok ? `<b>${esc(c.model)}</b>` : `<input class="pf-in" data-cad="${c.id}" value="${esc(c.model)}" placeholder="Cihaz Adı" aria-label="Cihaz Adı" list="cbL">`}
       <span class="bg"><span>${c.tur === 'vpn' ? 'VPN Cihazı' : c.tur === 'kulaklik' ? 'Kulaklık' : 'Telefon'} · ${KN[c.konum] || esc(c.konum)}</span><span>Seri No: ${esc(c.seri_no || 'Girilmedi')}</span></span>
       <span class="dg">${fotolar(c.id)}<input class="pf-in" data-cmac="${c.id}" value="${esc(c.mac || '')}" placeholder="AA:BB:CC:DD:EE:FF" aria-label="MAC Adresi" style="width:170px">
         ${stok ? `<button type="button" class="ds-dugme ana" data-bagla="${c.id}">Bağla</button>` : `<button type="button" class="ds-dugme" data-cmackaydet="${c.id}">Kaydet</button><button type="button" class="ds-dugme" data-cfoto="${c.id}">Fotoğraf Ekle</button>`}</span></div>`;
     // One row per label found: the owner checks them, then all are linked at once.
-    let okunan = [], okuyor = '', ekTur = ilkTur || (cihazsiz(i) ? 'vpn' : 'telefon'), vpnEk = null; const modelim = {}, TR = { telefon: 'Telefon', vpn: 'VPN Cihazı', kulaklik: 'Kulaklık' };
+    let okunan = [], okuyor = '', ekTur = ilkTur || (!stk && cihazsiz(i) ? 'vpn' : 'telefon'), vpnEk = null; const modelim = {}, TR = { telefon: 'Telefon', vpn: 'VPN Cihazı', kulaklik: 'Kulaklık' };
     const durumu = (r) => { const m = mac(r.mac), c = m && S.cihaz.find((x) => x.mac === m); if (!m) return ['Okunamadı, Elle Yazın', 'kotu']; if (okunan.some((x) => x !== r && mac(x.mac) === m && okunan.indexOf(x) < okunan.indexOf(r))) return ['Listede İki Kez Var', 'tekrar'];
+      if (stk && c) return ['Zaten Kayıtlı', 'tekrar'];
       if (c?.musteri_id === mid) return ['Bu Firmaya Bağlı', 'tekrar']; if (c && (c.musteri_id || c.konum !== 'depo')) return ['Başka Yerde Kayıtlı', 'kotu']; return c && r.kaynak !== 'yazi' ? ['Depodan Bağlanacak', 'iyi', c] : r.kaynak === 'yazi' ? ['Etikete Bakın', 'bak'] : [({ barkod: 'Barkoddan Okundu', etiket: 'Etiketten Okundu' })[r.kaynak] || 'Elle Yazıldı', 'iyi']; };
     const bagli = () => okunan.filter((r) => ['iyi', 'bak'].includes(durumu(r)[1]));
     const fotoAlani = () => `<h4>MAC Fotoğrafından Ekle</h4><div class="pf-kb" role="group" aria-label="Eklenecek Cihaz">${Object.entries(TR).map(([k, l]) => `<button type="button" class="ds-cip" data-ektur="${k}" aria-pressed="${ekTur === k}" ${okuyor ? 'disabled' : ''}>${l}</button>`).join('')}</div><label class="pf-foto" id="cbFoto"><input type="file" accept="image/*" multiple data-macsec=""><b>${okuyor ? esc(okuyor) : (ekTur === 'vpn' ? 'VPN Cihazının Fotoğrafı' : 'Telefonların Fotoğrafı')}</b><small>${okuyor ? 'İlk okumada biraz sürebilir.' : ekTur === 'vpn' ? 'Kutunun etiketini ve cihazın arkasını düz ve yakından çekin; iki fotoğrafı birlikte seçebilirsiniz.' : 'Etiketteki barkod net görünsün. Birden çok fotoğraf seçebilir, ekran görüntüsünü buraya yapıştırabilirsiniz.'}</small></label>
       ${okunan.length ? `<div>${okunan.map((r, n) => { const [y, k, c] = durumu(r); return `<div class="pf-mfs"><label class="pf-lb">MAC Adresi<input class="pf-in" data-omac="${n}" value="${esc(r.mac)}" placeholder="AA:BB:CC:DD:EE:FF"></label><label class="pf-lb">Cihaz Adı<input class="pf-in" data-omodel="${n}" value="${esc(c?.model || r.model)}" ${c ? 'disabled' : ''} list="cbL" placeholder="Marka ve Model"></label><span class="dg"><span class="pf-et ${k === 'tekrar' ? '' : k === 'bak' ? 'uyari' : k}">${y}</span><select class="pf-in" data-otur="${n}" aria-label="Cihaz Türü" ${c ? 'disabled' : ''}>${Object.entries(TR).map(([x, l]) => `<option value="${x}" ${(c?.tur || r.tur) === x ? 'selected' : ''}>${l}</option>`).join('')}</select><button type="button" class="ds-dugme sade tehlike kucuk" data-osil="${n}">Sil</button></span>${r.resim && r.kaynak === 'yazi' ? `<span class="pf-mfr"><img src="${r.resim}" alt="Etiketteki yazı"><small>Fotoğraf net değil. Adres etikettekiyle aynı değilse düzeltin.</small></span>` : ''}${!c && !r.model ? `<span class="pf-mfr"><small>Cihazın adını seçin ya da yazın:</small>${adSec(r.tur)}</span>` : ''}${r.seri ? `<small class="pf-mfr">Seri No: ${esc(r.seri)}</small>` : ''}</div>`; }).join('')}</div>
-      <button type="button" class="ds-dugme ana" data-obagla="" style="align-self:flex-start" ${bagli().length && !okuyor ? '' : 'disabled'}>${bagli().some((r) => r.tur === 'vpn') ? `Bağla ve ${esc(vpnci())} İçin Mesajı Aç` : `${bagli().length} Cihazı Firmaya Bağla`}</button>` : ''}${vpnEk ? `<div class="note" style="background:var(--idle-soft);color:var(--fg)">VPN cihazının şifresi de okundu; ${esc(vpnci())} için mesaja yazılacak.</div>` : ''}`;
+      <button type="button" class="ds-dugme ana" data-obagla="" style="align-self:flex-start" ${bagli().length && !okuyor ? '' : 'disabled'}>${stk ? `${bagli().length} Cihazı Depoya Ekle` : bagli().some((r) => r.tur === 'vpn') ? `Bağla ve ${esc(vpnci())} İçin Mesajı Aç` : `${bagli().length} Cihazı Firmaya Bağla`}</button>` : ''}${vpnEk && !stk ? `<div class="note" style="background:var(--idle-soft);color:var(--fg)">VPN cihazının şifresi de okundu; ${esc(vpnci())} için mesaja yazılacak.</div>` : ''}`;
     // A router label may carry several addresses of one box: the first one is the device.
     const fotoEkle = async (L) => { const F = [...L].filter((x) => x.type.startsWith('image/') || /\.(jpe?g|png|heic|webp)$/i.test(x.name)); if (!F.length || okuyor) return; let hata = '';
       for (const [n, x] of F.entries()) { okuyor = `Okunuyor… ${n + 1} / ${F.length}`; if (d.open && $('#cbDlg')) ciz2();
-        try { const r = await fotoOku(x, ekTur === 'vpn'), model = r.model || modelim[ekTur] || ''; if (r.sifre) vpnEk = { sifre: r.sifre, sifreKesin: r.sifreKesin, kullanici: r.kullanici, resim: r.resim, dosya: x }; if (ekTur === 'vpn') r.mac.splice(1);
+        try { const r = await fotoOku(x, ekTur === 'vpn'), model = r.model || modelim[ekTur] || ''; if (r.sifre && !stk) vpnEk = { sifre: r.sifre, sifreKesin: r.sifreKesin, kullanici: r.kullanici, resim: r.resim, dosya: x }; if (ekTur === 'vpn') r.mac.splice(1);
           if (!r.mac.length && r.sifre) continue; if (r.mac.length) r.mac.forEach((m) => { if (!okunan.some((y) => mac(y.mac) === m)) okunan.push({ mac: m, model, seri: r.mac.length > 1 ? '' : r.seri, resim: r.resim, kaynak: r.kaynak, tur: ekTur }); }); else okunan.push({ mac: '', model, seri: r.seri, kaynak: '', tur: ekTur }); } catch (e) { hata = /Okuma aracı/.test(e?.message || '') ? e.message : 'Bu fotoğraf açılamadı.'; } }
-      okuyor = ''; const eski = vpnCihaz(mid); if (vpnEk && !hata && eski.length === 1 && !bagli().length && okunan.every((r) => r.tur === 'vpn')) { okunan = []; return vpnHaber(eski[0].id, vpnEk); }   // only the password was missing
+      okuyor = ''; const eski = stk ? [] : vpnCihaz(mid); if (vpnEk && !hata && eski.length === 1 && !bagli().length && okunan.every((r) => r.tur === 'vpn')) { okunan = []; return vpnHaber(eski[0].id, vpnEk); }   // only the password was missing
       if (d.open && $('#cbDlg')) ciz2(hata ? [hata] : okunan.some((r) => !r.mac) ? ['Bazı fotoğraflarda MAC okunamadı. Etiketi düz ve yakından çekin ya da elle yazın.'] : null); };
-    const ciz2 = (not) => { const f = firmaCihaz(mid), st = S.cihaz.filter((c) => !c.musteri_id && c.konum === 'depo');
-      d.innerHTML = `<div class="dlg" id="cbDlg"><h3>Cihaz Bağla</h3><span style="color:var(--muted);font-size:13px">${esc(S.musteri.find((m) => m.id === mid)?.ad || '')} · bağlanan cihaz "${KN[konum]}" olur (${i.kurulum_sekli ? KS[i.kurulum_sekli] : 'kurulum şekli seçilmedi, uzaktan sayılır'}).</span>
+    const ciz2 = (not) => { const f = stk ? [] : firmaCihaz(mid), st = S.cihaz.filter((c) => !c.musteri_id && c.konum === 'depo');
+      d.innerHTML = stk ? `<div class="dlg" id="cbDlg"><h3>Depoya Cihaz Ekle</h3>
+        ${fotoAlani()}<datalist id="cbL">${modeller().map((x) => `<option value="${esc(x)}">`).join('')}</datalist>
+        <div class="note" id="cbNot" ${not ? '' : 'hidden'}>${esc(not?.[0] || '')}</div>
+        <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ds-dugme ana" id="kKapat">Kapat</button></div></div>`
+      : `<div class="dlg" id="cbDlg"><h3>Cihaz Bağla</h3><span style="color:var(--muted);font-size:13px">${esc(S.musteri.find((m) => m.id === mid)?.ad || '')} · bağlanan cihaz "${KN[konum]}" olur (${i.kurulum_sekli ? KS[i.kurulum_sekli] : 'kurulum şekli seçilmedi, uzaktan sayılır'}).</span>
         ${fotoAlani()}
         <h4>Firmanın Cihazları</h4>${f.map((c) => satir(c, false)).join('') || '<span style="color:var(--muted);font-size:13px">Bu firmaya bağlı cihaz yok.</span>'}
         <h4>Depodaki Cihazlar</h4>${st.map((c) => satir(c, true)).join('') || '<span style="color:var(--muted);font-size:13px">Depoda cihaz yok. Aşağıdan doğrudan ekleyebilirsiniz.</span>'}
@@ -3067,7 +3074,7 @@ const Isler = (() => {
         <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ds-dugme ana" id="kKapat">Kapat</button></div></div>`;
       if (not?.[1]) $('#cbNot').style.cssText = 'background:var(--send-soft);color:var(--send)';
       // labels read but not linked are lost when the window closes: say so
-      const kapat = (e) => { const n = okunan.filter((r) => durumu(r)[1] !== 'tekrar').length; if ((n || okuyor) && !confirm(okuyor ? 'Fotoğraflar hâlâ okunuyor. Yine de kapatılsın mı?' : `${n} cihaz okundu ama firmaya bağlanmadı. Kapatırsanız listeden silinir. Kapatılsın mı?`)) e?.preventDefault?.(); else if (!e?.type || e.type === 'click') d.close(); };
+      const kapat = (e) => { const n = okunan.filter((r) => durumu(r)[1] !== 'tekrar').length; if ((n || okuyor) && !confirm(okuyor ? 'Fotoğraflar hâlâ okunuyor. Yine de kapatılsın mı?' : `${n} cihaz okundu ama ${stk ? 'depoya eklenmedi' : 'firmaya bağlanmadı'}. Kapatırsanız listeden silinir. Kapatılsın mı?`)) e?.preventDefault?.(); else if (!e?.type || e.type === 'click') d.close(); };
       $('#kKapat').onclick = kapat; d.oncancel = kapat; d.addEventListener('close', () => { d.oncancel = null; }, { once: true });
       $('#cbDlg').onpaste = (e) => { const L = e.clipboardData?.files; if (L?.length) { e.preventDefault(); fotoEkle(L); } };
       $('#cbFoto').ondragover = (e) => e.preventDefault(); $('#cbFoto').ondrop = (e) => { e.preventDefault(); fotoEkle(e.dataTransfer.files); };
@@ -3080,7 +3087,7 @@ const Isler = (() => {
           const net = L.filter((r) => durumu(r)[1] === 'bak').map((r) => mac(r.mac)); if (net.length && !confirm(`Fotoğrafı net olmayan ${net.length} cihaz var:\n${net.join('\n')}\n\nEtikette yazanla aynı mı?`)) return;
           b.disabled = true; let n = 0, hata = null; const vm = L.filter((r) => r.tur === 'vpn').map((r) => mac(r.mac));
           for (const r of L) { const m = mac(r.mac), c = durumu(r)[2]; try { if (c) { if (!await api.degistir('portfoy_cihaz', { id: c.id, konum: 'depo' }, { musteri_id: mid, konum })) throw new Error('Bu cihaz az önce başka bir yere bağlandı.'); } else await api.ekle('portfoy_cihaz', { model: r.model, mac: m, seri_no: r.seri || null, musteri_id: mid, konum, tur: r.tur }); okunan = okunan.filter((x) => x !== r); n++; } catch (x) { hata = macHata(x); } }
-          await yukle(); if (S.v === 'is') await kartYukle(); ciz(); const yeniV = !hata && S.cihaz.find((x) => vm.includes(x.mac) && x.musteri_id === mid); if (yeniV) { okunan = okunan.filter((r) => r.tur !== 'vpn' && r.mac); if (!okunan.length) return vpnHaber(yeniV.id, vpnEk); } return ciz2(hata ? [`${n} cihaz bağlandı. ${hata}`] : [`${n} cihaz firmaya bağlandı.`, true]); }
+          await yukle(); if (S.v === 'is') await kartYukle(); ciz(); const yeniV = !hata && S.cihaz.find((x) => vm.includes(x.mac) && x.musteri_id === mid); if (yeniV && !stk) { okunan = okunan.filter((r) => r.tur !== 'vpn' && r.mac); if (!okunan.length) return vpnHaber(yeniV.id, vpnEk); } return ciz2(hata ? [`${n} cihaz ${stk ? 'depoya eklendi' : 'bağlandı'}. ${hata}`] : [`${n} cihaz ${stk ? 'depoya eklendi' : 'firmaya bağlandı'}.`, true]); }
         if (b.dataset.cyeni != null) { const md = $('#cbM').value.trim(), ma = mac($('#cbA').value);
           if (!md) return ciz2(['Cihazın adını yazın.']); if (!ma && $('#cbT').value !== 'kulaklik') return ciz2(['MAC adresi 12 haneli olmalı (örnek: 80:5E:C0:12:34:56).']);  // a headset has no MAC
           b.disabled = true; try { await api.ekle('portfoy_cihaz', { model: md, mac: ma || null, musteri_id: mid, konum, tur: $('#cbT').value }); await yukle(); if (S.v === 'is') await kartYukle(); ciz(); return ciz2(['Cihaz eklendi ve firmaya bağlandı.', true]); } catch (e) { return ciz2([macHata(e)]); } }
