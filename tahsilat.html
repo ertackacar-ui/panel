@@ -96,12 +96,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=155"></script>
+<script src="moduller.js?v=156"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=155">
+<link rel="stylesheet" href="kalip.css?v=156">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -294,7 +294,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #asOzet .as-l button.as-f{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;font:inherit;color:inherit;cursor:pointer;min-width:0}
 .as-l .as-f:hover span{color:var(--send)} .as-l .as-f span{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .as-l .as-f small{color:var(--muted);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.as-d summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--send);padding:10px 2px 2px;list-style:none} .as-d summary::-webkit-details-marker{display:none}
+.as-d summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--send);padding:10px 2px 10px;list-style:none} .as-d summary::-webkit-details-marker{display:none}
 .es-k{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:8px}
 .es-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px} .es-b b{font-size:14px} .es-b small{color:var(--muted);font-size:12px;margin-left:auto}
 .es-o{display:flex;flex-wrap:wrap;gap:6px} .es-o span{font-size:12px;background:var(--idle-soft);border-radius:6px;padding:3px 8px;font-variant-numeric:tabular-nums}
@@ -348,6 +348,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .lsum .lv b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
 .kr{display:flex;flex-direction:column;gap:5px;min-width:0}
 .kr .kt{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+@media (max-width:420px){.kr .kt{flex-wrap:wrap;row-gap:2px}}
 .kr .kt span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kr .kt b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .kr .t{height:8px;border-radius:4px;background:var(--idle-soft);overflow:hidden}
@@ -436,8 +437,8 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
 @media (max-width:899px){
   .bar #sirala,.bar #sektor{display:none} .bar.fAc #sirala,.bar.fAc #sektor{display:block;flex:1 1 140px;min-width:0}
   .bar input[type=search]{flex:1 1 0} #fBtn{display:inline-flex}
-  .lsum{padding:10px 14px;gap:6px 12px;flex-wrap:nowrap} .lsum .lv{display:none} .lsum .lc{display:block;white-space:nowrap}
-  .lsum .lf{font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lsum{padding:10px 14px;gap:6px 12px;flex-wrap:wrap}.lsum>.ds-dugme{margin-left:auto} .lsum .lv{display:none} .lsum .lc{display:block;white-space:nowrap}
+  .lsum .lf{font-size:14px;min-width:0;flex:1 1 100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .lsum .odf{flex-wrap:wrap}
   .lsum:has(.odf){flex-wrap:wrap}
 }

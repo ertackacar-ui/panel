@@ -279,7 +279,8 @@
       '.gd-filt:has(>button[data-ga="alt-hepsi"]){display:grid;grid-template-columns:1fr 1fr;gap:8px}.gd-filt:has(>button[data-ga="alt-hepsi"])>button{margin:0!important;min-height:42px;white-space:nowrap}' +
       ':is(.wrap.wrap,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){font-size:16px!important}.wrap.wrap input[type=search]{min-height:44px}' +
       '.row-head h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.row-head{display:grid!important;grid-template-columns:minmax(0,1fr) 20px;column-gap:10px;row-gap:6px;align-items:center}.row-head>.rh{grid-column:1;grid-row:1}.row-head>.sd{grid-column:1;grid-row:2;justify-content:flex-start;margin:0!important;padding-left:0!important}.row-head>.ok{grid-column:2;grid-row:1/3;align-self:center;justify-self:end}' +
-      '.ds-gerili .mhead :is(#gizle2,#tema2){display:none!important}' +
+      // the day / night button stays in the phone bar next to Geri, and is also a row of the open menu (owner, 25 Dec 2026: "açık renk yapamıyorum, dönmüyor")
+      '.ds-gerili .mhead #gizle2{display:none!important}.sb-act.sb-act :is(#tema,#pfTema){display:flex!important}.wrap.wrap .bar>input{min-width:0;flex:1 1 0}' +
       // air on the phone (owner: "ekranlar çok sıkışık", decision 535): wider side margins, more room between and inside boxes
       '' +
       '.wrap.wrap :is(.gd-kasa,.lsum,.hero,.pf-kart,.pf-is,.adm,.kutu){padding:18px 16px}.wrap.wrap details:is(.hk,.gd-acil,.ist-bol,.io-l10)>summary{padding-top:16px;padding-bottom:16px}.wrap.wrap :is(#v,#vList,.gd-sayfa,#vIst,#vOzet)>*+*{margin-top:4px}' +
