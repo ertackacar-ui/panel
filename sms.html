@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Toplu SMS · Dijital Santral</title>
+<link rel="stylesheet" href="fonts/google-sans.css">
+<style>
+/* The Toplu SMS form a customer opens from the mail (decision 794). No login: the key in the link is the pass.
+   Everything from the server is written as text, never as HTML. Look: the offer page (teklif.html). */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:24px;color:#15223B;background:#FFFAEF;display:flex;flex-direction:column}
+header{flex:none;padding:14px 24px;border-bottom:1px solid #EEE9DD;background:#FFFAEF}
+header img{display:block;height:26px;width:auto}
+main{flex:1;min-height:0;overflow-y:auto;padding:24px}
+article{max-width:820px;margin:0 auto}
+.durum{margin:12vh auto 0;padding:24px 16px;text-align:center;max-width:480px;color:#455671}
+.durum b{display:block;font-size:20px;line-height:28px;font-weight:700;color:#15223B;margin-bottom:6px}
+.ust{margin:0;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.6px;color:#6045B4}
+h1{margin:2px 0 4px;font-size:28px;line-height:36px;font-weight:700;overflow-wrap:anywhere}
+#bilgi{margin:0 0 12px;font-size:14px;line-height:20px;color:#455671}
+.serit{height:5px;border-radius:3px;background:linear-gradient(90deg,#5470FE,#FF66C4);margin:0 0 20px}
+.uyari{margin:0 0 20px;padding:12px 16px;border:1px solid #E6C77A;border-left:4px solid #8a5a00;border-radius:10px;background:#fbf0d6;font-size:14px;line-height:20px}
+h2{margin:24px 0 8px;font-size:16px;line-height:24px;font-weight:700}
+section p{margin:0 0 8px}
+.soluk{font-size:13px;line-height:18px;color:#596985}
+.ac{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:10px;background:#101A33;color:#fff;font-size:16px;font-weight:700;text-decoration:none}.ac:focus-visible{outline:3px solid #B9A6FF;outline-offset:2px}
+.kutu{margin:0;padding:12px 16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff;font-size:14px;line-height:20px;font-weight:700}
+form{display:flex;flex-direction:column;gap:24px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin:0 0 4px;font-size:16px;line-height:24px;font-weight:700}
+.ip{margin:0 0 10px;font-size:14px;line-height:20px;color:#455671}
+label.al{display:block;font-size:13px;line-height:18px;color:#455671}
+input[type=text],textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;font:inherit;font-size:16px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;color:inherit}
+input[type=text]{height:44px} .bs{letter-spacing:.5px;font-weight:500}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pk label{position:relative;display:flex;flex-direction:column;padding:10px 12px;border:1px solid #EEE9DD;border-radius:10px;background:#fff;cursor:pointer}
+.pk input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pk b{font-size:16px;line-height:24px;font-weight:700;font-variant-numeric:tabular-nums} .pk span{font-size:14px;line-height:20px;color:#455671;font-variant-numeric:tabular-nums}
+.pk label:has(:checked){border-color:#6045B4;box-shadow:inset 0 0 0 1px #6045B4;background:#F3EFFC} .pk label:has(:focus-visible){outline:3px solid #6045B4;outline-offset:2px}
+.ik{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.tel{border:1px solid #EEE9DD;border-radius:16px;background:#fff;padding:12px 14px} .tel b{display:block;font-size:14px;line-height:20px;font-weight:700;overflow-wrap:anywhere} .tel p{margin:6px 0 0;padding:10px 12px;border-radius:4px 14px 14px 14px;background:#EEF1F6;font-size:14px;line-height:20px} .tel small{display:block;margin-top:6px;font-size:13px;color:#596985}
+.eks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #6045B4;outline-offset:2px}
+button{align-self:flex-start;height:48px;padding:0 24px;border:0;border-radius:10px;background:linear-gradient(90deg,#896eef,#cb6ad8);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16px;background:#fff;border:1px solid #cfc8b8;color:#15223B;font-weight:500}
+.hata{margin:0;font-size:14px;line-height:20px;color:#B3261E;font-weight:500}
+.tamam{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff}
+.tamam i{flex:none;width:34px;height:34px;border-radius:50%;background:#12805c;display:grid;place-items:center}
+.tamam i::before{content:"";width:14px;height:8px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-2px)}
+.tamam b{display:block;font-size:16px;line-height:24px} .tamam p{margin:0;font-size:14px;line-height:20px;color:#455671;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media (max-width:640px){header{padding:12px 16px} main{padding:16px} h1{font-size:22px;line-height:30px} .pk{grid-template-columns:repeat(2,minmax(0,1fr))} .ik,.eks{grid-template-columns:minmax(0,1fr)} button{width:100%}}
+</style>
+</head>
+<body>
+<header><img src="logo-lacivert.png" alt="Dijital Santral" width="208" height="26"></header>
+<main>
+  <div class="durum" id="durum"><b>Form Yükleniyor…</b></div>
+  <article id="sayfa" hidden>
+    <p class="ust">Toplu SMS</p>
+    <h1 id="firma"></h1>
+    <p id="bilgi"></p>
+    <div class="serit"></div>
+    <div class="tamam" id="tamam" role="status" hidden><i aria-hidden="true"></i><span><b id="tb"></b><p id="tp"></p></span></div>
+    <form id="fSahip" novalidate hidden>
+      <fieldset><legend>Başvuruyu Kimin Adına Yaptınız?</legend><p class="ip">KEP gönderiminde yazan firma unvanını ya da kişi adını, başvurudaki şekliyle yazın.</p>
+        <input type="text" id="sahip" maxlength="160" aria-label="Başvuru Sahibi" placeholder="Örnek: Örnek Ekspertiz Hizmetleri Ltd. Şti." autocomplete="organization"></fieldset>
+      <p class="hata" role="alert" hidden></p><button>Bilgiyi Gönder</button>
+    </form>
+    <form id="fPaket" novalidate hidden>
+      <fieldset><legend>1. SMS Paketiniz</legend><p class="ip">Fiyatlara KDV dahildir.</p><div class="pk" id="paketler"></div></fieldset>
+      <fieldset><legend>2. SMS Başlığınız</legend><p class="ip">Mesajlarınızda gönderen adı olarak görünür. En fazla 11 karakter; Türkçe harfler kendiliğinden çevrilir.</p>
+        <div class="ik"><label class="al">SMS Başlığı<input type="text" class="bs" id="baslik" maxlength="11" placeholder="ORNEKEKSPER" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+        <div class="tel" aria-hidden="true"><b id="onAd">ORNEKEKSPER</b><p>Sayın müşterimiz, dosyanız işleme alınmıştır.</p><small>Müşterinizin telefonunda böyle görünür.</small></div></div></fieldset>
+      <fieldset><legend>3. Eklemek İstedikleriniz</legend><p class="ip">Zorunlu değil. Birden çok başlık kullanacaksanız ya da bize bir notunuz varsa yazın.</p>
+        <div class="eks"><label class="al">Ek Başlık 1<input type="text" class="bs ek" maxlength="11" placeholder="ORNEKHASAR" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><label class="al">Ek Başlık 2<input type="text" class="bs ek" maxlength="11" autocomplete="off" autocapitalize="characters" spellcheck="false"></label></div>
+        <label class="al" style="margin-top:12px">Notunuz<textarea id="not" rows="3" maxlength="500"></textarea></label></fieldset>
+      <p class="hata" role="alert" hidden></p><button>Talebimi Gönder</button>
+    </form>
+    <section><h2>Destek</h2><p class="kutu">info@dijitalsantral.com</p></section>
+  </article>
+</main>
+<script>
+(() => {
+  const k = new URLSearchParams(location.search).get('k') || '', API = 'https://iktdtvkcvxstjqcpoqyl.supabase.co/functions/v1/sms-form', YAZ = 'info@dijitalsantral.com adresine yazabilir ya da e-postamızı yanıtlayabilirsiniz.';
+  const $ = (id) => document.getElementById(id), el = (tag, yazi) => { const e = document.createElement(tag); if (yazi !== undefined) e.textContent = yazi; return e; };
+  const durum = (b, m) => { $('durum').replaceChildren(el('b', b), m || ''); $('durum').hidden = false; $('sayfa').hidden = true; };
+  const tamam = (b, m) => { $('tb').textContent = b; $('tp').textContent = m; $('tamam').hidden = false; $('fSahip').hidden = $('fPaket').hidden = true; $('bilgi').textContent = ''; scrollTo(0, 0); };
+  const sms = (n) => Number(n).toLocaleString('tr-TR') + ' SMS';
+  // the operator takes capital Latin letters, digits and a few signs only
+  const HARF = { Ç: 'C', Ğ: 'G', İ: 'I', Ö: 'O', Ş: 'S', Ü: 'U' }, cevir = (s) => s.toLocaleUpperCase('tr').replace(/[ÇĞİÖŞÜ]/g, (c) => HARF[c]).replace(/[^A-Z0-9 .&-]/g, ''), uygun = (s) => /^[A-Z0-9][A-Z0-9 .&-]{1,9}[A-Z0-9]$/.test(s);
+  document.querySelectorAll('.bs').forEach((x) => x.addEventListener('input', () => { const y = cevir(x.value); if (y !== x.value) { const s = x.selectionStart; x.value = y; x.setSelectionRange(s, s); } if (x.id === 'baslik') $('onAd').textContent = y || 'ORNEKEKSPER'; }));
+  const SAHIP_OK = (s) => tamam('Bilginiz Alındı', `Başvuru sahibi: ${s}. Başvurunuzun işleme alınması için NAC Telekom'a haber vereceğiz; tanımlama bitince size paketleri göndereceğiz.`);
+  const PAKET_OK = (s) => tamam('Talebiniz Alındı', `Paket: ${sms(s.paket)} · SMS başlığı: ${[s.baslik, ...(s.ek || [])].join(', ')}. Tanımlama bitince size e-postayla haber vereceğiz.`);
+  function ciz(d) {
+    $('firma').textContent = d.firma || ''; $('durum').hidden = true; $('sayfa').hidden = false;
+    if (d.asama === 'sahip') { if (d.sahip) return SAHIP_OK(d.sahip); $('bilgi').textContent = 'Başvurunuzu NAC Telekom\'a bildirebilmemiz için tek bir bilgi yeterli.'; $('fSahip').hidden = false; return; }
+    if (d.asama === 'paket') { $('bilgi').textContent = 'Firma tanımınız tamamlandı. Paketinizi ve başlığınızı seçin, tanımlamayı hemen başlatalım.';
+      $('paketler').replaceChildren(...(d.paketler || []).map(([n, f]) => { const l = el('label'), i = el('input'); i.type = 'radio'; i.name = 'paket'; i.value = n; l.append(i, el('b', sms(n)), el('span', Number(f).toLocaleString('tr-TR') + ' TL')); return l; })); $('fPaket').hidden = false; return; }
+    if (d.secim) return PAKET_OK(d.secim); tamam('Bilgileriniz Tamam', 'Şu an sizden beklediğimiz bir bilgi yok. Sorularınız için ' + YAZ);
+  }
+  const HATA = { closed: 'Bu bilgi artık değiştirilemiyor. Düzeltme için ' + YAZ, invalid: 'Bilgiler kabul edilmedi. Lütfen kontrol edip yeniden deneyin.' };
+  const gonder = (f, topla) => f.addEventListener('submit', async (ev) => { ev.preventDefault(); const h = f.querySelector('.hata'), b = f.querySelector('button'), eski = b.textContent, n = (x, alan) => { h.textContent = x; h.hidden = false; alan?.focus(); };
+    const v = topla(n); if (!v) return; h.hidden = true; b.disabled = true; b.textContent = 'Gönderiliyor…';
+    try { const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k, ...v }) }), d = await r.json().catch(() => ({})); if (!r.ok || !d.ok) throw new Error(d.code || 'x'); v.asama === 'sahip' ? SAHIP_OK(v.sahip) : PAKET_OK(v); }
+    catch (e) { b.disabled = false; b.textContent = eski; n(HATA[e.message] || 'Gönderilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.'); } });
+  gonder($('fSahip'), (n) => { const s = $('sahip').value.replace(/\s+/g, ' ').trim(); return s.length < 3 ? n('Lütfen başvuru sahibinin adını yazın.', $('sahip')) : { asama: 'sahip', sahip: s }; });
+  gonder($('fPaket'), (n) => { const p = document.querySelector('[name=paket]:checked'), s = $('baslik').value.trim(), E = [...document.querySelectorAll('.ek')], kotu = E.find((x) => x.value.trim() && !uygun(x.value.trim()));
+    if (!p) return n('Lütfen bir paket seçin.', document.querySelector('[name=paket]')); if (!uygun(s)) return n('SMS başlığı 3 ile 11 karakter arasında olmalı.', $('baslik')); if (kotu) return n('Ek başlık 3 ile 11 karakter arasında olmalı.', kotu);
+    return { asama: 'paket', paket: Number(p.value), baslik: s, ek: E.map((x) => x.value.trim()).filter((x) => x && x !== s), not: $('not').value.trim() }; });
+  if (!/^[0-9a-f]{48}$/.test(k)) return durum('Bağlantı Geçersiz', 'Lütfen e-postadaki düğmeye yeniden tıklayın ya da ' + YAZ);
+  fetch(API + '?k=' + k).then((r) => r.ok ? r.json() : Promise.reject(r.status)).then(ciz).catch((e) => durum(e === 404 ? 'Form Bulunamadı' : 'Form Açılamadı', e === 404 ? 'Bu bağlantı artık geçerli değil. Bize ' + YAZ : 'İnternet bağlantınızı kontrol edip sayfayı yenileyin.'));
+})();
+</script>
+</body>
+</html>
