@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=174">
-<script src="moduller.js?v=174"></script>
+<link rel="stylesheet" href="kalip.css?v=175">
+<script src="moduller.js?v=175"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2727,7 +2727,7 @@ const Isler = (() => {
   const SF = {}, SMSF = { sms_basvuru: 'Başvuru Bilgisini Yaz', sms_sahip: 'Başvuru Bilgisini Yaz', sms_paket: 'Paketi ve Başlığı Seç' };
   // What goes to the operator. A missing value is a visible gap, and a text with a gap never leaves the card.
   const smsTalep = (i, tur) => { const m = S.musteri.find((x) => x.id === i.musteri_id), { p, baslik, ek, notu, sahip } = smsSecim(i);
-    if (tur === 'basvuru') return ['Merhaba,', '', 'Aşağıdaki firma, toplu SMS hizmeti başvurusunu ve evraklarını KEP üzerinden nac@hs03.kep.tr adresinize göndermiştir. Başvurunun işleme alınmasını rica ederiz.', '', `Firma: ${m?.unvan || m?.ad || '[Firma Adı Yok]'}`, ...(m?.vergi_no ? [`Vergi No: ${m.vergi_no}`] : []), `Başvuru Sahibi: ${sahip || '[Başvuru Sahibi Yok]'}`, '', 'Firma tanımı tamamlandığında bu e-postayı yanıtlayarak bize bilgi verirseniz paket ve SMS başlığı bilgilerini hemen iletiriz.', '', 'Teşekkür eder, iyi çalışmalar dileriz.', 'Dijital Santral'].join('\n');
+    if (tur === 'basvuru') return ['Merhaba,', '', 'Aşağıdaki firma, toplu SMS hizmeti başvurusunu ve evraklarını KEP üzerinden size göndermiştir. Başvurunun işleme alınmasını rica ederiz.', '', `Firma: ${m?.unvan || m?.ad || '[Firma Adı Yok]'}`, ...(m?.vergi_no ? [`Vergi No: ${m.vergi_no}`] : []), `Başvuru Sahibi: ${sahip || '[Başvuru Sahibi Yok]'}`, '', 'Firma tanımı tamamlandığında bu e-postayı yanıtlayarak bize bilgi verirseniz paket ve SMS başlığı bilgilerini hemen iletiriz.', '', 'Teşekkür eder, iyi çalışmalar dileriz.', 'Dijital Santral'].join('\n');
     return ['Merhaba,', '', 'Aşağıdaki firma için toplu SMS paketinin ve başlığının tanımlanmasını rica ederiz.', '', `Firma: ${m?.unvan || m?.ad || '[Firma Adı Yok]'}`, ...(m?.vergi_no ? [`Vergi No: ${m.vergi_no}`] : []), `Paket: ${p ? smsAd(p.n) : '[Paket Yok]'}`, `SMS Başlığı: ${baslik || '[Başlık Yok]'}`, ...(ek.length ? [`Ek Başlık: ${ek.join(', ')}`] : []), ...(notu ? [`Müşterinin Notu: ${notu.replace(/\s+/g, ' ')}`] : []), '', 'Tanımlama tamamlandığında bu e-postayı yanıtlayarak bize bilgi vermenizi rica ederiz.', '', 'Teşekkür eder, iyi çalışmalar dileriz.', 'Dijital Santral'].join('\n'); };
   // The request to the operator leaves from the panel in the one mail template, after a preview; a Gmail window cannot carry
   // the template (decision 702). Recipient and copies come from Ayarlar (portfoy_ayar 'sms_paketleri'), never from code.
