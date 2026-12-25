@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=171">
-<script src="moduller.js?v=171"></script>
+<link rel="stylesheet" href="kalip.css?v=172">
+<script src="moduller.js?v=172"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -4102,7 +4102,9 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
     const o = onceki && D.satis_teklif.find((x) => x.id === onceki);
     let st = { aday_id: o?.aday_id || aday_id || null, musteri_id: o?.musteri_id || musteri_id || null, otomatik_odeme: o?.otomatik_odeme ?? true, kur: o?.kur || piyasaKuru(), gecerlilik: gun15(), sablon: o ? o.sablon : 'Yeni Müşteri Kurulumu', not_metni: o?.not_metni || '', ucretsiz_ay: o?.ucretsiz_ay || 0, taksit: o?.taksit || 0, fatura: o?.fatura || 'aylik', yillik_indirim: Number(o?.yillik_indirim) || 0,
       kalem: o ? topla(satirlar(o).map((k) => ({ urun_id: k.urun_id, adet: k.adet, indirim: k.indirim, ek: !!k.ek }))) : [],
-      // Lines carried over from the previous version keep its price (the server does the same).
+      // Lines carried over from the previous version: an offer the customer has seen keeps its price, a draft takes today's list price;
+      // the owner can switch either way (decision 790; the server does what guncel_fiyat says).
+      guncel: o?.durum === 'taslak',
       eski: o ? Object.fromEntries(satirlar(o).filter((k) => k.fiyat != null).map((k) => [k.urun_id, k.fiyat])) : {} };
     const HS = window.SatisHesap, adi = (k) => D.satis_urun.find((u) => u.id === k.urun_id)?.ad || '', olur = (k) => cihazMi(k.urun_id) && HS.kampanyaOlur(adi(k));
     // the device campaign the owner picks by name (decision 777); a picked campaign keeps its free count right when the count changes
@@ -4111,7 +4113,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
     // the rented MikroTik brings its own setup line with it, and takes it away when it leaves (decision 779); the owner can still change it
     const kiraMi = (u, kat) => u?.kategori === kat && /kiral[ıi]k/i.test(u.ad), kiraKur = () => satilik.find((u) => kiraMi(u, 'kurulum')), urunu = (id) => D.satis_urun.find((u) => u.id === id);
     const oto = () => st.fatura !== 'yillik' && st.otomatik_odeme;   // paid a year ahead, the 3% is not added on top
-    const birim = (id) => st.eski[id] ?? fiyat(id)?.fiyat;
+    const birim = (id) => (st.guncel ? null : st.eski[id]) ?? fiyat(id)?.fiyat;
     // "Mevcuda Ek" is offered only for a service the chosen customer already takes; otherwise the line simply sets the service.
     const HZK = ['santral', 'ses', 'vpn', 'internet', 'metro', 'ngn', 'cagri_merkezi', 'entegrasyon'];
     const ekOlur = (k) => { const u = D.satis_urun.find((x) => x.id === k.urun_id), tur = u.kategori === 'metro' ? 'internet' : u.kategori;
@@ -4137,6 +4139,8 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
         <td class="n">${tutarYaz(k)}</td><td class="tk-sil"><button type="button" class="ds-dugme sade tehlike kucuk" data-tsil="${i}">Sil</button></td></tr>`;
       // the lines, in the order of the kinds; each says its kind in its small text
       $('#tSat').innerHTML = GRUP.map(([g, ad]) => ks.map((k, i) => grubu(k.kategori) === g ? satir(k, i, g, ad) : '').join('')).join('') || '<tr><td colspan="5" style="color:var(--muted)">Henüz kalem eklenmedi.</td></tr>';
+      const dg = [...new Map(ks.filter((k) => st.eski[k.urun_id] != null && fiyat(k.urun_id)?.fiyat != null && Number(st.eski[k.urun_id]) !== Number(fiyat(k.urun_id).fiyat)).map((k) => [k.urun_id, k])).values()];
+      $('#tFiyat').hidden = !dg.length; $('#tFiyat').innerHTML = !dg.length ? '' : `<span>${st.guncel ? 'Güncel liste fiyatı kullanılıyor' : 'Bu teklifte eski fiyat duruyor'}: ${dg.map((k) => `${esc(k.ad)} ${para(st.eski[k.urun_id], k.para)} → ${para(fiyat(k.urun_id).fiyat, k.para)}`).join('; ')}</span> <button type="button" class="ds-dugme kucuk" data-tguncel>${st.guncel ? 'Eski Fiyatları Kullan' : 'Güncel Fiyatları Al'}</button>`;
       $('#tKira').hidden = !(ks.some((k) => kiraMi(k, 'vpn')) && ks.some((k) => k.kategori === 'kurulum' && /router/i.test(k.ad)));   // decision 779
       $('#lKur').hidden = !usd; $('#lOto').hidden = st.fatura === 'yillik'; $('#lYil').hidden = st.fatura !== 'yillik';
       topYaz(top, h); };
@@ -4164,6 +4168,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
         <label id="lKur" hidden>Dolar Kuru (1 USD)<input name="kur" inputmode="decimal" value="${st.kur ?? ''}"></label></div></section>
       <section class="ds-bolum dizi" id="tKal"><b class="tk-b">Kalemler</b><div class="tk-iz">${ekleKutu}</div>
         <div class="pf-tw"><table class="tbl"><thead><tr><th>Kalem</th><th>Adet</th><th>İndirim %</th><th class="n">Toplam</th><th></th></tr></thead><tbody id="tSat"></tbody></table></div></section>
+      <div class="note" id="tFiyat" hidden></div>
       <div class="note" id="tKira" hidden>Kiralık MikroTik seçili: 499 dolarlık Router Kurulumu kiralıkta alınmaz, o satırı silin. Kiralık kurulumu ayrıca ekli.</div>
       <div id="tTop"></div>
       <label>Hitap Edilecek Kişi (Boşsa Yetkili)<input name="not_metni" value="${esc(st.not_metni)}"></label>
@@ -4185,7 +4190,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
         else if (e.target.dataset.tekle && e.target.value) { const v = e.target.value, var_ = st.kalem.find((k) => k.urun_id === v); if (var_) { var_.adet += 1; kmpUygula(var_); } else { st.kalem.push({ urun_id: v, adet: 1, indirim: 0, ucretsiz: 0 }); const kk = kiraMi(urunu(v), 'vpn') && kiraKur(); if (kk && !st.kalem.some((k) => k.urun_id === kk.id)) st.kalem.push({ urun_id: kk.id, adet: 1, indirim: 0, ucretsiz: 0 }); } e.target.value = ''; ciz2(); }
         // a free count typed past the count shows what was kept
         else if (e.target.dataset.tucr != null) e.target.value = st.kalem[e.target.dataset.tucr].ucretsiz || 0; };
-      d.onclick = (e) => { const b = e.target.closest('[data-tsil]'); if (b) { const [g] = st.kalem.splice(Number(b.dataset.tsil), 1); if (kiraMi(urunu(g.urun_id), 'vpn')) st.kalem = st.kalem.filter((k) => !kiraMi(urunu(k.urun_id), 'kurulum')); ciz2(); } };
+      d.onclick = (e) => { if (e.target.closest('[data-tguncel]')) { st.guncel = !st.guncel; return ciz2(); } const b = e.target.closest('[data-tsil]'); if (b) { const [g] = st.kalem.splice(Number(b.dataset.tsil), 1); if (kiraMi(urunu(g.urun_id), 'vpn')) st.kalem = st.kalem.filter((k) => !kiraMi(urunu(k.urun_id), 'kurulum')); ciz2(); } };
       // the PDF as it would be, before anything is saved: the same data builder, the lines straight from the form
       $('#tOn').onclick = async () => { const n = $('#kHata'), v = Object.fromEntries(new FormData($('#fTeklif'))); n.hidden = true;
         try { if (!st.aday_id && !st.musteri_id) throw new Error('Firmayı seçin.'); if (!st.kalem.length) throw new Error('En az bir ürün ekleyin.');
@@ -4200,7 +4205,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
           const fiyatsiz = st.kalem.find((k) => birim(k.urun_id) == null); if (fiyatsiz) throw new Error('Fiyatı olmayan ürün teklife eklenemez: ' + D.satis_urun.find((u) => u.id === fiyatsiz.urun_id).ad);
           const { top, hata: h } = hesapla(); if (!top) throw new Error(h || 'Hesaplanamadı.');
           // One server call saves the quote with all its lines and prices, or nothing.
-          const t = await P.api.rpc('satis_teklif_kaydet', { p: { aday_id: st.aday_id, musteri_id: st.musteri_id, onceki_id: o?.id || null, otomatik_odeme: oto(), kur: st.kur, ucretsiz_ay: st.ucretsiz_ay, taksit: st.taksit, fatura: st.fatura, yillik_indirim: st.yillik_indirim,
+          const t = await P.api.rpc('satis_teklif_kaydet', { p: { aday_id: st.aday_id, musteri_id: st.musteri_id, onceki_id: o?.id || null, guncel_fiyat: !!(o && st.guncel), otomatik_odeme: oto(), kur: st.kur, ucretsiz_ay: st.ucretsiz_ay, taksit: st.taksit, fatura: st.fatura, yillik_indirim: st.yillik_indirim,
             gecerlilik: v.gecerlilik || null, sablon: v.sablon || null, not_metni: v.not_metni || null, kalemler: st.kalem.flatMap(ac).map((k) => ({ urun_id: k.urun_id, adet: k.adet, indirim: k.indirim || 0, ek: !!k.ek && ekOlur(k) })) } });
           await tazele(); uyar('Teklif kaydedildi.', true); teklifKart(t.id);
         } catch (e) { n.textContent = hataMetni(e); n.hidden = false; } };
@@ -4240,12 +4245,15 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
   const SUNUM_HATA = { bad_name: 'Firma adında sunuma yazılamayan bir işaret var; adı düzeltin.', not_found: 'Bu sektörün sunumu henüz hazır değil.', invalid_request: 'Sunumdaki firma adını yazın (2 ile 60 harf arası).', unauthorized: 'Sunumu yalnız yönetici ve muhasebe alabilir.' };
   const sunumAl = async (sektor, tema, ad) => { try { return { ad: sunumAdi(ad), veri: await P.api.sunumPdf(sektor, tema, ad) }; }
     catch (e) { throw new Error((e?.message === 'bad_name' && e.harf ? `Firma adındaki "${e.harf}" sunuma yazılamıyor; adı düzeltin.` : SUNUM_HATA[e?.message]) || 'Sunum sunucudan alınamadı. Biraz sonra yeniden deneyin.'); } };
+  // opens the deck in its own tab: the tab at the click, the file when it arrives (a blocked or failed one is closed and said)
+  const sunumGoster = async (sektor, tema, ad) => { const w = window.open('', '_blank'); if (!w) throw new Error('Tarayıcı yeni pencereyi engelledi; açılır pencerelere izin verin.');
+    try { b64Ac(w, (await sunumAl(sektor, tema, ad)).veri); } catch (e) { try { w.close(); } catch {} throw e; } };
   const b64Ac = (w, veri) => { const b = atob(veri), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); w.location.href = URL.createObjectURL(new Blob([u], { type: 'application/pdf' })); };
 
   // One window for a mail the owner sends from Satış (an offer, a presentation): who it goes to, the running conversation or a new
   // subject, the message and the attachment; then a preview of the very mail, and Gönder. Nothing leaves before that last press.
   // hazirla: asked for before the preview, its result goes into mail() · ekler: the attachments, fetched at Gönder · bitti: after it has left
-  function mailPencere({ baslik, alt, mid, aday, adresler, konu, metin, ekAd, ekstra = '', pdfGor, hazirla, mail, ekler, geri, bitti, ekHata }) {
+  function mailPencere({ baslik, alt, mid, aday, adresler, konu, metin, ekAd, ekstra = '', pdfGor, gorAd = 'PDF\'i Gör', sunumEk, sunumGor, hazirla, mail, ekler, geri, bitti, ekHata }) {
     const d = pencere(`<div class="dlg"><h3>${baslik}</h3>
       <span style="color:var(--muted);font-size:13px">${alt}</span>
       ${adresler.length ? `<label>Kime<select id="tgKime">${adresler.map((x) => `<option>${esc(x)}</option>`).join('')}</select></label>
@@ -4253,14 +4261,18 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
       <label id="tgKonuL">Konu<input id="tgKonu" maxlength="160" value="${esc(konu)}"></label>` : `<div class="note">${mid ? 'Firmanın' : 'Adayın'} e-posta adresi yok. Önce ${mid ? 'firma kartına' : 'aday kartına'} e-posta adresini ekleyin.</div>`}
       ${ekstra}
       <label>Mesaj<textarea id="tgMetin" rows="6">${esc(metin)}</textarea></label>
-      <div class="pf-sat"><span>Ek: <b id="tgEk" data-ham>${esc(ekAd(null))}</b></span><button type="button" class="ds-dugme" id="tgPdf">PDF'i Gör</button></div>
+      <div class="pf-sat"><span>Ek: <b id="tgEk" data-ham>${esc(ekAd(null))}</b></span><button type="button" class="ds-dugme" id="tgPdf">${gorAd}</button></div>
+      ${sunumEk ? '<div class="pf-sat" id="tgSunumS" hidden><span>Ek: <b id="tgSunumAd" data-ham></b></span><button type="button" class="ds-dugme" id="tgSunumGor">Sunumu Gör</button></div>' : ''}
       <div class="note" id="tgNot" hidden></div>
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="ds-dugme" id="tgGeri">Kapat</button><button type="button" class="ds-dugme ana" id="tgIleri" ${adresler.length ? '' : 'disabled'}>Önizle ve Gönder</button></div></div>`, () => {});
     const not = (x) => { const n = $('#tgNot', d); n.textContent = x; n.hidden = !x; };
     // the window element is shared: its handlers are set, not added (pencere clears them at the next opening)
-    $('#tgEk', d).textContent = ekAd(d); d.oninput = d.onchange = () => { if ($('#tgEk', d)) $('#tgEk', d).textContent = ekAd(d); };
+    // the first row names what its button opens; an added deck has its own row and button (decision 789)
+    const ekYaz = () => { if (!$('#tgEk', d)) return; const s = sunumEk?.(d) || ''; $('#tgEk', d).textContent = s ? ekAd(d).replace(' + ' + s, '') : ekAd(d); if (sunumEk) { $('#tgSunumS', d).hidden = !s; $('#tgSunumAd', d).textContent = s; } };
+    ekYaz(); d.oninput = d.onchange = ekYaz;
     $('#tgGeri', d).onclick = geri || (() => d.close());
     $('#tgPdf', d).onclick = async () => { not(''); try { await pdfGor(d); } catch (e) { not(e.message); } };
+    if (sunumEk) $('#tgSunumGor', d).onclick = async () => { not(''); try { await sunumGor(d); } catch (e) { not(e.message); } };
     if (!adresler.length) return d;
     // A running conversation the customer wrote in is chosen by itself; a new subject only when the owner picks it.
     let YZ = [];
@@ -4301,6 +4313,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
       // the sector's presentation can travel with the offer (owner: "teklifin içinde sunum dosyası gönder")
       ekstra: `<label>Teklif Görünümü<select id="tgTema"><option value="">Açık</option><option value="koyu">Koyu</option></select></label>` + (sunumVar ? `<label>Tanıtım Sunumu<select id="tgSunum"><option value="">Eklenmesin</option>${Object.entries(TEMA).map(([k, l]) => `<option value="${k}">${SUNUM[sektor]} Sunumu · ${l}</option>`).join('')}</select></label>` : ''),
       ekAd: (d) => pdfAdi(t) + (tema(d) ? ' + ' + sunumAdi(firmaKisa(firmaAd)) : ''),
+      sunumEk: sunumVar ? (d) => tema(d) ? sunumAdi(firmaKisa(firmaAd)) : '' : null, sunumGor: (d) => sunumGoster(sektor, tema(d), firmaKisa(firmaAd)), gorAd: 'Teklifi Gör',
       pdfGor: (d) => pdfGoster(t, null, $('#tgTema', d)?.value), geri: () => teklifKart(t.id),
       // the link is asked for now, so the preview shows the very button the customer will get; without it no mail is prepared
       hazirla: async (d) => { let k; try { k = await P.api.teklifLink(t.id, { ...v, ...($('#tgTema', d)?.value === 'koyu' ? { tema: 'koyu' } : {}) }); } catch { k = ''; } if (!/^[0-9a-f]{48}$/.test(k || '')) throw new Error('Onay bağlantısı hazırlanamadı; mail hazırlanmadı. Biraz sonra yeniden deneyin.'); return k; },
@@ -4324,8 +4337,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
         <label>Sunumdaki Firma Adı<input id="sgAd" data-ham maxlength="60" value="${esc(firmaKisa(kim.ad))}"></label>
         ${SUNUM[kim.sektor] ? '' : `<div class="note">Bu firmanın sektörü ${esc(SEKTOR[kim.sektor] || 'belirsiz')}; o sektörün sunumu henüz hazır değil.</div>`}`,
       ekAd: (d) => sunumAdi(deger(d).ad || '…'),
-      pdfGor: async (d) => { adDenet(d); const w = window.open('', '_blank'); if (!w) throw new Error('Tarayıcı yeni pencereyi engelledi; açılır pencerelere izin verin.');
-        try { const { sektor, tema, ad } = deger(d); b64Ac(w, (await sunumAl(sektor, tema, ad)).veri); } catch (e) { try { w.close(); } catch {} throw e; } },
+      pdfGor: async (d) => { adDenet(d); const { sektor, tema, ad } = deger(d); await sunumGoster(sektor, tema, ad); }, gorAd: 'Sunumu Gör',
       hazirla: async (d) => { adDenet(d); },
       mail: (ust, _, d) => `@ TANITIM · ${deger(d).ad}\n# Dijital Santral Tanıtım Sunumu\n${ust.trim()}\n\nSorularınız için bu e-postayı yanıtlayabilir ya da **0850 515 0404** numaralı WhatsApp destek hattımıza yazabilirsiniz.`,
       ekler: async (d) => { const { sektor, tema, ad } = deger(d); return [await sunumAl(sektor, tema, ad)]; },
