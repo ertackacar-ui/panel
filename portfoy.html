@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=164">
-<script src="moduller.js?v=164"></script>
+<link rel="stylesheet" href="kalip.css?v=165">
+<script src="moduller.js?v=165"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -3649,14 +3649,14 @@ const Isler = (() => {
 // Satış price arithmetic. Pure functions, no dependencies: used by the page (window.SatisHesap) and by node --test.
 // kdv: 'haric' = price before VAT, 'dahil' = VAT included, 'vergi_dahil' = all taxes included (shown as is, not split).
 const SatisHesap = (() => {
-  const KDV = 0.2;
+  const KDV = 0.2, OTO = 3;   // OTO: automatic-payment discount on monthly lines, in percent (owner, 25 Dec 2026; it was 10)
   const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
 
   const kalem = ({ fiyat, kdv, periyot, adet = 1, indirim = 0, para = 'TRY', kur, otomatikOdeme = false }) => {
     let f = Number(fiyat);
     if (para === 'USD') { if (!(kur > 0)) throw new Error('Kur Girilmedi'); f *= kur; }
     f *= 1 - (Number(indirim) || 0) / 100;
-    if (otomatikOdeme && periyot === 'aylik') f *= 0.9;
+    if (otomatikOdeme && periyot === 'aylik') f *= 1 - OTO / 100;
     let birimHaric, birimDahil;
     if (kdv === 'haric') { birimHaric = r2(f); birimDahil = r2(birimHaric * (1 + KDV)); }
     else if (kdv === 'dahil') { birimDahil = r2(f); birimHaric = r2(birimDahil / (1 + KDV)); }
@@ -3680,7 +3680,7 @@ const SatisHesap = (() => {
   const adNormal = (s) => String(s ?? '').toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/[^\p{L}\p{N}]+/gu, ' ').split(' ').filter((w) => w && !EK.has(w)).join(' ');
   const tel10 = (s) => String(s ?? '').replace(/\D/g, '').slice(-10);
 
-  return { kalem, teklif, adNormal, tel10 };
+  return { kalem, teklif, adNormal, tel10, otoYuzde: OTO };
 })();
 if (typeof module !== 'undefined') module.exports = SatisHesap;
 else window.SatisHesap = SatisHesap;
@@ -3688,7 +3688,8 @@ else window.SatisHesap = SatisHesap;
 // Quote as a printable A4 document in the brand colours: page 1 a dark navy cover, page 2 the whole offer.
 // This is the "teklif" template the owner approved on 15 Dec 2026 (decision 498). Opened in a new window; the browser's print dialog saves it as PDF.
 // The window title is "<Müşteri> - Dijital Santral Iletisim Cozumu", so the saved file name comes out right.
-// Prices always print (the PDF is for the customer), even when amounts are hidden on screen. Amounts are VAT-inclusive.
+// Prices always print (the PDF is for the customer), even when amounts are hidden on screen. One-time lines are written before VAT with the
+// VAT-inclusive total under them; monthly services are VAT-inclusive (owner, 25 Dec 2026, decision 768).
 window.TeklifPdf = (() => {
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const tl = (n) => Number(n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
@@ -3714,6 +3715,7 @@ window.TeklifPdf = (() => {
   // The campaigns an offer carries (decision 716), read from the offer itself so the customer sees what was given and
   // that each comes with its contract. sozlesme: the contract's name where one exists; the note under the list covers the rest.
   const KAMPANYA_NOT = 'Kampanyalar, teklif onayından sonra onayınıza sunulacak hizmet ve kampanya sözleşmelerindeki koşullarla geçerlidir.';
+  const oto = () => window.SatisHesap?.otoYuzde || 3;   // the automatic-payment discount, in percent (one place: satis-hesap.js)
   const kampanyalar = (t, satirlar, p, ucretsizAy) => {
     const L = [], cok = (a) => a.length > 3 ? a.slice(0, 3).join('; ') + ` ve ${a.length - 3} kalem daha` : a.join('; ');
     const bedava = satirlar.filter((s) => s.kategori === 'cihaz' && Number(s.indirim) >= 100);
@@ -3721,28 +3723,73 @@ window.TeklifPdf = (() => {
     if (bedava.length) L.push({ ad: 'Ücretsiz Cihaz Kampanyası', metin: cok(bedava.map((s) => `${s.adet} adet ${s.ad} ücretsiz`)) + '.', sozlesme: 'Ücretsiz Cihaz Kampanyası Sözleşmesi' });
     if (indirimli.length) L.push({ ad: 'İndirim Kampanyası', metin: cok(indirimli.map((s) => `${s.ad}: ${Number(s.indirim) >= 100 ? 'ücretsiz' : '%' + s.indirim + ' indirim'}`)) + '.', sozlesme: 'İndirim Kampanyası Sözleşmesi' });
     if (ucretsizAy > 0 && p.ay > 0) L.push({ ad: `12 Ay Hizmet, ${p.odenenAy} Aylık Bedel`, metin: `İlk yıl ${tl(p.ay)} × ${p.odenenAy} ay = ${tl(p.ay * p.odenenAy)} (${ucretsizAy} ay ücretsiz, ${tl(p.avantaj)} avantaj).`, sozlesme: '' });
-    if (t.otomatik_odeme) L.push({ ad: 'Otomatik Ödeme İndirimi', metin: 'Otomatik ödeme talimatı verildiği için aylık hizmetlerde %10 indirim uygulanmıştır.', sozlesme: '' });
+    if (t.otomatik_odeme) L.push({ ad: 'Otomatik Ödeme İndirimi', metin: `Otomatik ödeme talimatı verildiği için aylık hizmetlerde %${oto()} indirim uygulanmıştır.`, sozlesme: '' });
     return L;
   };
 
-  // t: quote row (no, surum, olusturma, gecerlilik, otomatik_odeme, kur, ucretsiz_ay?, taksit?) · satirlar: [{ad, kategori, periyot, adet, kdv, para, fiyat, indirim, hesap:{birimHaric,birimDahil,toplamHaric,toplamDahil}}]
+  // What an offer must say besides its prices (decision 768): how it is paid, what happens after the first year, and which
+  // papers the customer will be asked to approve. Every sentence follows the offer itself; none is printed for a thing it does not carry.
+  // The terms are the owner's own rules (half at approval and half at setup; invoices on the 1st, due on the 7th; 12 months, then the list price).
+  const sartlar = (t, satirlar, p, kl) => {
+    const yillik = t.fatura === 'yillik', yeniMusteri = t.sablon === 'Yeni Müşteri Kurulumu' || !t.musteri_id;
+    const vpn = satirlar.some((s) => s.kategori === 'vpn' || /vpn/i.test(s.ad)), cihaz = satirlar.some((s) => s.kategori === 'cihaz');
+    const odeme = [
+      p.taksit ? `Genel toplam ${p.taksit} eşit taksitte faturalanır.` : p.tek > 0 ? 'Tek seferlik donanım ve kurulum bedelinin yarısı teklif onayında, kalanı kurulum tamamlandığında faturalanır.' : '',
+      p.taksit || !p.ay ? '' : yillik ? `Hizmet bedeli yıllık peşin faturalanır${p.odenenAy < 12 ? `: 12 ay hizmet için ${p.odenenAy} aylık bedel ödenir` : ''}.` : 'Aylık hizmet faturaları her ayın 1\'inde düzenlenir; son ödeme tarihi ayın 7\'sidir.',
+      'Ödeme; kartla otomatik ödeme talimatı, ödeme bağlantısı ya da havale/EFT ile yapılabilir.',
+      t.otomatik_odeme ? `Otomatik ödeme talimatı sürdükçe aylık hizmet bedellerinde %${oto()} indirim uygulanır; talimat iptal edilirse indirim sona erer.` : '',
+      p.ay ? 'Paket dışı kullanım (dakika ve SMS aşımı) ve sonradan alınan ek hizmetler ayrıca faturalanır.' : '',
+      t.gecerlilik ? `Bu teklif ${tarih(t.gecerlilik)} tarihine kadar geçerlidir.` : ''].filter(Boolean);
+    const sure = yeniMusteri && p.ay ? ['Hizmet 12 ay taahhütle verilir; süre, hizmetin başladığı tarihten sayılır.',
+      'Süre sonunda taraflardan biri en az 30 gün önce bildirmedikçe hizmet 12 ay daha uzar.',
+      'Yenileme döneminde güncel fiyat listesi uygulanır; fiyat değişikliği en az 30 gün önce bildirilir.',
+      ...(kl.length ? ['Bu teklifteki indirim ve kampanyalar ilk 12 ay için geçerlidir; yenilemede kendiliğinden devam etmez.'] : [])] : [];
+    const soz = [...(yeniMusteri ? ['Santral Hizmet Sözleşmesi (KVKK Aydınlatma Metni ile)'] : []), ...kl.map((k) => k.sozlesme).filter(Boolean),
+      ...(vpn ? ['VPN Hizmeti Kullanım ve Sorumluluk Sözleşmesi'] : []), ...(t.otomatik_odeme ? ['Otomatik Ödeme Talimatı'] : []), ...(cihaz ? ['Cihaz Teslim Formu (cihazlar teslim edildikten sonra)'] : [])];
+    return [{ baslik: 'Ödeme Şartları', madde: odeme }, ...(sure.length ? [{ baslik: 'Süre ve Yenileme', madde: sure }] : []),
+      ...(soz.length ? [{ baslik: 'Onayınıza Sunulacak Sözleşmeler', madde: soz, not: 'Belgeler teklif onayından sonra tek pakette, çevrimiçi onayınıza sunulur; ıslak imza ya da kaşe gerekmez.' }] : [])];
+  };
+
+  // The offer as plain data: every amount and every sentence is already written out, so the print page below and the server's
+  // real PDF (decision 715) only draw it and can never disagree.
+  // t: quote row (no, surum, olusturma, gecerlilik, otomatik_odeme, kur, ucretsiz_ay?, taksit?, fatura?, sablon?, musteri_id?) · satirlar: [{ad, kategori, periyot, adet, kdv, para, fiyat, indirim, hesap:{birimHaric,birimDahil,toplamHaric,toplamDahil}}]
   // toplam: SatisHesap.teklif result · firma: {ad, yetkili, ihtiyac}
-  const html = ({ t, satirlar, toplam, firma }) => {
+  const veri = ({ t, satirlar, toplam, firma }) => {
     const ucretsizAy = Math.max(0, Math.min(12, Math.floor(Number(t.ucretsiz_ay) || 0)));
     const p = plan(toplam, ucretsizAy, Number(t.taksit) || 0);
-    const tekSat = satirlar.filter((s) => s.periyot === 'tek'), aySat = satirlar.filter((s) => s.periyot === 'aylik'), yilSat = satirlar.filter((s) => s.periyot === 'yillik');
+    const adYaz = (s) => { s = String(s || ''); return window.dsAdYaz ? window.dsAdYaz(s) : s; };   // names stored in capitals read as the panel shows them
     const bedava = (s) => Number(s.indirim) >= 100 || !s.hesap.toplamDahil;
-    const usd = satirlar.some((s) => s.para === 'USD');
     const kur = Number(t.kur) ? Number(t.kur).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) : '';
-    const tutar = (s) => bedava(s) ? '<b>Ücretsiz</b>' : tl(s.hesap.toplamDahil);
-    const ad = (s) => `${esc(s.ad)}${s.para === 'USD' && kur ? `<br><span class="not">${Number(s.fiyat).toLocaleString('tr-TR')} USD × ${kur} TL</span>` : ''}${Number(s.indirim) > 0 && Number(s.indirim) < 100 ? ` <span class="not">(%${s.indirim} indirim)</span>` : ''}`;
-    const vpn = satirlar.some((s) => /vpn/i.test(s.ad));
-    const tasima = t.sablon === 'Yeni Müşteri Kurulumu' || satirlar.some((s) => /ta[sş][ıi]ma/i.test(s.ad));
-    const cihaz = satirlar.some((s) => s.kategori === 'cihaz');
-    const tablo = (bas, sat, adetli, topEtiket, top) => sat.length ? `<table><thead><tr><th>${bas}</th>${adetli ? '<th class="n">Adet</th>' : ''}<th class="n">Tutar (KDV Dahil)</th></tr></thead><tbody>${sat.map((s) => `<tr><td>${ad(s)}</td>${adetli ? `<td class="n">${s.adet}</td>` : ''}<td class="n">${tutar(s)}</td></tr>`).join('')}<tr class="t"><td>${topEtiket} (KDV Dahil)</td>${adetli ? '<td></td>' : ''}<td class="n">${top ? tl(top) : 'Ücretsiz'}</td></tr></tbody></table>` : '';
-    const kl = kampanyalar(t, satirlar, p, ucretsizAy);
-    const kampanya = kl.length ? `<h2>Kampanyalar</h2><div class="kmp">${kl.map((k) => `<div><b>${esc(k.ad)}</b><p>${esc(k.metin)}</p>${k.sozlesme ? `<span class="not">${esc(k.sozlesme)}</span>` : ''}</div>`).join('')}</div><p class="not">${KAMPANYA_NOT}</p>` : '';
-    return `<!doctype html><html lang="tr"><meta charset="utf-8"><title>${esc(firma.ad)} - Dijital Santral Iletisim Cozumu</title>
+    // a discount is written with the list price it is taken from, in the table's own VAT form; a free line says "Ücretsiz", never "%100"
+    const liste = (s, haric) => { const b = Number(s.fiyat) * (s.para === 'USD' ? Number(t.kur) || 0 : 1) * s.adet; return yuvarla(haric ? (s.kdv === 'dahil' ? b / 1.2 : b) : (s.kdv === 'haric' ? b * 1.2 : b)); };
+    const not = (s, haric) => [s.para === 'USD' && kur ? `${Number(s.fiyat).toLocaleString('tr-TR')} USD × ${kur} TL` : '', Number(s.indirim) > 0 && Number(s.indirim) < 100 ? `Liste ${tl(liste(s, haric))} · %${s.indirim} indirim` : ''].filter(Boolean).join(' · ');
+    // haric: the table is written before VAT (one-time lines); its VAT and its VAT-inclusive total follow under it
+    const tablo = (baslik, kolon, per, adetli, toplamAd, top, haric) => { const sat = satirlar.filter((s) => s.periyot === per);
+      return sat.length ? [{ baslik, kolon, adetli, tutarAd: haric ? 'Tutar (+ KDV)' : 'Tutar (KDV Dahil)',
+        satir: sat.map((s) => [String(s.ad), not(s, haric), adetli ? String(s.adet) : '', bedava(s) ? 'Ücretsiz' : tl(haric ? s.hesap.toplamHaric : s.hesap.toplamDahil)]),
+        ...(haric && top ? { araToplam: [[`${toplamAd} (+ KDV)`, tl(toplam[per].haric)], ['KDV (%20)', tl(yuvarla(top - toplam[per].haric))]] } : {}),
+        toplamAd: toplamAd + ' (KDV Dahil)', toplam: top ? tl(top) : 'Ücretsiz' }] : []; };   // a table of free items says so instead of 0,00
+    const vpn = satirlar.some((s) => /vpn/i.test(s.ad)), tasima = t.sablon === 'Yeni Müşteri Kurulumu' || satirlar.some((s) => /ta[sş][ıi]ma/i.test(s.ad)), cihaz = satirlar.some((s) => s.kategori === 'cihaz');
+    const kl = kampanyalar(t, satirlar, p, ucretsizAy), yetkili = adYaz(firma.yetkili);
+    return {
+      firma: adYaz(firma.ad), selam: yetkili ? `Sayın ${yetkili},` : 'Merhaba,',
+      giris: `Size özel hazırladığımız çözümü ve fiyatları yazılı olarak sunuyoruz.${firma.ihtiyac ? ` İhtiyacınız: ${firma.ihtiyac}.` : ''} Kurulumu ve teknik desteği Dijital Santral olarak biz üstleniyoruz; tek muhatabınız biziz.`,
+      no: `${t.no || ''}${t.surum > 1 ? ` (Sürüm ${t.surum})` : ''}`, tarih: tarih(t.olusturma || Date.now()), gecerlilik: t.gecerlilik ? tarih(t.gecerlilik) : '',
+      kurNotu: satirlar.some((s) => s.para === 'USD') && kur ? `Dolar ile fiyatlanan kalem 1 USD = ${kur} TL kuruyla çevrilmiştir.` : '',
+      tablolar: [...tablo('Donanım ve Kurulum (Tek Seferlik)', 'Kalem', 'tek', true, 'Tek Seferlik Toplam', p.tek, true), ...tablo('Aylık Hizmetler', 'Hizmet', 'aylik', false, 'Aylık Toplam', p.ay), ...tablo('Yıllık Hizmetler', 'Hizmet', 'yillik', false, 'Yıllık Toplam', p.yil)],
+      kampanyalar: kl, kampanyaNot: kl.length ? KAMPANYA_NOT : '',
+      plan: { solAd: 'Genel Toplam (Donanım + Kurulum + 1. Yıl Hizmet)', sol: tl(p.genel),
+        sagAd: p.taksit ? `${p.taksit} Eşit Taksit` : t.fatura === 'yillik' ? `Yıllık Peşin Hizmet Bedeli (${p.odenenAy} Ay)` : 'Her Ay Faturalanan Hizmet', sag: p.taksit ? `${p.taksit} × ${tl(p.taksitTutar)}` : t.fatura === 'yillik' ? tl(p.hizmet) : tl(p.ay) },
+      planNot: 'Genel toplama KDV dahildir.' + (p.tek && p.ay ? ' Tek seferlik tutarlar tabloda KDV hariç (+ KDV), aylık hizmet tutarları KDV dahil yazılmıştır.' : p.tek ? ' Tek seferlik tutarlar tabloda KDV hariç (+ KDV) yazılmıştır.' : ''),
+      adimlar: ADIM(vpn, tasima, cihaz), sartlar: sartlar(t, satirlar, p, kl), destek: 'Teknik destek WhatsApp: 0850 515 0404 · Hafta içi 09:00–18:00' };
+  };
+
+  // The print page (the spare way when the PDF server does not answer): the same data, laid out for the browser's print dialog.
+  const html = (g) => {
+    const d = veri(g), { t } = g;
+    const tablo = (tb) => `<h2>${esc(tb.baslik)}</h2><table><thead><tr><th>${esc(tb.kolon)}</th>${tb.adetli ? '<th class="n">Adet</th>' : ''}<th class="n">${esc(tb.tutarAd)}</th></tr></thead><tbody>${tb.satir.map(([ad, not, adet, tutar]) => `<tr><td>${esc(ad)}${not ? `<br><span class="not">${esc(not)}</span>` : ''}</td>${tb.adetli ? `<td class="n">${esc(adet)}</td>` : ''}<td class="n">${tutar === 'Ücretsiz' ? '<b>Ücretsiz</b>' : esc(tutar)}</td></tr>`).join('')}${(tb.araToplam || []).map(([a, b]) => `<tr class="a"><td>${esc(a)}</td>${tb.adetli ? '<td></td>' : ''}<td class="n">${esc(b)}</td></tr>`).join('')}<tr class="t"><td>${esc(tb.toplamAd)}</td>${tb.adetli ? '<td></td>' : ''}<td class="n">${esc(tb.toplam)}</td></tr></tbody></table>${d.kurNotu && tb.satir.some((r) => r[1].includes('USD')) ? `<p class="not">${esc(d.kurNotu)}</p>` : ''}`;
+    const kampanya = d.kampanyalar.length ? `<h2>Kampanyalar</h2><div class="kmp">${d.kampanyalar.map((k) => `<div><b>${esc(k.ad)}</b><p>${esc(k.metin)}</p>${k.sozlesme ? `<span class="not">${esc(k.sozlesme)}</span>` : ''}</div>`).join('')}</div><p class="not">${esc(d.kampanyaNot)}</p>` : '';
+    return `<!doctype html><html lang="tr"><meta charset="utf-8"><title>${esc(d.firma)} - Dijital Santral Iletisim Cozumu</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=block">
 <style>
 :root{--sans:"Google Sans","Google Sans Flex","Product Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -3753,55 +3800,32 @@ window.TeklifPdf = (() => {
 .kapak h1{font-size:38px;margin:0 0 10px}.kapak .alt{color:#c9cbe0;font-size:13px}.kapak img{height:46px;width:auto}.logo2{height:34px;width:auto;margin-bottom:10px;display:block}
 h2{font-size:17px;margin:14px 0 6px;color:#183880}p{line-height:1.5;margin:0 0 7px;font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0;text-align:left;padding:6px 8px}td{padding:6px 8px;border-bottom:1px solid #e4e1ea;background:#fff}tr{page-break-inside:avoid}
-.n{text-align:right;white-space:nowrap}tr.t td{font-weight:700;background:#EEF0FF}
+.n{text-align:right;white-space:nowrap}tr.a td{background:#F6F6FB}tr.t td{font-weight:700;background:#EEF0FF}
 .kutu{background:#fff;border-radius:10px;padding:11px 14px;margin:6px 0}.vurgu{background:#101A33;color:#fff;border-radius:12px;padding:14px 16px;margin:8px 0}
 .vurgu .b{font-size:26px;font-weight:700}.ikili{display:flex;gap:10px}.ikili>div{flex:1}
 .kmp{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.kmp>div{flex:1 1 45%;background:#fff;border-left:4px solid #5470FE;border-radius:6px;padding:8px 10px}.kmp p{margin:2px 0;font-size:12px}
 .adimlar{display:flex;gap:6px;flex-wrap:wrap}.adimlar div{flex:1 1 30%;background:#fff;border-left:4px solid #60C8A8;border-radius:6px;padding:8px 10px;font-size:12px}
+.srt{margin:0 0 6px;padding-left:18px;font-size:12.5px;line-height:1.5}.srt li{margin:2px 0}
 .not{font-size:11px;color:#5b5f73}.yazdir{position:fixed;top:12px;right:12px;padding:10px 16px;border:0;border-radius:8px;background:#5470FE;color:#fff;font:600 14px var(--sans);cursor:pointer}
 @media print{.yazdir{display:none}}
 </style>
 <button class="yazdir" onclick="print()">Yazdır / PDF Olarak Kaydet</button>
 <section class="sayfa kapak"><div><img src="${LOGO_KOYU}" alt="Dijital Santral"></div>
-  <div><div class="serit" style="width:120px;margin-bottom:18px"></div><h1>${esc(firma.ad)}</h1><div style="font-size:21px">Dijital Santral İletişim Çözümü</div></div>
-  <div class="alt">Teklif No: ${esc(t.no)}${t.surum > 1 ? ` (Sürüm ${t.surum})` : ''} · Tarih: ${tarih(t.olusturma || Date.now())}${t.gecerlilik ? ` · Geçerlilik: ${tarih(t.gecerlilik)}` : ''}</div></section>
+  <div><div class="serit" style="width:120px;margin-bottom:18px"></div><h1>${esc(d.firma)}</h1><div style="font-size:21px">Dijital Santral İletişim Çözümü</div></div>
+  <div class="alt">Teklif No: ${esc(d.no)} · Tarih: ${d.tarih}${d.gecerlilik ? ` · Geçerlilik: ${d.gecerlilik}` : ''}</div></section>
 <section class="sayfa"><img class="logo2" src="${LOGO_ACIK}" alt="Dijital Santral"><div class="serit"></div>
-  <h2>Kısa Özet</h2><p>${firma.yetkili ? `Sayın ${esc(firma.yetkili)},` : 'Merhaba,'}</p>
-  <p>Size özel hazırladığımız çözümü ve fiyatları yazılı olarak sunuyoruz.${firma.ihtiyac ? ` İhtiyacınız: ${esc(firma.ihtiyac)}.` : ''} Kurulumu ve teknik desteği Dijital Santral olarak biz üstleniyoruz; tek muhatabınız biziz.</p>
-  ${tekSat.length ? `<h2>Donanım ve Kurulum (Tek Seferlik)</h2>${tablo('Kalem', tekSat, true, 'Tek Seferlik Toplam', p.tek)}${usd && kur ? `<p class="not">Dolar ile fiyatlanan kalem 1 USD = ${kur} TL kuruyla çevrilmiştir.</p>` : ''}` : ''}
-  ${aySat.length ? `<h2>Aylık Hizmetler</h2>${tablo('Hizmet', aySat, false, 'Aylık Toplam', p.ay)}` : ''}
-  ${yilSat.length ? `<h2>Yıllık Hizmetler</h2>${tablo('Hizmet', yilSat, false, 'Yıllık Toplam', p.yil)}` : ''}
+  <h2>Kısa Özet</h2><p>${esc(d.selam)}</p>
+  <p>${esc(d.giris)}</p>
+  ${d.tablolar.map(tablo).join('\n  ')}
   ${kampanya}
   <h2>Ödeme Planı</h2>
-  <div class="vurgu"><div class="ikili"><div><div class="not" style="color:#c9cbe0">Genel Toplam (Donanım + Kurulum + 1. Yıl Hizmet)</div><div class="b">${tl(p.genel)}</div></div>
-  <div>${p.taksit ? `<div class="not" style="color:#c9cbe0">${p.taksit} Eşit Taksit</div><div class="b">${p.taksit} × ${tl(p.taksitTutar)}</div>` : `<div class="not" style="color:#c9cbe0">Her Ay Faturalanan Hizmet</div><div class="b">${tl(p.ay)}</div>`}</div></div></div>
-  <p class="not">Fiyatlara KDV dahildir.</p>
-  <h2>Kurulum Süreci</h2><div class="adimlar">${ADIM(vpn, tasima, cihaz).map((a, i) => `<div><b>${i + 1}.</b> ${a}</div>`).join('')}</div>
-  <h2>Destek</h2><div class="kutu"><p><b>Teknik destek WhatsApp: 0850 515 0404</b> · Hafta içi 09:00–18:00</p></div>
+  <div class="vurgu"><div class="ikili"><div><div class="not" style="color:#c9cbe0">${esc(d.plan.solAd)}</div><div class="b">${esc(d.plan.sol)}</div></div>
+  <div><div class="not" style="color:#c9cbe0">${esc(d.plan.sagAd)}</div><div class="b">${esc(d.plan.sag)}</div></div></div></div>
+  <p class="not">${esc(d.planNot)}</p>
+  <h2>Kurulum Süreci</h2><div class="adimlar">${d.adimlar.map((a, i) => `<div><b>${i + 1}.</b> ${esc(a)}</div>`).join('')}</div>
+  ${d.sartlar.map((s) => `<h2>${esc(s.baslik)}</h2><ul class="srt">${s.madde.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>${s.not ? `<p class="not">${esc(s.not)}</p>` : ''}`).join('\n  ')}
+  <h2>Destek</h2><div class="kutu"><p><b>${esc(d.destek)}</b></p></div>
 </section></html>`;
-  };
-
-  // The same offer as plain data for the real PDF (decision 715): every amount is already written out, so the server only draws.
-  // It uses the same arithmetic as html() above; the two never disagree (checked in teklif-pdf-sunucu.mjs).
-  const veri = ({ t, satirlar, toplam, firma }) => {
-    const ucretsizAy = Math.max(0, Math.min(12, Math.floor(Number(t.ucretsiz_ay) || 0)));
-    const p = plan(toplam, ucretsizAy, Number(t.taksit) || 0);
-    const bedava = (s) => Number(s.indirim) >= 100 || !s.hesap.toplamDahil;
-    const kur = Number(t.kur) ? Number(t.kur).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) : '';
-    const not = (s) => [s.para === 'USD' && kur ? `${Number(s.fiyat).toLocaleString('tr-TR')} USD × ${kur} TL` : '', Number(s.indirim) > 0 && Number(s.indirim) < 100 ? `%${s.indirim} indirim` : ''].filter(Boolean).join(' · ');
-    const tablo = (baslik, kolon, per, adetli, toplamAd, top) => { const sat = satirlar.filter((s) => s.periyot === per);
-      return sat.length ? [{ baslik, kolon, adetli, tutarAd: 'Tutar (KDV Dahil)', satir: sat.map((s) => [String(s.ad), not(s), adetli ? String(s.adet) : '', bedava(s) ? 'Ücretsiz' : tl(s.hesap.toplamDahil)]), toplamAd: toplamAd + ' (KDV Dahil)', toplam: top ? tl(top) : 'Ücretsiz' }] : []; };   // a table of free items says so instead of 0,00
-    const vpn = satirlar.some((s) => /vpn/i.test(s.ad)), tasima = t.sablon === 'Yeni Müşteri Kurulumu' || satirlar.some((s) => /ta[sş][ıi]ma/i.test(s.ad)), cihaz = satirlar.some((s) => s.kategori === 'cihaz');
-    const kl = kampanyalar(t, satirlar, p, ucretsizAy);
-    return {
-      firma: String(firma.ad || ''), selam: firma.yetkili ? `Sayın ${firma.yetkili},` : 'Merhaba,',
-      giris: `Size özel hazırladığımız çözümü ve fiyatları yazılı olarak sunuyoruz.${firma.ihtiyac ? ` İhtiyacınız: ${firma.ihtiyac}.` : ''} Kurulumu ve teknik desteği Dijital Santral olarak biz üstleniyoruz; tek muhatabınız biziz.`,
-      no: `${t.no || ''}${t.surum > 1 ? ` (Sürüm ${t.surum})` : ''}`, tarih: tarih(t.olusturma || Date.now()), gecerlilik: t.gecerlilik ? tarih(t.gecerlilik) : '',
-      kurNotu: satirlar.some((s) => s.para === 'USD') && kur ? `Dolar ile fiyatlanan kalem 1 USD = ${kur} TL kuruyla çevrilmiştir.` : '',
-      tablolar: [...tablo('Donanım ve Kurulum (Tek Seferlik)', 'Kalem', 'tek', true, 'Tek Seferlik Toplam', p.tek), ...tablo('Aylık Hizmetler', 'Hizmet', 'aylik', false, 'Aylık Toplam', p.ay), ...tablo('Yıllık Hizmetler', 'Hizmet', 'yillik', false, 'Yıllık Toplam', p.yil)],
-      kampanyalar: kl, kampanyaNot: kl.length ? KAMPANYA_NOT : '',
-      plan: { solAd: 'Genel Toplam (Donanım + Kurulum + 1. Yıl Hizmet)', sol: tl(p.genel), sagAd: p.taksit ? `${p.taksit} Eşit Taksit` : 'Her Ay Faturalanan Hizmet', sag: p.taksit ? `${p.taksit} × ${tl(p.taksitTutar)}` : tl(p.ay) },
-      adimlar: ADIM(vpn, tasima, cihaz), destek: 'Teknik destek WhatsApp: 0850 515 0404 · Hafta içi 09:00–18:00' };
   };
 
   const ac = (veri) => { const w = window.open('', '_blank'); if (!w) throw new Error('Tarayıcı yeni pencereyi engelledi; açılır pencerelere izin verin.'); w.document.open(); w.document.write(html(veri)); w.document.close(); return w; };
@@ -4024,7 +4048,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
     if (v) { v.adet += k.adet; v.ucretsiz += uc; if (!uc) v.indirim = k.indirim; } else out.push({ ...k, ucretsiz: uc, indirim: uc ? 0 : k.indirim }); } return out; };
   function teklifYaz({ aday_id, musteri_id, onceki }) {
     const o = onceki && D.satis_teklif.find((x) => x.id === onceki);
-    let st = { aday_id: o?.aday_id || aday_id || null, musteri_id: o?.musteri_id || musteri_id || null, otomatik_odeme: o?.otomatik_odeme ?? true, kur: o?.kur || piyasaKuru(), gecerlilik: gun15(), sablon: o ? o.sablon : 'Yeni Müşteri Kurulumu', not_metni: o?.not_metni || '', ucretsiz_ay: o?.ucretsiz_ay || 0, taksit: o?.taksit || 0,
+    let st = { aday_id: o?.aday_id || aday_id || null, musteri_id: o?.musteri_id || musteri_id || null, otomatik_odeme: o?.otomatik_odeme ?? true, kur: o?.kur || piyasaKuru(), gecerlilik: gun15(), sablon: o ? o.sablon : 'Yeni Müşteri Kurulumu', not_metni: o?.not_metni || '', ucretsiz_ay: o?.ucretsiz_ay || 0, taksit: o?.taksit || 0, fatura: o?.fatura || 'aylik',
       kalem: o ? topla(satirlar(o).map((k) => ({ urun_id: k.urun_id, adet: k.adet, indirim: k.indirim, ek: !!k.ek }))) : [],
       // Lines carried over from the previous version keep its price (the server does the same).
       eski: o ? Object.fromEntries(satirlar(o).filter((k) => k.fiyat != null).map((k) => [k.urun_id, k.fiyat])) : {} };
@@ -4038,9 +4062,14 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
       <optgroup label="Adaylar">${D.satis_aday.filter(acik).map((a) => `<option value="a:${a.id}" ${st.aday_id === a.id ? 'selected' : ''}>${esc(a.ad)}</option>`).join('')}</optgroup>
       <optgroup label="Müşteriler">${P.S.musteri.filter((m) => m.durum === 'aktif').map((m) => `<option value="m:${m.id}" ${st.musteri_id === m.id ? 'selected' : ''}>${esc(m.ad)} · DS-${m.musteri_no}</option>`).join('')}</optgroup></select>`;
     const hesapla = () => { const ks = st.kalem.map((k) => { const u = D.satis_urun.find((x) => x.id === k.urun_id); return { ...k, ad: u.ad, kategori: u.kategori, periyot: u.periyot, kdv: u.kdv, para: u.para, fiyat: birim(u.id) }; });
-      try { return { ks: ks.map((k) => ({ ...k, hesap: { toplamDahil: ac(k).reduce((s, x) => s + window.SatisHesap.kalem({ ...x, kur: st.kur, otomatikOdeme: st.otomatik_odeme }).toplamDahil, 0) } })), top: window.SatisHesap.teklif(ks.flatMap(ac), { otomatikOdeme: st.otomatik_odeme, kur: st.kur }) }; }
+      try { return { ks: ks.map((k) => ({ ...k, hesap: ac(k).map((x) => window.SatisHesap.kalem({ ...x, kur: st.kur, otomatikOdeme: st.otomatik_odeme })).reduce((s, x) => ({ toplamHaric: s.toplamHaric + x.toplamHaric, toplamDahil: s.toplamDahil + x.toplamDahil }), { toplamHaric: 0, toplamDahil: 0 }) })), top: window.SatisHesap.teklif(ks.flatMap(ac), { otomatikOdeme: st.otomatik_odeme, kur: st.kur }) }; }
       catch (e) { return { ks: ks.map((k) => ({ ...k, hesap: null })), top: null, hata: e.message }; } };
-    const tutarYaz = (k) => !k.hesap ? '–' : k.hesap.toplamDahil ? tl(k.hesap.toplamDahil) : 'Ücretsiz';
+    // a line reads as the offer will print it (decision 768): priced before VAT → "+ KDV", VAT-inclusive → as it is, free → "Ücretsiz"
+    const tutarYaz = (k) => !k.hesap ? '–' : !k.hesap.toplamDahil ? 'Ücretsiz' : k.kdv === 'haric' ? tl(k.hesap.toplamHaric) + ' + KDV' : tl(k.hesap.toplamDahil);
+    // the totals under the lines; with yearly billing also what is paid once for the year
+    const topYaz = (top, h) => { $('#tTop').innerHTML = !top ? `<div class="note">${esc(h || 'Kur Girilmedi')}</div>`
+      : ['aylik', 'yillik', 'tek'].filter((p) => top[p].dahil).map((p) => `<div class="pf-sat"><span>${PER[p]}</span><span>${tl(top[p].haric)} + KDV · <b>${tl(top[p].dahil)}</b></span></div>`).join('')
+        + (st.fatura === 'yillik' && top.aylik.dahil ? `<div class="pf-sat" id="tYil"><span>Yıllık Peşin (${12 - st.ucretsiz_ay} Ay)</span><span><b>${tl(top.aylik.dahil * (12 - st.ucretsiz_ay))}</b> KDV Dahil</span></div>` : ''); };
     const ciz2 = () => { const { ks, top, hata: h } = hesapla(), usd = ks.some((k) => k.para === 'USD');
       const satir = (k, i) => `<tr><td style="white-space:normal;min-width:150px">${esc(k.ad)}<br><small style="color:var(--muted)">${PER[k.periyot]} · ${KDV[k.kdv]}${k.para === 'USD' ? ' · Dolar' : ''}</small></td>
         <td><input class="pf-in" type="number" min="1" step="1" data-tadet="${i}" value="${k.adet}" aria-label="Adet" style="width:64px"></td>
@@ -4055,15 +4084,16 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
         return `<tr><th colspan="7" style="padding:8px 10px"><div style="display:flex;gap:12px;align-items:center"><b style="flex:none;min-width:88px;font-size:14px;color:var(--fg)">${ad}</b><select class="pf-in" data-tekle="${g}" aria-label="${ad} Ekle" style="max-width:340px"><option value="">${ad} Ekle</option>${sec}</select></div></th></tr>`
           + (ks.map((k, i) => grubu(k.kategori) === g ? satir(k, i) : '').join('') || '<tr><td colspan="7" style="color:var(--quiet);font-size:13px">Eklenmedi</td></tr>'); }).join('');
       $('#lKur').hidden = !usd;
-      $('#tTop').innerHTML = top ? ['aylik', 'yillik', 'tek'].filter((p) => top[p].dahil).map((p) => `<div class="pf-sat"><span>${PER[p]}</span><span>${tl(top[p].haric)} + KDV · <b>${tl(top[p].dahil)}</b></span></div>`).join('') || '' : `<div class="note">${esc(h || '')}</div>`; };
+      topYaz(top, h); };
     pencere(`<form class="dlg" id="fTeklif" style="max-width:860px"><h3>${o ? `Yeni Sürüm · ${esc(o.no)}` : 'Teklif Hazırla'}</h3>
       <div class="pf-g2"><label>Firma${firmaSec()}</label><label>Kurulum İşi${sec('sablon', Object.fromEntries(SABLON.map((x) => [x, x])), st.sablon || '', 'Kurulum İşi Açılmasın')}</label></div>
       <div class="pf-g3"><label>Geçerlilik<input type="date" name="gecerlilik" value="${st.gecerlilik}"></label>
-        <label>Otomatik Ödeme İndirimi (%10)<select name="otomatik_odeme"><option value="1" ${st.otomatik_odeme ? 'selected' : ''}>Var</option><option value="" ${st.otomatik_odeme ? '' : 'selected'}>Yok</option></select></label>
+        <label>Otomatik Ödeme İndirimi (%${window.SatisHesap.otoYuzde})<select name="otomatik_odeme"><option value="1" ${st.otomatik_odeme ? 'selected' : ''}>Var</option><option value="" ${st.otomatik_odeme ? '' : 'selected'}>Yok</option></select></label>
         <label id="lKur" hidden>Dolar Kuru (1 USD)<input name="kur" inputmode="decimal" value="${st.kur ?? ''}"></label></div>
-      <div class="pf-g3"><label>Ücretsiz Ay (İlk Yıl)<select name="ucretsiz_ay">${[0, 1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}" ${st.ucretsiz_ay === n ? 'selected' : ''}>${n ? `${n} Ay Ücretsiz` : 'Yok'}</option>`).join('')}</select></label>
+      <div class="pf-g3"><label>Faturalandırma<select name="fatura"><option value="aylik" ${st.fatura === 'yillik' ? '' : 'selected'}>Aylık</option><option value="yillik" ${st.fatura === 'yillik' ? 'selected' : ''}>Yıllık Peşin (2 Ay Ücretsiz)</option></select></label>
+        <label>Ücretsiz Ay (İlk Yıl)<select name="ucretsiz_ay">${[0, 1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}" ${st.ucretsiz_ay === n ? 'selected' : ''}>${n ? `${n} Ay Ücretsiz` : 'Yok'}</option>`).join('')}</select></label>
         <label>Taksit (Genel Toplam)<select name="taksit">${[0, 2, 3, 4, 6, 9, 12].map((n) => `<option value="${n}" ${st.taksit === n ? 'selected' : ''}>${n ? `${n} Eşit Taksit` : 'Taksit Yok'}</option>`).join('')}</select></label></div>
-      <div class="pf-tw"><table class="tbl"><thead><tr><th>Kalem</th><th>Adet</th><th>Ücretsiz Adet</th><th>İndirim %</th><th>Müşterinin Hizmetine</th><th class="n">Toplam (KDV Dahil)</th><th></th></tr></thead><tbody id="tSat"></tbody></table></div>
+      <div class="pf-tw"><table class="tbl"><thead><tr><th>Kalem</th><th>Adet</th><th>Ücretsiz Adet</th><th>İndirim %</th><th>Müşterinin Hizmetine</th><th class="n">Toplam</th><th></th></tr></thead><tbody id="tSat"></tbody></table></div>
       <div id="tTop"></div>
       <label>Hitap Edilecek Kişi (Boşsa Yetkili)<input name="not_metni" value="${esc(st.not_metni)}"></label>
       ${alt.replace('>Kaydet<', '>Teklifi Kaydet<')}</form>`, (d) => {
@@ -4075,8 +4105,10 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
         else if (t.dataset.tind != null) st.kalem[t.dataset.tind].indirim = Math.min(100, Math.max(0, Number(t.value) || 0));
         else if (t.name === 'kur') st.kur = sayi(t.value); else if (t.name === 'otomatik_odeme') st.otomatik_odeme = !!t.value; else return;
         const { ks, top } = hesapla(); $$('#tSat [data-tadet]').forEach((x) => { x.closest('tr').querySelector('.n').textContent = tutarYaz(ks[x.dataset.tadet]); });
-        $('#tTop').innerHTML = top ? ['aylik', 'yillik', 'tek'].filter((p) => top[p].dahil).map((p) => `<div class="pf-sat"><span>${PER[p]}</span><span>${tl(top[p].haric)} + KDV · <b>${tl(top[p].dahil)}</b></span></div>`).join('') : '<div class="note">Kur Girilmedi</div>'; };
-      d.onchange = (e) => { if (e.target.name === 'ucretsiz_ay') st.ucretsiz_ay = Number(e.target.value) || 0; else if (e.target.name === 'taksit') st.taksit = Number(e.target.value) || 0; else if (e.target.name === 'otomatik_odeme') { st.otomatik_odeme = !!e.target.value; ciz2(); } else if (e.target.dataset.tek != null) st.kalem[e.target.dataset.tek].ek = !!e.target.value;
+        topYaz(top); };
+      d.onchange = (e) => { if (e.target.name === 'ucretsiz_ay') { st.ucretsiz_ay = Number(e.target.value) || 0; topYaz(hesapla().top); }
+        // yearly billing brings its two free months with it; going back to monthly takes them away (the owner can still change the box)
+        else if (e.target.name === 'fatura') { st.fatura = e.target.value === 'yillik' ? 'yillik' : 'aylik'; st.ucretsiz_ay = st.fatura === 'yillik' ? 2 : 0; d.querySelector('[name=ucretsiz_ay]').value = st.ucretsiz_ay; topYaz(hesapla().top); } else if (e.target.name === 'taksit') st.taksit = Number(e.target.value) || 0; else if (e.target.name === 'otomatik_odeme') { st.otomatik_odeme = !!e.target.value; ciz2(); } else if (e.target.dataset.tek != null) st.kalem[e.target.dataset.tek].ek = !!e.target.value;
         // a kind's own "add" box: the product joins the offer (a second pick of the same product raises its count)
         else if (e.target.dataset.tekle && e.target.value) { const v = e.target.value, var_ = st.kalem.find((k) => k.urun_id === v); if (var_) var_.adet += 1; else st.kalem.push({ urun_id: v, adet: 1, indirim: 0, ucretsiz: 0 }); ciz2(); }
         // a free count typed past the count shows what was kept
@@ -4089,7 +4121,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
           const fiyatsiz = st.kalem.find((k) => birim(k.urun_id) == null); if (fiyatsiz) throw new Error('Fiyatı olmayan ürün teklife eklenemez: ' + D.satis_urun.find((u) => u.id === fiyatsiz.urun_id).ad);
           const { top, hata: h } = hesapla(); if (!top) throw new Error(h || 'Hesaplanamadı.');
           // One server call saves the quote with all its lines and prices, or nothing.
-          const t = await P.api.rpc('satis_teklif_kaydet', { p: { aday_id: st.aday_id, musteri_id: st.musteri_id, onceki_id: o?.id || null, otomatik_odeme: !!v.otomatik_odeme, kur: st.kur, ucretsiz_ay: st.ucretsiz_ay, taksit: st.taksit,
+          const t = await P.api.rpc('satis_teklif_kaydet', { p: { aday_id: st.aday_id, musteri_id: st.musteri_id, onceki_id: o?.id || null, otomatik_odeme: !!v.otomatik_odeme, kur: st.kur, ucretsiz_ay: st.ucretsiz_ay, taksit: st.taksit, fatura: st.fatura,
             gecerlilik: v.gecerlilik || null, sablon: v.sablon || null, not_metni: v.not_metni || null, kalemler: st.kalem.flatMap(ac).map((k) => ({ urun_id: k.urun_id, adet: k.adet, indirim: k.indirim || 0, ek: !!k.ek && ekOlur(k) })) } });
           await tazele(); uyar('Teklif kaydedildi.', true); teklifKart(t.id);
         } catch (e) { n.textContent = hataMetni(e); n.hidden = false; } };
@@ -4130,7 +4162,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
       '', 'Sorularınız için bu e-postayı yanıtlayabilir ya da **0850 515 0404** numaralı WhatsApp destek hattımıza yazabilirsiniz.'].join('\n');
     // The approve button (decision 764): the customer reads the offer on our page and approves it with their name.
     const SAYFA = 'https://ertackacar-ui.github.io/panel/';
-    const mail = (ust, k) => `@ TEKLİF · ${kartFirma(firmaAd)}\n# Dijital Santral Teklifiniz\n${ust.trim()}\n\n## Teklifi Onaylama\nTeklifi inceledikten sonra aşağıdaki düğmeyle görüntüleyip onaylayabilirsiniz. Islak imza ya da kaşe gerekmez.\n\n[Teklifi Görüntüle ve Onayla](${SAYFA}teklif.html?k=${k})\n\n${ozet}`;
+    const mail = (ust, k) => `@ TEKLİF · ${(window.dsAdYaz || ((x) => x))(kartFirma(firmaAd))}\n# Dijital Santral Teklifiniz\n${ust.trim()}\n\n## Teklifi Onaylama\nTeklifi inceledikten sonra aşağıdaki düğmeyle görüntüleyip onaylayabilirsiniz. Islak imza ya da kaşe gerekmez.\n\n[Teklifi Görüntüle ve Onayla](${SAYFA}teklif.html?k=${k})\n\n${ozet}`;
     const d = pencere(`<div class="dlg"><h3>Teklifi Müşteriye Gönder</h3>
       <span style="color:var(--muted);font-size:13px">${esc(t.no)} · ${esc(firmaAd)}</span>
       ${adresler.length ? `<label>Kime<select id="tgKime">${adresler.map((x) => `<option>${esc(x)}</option>`).join('')}</select></label>
@@ -4179,10 +4211,11 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
     const sureGecti = !!t.gecerlilik && t.gecerlilik < bugun(), acikT = ['taslak', 'gonderildi'].includes(t.durum) && !yeni, mo = parali() ? musteriOnay(t) : null;
     pencere(`<div class="dlg" style="max-width:820px"><h3>${esc(t.no)} · ${esc(teklifAdi(t))}</h3>
       <div class="pf-sat"><span>Durum: <span class="pf-et ${TDR[d0] || ''}">${TDUR[d0]}</span>${yeni ? ' · <span class="pf-eks">Yeni sürümü var</span>' : ''}</span><span>${tarih(t.olusturma)}${t.gecerlilik ? ` · Geçerlilik ${tarih(t.gecerlilik)}` : ''}</span></div>
-      <div class="pf-tw"><table class="tbl"><thead><tr><th>Kalem</th><th>Ödeme</th><th class="n">Adet</th>${parali() ? '<th class="n">Birim</th><th class="n">İndirim</th><th class="n">Toplam (KDV Dahil)</th>' : ''}</tr></thead>
-      <tbody>${ss.map((k) => `<tr><td style="white-space:normal">${esc(k.ad)}${k.ek ? ' <span class="pf-et">Mevcuda Ek</span>' : ''}</td><td>${PER[k.periyot]}</td><td class="n">${k.adet}</td>${parali() ? `<td class="n">${para(k.fiyat, k.para)}</td><td class="n">${k.indirim ? '%' + k.indirim : ''}</td><td class="n">${tl(k.hesap?.toplamDahil)}</td>` : ''}</tr>`).join('')}</tbody></table></div>
+      <div class="pf-tw"><table class="tbl"><thead><tr><th>Kalem</th><th>Ödeme</th><th class="n">Adet</th>${parali() ? '<th class="n">Birim</th><th class="n">İndirim</th><th class="n">Toplam</th>' : ''}</tr></thead>
+      <tbody>${ss.map((k) => `<tr><td style="white-space:normal">${esc(k.ad)}${k.ek ? ' <span class="pf-et">Mevcuda Ek</span>' : ''}</td><td>${PER[k.periyot]}</td><td class="n">${k.adet}</td>${parali() ? `<td class="n">${para(k.fiyat, k.para)}</td><td class="n">${k.indirim >= 100 ? 'Ücretsiz' : k.indirim ? '%' + k.indirim : ''}</td><td class="n">${!k.hesap ? '–' : !k.hesap.toplamDahil ? 'Ücretsiz' : k.kdv === 'haric' ? tl(k.hesap.toplamHaric) + ' + KDV' : tl(k.hesap.toplamDahil)}</td>` : ''}</tr>`).join('')}</tbody></table></div>
       ${top ? ['aylik', 'yillik', 'tek'].filter((p) => top[p].dahil).map((p) => `<div class="pf-sat"><span>${PER[p]}</span><span>${tl(top[p].haric)} + KDV · <b>${tl(top[p].dahil)}</b></span></div>`).join('') : ''}
-      ${t.otomatik_odeme ? '<span style="color:var(--muted);font-size:13px">Aylık kalemlerde %10 otomatik ödeme indirimi uygulandı.</span>' : ''}
+      ${t.otomatik_odeme ? `<span style="color:var(--muted);font-size:13px">Aylık kalemlerde %${window.SatisHesap.otoYuzde} otomatik ödeme indirimi uygulandı.</span>` : ''}
+      ${t.fatura === 'yillik' ? `<span style="color:var(--muted);font-size:13px">Hizmet yıllık peşin faturalanır${t.ucretsiz_ay ? ` (${t.ucretsiz_ay} ay ücretsiz)` : ''}.</span>` : t.ucretsiz_ay ? `<span style="color:var(--muted);font-size:13px">İlk yıl ${t.ucretsiz_ay} ay ücretsiz.</span>` : ''}
       ${t.kur ? `<span style="color:var(--muted);font-size:13px">Dolar kuru: 1 USD = ${Number(t.kur).toLocaleString('tr-TR')} TL</span>` : ''}
       ${t.sablon ? `<span style="color:var(--muted);font-size:13px">Onaylanınca açılacak iş: ${esc(t.sablon)}</span>` : ''}
       ${mo ? `<div class="pf-sat"><span>${MO} <b>${esc(mo.onay_ad)}</b> · ${zamanKisa(mo.onay_zaman)}</span><button type="button" class="ds-dugme" id="tOnayPdf">Onaylı PDF</button></div>` : ''}

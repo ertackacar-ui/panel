@@ -31,6 +31,8 @@ table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
 th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #EEE9DD}
 th{font-weight:500;color:#455671;background:#F6F2FB}
 td small{display:block;font-size:13px;line-height:18px;color:#596985}
+tfoot tr.ara td{font-weight:400;background:#FBFAF6}
+.srt{margin:0;padding-left:20px;font-size:14px;line-height:22px}.srt li{margin:2px 0}
 .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 tfoot td{border-bottom:0;font-weight:700;background:#F3F5FF}
 .kmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -79,8 +81,9 @@ button:disabled{opacity:.55;cursor:default}
     <section><h2>Kısa Özet</h2><p id="selam"></p><p id="giris"></p></section>
     <div id="tablolar"></div>
     <section id="kmpB" hidden><h2>Kampanyalar</h2><div class="kmp" id="kmp"></div><p class="soluk" id="kmpNot" style="margin-top:8px"></p></section>
-    <section><h2>Ödeme Planı</h2><div class="plan"><div><span id="pSolAd"></span><b id="pSol"></b></div><div><span id="pSagAd"></span><b id="pSag"></b></div></div><p class="soluk" style="margin-top:8px">Fiyatlara KDV dahildir.</p></section>
+    <section><h2>Ödeme Planı</h2><div class="plan"><div><span id="pSolAd"></span><b id="pSol"></b></div><div><span id="pSagAd"></span><b id="pSag"></b></div></div><p class="soluk" id="planNot" style="margin-top:8px"></p></section>
     <section id="adimB" hidden><h2>Kurulum Süreci</h2><ol id="adim"></ol></section>
+    <div id="sartlar"></div>
     <section><h2>Destek</h2><p class="kutu" id="destek"></p></section>
   </article>
 </main>
@@ -111,13 +114,17 @@ button:disabled{opacity:.55;cursor:default}
       hr.append(el('th', t.kolon), ...(t.adetli ? [el('th', 'Adet', 'n')] : []), el('th', t.tutarAd, 'n'));
       for (const [ad, not, adet, tutar] of t.satir || []) { const r = el('tr'), a = el('td', ad); if (not) a.append(el('small', not)); r.append(a, ...(t.adetli ? [el('td', adet, 'n')] : []), el('td', tutar, 'n')); body.append(r); }
       if (t.adetli) top.colSpan = 2; fr.append(top, el('td', t.toplam, 'n'));
-      const head = el('thead'), foot = el('tfoot'); head.append(hr); foot.append(fr); tb.append(head, body, foot); tw.append(tb); s.append(el('h2', t.baslik), tw);
+      const head = el('thead'), foot = el('tfoot'); head.append(hr);
+      for (const [a, b] of t.araToplam || []) { const r = el('tr', undefined, 'ara'), c = el('td', a); if (t.adetli) c.colSpan = 2; r.append(c, el('td', b, 'n')); foot.append(r); }
+      foot.append(fr); tb.append(head, body, foot); tw.append(tb); s.append(el('h2', t.baslik), tw);
       if (v.kurNotu && (t.satir || []).some((r) => String(r[1]).includes('USD'))) s.append(el('p', v.kurNotu, 'soluk'));
       return s; }));
     const K = v.kampanyalar || []; $('kmpB').hidden = !K.length;
     $('kmp').replaceChildren(...K.map((x) => { const d = el('div'); d.append(el('b', x.ad), x.metin || ''); if (x.sozlesme) d.append(el('small', x.sozlesme)); return d; })); $('kmpNot').textContent = v.kampanyaNot || '';
     const p = v.plan || {}; $('pSolAd').textContent = p.solAd || ''; $('pSol').textContent = p.sol || ''; $('pSagAd').textContent = p.sagAd || ''; $('pSag').textContent = p.sag || '';
     const A = v.adimlar || []; $('adimB').hidden = !A.length; $('adim').replaceChildren(...A.map((a) => el('li', a)));
+    $('planNot').textContent = v.planNot ?? 'Fiyatlara KDV dahildir.';
+    $('sartlar').replaceChildren(...(v.sartlar || []).map((x) => { const s = el('section'), u = el('ul', undefined, 'srt'); u.append(...(x.madde || []).map((m) => el('li', m))); s.append(el('h2', x.baslik), u); if (x.not) s.append(el('p', x.not, 'soluk')); return s; }));
     $('destek').textContent = v.destek || '';
     $('durum').hidden = true; $('teklif').hidden = false;
   }
