@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0f1535">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=175">
-<script src="adlar.js?v=175" defer></script>
+<link rel="stylesheet" href="kalip.css?v=176">
+<script src="adlar.js?v=176" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -325,7 +325,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 175;
+  const SURUM = 176;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -410,6 +410,10 @@
   window.dsAnonsAc = (firma, id, is) => window.dsGec('omni').then(async () => { const w = cerceve['omnichannel.html'].contentWindow;
     for (let n = 0; n < 40 && !w.dsAnonsAc; n++) await new Promise((r) => setTimeout(r, 200));
     w.dsAnonsAc(firma, id, is); });
+  // Omnichannel's "Satışa Aktar": the lead window of Satış opens filled from the topic (decision 797).
+  window.dsSatisaAktar = (bilgi) => window.dsGec('satis').then(async () => { const w = cerceve['portfoy.html'].contentWindow;
+    for (let n = 0; n < 60 && !(w.Satis?.aktar && w.Portfoy?.S?.musteri?.length); n++) await new Promise((r) => setTimeout(r, 200));
+    w.Satis?.aktar(bilgi); });
   window.dsAnonsBitti = () => window.dsGec('portfoy', true).then(() => { try { cerceve['portfoy.html'].contentWindow.dsAnonsYenile(); } catch {} });
   window.dsGec = async (anahtar, geri) => {
     const eski = simdi(); if (!geri && eski && eski.k !== anahtar) izKoy(eski);

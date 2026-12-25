@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dijital Santral Omnichannel </title>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=175">
+<link rel="stylesheet" href="kalip.css?v=176">
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.OMNI_CANLI=true</script>
@@ -1136,7 +1136,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=175" defer></script>
+<script src="moduller.js?v=176" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1697,8 +1697,12 @@ function ciz0(){
 const gmLink=s=>CANLI&&s.c==='E-Posta'&&/^[0-9a-f]+$/.test(s.id)?'https://mail.google.com/mail/?authuser=info@dijitalsantral.com#all/'+s.id:'';
 const islemMenu=s=>{ const saatI=IK('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'), k=kimde(s), mdS=mdMi(s), gm=gmLink(s);
   return `<div class="o-menu" id="gmenu"><button class="o-ikb" data-a="gmenu" aria-haspopup="true" aria-label="İşlemler" title="İşlemler">${IC.uc}</button><div>${k==='tamam'?'':`<button data-a="tamam">${IC.tamam}Tamamlandı Olarak İşaretle</button><hr>`}<button data-a="yusuf">${SIMGE.destek}Teknik Ekibe Görev Gönder</button><button data-a="anons">${KONU_IK.Anons}Anons Oluştur</button><button data-a="acil">${IK('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>')}${s.t&&s.t.acil?'Acil İşaretini Kaldır':'Acil Olarak İşaretle'}</button>${ertMi(s)?`<button data-ert="0">${saatI}Ertelemeyi Kaldır</button>`:[[1,'Yarına Ertele'],[3,'3 Gün Ertele'],[7,'1 Hafta Ertele']].map(([g,l])=>`<button data-ert="${g}">${saatI}${l}</button>`).join('')}<button data-a="md">${IK('<circle cx="10" cy="8" r="4"/><path d="M3 20a7 7 0 0 1 11-5.5M16 16l5 5M21 16l-5 5"/>')}${mdS?'Müşteri Olarak Geri Al':'Müşteri Değil'}</button>${gm?`<a target="_blank" rel="noopener" href="${gm}">${SIMGE.info}Gmail'de Aç</a>`:''}</div></div>`; };
-// Sales link: the opportunity tables exist in Satış but nothing ties a topic to one yet, so the button says what it can do today.
-const firsatBtn=(s,ik)=>`<button class="o-btn" data-a="firsat" title="Satış Ekranını Aç">${ik||IC.canta}<span>Satışa Aktar</span></button>`;
+// Sales link (decision 797): Satış opens the lead window filled from this topic; nothing is stored until it is saved there. A sender who is
+// already a customer gets the offer form, one who is already a lead gets that lead's card.
+const satisBilgi=s=>{ const g=disMsg(s).filter(m=>m.k==='in'), m=g[g.length-1], fi=s.f||BAG[s.kisi]||'', fk=FIRMA[fi]||{}, ep=/@/.test(s.kisi||'')&&!/^@/.test(s.kisi), no=String(s.kisi||'').replace(/\D/g,'');
+  return {kim:s.kim===s.kisi?'':s.kim||'',eposta:ep?s.kisi:'',telefon:!ep&&no.length>=10?s.kisi:'',firma:fi,vkn:fk.vkn||'',
+    kaynak:{'E-Posta':'eposta','WhatsApp':'whatsapp','Web Formu':'web'}[s.c]||'diger',konu:konuAd(s),metin:m?String(m.m).split(/\n\s*>|\n[-_]{2,}|\n.{0,80}(tarihinde|wrote:|yazdı:)/)[0].replace(/\s+/g,' ').trim().slice(0,300):''}; };
+const firsatBtn=(s,ik)=>`<button class="o-btn" data-a="firsat" title="Satış'ta Aday Olarak Aç">${ik||IC.canta}<span>Satışa Aktar</span></button>`;
 
 function sohbetCiz(s){
   const k=kimde(s), konu=konuAd(s), digerAcik=grupOf(s).filter(x=>x!==s&&kimde(x)!=='tamam').length, adL=s.adim||[], adB=adL.filter(x=>x.bitti).length, adS=adL.find(x=>!x.bitti), tk=takip(s), sk=s.c, not=yazMod==='not';
@@ -1781,7 +1785,7 @@ function cekAyrinti(s,bas){ const fad=s.f||BAG[s.kisi], fk=FIRMA[fad], k=kimde(s
     <label class="o-alan">Şu An Kimde<select class="o-sel" id="tkDurum">${Object.entries(KIMDE).map(([a,b])=>`<option value="${a}" ${a===k?'selected':''}>${b}</option>`).join('')}</select></label>
     <label class="o-alan">Talep Türü<select class="o-sel" id="tkTur">${TURLER.map(x=>`<option ${x===turu(s)?'selected':''}>${x}</option>`).join('')}</select></label>
     ${izinli===null?`<label class="o-alan">İlgilenen Birim (Konu Bu Ekibin Listesinde Görünür)<select class="o-sel" id="tkKutu">${Object.entries(KUTU_AD).map(([q,v])=>`<option value="${q}" ${q===s.kt?'selected':''}>${v}</option>`).join('')}</select></label>`:''}
-    <h4>Satış ve İş Bağlantısı</h4><p class="o-z" style="margin:0 0 10px">Bu konudan fırsat açma ve var olan fırsata bağlama henüz kayıtlı değil. Satış ve Portföy ekranları buradan açılır; geri dönünce konu yerinde durur.</p><div class="o-sira"><button class="o-btn kucuk" data-a="firsat">Satış Ekranını Aç</button><button class="o-btn kucuk" data-a="portfoy">Portföy'ü Aç</button><button class="o-btn kucuk" data-cek="adim">Tüm Adımlar</button></div>
+    <h4>Satış ve İş Bağlantısı</h4><p class="o-z" style="margin:0 0 10px">Yazan kişi yeniyse aday, müşterimizse teklif formu açılır; siz kaydedince Satış'a yazılır.</p><div class="o-sira"><button class="o-btn kucuk" data-a="firsat">Satışa Aktar</button><button class="o-btn kucuk" data-a="portfoy">Portföy'ü Aç</button><button class="o-btn kucuk" data-cek="adim">Tüm Adımlar</button></div>
     ${grup.length>1?`<h4>Bu Müşterinin Konuları<em>${grup.length}</em></h4>${grup.map(x=>`<button class="o-uz" data-hedef="${S.indexOf(x)}" ${x===s?'aria-current="true"':''}><span>${$e(konuAd(x))}<small>${x.z}${x===s?' · açık olan':''}</small></span><b class="o-rz ${DURUM_RENK[kimde(x)]||''}">${KIMDE[kimde(x)]}</b></button>`).join('')}`:''}
     <details data-det="etiket"><summary>Etiketler${etk(s).length?` (${etk(s).length})`:''}</summary><div class="o-ets">${Object.entries(ETIKET).map(([q,v])=>`<button class="o-et o-et-${q}" data-et="${q}" aria-pressed="${etk(s).includes(q)}">${v}</button>`).join('')}</div></details>
     <details data-det="ozet"><summary>Özet ve Geçmiş</summary><div class="o-oz3">${mailS} ileti${grup.length>1?' · bu müşterinin '+grup.length+' konusu var':''}<br>İlk temas: ${s.msgs[0]?s.msgs[0].z:'—'}<br>Son: ${s.z} · ${s.sonYon==='out'?'biz yazdık':'müşteri yazdı'}${acilMi(s)?'<br><span class="o-borc">Acil işaretli</span>':''}${ertMi(s)?`<br>${gunAd(s.t.ertele)} gününe ertelendi`:''}${s.t&&s.t.notu?`<br>Not: ${$e(s.t.notu)}`:''}</div>${fk&&fk.link?`<a target="_blank" rel="noopener" href="${$e(fk.link)}">Paraşüt Müşteri Ekranı</a>`:''}<div id="gecmis" style="margin-top:8px"><button class="o-btn kucuk" data-a="gecmis">İşlem Geçmişini Göster</button></div></details>
@@ -1812,8 +1816,8 @@ document.addEventListener('click',ev=>{ const t=ev.target, q=x=>t.closest&&t.clo
   if((b=q('[data-kis]'))){ kis=kis===b.dataset.kis?'':b.dataset.kis; ciz(); return; }
   if((b=q('[data-fsil]'))){ const f=b.dataset.fsil; if(f==='kutu'||f==='hepsi') kutu=''; if(f==='ilk'||f==='hepsi') ilkK=''; if(f==='tur'||f==='hepsi') turF=''; if(f==='kis'||f==='hepsi') kis=''; ciz(); return; }
   b=q('[data-a]'); if(!b) return; const a=b.dataset.a;
-  if(a==='firsat'||a==='portfoy'){ ev.stopPropagation(); menuKapat(); let ok=false; try{ if(parent!==window&&parent.dsGec){ taslakAl(); parent.dsGec(a==='firsat'?'satis':'portfoy'); ok=true; } }catch(e){}
-    bildir(a==='firsat'?'Konudan fırsat açma henüz kayıtlı değil.'+(ok?' Satış ekranı açıldı; Geri ile bu konuya dönersiniz.':''):ok?'Portföy açıldı; Geri ile bu konuya dönersiniz.':'Portföy panelin içinde açılır.'); return; }
+  if(a==='firsat'||a==='portfoy'){ ev.stopPropagation(); menuKapat(); let ok=false; try{ if(parent!==window&&parent.dsGec){ taslakAl(); if(a==='firsat'&&parent.dsSatisaAktar) parent.dsSatisaAktar(satisBilgi(s)); else parent.dsGec(a==='firsat'?'satis':'portfoy'); ok=true; } }catch(e){}
+    bildir(a==='firsat'?(ok?'Satış açıldı; Geri ile bu konuya dönersiniz.':'Satış panelin içinde açılır.'):ok?'Portföy açıldı; Geri ile bu konuya dönersiniz.':'Portföy panelin içinde açılır.'); return; }
   if(a==='bagliDegil'){ ev.stopPropagation(); bildir(b.dataset.ne+' henüz bağlı değil.'+(/alıcı/.test(b.dataset.ne)?' Zincirdeki bilgi alıcıları yanıtta kendiliğinden korunur.':'')); return; }
   if(a==='yanitOdak'){ const y=$('yanit'); if(y){ y.scrollIntoView({block:'center'}); y.focus(); } return; }
   if(a==='adimAc'){ const x=s&&(s.adim||[]).find(z=>!z.bitti); if(!x) return bildir('Açık adım yok. Önce işin türünü seçin.'); adAcik=String(x.id); ciz(); const e=document.querySelector('.o-ad.s'); if(e) e.scrollIntoView({block:'center'}); const d=document.querySelector('.o-ad.s .ey .o-btn'); if(d) d.focus(); return; }

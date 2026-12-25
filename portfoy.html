@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=175">
-<script src="moduller.js?v=175"></script>
+<link rel="stylesheet" href="kalip.css?v=176">
+<script src="moduller.js?v=176"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -4028,6 +4028,22 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
     return out;
   };
 
+  // From an Omnichannel topic (decision 797): a known customer gets the offer form, a known lead its card, anyone else the lead window, filled.
+  async function aktar({ kim = '', eposta = '', telefon = '', firma = '', vkn = '', kaynak = 'diger', konu = '', metin = '' } = {}) {
+    if (!yon()) return uyar('Satışa aktarmayı yalnız yönetici yapar.');
+    if (!yuklu) await yukle().catch(hata); if (!yuklu) return;
+    const H = window.SatisHesap, k = (x) => String(x || '').trim().toLowerCase(), t10 = H.tel10(telefon), nv = (x) => String(x || '').replace(/\D/g, '').replace(/^0+/, ''), ayni = (e, t) => (eposta && k(e) === k(eposta)) || (t10.length === 10 && H.tel10(t) === t10);
+    const ids = new Set(P.S.iletisim.filter((i) => ayni(i.deger, i.deger)).map((i) => i.musteri_id));
+    const L = P.S.musteri.filter((m) => m.durum === 'aktif' && (firma || vkn ? (nv(vkn) && nv(m.vergi_no) === nv(vkn)) || H.adNormal(m.ad) === H.adNormal(firma) : ids.has(m.id)));
+    document.querySelector('.nv[data-v="satis-aday"]')?.click();
+    if (L.length === 1) { teklifYaz({ musteri_id: L[0].id }); return uyar(`${L[0].ad} zaten müşterimiz; teklif formu açıldı.`, true); }
+    const a = D.satis_aday.filter((x) => acik(x) && ayni(x.eposta, x.telefon)).pop();
+    if (a) { adayKart(a.id); return uyar('Bu kişi zaten aday; kartı açıldı.', true); }
+    const hep = k(`${firma} ${kim} ${konu} ${metin} ${eposta}`), sirket = /eksper|sigorta|ltd|limited|a\.ş|şti|hizmet|ticaret/i.test(kim);
+    adayKart(null, { ad: firma || kim, yetkili: sirket ? '' : kim, eposta, telefon, kaynak, sektor: /eksper/.test(hep) ? 'eksper' : /sigorta|acente/.test(hep) ? 'sigorta' : 'diger',
+      ihtiyac: [konu === 'Konu yok' ? '' : konu, metin].filter(Boolean).join(' · '), sonraki_adim: 'Teklif gönder', sonraki_tarih: bugun() });
+  }
+
   // Quote totals from its lines and their (role-visible) prices.
   const teklifKalem = (t) => D.satis_teklif_kalem.filter((k) => k.teklif_id === t.id).sort((a, b) => (a.sira ?? 0) - (b.sira ?? 0));
   const teklifToplam = (t) => { const ks = teklifKalem(t).map((k) => { const f = D.satis_teklif_tutar.find((x) => x.kalem_id === k.id); return f && { ...k, fiyat: f.birim_fiyat, indirim: f.indirim }; });
@@ -4046,18 +4062,18 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
         <td><span class="pf-et ${ASR[a.asama] || ''}">${ASAMA[a.asama]}${a.asama === 'kaybedildi' && a.kayip_nedeni ? ' · ' + KAYIP[a.kayip_nedeni] : ''}</span></td><td style="white-space:normal">${esc(a.sonraki_adim || '')}</td>
         <td ${aranacak(a) ? 'class="pf-eks"' : ''}>${tarih(a.sonraki_tarih)}${aranacak(a) ? (a.sonraki_tarih < bugun() ? ` · ${-gunFark(a.sonraki_tarih)} Gün Geçti` : ' · Bugün') : ''}</td><td class="n">${adaySilinir(a) ? silDug({ aday: a.id }) : ''}</td></tr>`).join('') || '<tr><td colspan="8" class="empty">Bu süzgeçte aday yok.</td></tr>'}</tbody></table></div>`;
   }
-  function adayKart(id) {
-    const a = D.satis_aday.find((x) => x.id === id), yaz = yon();
+  function adayKart(id, dolu) {   // dolu: a new lead filled from an Omnichannel topic
+    const a = D.satis_aday.find((x) => x.id === id), g = a || dolu || {}, yaz = yon();
     const ts = a ? D.satis_teklif.filter((t) => t.aday_id === a.id) : [];
     let onay = false;
     pencere(`<form class="dlg" id="fAday"><h3>${a ? esc(a.ad) : 'Aday Ekle'}</h3><fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px" ${yaz ? '' : 'disabled'}>
-      <div class="pf-g2"><label>Firma Adı<input name="ad" required value="${esc(a?.ad || '')}"></label><label>Yetkili<input name="yetkili" value="${esc(a?.yetkili || '')}"></label></div>
-      <div class="pf-g3"><label>Telefon<input name="telefon" inputmode="tel" value="${esc(a?.telefon || '')}"></label><label>E-posta<input name="eposta" type="email" value="${esc(a?.eposta || '')}"></label><label>İl<input name="il" value="${esc(a?.il || '')}"></label></div>
-      <div class="pf-g3"><label>Sektör${sec('sektor', SEKTOR, a?.sektor || 'eksper')}</label><label>Dahili Sayısı<input name="dahili" type="number" min="0" value="${a?.dahili ?? ''}"></label><label>Kaynak${sec('kaynak', KAYNAK, a?.kaynak || 'telefon')}</label></div>
-      <div class="pf-g2"><label>Kim Getirdi<input name="getiren" value="${esc(a?.getiren || '')}"></label><label>Aşama${sec('asama', ASAMA, a?.asama || 'yeni')}</label></div>
-      <label id="lKayip" ${a?.asama === 'kaybedildi' ? '' : 'hidden'}>Kaybedilme Nedeni${sec('kayip_nedeni', KAYIP, a?.kayip_nedeni || '', 'Seçin')}</label>
-      <label>İhtiyaç Notu<input name="ihtiyac" value="${esc(a?.ihtiyac || '')}" placeholder="Kaç dahili, ne istiyor, nerede kullanacak"></label>
-      <div class="pf-g2"><label>Sonraki Adım<input name="sonraki_adim" value="${esc(a?.sonraki_adim || '')}" placeholder="Ara, teklif gönder, ziyaret et…"></label><label>Sonraki Adım Tarihi<input name="sonraki_tarih" type="date" value="${esc(a?.sonraki_tarih || '')}"></label></div></fieldset>
+      <div class="pf-g2"><label>Firma Adı<input name="ad" required value="${esc(g.ad || '')}"></label><label>Yetkili<input name="yetkili" value="${esc(g.yetkili || '')}"></label></div>
+      <div class="pf-g3"><label>Telefon<input name="telefon" inputmode="tel" value="${esc(g.telefon || '')}"></label><label>E-posta<input name="eposta" type="email" value="${esc(g.eposta || '')}"></label><label>İl<input name="il" value="${esc(g.il || '')}"></label></div>
+      <div class="pf-g3"><label>Sektör${sec('sektor', SEKTOR, g.sektor || 'eksper')}</label><label>Dahili Sayısı<input name="dahili" type="number" min="0" value="${g.dahili ?? ''}"></label><label>Kaynak${sec('kaynak', KAYNAK, g.kaynak || 'telefon')}</label></div>
+      <div class="pf-g2"><label>Kim Getirdi<input name="getiren" value="${esc(g.getiren || '')}"></label><label>Aşama${sec('asama', ASAMA, g.asama || 'yeni')}</label></div>
+      <label id="lKayip" ${g.asama === 'kaybedildi' ? '' : 'hidden'}>Kaybedilme Nedeni${sec('kayip_nedeni', KAYIP, g.kayip_nedeni || '', 'Seçin')}</label>
+      <label>İhtiyaç Notu<input name="ihtiyac" value="${esc(g.ihtiyac || '')}" placeholder="Kaç dahili, ne istiyor, nerede kullanacak"></label>
+      <div class="pf-g2"><label>Sonraki Adım<input name="sonraki_adim" value="${esc(g.sonraki_adim || '')}" placeholder="Ara, teklif gönder, ziyaret et…"></label><label>Sonraki Adım Tarihi<input name="sonraki_tarih" type="date" value="${esc(g.sonraki_tarih || '')}"></label></div></fieldset>
       ${ts.length ? `<h4>Teklifler</h4><div>${ts.map((t) => `<div class="pf-sat"><span>${esc(t.no)} · ${TDUR[durumu(t)]}</span><span>${parali() ? tl(teklifToplam(t)?.aylik.dahil) + ' / ay' : ''}</span></div>`).join('')}</div>` : ''}
       <div class="note" id="kHata" hidden></div>
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">${a && adaySilinir(a) ? `<button type="button" class="ds-dugme sade tehlike" data-ssil='${esc(JSON.stringify({ aday: a.id }))}'>Sil</button>` : ''}<span style="flex:1"></span><button type="button" class="ds-dugme" id="kKapat">Kapat</button>
@@ -4615,7 +4631,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
   P.gorunumEkle('satis-ozet', bekle(ozet), 'Satış');
   P.gorunumEkle('satis-teklif', bekle(teklifler), 'Satış');
   P.gorunumEkle('satis-sevkiyat', bekle(sevkiyat), 'Satış');
-  window.Satis = { D, onayliTeklifler, satirlar, teklifKart, teklifYaz, mukerrer, teklifToplam, teklifKalem, teklifAdi, durumu, TDUR, ASAMA, bugun, tarih, git, sec, gunOnce, yukle, tazele, tl, para, esc, KAT, PER, KDV, fiyat, yon, parali, rol, uyar, hata, hataMetni, pencere, kaydet, alt, sayi, bekle, menuGoster };
+  window.Satis = { D, aktar, onayliTeklifler, satirlar, teklifKart, teklifYaz, mukerrer, teklifToplam, teklifKalem, teklifAdi, durumu, TDUR, ASAMA, bugun, tarih, git, sec, gunOnce, yukle, tazele, tl, para, esc, KAT, PER, KDV, fiyat, yon, parali, rol, uyar, hata, hataMetni, pencere, kaydet, alt, sayi, bekle, menuGoster };
 })();
 
 </script>
