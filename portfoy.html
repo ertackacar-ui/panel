@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=161">
-<script src="moduller.js?v=161"></script>
+<link rel="stylesheet" href="kalip.css?v=162">
+<script src="moduller.js?v=162"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -260,7 +260,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .kr .kt span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kr .kt b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .kr .t{height:8px;border-radius:4px;background:var(--idle-soft);overflow:hidden}
-.kr .t i{display:block;height:100%;border-radius:4px;background:var(--send)}
+.kr .t i{display:block;height:100%;border-radius:4px;background:var(--tk1)}
 .cbar{display:flex;align-items:flex-end;gap:3px;height:140px;border-bottom:1px solid var(--line)}
 .cbar div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
 .cbar i{display:block;border-radius:4px 4px 0 0;background:var(--bar);min-height:0}
@@ -327,7 +327,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .bl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:12px}
 .bl .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bl .t{height:10px;border-radius:4px;background:var(--idle-soft);overflow:hidden}
-.bl .t i{display:block;height:100%;border-radius:4px;background:var(--send)}
+.bl .t i{display:block;height:100%;border-radius:4px;background:var(--tk1)}
 .bl .v{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .cols{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--line)}
 .cols div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
@@ -1143,10 +1143,10 @@ button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):no
 .wrap details.gd-altd[open]>:not(summary){margin:0} .gd-alt{border-left:0;background:var(--idle-soft);border-radius:10px}
 /* İçerik satırları */
 .wrap .gl .r,.wrap .io-r,.wrap .gd-on .s,.wrap .gd-etk .e{font-size:13px;padding:8px 0;border-bottom:1px solid var(--line);border-top:0} .wrap :is(.gl .r,.io-r,.gd-on .s,.gd-etk .e):last-child{border-bottom:0}
-.wrap .gl .s{font-size:12px} .wrap .bl{font-size:13px;gap:12px 16px} .wrap .bl .t{height:8px} .wrap .bl .t i{background:var(--tz)}
+.wrap .gl .s{font-size:12px} .wrap .bl{font-size:13px;gap:12px 16px} .wrap .bl .t{height:8px} .wrap .bl .t i{background:var(--tk1)}
 .wrap .gd-etk .ad{border:0!important;background:none!important;padding:0;border-radius:4px!important} .wrap .gd-etk .ad:hover span{color:var(--tz)}
 .wrap .gd-top{background:none;border-top:1px solid var(--line);border-radius:0;padding:14px 0 0;margin:0} .wrap .gd-top b{font-size:14px}
-.wrap .gd-borc{border-left:1px solid var(--line);border-radius:10px} .wrap .gd-mini i{background:var(--tz)} .wrap .gd-mini span{font-size:12px}
+.wrap .gd-borc{border-left:1px solid var(--line);border-radius:10px} .wrap .gd-mini i{background:var(--tk1)} .wrap .gd-mini span{font-size:12px}
 .wrap .gd-plan .p{font-size:13px;padding:12px 16px} .wrap .gd-liste .gd-r{font-size:13px;padding:12px 16px} .wrap .gd-kks{font-size:13px;padding:10px 16px}
 /* Üst satır ve uyarılar */
 .wrap .gd-ust h2,.wrap .ot-ust h2{font-size:16px;letter-spacing:-.015em} .wrap .gd-ust .sub{font-size:12px} .wrap .gd-ay button{border-radius:9px}
@@ -1175,7 +1175,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .adm:not(.ac) .ac,.adm:not(.ac) .bt>:not(.ds-dugme.ana),.adm:not(.ac)>:is(pre,.hl-wrap,.smsl){display:none!important} .wrap .adm .bt{width:auto;min-width:150px} .adm>:is(pre,.hl-wrap,.smsl){grid-column:1/-1}
 .wrap .bolum{font-size:16px;margin-top:10px}
 /* Çubuklar */
-.wrap :is(.kl,.gd-cbar) .t i{background:var(--tz)} .wrap .gd-cx,.wrap .io-g small,.wrap .io-l{font-size:12px} .wrap .io-g b{font-size:12px} .wrap .kl{font-size:13px}
+.wrap :is(.kl,.gd-cbar) .t i{background:var(--tk1)} .wrap .gd-cx,.wrap .io-g small,.wrap .io-l{font-size:12px} .wrap .io-g b{font-size:12px} .wrap .kl{font-size:13px}
 .wrap :is(.gd-cbar>div,.gd-cx>span){max-width:90px}
 /* Takvim */
 .wrap #tkvKart{padding:16px 18px;border-radius:10px;border:1px solid var(--line)} .wrap .tkv{gap:6px} .wrap .tkv .bs{font-size:12px}

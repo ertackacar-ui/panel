@@ -96,11 +96,11 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=161"></script>
+<script src="moduller.js?v=162"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=161">
+<link rel="stylesheet" href="kalip.css?v=162">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -271,7 +271,7 @@ details.hk[open]>summary{border-bottom:1px solid var(--line);border-radius:10px 
 .bl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:12px}
 .bl .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bl .t{height:10px;border-radius:4px;background:var(--idle-soft);overflow:hidden}
-.bl .t i{display:block;height:100%;border-radius:4px;background:var(--send)}
+.bl .t i{display:block;height:100%;border-radius:4px;background:var(--tk1)}
 .bl .v{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 #iAy .cols{height:150px;padding-top:20px;box-sizing:border-box}#iAy .cols>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}#iAy .cols b{font-size:12px;font-weight:600;line-height:18px;margin-top:-18px}#iAy .cols i{width:min(100%,44px);flex:none}
 .pill.p-yeni{background:var(--grad,var(--gecis))!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:#fff;display:inline-block;margin-left:4px;font-size:12px;font-weight:600;vertical-align:1px;letter-spacing:0;white-space:nowrap}
@@ -527,7 +527,7 @@ pre.prev{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--b
 #nacUyari .git{background:var(--gecis);color:var(--gecis-fg);border-radius:9px;padding:10px 16px;font-size:14px;line-height:20px;font-weight:500;white-space:nowrap}
 
 /* Grafikler Hedge gibi tek renk ailesi: yatay çubuklar geçişli, aylık sütunlar indigo */
-.bl .t,.track{border-radius:999px} .bl .t i,.track i{background:var(--grad);border-radius:999px}
+.bl .t,.track{border-radius:999px} .bl .t i,.track i{background:var(--tk1);border-radius:999px}
 .cols i{background:var(--send);opacity:.85} .cols div:last-child i{opacity:1}
 /* Genel Bakış soru kartları */
 .soru .kart h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px} .soru .kart h3 span{flex:1;min-width:0} .soru .kart h3 small{flex-basis:100%}
@@ -2028,7 +2028,7 @@ if(typeof loaded!=='undefined'&&loaded) render();
 .adm .sy{color:var(--muted)}
 .kart h3 small{font-size:12.5px}
 .bl .t{border-radius:4px}
-.bl .t i{border-radius:4px;background:var(--send)}
+.bl .t i{border-radius:4px}
 .cols{gap:2px}
 .cols i{background:var(--good)}
 .colx{gap:2px}
