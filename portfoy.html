@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=159">
-<script src="moduller.js?v=159"></script>
+<link rel="stylesheet" href="kalip.css?v=160">
+<script src="moduller.js?v=160"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1944,11 +1944,11 @@ function firma() {
       ${kul.length ? `<div class="pf-cb">${kul.map((x) => `<div title="${donemAd(x.donem)}: ${Math.round(x.dakika)} dk"><small>${Math.round(x.dakika).toLocaleString('tr-TR')}</small><i class="${ses?.adet && Number(x.dakika) > ses.adet ? 'as' : ''}" style="height:${Math.max(3, Math.round(Number(x.dakika) / enCok * 78))}%"></i></div>`).join('')}</div>
         <div class="pf-cx">${kul.map((x) => `<span>${AY[Number(x.donem.slice(5)) - 1]} ${x.donem.slice(2, 4)}</span>`).join('')}</div>` : '<span style="color:var(--muted);font-size:13px">Bu firma için henüz operatör raporu yüklenmedi.</span>'}</div>
 
-    <div class="ds-bolum pf-kart"><h3><span class="bi"><i></i>${para() ? 'Sözleşme ve Fiyat' : 'Sözleşme'}</span></h3><dl class="pf-dl">
+    <div class="ds-bolum pf-kart"><h3><span class="bi"><i></i>${para() ? 'Sözleşme ve Fiyat' : 'Sözleşme'}</span>${(() => { const n = (S.dosya || []).filter((x) => x.musteri_id === id && ['teslim_formu', 'sozlesme'].includes(x.tur)).length; return n ? `<small>${n} Onaylı Belge</small>` : ''; })()}</h3><dl class="pf-dl">
       <dt>Müşteri Olduğu Tarih</dt><dd>${m.baslangic ? tarih(m.baslangic) : yok}</dd>
       <dt>Taahhüt Bitişi</dt><dd>${m.taahhut_bitis ? tarih(m.taahhut_bitis) : '–'}</dd>
       ${para() ? `<dt>Son Fiyat Güncelleme</dt><dd>${m.son_zam ? tarih(m.son_zam) : yok}</dd><dt>Aylık Maliyet</dt><dd>${maliyetli(id) ? tl(mal) : '–'}</dd>` : ''}
-      <dt>Kim Getirdi</dt><dd>${m.getiren ? esc(m.getiren) : '–'}</dd></dl></div>
+      <dt>Kim Getirdi</dt><dd>${m.getiren ? esc(m.getiren) : '–'}</dd></dl>${Isler.belgeBolumu(id)}</div>
 
     <div class="ds-bolum pf-kart gen"><h3><span class="bi"><i></i>Yetkililer</span><small>${kisiler.length} kişi</small></h3>
       <div class="pf-kg">${kisiler.map((x) => { const tel = il.filter((i) => i.kisi_id === x.id && i.tur !== 'eposta'), em = il.find((i) => i.kisi_id === x.id && i.tur === 'eposta');
@@ -2995,6 +2995,13 @@ const Isler = (() => {
       <button type="button" class="ds-dugme" data-danons="${is_ ? is_.id : ''}" data-dm="${mid}" style="align-self:flex-start">Anons Ekle</button>`;
   }
 
+  // Approved papers of a firm, for its card's contract section (decision 713; owner, 25 Dec 2026: "onaylanan sözleşmeleri portföyün içindeki
+  // sözleşme bölümünde görmeliyim"): the delivery form the customer approved with the link (filed as a PDF by teslim-onay), and later the contracts.
+  function belgeBolumu(mid) {
+    const L = (S.dosya || []).filter((x) => x.musteri_id === mid && ['teslim_formu', 'sozlesme'].includes(x.tur)).sort((a, b) => String(b.zaman).localeCompare(String(a.zaman)));
+    return `<h4 style="margin:10px 0 0">Onaylı Belgeler</h4>${L.map(dosyaSatir).join('') || '<span style="color:var(--muted);font-size:13px">Henüz onaylı belge yok.</span>'}`;
+  }
+
   // ---- devices of the job's firm: bind stock devices, correct MACs, photos. Only roles that may write portfoy_cihaz (001: yonetici, teknik) bind.
   const cihazYazar = () => ['yonetici', 'teknik'].includes(S.rol), cihazGorur = () => ['yonetici', 'muhasebe', 'teknik'].includes(S.rol);
   const firmaCihaz = (mid) => S.cihaz.filter((c) => c.musteri_id === mid && ['musteri', 'yolda'].includes(c.konum));
@@ -3625,7 +3632,7 @@ const Isler = (() => {
     if (t.dataset.isf) { S.isf = t.dataset.isf; ciz(); }
   });
 
-  return { acik, aktifAdim, banaDusen, kart, kartAc, tamKart, ac, adimlar, kisiSayilari, acPencere, mesajDoldur, mesajUygun, mesajAc, dosyaEkle, dosyaYukle, dosyaAc, evrakBolumu, evrakGorur, fotoOku, senaryoFormu, senaryoBolumu, cihazBagla, teslimFormu, teslimHtml, kargoKartHtml, takipOku };
+  return { acik, aktifAdim, banaDusen, kart, kartAc, tamKart, ac, adimlar, kisiSayilari, acPencere, mesajDoldur, mesajUygun, mesajAc, dosyaEkle, dosyaYukle, dosyaAc, evrakBolumu, evrakGorur, belgeBolumu, fotoOku, senaryoFormu, senaryoBolumu, cihazBagla, teslimFormu, teslimHtml, kargoKartHtml, takipOku };
 })();
 
 </script>
