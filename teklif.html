@@ -31,7 +31,9 @@ table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
 th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #EEE9DD}
 th{font-weight:500;color:#455671;background:#F6F2FB}
 td small{display:block;font-size:13px;line-height:18px;color:#596985}
-tfoot tr.ara td{font-weight:400;background:#FBFAF6}
+tfoot tr.ara td{font-weight:400;background:#FBFAF6;font-size:14px}
+tfoot tr:last-child td{font-size:16px}tfoot tr:last-child td.n{font-size:17px}
+.rzk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rz{padding:2px 10px;border-radius:999px;background:#101A33;color:#fff;font-size:12px;line-height:18px;font-weight:700}.vr{color:#6045B4}
 .srt{margin:0;padding-left:20px;font-size:14px;line-height:22px}.srt li{margin:2px 0}
 .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 tfoot td{border-bottom:0;font-weight:700;background:#F3F5FF}
@@ -104,6 +106,8 @@ button:disabled{opacity:.55;cursor:default}
   const el = (tag, yazi, sinif) => { const e = document.createElement(tag); if (yazi !== undefined) e.textContent = yazi; if (sinif) e.className = sinif; return e; };
   const durum = (baslik, metin) => { $('durum').replaceChildren(el('b', baslik), metin || ''); $('durum').hidden = false; $('teklif').hidden = true; $('alt').hidden = true; };
   const onaylandi = (o) => { $('onayla').hidden = true; $('kim').textContent = `${o.ad} · ${o.zaman}. Teşekkür ederiz; kurulum için sizinle iletişime geçeceğiz.`; $('tamam').hidden = false; $('alt').hidden = false; };
+  // a discount or a free unit is a badge under its line and bold purple in a campaign box, as in the PDF (decision 772)
+  const VURGU = /(%\d+(?:[.,]\d+)? indirim|\d+ adet ücretsiz|\d+ ay ücretsiz|ücretsiz)/gi, vurguMu = (s) => /^(%\d+(?:[.,]\d+)? indirim|\d+ adet ücretsiz(?:dir)?)$/i.test(String(s).trim()), vurguMu2 = (s) => new RegExp('^' + VURGU.source + '$', 'i').test(s);
   // the offer, drawn from the same plain data the PDF is drawn from; every value goes in as text
   function ciz(v) {
     $('firma').textContent = v.firma || '';
@@ -112,7 +116,8 @@ button:disabled{opacity:.55;cursor:default}
     $('tablolar').replaceChildren(...(v.tablolar || []).map((t) => {
       const s = el('section'), tw = el('div', undefined, 'tw'), tb = el('table'), hr = el('tr'), body = el('tbody'), fr = el('tr'), top = el('td', t.toplamAd);
       hr.append(el('th', t.kolon), ...(t.adetli ? [el('th', 'Adet', 'n')] : []), el('th', t.tutarAd, 'n'));
-      for (const [ad, not, adet, tutar] of t.satir || []) { const r = el('tr'), a = el('td', ad); if (not) a.append(el('small', not)); r.append(a, ...(t.adetli ? [el('td', adet, 'n')] : []), el('td', tutar, 'n')); body.append(r); }
+      for (const [ad, not, adet, tutar] of t.satir || []) { const r = el('tr'), a = el('td', ad), P = String(not || '').split(' · ').filter(Boolean), duz = P.filter((x) => !vurguMu(x)).join(' · '), rz = P.filter(vurguMu);
+        if (duz) a.append(el('small', duz)); if (rz.length) { const k = el('div', undefined, 'rzk'); k.append(...rz.map((x) => el('span', x, 'rz'))); a.append(k); } r.append(a, ...(t.adetli ? [el('td', adet, 'n')] : []), el('td', tutar, 'n')); body.append(r); }
       if (t.adetli) top.colSpan = 2; fr.append(top, el('td', t.toplam, 'n'));
       const head = el('thead'), foot = el('tfoot'); head.append(hr);
       for (const [a, b] of t.araToplam || []) { const r = el('tr', undefined, 'ara'), c = el('td', a); if (t.adetli) c.colSpan = 2; r.append(c, el('td', b, 'n')); foot.append(r); }
@@ -120,7 +125,7 @@ button:disabled{opacity:.55;cursor:default}
       if (v.kurNotu && (t.satir || []).some((r) => String(r[1]).includes('USD'))) s.append(el('p', v.kurNotu, 'soluk'));
       return s; }));
     const K = v.kampanyalar || []; $('kmpB').hidden = !K.length;
-    $('kmp').replaceChildren(...K.map((x) => { const d = el('div'); d.append(el('b', x.ad), x.metin || ''); if (x.sozlesme) d.append(el('small', x.sozlesme)); return d; })); $('kmpNot').textContent = v.kampanyaNot || '';
+    $('kmp').replaceChildren(...K.map((x) => { const d = el('div'); d.append(el('b', x.ad), ...String(x.metin || '').split(VURGU).filter(Boolean).map((s) => vurguMu2(s) ? el('strong', s, 'vr') : s)); if (x.sozlesme) d.append(el('small', x.sozlesme)); return d; })); $('kmpNot').textContent = v.kampanyaNot || '';
     const p = v.plan || {}; $('pSolAd').textContent = p.solAd || ''; $('pSol').textContent = p.sol || ''; $('pSagAd').textContent = p.sagAd || ''; $('pSag').textContent = p.sag || '';
     const A = v.adimlar || []; $('adimB').hidden = !A.length; $('adim').replaceChildren(...A.map((a) => el('li', a)));
     const PS = p.satir || []; $('planSatirK').hidden = !PS.length; $('planSatir').replaceChildren(...PS.map(([a, b]) => { const r = el('tr'); r.append(el('td', a), el('td', b, 'n')); return r; }));
