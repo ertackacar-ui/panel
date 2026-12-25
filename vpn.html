@@ -41,6 +41,7 @@ select{display:block;width:100%;height:44px;margin-top:4px;padding:0 10px;font:i
 .kbas button{height:32px;width:auto;padding:0 10px;background:none;border:0;color:#B3261E;font-size:14px;font-weight:500}
 .onay{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff;font-size:14px;line-height:22px;cursor:pointer}.onay input{flex:none;width:22px;height:22px;margin:0;accent-color:#6045B4}
 .zor{color:#B3261E}
+.soz{max-height:360px;overflow-y:auto;overscroll-behavior:contain;padding:16px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;font-size:14px;line-height:22px}.soz h3{margin:16px 0 4px;font-size:15px;line-height:22px}.soz h3:first-child{margin-top:0}.soz p{margin:0 0 8px}.soz p.li{padding-left:16px;text-indent:-12px}.soz:focus-visible{outline:2px solid #6045B4;outline-offset:2px}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #6045B4;outline-offset:2px}
 button{align-self:flex-start;height:48px;padding:0 24px;border:0;border-radius:10px;background:linear-gradient(90deg,#896eef,#cb6ad8);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16px;background:#fff;border:1px solid #cfc8b8;color:#15223B;font-weight:500}
@@ -65,10 +66,11 @@ button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16
     <div class="tamam" id="tamam" role="status" hidden><i aria-hidden="true"></i><span><b id="tb"></b><p id="tp"></p></span></div>
     <form id="f" novalidate>
       <fieldset><legend>1. VPN Kullanacak Kişiler</legend><p class="ip">Her kişinin kendi cep telefonunu yazın; kurulum için o numaradan bize yazacak.</p><div id="kisiler"></div><button type="button" class="sade" id="ekle">Kişi Ekle</button></fieldset>
-      <fieldset><legend>2. Onaylayan Yetkili</legend><div class="eks"><label class="al">Adınız Soyadınız <span class="zor">*</span><input type="text" id="onaylayan" maxlength="80" autocomplete="name"></label><label class="al">Göreviniz<input type="text" id="gorev" maxlength="60" autocomplete="organization-title"></label></div></fieldset>
-      <fieldset><legend>3. Onay</legend><label class="onay"><input type="checkbox" id="onay"><span id="metin"></span></label></fieldset>
+      <fieldset id="fSoz" hidden><legend>2. VPN Sözleşmesi</legend><p class="ip">Bir kez onaylamanız yeterlidir; sonraki VPN taleplerinizde yeniden istenmez.</p><div class="soz" id="soz" tabindex="0" role="region" aria-label="VPN Sözleşmesi"></div></fieldset>
+      <fieldset><legend id="lOn">2. Onaylayan Yetkili</legend><div class="eks"><label class="al">Adınız Soyadınız <span class="zor">*</span><input type="text" id="onaylayan" maxlength="80" autocomplete="name"></label><label class="al">Göreviniz<input type="text" id="gorev" maxlength="60" autocomplete="organization-title"></label></div></fieldset>
+      <fieldset id="fOnay"><legend id="lSon">3. Onay</legend><label class="onay"><input type="checkbox" id="onay"><span id="metin"></span></label></fieldset>
       <p class="hata" role="alert" hidden></p><button id="gonder">Onaylıyorum</button>
-      <p class="soluk" style="margin:0">Onayınız tarihi, saati ve internet adresinizle (IP) birlikte kaydedilir.</p>
+      <p class="soluk" id="kayit" style="margin:0">Onayınız tarihi, saati ve internet adresinizle (IP) birlikte kaydedilir.</p>
     </form>
     <section><h2>Destek</h2><p class="kutu">info@dijitalsantral.com</p></section>
   </article>
@@ -79,8 +81,10 @@ button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16
   const $ = (id) => document.getElementById(id), el = (tag, yazi, sinif) => { const e = document.createElement(tag); if (yazi !== undefined) e.textContent = yazi; if (sinif) e.className = sinif; return e; };
   const durum = (b, m) => { $('durum').replaceChildren(el('b', b), m || ''); $('durum').hidden = false; $('sayfa').hidden = true; };
   const tamam = (b, m) => { $('tb').textContent = b; $('tp').textContent = m; $('tamam').hidden = false; $('f').hidden = true; $('bilgi').textContent = ''; document.querySelector('main').scrollTo(0, 0); };
-  const ALINDI = (L) => tamam('Onayınız Alındı', `${L.join(', ')} için VPN onayınız kaydedildi. Kurulum için nereye yazacağınızı e-postayla bildireceğiz.`);
-  let METIN = ''; const EN = 20;
+  const ALINDI = (L) => tamam('Onayınız Alındı', `${L.join(', ')} için VPN onayınız kaydedildi.${SOZ ? ' VPN sözleşmeniz de onaylandı; bir daha istenmeyecek.' : ''} Kurulum için nereye yazacağınızı e-postayla bildireceğiz.`);
+  let METIN = '', SOZ = null, KABUL = null, AD = 'Onaylıyorum'; const EN = 20;
+  // the contract as text: "## " is a heading, "- " a list line; nothing in it is read as HTML
+  const sozYaz = (kutu, metin) => kutu.replaceChildren(...metin.split('\n').map((s) => s.trim()).filter(Boolean).map((s) => s.startsWith('## ') ? el('h3', s.slice(3)) : s.startsWith('- ') ? el('p', '• ' + s.slice(2), 'li') : el('p', s)));
   const alan = (ad, tur, ek = {}) => { const l = el('label', ad, 'al'); if (ek.zorunlu) l.append(' ', el('span', '*', 'zor')); const i = document.createElement(tur === 'sec' ? 'select' : 'input');
     if (tur === 'sec') ek.liste.forEach((x) => { const o = el('option', x || 'Seçin'); o.value = x; i.append(o); }); else { i.type = tur; i.maxLength = ek.en || 80; if (tur === 'tel') { i.type = 'text'; i.inputMode = 'tel'; } if (ek.ornek) i.placeholder = ek.ornek; i.autocomplete = 'off'; }
     i.dataset.a = ek.a; l.append(i); return l; };
@@ -94,11 +98,15 @@ button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16
   $('f').addEventListener('submit', async (ev) => { ev.preventDefault(); const h = document.querySelector('.hata'), b = $('gonder'), n = (x, a) => { h.textContent = x; h.hidden = false; a?.focus(); }, L = [], T = new Set();
     for (const [i, d] of [...document.querySelectorAll('.kisi')].entries()) { const v = {}; d.querySelectorAll('[data-a]').forEach((x) => { v[x.dataset.a] = duz(x.value); }); const A = (a) => d.querySelector(`[data-a=${a}]`), t = tel(v.telefon);
       if (v.ad.length < 5 || !/ /.test(v.ad)) return n(`${i + 1}. kişinin adını ve soyadını yazın.`, A('ad')); if (!t) return n(`${i + 1}. kişinin cep telefonu eksik ya da yanlış. 05 ile başlayan 11 haneli numarayı yazın.`, A('telefon')); if (T.has(t)) return n('Aynı telefon numarası iki kişide yazıyor. Her kişinin kendi numarası olmalı.', A('telefon')); T.add(t); L.push({ ...v, telefon: t }); }
-    const o = duz($('onaylayan').value); if (o.length < 5 || !/ /.test(o)) return n('Onaylayan yetkilinin adını ve soyadını yazın.', $('onaylayan')); if (!$('onay').checked) return n('Devam etmek için onay kutusunu işaretleyin.', $('onay'));
+    const o = duz($('onaylayan').value); if (o.length < 5 || !/ /.test(o)) return n(KABUL ? 'Adınızı ve soyadınızı yazın.' : 'Onaylayan yetkilinin adını ve soyadını yazın.', $('onaylayan')); if (!KABUL && !$('onay').checked) return n('Devam etmek için onay kutusunu işaretleyin.', $('onay'));
     h.hidden = true; b.disabled = true; b.textContent = 'Gönderiliyor…';
-    try { const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k, kisiler: L, onaylayan: o, gorev: duz($('gorev').value), metin: METIN, onay: true }) }), d = await r.json().catch(() => ({})); if (!r.ok || !d.ok) throw new Error(d.code || 'x'); ALINDI(L.map((x) => x.ad)); }
-    catch (e) { b.disabled = false; b.textContent = 'Onaylıyorum'; n(HATA[e.message] || 'Gönderilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.'); } });
-  function ciz(d) { $('firma').textContent = d.firma || ''; $('durum').hidden = true; $('sayfa').hidden = false; if (d.durum === 'onayli') return ALINDI(d.kisiler || []); if (d.durum === 'kapali' || !d.metin) return tamam('Form Kapalı', 'Şu an sizden beklediğimiz bir bilgi yok. Sorularınız için ' + YAZ); METIN = d.metin; $('metin').textContent = d.metin; kisiEkle(); }
+    try { const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k, kisiler: L, onaylayan: o, gorev: duz($('gorev').value), metin: METIN, sozlesme: SOZ, onay: true }) }), d = await r.json().catch(() => ({})); if (!r.ok || !d.ok) throw new Error(d.code || 'x'); ALINDI(L.map((x) => x.ad)); }
+    catch (e) { b.disabled = false; b.textContent = AD; n(HATA[e.message] || 'Gönderilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.'); } });
+  function ciz(d) { $('firma').textContent = d.firma || ''; $('durum').hidden = true; $('sayfa').hidden = false; if (d.durum === 'onayli') return ALINDI(d.kisiler || []); if (d.durum === 'kapali' || !d.metin) return tamam('Form Kapalı', 'Şu an sizden beklediğimiz bir bilgi yok. Sorularınız için ' + YAZ); METIN = d.metin; SOZ = d.sozlesme || null; KABUL = d.kabul || null;
+    $('metin').textContent = d.metin + (SOZ ? ' Yukarıdaki VPN sözleşmesini okudum ve firmam adına kabul ediyorum.' : '');
+    if (SOZ) { sozYaz($('soz'), SOZ.metin); $('fSoz').hidden = false; $('lOn').textContent = '3. Onaylayan Yetkili'; $('lSon').textContent = '4. Onay'; AD = 'VPN Sözleşmesini Onaylıyorum'; }
+    if (KABUL) { $('fOnay').hidden = true; $('lOn').textContent = '2. Bildiren'; AD = 'Kişileri Gönder'; $('bilgi').textContent = "VPN'i kullanacak kişileri yazın. Kurulum yalnız burada yazdığınız telefon numaralarıyla yapılır."; $('kayit').textContent = `VPN sözleşmeniz ${new Date(KABUL.zaman).toLocaleDateString('tr-TR')} tarihinde onaylandı; yeniden onay gerekmez. Bildiriminiz tarihi, saati ve internet adresinizle (IP) birlikte kaydedilir.`; }
+    $('gonder').textContent = AD; kisiEkle(); }
   if (!/^[0-9a-f]{48}$/.test(k)) return durum('Bağlantı Geçersiz', 'Lütfen e-postadaki düğmeye yeniden tıklayın ya da ' + YAZ);
   fetch(API + '?k=' + k).then((r) => r.ok ? r.json() : Promise.reject(r.status)).then(ciz).catch((e) => durum(e === 404 ? 'Form Bulunamadı' : 'Form Açılamadı', e === 404 ? 'Bu bağlantı artık geçerli değil. Bize ' + YAZ : 'İnternet bağlantınızı kontrol edip sayfayı yenileyin.'));
 })();

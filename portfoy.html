@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=179">
-<script src="moduller.js?v=179"></script>
+<link rel="stylesheet" href="kalip.css?v=180">
+<script src="moduller.js?v=180"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1299,6 +1299,8 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-ozt{margin:0;font-size:13px}.pf-ozt>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.pf-ozt>div:last-child{border-bottom:0}.pf-ozt dt{color:var(--muted)}.pf-ozt dd{margin:0;overflow-wrap:anywhere}.pf-ozt dd.yok{color:var(--muted);font-style:italic}.pf-ozt a{color:var(--send);cursor:pointer;text-decoration:underline}
 .pf-bl{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px}.pf-kt>.pf-bl:first-child{border-top:0;padding-top:0}.pf-kb>.ds-dugme.sade:first-child{margin-left:-8px}.pf-msj{font-size:13px;color:var(--muted);white-space:pre-wrap}.pf-msj>summary{cursor:pointer;font-size:12px;text-decoration:underline;text-underline-offset:3px;width:max-content}.pf-bl .ust{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.pf-bl .ust>.im{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}.pf-bl.tamam .ust>.im{background:var(--good);border-color:var(--good);color:var(--surface)}.pf-bl.tamam .ust>.im .pf-ik{width:13px;height:13px;stroke-width:3}.pf-bl.eksik .ust>.im{border-color:var(--bad);color:var(--bad)}
 .pf-bl .ust>.dg{display:flex;flex-wrap:wrap;gap:8px}.pf-gso .pf-gyer{display:block;font-size:13px;font-weight:400;color:var(--muted)}.pf-ftl{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500}.pf-bl .bs{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;flex:1 1 180px}.pf-bl .bs b{font-size:15px;font-weight:700}.pf-bl .bs em{font-style:normal;font-size:12px;font-weight:600;color:var(--good)}.pf-bl.eksik .bs em{color:var(--bad)}.pf-bl .bs small{font-size:13px;color:var(--muted)}
+.pf-soz{max-height:46vh;overflow-y:auto;padding:12px 16px;border:1px solid var(--line);border-radius:10px;font-size:14px;line-height:20px}.pf-soz b{display:block;margin:12px 0 4px}.pf-soz b:first-child{margin-top:0}.pf-soz p{margin:0 0 8px}
+label.pf-onay.pf-onay,.dlg label.pf-onay{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:40px;font-size:14px;cursor:pointer}.pf-onay input{width:20px;height:20px;margin:0;accent-color:var(--send)}
 .pf-chl{display:flex;flex-direction:column}.pf-chl>div,.pf-blg{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pf-chl>div:last-child{border-bottom:0}.pf-chl .im,.pf-blg .im{width:34px;height:34px;border-radius:9px;background:var(--idle-soft);color:var(--muted);display:inline-flex;align-items:center;justify-content:center}.pf-chl .ad b,.pf-blg .ad b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}.pf-chl small,.pf-blg small{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--muted)}.pf-chl .mc{font-variant-numeric:tabular-nums;color:var(--fg)}.pf-chl .dg,.pf-blg .dg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}.pf-chl .dg select{width:auto}
 .pf-krg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end}.pf-g2.tek,.yan .pf-krg{grid-template-columns:1fr}.pf-tkn{font-size:13px;margin:0!important}.pf-gel{border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}.pf-gol{display:grid;grid-template-columns:repeat(4,minmax(0,110px)) auto;gap:10px;align-items:end}.yan .pf-gol{grid-template-columns:repeat(2,minmax(0,1fr))}.yan .pf-gol button{grid-column:1/-1}.pf-gtk>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pf-gtk span{display:flex;flex-direction:column;min-width:0}.pf-gtk span b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pf-gtk small,.pf-gdn,.pf-gso dt{color:var(--muted);font-size:12px}.pf-gel .sy{font-variant-numeric:tabular-nums;white-space:nowrap}.pf-gso{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:14px;align-items:baseline}.pf-gso dd{margin:0;font-weight:600}@media (max-width:700px){.pf-gol{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-gol button,.pf-gtk button{grid-column:1/-1;min-height:44px}.pf-gel .pf-kb .ds-dugme{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:1 1 100%}.pf-gtk>div{grid-template-columns:minmax(0,1fr) auto}}.pf-bl>.ic{display:flex;flex-direction:column;gap:12px}.yan .pf-bl{border-top:0;padding-top:4px}
 .pf-lb{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
@@ -1440,6 +1442,7 @@ const api = (() => {
     ben: async () => { const u = (await sb.auth.getUser()).data.user; if (!u) return null;
       const k = ok(await sb.from('portfoy_kullanicilar').select('ad,rol').eq('user_id', u.id).eq('aktif', true).maybeSingle()); return k && { ...k, user_id: u.id }; },
     // The server returns at most 1000 rows per request, so read in pages.
+    sec: async (t, kolon) => { const out = []; for (let i = 0; ; i += 1000) { const r = ok(await sb.from(t).select(kolon).range(i, i + 999)); out.push(...r); if (r.length < 1000) return out; } },   // chosen columns only
     hepsi: async (t) => { const out = []; for (let i = 0; ; i += 1000) { const r = ok(await sb.from(t).select('*').range(i, i + 999)); out.push(...r); if (r.length < 1000) return out; } },
     bul: async (t, m, sira, n) => ok(await eq(sb.from(t).select('*'), m).order(sira, { ascending: false }).limit(n)),
     ekle: async (t, row) => ok(await sb.from(t).insert(row).select().single()),
@@ -1641,7 +1644,9 @@ const eksikler = (m) => { const e = ALAN.filter(([k]) => m[k] == null || m[k] ==
   if (!of(S.kisi, m.id).length) e.push('Yetkili'); if (!of(S.iletisim, m.id).some((i) => i.tur !== 'eposta')) e.push('Telefon');
   if (!of(S.iletisim, m.id).some((i) => i.tur === 'eposta')) e.push('E-posta'); return e; };
 // A firm without an approved contract (decision 806). Its own filter in Eksik Bilgi, not part of eksikler(): almost every old customer is in it, and the counts of truly missing facts must stay readable.
-const SOZ = 'Sözleşmesi Eksik', sozlesmesiz = (m) => m.durum === 'aktif' && !(S.dosya || []).some((x) => x.musteri_id === m.id && x.tur === 'sozlesme');
+const SOZ = 'Sözleşmesi Eksik', sozlesmesiz = (m) => m.durum === 'aktif' && !(S.dosya || []).some((x) => x.musteri_id === m.id && x.tur === 'sozlesme') && !(S.szo || []).some((x) => x.musteri_id === m.id);
+// The VPN contract goes out only when it is switched on and has no place left to fill in; the server (040, portfoy_vpn_metin) asks the same.
+const sozEksik = (t) => (String(t || '').replace(/\{(FIRMA_UNVANI|MUSTERI_NO)\}/g, '').match(/\[DOLDURULACAK[^\]]*\]|DOLDURULACAK|❓|\{[A-Z_]+\}/g) || []), vpnSozAcik = (s) => s?.acik === true && String(s.metin || '').trim().length > 200 && !sozEksik(s.metin).length;
 
 // Hook for other modules that live in this page (Satış): register a view and the module name shown in the top band.
 //   Portfoy.gorunumEkle('satis-teklif', () => '<div>…</div>', 'Satış');  then a menu button with data-v="satis-teklif".
@@ -1954,7 +1959,7 @@ function firma() {
       ${kul.length ? `<div class="pf-cb">${kul.map((x) => `<div title="${donemAd(x.donem)}: ${Math.round(x.dakika)} dk"><small>${Math.round(x.dakika).toLocaleString('tr-TR')}</small><i class="${ses?.adet && Number(x.dakika) > ses.adet ? 'as' : ''}" style="height:${Math.max(3, Math.round(Number(x.dakika) / enCok * 78))}%"></i></div>`).join('')}</div>
         <div class="pf-cx">${kul.map((x) => `<span>${AY[Number(x.donem.slice(5)) - 1]} ${x.donem.slice(2, 4)}</span>`).join('')}</div>` : '<span style="color:var(--muted);font-size:13px">Bu firma için henüz operatör raporu yüklenmedi.</span>'}</div>
 
-    <div class="ds-bolum pf-kart"><h3><span class="bi"><i></i>${para() ? 'Sözleşme ve Fiyat' : 'Sözleşme'}</span>${(() => { const n = (S.dosya || []).filter((x) => x.musteri_id === id && ['teslim_formu', 'sozlesme'].includes(x.tur)).length + (window.Satis?.onayliTeklifler?.(id).length || 0) + (S.vpno || []).filter((x) => x.musteri_id === id).length; return `${sozlesmesiz(m) ? '<span class="pf-et e-kirmizi">Sözleşmesi Eksik</span>' : ''}` + (n ? `<small>${n} Onaylı Belge</small>` : ''); })()}</h3><dl class="pf-dl">
+    <div class="ds-bolum pf-kart"><h3><span class="bi"><i></i>${para() ? 'Sözleşme ve Fiyat' : 'Sözleşme'}</span>${(() => { const n = (S.dosya || []).filter((x) => x.musteri_id === id && ['teslim_formu', 'sozlesme'].includes(x.tur)).length + (window.Satis?.onayliTeklifler?.(id).length || 0) + [...(S.vpno || []), ...(S.szo || [])].filter((x) => x.musteri_id === id).length; return `${sozlesmesiz(m) ? '<span class="pf-et e-kirmizi">Sözleşmesi Eksik</span>' : ''}` + (n ? `<small>${n} Onaylı Belge</small>` : ''); })()}</h3><dl class="pf-dl">
       <dt>Müşteri Olduğu Tarih</dt><dd>${m.baslangic ? tarih(m.baslangic) : yok}</dd>
       <dt>Taahhüt Bitişi</dt><dd>${m.taahhut_bitis ? tarih(m.taahhut_bitis) : '–'}</dd>
       ${para() ? `<dt>Son Fiyat Güncelleme</dt><dd>${m.son_zam ? tarih(m.son_zam) : yok}</dd><dt>Aylık Maliyet</dt><dd>${maliyetli(id) ? tl(mal) : '–'}</dd>` : ''}
@@ -2259,15 +2264,21 @@ const MSJ = { adres: 'Adres Teyidi', kargo: 'Kargo Bilgisi', kargo_takipsiz: 'Ka
 const smsFiyat = (nac, s = S.sms) => { const y = +s?.yuvarla || 1; return Math.ceil(Math.round(nac * (+s?.oran || 1) * 100) / 100 / y) * y; };
 $('#ayar2').onclick = async () => { const d = $('#dlg'); let kisiler = [], bakis = [], msj = null; try { if (yon()) { kisiler = await api.hepsi('portfoy_kullanicilar'); bakis = await api.bul('portfoy_santral_bakis', {}, 'zaman', 15); } } catch {}
   let smsA = null; if (yon()) try { smsA = (await api.bul('portfoy_ayar', { anahtar: 'sms_paketleri' }, 'anahtar', 1))[0]?.deger || null; } catch {}
+  let szA = null; if (yon()) try { szA = (await api.bul('portfoy_ayar', { anahtar: 'vpn_sozlesme' }, 'anahtar', 1))[0]?.deger || null; } catch {}
   let msjHata = false; if (yon()) try { msj = (await api.bul('portfoy_ayar', { anahtar: 'is_mesajlari' }, 'anahtar', 1))[0]?.deger || {}; } catch { msjHata = true; }
   d.innerHTML = `<div class="dlg"><h3>Ayarlar</h3>
     <h4>Hesabım</h4><div class="pf-sat"><span>${esc(S.ad || '–')}</span><span class="pf-et mor">${ROL[S.rol] || 'Yetki Yok'}</span></div>
     ${yon() ? `<h4>Portföy'ü Görebilenler</h4><div>${kisiler.map((k) => `<div class="pf-sat"><span>${esc(k.ad)}${k.aktif ? '' : ' · Pasif'}</span><span class="pf-et">${ROL[k.rol]}</span></div>`).join('')}</div>
       <span style="color:var(--muted);font-size:13px">Yeni kişi eklemek için önce panelde hesabı açılır, sonra rolü burada tanımlanır.</span>` : ''}
     ${yon() ? `<h4>Santral Adresine Son Bakanlar</h4><div>${bakis.map((b) => `<div class="pf-sat"><span>${esc(S.musteri.find((m) => m.id === b.musteri_id)?.ad || '–')} · ${esc(kisiler.find((k) => k.user_id === b.user_id)?.ad || ROL[b.rol] || '')}</span><span style="color:var(--muted);white-space:nowrap">${new Date(b.zaman).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' })}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Henüz kimse bakmadı.</span>'}</div>` : ''}
-    ${msj ? `<h4>İş Mesajları</h4><span style="color:var(--muted);font-size:13px">İş adımlarında müşteriye gönderilen hazır mesajlar. Mesajın içinde şunlar kendiliğinden dolar: {FIRMA} firma adı, {KARGO} kargo firması, {TAKIP_NO} kargo takip numarası, {CIHAZLAR} bağlı cihazlar, {VPN_HAT} VPN kurulum hattı (VPN yoksa o satır çıkmaz), {VPN_FORM} VPN onay formunun düğmesi, {VPN_KISILER} onaylanan kişiler, {PARASUT} Paraşüt ödeme bağlantısı, {PAKETLER} SMS paket fiyatları, {PAKET} {BASLIK} {TUTAR} seçilen SMS paketi.</span>
+    ${msj ? `<h4>İş Mesajları</h4><span style="color:var(--muted);font-size:13px">İş adımlarında müşteriye gönderilen hazır mesajlar. Mesajın içinde şunlar kendiliğinden dolar: {FIRMA} firma adı, {KARGO} kargo firması, {TAKIP_NO} kargo takip numarası, {CIHAZLAR} bağlı cihazlar, {VPN_HAT} VPN kurulum hattı (VPN yoksa o satır çıkmaz), {VPN_FORM} VPN onay formunun düğmesi, {VPN_SOZLESME} sözleşmenin aynı sayfada olduğu cümlesi (onaylayan firmada çıkmaz), {VPN_KISILER} onaylanan kişiler, {PARASUT} Paraşüt ödeme bağlantısı, {PAKETLER} SMS paket fiyatları, {PAKET} {BASLIK} {TUTAR} seçilen SMS paketi.</span>
       ${[...new Set([...Object.keys(MSJ), ...Object.keys(msj)])].map((k) => `<label class="pf-lb">${esc(MSJ[k] || k)}<textarea class="pf-in" rows="3" data-msj="${esc(k)}">${esc(msj[k] || '')}</textarea></label>`).join('')}
       <div class="note" id="ayMsjNot" hidden></div><button class="ds-dugme" id="ayMsj" style="align-self:flex-start">Mesajları Kaydet</button>` : msjHata ? '<h4>İş Mesajları</h4><span style="color:var(--muted);font-size:13px">İş mesajları okunamadı.</span>' : ''}
+    ${szA ? `<h4>VPN Sözleşmesi</h4><span style="color:var(--muted);font-size:13px">VPN Ekleme formunda müşteriye çıkar ve firma başına bir kez onaylanır. Onaylanmış sözleşmeler değişmez.</span>
+      <label class="pf-lb">Sürüm<input class="pf-in" id="szSurum" maxlength="40" value="${esc(szA.surum || '')}" autocomplete="off"></label>
+      <label class="pf-lb">Sözleşme Metni<textarea class="pf-in" id="szMetin" rows="14" spellcheck="false">${esc(szA.metin || '')}</textarea></label>
+      <label class="pf-onay"><input type="checkbox" id="szAcik" ${szA.acik ? 'checked' : ''}> Müşteriye Çıksın</label>
+      <div class="note" id="szNot" data-ham ${sozEksik(szA.metin).length ? '' : 'hidden'}>${sozEksik(szA.metin).length ? 'Taslak: doldurulacak yer var, müşteriye çıkmaz. ' + esc(sozEksik(szA.metin).join(' · ')) : ''}</div><button class="ds-dugme" id="szKaydet" style="align-self:flex-start">Sözleşmeyi Kaydet</button>` : ''}
     ${smsA ? `<h4>Toplu SMS Paketleri</h4><span style="color:var(--muted);font-size:13px">Müşteri fiyatı: NAC fiyatının %${Math.round((smsA.oran - 1) * 100)} fazlası, yukarı ${smsA.yuvarla} liraya, KDV dahil.</span>
       <div class="pf-tw"><table class="tbl"><thead><tr><th>Paket</th><th class="n">NAC Fiyatı (₺)</th><th class="n">Müşteri Fiyatı</th></tr></thead><tbody>${smsA.paketler.map(([n, f], k) => `<tr><td>${Number(n).toLocaleString('tr-TR')} SMS</td><td class="n"><input class="pf-in" type="number" min="0" step="0.01" inputmode="decimal" data-smsf="${k}" value="${f}" aria-label="${Number(n).toLocaleString('tr-TR')} SMS: NAC Fiyatı" style="max-width:130px;text-align:right"></td><td class="n" data-smsm="${k}">${tl(smsFiyat(f, smsA))}</td></tr>`).join('')}</tbody></table></div>
       <label class="pf-lb">NAC E-posta Adresi<input class="pf-in" type="email" id="smsNacEposta" value="${esc(smsA.nac_eposta || '')}" placeholder="SMS Talebinin Gideceği Adres" autocomplete="off"></label>
@@ -2282,6 +2293,10 @@ $('#ayar2').onclick = async () => { const d = $('#dlg'); let kisiler = [], bakis
       if (F.some((f) => !(f > 0))) return yaz('Her paketin NAC fiyatını yazın.'); if (posta && !gecerli(posta)) return yaz('NAC e-posta adresi geçerli görünmüyor.'); if (cc.some((x) => !gecerli(x))) return yaz('Bilgi (CC) adreslerinden biri geçerli görünmüyor: ' + cc.find((x) => !gecerli(x))); if (cc.length && !posta) return yaz('Önce NAC e-posta adresini yazın.');
       const deger = { ...smsA, nac_eposta: posta, nac_cc: cc.join(', '), paketler: smsA.paketler.map(([a], k) => [a, F[k]]) };
       try { await api.yaz('portfoy_ayar', { anahtar: 'sms_paketleri', deger }, 'anahtar'); smsA = deger; S.sms = deger; yaz('Paketler kaydedildi.', true); ciz(); } catch (e) { yaz(e?.code === '42501' ? 'Bu işlem için yetkiniz yok.' : 'Kaydedilemedi.'); } }; }
+  if ($('#szKaydet')) $('#szKaydet').onclick = async () => { const n = $('#szNot'), yaz = (t, iyi) => { n.textContent = t; n.style.cssText = iyi ? 'background:var(--send-soft);color:var(--send)' : ''; n.hidden = false; };
+    const deger = { ...szA, surum: $('#szSurum').value.trim(), metin: $('#szMetin').value.trim(), acik: $('#szAcik').checked }, e = sozEksik(deger.metin);
+    if (deger.acik && e.length) return yaz('Müşteriye çıkması için önce şu yerleri doldurun: ' + e.join(' · ')); if (deger.acik && deger.metin.length <= 200) return yaz('Sözleşme metni çok kısa.'); if (!deger.surum) return yaz('Sürüm yazın, örneğin "1".');
+    try { await api.yaz('portfoy_ayar', { anahtar: 'vpn_sozlesme', deger }, 'anahtar'); szA = S.vpnsoz = deger; yaz(deger.acik ? 'Kaydedildi. Bundan sonra VPN formunda müşteriye çıkar.' : 'Taslak kaydedildi; müşteriye çıkmaz.', true); } catch (x) { yaz(x?.code === '42501' ? 'Bu işlem için yetkiniz yok.' : 'Kaydedilemedi.'); } };
   if ($('#ayAktar')) $('#ayAktar').onclick = () => { d.close(); S.v = 'aktar'; ciz(); };
   if ($('#ayMsj')) $('#ayMsj').onclick = async () => { const n = $('#ayMsjNot'), deger = { ...msj };
     d.querySelectorAll('[data-msj]').forEach((t) => { deger[t.dataset.msj] = t.value.trim(); });
@@ -2362,12 +2377,13 @@ const Isler = (() => {
   // Everything below is asked for at once, not one after the other. A light refresh (after a save) reads only the files again.
   YK.push(async (hafif) => {
     const vpnOku = async () => { const [k, o] = await Promise.all([dene(() => api.hepsi('portfoy_vpn_kisi'), S.vpnk || []), dene(() => api.rpc('portfoy_vpn_onay_oku', {}), S.vpno || [])]); S.vpnk = k || []; S.vpno = o || []; };   // approved VPN users and the approvals (039)
-    if (hafif) { [S.dosya] = await Promise.all([dene(() => api.hepsi('portfoy_dosya'), S.dosya || []), vpnOku()]); return; }
+    const sozOku = async () => { S.szo = await dene(() => api.sec('portfoy_sozlesme_onay', 'id,musteri_id,tur,surum,ad,gorev,ip,zaman'), S.szo || []) || []; };   // approved contracts, without their long text (040)
+    if (hafif) { [S.dosya] = await Promise.all([dene(() => api.hepsi('portfoy_dosya'), S.dosya || []), vpnOku(), sozOku()]); return; }
     const para2 = S.rol === 'yonetici' || S.rol === 'muhasebe', belge = (d) => para2 ? dene(() => api.bul('tahsilat_belgeler', { koleksiyon: 'crm', id: d }, 'id', 1), []) : [];
     const [ekip, sablon, msj, senaryo, dosya, M, F, FL] = await Promise.all([dene(() => api.rpc('portfoy_ekip', {}), []), dene(() => api.hepsi('portfoy_is_sablon'), []), dene(() => api.hepsi('portfoy_ayar'), []),
-      dene(() => api.hepsi('portfoy_senaryo'), []), dene(() => api.hepsi('portfoy_dosya'), []), Promise.all(['m0', 'm1', 'm2', 'm3'].map(belge)), Promise.all(['fd-m0', 'fd-m1', 'fd-m2', 'fd-m3'].map(belge)), para2 ? dene(() => api.rpc('portfoy_fatura_oku', {}), []) : [], vpnOku()]);
+      dene(() => api.hepsi('portfoy_senaryo'), []), dene(() => api.hepsi('portfoy_dosya'), []), Promise.all(['m0', 'm1', 'm2', 'm3'].map(belge)), Promise.all(['fd-m0', 'fd-m1', 'fd-m2', 'fd-m3'].map(belge)), para2 ? dene(() => api.rpc('portfoy_fatura_oku', {}), []) : [], vpnOku(), sozOku()]);
     for (const f of FL || []) FT[f.is_id] = f;
-    S.ekip = ekip || []; S.sablon = (sablon || []).filter((x) => x.aktif !== false); S.mesajlar = (msj || []).find((x) => x.anahtar === 'is_mesajlari')?.deger || {}; S.sms = (msj || []).find((x) => x.anahtar === 'sms_paketleri')?.deger || null; S.senaryo = senaryo; S.dosya = dosya;
+    S.ekip = ekip || []; S.sablon = (sablon || []).filter((x) => x.aktif !== false); S.mesajlar = (msj || []).find((x) => x.anahtar === 'is_mesajlari')?.deger || {}; S.sms = (msj || []).find((x) => x.anahtar === 'sms_paketleri')?.deger || null; S.vpnsoz = (msj || []).find((x) => x.anahtar === 'vpn_sozlesme')?.deger || null; S.senaryo = senaryo; S.dosya = dosya;
     // Invoice type per firm (Tahsilat keeps it in the crm documents m0–m3, only for firms with open invoices); read-only, owner and accounting only.
     S.gelir = {}; S.tfid = {}; S.fatura = {};
     const vn = (x) => String(x || '').replace(/\D/g, '').replace(/^0+/, '');
@@ -2851,6 +2867,7 @@ const Isler = (() => {
     let t = String(S.mesajlar?.[kod] || ''); if (!L.length) t = t.replace(/[^\n]*\n?\{CIHAZLAR\}\n*/g, '');   // no device: the list and its title go
     if (!i || (!vpnVar(i) && !vpnEk(i))) t = t.replace(/[^\n]*\{VPN_HAT\}[^\n]*\n?/g, '');   // the VPN line only where the VPN partner installs something
     d.VPN_HAT = v(S.mesajlar?.vpn_hat, '[VPN Hattı Yok]');
+    d.VPN_SOZLESME = vpnSozAcik(S.vpnsoz) && !(S.szo || []).some((x) => x.musteri_id === i?.musteri_id && x.tur === 'vpn') ? 'VPN sözleşmesi de aynı sayfada onayınıza sunulur. Bir kez onaylamanız yeterlidir; sonraki taleplerinizde yeniden istenmez.' : '';
     d.VPN_FORM = VL[isId] ? `[Kişileri Yaz ve Onayla](${SAYFA}vpn.html?k=${VL[isId]})` : ''; d.VPN_KISILER = vpnKisiler(isId).map((x) => `- ${x.ad} · ${telYaz(x.telefon)}`).join('\n') || '[Kişi Listesi Yok]';
     d.SMS_FORM = SF[isId] && SMSF[kod] ? `[${SMSF[kod]}](${SAYFA}sms.html?k=${SF[isId]})` : '';
     { const { p, baslik, ek } = smsSecim(i); d.PAKETLER = smsPaketler().map((x) => `- ${smsAd(x.n)}: ${smsTl(x.f)}`).join('\n') || '[Paket Listesi Yok]'; d.PAKET = p ? smsAd(p.n) : '[Paket Yok]'; d.TUTAR = p ? smsTl(p.f) : '[Tutar Yok]'; d.BASLIK = [baslik, ...ek].filter(Boolean).join(', ') || '[Başlık Yok]'; }
@@ -2861,8 +2878,8 @@ const Isler = (() => {
     d.REHBER = rh ? `[Cihaz Kullanım Rehberini Aç](${rh.url})` : ''; d.ONAY = ok2 ? `[Teslim Formunu Gör ve Onayla](${SAYFA}teslim.html?k=${ok2})` : '';
     { const f = FT[isId] || {}; d.FATURA_NO = v(f.no, '[Fatura No Yok]'); d.FATURA_TARIHI = v(faturaGun(f.tarih), '-'); d.SON_ODEME = faturaGun(f.vade); d.FATURA_TUTARI = f.no ? faturaTl(f) : '[Tutar Yok]'; d.FATURA = f.anahtar ? `[Faturayı Görüntüle](${FATURA_URL}${f.anahtar})` : '';
       d.ODEME = f.kalan !== 0 && /^\[Ödeme Linki\]/.test(d.PARASUT) ? d.PARASUT : ''; if (!d.SON_ODEME) t = t.replace(/[^\n]*\{SON_ODEME\}\n?/g, ''); }
-    t = t.split(/\n{2,}/).filter((b) => !['REHBER', 'ONAY', 'SMS_FORM', 'VPN_FORM', 'FATURA', 'ODEME'].some((k) => b.includes(`{${k}}`) && !d[k])).join('\n\n');
-    return t.replace(/\{(FIRMA|TAKIP_NO|KARGO|PARASUT|CIHAZLAR|VPN_HAT|VPN_FORM|VPN_KISILER|REHBER|ONAY|SMS_FORM|FATURA_NO|FATURA_TARIHI|FATURA_TUTARI|FATURA|SON_ODEME|ODEME|PAKETLER|PAKET|TUTAR|BASLIK)\}/g, (_, k) => d[k]);
+    t = t.split(/\n{2,}/).filter((b) => !['REHBER', 'ONAY', 'SMS_FORM', 'VPN_FORM', 'VPN_SOZLESME', 'FATURA', 'ODEME'].some((k) => b.includes(`{${k}}`) && !d[k])).join('\n\n');
+    return t.replace(/\{(FIRMA|TAKIP_NO|KARGO|PARASUT|CIHAZLAR|VPN_HAT|VPN_FORM|VPN_SOZLESME|VPN_KISILER|REHBER|ONAY|SMS_FORM|FATURA_NO|FATURA_TARIHI|FATURA_TUTARI|FATURA|SON_ODEME|ODEME|PAKETLER|PAKET|TUTAR|BASLIK)\}/g, (_, k) => d[k]);
   }
   // ---- answer inside the firm's running mail (decision 492). Omnichannel keeps the conversations in `mesajlar`; its function sends the reply in the same thread with the company card and signature.
   async function yazismalar(mid, adresler) {   // adresler: for a sales lead, whose address is not on a firm card yet
@@ -3121,12 +3138,18 @@ const Isler = (() => {
   function vpnOnayAc(id) { const o = (S.vpno || []).find((x) => x.id === id), L = o?.kisiler || [], m = S.musteri.find((x) => x.id === o?.musteri_id), d = $('#dlg'); if (!o) return;
     d.innerHTML = `<div class="dlg"><h3>VPN Kullanıcı Onayı</h3><dl class="pf-dl"><dt>Firma</dt><dd>${esc(m?.ad || '')}</dd><dt>Onaylayan</dt><dd>${esc([o.ad, o.gorev].filter(Boolean).join(', '))}</dd><dt>Tarih</dt><dd>${new Date(o.zaman).toLocaleString('tr-TR')}</dd><dt>IP Adresi</dt><dd>${esc(o.ip || '–')}</dd><dt>Kişiler</dt><dd>${L.map((x) => `${esc(x.ad)} · ${telYaz(x.telefon)}`).join('<br>') || '–'}</dd></dl><h4>Onaylanan Metin</h4><p style="margin:0;font-size:14px;line-height:20px">${esc(o.metin)}</p><div style="display:flex;justify-content:flex-end"><button type="button" class="ds-dugme" id="kKapat">Kapat</button></div></div>`;
     $('#kKapat').onclick = () => d.close(); if (!d.open) d.showModal(); }
+  // the approved contract as the firm read it; its text is fetched only when opened
+  async function sozAc(id) { const o = (S.szo || []).find((x) => x.id === id), m = S.musteri.find((x) => x.id === o?.musteri_id), d = $('#dlg'); if (!o) return;
+    let metin = ''; try { metin = (await api.bul('portfoy_sozlesme_onay', { id }, 'zaman', 1))[0]?.metin || ''; } catch (e) { return hata(e); }
+    d.innerHTML = `<div class="dlg"><h3>VPN Sözleşmesi</h3><dl class="pf-dl"><dt>Firma</dt><dd>${esc(m?.ad || '')}</dd><dt>Onaylayan</dt><dd>${esc([o.ad, o.gorev].filter(Boolean).join(', '))}</dd><dt>Tarih</dt><dd>${new Date(o.zaman).toLocaleString('tr-TR')}</dd><dt>IP Adresi</dt><dd>${esc(o.ip || '–')}</dd><dt>Sürüm</dt><dd>${esc(o.surum)}</dd></dl><div class="pf-soz" tabindex="0" role="region" aria-label="Sözleşme Metni" data-ham>${metin.split('\n').map((s) => s.trim()).filter(Boolean).map((s) => s.startsWith('## ') ? `<b>${esc(s.slice(3))}</b>` : `<p>${esc(s)}</p>`).join('')}</div><div style="display:flex;justify-content:flex-end"><button type="button" class="ds-dugme" id="kKapat">Kapat</button></div></div>`;
+    $('#kKapat').onclick = () => d.close(); if (!d.open) d.showModal(); }
   function belgeBolumu(mid) {
     const L = (S.dosya || []).filter((x) => x.musteri_id === mid && ['teslim_formu', 'sozlesme'].includes(x.tur)).sort((a, b) => String(b.zaman).localeCompare(String(a.zaman)));
     // offers the customer approved with the link (decision 764): kept by Satış, drawn as a stamped PDF on request
     const T = (window.Satis?.onayliTeklifler?.(mid) || []).map((x) => belge(esc(`Teklif ${x.no} (Onaylı)`), `Teklif · ${esc(x.ad)} · ${gunKisa(x.zaman)}`, `<button type="button" class="ds-dugme" data-tonaypdf="${esc(x.id)}">Aç</button>`));
     const V = (S.vpno || []).filter((x) => x.musteri_id === mid).map((x) => belge('VPN Kullanıcı Onayı', `${esc(x.ad)}${x.gorev ? ', ' + esc(x.gorev) : ''} · ${saat(x.zaman)}`, `<button type="button" class="ds-dugme" data-vpnonay="${x.id}">Aç</button>`));
-    return `<h4 style="margin:10px 0 0">Onaylı Belgeler</h4>${T.join('') + V.join('') + L.map(dosyaSatir).join('') || '<span style="color:var(--muted);font-size:13px">Henüz onaylı belge yok.</span>'}`;
+    const Z = (S.szo || []).filter((x) => x.musteri_id === mid).map((x) => belge('VPN Sözleşmesi', `${esc(x.ad)}${x.gorev ? ', ' + esc(x.gorev) : ''} · ${saat(x.zaman)} · ${esc(x.surum)}`, `<button type="button" class="ds-dugme" data-szonay="${x.id}">Aç</button>`));
+    return `<h4 style="margin:10px 0 0">Onaylı Belgeler</h4>${T.join('') + Z.join('') + V.join('') + L.map(dosyaSatir).join('') || '<span style="color:var(--muted);font-size:13px">Henüz onaylı belge yok.</span>'}`;
   }
 
   // ---- devices of the job's firm: bind stock devices, correct MACs, photos. Only roles that may write portfoy_cihaz (001: yonetici, teknik) bind.
@@ -3735,7 +3758,7 @@ const Isler = (() => {
     if (t.dataset.kdahili) { const n = t.value === '' ? null : Number(t.value); if (n != null && !(Number.isInteger(n) && n >= 0)) return uyar('Dahili sayısını tam sayı yazın.'); return firmaDegistir(t.dataset.kdahili, { dahili: n }); }
   });
   document.addEventListener('click', (e) => {
-    const k = e.target.closest('[data-iskart],[data-isgeri],[data-knot],[data-knotkaydet],[data-kdosya],[data-kmesaj],[data-ksira],[data-eksikle],[data-kargoyaz],[data-tasimaac],[data-haber],[data-kcihaz],[data-ksmskopya],[data-ksmsposta],[data-gonac],[data-kfatura],[data-vpnbilgi],[data-vpnis],[data-vpnac],[data-vpnonay]');
+    const k = e.target.closest('[data-iskart],[data-isgeri],[data-knot],[data-knotkaydet],[data-kdosya],[data-kmesaj],[data-ksira],[data-eksikle],[data-kargoyaz],[data-tasimaac],[data-haber],[data-kcihaz],[data-ksmskopya],[data-ksmsposta],[data-gonac],[data-kfatura],[data-vpnbilgi],[data-vpnis],[data-vpnac],[data-vpnonay],[data-szonay]');
     if (k && !k.closest('dialog')) {
       if (k.dataset.gonac) return gonderimAc(S.is.find((x) => x.id === k.dataset.gonac)?.musteri_id);
       if (k.dataset.kfatura) return faturaSec(k.dataset.kfatura);
@@ -3743,6 +3766,7 @@ const Isler = (() => {
       if (k.dataset.vpnis) return vpnIsaret(k.dataset.vpnis, k.dataset.vd);
       if (k.dataset.vpnac) return vpnAc(k.dataset.vpnac);
       if (k.dataset.vpnonay) return vpnOnayAc(k.dataset.vpnonay);
+      if (k.dataset.szonay) return sozAc(k.dataset.szonay);
       if (k.dataset.ksira) return sekilYap(S.kid, k.dataset.ksira);
       if (k.dataset.eksikle) return eksikle(k.dataset.eksikle);
       if (k.dataset.kcihaz) { const i0 = S.is.find((x) => x.id === S.kid), p = plan(i0), a = k.dataset.kcihaz, kalan = Math.max(1, planDahili(i0) - (p.bizden + p.kendi + p.soft + p.cep - p[a]));  // a tap fills the box with the extensions not yet placed, a second tap empties it
