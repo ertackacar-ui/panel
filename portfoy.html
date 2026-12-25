@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=160">
-<script src="moduller.js?v=160"></script>
+<link rel="stylesheet" href="kalip.css?v=161">
+<script src="moduller.js?v=161"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1453,10 +1453,12 @@ const api = (() => {
     // Task mail to our own technical desk; the server function fixes the address (destek@), the caller cannot choose it.
     gorev: async (konu, metin, ekler, ek) => { const { data, error } = await sb.functions.invoke('omnichannel-gonder', { body: { gorev: true, konu, metin, ekler, ...(ek || {}) } }); if (error || !data?.ok) throw new Error(data?.code || 'unavailable'); return data; },
     // A reply inside a running mail conversation; the server reads the recipient and the subject from the conversation itself.
-    yeniMail: async (musteri, kime, konu, metin) => { const { data, error } = await sb.functions.invoke('omnichannel-gonder', { body: { yeni: { musteri, kime, konu }, metin } }); if (error || !data?.ok) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); },
+    yeniMail: async (musteri, kime, konu, metin, ekler, aday) => { const { data, error } = await sb.functions.invoke('omnichannel-gonder', { body: { yeni: aday ? { aday, kime, konu } : { musteri, kime, konu }, metin, ...(ekler ? { ekler } : {}) } }); if (error || !data?.ok) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); },
     // a framed mail to an address that is not a firm's (the operator): the page builds it with kart.js, the server adds the signature card
     operatorMail: async (kime, cc, konu, metin, html) => { const { data, error } = await sb.functions.invoke('tahsilat-mail', { body: { to: [kime], cc, subject: konu, body: metin, htmlBody: html, imza: 'operasyon' } }); if (error || !data?.ok) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); },
-    cevap: async (yazisma, metin) => { const { data, error } = await sb.functions.invoke('omnichannel-gonder', { body: { yazisma, metin } }); if (error || !data?.ok) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); },
+    // the saved offer as a real PDF (base64); the server draws it from the plain data the page built (decision 715)
+    teklifPdf: async (veri) => { const { data, error } = await sb.functions.invoke('satis-teklif', { body: { veri } }); if (error || !data?.ok) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); return data.pdf; },
+    cevap: async (yazisma, metin, ekler) => { const { data, error } = await sb.functions.invoke('omnichannel-gonder', { body: { yazisma, metin, ...(ekler ? { ekler } : {}) } }); if (error || !data?.ok) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); },
     // Papers the firm mailed to info@: list, or one file. The server checks role and sender.
     geliver: async (p) => { const { data, error } = await sb.functions.invoke('geliver-kargo', { body: p }); if (error || !data) throw new Error(error?.context?.status === 401 ? 'unauthorized' : 'unavailable'); return data; },   // answers with {code} are the caller's to word
     evrakMail: async (p) => { const { data, error } = await sb.functions.invoke('portfoy-evrak', { body: p }); if (error || !data || data.code) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); return data; },
@@ -2747,8 +2749,8 @@ const Isler = (() => {
     return t.replace(/\{(FIRMA|TAKIP_NO|KARGO|PARASUT|CIHAZLAR|VPN_HAT|REHBER|ONAY|PAKETLER|PAKET|TUTAR|BASLIK)\}/g, (_, k) => d[k]);
   }
   // ---- answer inside the firm's running mail (decision 492). Omnichannel keeps the conversations in `mesajlar`; its function sends the reply in the same thread with the company card and signature.
-  async function yazismalar(mid) {
-    const A = [...new Set(S.iletisim.filter((x) => x.musteri_id === mid && x.tur === 'eposta').map((x) => String(x.deger || '').trim().toLowerCase()).filter((x) => /@/.test(x)))].slice(0, 4);
+  async function yazismalar(mid, adresler) {   // adresler: for a sales lead, whose address is not on a firm card yet
+    const A = [...new Set((adresler || S.iletisim.filter((x) => x.musteri_id === mid && x.tur === 'eposta').map((x) => x.deger)).map((x) => String(x || '').trim().toLowerCase()).filter((x) => /@/.test(x)))].slice(0, 4);
     const R = (await Promise.all(A.map((k) => dene(() => api.bul('mesajlar', { kanal: 'eposta', kisi: k }, 'alinma', 60), [])))).flat().filter((x) => x.yazisma_id).sort((a, b) => String(b.alinma).localeCompare(String(a.alinma))), M = new Map();
     for (const x of R) { const y = M.get(x.yazisma_id) || { id: x.yazisma_id, konu: x.konu || '(Konu Yok)', son: x.alinma, kime: x.kisi, gelen: false }; if (x.yon === 'gelen') y.gelen = true; M.set(x.yazisma_id, y); }
     return [...M.values()].filter((y) => y.gelen).slice(0, 5).map((y) => ({ ...y, konu: y.konu.replace(/^\s*((re|ynt|fwd?|ilt)\s*:\s*)+/i, '') }));   // the server answers only a conversation the customer wrote in
@@ -3632,7 +3634,7 @@ const Isler = (() => {
     if (t.dataset.isf) { S.isf = t.dataset.isf; ciz(); }
   });
 
-  return { acik, aktifAdim, banaDusen, kart, kartAc, tamKart, ac, adimlar, kisiSayilari, acPencere, mesajDoldur, mesajUygun, mesajAc, dosyaEkle, dosyaYukle, dosyaAc, evrakBolumu, evrakGorur, belgeBolumu, fotoOku, senaryoFormu, senaryoBolumu, cihazBagla, teslimFormu, teslimHtml, kargoKartHtml, takipOku };
+  return { acik, aktifAdim, banaDusen, kart, kartAc, tamKart, ac, adimlar, kisiSayilari, acPencere, mesajDoldur, mesajUygun, mesajAc, dosyaEkle, dosyaYukle, dosyaAc, evrakBolumu, evrakGorur, belgeBolumu, yazismalar, mailHata: CVH, fotoOku, senaryoFormu, senaryoBolumu, cihazBagla, teslimFormu, teslimHtml, kargoKartHtml, takipOku };
 })();
 
 </script>
@@ -3703,6 +3705,20 @@ window.TeklifPdf = (() => {
     return { ay, tek, yil, odenenAy, hizmet, genel, avantaj: yuvarla(ay * ucretsizAy), taksit: n, taksitTutar: n ? yuvarla(genel / n) : 0 };
   };
 
+  // The campaigns an offer carries (decision 716), read from the offer itself so the customer sees what was given and
+  // that each comes with its contract. sozlesme: the contract's name where one exists; the note under the list covers the rest.
+  const KAMPANYA_NOT = 'Kampanyalar, teklif onayından sonra onayınıza sunulacak hizmet ve kampanya sözleşmelerindeki koşullarla geçerlidir.';
+  const kampanyalar = (t, satirlar, p, ucretsizAy) => {
+    const L = [], cok = (a) => a.length > 3 ? a.slice(0, 3).join('; ') + ` ve ${a.length - 3} kalem daha` : a.join('; ');
+    const bedava = satirlar.filter((s) => s.kategori === 'cihaz' && Number(s.indirim) >= 100);
+    const indirimli = satirlar.filter((s) => Number(s.indirim) > 0 && !bedava.includes(s));
+    if (bedava.length) L.push({ ad: 'Ücretsiz Cihaz Kampanyası', metin: cok(bedava.map((s) => `${s.adet} adet ${s.ad} ücretsiz`)) + '.', sozlesme: 'Ücretsiz Cihaz Kampanyası Sözleşmesi' });
+    if (indirimli.length) L.push({ ad: 'İndirim Kampanyası', metin: cok(indirimli.map((s) => `${s.ad}: ${Number(s.indirim) >= 100 ? 'ücretsiz' : '%' + s.indirim + ' indirim'}`)) + '.', sozlesme: 'İndirim Kampanyası Sözleşmesi' });
+    if (ucretsizAy > 0 && p.ay > 0) L.push({ ad: `12 Ay Hizmet, ${p.odenenAy} Aylık Bedel`, metin: `İlk yıl ${tl(p.ay)} × ${p.odenenAy} ay = ${tl(p.ay * p.odenenAy)} (${ucretsizAy} ay ücretsiz, ${tl(p.avantaj)} avantaj).`, sozlesme: '' });
+    if (t.otomatik_odeme) L.push({ ad: 'Otomatik Ödeme İndirimi', metin: 'Otomatik ödeme talimatı verildiği için aylık hizmetlerde %10 indirim uygulanmıştır.', sozlesme: '' });
+    return L;
+  };
+
   // t: quote row (no, surum, olusturma, gecerlilik, otomatik_odeme, kur, ucretsiz_ay?, taksit?) · satirlar: [{ad, kategori, periyot, adet, kdv, para, fiyat, indirim, hesap:{birimHaric,birimDahil,toplamHaric,toplamDahil}}]
   // toplam: SatisHesap.teklif result · firma: {ad, yetkili, ihtiyac}
   const html = ({ t, satirlar, toplam, firma }) => {
@@ -3717,8 +3733,9 @@ window.TeklifPdf = (() => {
     const vpn = satirlar.some((s) => /vpn/i.test(s.ad));
     const tasima = t.sablon === 'Yeni Müşteri Kurulumu' || satirlar.some((s) => /ta[sş][ıi]ma/i.test(s.ad));
     const cihaz = satirlar.some((s) => s.kategori === 'cihaz');
-    const tablo = (bas, sat, adetli, topEtiket, top) => sat.length ? `<table><thead><tr><th>${bas}</th>${adetli ? '<th class="n">Adet</th>' : ''}<th class="n">Tutar</th></tr></thead><tbody>${sat.map((s) => `<tr><td>${ad(s)}</td>${adetli ? `<td class="n">${s.adet}</td>` : ''}<td class="n">${tutar(s)}</td></tr>`).join('')}<tr class="t"><td>${topEtiket}</td>${adetli ? '<td></td>' : ''}<td class="n">${tl(top)}</td></tr></tbody></table>` : '';
-    const kampanya = ucretsizAy > 0 && p.ay > 0 ? `<div class="kutu"><p><b>Kampanya:</b> İlk yıl 12 ay hizmet, <b>${p.odenenAy} aylık bedel</b>.</p><p>${tl(p.ay)} × ${p.odenenAy} ay = <b>${tl(p.ay * p.odenenAy)}</b> <span class="not">(${ucretsizAy} ay ücretsiz, ${tl(p.avantaj)} avantaj)</span></p></div>` : '';
+    const tablo = (bas, sat, adetli, topEtiket, top) => sat.length ? `<table><thead><tr><th>${bas}</th>${adetli ? '<th class="n">Adet</th>' : ''}<th class="n">Tutar (KDV Dahil)</th></tr></thead><tbody>${sat.map((s) => `<tr><td>${ad(s)}</td>${adetli ? `<td class="n">${s.adet}</td>` : ''}<td class="n">${tutar(s)}</td></tr>`).join('')}<tr class="t"><td>${topEtiket} (KDV Dahil)</td>${adetli ? '<td></td>' : ''}<td class="n">${top ? tl(top) : 'Ücretsiz'}</td></tr></tbody></table>` : '';
+    const kl = kampanyalar(t, satirlar, p, ucretsizAy);
+    const kampanya = kl.length ? `<h2>Kampanyalar</h2><div class="kmp">${kl.map((k) => `<div><b>${esc(k.ad)}</b><p>${esc(k.metin)}</p>${k.sozlesme ? `<span class="not">${esc(k.sozlesme)}</span>` : ''}</div>`).join('')}</div><p class="not">${KAMPANYA_NOT}</p>` : '';
     return `<!doctype html><html lang="tr"><meta charset="utf-8"><title>${esc(firma.ad)} - Dijital Santral Iletisim Cozumu</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=block">
 <style>
@@ -3733,6 +3750,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
 .n{text-align:right;white-space:nowrap}tr.t td{font-weight:700;background:#EEF0FF}
 .kutu{background:#fff;border-radius:10px;padding:11px 14px;margin:6px 0}.vurgu{background:#101A33;color:#fff;border-radius:12px;padding:14px 16px;margin:8px 0}
 .vurgu .b{font-size:26px;font-weight:700}.ikili{display:flex;gap:10px}.ikili>div{flex:1}
+.kmp{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.kmp>div{flex:1 1 45%;background:#fff;border-left:4px solid #5470FE;border-radius:6px;padding:8px 10px}.kmp p{margin:2px 0;font-size:12px}
 .adimlar{display:flex;gap:6px;flex-wrap:wrap}.adimlar div{flex:1 1 30%;background:#fff;border-left:4px solid #60C8A8;border-radius:6px;padding:8px 10px;font-size:12px}
 .not{font-size:11px;color:#5b5f73}.yazdir{position:fixed;top:12px;right:12px;padding:10px 16px;border:0;border-radius:8px;background:#5470FE;color:#fff;font:600 14px var(--sans);cursor:pointer}
 @media print{.yazdir{display:none}}
@@ -3744,7 +3762,6 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
 <section class="sayfa"><img class="logo2" src="${LOGO_ACIK}" alt="Dijital Santral"><div class="serit"></div>
   <h2>Kısa Özet</h2><p>${firma.yetkili ? `Sayın ${esc(firma.yetkili)},` : 'Merhaba,'}</p>
   <p>Size özel hazırladığımız çözümü ve fiyatları yazılı olarak sunuyoruz.${firma.ihtiyac ? ` İhtiyacınız: ${esc(firma.ihtiyac)}.` : ''} Kurulumu ve teknik desteği Dijital Santral olarak biz üstleniyoruz; tek muhatabınız biziz.</p>
-  ${t.otomatik_odeme ? '<p>Otomatik ödeme talimatı verdiğiniz için aylık hizmetlerde <b>%10 indirim</b> uygulanmıştır.</p>' : ''}
   ${tekSat.length ? `<h2>Donanım ve Kurulum (Tek Seferlik)</h2>${tablo('Kalem', tekSat, true, 'Tek Seferlik Toplam', p.tek)}${usd && kur ? `<p class="not">Dolar ile fiyatlanan kalem 1 USD = ${kur} TL kuruyla çevrilmiştir.</p>` : ''}` : ''}
   ${aySat.length ? `<h2>Aylık Hizmetler</h2>${tablo('Hizmet', aySat, false, 'Aylık Toplam', p.ay)}` : ''}
   ${yilSat.length ? `<h2>Yıllık Hizmetler</h2>${tablo('Hizmet', yilSat, false, 'Yıllık Toplam', p.yil)}` : ''}
@@ -3758,8 +3775,31 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
 </section></html>`;
   };
 
+  // The same offer as plain data for the real PDF (decision 715): every amount is already written out, so the server only draws.
+  // It uses the same arithmetic as html() above; the two never disagree (checked in teklif-pdf-sunucu.mjs).
+  const veri = ({ t, satirlar, toplam, firma }) => {
+    const ucretsizAy = Math.max(0, Math.min(12, Math.floor(Number(t.ucretsiz_ay) || 0)));
+    const p = plan(toplam, ucretsizAy, Number(t.taksit) || 0);
+    const bedava = (s) => Number(s.indirim) >= 100 || !s.hesap.toplamDahil;
+    const kur = Number(t.kur) ? Number(t.kur).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) : '';
+    const not = (s) => [s.para === 'USD' && kur ? `${Number(s.fiyat).toLocaleString('tr-TR')} USD × ${kur} TL` : '', Number(s.indirim) > 0 && Number(s.indirim) < 100 ? `%${s.indirim} indirim` : ''].filter(Boolean).join(' · ');
+    const tablo = (baslik, kolon, per, adetli, toplamAd, top) => { const sat = satirlar.filter((s) => s.periyot === per);
+      return sat.length ? [{ baslik, kolon, adetli, tutarAd: 'Tutar (KDV Dahil)', satir: sat.map((s) => [String(s.ad), not(s), adetli ? String(s.adet) : '', bedava(s) ? 'Ücretsiz' : tl(s.hesap.toplamDahil)]), toplamAd: toplamAd + ' (KDV Dahil)', toplam: top ? tl(top) : 'Ücretsiz' }] : []; };   // a table of free items says so instead of 0,00
+    const vpn = satirlar.some((s) => /vpn/i.test(s.ad)), tasima = t.sablon === 'Yeni Müşteri Kurulumu' || satirlar.some((s) => /ta[sş][ıi]ma/i.test(s.ad)), cihaz = satirlar.some((s) => s.kategori === 'cihaz');
+    const kl = kampanyalar(t, satirlar, p, ucretsizAy);
+    return {
+      firma: String(firma.ad || ''), selam: firma.yetkili ? `Sayın ${firma.yetkili},` : 'Merhaba,',
+      giris: `Size özel hazırladığımız çözümü ve fiyatları yazılı olarak sunuyoruz.${firma.ihtiyac ? ` İhtiyacınız: ${firma.ihtiyac}.` : ''} Kurulumu ve teknik desteği Dijital Santral olarak biz üstleniyoruz; tek muhatabınız biziz.`,
+      no: `${t.no || ''}${t.surum > 1 ? ` (Sürüm ${t.surum})` : ''}`, tarih: tarih(t.olusturma || Date.now()), gecerlilik: t.gecerlilik ? tarih(t.gecerlilik) : '',
+      kurNotu: satirlar.some((s) => s.para === 'USD') && kur ? `Dolar ile fiyatlanan kalem 1 USD = ${kur} TL kuruyla çevrilmiştir.` : '',
+      tablolar: [...tablo('Donanım ve Kurulum (Tek Seferlik)', 'Kalem', 'tek', true, 'Tek Seferlik Toplam', p.tek), ...tablo('Aylık Hizmetler', 'Hizmet', 'aylik', false, 'Aylık Toplam', p.ay), ...tablo('Yıllık Hizmetler', 'Hizmet', 'yillik', false, 'Yıllık Toplam', p.yil)],
+      kampanyalar: kl, kampanyaNot: kl.length ? KAMPANYA_NOT : '',
+      plan: { solAd: 'Genel Toplam (Donanım + Kurulum + 1. Yıl Hizmet)', sol: tl(p.genel), sagAd: p.taksit ? `${p.taksit} Eşit Taksit` : 'Her Ay Faturalanan Hizmet', sag: p.taksit ? `${p.taksit} × ${tl(p.taksitTutar)}` : tl(p.ay) },
+      adimlar: ADIM(vpn, tasima, cihaz), destek: 'Teknik destek WhatsApp: 0850 515 0404 · Hafta içi 09:00–18:00' };
+  };
+
   const ac = (veri) => { const w = window.open('', '_blank'); if (!w) throw new Error('Tarayıcı yeni pencereyi engelledi; açılır pencerelere izin verin.'); w.document.open(); w.document.write(html(veri)); w.document.close(); return w; };
-  return { html, ac, plan };
+  return { html, ac, plan, veri };
 })();
 
 // Satış screens inside the Portföy page. Registers views through Portföy's hook and reads / writes only satis_* tables
@@ -4015,11 +4055,70 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
     });
   }
 
-  function pdfAc(t) {
-    const a = D.satis_aday.find((x) => x.id === t.aday_id), m = P.S.musteri.find((x) => x.id === t.musteri_id);
-    const ana = m && P.S.kisi.find((k) => k.musteri_id === m.id && k.ana);
-    window.TeklifPdf.ac({ t, satirlar: satirlar(t), toplam: teklifToplam(t), kategoriAdi: KAT,
-      firma: { ad: teklifAdi(t), yetkili: t.not_metni || a?.yetkili || ana?.ad || '', ihtiyac: a?.ihtiyac || '' } });
+  const pdfAc = (t) => window.TeklifPdf.ac(pdfGirdi(t));   // the print page: the spare way when the PDF server does not answer
+
+  // ---- the offer as a real PDF, and "Müşteriye Gönder" (decision 715) ----
+  const pdfGirdi = (t) => { const a = D.satis_aday.find((x) => x.id === t.aday_id), m = P.S.musteri.find((x) => x.id === t.musteri_id), ana = m && P.S.kisi.find((k) => k.musteri_id === m.id && k.ana);
+    return { t, satirlar: satirlar(t), toplam: teklifToplam(t), kategoriAdi: KAT, firma: { ad: teklifAdi(t), yetkili: t.not_metni || a?.yetkili || ana?.ad || '', ihtiyac: a?.ihtiyac || '' } }; };
+  const pdfAdi = (t) => `Dijital Santral Teklifi ${t.no}.pdf`;
+  const pdfAl = async (t) => ({ ad: pdfAdi(t), veri: await P.api.teklifPdf(window.TeklifPdf.veri(pdfGirdi(t))) });
+  // The tab is opened at the click and filled when the file arrives, so the browser does not block it as a pop-up.
+  async function pdfGoster(t) {
+    const w = window.open('', '_blank'); if (!w) throw new Error('Tarayıcı yeni pencereyi engelledi; açılır pencerelere izin verin.');
+    try { const b = atob((await pdfAl(t)).veri), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+      w.location.href = URL.createObjectURL(new Blob([u], { type: 'application/pdf' })); }
+    catch (e) { try { w.close(); } catch {} pdfAc(t); throw new Error('PDF sunucudan alınamadı; yazdırma sayfası açıldı.'); }   // the print page is the spare way to the same offer
+  }
+  const epostalar = (t) => { const a = t.aday_id && D.satis_aday.find((x) => x.id === t.aday_id), mid = t.musteri_id || a?.musteri_id;
+    const L = mid ? P.S.iletisim.filter((x) => x.musteri_id === mid && x.tur === 'eposta').map((x) => x.deger) : [a?.eposta];
+    return { mid: mid || null, aday: mid ? null : a?.id || null, adresler: [...new Set(L.map((x) => String(x || '').trim()).filter((x) => /^[^\s@<>,;]+@[^\s@<>,;]+\.[a-z]{2,}$/i.test(x)))] }; };
+  async function gonderildiYap(t) {
+    if (t.durum === 'taslak') await P.api.degistir('satis_teklif', { id: t.id }, { durum: 'gonderildi' });
+    const a = t.aday_id && D.satis_aday.find((x) => x.id === t.aday_id);
+    if (a && ['yeni', 'gorusuldu'].includes(a.asama)) await P.api.degistir('satis_aday', { id: a.id }, { asama: 'teklif' });
+  }
+  function teklifGonder(t) {
+    const v = window.TeklifPdf.veri(pdfGirdi(t)), { mid, aday, adresler } = epostalar(t), firmaAd = teklifAdi(t);
+    // The mail says the offer is attached and nothing more (owner, 25 Dec 2026): no price, no campaign list, so the customer
+    // reads the figures inside the offer, next to what they buy. Only the offer number and its validity are repeated.
+    const ozet = ['## Teklif Bilgileri', `Teklif No :: ${v.no}`, ...(v.gecerlilik ? [`Geçerlilik :: ${v.gecerlilik}`] : []),
+      '', 'Sorularınız için bu e-postayı yanıtlayabilir ya da **0850 515 0404** numaralı WhatsApp destek hattımıza yazabilirsiniz.'].join('\n');
+    const mail = (ust) => `@ TEKLİF · ${kartFirma(firmaAd)}\n# Dijital Santral Teklifiniz\n${ust.trim()}\n\n${ozet}`;
+    const d = pencere(`<div class="dlg"><h3>Teklifi Müşteriye Gönder</h3>
+      <span style="color:var(--muted);font-size:13px">${esc(t.no)} · ${esc(firmaAd)}</span>
+      ${adresler.length ? `<label>Kime<select id="tgKime">${adresler.map((x) => `<option>${esc(x)}</option>`).join('')}</select></label>
+      <label>E-posta<select id="tgYaz"><option value="">Yazışmalara Bakılıyor…</option></select></label>
+      <label id="tgKonuL">Konu<input id="tgKonu" maxlength="160" value="${esc(`Dijital Santral Teklifiniz · ${t.no}`)}"></label>` : `<div class="note">${mid ? 'Firmanın' : 'Adayın'} e-posta adresi yok. Önce ${mid ? 'firma kartına' : 'aday kartına'} e-posta adresini ekleyin.</div>`}
+      <label>Mesaj<textarea id="tgMetin" rows="6">${esc(`${v.selam}\n\nTalebiniz üzerine hazırladığımız teklifiniz ekte iletilmiştir. Çözümün ayrıntılarını ekteki dosyada bulabilirsiniz.`)}</textarea></label>
+      <div class="pf-sat"><span>Ek: <b id="tgEk">${esc(pdfAdi(t))}</b></span><button type="button" class="ds-dugme" id="tgPdf">PDF'i Gör</button></div>
+      <div class="note" id="tgNot" hidden></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="ds-dugme" id="tgGeri">Kapat</button><button type="button" class="ds-dugme ana" id="tgIleri" ${adresler.length ? '' : 'disabled'}>Önizle ve Gönder</button></div></div>`, () => {});
+    const not = (x) => { const n = $('#tgNot', d); n.textContent = x; n.hidden = !x; };
+    $('#tgGeri', d).onclick = () => teklifKart(t.id);
+    $('#tgPdf', d).onclick = async () => { not(''); try { await pdfGoster(t); } catch (e) { not(e.message); } };
+    if (!adresler.length) return;
+    // A running conversation the customer wrote in is chosen by itself; a new subject only when the owner picks it.
+    let YZ = [];
+    const yazCiz = () => { const y = YZ.find((x) => x.id === $('#tgYaz', d).value); $('#tgKonuL', d).hidden = !!y; $('#tgKime', d).disabled = !!y; if (y && adresler.some((a) => a.toLowerCase() === y.kime)) $('#tgKime', d).value = adresler.find((a) => a.toLowerCase() === y.kime); };
+    $('#tgYaz', d).onchange = yazCiz; $('#tgIleri', d).disabled = true;
+    Isler.yazismalar(mid, adresler).catch(() => []).then((L) => { if (!$('#tgYaz', d)) return; YZ = L; $('#tgYaz', d).innerHTML = L.map((y) => `<option value="${esc(y.id)}">Cevap: ${esc(y.konu)} · ${tarih(y.son)}</option>`).join('') + '<option value="">Yeni Konu Aç</option>'; $('#tgIleri', d).disabled = false; yazCiz(); });
+    $('#tgIleri', d).onclick = () => { not('');
+      const y = YZ.find((x) => x.id === $('#tgYaz', d).value), kime = y ? y.kime : $('#tgKime', d).value, konu = y ? y.konu : $('#tgKonu', d).value.trim(), ust = $('#tgMetin', d).value.trim();
+      if (!ust) return not('Önce mesajı yazın.'); if (!y && konu.length < 3) return not('Konuyu yazın.');
+      const mm = mail(ust), o = document.createElement('div'); o.className = 'dlg pf-onz';
+      o.innerHTML = `<h3>Mail Önizleme</h3><dl class="pf-ozt"><div><dt>Kime</dt><dd>${esc(kime)}</dd></div><div><dt>Konu</dt><dd>${y ? 'Re: ' : ''}${esc(konu)}</dd></div><div><dt>Ek</dt><dd>${esc(pdfAdi(t))}</dd></div></dl>
+        <div class="pf-krt" data-ham>${kartHtml(mm, 'imza/operasyon.png')}</div><div class="note" id="tgNot2" hidden></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ds-dugme" id="tgDon">Geri Dön</button><button type="button" class="ds-dugme ana" id="tgGit">Gönder</button></div>`;
+      const eski = d.firstElementChild; eski.hidden = true; d.append(o); d.scrollTop = 0; const n2 = (x) => { const e = $('#tgNot2', d); e.textContent = x; e.hidden = false; };
+      $('#tgDon', d).onclick = () => { o.remove(); eski.hidden = false; };
+      $('#tgGit', d).onclick = async (ev) => { const b = ev.currentTarget, don = $('#tgDon', d); b.disabled = don.disabled = true; b.textContent = 'Gönderiliyor…';
+        let ek; try { ek = [await pdfAl(t)]; } catch { b.disabled = don.disabled = false; b.textContent = 'Gönder'; return n2('Teklifin PDF\'i hazırlanamadı; mail gönderilmedi. Biraz sonra yeniden deneyin.'); }
+        try { await (y ? P.api.cevap(y.id, mm, ek) : P.api.yeniMail(mid, kime, konu, mm, ek, aday)); }
+        catch (e) { don.disabled = false; const k = Isler.mailHata[e?.message] || (e?.message === 'bad_attachment' ? 'Ek dosya kabul edilmedi; mail gitmedi.' : ''); b.textContent = 'Gönder'; b.disabled = !k;
+          return n2(k || 'Mailin gidip gitmediği anlaşılamadı. Gmail\'de Gönderilmiş Postalar\'a bakın; yoksa pencereyi kapatıp yeniden deneyin.'); }
+        // It has left: from here on nothing may invite a second sending.
+        let yazildi = true; try { await gonderildiYap(t); } catch { yazildi = false; }
+        await tazele(); teklifKart(t.id); uyar(yazildi ? (y ? 'Teklif aynı yazışmaya cevap olarak gönderildi.' : 'Teklif e-postayla gönderildi.') : 'Teklif gönderildi ama durumu işlenemedi; yeniden göndermeyin, Gönderildi\'ye basın.', yazildi); }; };
   }
 
   // Read-only view with the actions a saved quote allows.
@@ -4040,16 +4139,16 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="ds-dugme" id="kKapat">Kapat</button>
         ${parali() && !yeni && t.durum !== 'reddedildi' ? `<button type="button" class="ds-dugme" id="tPdf">${sureGecti && t.durum !== 'onaylandi' ? 'PDF (Süresi Doldu)' : 'PDF'}</button>` : ''}
         ${yon() && !yeni && t.durum !== 'onaylandi' ? '<button type="button" class="ds-dugme" id="tSurum">Yeni Sürüm</button>' : ''}
-        ${yon() && t.durum === 'taslak' && !yeni && !sureGecti ? '<button type="button" class="ds-dugme" data-tdur="gonderildi">Gönderildi</button>' : ''}
+        ${yon() && t.durum === 'taslak' && !yeni && !sureGecti ? '<button type="button" class="ds-dugme" data-tdur="gonderildi" title="Teklifi başka yoldan gönderdiyseniz">Gönderildi</button>' : ''}
         ${yon() && acikT ? '<button type="button" class="ds-dugme" data-tdur="reddedildi">Reddedildi</button>' : ''}
-        ${yon() && acikT && !sureGecti && window.SatisOnay ? '<button type="button" class="ds-dugme ana" id="tOnay">Onaylandı</button>' : ''}</div></div>`, (d) => {
-      if ($('#tPdf', d)) $('#tPdf', d).onclick = () => { try { pdfAc(t); } catch (e) { $('#kHata').textContent = e.message; $('#kHata').hidden = false; } };
+        ${yon() && acikT && !sureGecti && window.SatisOnay ? `<button type="button" class="ds-dugme${t.durum === 'taslak' ? '' : ' ana'}" id="tOnay">Onaylandı</button>` : ''}
+        ${yon() && parali() && acikT && !sureGecti ? `<button type="button" class="ds-dugme${t.durum === 'taslak' ? ' ana' : ''}" id="tGonder">${t.durum === 'taslak' ? 'Müşteriye Gönder' : 'Yeniden Gönder'}</button>` : ''}</div></div>`, (d) => {
+      if ($('#tGonder', d)) $('#tGonder', d).onclick = () => teklifGonder(t);
+      if ($('#tPdf', d)) $('#tPdf', d).onclick = async () => { $('#kHata').hidden = true; try { await pdfGoster(t); } catch (e) { $('#kHata').textContent = e.message; $('#kHata').hidden = false; } };
       if ($('#tSurum', d)) $('#tSurum', d).onclick = () => teklifYaz({ onceki: t.id });
       if ($('#tOnay', d)) $('#tOnay', d).onclick = () => window.SatisOnay(t);
       d.onclick = async (e) => { const b = e.target.closest('[data-tdur]'); if (!b) return;
-        try { await P.api.degistir('satis_teklif', { id: t.id }, { durum: b.dataset.tdur });
-          const a = t.aday_id && D.satis_aday.find((x) => x.id === t.aday_id);
-          if (a && b.dataset.tdur === 'gonderildi' && ['yeni', 'gorusuldu'].includes(a.asama)) await P.api.degistir('satis_aday', { id: a.id }, { asama: 'teklif' });
+        try { if (b.dataset.tdur === 'gonderildi') await gonderildiYap(t); else await P.api.degistir('satis_teklif', { id: t.id }, { durum: b.dataset.tdur });
           await tazele(); teklifKart(t.id); uyar('Teklif güncellendi.', true);
         } catch (x) { $('#kHata').textContent = hataMetni(x); $('#kHata').hidden = false; } };
     });
