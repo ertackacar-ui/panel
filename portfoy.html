@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=172">
-<script src="moduller.js?v=172"></script>
+<link rel="stylesheet" href="kalip.css?v=173">
+<script src="moduller.js?v=173"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -3893,10 +3893,12 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
   const KDV = { haric: 'KDV Hariç', dahil: 'KDV Dahil', vergi_dahil: 'Tüm Vergiler Dahil' };
 
   const D = Object.fromEntries(TABLO.map((t) => [t, []]));
+  // the owner's goal (17-satis-vizyonu.md: 7-8 jobs and up to 300.000 TL a month); changed on the summary screen (decision 792)
+  const HEDEF0 = { is: 8, tutar: 300000 }; let HEDEF = HEDEF0;
   let yuklu = false, yukleniyor = null;
   // who approved which offer with the link (decision 764); a server that does not know the table yet simply gives none
   D.satis_teklif_onay = [];
-  const yukle = () => (yukleniyor ||= Promise.all([...TABLO.map((t) => P.api.hepsi(t)), P.api.teklifOnaylar ? P.api.teklifOnaylar().catch(() => []) : []]).then((r) => { TABLO.forEach((t, i) => { D[t] = r[i]; }); D.satis_teklif_onay = r[TABLO.length] || []; yuklu = true; }).finally(() => { yukleniyor = null; }));
+  const yukle = () => (yukleniyor ||= Promise.all([...TABLO.map((t) => P.api.hepsi(t)), P.api.teklifOnaylar ? P.api.teklifOnaylar().catch(() => []) : [], rol() === 'yonetici' ? P.api.bul('portfoy_ayar', { anahtar: 'satis_hedef' }, 'anahtar', 1).catch(() => []) : []]).then((r) => { HEDEF = { ...HEDEF0, ...(r[TABLO.length + 1]?.[0]?.deger || {}) }; TABLO.forEach((t, i) => { D[t] = r[i]; }); D.satis_teklif_onay = r[TABLO.length] || []; yuklu = true; }).finally(() => { yukleniyor = null; }));
   // the customer's own approval of an offer, newest first
   const musteriOnay = (t) => D.satis_teklif_onay.filter((x) => x.teklif_id === t.id && x.onay_zaman).sort((a, b) => String(b.onay_zaman).localeCompare(String(a.onay_zaman)))[0] || null;
   const MO = '<span class="pf-et e-yesil">Müşteri Onayladı</span>';
@@ -3961,6 +3963,11 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
     });
   }
 
+  // The head of every Satış list: the band says which filter is on and how many, then search, the filter and the main button.
+  const listeBas = (ad, SZ, f, anahtar, L, sayac, ara, dugme) => `<div class="lsum"><span class="lf">${ad} · ${SZ[f][0]}</span>${sayac.map(([l, n]) => `<div class="lv"><small>${l}</small><b>${n}</b></div>`).join('')}</div>
+      <div class="bar" style="flex-wrap:wrap"><input type="search" id="q" style="flex:1 1 260px" placeholder="${ara}" value="${esc(P.S.q)}"><select class="pf-in" data-ssuz="${anahtar}" style="width:auto" aria-label="${ad} Süzgeci">${Object.entries(SZ).map(([k, [l, fn]]) => `<option value="${k}" ${f === k ? 'selected' : ''}>${l} · ${L.filter(fn).length}</option>`).join('')}</select>${dugme}</div>`;
+  const silDug = (o) => `<button type="button" class="ds-dugme sade tehlike kucuk" data-ssil='${esc(JSON.stringify(o))}'>Sil</button>`;
+
   // ---- Adaylar ----
   const ASAMA = { yeni: 'Yeni', gorusuldu: 'Görüşüldü', teklif: 'Teklif Verildi', kazanildi: 'Kazanıldı', kaybedildi: 'Kaybedildi' };
   const KAYNAK = { telefon: 'Telefon', tavsiye: 'Tavsiye', web: 'Web Sitesi', whatsapp: 'WhatsApp', eposta: 'E-posta', saha: 'Saha', diger: 'Diğer' };
@@ -3995,13 +4002,11 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
     const SZ = { acik: ['Açık', acik], bugun: ['Bugün Aranacak', aranacak], kazanildi: ['Kazanılan', (a) => a.asama === 'kazanildi'], kaybedildi: ['Kaybedilen', (a) => a.asama === 'kaybedildi'], hepsi: ['Hepsi', () => true] };
     const r = D.satis_aday.filter(SZ[f]?.[1] || acik).filter((a) => !q || [a.ad, a.yetkili, a.il, a.telefon].some((x) => tr(x).includes(q)))
       .sort((a, b) => String(a.sonraki_tarih || '9999').localeCompare(String(b.sonraki_tarih || '9999')) || a.ad.localeCompare(b.ad, 'tr'));
-    return `<div class="bar"><input type="search" id="q" placeholder="Firma, Yetkili, İl ya da Telefon Ara" value="${esc(P.S.q)}">
-      ${Object.entries(SZ).map(([k, [l, fn]]) => `<button class="ds-cip" aria-pressed="${f === k}" ${git({ v: 'satis-aday', s_af: k })}>${l} · ${D.satis_aday.filter(fn).length}</button>`).join('')}
-      ${yon() ? '<button class="ds-dugme ana" data-saday="">Aday Ekle</button>' : ''}</div>
-      <div class="pf-tw"><table class="tbl"><thead><tr><th>Firma</th><th>Yetkili</th><th>İl</th><th>Kaynak</th><th>Aşama</th><th>Sonraki Adım</th><th>Tarih</th></tr></thead>
+    return `${listeBas('Adaylar', SZ, f, 's_af', D.satis_aday, [['Aday', r.length], ['Bugün Aranacak', r.filter(aranacak).length]], 'Firma, Yetkili, İl ya da Telefon Ara', `${yon() ? '<button class="ds-dugme ana" data-saday="">Aday Ekle</button>' : ''}`)}
+      <div class="pf-tw"><table class="tbl"><thead><tr><th>Firma</th><th>Yetkili</th><th>İl</th><th>Kaynak</th><th>Aşama</th><th>Sonraki Adım</th><th>Tarih</th><th></th></tr></thead>
       <tbody>${r.map((a) => `<tr data-saday="${a.id}" style="cursor:pointer"><td style="white-space:normal"><b>${esc(a.ad)}</b></td><td>${esc(a.yetkili || '')}</td><td>${esc(a.il || '')}</td><td>${KAYNAK[a.kaynak] || ''}</td>
         <td><span class="pf-et ${ASR[a.asama] || ''}">${ASAMA[a.asama]}${a.asama === 'kaybedildi' && a.kayip_nedeni ? ' · ' + KAYIP[a.kayip_nedeni] : ''}</span></td><td style="white-space:normal">${esc(a.sonraki_adim || '')}</td>
-        <td ${aranacak(a) ? 'class="pf-eks"' : ''}>${tarih(a.sonraki_tarih)}${aranacak(a) ? ' · Bugün' : ''}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">Bu süzgeçte aday yok.</td></tr>'}</tbody></table></div>`;
+        <td ${aranacak(a) ? 'class="pf-eks"' : ''}>${tarih(a.sonraki_tarih)}${aranacak(a) ? (a.sonraki_tarih < bugun() ? ` · ${-gunFark(a.sonraki_tarih)} Gün Geçti` : ' · Bugün') : ''}</td><td class="n">${adaySilinir(a) ? silDug({ aday: a.id }) : ''}</td></tr>`).join('') || '<tr><td colspan="8" class="empty">Bu süzgeçte aday yok.</td></tr>'}</tbody></table></div>`;
   }
   function adayKart(id) {
     const a = D.satis_aday.find((x) => x.id === id), yaz = yon();
@@ -4017,7 +4022,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
       <div class="pf-g2"><label>Sonraki Adım<input name="sonraki_adim" value="${esc(a?.sonraki_adim || '')}" placeholder="Ara, teklif gönder, ziyaret et…"></label><label>Sonraki Adım Tarihi<input name="sonraki_tarih" type="date" value="${esc(a?.sonraki_tarih || '')}"></label></div></fieldset>
       ${ts.length ? `<h4>Teklifler</h4><div>${ts.map((t) => `<div class="pf-sat"><span>${esc(t.no)} · ${TDUR[durumu(t)]}</span><span>${parali() ? tl(teklifToplam(t)?.aylik.dahil) + ' / ay' : ''}</span></div>`).join('')}</div>` : ''}
       <div class="note" id="kHata" hidden></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="ds-dugme" id="kKapat">Kapat</button>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">${a && adaySilinir(a) ? `<button type="button" class="ds-dugme sade tehlike" data-ssil='${esc(JSON.stringify({ aday: a.id }))}'>Sil</button>` : ''}<span style="flex:1"></span><button type="button" class="ds-dugme" id="kKapat">Kapat</button>
         ${a && yaz && acik(a) ? `<button type="button" class="ds-dugme" data-ssunum='${esc(JSON.stringify({ aday_id: a.id }))}'>Sunum Gönder</button><button type="button" class="ds-dugme" data-steklifyeni='${esc(JSON.stringify({ aday_id: a.id }))}'>Teklif Hazırla</button>` : ''}
         ${yaz ? '<button class="ds-dugme ana" id="kKaydet">Kaydet</button>' : ''}</div></form>`, (d) => {
       $('[name=asama]', d).onchange = (e) => { $('#lKayip', d).hidden = e.target.value !== 'kaybedildi'; };
@@ -4036,24 +4041,81 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
     });
   }
 
-  // ---- Satış Özeti ----
+  // ---- Satış Özeti (decision 792): the month's goal, what to do today, the pipeline, and statistics that fill as jobs close ----
   const TDUR = { taslak: 'Taslak', gonderildi: 'Gönderildi', onaylandi: 'Onaylandı', reddedildi: 'Reddedildi', suresi_doldu: 'Süresi Doldu' };
   const durumu = (t) => t.durum === 'gonderildi' && t.gecerlilik && t.gecerlilik < bugun() ? 'suresi_doldu' : t.durum;
+  // An offer's worth is its first year: the one-time payment and the services of 12 months, less the free ones.
+  const deger = (t) => { const top = teklifToplam(t); return top ? window.TeklifPdf.plan(top, t.ucretsiz_ay || 0, 0, t.fatura === 'yillik', Number(t.yillik_indirim) || 0).genel : 0; };
+  const sonTeklif = () => D.satis_teklif.filter((t) => !D.satis_teklif.some((x) => x.onceki_id === t.id));
+  const gunFark = (d) => Math.round((new Date(d) - new Date(bugun())) / 864e5);
+  // one list of everything that waits for the owner, the most urgent first; a lead and its own offer are one row, the more urgent of the two
+  function yapilacak() {
+    const L = [], ekle = (o, ad, is, et, renk, ac, kim) => L.push({ o, ad, is, et, renk, ac, kim }), son = sonTeklif();
+    for (const t of son) { const ac = `data-steklif="${t.id}"`, ad = teklifAdi(t), g = gunOnce(t.olusturma), d = durumu(t), kim = t.aday_id || t.id;
+      if (t.durum !== 'onaylandi' && t.durum !== 'reddedildi' && musteriOnay(t)) ekle(0, ad, 'Müşteri teklifi onayladı, işi açın', 'Onayladı', 'e-yesil', ac, kim);
+      else if (d === 'gonderildi') { const kalan = t.gecerlilik ? gunFark(t.gecerlilik) : 99; if (kalan <= 3) ekle(1, ad, 'Teklifin süresi doluyor, arayın', kalan <= 0 ? 'Bugün Doluyor' : `${kalan} Gün Kaldı`, 'e-kirmizi', ac, kim); else if (g >= 3) ekle(3, ad, 'Teklifi sorun, cevap gelmedi', `${g} Gün Oldu`, 'e-sari', ac, kim); }
+      else if (d === 'taslak') ekle(4, ad, 'Teklif hazır, müşteriye gönderin', 'Gönderilmedi', 'e-mor', ac, kim);
+      else if (d === 'suresi_doldu') ekle(5, ad, 'Teklifin süresi doldu, yeni sürüm açın ya da kapatın', 'Süresi Doldu', 'e-kirmizi', ac, kim); }
+    for (const a of D.satis_aday.filter(acik)) { const ac = `data-saday="${a.id}"`, kim = a.id;
+      if (aranacak(a)) { const g = -gunFark(a.sonraki_tarih); ekle(g > 0 ? 1 : 2, a.ad, a.sonraki_adim || 'Arayın', g > 0 ? `${g} Gün Geçti` : 'Bugün', g > 0 ? 'e-kirmizi' : 'e-sari', ac, kim); }
+      else if (!a.sonraki_tarih && !son.some((t) => t.aday_id === a.id)) ekle(6, a.ad, 'Sonraki adımı ve tarihini yazın', 'Adım Yok', '', ac, kim); }
+    for (const s of D.satis_sevkiyat.filter((s) => sevkDurum(s) === 'hazirlaniyor')) ekle(4, P.S.musteri.find((m) => m.id === s.musteri_id)?.ad || 'Müşteri', 'Cihazı kargoya verin', 'Sevkiyat', 'e-mor', `data-ssv="${s.id}"`);
+    const gorulen = new Set();
+    return L.sort((a, b) => a.o - b.o).filter((y) => !y.kim || (!gorulen.has(y.kim) && gorulen.add(y.kim)));
+  }
   function ozet() {
-    const k = (l, b, e, d) => `<div class="ds-kutu" ${d ? git(d) : ''}><span>${l}</span><b>${b}</b><em>${e || ''}</em></div>`;
-    const bekleyen = D.satis_teklif.filter((t) => durumu(t) === 'gonderildi'), eski = bekleyen.filter((t) => gunOnce(t.olusturma) > 7).length;
-    const kazan = D.satis_teklif.filter((t) => t.durum === 'onaylandi' && buAy(t.onay_zaman)), kayip = D.satis_aday.filter((a) => a.asama === 'kaybedildi' && buAy(a.guncelleme));
-    const aylik = kazan.reduce((x, t) => x + (teklifToplam(t)?.aylik.dahil || 0), 0), gond = D.satis_sevkiyat.filter((s) => sevkDurum(s) === 'hazirlaniyor');
-    const kay = Object.entries(KAYNAK).map(([kk, l]) => [l, D.satis_aday.filter((a) => a.kaynak === kk && acik(a)).length]).filter(([, n]) => n);
-    return `<div class="pf-bolum"><h2 class="bolum">Bugün<small>Her sayıya tıklayınca listesi açılır</small></h2><section class="ds-serit pf-4">
-      ${k('Bugün Aranacaklar', D.satis_aday.filter(aranacak).length, 'sonraki adımı bugün ya da geçmiş', { v: 'satis-aday', s_af: 'bugun' })}
-      ${k('Bekleyen Teklifler', bekleyen.length, eski ? `${eski} tanesi 7 günü geçti` : 'cevap bekleniyor', { v: 'satis-teklif', s_tf: 'gonderildi' })}
-      ${k('Bu Ay Kazanılan', kazan.length, parali() ? `aylık ${tl(aylik, 0)}` : '', { v: 'satis-teklif', s_tf: 'onaylandi' })}
-      ${k('Bu Ay Kaybedilen', kayip.length, 'aday', { v: 'satis-aday', s_af: 'kaybedildi' })}
-      ${k('Gönderilecek Cihazlar', gond.length, 'sevkiyat hazırlanıyor', { v: 'satis-sevkiyat', s_sf: 'hazirlaniyor' })}
-      ${k('Açık Aday', D.satis_aday.filter(acik).length, 'takipte', { v: 'satis-aday', s_af: 'acik' })}</section></div>
-      <div class="pf-iki"><div class="ds-bolum pf-kart"><b>Açık Adaylar Nereden Geldi?</b>${kay.map(([l, n]) => `<div class="pf-il"><span>${l}</span><i style="width:${Math.round(n / Math.max(...kay.map((x) => x[1])) * 100)}%"></i><b>${n}</b></div>`).join('') || '<span style="color:var(--muted)">Açık aday yok.</span>'}</div>
-      <div class="ds-bolum pf-kart"><b>Bugün Aranacaklar</b>${D.satis_aday.filter(aranacak).slice(0, 8).map((a) => `<div class="pf-sat" data-saday="${a.id}" style="cursor:pointer"><span>${esc(a.ad)}</span><span style="color:var(--muted)">${esc(a.sonraki_adim || '')}</span></div>`).join('') || '<span style="color:var(--muted)">Bugün aranacak aday yok.</span>'}</div></div>`;
+    const son = sonTeklif(), kazanan = D.satis_teklif.filter((t) => t.durum === 'onaylandi'), buAyK = kazanan.filter((t) => buAy(t.onay_zaman)), tutar = buAyK.reduce((x, t) => x + deger(t), 0);
+    const bek = son.filter((t) => durumu(t) === 'gonderildi'), acikA = D.satis_aday.filter(acik), n = new Date(), kalan = new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate() - n.getDate();
+    const cubuk = (o) => `<i class="so-c"><i style="width:${Math.min(100, Math.round(o * 100))}%"></i></i>`;
+    const hedef = (ad, v, h, y) => `<div class="so-h"><span>${ad}</span><b>${y(v)}<small> / ${y(h)}</small></b>${cubuk(h ? v / h : 0)}</div>`;
+    // closed in the last 90 days: how many of them were won
+    const s90 = (d) => d && gunOnce(d) <= 90, kz = kazanan.filter((t) => s90(t.onay_zaman)).length, kb = D.satis_aday.filter((a) => a.asama === 'kaybedildi' && s90(a.guncelleme)).length + son.filter((t) => t.durum === 'reddedildi' && s90(t.olusturma) && !D.satis_aday.some((a) => a.id === t.aday_id && a.asama === 'kaybedildi')).length;
+    const k = (l, b, e, d) => `<div class="ds-kutu" ${d ? git(d) : ''}><span>${l}</span><b>${b}</b><em>${e || ''}</em></div>`, ort = son.length ? son.reduce((x, t) => x + deger(t), 0) / son.length : 0;
+    const Y = yapilacak(), hepsi = P.S.s_yh ? Y : Y.slice(0, 8);
+    // the pipeline: every open lead in its stage, with the worth of its newest offer; then this month's won jobs
+    const de = (L) => L.reduce((x, a) => x + (son.filter((t) => t.aday_id === a.id && !['reddedildi'].includes(t.durum)).map(deger).sort((p, q) => q - p)[0] || 0), 0);
+    const hat = [...['yeni', 'gorusuldu', 'teklif'].map((s) => { const L = acikA.filter((a) => a.asama === s); return [ASAMA[s], L.length, de(L), { v: 'satis-aday', s_af: 'acik' }]; }), ['Bu Ay Kazanıldı', buAyK.length, tutar, { v: 'satis-teklif', s_tf: 'onaylandi' }]], enH = Math.max(1, hat.reduce((x, y) => x + y[1], 0));
+    // statistics: the last six months, where the won jobs came from, why the others were lost
+    const aylar = [...Array(6)].map((_, i) => { const d = new Date(n.getFullYear(), n.getMonth() - 5 + i, 1), a = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, L = kazanan.filter((t) => String(t.onay_zaman).slice(0, 7) === a); return [d.toLocaleDateString('tr-TR', { month: 'long' }), L.length, L.reduce((x, t) => x + deger(t), 0)]; }), enA = Math.max(1, ...aylar.map((x) => x[2]));
+    const say = (O, L, f) => Object.entries(O).map(([kk, l]) => [l, L.filter((x) => f(x) === kk).length]).filter(([, c]) => c).sort((a, b) => b[1] - a[1]), kay = say(KAYNAK, D.satis_aday, (a) => a.kaynak), kaz = say(KAYNAK, D.satis_aday.filter((a) => a.asama === 'kazanildi'), (a) => a.kaynak), ned = say(KAYIP, D.satis_aday.filter((a) => a.asama === 'kaybedildi'), (a) => a.kayip_nedeni);
+    const il = (ad, c, o, y) => `<div class="so-il"><span>${ad}</span>${cubuk(o)}<b>${y ?? c}</b></div>`, grup = (b, L, bos) => `<div class="so-g"><b>${b}</b>${L || `<span class="so-bos">${bos}</span>`}</div>`;
+    const kapali = kazanan.length + kb;
+    return `<style>.so{display:flex;flex-direction:column;gap:16px}.so-bs{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.so-bs>b{font-size:16px;line-height:24px}.so-bs>span{color:var(--muted);font-size:13px}
+      .so-hs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}.so-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:baseline}.so-h>span{color:var(--muted)}.so-h>b{font-size:20px;line-height:28px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.so-h small{font-size:14px;font-weight:400;color:var(--muted)}.so-h .so-c{grid-column:1/-1}
+      .so-c{display:block;height:8px;border-radius:4px;background:var(--idle-soft);overflow:hidden}.so-c>i{display:block;height:100%;border-radius:4px;background:var(--tk1)}
+      .so-iki{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+      .so-y{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}.so-y>b{font-size:14px;line-height:20px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.so-y>small{font-size:13px;line-height:18px;color:var(--muted);grid-column:1}.so-y>.pf-et{grid-column:2;grid-row:1/3}
+      .so-p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:20px}.so-p>b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}.so-p .so-c{grid-column:1/-1}
+      .so-is{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;padding:16px}.so-g{display:flex;flex-direction:column;gap:8px}.so-g>b{font-size:14px;line-height:20px;font-weight:500}.so-il{display:grid;grid-template-columns:88px minmax(0,1fr) 104px;gap:10px;align-items:center;font-size:13px}.so-il>b{text-align:right;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}.so-bos{color:var(--muted);font-size:13px}
+      @media(max-width:899px){.so-hs,.so-iki,.so-is{grid-template-columns:minmax(0,1fr)}}</style><div class="so">
+      <section class="ds-bolum dizi"><div class="so-bs"><b>Bu Ayın Hedefi</b><span>${kalan ? `Ay sonuna ${kalan} gün` : 'Ayın son günü'} ${yon() ? '<button type="button" class="ds-dugme sade kucuk" data-shedef>Hedefi Değiştir</button>' : ''}</span></div>
+        <div class="so-hs">${hedef('Kazanılan İş', buAyK.length, HEDEF.is, (x) => x)}${hedef('Satış Tutarı (İlk Yıl)', tutar, HEDEF.tutar, (x) => tl(x, 0))}</div></section>
+      <section class="ds-serit pf-4">${k('Açık Aday', acikA.length, 'takipte', { v: 'satis-aday', s_af: 'acik' })}${k('Cevap Bekleyen Teklif', bek.length, bek.length ? tl(bek.reduce((x, t) => x + deger(t), 0), 0) : 'yok', { v: 'satis-teklif', s_tf: 'gonderildi' })}
+        ${k('Kazanma Oranı', kz + kb ? `%${Math.round(kz / (kz + kb) * 100)}` : '–', kz + kb ? `son 90 gün: ${kz} / ${kz + kb} iş` : 'henüz kapanan iş yok')}${k('Ortalama Teklif', ort ? tl(ort, 0) : '–', 'ilk yıl tutarı')}</section>
+      <div class="so-iki"><section class="ds-bolum dizi" id="soYap" style="gap:0"><div class="so-bs" style="padding-bottom:10px"><b>Bugün Yapılacaklar</b><span>${Y.length || ''}</span></div>
+        ${hepsi.map((y) => `<div class="so-y" role="button" tabindex="0" ${y.ac}><b>${esc(y.ad)}</b><small>${esc(y.is)}</small><span class="pf-et ${y.renk}">${y.et}</span></div>`).join('') || '<div class="so-bos" style="padding:10px 0;border-top:1px solid var(--line)">Bekleyen iş yok.</div>'}
+        ${Y.length > 8 ? `<div style="padding-top:10px"><button type="button" class="ds-dugme sade kucuk" ${git({ v: 'satis-ozet', s_yh: P.S.s_yh ? '' : '1' })}>${P.S.s_yh ? 'Daha Az Göster' : `${Y.length - 8} İş Daha`}</button></div>` : ''}</section>
+      <section class="ds-bolum dizi" id="soHat" style="gap:0"><div class="so-bs" style="padding-bottom:10px"><b>Satış Hattı</b>${yon() ? '<button type="button" class="ds-dugme kucuk" data-saday="">Aday Ekle</button>' : ''}</div>
+        ${hat.map(([ad, c, d, g]) => `<div class="so-p" ${git(g)}><span>${ad}</span><b>${c}${d ? ` · ${tl(d, 0)}` : ''}</b>${cubuk(c / enH)}</div>`).join('')}</section></div>
+      <details class="ds-bolum acilir" id="soIst" ${kapali ? 'open' : ''}><summary><span class="ad"><b>İstatistik</b><small>${kapali ? 'Son 6 ay, kaynaklar ve kaybetme nedenleri' : 'İlk iş kapanınca dolar'}</small></span><span></span><i class="ok"></i></summary>
+        <div class="so-is">${grup('Aylara Göre Kazanılan', aylar.map(([a, c, d]) => il(a, c, d / enA, c ? `${c} · ${tl(d, 0)}` : '0')).join(''))}${grup('Adaylar Nereden Geldi', kay.map(([l, c]) => { const w = kaz.find((x) => x[0] === l)?.[1] || 0; return il(l, c, c / kay[0][1], w ? `${c} · ${w} satış` : c); }).join(''), 'Henüz aday yok.')}${grup('Kaybetme Nedenleri', ned.map(([l, c]) => il(l, c, c / ned[0][1])).join(''), 'Kaybedilen iş yok.')}</div></details></div>`;
+  }
+  function hedefYaz() {
+    pencere(`<form class="dlg" id="fHedef" style="max-width:420px"><h3>Aylık Satış Hedefi</h3><div class="pf-g2"><label>Kazanılacak İş<input name="is" type="number" min="1" step="1" required value="${HEDEF.is}"></label><label>Satış Tutarı (TL)<input name="tutar" type="number" min="1" step="1" required value="${HEDEF.tutar}"></label></div>${alt}</form>`, () => {
+      $('#fHedef').onsubmit = kaydet('fHedef', async (v) => { const x = { is: Math.round(Number(v.is)), tutar: Math.round(Number(v.tutar)) }; if (!(x.is > 0) || !(x.tutar > 0)) throw new Error('Hedefler sıfırdan büyük olmalı.'); await P.api.yaz('portfoy_ayar', { anahtar: 'satis_hedef', deger: x }, 'anahtar'); uyar('Hedef kaydedildi.', true); }); });
+  }
+
+  // ---- Silme (decision 791): a lead with its offers, or an offer with all its versions; asked once, in plain numbers ----
+  const surumler = (t) => { const ids = new Set([t.id]); for (let n = 0; n !== ids.size;) { n = ids.size; for (const x of D.satis_teklif) if (ids.has(x.onceki_id) || [...ids].some((i) => D.satis_teklif.find((y) => y.id === i)?.onceki_id === x.id)) ids.add(x.id); } return D.satis_teklif.filter((x) => ids.has(x.id)); };
+  const silinir = (L) => !L.some((t) => t.durum === 'onaylandi' || musteriOnay(t) || D.satis_sevkiyat.some((s) => s.teklif_id === t.id));
+  const adaySilinir = (a) => yon() && !a.musteri_id && a.asama !== 'kazanildi' && silinir(D.satis_teklif.filter((t) => t.aday_id === a.id)), teklifSilinir = (t) => yon() && silinir(surumler(t));
+  function silSor({ aday, teklif }) {
+    const a = aday && D.satis_aday.find((x) => x.id === aday), t = teklif && D.satis_teklif.find((x) => x.id === teklif); if (!a && !t) return;
+    const L = a ? D.satis_teklif.filter((x) => x.aday_id === a.id) : surumler(t), kok = new Set(L.map((x) => x.no.split('/')[0])).size;
+    pencere(`<div class="dlg" style="max-width:480px"><h3>${a ? 'Aday Silinsin mi?' : 'Teklif Silinsin mi?'}</h3><p style="margin:0"><b>${esc(a ? a.ad : `${t.no.split('/')[0]} · ${teklifAdi(t)}`)}</b></p>
+      <p style="margin:0">${a ? (L.length ? `Adayla birlikte ${kok} teklifi (${L.length} sürüm) de silinir.` : 'Adayın teklifi yok; yalnız aday kaydı silinir.') : `Teklif bütün sürümleriyle silinir (${L.length} sürüm).${t.aday_id ? ' Aday kaydı kalır.' : ''}`} Bu işlem geri alınamaz.</p>
+      <div class="note" id="kHata" hidden></div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ds-dugme" id="kKapat">Vazgeç</button><button type="button" class="ds-dugme tehlike" id="kSil">Sil</button></div></div>`, (d) => {
+      $('#kSil', d).onclick = async (e) => { const b = e.currentTarget; b.disabled = true; try { await P.api.rpc('satis_sil', a ? { p_aday: a.id } : { p_teklif: t.id }); await tazele(); d.close(); uyar(a ? 'Aday silindi.' : 'Teklif silindi.', true); } catch (x) { b.disabled = false; $('#kHata', d).textContent = hataMetni(x); $('#kHata', d).hidden = false; } }; });
   }
 
   // ---- Teklifler ----
@@ -4070,14 +4132,12 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
     const SZ = { acik: ['Açık', (t) => ['taslak', 'gonderildi'].includes(durumu(t))], taslak: ['Taslak', (t) => durumu(t) === 'taslak'], gonderildi: ['Gönderildi', (t) => durumu(t) === 'gonderildi'],
       onaylandi: ['Onaylandı', (t) => t.durum === 'onaylandi'], reddedildi: ['Reddedildi', (t) => t.durum === 'reddedildi'], suresi_doldu: ['Süresi Doldu', (t) => durumu(t) === 'suresi_doldu'], hepsi: ['Hepsi', () => true] };
     const r = son.filter(SZ[f]?.[1] || SZ.acik[1]).filter((t) => !q || tr(teklifAdi(t)).includes(q) || tr(t.no).includes(q)).sort((a, b) => String(b.olusturma).localeCompare(String(a.olusturma)));
-    return `<div class="bar"><input type="search" id="q" placeholder="Firma ya da Teklif No Ara" value="${esc(P.S.q)}">
-      ${Object.entries(SZ).map(([k, [l, fn]]) => `<button class="ds-cip" aria-pressed="${f === k}" ${git({ v: 'satis-teklif', s_tf: k })}>${l} · ${son.filter(fn).length}</button>`).join('')}
-      ${yon() ? `<button class="ds-dugme ana" data-steklifyeni='{}'>Teklif Hazırla</button>` : ''}</div>
-      <div class="pf-tw"><table class="tbl"><thead><tr><th>Teklif No</th><th>Firma</th><th>Durum</th>${parali() ? '<th class="n">Aylık</th><th class="n">Tek Seferlik</th>' : ''}<th>Tarih</th></tr></thead>
+    return `${listeBas('Teklifler', SZ, f, 's_tf', son, [['Teklif', r.length], ...(parali() ? [['İlk Yıl Toplamı', tl(r.reduce((x, t) => x + deger(t), 0), 0)]] : [])], 'Firma ya da Teklif No Ara', `${yon() ? `<button class="ds-dugme ana" data-steklifyeni='{}'>Teklif Hazırla</button>` : ''}`)}
+      <div class="pf-tw"><table class="tbl"><thead><tr><th>Teklif No</th><th>Firma</th><th>Durum</th>${parali() ? '<th class="n">Aylık</th><th class="n">Tek Seferlik</th>' : ''}<th>Tarih</th><th></th></tr></thead>
       <tbody>${r.map((t) => { const top = parali() ? teklifToplam(t) : null, eski = durumu(t) === 'gonderildi' && gunOnce(t.olusturma) > 7;
         return `<tr data-steklif="${t.id}" style="cursor:pointer"><td>${esc(t.no)}</td><td style="white-space:normal"><b>${esc(teklifAdi(t))}</b>${t.musteri_id ? ' <span class="pf-et">Müşteri</span>' : ''}</td>
         <td><span class="pf-et ${TDR[durumu(t)] || ''}">${TDUR[durumu(t)]}</span>${musteriOnay(t) && t.durum !== 'onaylandi' ? ' ' + MO : eski ? ' <span class="pf-eks">7 Günü Geçti</span>' : ''}</td>
-        ${parali() ? `<td class="n">${tl(top?.aylik.dahil)}</td><td class="n">${tl(top?.tek.dahil)}</td>` : ''}<td>${tarih(t.olusturma)}</td></tr>`; }).join('') || '<tr><td colspan="6" class="empty">Bu süzgeçte teklif yok.</td></tr>'}</tbody></table></div>`;
+        ${parali() ? `<td class="n">${tl(top?.aylik.dahil)}</td><td class="n">${tl(top?.tek.dahil)}</td>` : ''}<td>${tarih(t.olusturma)}</td><td class="n">${teklifSilinir(t) ? silDug({ teklif: t.id }) : ''}</td></tr>`; }).join('') || '<tr><td colspan="7" class="empty">Bu süzgeçte teklif yok.</td></tr>'}</tbody></table></div>`;
   }
 
   // An offer's totals, as two payments (decision 770): the services as they are billed (chosen yearly: the year, with its free months
@@ -4364,7 +4424,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
       ${mo ? `<div class="pf-sat"><span>${MO} <b>${esc(mo.onay_ad)}</b> · ${zamanKisa(mo.onay_zaman)}</span><button type="button" class="ds-dugme" id="tOnayPdf">Onaylı PDF</button></div>` : ''}
       ${acikT && sureGecti ? '<div class="note">Bu teklifin geçerlilik süresi doldu. Onaylamak ya da göndermek için Yeni Sürüm açın.</div>' : ''}
       <div class="note" id="kHata" hidden></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="ds-dugme" id="kKapat">Kapat</button>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">${!yeni && teklifSilinir(t) ? `<button type="button" class="ds-dugme sade tehlike" data-ssil='${esc(JSON.stringify({ teklif: t.id }))}'>Sil</button>` : ''}<button type="button" class="ds-dugme" id="kKapat">Kapat</button>
         ${parali() && !yeni && t.durum !== 'reddedildi' ? `<button type="button" class="ds-dugme" id="tPdf">${sureGecti && t.durum !== 'onaylandi' ? 'PDF (Süresi Doldu)' : 'PDF'}</button><button type="button" class="ds-dugme" id="tPdfK">PDF · Koyu</button>` : ''}
         ${yon() && !yeni && t.durum !== 'onaylandi' ? '<button type="button" class="ds-dugme" id="tSurum">Yeni Sürüm</button>' : ''}
         ${yon() && t.durum === 'taslak' && !yeni && !sureGecti ? '<button type="button" class="ds-dugme" data-tdur="gonderildi" title="Teklifi başka yoldan gönderdiyseniz">Gönderildi</button>' : ''}
@@ -4430,9 +4490,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
     const r = D.satis_sevkiyat.filter(SZ[f]?.[1] || SZ.hazirlaniyor[1]).filter((x) => !q || tr(firmaAdi(x.musteri_id)).includes(q) || tr(x.takip_no).includes(q) || sevkCihaz(x).some((c) => tr(c.mac).includes(q) || tr(c.seri_no).includes(q)))
       .sort((a, b) => String(b.olusturma).localeCompare(String(a.olusturma)));
     const ucret = parali();
-    return `<div class="bar"><input type="search" id="q" placeholder="Firma, Takip No, Seri No ya da MAC Ara" value="${esc(P.S.q)}">
-      ${Object.entries(SZ).map(([k, [l, fn]]) => `<button class="ds-cip" aria-pressed="${f === k}" ${git({ v: 'satis-sevkiyat', s_sf: k })}>${l} · ${D.satis_sevkiyat.filter(fn).length}</button>`).join('')}
-      ${yon() ? `<button class="ds-dugme ana" data-ssevk='{}'>Sevkiyat Aç</button>` : ''}</div>
+    return `${listeBas('Sevkiyat', SZ, f, 's_sf', D.satis_sevkiyat, [['Sevkiyat', r.length]], 'Firma, Takip No, Seri No ya da MAC Ara', `${yon() ? `<button class="ds-dugme ana" data-ssevk='{}'>Sevkiyat Aç</button>` : ''}`)}
       <div class="pf-tw"><table class="tbl"><thead><tr><th>Firma</th><th>Tür</th><th>İstenen</th><th>Atanan Cihazlar</th><th>Kargo</th><th>Durum</th><th>Tarih</th>${ucret ? '<th class="n">Kargo Ücreti</th>' : ''}</tr></thead>
       <tbody>${r.map((x) => { const cs = sevkCihaz(x); return `<tr data-ssv="${x.id}" style="cursor:pointer"><td style="white-space:normal"><b>${esc(firmaAdi(x.musteri_id))}</b></td><td>${STUR[x.tur]}</td><td style="white-space:normal">${esc(x.model_istek || '')}</td>
         <td style="white-space:normal">${cs.map(cihazYaz).join('<br>') || '<span class="pf-et e-pembe">Atanmadı</span>'}</td><td>${esc([x.kargo_firma, x.takip_no].filter(Boolean).join(' · '))}</td><td><span class="pf-et ${SDR[sevkDurum(x)] || ''}">${SDUR[sevkDurum(x)]}</span></td><td>${tarih(x.olusturma)}</td>
@@ -4492,7 +4550,10 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
     });
   }
 
+  document.addEventListener('change', (e) => { const s = e.target.closest?.('[data-ssuz]'); if (s) { P.S[s.dataset.ssuz] = s.value; P.ciz(); } });
   document.addEventListener('click', (e) => {
+    const sl = e.target.closest('[data-ssil]'); if (sl && yon()) return silSor(JSON.parse(sl.dataset.ssil));
+    if (e.target.closest('[data-shedef]') && yon()) return hedefYaz();
     const y = e.target.closest('[data-steklifyeni]'); if (y && yon()) return teklifYaz(JSON.parse(y.dataset.steklifyeni || '{}'));
     const su = e.target.closest('[data-ssunum]'); if (su && yon()) return sunumGonder(JSON.parse(su.dataset.ssunum || '{}'));
     const op = e.target.closest('[data-tonaypdf]'); if (op && parali()) return void pdfGoster(null, op.dataset.tonaypdf).catch((x) => uyar(x.message));
