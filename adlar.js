@@ -1,7 +1,7 @@
 (() => {
 // Names stored in capitals are SHOWN in title case (owner, 23 Dec 2026, decision 680: "büyük-küçük göster"). Display only: the stored
 // value, search, copy buttons and form fields are untouched. Turkish casing (İ/i, I/ı); known abbreviations and codes stay as written.
-const DS_KISA = new Set('A.Ş. A.Ş AŞ A.O. T.C. T.A.Ş. VPN NAC SMS GSM IBAN CRM TL USD EUR API PBX IP KDV VKN TCKN TC PDF NGN AI SIP IVR POS EFT FAST QR NCVAV PTT PSTN FCT DID ID CC BCC URL SSL ERP İK IT BT TV UPS LED USB PC WAV MP3 SGK BES OSGB KOBİ KEP MERSİS NFC DTMF DECT WIFI LAN WAN FTP HTTP HTTPS XML CSV ISO CEO'.split(' '));
+const DS_KISA = new Set('A.Ş. A.Ş AŞ A.O. T.C. T.A.Ş. DS VAE VPN NAC SMS GSM IBAN CRM TL USD EUR API PBX IP KDV VKN TCKN TC PDF NGN AI SIP IVR POS EFT FAST QR NCVAV PTT PSTN FCT DID ID CC BCC URL SSL ERP İK IT BT TV UPS LED USB PC WAV MP3 SGK BES OSGB KOBİ KEP MERSİS NFC DTMF DECT WIFI LAN WAN FTP HTTP HTTPS XML CSV ISO CEO'.split(' '));
 const DS_BAG = new Set(['VE', 'İLE', 'VEYA', 'YA', 'DA', 'DE']);
 const dsHarf = /[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]/g;
 // foreign brand and product words keep the plain i (Turkish casing would write a dotless ı)
