@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=169">
-<script src="moduller.js?v=169"></script>
+<link rel="stylesheet" href="kalip.css?v=170">
+<script src="moduller.js?v=170"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -3729,6 +3729,7 @@ window.TeklifPdf = (() => {
   // that each comes with its contract. sozlesme: the contract's name where one exists; the note under the list covers the rest.
   const KAMPANYA_NOT = 'Kampanyalar, teklif onayından sonra onayınıza sunulacak hizmet ve kampanya sözleşmelerindeki koşullarla geçerlidir.';
   const oto = () => window.SatisHesap?.otoYuzde || 3;   // the automatic-payment discount, in percent (one place: satis-hesap.js)
+  const kiralikMi = (s) => s.kategori === 'vpn' && /kiral[ıi]k/i.test(s.ad);   // the rented VPN device (decision 779): a monthly line that is also a device to deliver and to give back
   const kampanyalar = (t, satirlar, p, ucretsizAy) => {
     const L = [], cok = (a) => a.length > 3 ? a.slice(0, 3).join('; ') + ` ve ${a.length - 3} kalem daha` : a.join('; ');
     const bedava = satirlar.filter((s) => s.kategori === 'cihaz' && Number(s.indirim) >= 100);
@@ -3737,9 +3738,11 @@ window.TeklifPdf = (() => {
     const H = window.SatisHesap, toplamAdet = (s) => satirlar.filter((x) => x.kategori === 'cihaz' && x.ad === s.ad).reduce((a, x) => a + x.adet, 0);
     const tur = (s) => H?.kampanyaOlur?.(s.ad) ? H.kampanyaTuru(toplamAdet(s), s.adet) : 'elle', turler = new Set(bedava.map(tur)), tek = turler.size === 1 ? [...turler][0] : 'elle';
     if (bedava.length) L.push({ ad: { yarisi: 'Yarısı Bizden Kampanyası', tamami: 'Tamamı Bizden Kampanyası' }[tek] || 'Ücretsiz Cihaz Kampanyası', metin: cok(bedava.map((s) => tur(s) === 'yarisi' ? `${toplamAdet(s)} adet ${s.ad} alımında ${s.adet} adet ücretsiz` : `${s.adet} adet ${s.ad} ücretsiz`)) + '.', sozlesme: 'Ücretsiz Cihaz Kampanyası Sözleşmesi' });
-    if (indirimli.length) L.push({ ad: 'İndirim Kampanyası', metin: cok(indirimli.map((s) => `${s.ad}: ${Number(s.indirim) >= 100 ? 'ücretsiz' : '%' + s.indirim + ' indirim'}`)) + '.', sozlesme: 'İndirim Kampanyası Sözleşmesi' });
-    if (ucretsizAy > 0 && p.ay > 0) L.push({ ad: `${ucretsizAy} Ay Ücretsiz Hizmet`, metin: t.fatura === 'yillik' ? `12 ay hizmet alırsınız, ${p.odenenAy} ayın bedelini ödersiniz: ${tl(p.avantaj)} avantaj.` : `Hizmetin ${ucretsizAy} ayı için bedel alınmaz: ${tl(p.avantaj)} avantaj.`, sozlesme: '' });
-    if (p.yilInd > 0) L.push({ ad: 'Yıllık Peşin İndirimi', metin: `Yıllık peşin ödemede hizmet bedeline %${Number(t.yillik_indirim)} indirim uygulanmıştır: ${tl(p.yilInd)} avantaj.`, sozlesme: '' });
+    if (indirimli.length) L.push({ ad: 'İndirim Kampanyası', metin: cok(indirimli.map((s) => `${s.ad}: ${Number(s.indirim) >= 100 ? 'ücretsiz' : '%' + s.indirim + ' indirim'}`)) + '.', sozlesme: 'İndirim ve Kampanya Sözleşmesi' });
+    const kira = satirlar.filter(kiralikMi);
+    if (kira.length) L.push({ ad: 'Kiralık Cihaz', metin: `${cok(kira.map((s) => s.ad))} aylık kira ile verilir; hizmet sona erince kutusunda iade edilir.`, sozlesme: 'Kiralık VPN Cihazı Kullandırma Sözleşmesi' });
+    if (ucretsizAy > 0 && p.ay > 0) L.push({ ad: `${ucretsizAy} Ay Ücretsiz Hizmet`, metin: t.fatura === 'yillik' ? `12 ay hizmet alırsınız, ${p.odenenAy} ayın bedelini ödersiniz: ${tl(p.avantaj)} avantaj.` : `Hizmetin ${ucretsizAy} ayı için bedel alınmaz: ${tl(p.avantaj)} avantaj.`, sozlesme: 'İndirim ve Kampanya Sözleşmesi' });
+    if (p.yilInd > 0) L.push({ ad: 'Yıllık Peşin İndirimi', metin: `Yıllık peşin ödemede hizmet bedeline %${Number(t.yillik_indirim)} indirim uygulanmıştır: ${tl(p.yilInd)} avantaj.`, sozlesme: 'İndirim ve Kampanya Sözleşmesi' });
     if (t.otomatik_odeme) L.push({ ad: 'Otomatik Ödeme İndirimi', metin: `Otomatik ödeme talimatı verildiği için aylık hizmetlerde %${oto()} indirim uygulanmıştır.`, sozlesme: '' });
     return L;
   };
@@ -3749,7 +3752,7 @@ window.TeklifPdf = (() => {
   // The terms are the owner's own rules (half at approval and half at setup; invoices on the 1st, due on the 7th; 12 months, then the list price).
   const sartlar = (t, satirlar, p, kl) => {
     const yillik = t.fatura === 'yillik', yeniMusteri = t.sablon === 'Yeni Müşteri Kurulumu' || !t.musteri_id;
-    const vpn = satirlar.some((s) => s.kategori === 'vpn' || /vpn|router/i.test(s.ad)), cihaz = satirlar.some((s) => s.kategori === 'cihaz');
+    const vpn = satirlar.some((s) => s.kategori === 'vpn' || /vpn|router/i.test(s.ad)), cihaz = satirlar.some((s) => s.kategori === 'cihaz' || kiralikMi(s));
     const odeme = [
       p.taksit ? (yillik ? `Genel toplam ${p.taksit} eşit taksitte faturalanır.` : `Tek seferlik donanım ve kurulum bedeli ${p.taksit} eşit taksitte faturalanır.`) : p.tek > 0 ? 'Tek seferlik donanım ve kurulum bedelinin yarısı teklif onayında, kalanı kurulum tamamlandığında faturalanır.' : '',
       (p.taksit && yillik) || !p.ay ? '' : yillik ? `Hizmet bedeli yıllık peşin faturalanır${p.odenenAy < 12 ? `: 12 ay hizmet için ${p.odenenAy} aylık bedel ödenir` : ''}.` : 'Aylık hizmet faturaları her ayın 1\'inde düzenlenir; son ödeme tarihi ayın 7\'sidir.',
@@ -3760,8 +3763,8 @@ window.TeklifPdf = (() => {
     const sure = yeniMusteri && p.ay ? ['Hizmet 12 ay taahhütle verilir; süre, hizmetin başladığı tarihten sayılır.',
       'Süre sonunda taraflardan biri en az 30 gün önce bildirmedikçe hizmet 12 ay daha uzar.',
       'Yenileme döneminde güncel fiyat listesi uygulanır; fiyat değişikliği en az 30 gün önce bildirilir.',
-      ...(kl.length ? ['Bu teklifteki indirim ve kampanyalar ilk 12 ay için geçerlidir; yenilemede kendiliğinden devam etmez.'] : [])] : [];
-    const soz = [...(yeniMusteri ? ['Santral Hizmet Sözleşmesi (KVKK Aydınlatma Metni ile)'] : []), ...kl.map((k) => k.sozlesme).filter(Boolean),
+      ...(kl.length ? ['Bu teklifteki indirim ve kampanyalar ilk 12 ay için geçerlidir; yenilemede kendiliğinden devam etmez.', 'Taahhüt dolmadan ayrılma hâlinde indirimlerin ve kampanyaların geri alınması ve cihaz iadesi, onayınıza sunulacak sözleşmelerde yazılıdır.'] : [])] : [];
+    const soz = [...(yeniMusteri ? ['Santral Hizmet Sözleşmesi (KVKK Aydınlatma Metni ile)'] : []), ...new Set(kl.map((k) => k.sozlesme).filter(Boolean)),
       ...(vpn ? ['VPN Hizmeti Kullanım ve Sorumluluk Sözleşmesi'] : []), ...(t.otomatik_odeme ? ['Otomatik Ödeme Talimatı'] : []), ...(cihaz ? ['Cihaz Teslim Formu (cihazlar teslim edildikten sonra)'] : [])];
     return [{ baslik: 'Ödeme Şartları', madde: odeme }, ...(sure.length ? [{ baslik: 'Süre ve Yenileme', madde: sure }] : []),
       ...(soz.length ? [{ baslik: 'Onayınıza Sunulacak Sözleşmeler', madde: soz, not: 'Belgeler teklif onayından sonra tek pakette, çevrimiçi onayınıza sunulur; ıslak imza ya da kaşe gerekmez.' }] : [])];
@@ -3780,6 +3783,8 @@ window.TeklifPdf = (() => {
     // a discount is written with the list price it is taken from, in the table's own VAT form; a free line says "Ücretsiz", never "%100"
     const liste = (s, haric) => { const b = Number(s.fiyat) * (s.para === 'USD' ? Number(t.kur) || 0 : 1) * s.adet * (t.fatura === 'yillik' && s.periyot === 'aylik' ? 12 : 1); return yuvarla(haric ? (s.kdv === 'dahil' ? b / 1.2 : b) : (s.kdv === 'haric' ? b * 1.2 : b)); };
     const not = (s, haric) => [s.para === 'USD' && kur ? `${Number(s.fiyat).toLocaleString('tr-TR')} USD × ${kur} TL` : '', Number(s.indirim) > 0 && Number(s.indirim) < 100 ? `Liste ${tl(liste(s, haric))} · %${s.indirim} indirim` : ''].filter(Boolean).join(' · ');
+    // what was given away in a table: its list price less its total, both with VAT, so it reads against the total above it (decision 782)
+    const indirim = (L, top) => { const f = yuvarla(L.reduce((a, s) => a + liste(s, false), 0) - (top || 0)); return f >= 0.5 ? { indirim: ['Toplam İndirim (KDV Dahil)', tl(f)] } : {}; };
     // haric: the table is written before VAT (one-time lines); its VAT and its VAT-inclusive total follow under it
     // The paid and the free units of one device are ONE row (decision 772): "5 · 3 adet ücretsizdir", priced for the paid ones.
     const birles = (L) => { const out = []; for (const s of L) { const es = s.kategori === 'cihaz' ? out.find((o) => o.kategori === 'cihaz' && o.ad === s.ad && !o.ucretsiz && bedava(o) !== bedava(s)) : null;
@@ -3788,7 +3793,7 @@ window.TeklifPdf = (() => {
       return sat.length ? [{ baslik, kolon, adetli, tutarAd: haric ? 'Tutar (+ KDV)' : 'Tutar (KDV Dahil)',
         satir: sat.map((s) => [String(s.ad), [not(s, haric), s.ucretsiz ? `${s.ucretsiz} adet ücretsiz` : ''].filter(Boolean).join(' · '), adetli ? String(s.goster ?? s.adet) : '', bedava(s) ? 'Ücretsiz' : tl(haric ? s.hesap.toplamHaric : s.hesap.toplamDahil)]),
         ...(haric && top ? { araToplam: [['KDV (%20)', tl(yuvarla(top - toplam[per].haric))]] } : {}),   // the lines above are before VAT; their VAT, then the total
-        toplamAd: toplamAd + ' (KDV Dahil)', toplam: top ? tl(top) : 'Ücretsiz' }] : []; };   // a table of free items says so instead of 0,00
+        toplamAd: toplamAd + ' (KDV Dahil)', toplam: top ? tl(top) : 'Ücretsiz', ...indirim(satirlar.filter((s) => s.periyot === per), top) }] : []; };   // a table of free items says so instead of 0,00
     // The services follow the billing choice (decision 770): billed yearly, the table is the YEAR (12 months per line, the free months
     // and the extra yearly discount taken off under it, no monthly figure anywhere); billed monthly, it is the month.
     const yillik = t.fatura === 'yillik', aySat = satirlar.filter((s) => s.periyot === 'aylik');
@@ -3796,13 +3801,13 @@ window.TeklifPdf = (() => {
       : [{ baslik: 'Yıllık Hizmetler (Peşin Ödeme)', kolon: 'Hizmet', adetli: false, tutarAd: 'Yıllık Tutar (KDV Dahil)',
         satir: aySat.map((s) => [String(s.ad), not(s, false), '', bedava(s) ? 'Ücretsiz' : tl(s.hesap.toplamDahil * 12)]),
         ...((ucretsizAy > 0 || p.yilInd > 0) && p.ay ? { araToplam: [['12 Aylık Bedel', tl(p.ay * 12)], ...(ucretsizAy > 0 ? [[`${ucretsizAy} Ay Ücretsiz`, '- ' + tl(p.avantaj)]] : []), ...(p.yilInd > 0 ? [[`Yıllık Peşin İndirimi (%${Number(t.yillik_indirim)})`, '- ' + tl(p.yilInd)]] : [])] } : {}),
-        toplamAd: 'Yıllık Toplam (KDV Dahil)', toplam: p.ay ? tl(p.yilTutar) : 'Ücretsiz' }];
+        toplamAd: 'Yıllık Toplam (KDV Dahil)', toplam: p.ay ? tl(p.yilTutar) : 'Ücretsiz', ...indirim(aySat, p.yilTutar) }];
     // The headline: the payments side by side (one-time, then the services as they are billed), the first-year total and the instalments under them.
     const odeme = [...(p.tek ? [['Tek Seferlik Ödeme (KDV Dahil)', tl(p.tek)]] : []), ...(p.ay ? [yillik ? ['Yıllık Ödeme (Peşin, KDV Dahil)', tl(p.yilTutar)] : ['Aylık Ödeme (KDV Dahil)', tl(p.ay)]] : []), ...(p.yil ? [['Yıllık Hizmetler (KDV Dahil)', tl(p.yil)]] : [])];
     const ilkYil = ['İlk Yıl Toplamı (KDV Dahil)', tl(p.genel)], yilGoster = yillik || p.yil > 0;   // a monthly offer never shows a yearly figure
     const alt = [...odeme.slice(2), ...(odeme.length > 1 && yilGoster ? [ilkYil] : []), ...(p.taksit ? [[yillik ? `${p.taksit} Eşit Taksit` : `Tek Seferlik Ödeme · ${p.taksit} Eşit Taksit`, `${p.taksit} × ${tl(p.taksitTutar)}`]] : [])];
     const [sol, sag] = odeme.length > 1 ? odeme : [odeme[0] || ilkYil, odeme.length && yilGoster ? ilkYil : ['', '']];
-    const vpn = satirlar.some((s) => /vpn|router/i.test(s.ad)), tasima = t.sablon === 'Yeni Müşteri Kurulumu' || satirlar.some((s) => /ta[sş][ıi]ma/i.test(s.ad)), cihaz = satirlar.some((s) => s.kategori === 'cihaz');
+    const vpn = satirlar.some((s) => /vpn|router/i.test(s.ad)), tasima = t.sablon === 'Yeni Müşteri Kurulumu' || satirlar.some((s) => /ta[sş][ıi]ma/i.test(s.ad)), cihaz = satirlar.some((s) => s.kategori === 'cihaz' || kiralikMi(s));
     const kl = kampanyalar(t, satirlar, p, ucretsizAy), yetkili = adYaz(firma.yetkili);
     return {
       firma: adYaz(firma.ad), selam: yetkili ? `Sayın ${yetkili},` : 'Merhaba,',
@@ -3823,7 +3828,7 @@ window.TeklifPdf = (() => {
     const parca = (not) => { const P = String(not || '').split(' · ').filter(Boolean); return { duz: P.filter((x) => !vurguMu(x)).join(' · '), rz: P.filter(vurguMu) }; };
     const vurgula = (s) => esc(s).replace(VURGU, '<b class="vr">$1</b>');
     const tablo = (tb) => { const km = tb.satir.some((r) => parca(r[1]).rz.length), bos = (km ? '<td></td>' : '') + (tb.adetli ? '<td></td>' : '');
-      return `<h2>${esc(tb.baslik)}</h2><table><thead><tr><th>${esc(tb.kolon)}</th>${km ? '<th>Kampanya</th>' : ''}${tb.adetli ? '<th class="n">Adet</th>' : ''}<th class="n">${esc(tb.tutarAd)}</th></tr></thead><tbody>${tb.satir.map(([ad, not, adet, tutar]) => { const { duz, rz } = parca(not); return `<tr><td>${esc(ad)}${duz ? `<br><span class="not">${esc(duz)}</span>` : ''}</td>${km ? `<td class="km">${rz.map((x) => `<span class="rz">${esc(x)}</span>`).join(' ')}</td>` : ''}${tb.adetli ? `<td class="n">${esc(adet)}</td>` : ''}<td class="n">${tutar === 'Ücretsiz' ? '<b>Ücretsiz</b>' : esc(tutar)}</td></tr>`; }).join('')}${(tb.araToplam || []).map(([a, b]) => `<tr class="a"><td>${esc(a)}</td>${bos}<td class="n">${esc(b)}</td></tr>`).join('')}<tr class="t"><td>${esc(tb.toplamAd)}</td>${bos}<td class="n">${esc(tb.toplam)}</td></tr></tbody></table>${d.kurNotu && tb.satir.some((r) => r[1].includes('USD')) ? `<p class="not">${esc(d.kurNotu)}</p>` : ''}`; };
+      return `<h2>${esc(tb.baslik)}</h2><table><thead><tr><th>${esc(tb.kolon)}</th>${km ? '<th>Kampanya</th>' : ''}${tb.adetli ? '<th class="n">Adet</th>' : ''}<th class="n">${esc(tb.tutarAd)}</th></tr></thead><tbody>${tb.satir.map(([ad, not, adet, tutar]) => { const { duz, rz } = parca(not); return `<tr><td>${esc(ad)}${duz ? `<br><span class="not">${esc(duz)}</span>` : ''}</td>${km ? `<td class="km">${rz.map((x) => `<span class="rz">${esc(x)}</span>`).join(' ')}</td>` : ''}${tb.adetli ? `<td class="n">${esc(adet)}</td>` : ''}<td class="n">${tutar === 'Ücretsiz' ? '<b>Ücretsiz</b>' : esc(tutar)}</td></tr>`; }).join('')}${(tb.araToplam || []).map(([a, b]) => `<tr class="a"><td>${esc(a)}</td>${bos}<td class="n">${esc(b)}</td></tr>`).join('')}<tr class="t"><td>${esc(tb.toplamAd)}</td>${bos}<td class="n">${esc(tb.toplam)}</td></tr>${tb.indirim ? `<tr class="a"><td><b class="vr">${esc(tb.indirim[0])}</b></td>${bos}<td class="n"><b class="vr">${esc(tb.indirim[1])}</b></td></tr>` : ''}</tbody></table>${d.kurNotu && tb.satir.some((r) => r[1].includes('USD')) ? `<p class="not">${esc(d.kurNotu)}</p>` : ''}`; };
     const kampanya = d.kampanyalar.length ? `<h2>Kampanyalar</h2><div class="kmp">${d.kampanyalar.map((k) => `<div><b>${esc(k.ad)}</b><p>${vurgula(k.metin)}</p>${k.sozlesme ? `<span class="not">${esc(k.sozlesme)}</span>` : ''}</div>`).join('')}</div><p class="not">${esc(d.kampanyaNot)}</p>` : '';
     return `<!doctype html><html lang="tr"><meta charset="utf-8"><title>${esc(d.firma)} - Dijital Santral Iletisim Cozumu</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=block">
@@ -4102,6 +4107,8 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
     // the device campaign the owner picks by name (decision 777); a picked campaign keeps its free count right when the count changes
     st.kalem.forEach((k) => { if (olur(k)) k.kmp = HS.kampanyaTuru(k.adet, k.ucretsiz || 0); });
     const kmpUygula = (k) => { if (k.kmp === 'yarisi' || k.kmp === 'tamami') k.ucretsiz = HS.kampanyaAdet(k.kmp, k.adet); };
+    // the rented MikroTik brings its own setup line with it, and takes it away when it leaves (decision 779); the owner can still change it
+    const kiraMi = (u, kat) => u?.kategori === kat && /kiral[ıi]k/i.test(u.ad), kiraKur = () => satilik.find((u) => kiraMi(u, 'kurulum')), urunu = (id) => D.satis_urun.find((u) => u.id === id);
     const oto = () => st.fatura !== 'yillik' && st.otomatik_odeme;   // paid a year ahead, the 3% is not added on top
     const birim = (id) => st.eski[id] ?? fiyat(id)?.fiyat;
     // "Mevcuda Ek" is offered only for a service the chosen customer already takes; otherwise the line simply sets the service.
@@ -4133,11 +4140,13 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
         const sec = g === 'diger' ? Object.entries(KAT).map(([k, l]) => { const x = U.filter((u) => u.kategori === k); return x.length ? `<optgroup label="${l}">${x.map(secenek).join('')}</optgroup>` : ''; }).join('') : U.map(secenek).join('');
         return `<tr class="tk-g"><th colspan="5"><div><b>${ad}</b><select class="pf-in" data-tekle="${g}" aria-label="${ad} Ekle"><option value="">${ad} Ekle</option>${sec}</select></div></th></tr>`
           + ks.map((k, i) => grubu(k.kategori) === g ? satir(k, i) : '').join(''); }).join('');
+      $('#tKira').hidden = !(ks.some((k) => kiraMi(k, 'vpn')) && ks.some((k) => k.kategori === 'kurulum' && /router/i.test(k.ad)));   // decision 779
       $('#lKur').hidden = !usd; $('#lOto').hidden = st.fatura === 'yillik'; $('#lYil').hidden = st.fatura !== 'yillik';
       topYaz(top, h); };
     const sc = (ad, L, v) => `<select name="${ad}">${L.map(([k, l]) => `<option value="${k}" ${String(v) === String(k) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
-    const TK = `<style>#tSat .tk-g th{padding:14px 12px;background:var(--bg);border-top:3px solid var(--line);border-bottom:1px solid var(--line)}#tSat .tk-g:first-child th{border-top:0}
-      #tSat .tk-g div{display:flex;gap:16px;align-items:center}#tSat .tk-g b{flex:none;width:128px;font-size:20px;line-height:28px;font-weight:700;color:var(--fg)}#tSat .tk-g select{max-width:380px;font-size:16px}
+    const TK = `<style>#tSat .tk-g th{padding:10px;border-top:1px solid var(--line);border-bottom:0}#tSat .tk-g:first-child th{border-top:0}
+      #tSat .tk-g div{display:flex;align-items:stretch;height:40px;max-width:520px}#tSat .tk-g b{flex:none;display:flex;align-items:center;width:120px;padding:0 14px;border-radius:10px 0 0 10px;font-size:16px;line-height:24px;font-weight:500;background:#101A33;color:#fff}
+      :root[data-theme=dark] #tSat .tk-g b{background:var(--fg);color:var(--bg)}#tSat .tk-g select{flex:1;min-width:0;height:40px;margin:0;border-radius:0 10px 10px 0;border-color:#101A33;font-size:16px}
       #tSat .tk-ad{white-space:normal;width:100%}#tSat .tk-ad>span{display:block;font-size:16px;line-height:24px}#tSat .tk-ad>small{display:block;font-size:13px;line-height:18px;color:var(--muted)}
       #tSat .tk-kmp{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:6px}#tSat .tk-kmp select{width:160px}#tSat .tk-kmp label{display:flex;flex-direction:row;gap:8px;align-items:center;margin:0;white-space:nowrap}
       #tSat .tk-s .n{font-size:16px;font-weight:700;white-space:nowrap}
@@ -4154,6 +4163,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
         <label><span id="tkAd">${st.fatura === 'yillik' ? 'Taksit (Genel Toplam)' : 'Taksit (Tek Seferlik Ödeme)'}</span>${sc('taksit', [0, 2, 3, 4, 6, 9, 12].map((n) => [n, n ? `${n} Eşit Taksit` : 'Taksit Yok']), st.taksit)}</label>
         <label id="lKur" hidden>Dolar Kuru (1 USD)<input name="kur" inputmode="decimal" value="${st.kur ?? ''}"></label></div></section>
       <div class="pf-tw"><table class="tbl"><thead><tr><th>Kalem</th><th>Adet</th><th>İndirim %</th><th class="n">Toplam</th><th></th></tr></thead><tbody id="tSat"></tbody></table></div>
+      <div class="note" id="tKira" hidden>Kiralık MikroTik seçili: 499 dolarlık Router Kurulumu kiralıkta alınmaz, o satırı silin. Kiralık kurulumu ayrıca ekli.</div>
       <div id="tTop"></div>
       <label>Hitap Edilecek Kişi (Boşsa Yetkili)<input name="not_metni" value="${esc(st.not_metni)}"></label>
       ${alt.replace('>Kaydet<', '>Teklifi Kaydet<').replace('<button class="ds-dugme ana">', '<button type="button" class="ds-dugme" id="tOn">PDF Önizle</button><button class="ds-dugme ana">')}</form>`, (d) => {
@@ -4171,10 +4181,10 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
         // yearly billing brings its two free months with it; going back to monthly takes them away (the owner can still change the box)
         else if (e.target.name === 'fatura') { st.fatura = e.target.value === 'yillik' ? 'yillik' : 'aylik'; d.querySelector('#tkAd').textContent = st.fatura === 'yillik' ? 'Taksit (Genel Toplam)' : 'Taksit (Tek Seferlik Ödeme)'; st.ucretsiz_ay = st.fatura === 'yillik' ? st.ucretsiz_ay || 2 : 0; if (st.fatura !== 'yillik') st.yillik_indirim = 0; for (const n of ['ucretsiz_ay', 'yillik_indirim']) d.querySelector(`[name=${n}]`).value = st[n]; ciz2(); } else if (e.target.name === 'otomatik_odeme') { st.otomatik_odeme = !!e.target.value; ciz2(); } else if (e.target.dataset.tek != null) st.kalem[e.target.dataset.tek].ek = !!e.target.value;
         // a kind's own "add" box: the product joins the offer (a second pick of the same product raises its count)
-        else if (e.target.dataset.tekle && e.target.value) { const v = e.target.value, var_ = st.kalem.find((k) => k.urun_id === v); if (var_) { var_.adet += 1; kmpUygula(var_); } else st.kalem.push({ urun_id: v, adet: 1, indirim: 0, ucretsiz: 0 }); ciz2(); }
+        else if (e.target.dataset.tekle && e.target.value) { const v = e.target.value, var_ = st.kalem.find((k) => k.urun_id === v); if (var_) { var_.adet += 1; kmpUygula(var_); } else { st.kalem.push({ urun_id: v, adet: 1, indirim: 0, ucretsiz: 0 }); const kk = kiraMi(urunu(v), 'vpn') && kiraKur(); if (kk && !st.kalem.some((k) => k.urun_id === kk.id)) st.kalem.push({ urun_id: kk.id, adet: 1, indirim: 0, ucretsiz: 0 }); } ciz2(); }
         // a free count typed past the count shows what was kept
         else if (e.target.dataset.tucr != null) e.target.value = st.kalem[e.target.dataset.tucr].ucretsiz || 0; };
-      d.onclick = (e) => { const b = e.target.closest('[data-tsil]'); if (b) { st.kalem.splice(Number(b.dataset.tsil), 1); ciz2(); } };
+      d.onclick = (e) => { const b = e.target.closest('[data-tsil]'); if (b) { const [g] = st.kalem.splice(Number(b.dataset.tsil), 1); if (kiraMi(urunu(g.urun_id), 'vpn')) st.kalem = st.kalem.filter((k) => !kiraMi(urunu(k.urun_id), 'kurulum')); ciz2(); } };
       // the PDF as it would be, before anything is saved: the same data builder, the lines straight from the form
       $('#tOn').onclick = async () => { const n = $('#kHata'), v = Object.fromEntries(new FormData($('#fTeklif'))); n.hidden = true;
         try { if (!st.aday_id && !st.musteri_id) throw new Error('Firmayı seçin.'); if (!st.kalem.length) throw new Error('En az bir ürün ekleyin.');
