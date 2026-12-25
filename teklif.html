@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Teklifiniz · Dijital Santral</title>
+<link rel="stylesheet" href="fonts/google-sans.css">
+<style>
+/* The offer a customer opens from the mail and approves with their name (decision 764). No login: the key in the link is the pass.
+   Everything from the server is written as text, never as HTML. Colours and sizes follow the panel's own look. */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:24px;color:#15223B;background:#FFFAEF;display:flex;flex-direction:column}
+header{flex:none;padding:14px 24px;border-bottom:1px solid #EEE9DD;background:#FFFAEF}
+header img{display:block;height:26px;width:auto}
+main{flex:1;min-height:0;overflow-y:auto;padding:24px}
+article{max-width:820px;margin:0 auto}
+.durum{margin:12vh auto 0;padding:24px 16px;text-align:center;max-width:480px;color:#455671}
+.durum b{display:block;font-size:20px;line-height:28px;font-weight:700;color:#15223B;margin-bottom:6px}
+.ust{margin:0;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.6px;color:#6045B4}
+h1{margin:2px 0 4px;font-size:28px;line-height:36px;font-weight:700;overflow-wrap:anywhere}
+#bilgi{margin:0 0 12px;font-size:14px;line-height:20px;color:#455671}
+.serit{height:5px;border-radius:3px;background:linear-gradient(90deg,#5470FE,#FF66C4);margin:0 0 20px}
+.uyari{margin:0 0 20px;padding:12px 16px;border:1px solid #E6C77A;border-left:4px solid #8a5a00;border-radius:10px;background:#fbf0d6;font-size:14px;line-height:20px}
+h2{margin:24px 0 8px;font-size:16px;line-height:24px;font-weight:700}
+section p{margin:0 0 8px}
+.soluk{font-size:13px;line-height:18px;color:#596985}
+.tw{overflow-x:auto;border:1px solid #EEE9DD;border-radius:10px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #EEE9DD}
+th{font-weight:500;color:#455671;background:#F6F2FB}
+td small{display:block;font-size:13px;line-height:18px;color:#596985}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{border-bottom:0;font-weight:700;background:#F3F5FF}
+.kmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kmp>div{padding:12px 16px;border:1px solid #EEE9DD;border-left:4px solid #5470FE;border-radius:10px;background:#fff;font-size:14px;line-height:20px}
+.kmp b{display:block;font-size:14px}
+.kmp small{display:block;margin-top:4px;font-size:13px;line-height:18px;color:#596985}
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px 20px;border-radius:12px;background:#101A33;color:#fff}
+.plan span{display:block;font-size:13px;line-height:18px;color:#C2CFE3}
+.plan b{display:block;font-size:24px;line-height:32px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;counter-reset:a}
+ol li{counter-increment:a;padding:10px 12px;border:1px solid #EEE9DD;border-left:4px solid #60C8A8;border-radius:10px;background:#fff;font-size:14px;line-height:20px}
+ol li::before{content:counter(a) ". ";font-weight:700}
+.kutu{margin:0;padding:12px 16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff;font-size:14px;line-height:20px;font-weight:700}
+footer{flex:none;border-top:1px solid #EEE9DD;background:#fff;padding:12px 24px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(16,26,51,.06)}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;max-width:820px;margin:0 auto;align-items:end}
+label{display:block;font-size:13px;line-height:18px;color:#455671}
+input{display:block;width:100%;margin-top:4px;height:44px;padding:0 12px;font:inherit;font-size:16px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;color:inherit}
+input:focus-visible,button:focus-visible{outline:3px solid #6045B4;outline-offset:2px}
+button{height:44px;padding:0 20px;border:0;border-radius:10px;background:linear-gradient(90deg,#896eef,#cb6ad8);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.55;cursor:default}
+.acik{grid-column:1/-1;margin:0;font-size:13px;line-height:18px;color:#596985}
+.hata{grid-column:1/-1;margin:0;font-size:14px;line-height:20px;color:#B3261E;font-weight:500}
+.tamam{max-width:820px;margin:0 auto;display:flex;gap:12px;align-items:center;font-size:14px;line-height:20px}
+.tamam i{flex:none;width:34px;height:34px;border-radius:50%;background:#12805c;display:grid;place-items:center}
+.tamam i::before{content:"";width:14px;height:8px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-2px)}
+.tamam b{display:block;font-size:16px;line-height:24px}
+[hidden]{display:none!important}
+@media (max-width:640px){
+  header{padding:12px 16px} main{padding:16px} footer{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  h1{font-size:22px;line-height:30px} .kmp,.plan{grid-template-columns:1fr} ol{grid-template-columns:1fr} .plan b{font-size:20px;line-height:28px}
+  form{grid-template-columns:1fr} button{width:100%} th,td{padding:8px 10px}
+}
+@media print{body{display:block;background:#fff} main{overflow:visible} footer form{display:none}}
+</style>
+</head>
+<body>
+<header><img src="logo-lacivert.png" alt="Dijital Santral" width="208" height="26"></header>
+<main>
+  <div class="durum" id="durum"><b>Teklif Yükleniyor…</b></div>
+  <article id="teklif" hidden>
+    <p class="ust">Teklif</p>
+    <h1 id="firma"></h1>
+    <p id="bilgi"></p>
+    <div class="serit"></div>
+    <div class="uyari" id="uyari" role="status" hidden></div>
+    <section><h2>Kısa Özet</h2><p id="selam"></p><p id="giris"></p></section>
+    <div id="tablolar"></div>
+    <section id="kmpB" hidden><h2>Kampanyalar</h2><div class="kmp" id="kmp"></div><p class="soluk" id="kmpNot" style="margin-top:8px"></p></section>
+    <section><h2>Ödeme Planı</h2><div class="plan"><div><span id="pSolAd"></span><b id="pSol"></b></div><div><span id="pSagAd"></span><b id="pSag"></b></div></div><p class="soluk" style="margin-top:8px">Fiyatlara KDV dahildir.</p></section>
+    <section id="adimB" hidden><h2>Kurulum Süreci</h2><ol id="adim"></ol></section>
+    <section><h2>Destek</h2><p class="kutu" id="destek"></p></section>
+  </article>
+</main>
+<footer id="alt" hidden>
+  <form id="onayla" novalidate>
+    <label>Adınız Soyadınız<input id="ad" name="name" autocomplete="name" maxlength="80" required></label>
+    <button id="git">Teklifi Onaylıyorum</button>
+    <p class="hata" id="hata" role="alert" hidden></p>
+    <p class="acik">Düğmeye basarak yukarıdaki teklifi kabul ettiğinizi onaylarsınız. Onayınız adınız, tarih ve saat ile kaydedilir; ıslak imza ya da kaşe gerekmez.</p>
+  </form>
+  <div class="tamam" id="tamam" hidden><i aria-hidden="true"></i><span><b>Teklif Onaylandı</b><span id="kim"></span></span></div>
+</footer>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search), k = q.get('k') || '';
+  const API = 'https://iktdtvkcvxstjqcpoqyl.supabase.co/functions/v1/teklif-onay', HAT = '0850 515 0404 numaralı WhatsApp destek hattımıza yazabilir ya da teklif e-postasını yanıtlayabilirsiniz.';
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, yazi, sinif) => { const e = document.createElement(tag); if (yazi !== undefined) e.textContent = yazi; if (sinif) e.className = sinif; return e; };
+  const durum = (baslik, metin) => { $('durum').replaceChildren(el('b', baslik), metin || ''); $('durum').hidden = false; $('teklif').hidden = true; $('alt').hidden = true; };
+  const onaylandi = (o) => { $('onayla').hidden = true; $('kim').textContent = `${o.ad} · ${o.zaman}. Teşekkür ederiz; kurulum için sizinle iletişime geçeceğiz.`; $('tamam').hidden = false; $('alt').hidden = false; };
+  // the offer, drawn from the same plain data the PDF is drawn from; every value goes in as text
+  function ciz(v) {
+    $('firma').textContent = v.firma || '';
+    $('bilgi').textContent = [`Teklif No: ${v.no || ''}`, v.tarih ? `Tarih: ${v.tarih}` : '', v.gecerlilik ? `Geçerlilik: ${v.gecerlilik}` : ''].filter(Boolean).join(' · ');
+    $('selam').textContent = v.selam || ''; $('giris').textContent = v.giris || '';
+    $('tablolar').replaceChildren(...(v.tablolar || []).map((t) => {
+      const s = el('section'), tw = el('div', undefined, 'tw'), tb = el('table'), hr = el('tr'), body = el('tbody'), fr = el('tr'), top = el('td', t.toplamAd);
+      hr.append(el('th', t.kolon), ...(t.adetli ? [el('th', 'Adet', 'n')] : []), el('th', t.tutarAd, 'n'));
+      for (const [ad, not, adet, tutar] of t.satir || []) { const r = el('tr'), a = el('td', ad); if (not) a.append(el('small', not)); r.append(a, ...(t.adetli ? [el('td', adet, 'n')] : []), el('td', tutar, 'n')); body.append(r); }
+      if (t.adetli) top.colSpan = 2; fr.append(top, el('td', t.toplam, 'n'));
+      const head = el('thead'), foot = el('tfoot'); head.append(hr); foot.append(fr); tb.append(head, body, foot); tw.append(tb); s.append(el('h2', t.baslik), tw);
+      if (v.kurNotu && (t.satir || []).some((r) => String(r[1]).includes('USD'))) s.append(el('p', v.kurNotu, 'soluk'));
+      return s; }));
+    const K = v.kampanyalar || []; $('kmpB').hidden = !K.length;
+    $('kmp').replaceChildren(...K.map((x) => { const d = el('div'); d.append(el('b', x.ad), x.metin || ''); if (x.sozlesme) d.append(el('small', x.sozlesme)); return d; })); $('kmpNot').textContent = v.kampanyaNot || '';
+    const p = v.plan || {}; $('pSolAd').textContent = p.solAd || ''; $('pSol').textContent = p.sol || ''; $('pSagAd').textContent = p.sagAd || ''; $('pSag').textContent = p.sag || '';
+    const A = v.adimlar || []; $('adimB').hidden = !A.length; $('adim').replaceChildren(...A.map((a) => el('li', a)));
+    $('destek').textContent = v.destek || '';
+    $('durum').hidden = true; $('teklif').hidden = false;
+  }
+  if (!/^[0-9a-f]{48}$/.test(k)) return durum('Bağlantı Geçersiz', 'Lütfen e-postadaki bağlantıya yeniden tıklayın ya da ' + HAT);
+  fetch(API + '?k=' + k).then((r) => r.ok ? r.json() : Promise.reject(r.status)).then((d) => {
+    ciz(d.veri || {});
+    if (d.onay) return onaylandi(d.onay);
+    if (d.durum === 'ok') { $('alt').hidden = false; return; }
+    $('uyari').textContent = (d.durum === 'expired' ? 'Bu teklifin geçerlilik süresi doldu. ' : 'Bu teklif artık onaya açık değil. ') + 'Güncel teklif için ' + HAT; $('uyari').hidden = false;
+  }).catch((e) => durum(e === 404 ? 'Teklif Bulunamadı' : 'Teklif Açılamadı', e === 404 ? 'Bu bağlantı artık geçerli değil. ' + HAT.replace(/^./, (c) => c.toUpperCase()) : 'İnternet bağlantınızı kontrol edip sayfayı yenileyin.'));
+  $('onayla').addEventListener('submit', async (ev) => {
+    ev.preventDefault(); const ad = $('ad').value.replace(/\s+/g, ' ').trim(), h = $('hata'), b = $('git');
+    if (ad.length < 3 || !/\p{L}.*\p{L}/u.test(ad)) { h.textContent = 'Lütfen adınızı ve soyadınızı yazın.'; h.hidden = false; $('ad').focus(); return; }
+    h.hidden = true; b.disabled = true; b.textContent = 'Onaylanıyor…';
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k, ad }) }), d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ok) throw new Error(d.code || 'x');
+      onaylandi(d.onay || { ad, zaman: '' });
+    } catch (e) {
+      b.disabled = false; b.textContent = 'Teklifi Onaylıyorum';
+      h.textContent = { invalid_name: 'Lütfen adınızı ve soyadınızı yazın.', expired: 'Teklifin geçerlilik süresi doldu; onay alınamadı. Güncel teklif için bize yazın.', closed: 'Bu teklif artık onaya açık değil. Güncel teklif için bize yazın.' }[e.message] || 'Onay kaydedilemedi. Lütfen yeniden deneyin.'; h.hidden = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
