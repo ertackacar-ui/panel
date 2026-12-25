@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=176">
-<script src="moduller.js?v=176"></script>
+<link rel="stylesheet" href="kalip.css?v=177">
+<script src="moduller.js?v=177"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1299,7 +1299,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .pf-adl>summary:focus-visible,.pf-son>summary:focus-visible{outline:2px solid #896eef;outline-offset:2px;border-radius:8px}
 .pf-ozt{margin:0;font-size:13px}.pf-ozt>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.pf-ozt>div:last-child{border-bottom:0}.pf-ozt dt{color:var(--muted)}.pf-ozt dd{margin:0;overflow-wrap:anywhere}.pf-ozt dd.yok{color:var(--muted);font-style:italic}.pf-ozt a{color:var(--send);cursor:pointer;text-decoration:underline}
 .pf-bl{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px}.pf-kt>.pf-bl:first-child{border-top:0;padding-top:0}.pf-kb>.ds-dugme.sade:first-child{margin-left:-8px}.pf-msj{font-size:13px;color:var(--muted);white-space:pre-wrap}.pf-msj>summary{cursor:pointer;font-size:12px;text-decoration:underline;text-underline-offset:3px;width:max-content}.pf-bl .ust{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.pf-bl .ust>.im{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}.pf-bl.tamam .ust>.im{background:var(--good);border-color:var(--good);color:var(--surface)}.pf-bl.tamam .ust>.im .pf-ik{width:13px;height:13px;stroke-width:3}.pf-bl.eksik .ust>.im{border-color:var(--bad);color:var(--bad)}
-.pf-bl .ust>.dg{display:flex;flex-wrap:wrap;gap:8px}.pf-bl .bs{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;flex:1 1 180px}.pf-bl .bs b{font-size:15px;font-weight:700}.pf-bl .bs em{font-style:normal;font-size:12px;font-weight:600;color:var(--good)}.pf-bl.eksik .bs em{color:var(--bad)}.pf-bl .bs small{font-size:13px;color:var(--muted)}
+.pf-bl .ust>.dg{display:flex;flex-wrap:wrap;gap:8px}.pf-ftl{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500}.pf-bl .bs{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;flex:1 1 180px}.pf-bl .bs b{font-size:15px;font-weight:700}.pf-bl .bs em{font-style:normal;font-size:12px;font-weight:600;color:var(--good)}.pf-bl.eksik .bs em{color:var(--bad)}.pf-bl .bs small{font-size:13px;color:var(--muted)}
 .pf-chl{display:flex;flex-direction:column}.pf-chl>div,.pf-blg{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pf-chl>div:last-child{border-bottom:0}.pf-chl .im,.pf-blg .im{width:34px;height:34px;border-radius:9px;background:var(--idle-soft);color:var(--muted);display:inline-flex;align-items:center;justify-content:center}.pf-chl .ad b,.pf-blg .ad b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}.pf-chl small,.pf-blg small{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--muted)}.pf-chl .mc{font-variant-numeric:tabular-nums;color:var(--fg)}.pf-chl .dg,.pf-blg .dg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end}.pf-chl .dg select{width:auto}
 .pf-krg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end}.pf-g2.tek,.yan .pf-krg{grid-template-columns:1fr}.pf-tkn{font-size:13px;margin:0!important}.pf-gel{border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}.pf-gol{display:grid;grid-template-columns:repeat(4,minmax(0,110px)) auto;gap:10px;align-items:end}.yan .pf-gol{grid-template-columns:repeat(2,minmax(0,1fr))}.yan .pf-gol button{grid-column:1/-1}.pf-gtk>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pf-gtk span{display:flex;flex-direction:column;min-width:0}.pf-gtk span b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pf-gtk small,.pf-gdn,.pf-gso dt{color:var(--muted);font-size:12px}.pf-gel .sy{font-variant-numeric:tabular-nums;white-space:nowrap}.pf-gso{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:14px;align-items:baseline}.pf-gso dd{margin:0;font-weight:600}@media (max-width:700px){.pf-gol{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-gol button,.pf-gtk button{grid-column:1/-1;min-height:44px}.pf-gel .pf-kb .ds-dugme{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:1 1 100%}.pf-gtk>div{grid-template-columns:minmax(0,1fr) auto}}.pf-bl>.ic{display:flex;flex-direction:column;gap:12px}.yan .pf-bl{border-top:0;padding-top:4px}
 .pf-lb{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
@@ -1465,6 +1465,7 @@ const api = (() => {
     teklifPdf: async (veri, onay, tema) => { const { data, error } = await sb.functions.invoke('satis-teklif', { body: { ...(onay ? { onay } : { veri }), ...(tema === 'koyu' ? { tema } : {}) } }); if (error || !data?.ok) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); return data.pdf; },
     cevap: async (yazisma, metin, ekler) => { const { data, error } = await sb.functions.invoke('omnichannel-gonder', { body: { yazisma, metin, ...(ekler ? { ekler } : {}) } }); if (error || !data?.ok) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); },
     // Papers the firm mailed to info@: list, or one file. The server checks role and sender.
+    fatura: async (p) => { const { data, error } = await sb.functions.invoke('portfoy-fatura', { body: p }); if (error || !data || data.code) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); return data; },   // Paraşüt invoices of a job's firm (decision 798)
     geliver: async (p) => { const { data, error } = await sb.functions.invoke('geliver-kargo', { body: p }); if (error || !data) throw new Error(error?.context?.status === 401 ? 'unauthorized' : 'unavailable'); return data; },   // answers with {code} are the caller's to word
     evrakMail: async (p) => { const { data, error } = await sb.functions.invoke('portfoy-evrak', { body: p }); if (error || !data || data.code) throw new Error(data?.code || (error?.context?.status === 401 ? 'unauthorized' : 'unavailable')); return data; },
     dosyaYukle: async (yol, file) => ok(await sb.storage.from('portfoy-dosya').upload(yol, file, { upsert: false, contentType: file.type || undefined })),
@@ -2248,7 +2249,7 @@ async function kurAl() { let k = null; try { k = JSON.parse(localStorage.getItem
 kurAl(); setInterval(kurAl, 3600e3);
 const ROL = { yonetici: 'Yönetici', muhasebe: 'Muhasebe', teknik: 'Teknik', vpn: 'VPN' };
 // Ready customer messages of the job steps (portfoy_ayar 'is_mesajlari', keys as in sunucu/010 §3.5); isler.js fills and sends them.
-const MSJ = { adres: 'Adres Teyidi', kargo: 'Kargo Bilgisi', kargo_takipsiz: 'Kargo Bilgisi (Takip Numarası Yokken)', vpn_hat: 'VPN Kurulum Hattı (Yalnız WhatsApp Numarası)', santral_kuruldu: 'Santral Kuruldu', senaryo_hazirlaniyor: 'Senaryo Hazırlanıyor', kurulum_tamam: 'Kurulum Tamamlandı', teslim: 'Teslim ve Ödeme', egitim: 'Eğitim ve Teslim Formu', bilgilendirme: 'Bilgilendirme', vpn_talep_alindi: 'VPN Talebi Alındı', sms_basvuru: 'Toplu SMS · Başvuru Bilgisi', sms_sahip: 'Toplu SMS · Başvuru Sahibi', sms_paket: 'Toplu SMS · Paket Fiyatları', sms_tanimlandi: 'Toplu SMS · Tanımlandı' };
+const MSJ = { adres: 'Adres Teyidi', kargo: 'Kargo Bilgisi', kargo_takipsiz: 'Kargo Bilgisi (Takip Numarası Yokken)', vpn_hat: 'VPN Kurulum Hattı (Yalnız WhatsApp Numarası)', santral_kuruldu: 'Santral Kuruldu', senaryo_hazirlaniyor: 'Senaryo Hazırlanıyor', kurulum_tamam: 'Kurulum Tamamlandı', teslim: 'Teslim ve Ödeme', egitim: 'Eğitim ve Teslim Formu', fatura: 'Fatura ve Ödeme', bilgilendirme: 'Bilgilendirme', vpn_talep_alindi: 'VPN Talebi Alındı', sms_basvuru: 'Toplu SMS · Başvuru Bilgisi', sms_sahip: 'Toplu SMS · Başvuru Sahibi', sms_paket: 'Toplu SMS · Paket Fiyatları', sms_tanimlandi: 'Toplu SMS · Tanımlandı' };
 // Toplu SMS customer price (decision 700): the operator's list price times the margin, rounded UP to the owner's step. The one place this rule lives.
 const smsFiyat = (nac, s = S.sms) => { const y = +s?.yuvarla || 1; return Math.ceil(Math.round(nac * (+s?.oran || 1) * 100) / 100 / y) * y; };
 $('#ayar2').onclick = async () => { const d = $('#dlg'); let kisiler = [], bakis = [], msj = null; try { if (yon()) { kisiler = await api.hepsi('portfoy_kullanicilar'); bakis = await api.bul('portfoy_santral_bakis', {}, 'zaman', 15); } } catch {}
@@ -2339,7 +2340,8 @@ const Isler = (() => {
   const aktifAdim = (id) => adimlar(id).find((a) => a.durum === 'bekliyor');
   const acik = () => S.is.filter((i) => i.durum === 'acik');
   const kimde = (i) => aktifAdim(i.id)?.sorumlu;
-  const banaDusen = () => acik().filter((i) => { const u = kimde(i); return !!u && u === benId(); });
+  // An invoice mail that waits for the owner is on the owner's list too, although the step is accounting's (decision 798).
+  const banaDusen = () => acik().filter((i) => { const u = kimde(i); return (!!u && u === benId()) || (yon() && faturaBekler(i)); });
   // [person, count of open jobs whose current step is theirs], only people with at least one.
   const kisiSayilari = () => S.ekip.map((x) => [x, acik().filter((i) => kimde(i) === x.user_id).length]).filter(([, n]) => n);
   const kapatabilir = (a) => yon() || (!!a.sorumlu && a.sorumlu === benId());
@@ -2356,8 +2358,9 @@ const Isler = (() => {
   YK.push(async (hafif) => {
     if (hafif) { S.dosya = await dene(() => api.hepsi('portfoy_dosya'), S.dosya || []); return; }
     const para2 = S.rol === 'yonetici' || S.rol === 'muhasebe', belge = (d) => para2 ? dene(() => api.bul('tahsilat_belgeler', { koleksiyon: 'crm', id: d }, 'id', 1), []) : [];
-    const [ekip, sablon, msj, senaryo, dosya, M, F] = await Promise.all([dene(() => api.rpc('portfoy_ekip', {}), []), dene(() => api.hepsi('portfoy_is_sablon'), []), dene(() => api.hepsi('portfoy_ayar'), []),
-      dene(() => api.hepsi('portfoy_senaryo'), []), dene(() => api.hepsi('portfoy_dosya'), []), Promise.all(['m0', 'm1', 'm2', 'm3'].map(belge)), Promise.all(['fd-m0', 'fd-m1', 'fd-m2', 'fd-m3'].map(belge))]);
+    const [ekip, sablon, msj, senaryo, dosya, M, F, FL] = await Promise.all([dene(() => api.rpc('portfoy_ekip', {}), []), dene(() => api.hepsi('portfoy_is_sablon'), []), dene(() => api.hepsi('portfoy_ayar'), []),
+      dene(() => api.hepsi('portfoy_senaryo'), []), dene(() => api.hepsi('portfoy_dosya'), []), Promise.all(['m0', 'm1', 'm2', 'm3'].map(belge)), Promise.all(['fd-m0', 'fd-m1', 'fd-m2', 'fd-m3'].map(belge)), para2 ? dene(() => api.rpc('portfoy_fatura_oku', {}), []) : []]);
+    for (const f of FL || []) FT[f.is_id] = f;
     S.ekip = ekip || []; S.sablon = (sablon || []).filter((x) => x.aktif !== false); S.mesajlar = (msj || []).find((x) => x.anahtar === 'is_mesajlari')?.deger || {}; S.sms = (msj || []).find((x) => x.anahtar === 'sms_paketleri')?.deger || null; S.senaryo = senaryo; S.dosya = dosya;
     // Invoice type per firm (Tahsilat keeps it in the crm documents m0–m3, only for firms with open invoices); read-only, owner and accounting only.
     S.gelir = {}; S.tfid = {}; S.fatura = {};
@@ -2373,7 +2376,7 @@ const Isler = (() => {
     const i = S.is.find((x) => x.id === isId); if (!i) return '';
     const m = S.musteri.find((x) => x.id === i.musteri_id), ad = adimlar(i.id), ak = i.durum === 'acik' ? aktifAdim(i.id) : null, t = S.itutar.find((x) => x.is_id === i.id);
     return `<div class="ds-bolum pf-is"><div class="bas"><span class="kim">${firmaGoster && m ? `<a data-m="${m.id}" title="Firma Kartını Aç">${esc(m.ad)}${m.guncellenecek ? ` <span class="pill pf-gnc" title="${esc(m.guncellenecek)}">Güncellenecek</span>` : ''}</a>` : ''}<b>${esc(i.baslik)}</b></span>
-      <span class="et" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="pf-et">${ITR[i.tur] || esc(i.tur)}</span>${smsIs(i) && smsSecim(i).p ? `<span class="pf-et" data-ham>${smsAd(smsSecim(i).p.n)}${smsSecim(i).baslik ? ' · ' + esc(smsSecim(i).baslik) : ''}</span>` : ''}${eksikCihaz(i) ? '<span class="pf-et e-kirmizi">Eksik Cihaz</span>' : ''}${nacBekler(i) ? '<span class="pf-et e-mor">NAC\'a Gönderilecek</span>' : ''}${i.sablon ? '' : `<span class="pf-et ${i.iletisim_modu === 'resmi' ? 'mor' : ''}">${i.iletisim_modu === 'resmi' ? 'Resmi · E-posta İzli' : 'Anlık · WhatsApp ve Uzaktan'}</span>`}${para() && t ? `<span class="pf-et iyi">${tl(t.tutar)} · ${PR[t.periyot]}</span>` : ''}
+      <span class="et" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="pf-et">${ITR[i.tur] || esc(i.tur)}</span>${smsIs(i) && smsSecim(i).p ? `<span class="pf-et" data-ham>${smsAd(smsSecim(i).p.n)}${smsSecim(i).baslik ? ' · ' + esc(smsSecim(i).baslik) : ''}</span>` : ''}${eksikCihaz(i) ? '<span class="pf-et e-kirmizi">Eksik Cihaz</span>' : ''}${nacBekler(i) ? '<span class="pf-et e-mor">NAC\'a Gönderilecek</span>' : ''}${faturaBekler(i) ? '<span class="pf-et e-mor">Fatura Maili Bekliyor</span>' : ''}${i.sablon ? '' : `<span class="pf-et ${i.iletisim_modu === 'resmi' ? 'mor' : ''}">${i.iletisim_modu === 'resmi' ? 'Resmi · E-posta İzli' : 'Anlık · WhatsApp ve Uzaktan'}</span>`}${para() && t ? `<span class="pf-et iyi">${tl(t.tutar)} · ${PR[t.periyot]}</span>` : ''}
         <span class="pf-et ${i.durum === 'tamam' ? 'iyi' : i.durum === 'iptal' ? 'kotu' : 'uyari'}">${i.durum === 'tamam' ? 'Tamamlandı' : i.durum === 'iptal' ? 'İptal' : `${ad.filter((a) => a.durum !== 'bekliyor').length} / ${ad.length} Adım`}</span>
         <span style="color:var(--muted);font-size:12px">${tarih(i.olusturma)}</span>${yon() && i.durum === 'acik' ? `<button class="ds-dugme sade tehlike kucuk" data-iiptal="${i.id}">İptal Et</button>` : ''}${yon() ? `<button class="ds-dugme sade tehlike kucuk" data-isil="${i.id}">Sil</button>` : ''}</span></div>
     <div class="pf-sua"><span>${suAn(i)}</span><button class="ds-dugme kucuk" data-iskart="${i.id}">Kartı Aç</button></div>
@@ -2587,6 +2590,7 @@ const Isler = (() => {
         ${gon && yon() && ak.sira <= 2 ? bolum((i.teslim_adresi || m?.adres) ? 'tamam' : 'eksik', 'Adres', '', '', ALN['Teslim Adresi']) : ''}${gon && cihazGorur() && ak.sira <= 4 ? cihazBolumu(i, acikIs) : ''}
         ${kargoAd && yon() ? kargoKutu(i, kg) : ''}
         ${smsIs(i) ? smsKutu(i, ak) : ''}
+        ${ak.baslik === 'Ödeme ve Muhasebe' ? faturaKutu(i) : ''}
         ${teknikAd && g.includes('cihaz_mac') ? `<div class="pf-krl"><b>Kurulacak:</b> ${[m?.santral_turu ? ST_[m.santral_turu] : '', `${kulD ?? m?.dahili ?? '–'} dahili`, i.cihaz_plan ? planOzet(i) : cihazsiz(i) ? CH[i.cihaz] : `${cih.length} cihaz`].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
         ${yon() && ak.baslik === 'Numara Taşıma' && kd.tasima?.nums?.length ? (() => { const z = haberZamani(i.id, NUMH), an = anaNo(kd.tasima.nums), tk = esc(kisi(teknikKisi(i.id)) || 'Teknik Destek');
           return bolum(z ? 'tamam' : an ? 'bekle' : 'eksik', `${tk} İçin Haber: Numaralar`, z ? `son gönderim ${saat(z)}` : an ? `ana numara ${telYaz(an.no)}; siz göndermeden gitmez` : 'ana numara seçilmedi; Numara Taşıma\'da seçin', `<button class="ds-dugme" data-haber="${i.id}" data-hbtur="numara">${z ? 'Yeniden Haber Ver' : 'Haber Ver'}</button>`, ''); })() : ''}
@@ -2600,7 +2604,7 @@ const Isler = (() => {
         ${ak.baslik === 'Ödeme ve Muhasebe' && /^https?:/.test(m?.parasut_url || '') ? `<div class="pf-kb"><a class="ds-dugme" href="${esc(m.parasut_url)}" target="_blank" rel="noopener">Paraşüt'te Aç</a></div>` : ''}
       ${kd.hata ? `<div class="pf-khata">${esc(kd.hata)}${yon() && ak && kd.eksikAdim === ak.id ? ` <button class="ds-dugme" data-eksikle="${ak.id}">Eksikle Devam Et</button>` : ''}</div>` : ''}
         <div class="alt"><span class="kim"><span class="et">Sorumlu</span>${sorAl(ak)}<small>${ak.sorumlu === benId() ? '' : ak.goruldu ? `Gördü ${saat(ak.goruldu)}` : 'Henüz görmedi'}${gonderildi(ak) ? ' Mesaj Gönderildi ✓' : ''}</small></span><span class="dg">
-          ${ak.mesaj && mesajUygun(ak.mesaj, i) ? `<button class="ds-dugme" data-kmesaj="${i.id}" data-adim="${ak.id}">Müşteriye Mesaj</button>` : ''}
+          ${ak.mesaj && ak.mesaj !== 'fatura' && mesajUygun(ak.mesaj, i) ? `<button class="ds-dugme" data-kmesaj="${i.id}" data-adim="${ak.id}">Müşteriye Mesaj</button>` : ''}
           ${geriAdim(i.id) ? `<button class="ds-dugme sade kucuk" data-ageri="${geriAdim(i.id).id}">← Önceki Adıma Dön</button>` : ''}
           ${kapatabilir(ak) ? `${yon() ? `<button class="ds-dugme sade kucuk" data-aatla="${ak.id}">Adımı Atla</button>` : ''}<button class="ds-dugme ana" data-atamam="${ak.id}">${teknikAd ? (gon ? 'Cihaz Tanımlandı' : 'Kurulum Yapıldı') : son ? 'İşi Tamamla' : 'Bitir ve Devam Et'}</button>` : `<small class="pf-kimlik">${ak.sorumlu ? `Bu adımı ${esc(kisi(ak.sorumlu) || 'sorumlusu')} ya da yönetici kapatır.` : 'Bu adımı yönetici kapatır.'} Şu an ${esc(S.ben?.ad || kisi(benId()) || 'başka bir')} hesabıyla giriş yapılmış.</small>`}</span></div></section>`; };
     return `<button class="pf-geri link" data-isgeri="">← Geri</button>
@@ -2703,6 +2707,7 @@ const Isler = (() => {
     const a = i && S.adim.find((x) => x.is_id === i.id && x.mesaj === kod); if (!a) return false;
     if (a.durum !== 'tamam' && (BITINCE.has(kod) || i.durum !== 'acik' || aktifAdim(i.id)?.id !== a.id)) return false;
     if (kod === 'kargo') return !!(String(KG[i.id]?.takip_no || '').trim() || S.mesajlar?.kargo_takipsiz);
+    if (kod === 'fatura') return yon() && !!FT[i.id];   // only once the invoice is chosen; the owner sends it
     if (kod === 'sms_sahip') return !smsSecim(i).sahip;   // already known: nothing to ask
     if (kod === 'adres') return !String(i.teslim_adresi || S.musteri.find((x) => x.id === i.musteri_id)?.adres || '').trim();   // already known: nothing to ask
     if (kod === 'teslim') return !!String(S.musteri.find((x) => x.id === i.musteri_id)?.parasut_url || '').trim();
@@ -2723,6 +2728,31 @@ const Isler = (() => {
   // Two mails go to the operator, each after the owner has seen it (decision 794): "the application is in, please define the firm" and "please define this package".
   const NACN = { basvuru: "NAC'a başvuru bildirimi", paket: "NAC'a SMS talebi" }, nacZaman = (i, tur) => S.notlar.filter((n) => n.is_id === i.id && n.metin.startsWith(NACN[tur])).map((n) => n.zaman).sort().at(-1);
   const nacBekler = (i) => { if (!smsIs(i) || i.durum !== 'acik') return false; const a = aktifAdim(i.id)?.baslik, s = smsSecim(i); return (a === 'NAC Firma Tanımı' && !!s.sahip && !nacZaman(i, 'basvuru')) || (a === "NAC'a SMS Talebi" && !!s.p && !!s.baslik && !nacZaman(i, 'paket')); };
+  // ---- Invoice and payment mail (decision 798, sunucu/037 + the function portfoy-fatura). The invoice is cut by hand in Paraşüt; here it is only
+  // picked. The server keeps its PDF, the mail carries a button to it; accounting picks, the owner sends.
+  const FT = {}, FATURA_URL = 'https://iktdtvkcvxstjqcpoqyl.supabase.co/functions/v1/portfoy-fatura?k=';
+  const faturaTl = (f) => `${Number(f.tutar).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${({ TRL: 'TL', USD: 'USD', EUR: 'EUR', GBP: 'GBP' })[f.para] || f.para}`, faturaGun = (d) => d ? String(d).slice(0, 10).split('-').reverse().join('.') : '';
+  const FTH = { unauthorized: 'Faturaları görme yetkiniz yok.', contact_not_found: 'Bu vergi numarasıyla Paraşüt\'te müşteri bulunamadı.', no_tax_number: 'Firma kartında vergi numarası yok; önce onu yazın.', not_official: 'Bu fatura henüz resmîleşmemiş. Paraşüt\'te e-Fatura ya da e-Arşiv olarak gönderin, sonra yeniden seçin.', pdf_wait: 'Paraşüt PDF\'i hazırlıyor. Bir iki dakika sonra yeniden seçin.', needs_reauth: 'Paraşüt bağlantısının yenilenmesi gerekiyor.', server_not_connected: 'Paraşüt bağlı değil.', not_found: 'Fatura bulunamadı; listeyi yeniden getirin.' };
+  const faturaGitti = (i) => S.notlar.filter((n) => n.is_id === i.id && n.metin.startsWith('Fatura maili gönderildi')).map((n) => n.zaman).sort().at(-1);
+  const faturaBekler = (i) => i.durum === 'acik' && aktifAdim(i.id)?.baslik === 'Ödeme ve Muhasebe' && !!FT[i.id] && !faturaGitti(i);
+  function faturaKutu(i) {
+    if (!para()) return ''; const f = FT[i.id], g = f && faturaGitti(i), ak = aktifAdim(i.id);
+    return bolum(f ? 'tamam' : 'bekle', 'Fatura', f ? 'Paraşüt\'ten seçildi' : 'Paraşüt\'te kestikten sonra buradan seçin', `<button type="button" class="ds-dugme" data-kfatura="${i.id}">${f ? 'Başka Fatura Seç' : 'Faturayı Getir'}</button>`,
+      f ? `<div class="pf-chl"><div><span class="im">${ik('Dosya')}</span><span class="ad"><b data-ham>${esc(f.no)}</b><small>${[f.tarih && 'Tarih ' + faturaGun(f.tarih), f.vade && 'Son Ödeme ' + faturaGun(f.vade)].filter(Boolean).map((x) => `<span>${x}</span>`).join('')}</small></span><span class="dg"><b class="pf-ftl">${faturaTl(f)}</b><a class="ds-dugme kucuk" href="${FATURA_URL}${esc(f.anahtar)}" target="_blank" rel="noopener">PDF'i Aç</a></span></div></div>` : '')
+      + (f ? bolum(g ? 'tamam' : 'bekle', 'Fatura ve Ödeme Maili', g ? `gönderildi ${saat(g)}` : yon() ? 'siz göndermeden gitmez' : 'hazır; yönetici gönderecek', yon() ? `<button type="button" class="ds-dugme ${g ? '' : 'ana'}" data-kmesaj="${i.id}" data-adim="${ak.id}">${g ? 'Yeniden Gönder' : 'Maili Hazırla'}</button>` : '', '') : '');
+  }
+  async function faturaSec(isId) {
+    const i = S.is.find((x) => x.id === isId), m = S.musteri.find((x) => x.id === i?.musteri_id), d = $('#dlg'); if (!i || !para()) return;
+    d.innerHTML = `<div class="dlg"><h3>Fatura Seç</h3><span style="color:var(--muted);font-size:13px">${esc(m?.ad || '')} · Paraşüt'teki son faturalar</span><div id="ftL"><p class="pf-bos">Paraşüt'ten getiriliyor…</p></div><div class="note" id="ftN" hidden></div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ds-dugme" id="kKapat">Kapat</button></div></div>`;
+    $('#kKapat').onclick = () => d.close(); if (!d.open) d.showModal();
+    const n = (x) => { const e = $('#ftN'); if (e) { e.textContent = x; e.hidden = !x; } }, hata = (e) => n(FTH[e?.message] || 'Paraşüt\'e ulaşılamadı. Biraz sonra yeniden deneyin.');
+    let L; try { L = (await api.fatura({ islem: 'liste', is: isId })).faturalar; } catch (e) { if ($('#ftL')) $('#ftL').innerHTML = ''; return hata(e); }
+    const kap = $('#ftL'); if (!kap) return;
+    kap.innerHTML = L.length ? `<div class="pf-chl">${L.map((f) => `<div><span class="im">${ik('Dosya')}</span><span class="ad"><b data-ham>${esc(f.no || 'Numarasız')}</b><small><span>${faturaGun(f.tarih)}</span><span>${f.kalan > 0 ? 'Ödenmedi' : 'Ödendi'}</span>${f.resmi ? '' : '<span>Resmîleşmemiş</span>'}</small></span><span class="dg"><b class="pf-ftl">${faturaTl(f)}</b><button type="button" class="ds-dugme kucuk" data-ftsec="${esc(f.id)}" ${f.resmi ? '' : 'title="Paraşüt\'te e-Fatura ya da e-Arşiv olarak gönderilmemiş"'}>Seç</button></span></div>`).join('')}</div>` : '<p class="pf-bos">Bu firmaya kesilmiş fatura yok. Paraşüt\'te kesip yeniden getirin.</p>';
+    kap.onclick = async (ev) => { const b = ev.target.closest('[data-ftsec]'); if (!b || b.disabled) return; n(''); const B = [...kap.querySelectorAll('button')]; B.forEach((x) => { x.disabled = true; }); b.textContent = 'Alınıyor…';
+      try { FT[isId] = (await api.fatura({ islem: 'sec', is: isId, fatura: b.dataset.ftsec })).fatura; } catch (e) { B.forEach((x) => { x.disabled = false; }); b.textContent = 'Seç'; return hata(e); }
+      d.close(); ciz(); uyar(yon() ? 'Fatura eklendi. Maili Hazırla\'ya basın.' : 'Fatura eklendi. Maili yönetici gönderecek.', true); };
+  }
   // The customer's form: one link per job, asked for when a message that carries it is opened. It gets the prices this screen shows.
   const SF = {}, SMSF = { sms_basvuru: 'Başvuru Bilgisini Yaz', sms_sahip: 'Başvuru Bilgisini Yaz', sms_paket: 'Paketi ve Başlığı Seç' };
   // What goes to the operator. A missing value is a visible gap, and a text with a gap never leaves the card.
@@ -2778,8 +2808,10 @@ const Isler = (() => {
     // Eğitim ve Teslim (decision 625): the guide of the phone model the firm has, and the form's approval link. A part whose link is missing is left out whole.
     const rh = rehber(L), ok2 = TO[isId];
     d.REHBER = rh ? `[Cihaz Kullanım Rehberini Aç](${rh.url})` : ''; d.ONAY = ok2 ? `[Teslim Formunu Gör ve Onayla](${SAYFA}teslim.html?k=${ok2})` : '';
-    t = t.split(/\n{2,}/).filter((b) => !['REHBER', 'ONAY', 'SMS_FORM'].some((k) => b.includes(`{${k}}`) && !d[k])).join('\n\n');
-    return t.replace(/\{(FIRMA|TAKIP_NO|KARGO|PARASUT|CIHAZLAR|VPN_HAT|REHBER|ONAY|SMS_FORM|PAKETLER|PAKET|TUTAR|BASLIK)\}/g, (_, k) => d[k]);
+    { const f = FT[isId] || {}; d.FATURA_NO = v(f.no, '[Fatura No Yok]'); d.FATURA_TARIHI = v(faturaGun(f.tarih), '-'); d.SON_ODEME = faturaGun(f.vade); d.FATURA_TUTARI = f.no ? faturaTl(f) : '[Tutar Yok]'; d.FATURA = f.anahtar ? `[Faturayı Görüntüle](${FATURA_URL}${f.anahtar})` : '';
+      d.ODEME = f.kalan !== 0 && /^\[Ödeme Linki\]/.test(d.PARASUT) ? d.PARASUT : ''; if (!d.SON_ODEME) t = t.replace(/[^\n]*\{SON_ODEME\}\n?/g, ''); }
+    t = t.split(/\n{2,}/).filter((b) => !['REHBER', 'ONAY', 'SMS_FORM', 'FATURA', 'ODEME'].some((k) => b.includes(`{${k}}`) && !d[k])).join('\n\n');
+    return t.replace(/\{(FIRMA|TAKIP_NO|KARGO|PARASUT|CIHAZLAR|VPN_HAT|REHBER|ONAY|SMS_FORM|FATURA_NO|FATURA_TARIHI|FATURA_TUTARI|FATURA|SON_ODEME|ODEME|PAKETLER|PAKET|TUTAR|BASLIK)\}/g, (_, k) => d[k]);
   }
   // ---- answer inside the firm's running mail (decision 492). Omnichannel keeps the conversations in `mesajlar`; its function sends the reply in the same thread with the company card and signature.
   async function yazismalar(mid, adresler) {   // adresler: for a sales lead, whose address is not on a firm card yet
@@ -2796,7 +2828,7 @@ const Isler = (() => {
   const mailMetni = (t) => kutula(selam(t))
     .replace(/^([^\n:]{3,60}):[ \t]*$/gm, '## $1').replace(/^- (VPN cihazı: )?(.+?) · MAC (\S+)$/gm, (_, v, ad, m) => `${ad}${v ? ' (VPN cihazı)' : ''} :: ${m}`)
     .replace(/^- (Kargo Firması|Takip Numarası): (.+)$/gm, (_, a, b) => `${a} :: ${/\d/.test(b) ? `==${b}==` : `**${b}**`}`)
-    .replace(/^- ([\d.]+ SMS|Paket|SMS Başlığı|Ek Başlık|Tutar): (.+)$/gm, (_, a, b) => `${a} :: **${b}**`)
+    .replace(/^- ([\d.]+ SMS|Fatura No|Fatura Tarihi|Son Ödeme Tarihi|Fatura Tutarı|Paket|SMS Başlığı|Ek Başlık|Tutar): (.+)$/gm, (_, a, b) => `${a} :: **${b}**`)
     .replace(/(?<![\d=])0\d{3} \d{3} (?:\d{4}|\d{2} \d{2})(?!\d)/g, '==$&==');
   // The same message for WhatsApp, which has no colours or tables: bold titles, bold courier facts and numbers.
   const selam = (t) => t.replace(/^Merhaba ([^,\n]{2,80}),[ \t]*(\S?)/, (_, ad, h) => `Merhaba ${adBas(ad)},${h ? '\n\n' + h.toLocaleUpperCase('tr') : ''}`);
@@ -2823,7 +2855,7 @@ const Isler = (() => {
     d.innerHTML = `<div class="dlg"><h3>Müşteriye Mesaj</h3>
       <span style="color:var(--muted);font-size:13px">${esc(m?.ad || '')}${a ? ' · ' + esc(a.baslik) : ''}</span>
       <label>Hazır Mesaj<select id="mKod"><option value="">Mesaj Seçin</option>${[...new Set([...Object.keys(MSJ), ...Object.keys(msj)])].filter((k) => msj[k] && mesajUygun(k, i)).map((k) => `<option value="${esc(k)}" ${k === kod ? 'selected' : ''}>${esc(MSJ[k] || k)}</option>`).join('')}</select></label>
-      <label>Mesaj<textarea id="mMetin" rows="${['bilgilendirme', 'kargo', 'egitim'].includes(kod) ? 14 : 6}">${esc(kod ? mesajDoldur(kod, isId) : '')}</textarea></label>
+      <label>Mesaj<textarea id="mMetin" rows="${['bilgilendirme', 'kargo', 'egitim', 'fatura'].includes(kod) ? 14 : 6}">${esc(kod ? mesajDoldur(kod, isId) : '')}</textarea></label>
       ${posta ? '<label>E-posta<select id="mYaz"><option value="">Yazışmalara Bakılıyor…</option></select></label>' : ''}
       <span id="mAck" style="color:var(--muted);font-size:13px">Göndermeden önce metni düzeltebilirsiniz. WhatsApp'tan ya da kopyalayarak gönderdiyseniz sonra Gönderildi'ye basın; mesaj işin geçmişine yazılır.</span>
       <div class="note" id="mNot" hidden></div>
@@ -2855,6 +2887,7 @@ const Isler = (() => {
         try { await (y.yeni ? api.yeniMail(i.musteri_id, y.kime, y.konu, mm) : api.cevap(y.id, mm)); } catch (e) { $('#cvGeri').disabled = false; const k = CVH[e?.message]; b.textContent = 'Gönder'; b.disabled = !k; return n(k || 'Mailin gidip gitmediği anlaşılamadı. Gmail\'de Gönderilmiş Postalar\'a bakın; yoksa pencereyi kapatıp yeniden deneyin.'); }
         // It has left: from here on nothing may invite a second sending.
         let yazildi = true; try { await api.ekle('portfoy_is_mesaj', { is_id: isId, adim_id: a?.id || null, kod: eskiKod || null, metin: eskiMetin, kanal: 'eposta' }); } catch { yazildi = false; }
+        if (eskiKod === 'fatura') await dene(() => api.ekle('portfoy_not', { musteri_id: i.musteri_id, is_id: isId, metin: `Fatura maili gönderildi: ${FT[isId]?.no || ''}.`, yazan_rol: S.rol }));
         await yenile(); const iyi = yazildi ? (y.yeni ? 'Mail yeni konu olarak gönderildi.' : 'Mail aynı yazışmaya cevap olarak gönderildi.') : 'Mail gönderildi ama işin geçmişine yazılamadı. Yeniden göndermeyin.'; uyar(iyi, yazildi); haberPenceresi(y, eskiKod, iyi); }; };
     // Second half of the same window: the WhatsApp note about the mail that has just left.
     const haberPenceresi = (y, kod2, iyi) => { d.innerHTML = `<div class="dlg"><h3>Mail Gönderildi</h3><div class="note" style="background:var(--send-soft);color:var(--send)">${esc(iyi)}</div>
@@ -3626,9 +3659,10 @@ const Isler = (() => {
     if (t.dataset.kdahili) { const n = t.value === '' ? null : Number(t.value); if (n != null && !(Number.isInteger(n) && n >= 0)) return uyar('Dahili sayısını tam sayı yazın.'); return firmaDegistir(t.dataset.kdahili, { dahili: n }); }
   });
   document.addEventListener('click', (e) => {
-    const k = e.target.closest('[data-iskart],[data-isgeri],[data-knot],[data-knotkaydet],[data-kdosya],[data-kmesaj],[data-ksira],[data-eksikle],[data-kargoyaz],[data-tasimaac],[data-haber],[data-kcihaz],[data-ksmskopya],[data-ksmsposta],[data-gonac]');
+    const k = e.target.closest('[data-iskart],[data-isgeri],[data-knot],[data-knotkaydet],[data-kdosya],[data-kmesaj],[data-ksira],[data-eksikle],[data-kargoyaz],[data-tasimaac],[data-haber],[data-kcihaz],[data-ksmskopya],[data-ksmsposta],[data-gonac],[data-kfatura]');
     if (k && !k.closest('dialog')) {
       if (k.dataset.gonac) return gonderimAc(S.is.find((x) => x.id === k.dataset.gonac)?.musteri_id);
+      if (k.dataset.kfatura) return faturaSec(k.dataset.kfatura);
       if (k.dataset.ksira) return sekilYap(S.kid, k.dataset.ksira);
       if (k.dataset.eksikle) return eksikle(k.dataset.eksikle);
       if (k.dataset.kcihaz) { const i0 = S.is.find((x) => x.id === S.kid), p = plan(i0), a = k.dataset.kcihaz, kalan = Math.max(1, planDahili(i0) - (p.bizden + p.kendi + p.soft + p.cep - p[a]));  // a tap fills the box with the extensions not yet placed, a second tap empties it
