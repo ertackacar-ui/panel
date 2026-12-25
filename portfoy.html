@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=158">
-<script src="moduller.js?v=158"></script>
+<link rel="stylesheet" href="kalip.css?v=159">
+<script src="moduller.js?v=159"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -3907,7 +3907,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
     const k = (l, b, e, d) => `<div class="ds-kutu" ${d ? git(d) : ''}><span>${l}</span><b>${b}</b><em>${e || ''}</em></div>`;
     const bekleyen = D.satis_teklif.filter((t) => durumu(t) === 'gonderildi'), eski = bekleyen.filter((t) => gunOnce(t.olusturma) > 7).length;
     const kazan = D.satis_teklif.filter((t) => t.durum === 'onaylandi' && buAy(t.onay_zaman)), kayip = D.satis_aday.filter((a) => a.asama === 'kaybedildi' && buAy(a.guncelleme));
-    const aylik = kazan.reduce((x, t) => x + (teklifToplam(t)?.aylik.dahil || 0), 0), gond = D.satis_sevkiyat.filter((s) => s.durum === 'hazirlaniyor');
+    const aylik = kazan.reduce((x, t) => x + (teklifToplam(t)?.aylik.dahil || 0), 0), gond = D.satis_sevkiyat.filter((s) => sevkDurum(s) === 'hazirlaniyor');
     const kay = Object.entries(KAYNAK).map(([kk, l]) => [l, D.satis_aday.filter((a) => a.kaynak === kk && acik(a)).length]).filter(([, n]) => n);
     return `<div class="pf-bolum"><h2 class="bolum">Bugün<small>Her sayıya tıklayınca listesi açılır</small></h2><section class="ds-serit pf-4">
       ${k('Bugün Aranacaklar', D.satis_aday.filter(aranacak).length, 'sonraki adımı bugün ya da geçmiş', { v: 'satis-aday', s_af: 'bugun' })}
@@ -4080,12 +4080,18 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
   const STUR = { ilk: 'İlk Kurulum', ek: 'Ek Cihaz', degisim: 'Değişim', iade: 'İade' };
   const sevkYazar = () => ['yonetici', 'teknik'].includes(rol());
   const firmaAdi = (id) => P.S.musteri.find((m) => m.id === id)?.ad || '–';
-  const sevkCihaz = (sv) => D.satis_sevkiyat_cihaz.filter((x) => x.sevkiyat_id === sv.id).map((x) => P.S.cihaz.find((c) => c.id === x.cihaz_id)).filter(Boolean);
+  // A shipment opened by the job card's Kargo step (first installation, no offer, no device rows of its own) follows the job (decision 712):
+  // its devices are the ones bound to the firm there with Cihaz Bağla, and its state follows where those devices are. Nothing is assigned twice.
+  const istenMi = (sv) => !sv.teklif_id && sv.tur === 'ilk' && !D.satis_sevkiyat_cihaz.some((x) => x.sevkiyat_id === sv.id);
+  const sevkCihaz = (sv) => istenMi(sv) ? P.S.cihaz.filter((c) => c.musteri_id === sv.musteri_id && ['yolda', 'musteri'].includes(c.konum))
+    : D.satis_sevkiyat_cihaz.filter((x) => x.sevkiyat_id === sv.id).map((x) => P.S.cihaz.find((c) => c.id === x.cihaz_id)).filter(Boolean);
+  const sevkDurum = (sv) => { if (sv.durum !== 'hazirlaniyor' || !istenMi(sv)) return sv.durum; const cs = sevkCihaz(sv);
+    return cs.length && cs.every((c) => c.konum === 'musteri') ? 'teslim' : cs.length || sv.takip_no ? 'kargoda' : 'hazirlaniyor'; };
   const cihazYaz = (c) => `${esc(c.model)}${c.seri_no ? ' · ' + esc(c.seri_no) : ''}${c.mac ? ' · ' + esc(c.mac) : ''}`;
 
   function sevkiyat() {
     const f = P.S.s_sf || 'hazirlaniyor', q = tr(P.S.q).trim();
-    const SZ = { hazirlaniyor: ['Hazırlanıyor', (x) => x.durum === 'hazirlaniyor'], kargoda: ['Kargoda', (x) => x.durum === 'kargoda'], teslim: ['Teslim Edildi', (x) => ['teslim', 'yerinde'].includes(x.durum)], iptal: ['İptal', (x) => x.durum === 'iptal'], hepsi: ['Hepsi', () => true] };
+    const SZ = { hazirlaniyor: ['Hazırlanıyor', (x) => sevkDurum(x) === 'hazirlaniyor'], kargoda: ['Kargoda', (x) => sevkDurum(x) === 'kargoda'], teslim: ['Teslim Edildi', (x) => ['teslim', 'yerinde'].includes(sevkDurum(x))], iptal: ['İptal', (x) => x.durum === 'iptal'], hepsi: ['Hepsi', () => true] };
     const r = D.satis_sevkiyat.filter(SZ[f]?.[1] || SZ.hazirlaniyor[1]).filter((x) => !q || tr(firmaAdi(x.musteri_id)).includes(q) || tr(x.takip_no).includes(q) || sevkCihaz(x).some((c) => tr(c.mac).includes(q) || tr(c.seri_no).includes(q)))
       .sort((a, b) => String(b.olusturma).localeCompare(String(a.olusturma)));
     const ucret = parali();
@@ -4094,7 +4100,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
       ${yon() ? `<button class="ds-dugme ana" data-ssevk='{}'>Sevkiyat Aç</button>` : ''}</div>
       <div class="pf-tw"><table class="tbl"><thead><tr><th>Firma</th><th>Tür</th><th>İstenen</th><th>Atanan Cihazlar</th><th>Kargo</th><th>Durum</th><th>Tarih</th>${ucret ? '<th class="n">Kargo Ücreti</th>' : ''}</tr></thead>
       <tbody>${r.map((x) => { const cs = sevkCihaz(x); return `<tr data-ssv="${x.id}" style="cursor:pointer"><td style="white-space:normal"><b>${esc(firmaAdi(x.musteri_id))}</b></td><td>${STUR[x.tur]}</td><td style="white-space:normal">${esc(x.model_istek || '')}</td>
-        <td style="white-space:normal">${cs.map(cihazYaz).join('<br>') || '<span class="pf-et e-pembe">Atanmadı</span>'}</td><td>${esc([x.kargo_firma, x.takip_no].filter(Boolean).join(' · '))}</td><td><span class="pf-et ${SDR[x.durum] || ''}">${SDUR[x.durum]}</span></td><td>${tarih(x.olusturma)}</td>
+        <td style="white-space:normal">${cs.map(cihazYaz).join('<br>') || '<span class="pf-et e-pembe">Atanmadı</span>'}</td><td>${esc([x.kargo_firma, x.takip_no].filter(Boolean).join(' · '))}</td><td><span class="pf-et ${SDR[sevkDurum(x)] || ''}">${SDUR[sevkDurum(x)]}</span></td><td>${tarih(x.olusturma)}</td>
         ${ucret ? `<td class="n">${tl(D.satis_sevkiyat_tutar.find((u) => u.sevkiyat_id === x.id)?.kargo_ucreti)}</td>` : ''}</tr>`; }).join('') || '<tr><td colspan="8" class="empty">Bu süzgeçte sevkiyat yok.</td></tr>'}</tbody></table></div>`;
   }
 
@@ -4102,13 +4108,16 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
   const tasi = async (cs, konum, musteri_id) => { for (const c of cs) await P.api.degistir('portfoy_cihaz', { id: c.id }, { konum, musteri_id }); };
   function sevkKart(id) {
     const x = D.satis_sevkiyat.find((y) => y.id === id); if (!x) return;
-    const cs = sevkCihaz(x), iade = x.tur === 'iade', yaz = sevkYazar(), acikMi = ['hazirlaniyor', 'kargoda'].includes(x.durum);
+    const isten = istenMi(x), dur = sevkDurum(x), isi = isten ? (P.S.is || []).filter((i) => i.musteri_id === x.musteri_id && i.tur === 'kurulum').sort((a, b) => String(b.olusturma).localeCompare(String(a.olusturma)))[0] : null;
+    // a job shipment is read-only here: its devices and its delivery are handled in the job card, so no button on this card may move them
+    const cs = sevkCihaz(x), iade = x.tur === 'iade', yaz = sevkYazar() && !isten, acikMi = ['hazirlaniyor', 'kargoda'].includes(x.durum);
     const aday = iade ? P.S.cihaz.filter((c) => c.musteri_id === x.musteri_id && c.konum === 'musteri') : P.S.cihaz.filter((c) => c.konum === 'depo');
     const secili = new Set(cs.map((c) => c.id)), uygun = aday.filter((c) => !secili.has(c.id)), u = D.satis_sevkiyat_tutar.find((t) => t.sevkiyat_id === x.id);
     pencere(`<div class="dlg" style="max-width:720px"><h3>${STUR[x.tur]} · ${esc(firmaAdi(x.musteri_id))}</h3>
-      <div class="pf-sat"><span>Durum: <span class="pf-et ${SDR[x.durum] || ''}">${SDUR[x.durum]}</span></span><span>${tarih(x.olusturma)}</span></div>
+      <div class="pf-sat"><span>Durum: <span class="pf-et ${SDR[dur] || ''}">${SDUR[dur]}</span></span><span>${tarih(x.olusturma)}</span></div>
+      ${isten ? `<div class="pf-sat"><span>İş Kartından Yürür: cihaz bağlama ve teslim orada yapılır.</span>${isi ? `<button type="button" class="ds-dugme kucuk" data-sisac="${isi.id}">İş Kartını Aç</button>` : ''}</div>` : ''}
       ${x.model_istek ? `<div class="pf-sat"><span>İstenen: <b>${esc(x.model_istek)}</b></span></div>` : ''}
-      <h4>Cihazlar</h4><div>${cs.map((c) => `<div class="pf-sat"><span>${cihazYaz(c)}</span>${yaz && x.durum === 'hazirlaniyor' ? `<button type="button" class="ds-dugme sade tehlike kucuk" data-scikar="${c.id}">Çıkar</button>` : ''}</div>`).join('') || '<span class="pf-eks">Henüz cihaz atanmadı.</span>'}</div>
+      <h4>Cihazlar</h4><div>${cs.map((c) => `<div class="pf-sat"><span>${cihazYaz(c)}</span>${yaz && x.durum === 'hazirlaniyor' ? `<button type="button" class="ds-dugme sade tehlike kucuk" data-scikar="${c.id}">Çıkar</button>` : ''}</div>`).join('') || `<span class="pf-eks">${isten ? 'İş kartında henüz cihaz bağlanmadı.' : 'Henüz cihaz atanmadı.'}</span>`}</div>
       ${yaz && x.durum === 'hazirlaniyor' ? `<label>${iade ? 'Müşterideki Cihazdan Seç' : 'Depodan Cihaz Ata'}<select id="sCihaz"><option value="">${uygun.length ? 'Cihaz Seçin' : (iade ? 'Müşteride kayıtlı cihaz yok' : 'Stokta Yok')}</option>${uygun.map((c) => `<option value="${c.id}">${cihazYaz(c)}</option>`).join('')}</select></label>` : ''}
       ${yaz && x.durum === 'hazirlaniyor' ? `<div class="pf-g2"><label>Kargo Firması<input id="sFirma" value="${esc(x.kargo_firma || '')}"></label><label>Takip No<input id="sTakip" value="${esc(x.takip_no || '')}"></label></div>` : x.kargo_firma || x.takip_no ? `<div class="pf-sat"><span>Kargo: ${esc(x.kargo_firma || '')} · ${esc(x.takip_no || '')}</span></div>` : ''}
       ${yon() && x.durum !== 'iptal' ? `<label>Kargo Ücreti<input id="sUcret" inputmode="decimal" value="${u?.kargo_ucreti ?? ''}"></label>` : ''}
@@ -4121,7 +4130,8 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
         ${yaz && x.durum === 'kargoda' ? `<button type="button" class="ds-dugme ana" data-sis="teslim">${iade ? 'Depoya Ulaştı' : 'Teslim Edildi'}</button>` : ''}</div></div>`, (d) => {
       d.onchange = async (e) => { if (e.target.id !== 'sCihaz' || !e.target.value) return;
         try { await P.api.ekle('satis_sevkiyat_cihaz', { sevkiyat_id: x.id, cihaz_id: e.target.value }); await tazele(); sevkKart(x.id); } catch (z) { $('#kHata').textContent = hataMetni(z); $('#kHata').hidden = false; } };
-      d.onclick = async (e) => { const c = e.target.closest('[data-scikar]');
+      d.onclick = async (e) => { const ia = e.target.closest('[data-sisac]'); if (ia) { d.close(); return typeof Isler !== 'undefined' && Isler.kartAc(ia.dataset.sisac); }
+        const c = e.target.closest('[data-scikar]');
         if (c) { try { await P.api.sil('satis_sevkiyat_cihaz', { sevkiyat_id: x.id, cihaz_id: c.dataset.scikar }); await tazele(); return sevkKart(x.id); } catch (z) { $('#kHata').textContent = hataMetni(z); $('#kHata').hidden = false; return; } }
         const b = e.target.closest('[data-sis]'); if (!b) return; const n = $('#kHata'), is = b.dataset.sis;
         try {
