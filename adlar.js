@@ -38,6 +38,10 @@ function dsAdKur(kok) {
     .observe(kok, { childList: true, subtree: true, characterData: true });
   isle(kok);
 }
-  window.dsAdYaz = dsAdYaz;
+// An address (decision 801): the same casing, and the short words an address is full of (MAH, CAD, NO, KAT) as well; only real abbreviations stay.
+const DS_ADRES = new Set('OSB AVM TOKİ PTT KKTC TEM ODTÜ İTÜ DSİ TBMM'.split(' '));
+function dsAdresYaz(s) { const SOZ = /[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû\d]+/g, H = String(s || ''), O = H.match(SOZ) || []; let n = -1; return dsAdYaz(H).replace(SOZ, (w) => { const o = O[++n], bas = !n;   // words stay in the same order, so an abbreviation is taken back from the original
+  if (DS_ADRES.has(o) || /^[IVX]{2,}$/.test(o)) return o; if (!/^[A-ZÇĞİÖŞÜÂÎÛ]{2,}$/.test(w)) return w; const k = w.toLocaleLowerCase('tr-TR'); return !bas && DS_BAG.has(w) ? k : k[0].toLocaleUpperCase('tr-TR') + k.slice(1); }); }
+  window.dsAdYaz = dsAdYaz; window.dsAdresYaz = dsAdresYaz;
   if (document.body) dsAdKur(document.body); else document.addEventListener('DOMContentLoaded', () => dsAdKur(document.body));
 })();
