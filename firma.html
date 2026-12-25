@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Firma Bilgisi · Dijital Santral</title>
+<link rel="stylesheet" href="fonts/google-sans.css">
+<style>
+/* The firm update form a customer opens from the mail (decision 814): who should the invoices go to from now on.
+   Everything from the server is written as text, never as HTML. Look: the offer page (teklif.html). */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:24px;color:#15223B;background:#FFFAEF;display:flex;flex-direction:column}
+header{flex:none;padding:14px 24px;border-bottom:1px solid #EEE9DD;background:#FFFAEF}
+header img{display:block;height:26px;width:auto}
+main{flex:1;min-height:0;overflow-y:auto;padding:24px}
+article{max-width:820px;margin:0 auto}
+.durum{margin:12vh auto 0;padding:24px 16px;text-align:center;max-width:480px;color:#455671}
+.durum b{display:block;font-size:20px;line-height:28px;font-weight:700;color:#15223B;margin-bottom:6px}
+.ust{margin:0;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.6px;color:#6045B4}
+h1{margin:2px 0 4px;font-size:28px;line-height:36px;font-weight:700;overflow-wrap:anywhere}
+#bilgi{margin:0 0 12px;font-size:14px;line-height:20px;color:#455671}
+.serit{height:5px;border-radius:3px;background:linear-gradient(90deg,#5470FE,#FF66C4);margin:0 0 20px}
+.uyari{margin:0 0 20px;padding:12px 16px;border:1px solid #E6C77A;border-left:4px solid #8a5a00;border-radius:10px;background:#fbf0d6;font-size:14px;line-height:20px}
+h2{margin:24px 0 8px;font-size:16px;line-height:24px;font-weight:700}
+section p{margin:0 0 8px}
+.soluk{font-size:13px;line-height:18px;color:#596985}
+.ac{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:10px;background:#101A33;color:#fff;font-size:16px;font-weight:700;text-decoration:none}.ac:focus-visible{outline:3px solid #B9A6FF;outline-offset:2px}
+.kutu{margin:0;padding:12px 16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff;font-size:14px;line-height:20px;font-weight:700}
+form{display:flex;flex-direction:column;gap:24px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin:0 0 4px;font-size:16px;line-height:24px;font-weight:700}
+.ip{margin:0 0 10px;font-size:14px;line-height:20px;color:#455671}
+label.al{display:block;font-size:13px;line-height:18px;color:#455671}
+input:is([type=text],[type=email],[type=file]),textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;font:inherit;font-size:16px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;color:inherit}
+input:is([type=text],[type=email],[type=file]){height:44px} .bs{letter-spacing:.5px;font-weight:500}
+.eks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px}
+select{display:block;width:100%;height:44px;margin-top:4px;padding:0 10px;font:inherit;font-size:16px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;color:inherit}
+.kisi{padding:16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff;margin:0 0 12px}.kbas{display:flex;justify-content:space-between;align-items:center;min-height:32px;margin:0 0 8px}.kbas b{font-size:14px;line-height:20px}
+.kbas button{height:32px;width:auto;padding:0 10px;background:none;border:0;color:#B3261E;font-size:14px;font-weight:500}
+.onay{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff;font-size:14px;line-height:22px;cursor:pointer}.onay input{flex:none;width:22px;height:22px;margin:0;accent-color:#6045B4}
+.zor{color:#B3261E}
+.kayit{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px 16px;margin:0;padding:16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff;font-size:14px;line-height:20px}.kayit dt{color:#455671}.kayit dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
+.sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sec label{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;cursor:pointer;font-size:14px;line-height:20px}.sec label:has(:checked){border-color:#6045B4;box-shadow:inset 0 0 0 1px #6045B4}.sec input{flex:none;width:20px;height:20px;margin:0;accent-color:#6045B4}.sec b{display:block}
+input[type=file]{height:auto;padding:10px}.eks .tam{grid-column:1/-1}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #6045B4;outline-offset:2px}
+button{align-self:flex-start;height:48px;padding:0 24px;border:0;border-radius:10px;background:linear-gradient(90deg,#896eef,#cb6ad8);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16px;background:#fff;border:1px solid #cfc8b8;color:#15223B;font-weight:500}
+.hata{margin:0;font-size:14px;line-height:20px;color:#B3261E;font-weight:500}
+.tamam{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff}
+.tamam i{flex:none;width:34px;height:34px;border-radius:50%;background:#12805c;display:grid;place-items:center}
+.tamam i::before{content:"";width:14px;height:8px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-2px)}
+.tamam b{display:block;font-size:16px;line-height:24px} .tamam p{margin:0;font-size:14px;line-height:20px;color:#455671;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media (max-width:640px){header{padding:12px 16px} main{padding:16px} h1{font-size:22px;line-height:30px} .eks,.sec{grid-template-columns:minmax(0,1fr)} .kayit{grid-template-columns:minmax(0,1fr);gap:2px} .kayit dd{margin-bottom:8px} form>button,#ekle{width:100%}}
+</style>
+</head>
+<body>
+<header><img src="logo-lacivert.png" alt="Dijital Santral" width="208" height="26"></header>
+<main>
+  <div class="durum" id="durum"><b>Form Yükleniyor…</b></div>
+  <article id="sayfa" hidden>
+    <p class="ust">Firma Bilgisi Güncelleme</p>
+    <h1 id="firma"></h1>
+    <p id="bilgi"></p>
+    <div class="serit"></div>
+    <div class="tamam" id="tamam" role="status" hidden><i aria-hidden="true"></i><span><b id="tb"></b><p id="tp"></p></span></div>
+    <form id="f" novalidate>
+      <fieldset><legend>1. Bugünkü Kaydınız</legend><dl class="kayit" id="kayitli"></dl></fieldset>
+      <fieldset><legend>2. Bundan Sonraki Faturalar Yeni Firmaya Kesilsin mi?</legend><div class="sec"><label><input type="radio" name="cevap" value="evet"><span><b>Evet, Bilgileri Güncelle</b>Faturalarım yeni firmaya kesilsin.</span></label><label><input type="radio" name="cevap" value="hayir"><span><b>Hayır, Aynı Kalsın</b>Faturalarım bugünkü firmaya kesilsin.</span></label></div></fieldset>
+      <fieldset id="yeni" hidden><legend>3. Yeni Firma Bilgileri</legend><p class="ip">Vergi levhanızdaki gibi yazın. Bugüne kadarki faturalar ve borçlar eski firmanızda kalır.</p>
+        <div class="eks"><label class="al tam">Fatura Unvanı <span class="zor">*</span><input type="text" id="unvan" maxlength="200" autocomplete="organization"></label>
+          <label class="al">Vergi No ya da TC Kimlik No <span class="zor">*</span><input type="text" id="vergi_no" maxlength="14" inputmode="numeric" autocomplete="off"></label><label class="al">Vergi Dairesi <span class="zor">*</span><input type="text" id="vergi_dairesi" maxlength="80" autocomplete="off"></label>
+          <label class="al tam">Fatura Adresi <span class="zor">*</span><input type="text" id="adres" maxlength="300" autocomplete="street-address"></label><label class="al tam">Fatura E-posta Adresi <span class="zor">*</span><input type="email" id="eposta" maxlength="120" autocomplete="email"></label>
+          <label class="al">Vergi Levhası <span class="zor">*</span><input type="file" id="d_vergi" accept="application/pdf,image/jpeg,image/png"></label><label class="al">İmza Sirküleri (Şirketse)<input type="file" id="d_imza" accept="application/pdf,image/jpeg,image/png"></label></div><p class="soluk">PDF ya da fotoğraf, her biri en fazla 10 MB.</p></fieldset>
+      <fieldset id="kim" hidden><legend id="lKim">3. Cevaplayan Yetkili</legend><div class="eks"><label class="al">Adınız Soyadınız <span class="zor">*</span><input type="text" id="ad" maxlength="80" autocomplete="name"></label><label class="al">Göreviniz<input type="text" id="gorev" maxlength="60" autocomplete="organization-title"></label></div></fieldset>
+      <p class="hata" role="alert" hidden></p><button id="gonder">Gönder</button>
+      <p class="soluk" style="margin:0">Cevabınız tarihi, saati ve internet adresinizle (IP) birlikte kaydedilir.</p>
+    </form>
+    <section><h2>Destek</h2><p class="kutu">info@dijitalsantral.com</p></section>
+  </article>
+</main>
+<script>
+(() => {
+  const k = new URLSearchParams(location.search).get('k') || '', API = 'https://iktdtvkcvxstjqcpoqyl.supabase.co/functions/v1/firma-form', YAZ = 'info@dijitalsantral.com adresine yazabilir ya da e-postamızı yanıtlayabilirsiniz.';
+  const $ = (id) => document.getElementById(id), el = (tag, yazi) => { const e = document.createElement(tag); if (yazi !== undefined) e.textContent = yazi; return e; }, EN = 10 * 1024 * 1024;
+  const durum = (b, m) => { $('durum').replaceChildren(el('b', b), m || ''); $('durum').hidden = false; $('sayfa').hidden = true; };
+  const tamam = (b, m) => { $('tb').textContent = b; $('tp').textContent = m; $('tamam').hidden = false; $('f').hidden = true; $('bilgi').textContent = ''; document.querySelector('main').scrollTo(0, 0); };
+  const ALINDI = (c) => c === 'evet' ? tamam('Bilgileriniz Alındı', 'Yeni firma bilgilerinizi kontrol edip kaydınızı güncelleyeceğiz. Tamamlanınca size e-postayla bildireceğiz.') : tamam('Cevabınız Alındı', 'Faturalarınız bugünkü firmanıza kesilmeye devam edecek. Yapmanız gereken başka bir şey yok.');
+  const duz = (s) => s.replace(/\s+/g, ' ').trim(), rakam = (s) => s.replace(/\D/g, ''), cevap = () => document.querySelector('[name=cevap]:checked')?.value || '', yuklenen = new Map();
+  // the check digits of a Turkish tax number (10) and identity number (11): a wrong digit is caught before the invoice is
+  function vergiOk(s) { const d = [...s].map(Number);
+    if (d.length === 10) { let t = 0; for (let i = 0; i < 9; i++) { const x = (d[i] + 9 - i) % 10; if (x) t += (x * 2 ** (9 - i)) % 9 || 9; } return (10 - t % 10) % 10 === d[9]; }
+    if (d.length !== 11 || !d[0]) return false; const tek = d[0] + d[2] + d[4] + d[6] + d[8], cift = d[1] + d[3] + d[5] + d[7]; return ((tek * 7 - cift) % 10 + 10) % 10 === d[9] && (tek + cift + d[9]) % 10 === d[10]; }
+  $('f').addEventListener('input', () => { document.querySelector('.hata').hidden = true; const c = cevap(); $('yeni').hidden = c !== 'evet'; $('kim').hidden = !c; $('lKim').textContent = (c === 'evet' ? '4' : '3') + '. Cevaplayan Yetkili'; });
+  const HATA = { closed: 'Bu form artık kapalı. Değişiklik için ' + YAZ, invalid: 'Bilgiler kabul edilmedi. Lütfen kontrol edip yeniden deneyin.', no_paper: 'Vergi levhanızı ekleyin.', too_big: 'Dosya 10 MB\'tan büyük. Daha küçük bir dosya seçin.', bad_type: 'Yalnız PDF, JPG ya da PNG dosyası yükleyebilirsiniz.' };
+  const gonder = async (url, o) => { const r = await fetch(url, { method: 'POST', ...o }), d = await r.json().catch(() => ({})); if (!r.ok || !d.ok) throw new Error(d.code || 'x'); };
+  $('f').addEventListener('submit', async (ev) => { ev.preventDefault(); const h = document.querySelector('.hata'), b = $('gonder'), n = (x, a) => { h.textContent = x; h.hidden = false; a?.focus(); }, c = cevap(), v = { k, cevap: c };
+    if (!c) return n('Faturaların kime kesileceğini seçin.', document.querySelector('[name=cevap]'));
+    if (c === 'evet') { for (const [id, ad] of [['unvan', 'Fatura unvanını'], ['vergi_no', ''], ['vergi_dairesi', 'Vergi dairesini'], ['adres', 'Fatura adresini'], ['eposta', '']]) { v[id] = duz($(id).value);
+        if (id === 'vergi_no') { v[id] = rakam(v[id]); if (!vergiOk(v[id])) return n('Vergi numarası (10 hane) ya da TC kimlik numarası (11 hane) hatalı görünüyor. Vergi levhanızdan kontrol edin.', $(id)); }
+        else if (id === 'eposta') { if (!/^[^@\s,;]+@[^@\s,;]+\.[a-z]{2,}$/i.test(v[id])) return n('Fatura e-posta adresini kontrol edin.', $(id)); } else if (v[id].length < (id === 'vergi_dairesi' ? 2 : 5)) return n(`${ad} yazın.`, $(id)); }
+      if (!$('d_vergi').files[0]) return n('Vergi levhanızı ekleyin.', $('d_vergi')); for (const id of ['d_vergi', 'd_imza']) if ($(id).files[0]?.size > EN) return n(HATA.too_big, $(id)); }
+    v.ad = duz($('ad').value); v.gorev = duz($('gorev').value); if (v.ad.length < 5 || !/ /.test(v.ad)) return n('Adınızı ve soyadınızı yazın.', $('ad'));
+    h.hidden = true; b.disabled = true; b.textContent = 'Gönderiliyor…';
+    try { if (c === 'evet') for (const t of ['vergi', 'imza']) { const f = $('d_' + t).files[0]; if (f && yuklenen.get(t) !== f) { await gonder(`${API}?k=${k}&dosya=${t}`, { headers: { 'content-type': 'application/octet-stream' }, body: f }); yuklenen.set(t, f); } }
+      await gonder(API, { headers: { 'content-type': 'application/json' }, body: JSON.stringify(v) }); ALINDI(c); }
+    catch (e) { b.disabled = false; b.textContent = 'Gönder'; n(HATA[e.message] || 'Gönderilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.'); } });
+  function ciz(d) { const v = d.veri || {}; $('firma').textContent = v.firma || ''; $('durum').hidden = true; $('sayfa').hidden = false; if (d.durum === 'cevapli') return ALINDI(d.cevap); if (d.durum !== 'acik') return tamam('Form Kapalı', 'Şu an sizden beklediğimiz bir bilgi yok. Sorularınız için ' + YAZ);
+    $('bilgi').textContent = v.yeni ? `Kaydımızdakinden farklı bir firma adıyla karşılaştık: ${v.yeni.replace(/\.$/, '')}. Faturalarınızın kime kesileceğini size sormak istedik.` : 'Firma bilgilerinizde bir değişiklik olabileceğini gördük. Faturalarınızın kime kesileceğini size sormak istedik.';
+    const S = [['Firma', v.firma], ['Hizmetleriniz', (v.hizmetler || []).join(', ')], ['Aylık Tutar', v.aylik]].filter(([, x]) => x); $('kayitli').replaceChildren(...S.flatMap(([a, x]) => [el('dt', a), el('dd', x)])); if (v.yeni) $('unvan').value = v.yeni; }
+  if (!/^[0-9a-f]{48}$/.test(k)) return durum('Bağlantı Geçersiz', 'Lütfen e-postadaki düğmeye yeniden tıklayın ya da ' + YAZ);
+  fetch(API + '?k=' + k).then((r) => r.ok ? r.json() : Promise.reject(r.status)).then(ciz).catch((e) => durum(e === 404 ? 'Form Bulunamadı' : 'Form Açılamadı', e === 404 ? 'Bu bağlantı artık geçerli değil. Bize ' + YAZ : 'İnternet bağlantınızı kontrol edip sayfayı yenileyin.'));
+})();
+</script>
+</body>
+</html>
