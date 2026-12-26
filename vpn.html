@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="fonts/google-sans.css">
 <style>
 /* The VPN form a customer opens from the mail (decision 804): who may use the VPN, approved by the firm. No login: the key in the link is the pass.
+   Since decision 817 the same page asks whether the firm's address may be shared with another firm (tur "dis", VPN Entegrasyon).
    Everything from the server is written as text, never as HTML. Look: the offer page (teklif.html). */
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -33,13 +34,14 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{padding:0;margin:0 0 4px;font-size:16px;line-height:24px;font-weight:700}
 .ip{margin:0 0 10px;font-size:14px;line-height:20px;color:#455671}
 label.al{display:block;font-size:13px;line-height:18px;color:#455671}
-input[type=text],textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;font:inherit;font-size:16px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;color:inherit}
-input[type=text]{height:44px} .bs{letter-spacing:.5px;font-weight:500}
+input:is([type=text],[type=email]),textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;font:inherit;font-size:16px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;color:inherit}
+input:is([type=text],[type=email]){height:44px} .bs{letter-spacing:.5px;font-weight:500}
 .eks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px}
 select{display:block;width:100%;height:44px;margin-top:4px;padding:0 10px;font:inherit;font-size:16px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;color:inherit}
 .kisi{padding:16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff;margin:0 0 12px}.kbas{display:flex;justify-content:space-between;align-items:center;min-height:32px;margin:0 0 8px}.kbas b{font-size:14px;line-height:20px}
 .kbas button{height:32px;width:auto;padding:0 10px;background:none;border:0;color:#B3261E;font-size:14px;font-weight:500}
 .onay{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff;font-size:14px;line-height:22px;cursor:pointer}.onay input{flex:none;width:22px;height:22px;margin:0;accent-color:#6045B4}
+.sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sec label{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;cursor:pointer;font-size:14px;line-height:20px}.sec label:has(:checked){border-color:#6045B4;box-shadow:inset 0 0 0 1px #6045B4}.sec input{flex:none;width:20px;height:20px;margin:0;accent-color:#6045B4}.sec b{display:block}
 .zor{color:#B3261E}
 .soz{max-height:360px;overflow-y:auto;overscroll-behavior:contain;padding:16px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;font-size:14px;line-height:22px}.soz h3{margin:16px 0 4px;font-size:15px;line-height:22px}.soz h3:first-child{margin-top:0}.soz p{margin:0 0 8px}.soz p.li{padding-left:16px;text-indent:-12px}.soz:focus-visible{outline:2px solid #6045B4;outline-offset:2px}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #6045B4;outline-offset:2px}
@@ -51,7 +53,7 @@ button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16
 .tamam i::before{content:"";width:14px;height:8px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-2px)}
 .tamam b{display:block;font-size:16px;line-height:24px} .tamam p{margin:0;font-size:14px;line-height:20px;color:#455671;overflow-wrap:anywhere}
 [hidden]{display:none!important}
-@media (max-width:640px){header{padding:12px 16px} main{padding:16px} h1{font-size:22px;line-height:30px} .eks{grid-template-columns:minmax(0,1fr)} form>button,#ekle{width:100%}}
+@media (max-width:640px){header{padding:12px 16px} main{padding:16px} h1{font-size:22px;line-height:30px} .eks,.sec{grid-template-columns:minmax(0,1fr)} form>button,#ekle{width:100%}}
 </style>
 </head>
 <body>
@@ -59,15 +61,17 @@ button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16
 <main>
   <div class="durum" id="durum"><b>Form Yükleniyor…</b></div>
   <article id="sayfa" hidden>
-    <p class="ust">VPN Kullanıcı Onayı</p>
+    <p class="ust" id="ust">VPN Kullanıcı Onayı</p>
     <h1 id="firma"></h1>
     <p id="bilgi">VPN'i kullanacak kişileri yazın ve onaylayın. Kurulum yalnız burada yazdığınız telefon numaralarıyla yapılır.</p>
     <div class="serit"></div>
     <div class="tamam" id="tamam" role="status" hidden><i aria-hidden="true"></i><span><b id="tb"></b><p id="tp"></p></span></div>
     <form id="f" novalidate>
-      <fieldset><legend>1. VPN Kullanacak Kişiler</legend><p class="ip">Her kişinin kendi cep telefonunu yazın; kurulum için o numaradan bize yazacak.</p><div id="kisiler"></div><button type="button" class="sade" id="ekle">Kişi Ekle</button></fieldset>
+      <fieldset id="fSor" hidden><legend id="soru"></legend><p class="ip" id="bugun" hidden></p><div class="sec"><label><input type="radio" name="cevap" value="evet"><span><b>Evet, Onaylıyorum</b>Bu firmaya ayrı bir kullanıcı açılsın.</span></label><label><input type="radio" name="cevap" value="hayir"><span><b>Hayır, Paylaşılmasın</b>IP adresimiz paylaşılmasın.</span></label></div></fieldset>
+      <fieldset id="fDis" hidden><legend>2. Bağlantı Bilgileri</legend><p class="ip">Kurulum yalnız burada yazdığınız teknik sorumluyla yapılır. Süre bitince erişim, siz yenilemezseniz kapatılır.</p><div class="eks" id="disA"></div></fieldset>
+      <fieldset id="fKisi"><legend>1. VPN Kullanacak Kişiler</legend><p class="ip">Her kişinin kendi cep telefonunu yazın; kurulum için o numaradan bize yazacak.</p><div id="kisiler"></div><button type="button" class="sade" id="ekle">Kişi Ekle</button></fieldset>
       <fieldset id="fSoz" hidden><legend>2. VPN Sözleşmesi</legend><p class="ip">Bir kez onaylamanız yeterlidir; sonraki VPN taleplerinizde yeniden istenmez.</p><div class="soz" id="soz" tabindex="0" role="region" aria-label="VPN Sözleşmesi"></div></fieldset>
-      <fieldset><legend id="lOn">2. Onaylayan Yetkili</legend><div class="eks"><label class="al">Adınız Soyadınız <span class="zor">*</span><input type="text" id="onaylayan" maxlength="80" autocomplete="name"></label><label class="al">Göreviniz<input type="text" id="gorev" maxlength="60" autocomplete="organization-title"></label></div></fieldset>
+      <fieldset id="fOn"><legend id="lOn">2. Onaylayan Yetkili</legend><div class="eks"><label class="al">Adınız Soyadınız <span class="zor">*</span><input type="text" id="onaylayan" maxlength="80" autocomplete="name"></label><label class="al">Göreviniz<input type="text" id="gorev" maxlength="60" autocomplete="organization-title"></label></div></fieldset>
       <fieldset id="fOnay"><legend id="lSon">3. Onay</legend><label class="onay"><input type="checkbox" id="onay"><span id="metin"></span></label></fieldset>
       <p class="hata" role="alert" hidden></p><button id="gonder">Onaylıyorum</button>
       <p class="soluk" id="kayit" style="margin:0">Onayınız tarihi, saati ve internet adresinizle (IP) birlikte kaydedilir.</p>
@@ -86,7 +90,7 @@ button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16
   // the contract as text: "## " is a heading, "- " a list line; nothing in it is read as HTML
   const sozYaz = (kutu, metin) => kutu.replaceChildren(...metin.split('\n').map((s) => s.trim()).filter(Boolean).map((s) => s.startsWith('## ') ? el('h3', s.slice(3)) : s.startsWith('- ') ? el('p', '• ' + s.slice(2), 'li') : el('p', s)));
   const alan = (ad, tur, ek = {}) => { const l = el('label', ad, 'al'); if (ek.zorunlu) l.append(' ', el('span', '*', 'zor')); const i = document.createElement(tur === 'sec' ? 'select' : 'input');
-    if (tur === 'sec') ek.liste.forEach((x) => { const o = el('option', x || 'Seçin'); o.value = x; i.append(o); }); else { i.type = tur; i.maxLength = ek.en || 80; if (tur === 'tel') { i.type = 'text'; i.inputMode = 'tel'; } if (ek.ornek) i.placeholder = ek.ornek; i.autocomplete = 'off'; }
+    if (tur === 'sec') ek.liste.forEach((x) => { const [d, a] = Array.isArray(x) ? x : [x, x || 'Seçin'], o = el('option', a); o.value = d; i.append(o); }); else { i.type = tur; if (tur === 'email') i.inputMode = 'email'; i.maxLength = ek.en || 80; if (tur === 'tel') { i.type = 'text'; i.inputMode = 'tel'; } if (ek.ornek) i.placeholder = ek.ornek; i.autocomplete = 'off'; }
     i.dataset.a = ek.a; l.append(i); return l; };
   const adlandir = () => { const L = [...document.querySelectorAll('.kisi')]; L.forEach((x, n) => { x.querySelector('.kbas b').textContent = `${n + 1}. Kişi`; x.querySelector('.kbas button').hidden = L.length < 2; }); $('ekle').hidden = L.length >= EN; };
   const kisiEkle = (odak) => { const d = el('div', undefined, 'kisi'), b = el('div', undefined, 'kbas'), s = el('button', 'Çıkar'); s.type = 'button'; s.onclick = () => { d.remove(); adlandir(); }; b.append(el('b', ''), s); const g = el('div', undefined, 'eks');
@@ -95,14 +99,32 @@ button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16
   $('ekle').onclick = () => kisiEkle(true); $('f').addEventListener('input', () => { document.querySelector('.hata').hidden = true; });
   const duz = (s) => s.replace(/\s+/g, ' ').trim(), tel = (s) => { const x = s.replace(/\D/g, '').replace(/^(90|0)/, ''); return /^5\d{9}$/.test(x) ? '90' + x : ''; };
   const HATA = { closed: 'Bu form artık kapalı. Değişiklik için ' + YAZ, changed: 'Onay metni güncellendi. Lütfen sayfayı yenileyip yeniden okuyun.', invalid: 'Bilgiler kabul edilmedi. Lütfen kontrol edip yeniden deneyin.' };
-  $('f').addEventListener('submit', async (ev) => { ev.preventDefault(); const h = document.querySelector('.hata'), b = $('gonder'), n = (x, a) => { h.textContent = x; h.hidden = false; a?.focus(); }, L = [], T = new Set();
+  // ---- another firm asks for the address (tur "dis")
+  let DIS = null; const gun = (g) => new Date(g + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }), D = (a) => document.querySelector(`#disA [data-a=${a}]`), secili = () => document.querySelector('[name=cevap]:checked')?.value;
+  const disTamam = (evet, bitis) => evet ? tamam('Onayınız Alındı', `IP adresinizin ${DIS} ile paylaşılması için onayınız kaydedildi.${bitis ? ` Erişim ${gun(bitis)} tarihine kadar geçerlidir.` : ''}${SOZ ? ' VPN sözleşmeniz de onaylandı; bir daha istenmeyecek.' : ''} Kurulum bilgisini e-postayla göndereceğiz.`) : tamam('Cevabınız Alındı', `IP adresiniz ${DIS} ile paylaşılmayacak.`);
+  const disGor = () => { const c = secili(), evet = c === 'evet'; $('fDis').hidden = !evet; $('fSoz').hidden = !(evet && SOZ); $('fOnay').hidden = !evet; $('fOn').hidden = $('gonder').hidden = !c; let s = 1; for (const [f, ad] of [['fDis', 'Bağlantı Bilgileri'], ['fSoz', 'VPN Sözleşmesi'], ['fOn', evet ? 'Onaylayan Yetkili' : 'Cevaplayan Yetkili'], ['fOnay', 'Onay']]) if (!$(f).hidden) $(f).querySelector('legend').textContent = `${++s}. ${ad}`;
+    AD = evet ? 'Onaylıyorum' : 'Cevabı Gönder'; $('gonder').textContent = AD; $('kayit').textContent = `${evet ? 'Onayınız' : 'Cevabınız'} tarihi, saati ve internet adresinizle (IP) birlikte kaydedilir.`; };
+  function disCiz(d) { DIS = d.dis; $('ust').textContent = 'VPN Entegrasyon Onayı'; document.title = 'VPN Entegrasyon Onayı · Dijital Santral'; if (d.durum === 'red') return disTamam(false); if (d.durum === 'onayli') return disTamam(true, d.bitis); if (d.durum === 'kapali' || !d.metin) return tamam('Form Kapalı', 'Şu an sizden beklediğimiz bir bilgi yok. Sorularınız için ' + YAZ);
+    METIN = d.metin; SOZ = d.sozlesme || null; $('bilgi').textContent = `${DIS}, size verdiği hizmet için ofisinizin internet bağlantısını VPN ile kullanmak istiyor. Kendi kullanıcı bilgileriniz ve şifreniz paylaşılmaz.`; $('soru').textContent = `1. İnternet Adresinizin (IP) ${DIS} İle Paylaşılmasını Onaylıyor musunuz?`;
+    if (d.bugun) { $('bugun').textContent = `Bu firmanın bugünkü erişimi ${gun(d.bugun.bitis)} tarihinde bitiyor. Onaylarsanız süre yenilenir.`; $('bugun').hidden = false; }
+    $('disA').append(alan(`${DIS} Size Hangi Hizmeti Veriyor?`, 'text', { a: 'hizmet', zorunlu: 1, en: 120, ornek: 'Ekspertiz programı' }), alan('Erişim Ne Kadar Sürsün?', 'sec', { a: 'ay', zorunlu: 1, liste: ['', ['1', '1 Ay'], ['3', '3 Ay'], ['6', '6 Ay'], ['12', '12 Ay (En Uzun)']] }), alan('Teknik Sorumlusunun Adı Soyadı', 'text', { a: 'kisi', zorunlu: 1 }), alan('Teknik Sorumlusunun Telefonu', 'tel', { a: 'telefon', zorunlu: 1, en: 20 }), alan('Teknik Sorumlusunun E-postası', 'email', { a: 'eposta', zorunlu: 1, en: 120 }));
+    for (const a of ['hizmet', 'kisi', 'eposta']) D(a).value = d.bugun?.[a] || ''; D('telefon').value = d.bugun ? '0' + d.bugun.telefon.slice(2) : '';
+    $('metin').textContent = METIN + (SOZ ? ' Yukarıdaki VPN sözleşmesini okudum ve firmam adına kabul ediyorum.' : ''); if (SOZ) sozYaz($('soz'), SOZ.metin); $('fKisi').remove(); $('fSor').hidden = false; document.querySelectorAll('[name=cevap]').forEach((x) => { x.onchange = disGor; }); disGor(); }
+  async function disGonder(h, b, n) { const cevap = secili(), v = {}, o = duz($('onaylayan').value); let t = '';
+    if (cevap === 'evet') { document.querySelectorAll('#disA [data-a]').forEach((x) => { v[x.dataset.a] = duz(x.value); }); t = v.telefon.replace(/\D/g, '').replace(/^(90|0)/, '');
+      if (v.hizmet.length < 3) return n('Bu firmanın size verdiği hizmeti yazın.', D('hizmet')); if (!v.ay) return n('Erişim süresini seçin.', D('ay')); if (v.kisi.length < 5 || !/ /.test(v.kisi)) return n('Teknik sorumlunun adını ve soyadını yazın.', D('kisi')); if (!/^[2-58]\d{9}$/.test(t)) return n('Teknik sorumlunun telefonu eksik ya da yanlış. 0 ile başlayan 11 haneli numarayı yazın.', D('telefon')); if (!/^[^@\s,;]+@[^@\s,;]+\.[a-z]{2,}$/i.test(v.eposta)) return n('Teknik sorumlunun e-posta adresini kontrol edin.', D('eposta')); v.telefon = '90' + t; }
+    if (o.length < 5 || !/ /.test(o)) return n('Adınızı ve soyadınızı yazın.', $('onaylayan')); if (cevap === 'evet' && !$('onay').checked) return n('Devam etmek için onay kutusunu işaretleyin.', $('onay'));
+    h.hidden = true; b.disabled = true; b.textContent = 'Gönderiliyor…';
+    try { const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k, tur: 'dis', cevap, ...v, onaylayan: o, gorev: duz($('gorev').value), metin: METIN, sozlesme: SOZ, onay: cevap === 'evet' }) }), d = await r.json().catch(() => ({})); if (!r.ok || !d.ok) throw new Error(d.code || 'x'); disTamam(cevap === 'evet'); }
+    catch (e) { b.disabled = false; b.textContent = AD; n(HATA[e.message] || 'Gönderilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.'); } }
+  $('f').addEventListener('submit', async (ev) => { ev.preventDefault(); const h = document.querySelector('.hata'), b = $('gonder'), n = (x, a) => { h.textContent = x; h.hidden = false; a?.focus(); }, L = [], T = new Set(); if (DIS) return disGonder(h, b, n);
     for (const [i, d] of [...document.querySelectorAll('.kisi')].entries()) { const v = {}; d.querySelectorAll('[data-a]').forEach((x) => { v[x.dataset.a] = duz(x.value); }); const A = (a) => d.querySelector(`[data-a=${a}]`), t = tel(v.telefon);
       if (v.ad.length < 5 || !/ /.test(v.ad)) return n(`${i + 1}. kişinin adını ve soyadını yazın.`, A('ad')); if (!t) return n(`${i + 1}. kişinin cep telefonu eksik ya da yanlış. 05 ile başlayan 11 haneli numarayı yazın.`, A('telefon')); if (T.has(t)) return n('Aynı telefon numarası iki kişide yazıyor. Her kişinin kendi numarası olmalı.', A('telefon')); T.add(t); L.push({ ...v, telefon: t }); }
     const o = duz($('onaylayan').value); if (o.length < 5 || !/ /.test(o)) return n(KABUL ? 'Adınızı ve soyadınızı yazın.' : 'Onaylayan yetkilinin adını ve soyadını yazın.', $('onaylayan')); if (!KABUL && !$('onay').checked) return n('Devam etmek için onay kutusunu işaretleyin.', $('onay'));
     h.hidden = true; b.disabled = true; b.textContent = 'Gönderiliyor…';
     try { const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k, kisiler: L, onaylayan: o, gorev: duz($('gorev').value), metin: METIN, sozlesme: SOZ, onay: true }) }), d = await r.json().catch(() => ({})); if (!r.ok || !d.ok) throw new Error(d.code || 'x'); ALINDI(L.map((x) => x.ad)); }
     catch (e) { b.disabled = false; b.textContent = AD; n(HATA[e.message] || 'Gönderilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.'); } });
-  function ciz(d) { $('firma').textContent = d.firma || ''; $('durum').hidden = true; $('sayfa').hidden = false; if (d.durum === 'onayli') return ALINDI(d.kisiler || []); if (d.durum === 'kapali' || !d.metin) return tamam('Form Kapalı', 'Şu an sizden beklediğimiz bir bilgi yok. Sorularınız için ' + YAZ); METIN = d.metin; SOZ = d.sozlesme || null; KABUL = d.kabul || null;
+  function ciz(d) { $('firma').textContent = d.firma || ''; $('durum').hidden = true; $('sayfa').hidden = false; if (d.tur === 'dis') return disCiz(d); if (d.durum === 'onayli') return ALINDI(d.kisiler || []); if (d.durum === 'kapali' || !d.metin) return tamam('Form Kapalı', 'Şu an sizden beklediğimiz bir bilgi yok. Sorularınız için ' + YAZ); METIN = d.metin; SOZ = d.sozlesme || null; KABUL = d.kabul || null;
     $('metin').textContent = d.metin + (SOZ ? ' Yukarıdaki VPN sözleşmesini okudum ve firmam adına kabul ediyorum.' : '');
     if (SOZ) { sozYaz($('soz'), SOZ.metin); $('fSoz').hidden = false; $('lOn').textContent = '3. Onaylayan Yetkili'; $('lSon').textContent = '4. Onay'; AD = 'VPN Sözleşmesini Onaylıyorum'; }
     if (KABUL) { $('fOnay').hidden = true; $('lOn').textContent = '2. Bildiren'; AD = 'Kişileri Gönder'; $('bilgi').textContent = "VPN'i kullanacak kişileri yazın. Kurulum yalnız burada yazdığınız telefon numaralarıyla yapılır."; $('kayit').textContent = `VPN sözleşmeniz ${new Date(KABUL.zaman).toLocaleDateString('tr-TR')} tarihinde onaylandı; yeniden onay gerekmez. Bildiriminiz tarihi, saati ve internet adresinizle (IP) birlikte kaydedilir.`; }
