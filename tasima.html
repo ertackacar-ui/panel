@@ -96,11 +96,11 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=189"></script>
+<script src="moduller.js?v=190"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=189">
+<link rel="stylesheet" href="kalip.css?v=190">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -959,16 +959,16 @@ details.hk>summary:hover{background:var(--idle-soft)}
   <h3 id="eTitle">Firma</h3>
   <details class="exc" id="eExc"><summary>Excel'den Yapıştır</summary><div class="sub">Excel'den yapıştır: master tablodaki satırları (bir ya da birden çok numara) kopyalayıp buraya yapıştırın. Firma bilgileri ve numaralar otomatik dolar, sonra Kaydet'e basın.</div>
     <textarea id="eYap" aria-label="Excel satırları" rows="3" placeholder="Excel satırlarını buraya yapıştırın"></textarea></details>
-  <h4>Firma</h4>
+  <section class="ds-bolum dizi"><h4>Firma</h4>
   <div class="grid">
-    <label style="grid-column:1/-1">Fatura İsmi<input id="eAd" required></label>
+    <label style="grid-column:span 2">Fatura İsmi<input id="eAd" required></label>
     <label>Yetkili Adı<input id="eKisi"></label>
     <label>Sektör<select id="eSek"><option>EKSPER</option><option>SIGORTA</option><option>DIGER_SEKTOR</option><option>AI</option></select></label>
     <label>İl<input id="eIl" list="dlIl" autocomplete="off"></label>
     <label>Santral<input id="eSan"></label>
   </div>
   <label class="e-yeni"><input type="checkbox" id="eYeni"><span>Yeni Firma<small>Bize dışarıdan yeni gelen firma; mevcut müşterinin hat taşıması değil</small></span></label>
-  <h4>İletişim</h4>
+  </section><section class="ds-bolum dizi"><h4>İletişim</h4>
   <div class="grid">
     <label>Yetkili Telefonu<input id="eY" class="mono" inputmode="tel"></label>
     <label>GSM 1<input id="eG1" class="mono" inputmode="tel"></label>
@@ -979,7 +979,7 @@ details.hk>summary:hover{background:var(--idle-soft)}
   </div>
   <label>Adres<textarea id="eAdres" rows="2"></textarea></label>
   <label>Not<textarea id="eNot" rows="2"></textarea></label>
-  <h4>Numaralar</h4>
+  </section><section class="ds-bolum dizi"><h4>Numaralar</h4>
   <div class="box" id="eTum">
     <div class="sub">Firmanın tüm numaralarına aynı işlem ve durumu yazmak için:</div>
     <div class="grid">
@@ -990,6 +990,7 @@ details.hk>summary:hover{background:var(--idle-soft)}
   </div>
   <div id="eNums" style="display:flex;flex-direction:column;gap:8px"></div>
   <div><button type="button" id="eNumEkle" class="ds-dugme kucuk">Numara Ekle</button></div>
+  </section>
   <datalist id="dlIl"></datalist><datalist id="dlIslem"></datalist><datalist id="dlDurum"></datalist><datalist id="dlOp"></datalist>
   <div><div class="sub" style="margin-bottom:4px">Gidecek Mesaj (seçili şablon)</div><pre class="prev" id="ePrev"></pre></div>
   <div class="foot"><button class="ds-dugme tehlike" type="button" id="eSil" hidden>Firmayı Sil</button><span class="grow" id="eInfo"></span>

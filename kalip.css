@@ -229,6 +229,40 @@ dialog.ds-pencere::backdrop { background: rgb(11 20 36 / .55); }
 .ds-pencere .ic { padding: 4px 20px 20px; display: flex; flex-direction: column; gap: var(--ds-ara); overflow: auto; }
 .ds-pencere .alt { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line); }
 
+/* EVERY window follows the offer form (owner, 27 Dec 2026, decision 831: "bütün pencereler teklif temizliğinde, hizalamalar tek tip"): one width, one title,
+   40px fields, three shared columns (a row of two is 2 + 1, so the edges still meet), titled boxes, and the buttons always in view at the bottom right.
+   dialog[id][id] outranks the older per-module rules. Only the mail editor of Omnichannel (#fmDlg) keeps its two panes. */
+dialog[id][id] { box-sizing: border-box; width: min(860px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 32px); border: 1px solid var(--line); border-radius: 14px; }
+dialog[id][id]:has(> .dlg[style*="max-width:4"]) { width: min(480px, calc(100vw - 24px)); }
+dialog#fmDlg[id] { width: min(1120px, calc(100vw - 24px)); }
+dialog[id][id] > .dlg { max-width: none !important; padding: 20px; gap: 16px; }
+dialog[id][id] :is(.dlg > h3, .o-dh h2) { margin: 0; font-size: 20px !important; line-height: 28px; font-weight: 700 !important; overflow-wrap: anywhere; }
+dialog[id][id] :is(.dlg h4, .tk-b, .ds-bolum > b:first-child, .ds-bolum > summary > b) { margin: 0; font-size: 16px !important; line-height: 24px; font-weight: 700; color: var(--fg); }
+dialog[id][id] .dlg > h4 { margin-top: 8px; } dialog[id][id] .ds-bolum > h4 { margin: 0 !important; }
+dialog[id][id] label:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea)) { display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: 13px; line-height: 18px; color: var(--muted); }
+dialog[id][id] label:has(> :is(input[type=checkbox], input[type=radio])) { display: flex; flex-direction: row; align-items: center; gap: 8px; margin: 0; font-size: 14px; line-height: 20px; color: var(--fg); cursor: pointer; }
+dialog[id][id] label > :is(input[type=checkbox], input[type=radio]) { width: 18px !important; height: 18px; margin: 0; flex: none; accent-color: var(--send); }
+dialog[id][id] :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not([type=hidden]), select) { box-sizing: border-box; height: 40px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font-size: 14px; line-height: 20px; }
+dialog[id][id] textarea { box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font-size: 14px; line-height: 20px; }
+dialog[id][id] :is(.pf-g2:not(.tek), .pf-g3, .grid, .o-dg, .tk-iz) { gap: 12px; align-items: end; }
+dialog[id][id] :is(.pf-g2:not(.tek), .pf-g3, .grid, .o-dg) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+dialog[id][id] .pf-g2:not(.tek) > :nth-child(odd) { grid-column: span 2; }
+@media (min-width: 700px) { dialog[id][id] .grid > :last-child:nth-child(2) { grid-column: span 2; } }
+dialog[id][id] .ds-bolum.dizi { gap: 12px; }
+dialog[id][id] .dlg > :is(.foot, div[style*="flex-end"]):last-child { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center; margin: 0 -20px -20px !important; padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px)) !important; border-top: 1px solid var(--line); background: var(--surface); }
+dialog[id][id] :is(input, select, textarea)[aria-invalid=true][aria-invalid] { border-color: var(--bad) !important; box-shadow: 0 0 0 1px var(--bad); }
+dialog[id][id] .o-dh { padding: 20px 20px 8px; border: 0; }
+dialog[id][id] .o-db { padding: 4px 20px 20px; gap: 16px; max-height: calc(100dvh - 162px); }
+dialog[id][id] .o-df { padding: 12px 20px; } dialog[id][id] .o-db:focus-visible { outline: none; }
+@media (max-width: 699px) {
+  dialog[id][id] :is(.pf-g2:not(.tek), .pf-g3, .grid, .o-dg) { grid-template-columns: minmax(0, 1fr); }
+  dialog[id][id] .pf-g2:not(.tek) > :nth-child(odd) { grid-column: auto; }
+  dialog[id][id] > .dlg { padding: 16px; } dialog[id][id] .dlg > :is(.foot, div[style*="flex-end"]):last-child { margin: 0 -16px -16px !important; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important; }
+  dialog[id][id] :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not([type=hidden]), select) { height: 44px; }
+  dialog[id][id] textarea { min-height: 84px; }
+  dialog[id][id] .o-dh { padding: 16px 16px 8px; } dialog[id][id] .o-db { padding: 4px 16px 16px; } dialog[id][id] .o-df { padding: 12px 16px; }
+}
+
 /* ---------- page frame ---------- */
 .ds-govde { display: flex; flex-direction: column; gap: var(--ds-kenar); padding: var(--ds-kenar); min-width: 0; }
 

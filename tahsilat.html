@@ -96,12 +96,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=189"></script>
+<script src="moduller.js?v=190"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=189">
+<link rel="stylesheet" href="kalip.css?v=190">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -1613,30 +1613,35 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 
 <dialog id="dEdit"><form class="dlg" id="fEdit">
   <h3 id="eTitle">Müşteri</h3>
-  <label>Firma Adı (mesajda görünür) · zorunlu<input id="eAd" required></label>
-  <label>Yetkili Adı Soyadı · zorunlu<input id="eYad" autocomplete="off"></label>
-  <label>Paraşüt'teki Adı (farklı yazılmışsa)<input id="ePa"></label>
-  <label>Adres<textarea id="eAdres" rows="2"></textarea></label>
-  <label>İl<input id="eIl" autocomplete="off"></label>
-  <label>İlçe<input id="eIlce" autocomplete="off"></label>
-  <label>Vergi Dairesi İli<select id="eVdIl"><option value="">İl Seçin</option></select></label>
-  <label>Vergi Dairesi · bireysel müşteride gerekmez<select id="eVd"><option value="">Önce il seçin</option></select></label>
-  <label>Vergi / TC Kimlik Numarası<input id="eVkn" inputmode="numeric" maxlength="11"></label>
-  <label>Paraşüt Müşteri Paneli Linki · zorunlu<input id="eLink" class="mono" placeholder="https://uygulama.parasut.com/musteri-ekrani/…"></label>
-  <div class="grid">
-    <label>Yetkili Telefonu · telefonlardan en az biri zorunlu<input id="eY" class="mono" inputmode="tel"></label>
+  <section class="ds-bolum dizi"><b>Firma</b><div class="grid">
+    <label>Firma Adı (Zorunlu)<input id="eAd" required></label>
+    <label>Yetkili Adı Soyadı (Zorunlu)<input id="eYad" autocomplete="off"></label>
+    <label>Sektör<select id="eSek"><option value="">Seçilmedi</option><option value="Eksper">Eksper</option><option value="Sigorta">Sigorta</option><option value="Yapay Zekâ">Yapay Zekâ</option><option value="Diğer">Diğer</option></select></label>
+    <label>Paraşüt'teki Adı (Farklıysa)<input id="ePa"></label>
+    <label>TL Borç<input id="eBorc" class="mono" inputmode="decimal"></label>
+  </div></section>
+  <section class="ds-bolum dizi"><b>İletişim</b><div class="grid">
+    <label>Yetkili Telefonu<input id="eY" class="mono" inputmode="tel"></label>
     <label>GSM 1<input id="eG1" class="mono" inputmode="tel"></label>
     <label>GSM 2<input id="eG2" class="mono" inputmode="tel"></label>
     <label>GSM 3<input id="eG3" class="mono" inputmode="tel"></label>
     <label>WhatsApp<input id="eWa" class="mono" inputmode="tel"></label>
     <label>Sabit Telefon<input id="eS" class="mono" inputmode="tel"></label>
-    <label>TL Borç<input id="eBorc" class="mono" inputmode="decimal"></label>
+  </div><small class="sub">Telefonlardan en az biri zorunlu.</small>
+  <div class="emls"><span class="emh">E-posta Adresleri</span><div id="eMails"></div><button type="button" class="ds-bag" id="eMailEkle" style="align-self:flex-start;padding-left:0">+ E-posta Ekle</button></div></section>
+  <section class="ds-bolum dizi"><b>Fatura ve Adres</b><div class="grid">
+    <label>Vergi / TC Kimlik Numarası<input id="eVkn" inputmode="numeric" maxlength="11"></label>
+    <label>Vergi Dairesi İli<select id="eVdIl"><option value="">İl Seçin</option></select></label>
+    <label>Vergi Dairesi<select id="eVd"><option value="">Önce il seçin</option></select></label>
+    <label>İl<input id="eIl" autocomplete="off"></label>
+    <label>İlçe<input id="eIlce" autocomplete="off"></label>
   </div>
-  <div class="emls"><span class="emh">E-posta Adresleri</span><div id="eMails"></div><button type="button" class="ds-bag" id="eMailEkle" style="align-self:flex-start;padding-left:0">+ E-posta Ekle</button></div>
-  <label>Sektör<select id="eSek"><option value="">Seçilmedi</option><option value="Eksper">Eksper</option><option value="Sigorta">Sigorta</option><option value="Yapay Zekâ">Yapay Zekâ</option><option value="Diğer">Diğer</option></select></label>
-  <label style="flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--fg)"><input type="checkbox" id="eBa" style="width:auto"> Barter (hiçbir mesaj, e-posta ya da hatırlatma gönderilmez)</label>
-  <label style="flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--fg)"><input type="checkbox" id="eKr" style="width:auto"> Kritik borçlu (tahsili şüpheli; toplamlarda ayrı gösterilir)</label>
-  <label>Not<textarea id="eNot" rows="2"></textarea></label>
+  <label>Adres<textarea id="eAdres" rows="2"></textarea></label>
+  <label>Paraşüt Müşteri Paneli Linki (Zorunlu)<input id="eLink" class="mono" placeholder="https://uygulama.parasut.com/musteri-ekrani/…"></label></section>
+  <section class="ds-bolum dizi"><b>Takip</b>
+  <label><input type="checkbox" id="eBa" style="width:auto"> Barter (hiçbir mesaj, e-posta ya da hatırlatma gönderilmez)</label>
+  <label><input type="checkbox" id="eKr" style="width:auto"> Kritik borçlu (tahsili şüpheli; toplamlarda ayrı gösterilir)</label>
+  <label>Not<textarea id="eNot" rows="2"></textarea></label></section>
   <div><div class="sub" style="margin-bottom:4px">Gidecek Mesaj</div><pre class="prev" id="ePrev"></pre></div>
   <div class="foot"><button class="ds-dugme" type="button" id="eSil" hidden style="color:var(--warn,#b42318)">Firmayı Sil</button><span class="grow" id="eInfo"></span>
     <button class="ds-dugme" type="button" id="eCopy">Mesajı Kopyala</button>
@@ -1669,12 +1674,12 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
       <option value="web">WhatsApp Web, ara sayfa olmadan doğrudan sohbet</option>
     </select></label>
   <div class="grid">
-    <label>Gönderen Gmail / Workspace Hesabı<input id="sGon" type="email" placeholder="info@dijitalsantral.com"></label>
+    <label>Deneme E-postasının Adresi<input id="sGon" type="email" placeholder="info@dijitalsantral.com"></label>
     <label>WhatsApp Günlük Sınırı (toplu)<input id="kLim" type="number" min="1" max="200"></label>
     <label>Teknik Destek WhatsApp Numarası<input id="sTek" type="tel" placeholder="05xx xxx xx xx"></label>
     <label>VPN Sorumlusu (Hasan Alper) WhatsApp Numarası<input id="sVpn" type="tel" placeholder="05xx xxx xx xx"></label>
   </div>
-  <div class="foot" style="justify-content:flex-start"><button class="ds-dugme" type="button" id="sTest">Kendime Deneme E-postası Gönder</button><span class="grow">Gönderen hesabı doğrulamak için: e-posta yukarıdaki adrese gider, "Kimden" satırına bakın.</span></div>
+  <div class="foot" style="justify-content:flex-start"><button class="ds-dugme" type="button" id="sTest">Kendime Deneme E-postası Gönder</button><span class="grow">Mailler muhasebe@dijitalsantral.com adresinden gider.</span></div>
 
   <h4 class="ah" id="ahTakvim">Hatırlatma Takvimi</h4>
   <div class="grid">
@@ -1705,7 +1710,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   <h3>E-posta Gönder</h3>
   <div class="grid"><label>Kime<input id="mTo" readonly></label><label>Konu<input id="mKonu" readonly></label></div>
   <div class="prev" id="mPrev"></div>
-  <div class="sub" id="mInfo">E-posta, Claude'a bağlı Gmail hesabınızdan hemen gönderilir.</div>
+  <div class="sub" id="mInfo"></div>
   <div class="foot"><span class="grow"></span>
     <button class="ds-dugme" type="button" id="mCancel">Vazgeç</button>
     <button type="button" class="ds-dugme ana" id="mSend">Gönder</button></div>
@@ -2043,16 +2048,16 @@ async function tani(e){ let t='Kod: '+(e&&e.code||'yok')+(e&&e.message?' · '+St
 function mailKart(txt,link,kn,firma){ let s=String(txt||''); if(/^https:\/\/\S+$/.test(link||'')) s=s.split(link).join('\n['+(/ödemeniz alınm/i.test(txt)?'Hesabımı Görüntüle':'Hemen Ödeme Yap')+']('+link+')').replace(/[ \t]+\n\[/g,'\n[');   // the button stands on its own line
   const on=kartOn(String(kn||'').replace(/^(Deneme\s*-\s*)?Dijital Santral\s*[-–]\s*/,''),'Tahsilat'+(firma?' · '+kartFirma(firma):'')); return {html:kartHtml(s,'cid:imza',on),text:kartMetin(s,on)}; }
 async function gmailGonder(to,subject,txt,link,firma){ if(!window.claude||!window.claude.use) throw {code:'capability_disabled'}; if(!mcp) mcp=await window.claude.use('mcp'); if(!mcp) throw {code:'not_granted'};
-  const k=mailKart(txt,link,subject,firma); return mcp.callTool('Gmail','send_message',{to,subject,body:k.text,htmlBody:k.html,imza:'operasyon'}); }
+  const k=mailKart(txt,link,subject,firma); return mcp.callTool('Gmail','send_message',{to,subject,body:k.text,htmlBody:k.html,imza:'operasyon',kimden:'muhasebe'}); }
 function openMail(id,t){ const m=find(id); if(!m) return; const to=String(m.mail||'').trim().split(/[\s,;]+/).filter(Boolean); const txt=t?mesajT(m):mesaj(m); const kn=t?konuT:konu;
   mailCur={m,to,txt,kn}; $('mTo').value=to.join(', '); $('mKonu').value=kn; { const h=$('mPrev'); (h.shadowRoot||h.attachShadow({mode:'open'})).innerHTML=mailKart(txt,m.link,kn,m.ad).html.replace('src="cid:imza"','src="imza/operasyon.png"'); } $('mSend').disabled=false; $('mSend').textContent='Gönder';
-  $('mInfo').textContent='E-posta, Claude\'a bağlı Gmail hesabınızdan hemen gönderilir. Beklenen gönderen: '+(gonderen||'belirtilmedi')+'.';
+  $('mInfo').textContent='Gönderen: muhasebe@dijitalsantral.com';
   $('dMail').showModal(); }
 $('mCancel').onclick=()=>$('dMail').close();
 $('mSend').onclick=async()=>{ if(!mailCur) return; const c=mailCur; $('mSend').disabled=true; $('mSend').textContent='Gönderiliyor…';
   try{ await gmailGonder(c.to,c.kn,c.txt,c.m.link,c.m.ad); if(db) write(c.m.cid,{m:{[c.m.id]:{son:{t:new Date().toLocaleString('sv-SE'),k:'mail',n:[].concat(c.to||[]).join(',')}}}}); $('dMail').close(); toast('E-posta gönderildi: '+c.to.join(', ')); }
   catch(e){ $('mInfo').textContent='Gönderilemedi. '+(MAILERR[e&&e.code]||'Gönderilip gönderilmediğini Gmail "Gönderilmiş" klasöründen kontrol edin.')+' ['+(mcp?await tani(e):'Kod: '+(e&&e.code||'yok'))+']'; $('mSend').disabled=false; $('mSend').textContent='Tekrar Dene'; } };
-$('sTest').onclick=async()=>{ const to=$('sGon').value.trim(); if(!mailOk(to)) return toast('Önce gönderen hesap adresini yazın.'); $('sTest').disabled=true;
+$('sTest').onclick=async()=>{ const to=$('sGon').value.trim(); if(!mailOk(to)) return toast('Önce deneme adresini yazın.'); $('sTest').disabled=true;
   try{ await gmailGonder([to],'Deneme - '+($('sKonu').value.trim()||konu),$('sText').value.split('{FIRMA}').join('DENEME FİRMA').split('{TUTAR}').join('1.234,00').split('{LINK}').join('https://uygulama.parasut.com/'),'https://uygulama.parasut.com/','DENEME FİRMA'); toast('Deneme e-postası gönderildi: '+to); }
   catch(e){ const d=mcp?await tani(e):'Kod: '+(e&&e.code||'yok'); $('sTest').nextElementSibling.textContent='Gönderilemedi. '+(MAILERR[e&&e.code]||'')+' ['+d+']'; } $('sTest').disabled=false; };
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dijital Santral Omnichannel </title>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=189">
+<link rel="stylesheet" href="kalip.css?v=190">
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.OMNI_CANLI=true</script>
@@ -713,7 +713,13 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-an .o-ta{min-height:96px}
 .an-ses:empty{display:none}.an-ses{display:flex;flex-direction:column;gap:6px;font-size:12.5px}.an-ses div{display:flex;align-items:center;gap:8px}.an-ses audio{height:32px;flex:1;min-width:0}
 .an-sec{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}.an-sec label{display:flex;gap:5px;align-items:center}
-#anDlg[data-sek="eksper"] .an-dig,#anDlg[data-sek="diger"] .an-eks{display:none}
+#anDlg#anDlg[data-sek="eksper"] .an-dig,#anDlg#anDlg[data-sek="diger"] .an-eks{display:none}
+#anDlg#anDlg .an-mt>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:12px;align-items:center;padding:12px 16px}#anDlg#anDlg .an-mt>summary::-webkit-details-marker{display:none}#anDlg#anDlg .an-mt>summary small{font-size:14px;line-height:20px;color:var(--muted)}#anDlg#anDlg .an-mt>summary::after{content:'';width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-top:-4px}#anDlg#anDlg .an-mt[open]>summary::after{transform:rotate(-135deg);margin-top:4px}#anDlg#anDlg .an-ml{padding:4px 16px 16px}
+#anDlg#anDlg .an-sec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#anDlg#anDlg .an-tus{display:flex;flex-direction:column;gap:8px}#anDlg#anDlg .o-tus{display:grid;grid-template-columns:28px repeat(3,minmax(0,1fr));gap:4px 12px;align-items:center}#anDlg#anDlg .o-tus .t{padding:0;font-size:14px;line-height:20px;font-weight:700;text-align:left}
+#anDlg#anDlg .o-tus .an-ci{grid-column:2/-1;font-size:13px;line-height:18px}#anDlg#anDlg .an-ml{display:flex;flex-direction:column;gap:12px}#anDlg#anDlg .o-an h3{font-size:14px;line-height:20px;font-weight:700}#anDlg#anDlg .o-an .o-ta{width:100%}
+@media(min-width:700px){#anDlg#anDlg .o-tus:first-child .t{align-self:end;line-height:40px}#anDlg#anDlg .o-tus~.o-tus label>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#anDlg#anDlg .o-tus~.o-tus label{position:relative}}
+@media(max-width:699px){#anDlg#anDlg .an-sec{grid-template-columns:repeat(2,minmax(0,1fr))}#anDlg#anDlg .o-tus{grid-template-columns:28px minmax(0,1fr);padding-bottom:12px;border-bottom:1px solid var(--line)}#anDlg#anDlg .o-tus:last-child{border:0;padding:0}#anDlg#anDlg .o-tus label{grid-column:2}#anDlg#anDlg .o-tus .t{grid-row:1/span 3;align-self:start;padding-top:22px}}
 .o-an h3 small{font-weight:400;color:var(--muted);margin-left:6px}
 .o-not{font-size:12.5px;color:var(--muted)}
 .o-giris{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -1136,7 +1142,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=189" defer></script>
+<script src="moduller.js?v=190" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1178,45 +1184,45 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 </main>
 </div>
 <dialog class="o-dlg" id="anDlg">
-  <div class="o-dh"><h2 id="anBas">Anons Formu</h2><button class="o-btn" data-a="anKapat">Kapat</button></div>
+  <div class="o-dh"><h2 id="anBas">Anons Formu</h2></div>
   <div class="o-db">
     <div class="o-not" id="anDurum">Formu doldurun; metinler şablondan kendiliğinden oluşur.</div>
-    <div class="o-dg">
+    <section class="ds-bolum dizi"><b>Firma</b><div class="o-dg">
       <label>Sektör<select class="o-in" id="anSek"><option value="eksper">Eksper</option><option value="diger">Diğer Sektör</option></select></label>
       <label>Firma Adı<input class="o-in" id="anFirma" placeholder="Örn. Örnek"></label>
       <label>Anonsta Okunuşu<input class="o-in" id="anOku"></label>
       <label>Dosya Adı Öneki<input class="o-in" id="anDosya"></label>
+      <label class="an-eks">WhatsApp Numarası<input class="o-in" id="anWa" placeholder="0500 000 00 00"></label>
+      <label class="an-eks">E-posta Adresi<input class="o-in" id="anMail" placeholder="info@firma.com"></label>
+    </div></section>
+    <section class="ds-bolum dizi"><b>Çalışma Saatleri</b><div class="o-dg">
+      <label class="an-eks">Mesai Başlangıcı (Yazıyla)<input class="o-in" id="anBas9" value="dokuz"></label>
+      <label class="an-eks">Öğle Arası (Yazıyla)<input class="o-in" id="anOgle" value="on iki otuz ile on üç otuz"></label>
+      <label class="an-dig">Hafta İçi Mesai Saatleri<input class="o-in" id="anHi" value="09:00 - 17:00"></label>
+      <label title="Bu kadar görüşme doluysa sonraki arayan yoğunluk anonsunu duyar">Dahili (Cihaz) Sayısı<input class="o-in" id="anDah" type="number" min="1" max="200" placeholder="Doluysa yoğunluk anonsu"></label>
     </div>
-    <div class="o-dg an-eks">
-      <label>WhatsApp Numarası<input class="o-in" id="anWa" placeholder="0500 000 00 00"></label>
-      <label>E-posta Adresi<input class="o-in" id="anMail" placeholder="info@firma.com"></label>
-      <label>Mesai Başlangıcı (Yazıyla)<input class="o-in" id="anBas9" value="dokuz"></label>
-      <label>Öğle Arası (Yazıyla)<input class="o-in" id="anOgle" value="on iki otuz ile on üç otuz"></label>
-    </div>
-    <div class="an-eks" style="display:flex;flex-direction:column;gap:10px">
-      <label>Firmaya Özel Bilgilendirme Cümlesi (tüm anonslarda geçer; boşsa şablon cümlesi okunur)<textarea class="o-ta" id="anIl" style="min-height:56px"></textarea></label>
-      <label>Firmaya Özel Kayıt Cümlesi (karşılamada okunur; boşsa şablon)<input class="o-in" id="anKay"></label></div>
-    <label>Dahili (Cihaz) Sayısı: bu kadar görüşme doluysa sonraki arayan yoğunluk anonsunu duyar<input class="o-in" id="anDah" type="number" min="1" max="200" style="max-width:120px"></label>
-    <label>Çalışma Saatleri ve Çalma Kuralı (anonsta okunmaz, Yusuf'a gider)<textarea class="o-ta" id="anSaat" style="min-height:56px" placeholder="Örn. Hafta içi 09:00 - 18:00, öğle arası 12:30 - 13:30, Pazar ve resmi tatiller çalmaz"></textarea></label>
-    <div class="o-dg an-dig"><label>Hafta İçi Mesai Saatleri<input class="o-in" id="anHi" value="09:00 - 17:00"></label></div>
-    <div><div class="o-not" style="margin-bottom:6px">Okunacak Anonslar</div><div id="anSec" class="an-sec"></div></div>
-    <div><div class="o-not" style="margin-bottom:6px">Tuşlama ve Kuyruklar (boş bırakılan tuş okunmaz)</div><div id="anTus" style="display:flex;flex-direction:column;gap:8px"></div></div>
+    <label>Çalma Kuralı (Anonsta Okunmaz, Yusuf'a Gider)<textarea class="o-ta" id="anSaat" rows="2" placeholder="Örn. Hafta içi 09:00 - 18:00, öğle arası 12:30 - 13:30, Pazar ve resmi tatiller çalmaz"></textarea></label></section>
+    <section class="ds-bolum dizi an-eks"><b>Firmaya Özel Cümleler</b>
+      <label>Bilgilendirme Cümlesi (Tüm Anonslarda)<textarea class="o-ta" id="anIl" rows="2" placeholder="Boş bırakırsanız şablon cümlesi okunur"></textarea></label>
+      <label>Kayıt Cümlesi (Karşılamada)<input class="o-in" id="anKay" placeholder="Boş bırakırsanız şablon cümlesi okunur"></label></section>
+    <section class="ds-bolum dizi"><b>Okunacak Anonslar</b><div id="anSec" class="an-sec"></div></section>
+    <section class="ds-bolum dizi"><b>Tuşlama ve Kuyruklar</b><div id="anTus" class="an-tus"></div></section>
     <div id="anSes" class="an-ses"></div>
-    <div id="anMetinler" style="display:flex;flex-direction:column;gap:10px"></div>
+    <details class="ds-bolum acilir an-mt"><summary><b>Anons Metinleri</b><small id="anMetSay"></small></summary><div id="anMetinler" class="an-ml"></div></details>
   </div>
-  <div class="o-df"><button class="o-btn" data-a="anOkut">İrem ile Okut</button><button class="o-btn main" data-a="anYusuf">Yusuf'a Görev Hazırla</button></div>
+  <div class="o-df"><button class="o-btn" data-a="anKapat">Kapat</button><button class="o-btn" data-a="anOkut">İrem ile Okut</button><button class="o-btn main" data-a="anYusuf">Yusuf'a Görev Hazırla</button></div>
 </dialog>
 <dialog class="o-dlg" id="fmDlg">
-  <div class="o-dh"><h2>Mail Formu</h2><button class="o-btn" data-fm="kapat">Kapat</button></div>
+  <div class="o-dh"><h2>Mail Formu</h2></div>
   <div class="o-db"><div class="o-fm"><div class="sol"><select class="o-sel" id="fmSec"></select><div class="o-dg" id="fmAlan"></div><div class="o-bic"><button class="o-btn kucuk" data-bic="**"><b>Kalın</b></button><button class="o-btn kucuk" data-bic="==" style="color:#5470FE">Mavi</button><button class="o-btn kucuk" data-bic="## ">Başlık</button><button class="o-btn kucuk" data-bic="- ">Liste</button></div><textarea class="o-ta" id="fmMetin" rows="14" aria-label="Mail Metni"></textarea></div>
   <div class="sag"><div class="o-z">Karşı Tarafın Göreceği Mail</div><div id="fmOn"></div></div></div></div>
-  <div class="o-df"><button class="o-btn main" data-fm="yerlestir">Cevaba Yerleştir</button></div>
+  <div class="o-df"><button class="o-btn" data-fm="kapat">Kapat</button><button class="o-btn main" data-fm="yerlestir">Cevaba Yerleştir</button></div>
 </dialog>
 <dialog class="o-dlg" id="gDlg">
-  <div class="o-dh"><h2>Teknik Ekibe Görev</h2><button class="o-btn" data-a="gKapat">Kapat</button></div>
+  <div class="o-dh"><h2>Teknik Ekibe Görev</h2></div>
   <div class="o-db"><label>Konu<input class="o-in" id="gKonu" maxlength="190"></label><label>Görev Metni<textarea class="o-ta" id="gMetin" style="min-height:220px"></textarea></label>
   <div class="o-not">Görev destek@ adresine e-posta olarak gider ve yazışma "Teknik Ekip Bakıyor" olarak işaretlenir.</div></div>
-  <div class="o-df"><button class="o-btn main" data-a="gGonder">Görevi Gönder</button></div>
+  <div class="o-df"><button class="o-btn" data-a="gKapat">Kapat</button><button class="o-btn main" data-a="gGonder">Görevi Gönder</button></div>
 </dialog>
 <div class="o-perde" id="perde" data-kapat></div>
 <aside class="o-cek" id="cek" role="dialog" aria-modal="true" aria-labelledby="cekBas" tabindex="-1"></aside>
@@ -1866,7 +1872,7 @@ function yonelme(ad){ const w=ad.trim(); if(!w) return ''; const sesli=(w.match(
   if(/[aeıioöuü]/.test(son)) return w+"'"+(/(si|sı|su|sü|ri|rı|ti|tı|zi|ği|ğı|ğu|ğü|ni|nı)$/i.test(w)?'n':'y')+a;
   return w+"'"+a; }
 const CALMA={donerek:['Dönerek (Adil)','Her yeni çağrı sıradaki dahiliden başlar; çağrılar herkese eşit dağılır.'],sirayla:['Sırayla','Her çağrı hep ilk yazılan dahiliden başlar; cevap vermezse ya da meşgulse sıradakine geçer.'],karisik:['Karışık','Her çağrıda dahililer rastgele bir sırayla çalar.'],hepsi:['Hepsi Birden','Yazılan bütün dahililer aynı anda çalar; ilk açan görüşür.']};
-const calmaSec=(c,ek)=>`<label>Çalma Şekli<select class="o-in an-c" ${ek}><option value="">Seçilmedi</option>${Object.entries(CALMA).map(([k,[a,i]])=>`<option value="${k}" title="${$e(i)}" ${c===k?'selected':''}>${a}</option>`).join('')}</select></label><div class="an-ci">${c&&CALMA[c]?$e(CALMA[c][1]):''}</div>`;
+const calmaSec=(c,ek)=>`<label><span>Çalma Şekli</span><select class="o-in an-c" ${ek}><option value="">Seçilmedi</option>${Object.entries(CALMA).map(([k,[a,i]])=>`<option value="${k}" title="${$e(i)}" ${c===k?'selected':''}>${a}</option>`).join('')}</select></label><div class="an-ci">${c&&CALMA[c]?$e(CALMA[c][1]):''}</div>`;
 // only the name belongs in "Menü Adı": a typed "… için biri" / "… için 1'i tuşlayınız" is dropped, the sentence adds those itself
 const tusAd=b=>String(b||'').trim().replace(/\s+için(\s.*)?$/i,'').replace(/[.,;:]+$/,'').trim();
 function anDeger(){ const tus=[1,2,3,4].map(n=>[n,tusAd((document.querySelector(`.an-b[data-n="${n}"]`)||{}).value),(document.querySelector(`.an-d[data-n="${n}"]`)||{}).value||'',(document.querySelector(`.an-c[data-n="${n}"]`)||{}).value||'']).filter(r=>r[1].trim());
@@ -1874,12 +1880,12 @@ function anDeger(){ const tus=[1,2,3,4].map(n=>[n,tusAd((document.querySelector(
   return {sek:$('anSek').value,firma:$('anFirma').value.trim(),oku:$('anOku').value.trim()||'Firmamıza',dosya:$('anDosya').value.trim()||'firma',
     wa:$('anWa').value.trim(),mail:$('anMail').value.trim(),bas:$('anBas9').value.trim()||'dokuz',ogle:$('anOgle').value.trim(),hi:$('anHi').value.trim(),il:$('anIl').value.trim(),kay:$('anKay').value.trim(),saat:$('anSaat').value.trim(),dah:parseInt($('anDah').value,10)||'',
     tus:ts?trBuyuk1(ts)+' tuşlayınız. ':'',tusl:tus,op:($('anOp')||{}).value||'',opc:($('anOpC')||{}).value||'',sec:[...document.querySelectorAll('#anSec input:checked')].map(i=>i.value)}; }
-function anTusCiz(t){ t=t||{}; $('anTus').innerHTML=[1,2,3,4].map(n=>`<div class="o-tus"><div class="t">${n}</div><label>Menü Adı<input class="o-in an-b" data-n="${n}" value="${$e((t[n]||['',''])[0])}" placeholder="${n===1?'Yalnız adı yazın: Değer kaybı dosyaları':''}"></label><label>Düşeceği Dahililer ya da Cep Telefonu<input class="o-in an-d" data-n="${n}" value="${$e((t[n]||['',''])[1])}"></label>${calmaSec((t[n]||[])[2]||'',`data-n="${n}"`)}</div>`).join('')
-  +`<div class="o-tus"><div class="t">Op</div><label>Herhangi bir şey tuşlanmadığında (Operatör)<input class="o-in" disabled value="Operatör"></label><label>Düşeceği Dahililer ya da Cep Telefonu<input class="o-in" id="anOp" value="${$e(t.op||'')}"></label>${calmaSec(t.opc||'','id="anOpC"')}</div>`; }
+function anTusCiz(t){ t=t||{}; $('anTus').innerHTML=[1,2,3,4].map(n=>`<div class="o-tus"><div class="t">${n}</div><label><span>Menü Adı</span><input class="o-in an-b" data-n="${n}" value="${$e((t[n]||['',''])[0])}" placeholder="${n===1?'Örn. Değer kaybı dosyaları':'Boşsa okunmaz'}"></label><label><span>Dahililer ya da Cep Telefonu</span><input class="o-in an-d" data-n="${n}" value="${$e((t[n]||['',''])[1])}"></label>${calmaSec((t[n]||[])[2]||'',`data-n="${n}"`)}</div>`).join('')
+  +`<div class="o-tus"><div class="t">Op</div><label><span>Menü Adı</span><input class="o-in" disabled value="Tuşlanmazsa: Operatör"></label><label><span>Dahililer ya da Cep Telefonu</span><input class="o-in" id="anOp" value="${$e(t.op||'')}"></label>${calmaSec(t.opc||'','id="anOpC"')}</div>`; }
 function anSecCiz(sec){ const v=anDeger(), L=anSablon(v); $('anSec').innerHTML=L.map(x=>`<label><input type="checkbox" value="${x.k}" ${!sec||sec.includes(x.k)?'checked':''}>${x.ad}</label>`).join(''); }
 function anMetin(){ const v=anDeger(); $('anDlg').dataset.sek=v.sek;
   const L=anSablon(v).filter(x=>v.sec.includes(x.k));
-  $('anMetinler').innerHTML=L.map(x=>`<div class="o-an"><h3>${x.ad}<small>${$e(x.dosya)}</small></h3><textarea class="o-ta an-m" data-k="${x.k}">${$e(x.metin)}</textarea></div>`).join('');
+  $('anMetinler').innerHTML=L.map(x=>`<div class="o-an"><h3>${x.ad}<small>${$e(x.dosya)}</small></h3><textarea class="o-ta an-m" data-k="${x.k}">${$e(x.metin)}</textarea></div>`).join(''); $('anMetSay').textContent=L.length+' metin';
   anSakla(); }
 // anFa: the form was opened for a firm straight from its Portföy job card, not from the conversation in view (decision 558)
 let anFa=null, anIs=null; const anAd=()=>anFa!=null?anFa:(S[sec]?ad(S[sec])||'':''), anAnahtar=()=>'anons:'+anAd();
@@ -1892,8 +1898,16 @@ function anSakla(){ const o=anNesne(); try{ localStorage.setItem(anAnahtar(),JSO
     $('anDurum').textContent=error?'Portföy\'e kaydedilemedi ('+(error.message||'hata')+'); bilgiler bu bilgisayarda duruyor.':'Portföy firma kaydına kaydedildi.'; }; anYazT=setTimeout(()=>anYazF&&anYazF(),1200); } }
 let anSesD=null, gEk=null; // last voicing {klasor,dosyalar,imza}; files to attach to the open task
 const anImza=()=>JSON.stringify([...document.querySelectorAll('.an-m')].map(m=>[m.dataset.k,m.value.trim()]));
+// A text that would be read with a hole in it ("belgelerinizi … numaralı WhatsApp hattımıza"): the empty box is marked and nothing is read or sent (owner, 27 Dec 2026, decision 832).
+// The texts themselves are looked at, so a firm with its own sentence, or a text typed by hand, does not need the two boxes.
+const AN_BOS=[['anWa',/(belgelerinizi|mize)\s+numaralı WhatsApp/i,'WhatsApp numarası'],['anMail',/(hattımıza|veya|ya da)\s+e-posta adresimize/i,'e-posta adresi']];
+function anBosluk(){ const m=[...document.querySelectorAll('.an-m')].map(x=>x.value).join('\n'), L=AN_BOS.filter(([i,r])=>!$(i).value.trim()&&r.test(m));
+  AN_BOS.forEach(([i])=>$(i).removeAttribute('aria-invalid')); if(!L.length) return false;
+  L.forEach(([i])=>$(i).setAttribute('aria-invalid','true')); $(L[0][0]).focus(); $(L[0][0]).scrollIntoView({block:'center'});
+  const y=L.map(x=>x[2]).join(' ve '); bildir(y.charAt(0).toLocaleUpperCase('tr')+y.slice(1)+' boş; anonsta cümle yarım kalır. Doldurup yeniden deneyin.'); return true; }
 async function anOkut(btn){ const v=anDeger(), L=anSablon(v), M=[...document.querySelectorAll('.an-m')];
   if(!M.length) return bildir('En az bir anons seçin.');
+  if(anBosluk()) return;
   if(!CANLI) return bildir('Deneme ekranında okutulmaz; canlı panelde çalışır.');
   const anonslar=M.map(m=>({dosya:L.find(y=>y.k===m.dataset.k).dosya,metin:m.value.trim()})), kar=anonslar.reduce((n,a)=>n+a.metin.length,0);
   if(!confirm(`${anonslar.length} anons İrem sesiyle okutulacak (${kar} karakter). ElevenLabs kredisi harcanır. Devam edilsin mi?`)) return;
@@ -1907,7 +1921,7 @@ async function anOkut(btn){ const v=anDeger(), L=anSablon(v), M=[...document.que
   finally{ btn.disabled=false; } }
 function anGorev(){ const v=anDeger(), M=[...document.querySelectorAll('.an-m')];
   if(!v.firma) return bildir('Önce firma adını yazın.'); if(!M.length) return bildir('En az bir anons seçin.');
-  if(v.sek==='eksper'&&(!v.wa||!v.mail)) return bildir('WhatsApp numarası ve e-posta adresi boş olamaz.');
+  if(anBosluk()) return;
   if(v.sec.includes('yogunluk-veya-cevapsiz')&&!v.dah) return bildir('Dahili (cihaz) sayısını yazın; yoğunluk anonsu buna göre ayarlanır.');
   const ad2=v.sek==='eksper'?v.firma+' Sigorta Ekspertiz':v.firma, L=anSablon(v);
   const an=M.map((m,i)=>{ const x=L.find(y=>y.k===m.dataset.k); return `${i+1}. ${x.ad} – ${x.dosya}\n"${m.value.trim()}"`; }).join('\n\n');
@@ -1953,7 +1967,7 @@ function anOtomatik(oku,dosya){ const s=$('anSek').value, f=$('anFirma').value.t
   if(dosya) $('anDosya').value=f?(s==='eksper'?slug(f.split(/\s+/)[0])+'-ekspertiz':slug(f.split(/\s+/).filter(w=>!['anonim','limited','şirketi','ltd.','ltd','şti.','şti','a.ş.','ticaret','sanayi','ve'].includes(trKucuk(w))).join(' '))):''; }
 document.addEventListener('input',ev=>{ if(ev.target.id==='yanit'&&ev.target.value==='/'&&$('hazirSec')){ ev.target.value=''; const h=$('hazirSec'); h.focus(); try{ h.showPicker(); }catch(e){} return; }
   if(ev.target.id==='ara'){ ara=ev.target.value; ciz(); const a=$('ara'); a.focus(); a.setSelectionRange(ara.length,ara.length); return; }
-  if(ev.target.closest('#anDlg')){ const id=ev.target.id; if(id==='anFirma'||id==='anSek') anOtomatik(true,true); if(ev.target.classList.contains('an-m')) return anSakla(); if(id==='anSek') anSecCiz();
+  if(ev.target.closest('#anDlg')){ const id=ev.target.id; ev.target.removeAttribute('aria-invalid'); if(id==='anFirma'||id==='anSek') anOtomatik(true,true); if(ev.target.classList.contains('an-m')) return anSakla(); if(id==='anSek') anSecCiz();
     if(ev.target.classList.contains('an-c')){ const i=ev.target.closest('.o-tus').querySelector('.an-ci'); i.textContent=(CALMA[ev.target.value]||['',''])[1]; }
     anMetin(); } });
 let acik=false, yazMod='yanit';
