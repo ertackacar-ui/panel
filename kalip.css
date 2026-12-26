@@ -242,6 +242,7 @@ dialog[id][id] .dlg > h4 { margin-top: 8px; } dialog[id][id] .ds-bolum > h4 { ma
 dialog[id][id] label:has(> :is(input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea)) { display: flex; flex-direction: column; gap: 4px; margin: 0; font-size: 13px; line-height: 18px; color: var(--muted); }
 dialog[id][id] label:has(> :is(input[type=checkbox], input[type=radio])) { display: flex; flex-direction: row; align-items: center; gap: 8px; margin: 0; font-size: 14px; line-height: 20px; color: var(--fg); cursor: pointer; }
 dialog[id][id] label > :is(input[type=checkbox], input[type=radio]) { width: 18px !important; height: 18px; margin: 0; flex: none; accent-color: var(--send); }
+dialog[id][id] label > input[type=checkbox]:not(:checked):not(:indeterminate) { appearance: none; box-sizing: border-box; border: 1.5px solid var(--muted); border-radius: 4px; background: transparent; }
 dialog[id][id] :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not([type=hidden]), select) { box-sizing: border-box; height: 40px; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font-size: 14px; line-height: 20px; }
 dialog[id][id] textarea { box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font-size: 14px; line-height: 20px; }
 dialog[id][id] :is(.pf-g2:not(.tek), .pf-g3, .grid, .o-dg, .tk-iz) { gap: 12px; align-items: end; }

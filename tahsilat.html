@@ -96,12 +96,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=190"></script>
+<script src="moduller.js?v=191"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=190">
+<link rel="stylesheet" href="kalip.css?v=191">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -400,9 +400,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .tbl th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line)}
 .tbl td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap} .tbl td.n,.tbl th.n{text-align:right}
 .tbl tr.on td{background:var(--send-soft)}
-.tlist{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:6px}
-.tlist label{flex-direction:row;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);font-size:13px;color:var(--fg)}
-.tlist label input{width:auto} .tlist label span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .tlist label em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+.tlist{max-height:min(54vh,520px);overflow:auto;border:1px solid var(--line);border-radius:10px} .tlist:focus-visible{outline-offset:2px}
+#dTop .tlist label{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer} #dTop .tlist label:last-child{border-bottom:0} #dTop .tlist label:has(input:not(:checked)) :is(.ta,.tt b){color:var(--muted);font-weight:400} #dTop .tlist label:has(input:disabled){cursor:default} .tlist label[hidden]{display:none!important}
+.tlist .ta{min-width:0;font-size:14px;line-height:20px;font-weight:700;overflow-wrap:anywhere} .tlist .td{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:2px;font-size:13px;line-height:18px;font-weight:400;color:var(--muted)} .tlist .tt{display:flex;align-items:center;gap:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap} #dTop .tust{display:flex;align-items:center;gap:12px;flex-wrap:wrap} #dTop .tust>input{flex:1;min-width:180px} #dTop .tust label{font-weight:500;padding-left:15px} #dTop h3:focus{outline:none} #tKal:empty{display:none} .tornek>summary{cursor:pointer;color:var(--send);font-size:14px;font-weight:500} .tornek>pre{margin-top:8px}
 .c-krit{background:var(--fg)} .p-krit{background:var(--fg);color:var(--bg)}
 .c-bar{background:var(--muted)} .p-bar{background:var(--et-notr);color:var(--fg);border:1px solid var(--muted)}
 .c-send{background:var(--send)} .c-bad{background:var(--bad)} .c-warn{background:var(--warn)} .c-good{background:var(--good)}
@@ -483,7 +483,7 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
 .pill{border-radius:4px;padding:1px 7px;font-size:12px;font-weight:500}
 #fEdit input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad-soft)}
 .tkal-w details{margin-top:8px;font-size:13px} .tkal-w summary{cursor:pointer;color:var(--muted);padding:4px 0} .tkal-r{display:flex;align-items:center;gap:8px;padding:5px 4px;border-bottom:1px dashed var(--line)} .tkal-r span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .tkal-r button{padding:2px 8px;font-size:11px}
-.tlist .tkal{padding:2px 8px;font-size:11px;flex:none;white-space:nowrap;order:3} .tlist label em{order:2} .tlist label span{min-width:80px}
+@media (max-width:640px){ #dTop .tust label{padding-left:13px} #dTop .tlist label{padding:10px 12px;gap:2px 10px} #dTop .tlist label .tt{flex-direction:column;align-items:flex-end;gap:2px;align-self:start} #dTop .foot .grow{flex:1 0 100%} #dTop .foot .ds-dugme{flex:1 1 auto;justify-content:center} }
 .hl-wrap{grid-column:1/-1;display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
 .hl-g h4{margin:0 0 6px;font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .hl-g h4 small{font-weight:400;color:var(--muted)}
@@ -1717,11 +1717,11 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 </div></dialog>
 
 <dialog id="dTop"><div class="dlg">
-  <h3 id="tTit">Toplu Gönderim</h3>
+  <h3 id="tTit" tabindex="-1" autofocus>Toplu Gönderim</h3>
   <div class="sub" id="tAlt"></div>
+  <div class="tust" id="tUst"><label><input type="checkbox" id="tHep"> <span>Tümünü Seç</span></label><input id="tAra" type="search" placeholder="Firma ara" aria-label="Firma ara" autocomplete="off"></div>
   <div class="tlist" id="tList"></div><div id="tKal" class="tkal-w"></div>
-  <div class="sub">Örnek mesaj (ilk seçili firma):</div>
-  <pre class="prev" id="tPrev"></pre>
+  <details class="tornek"><summary>Mesajı Gör</summary><pre class="prev" id="tPrev"></pre></details>
   <div class="note" id="tDur" hidden></div>
   <div class="foot"><span class="grow" id="tSay"></span>
     <button class="ds-dugme" type="button" id="tKapat">Kapat</button>
@@ -2308,27 +2308,39 @@ function topAc(tur,sidOver){ const ms=all(); ms.forEach(m=>{ const o=m.odeme&&Nu
   else if(tur==='tsk'){ hed=tskHedef(ms); tpl=tesekkur; kn=konuT; ad='Toplu Teşekkür · Bugün ödeyenler'; sid='tsk'; }
   else { const x=sidOver?A.liste.find(y=>y.sid===sidOver):akt; if(!x) return toast('Bu ay henüz hatırlatma zamanı gelmedi.'); hed=adimHedef(ms,x.sid,A.ay); tpl=metin(x.sid); kn=x.kn; ad='Toplu Hatırlatma · '+x.ad; sid=x.sid; }
   hed.sort((a,b)=>b.m.borc-a.m.borc);
-  TOP={tur,sid,ay:A.ay,tpl,kn,hed,waI:0}; durdur=false;
+  TOP={tur,sid,ay:A.ay,tpl,kn,hed,waG:new Set()}; durdur=false;
   $('tTit').textContent=ad; $('tDur').hidden=true;
-  $('tAlt').textContent=hed.length?'Bu adımın mesajı henüz gitmemiş '+hed.length+' firma. Göndermek istemediklerinizin işaretini kaldırın.':'Bu adım için bekleyen firma yok.';
-  $('tList').innerHTML=hed.map((x,i)=>'<label data-ti="'+i+'"><input type="checkbox" data-i="'+i+'"'+(x.neden?' disabled':' checked')+'><span>'+esc(x.m.ad)+'</span><button type="button" class="ds-dugme tkal" data-tkal="'+i+'" title="Listeden kaldır: bu firmaya bu mesaj gönderilmesin" aria-label="Listeden Kaldır">Kaldır</button><em>'+(x.neden?esc(x.neden):(x.mail.length||x.tel||smsNolar(x.m).length)?'<span class="kan">'+(x.tel?'<i title="WhatsApp">'+IK.wa+'</i>':'')+(smsNolar(x.m).length?'<i title="SMS: '+smsNolar(x.m).length+' numara">'+IK.sms+(smsNolar(x.m).length>1?smsNolar(x.m).length:'')+'</i>':'')+(x.mail.length?'<i title="E-posta">'+IK.mail+'</i>':'')+'</span>':'iletişim yok')+' · '+tl(tur==='tsk'?x.m.odeme.tutar:x.m.borc)+'</em></label>').join('')||'<div class="bos" style="padding:10px">Liste boş.</div>';
+  $('tAlt').textContent=hed.length?hed.length+' firma bekliyor · Toplam '+tl(hed.reduce((s,x)=>s+(Number(tutarOf(x))||0),0))+' TL':'Bu adım için bekleyen firma yok.';
+  $('tUst').hidden=!hed.length; $('tAra').value=''; $('tAra').hidden=hed.length<8; $('dTop').querySelector('.tornek').hidden=!hed.length;
+  $('tList').innerHTML=hed.map(topSatir).join('')||'<div class="bos" style="padding:10px">Liste boş.</div>';
   topSay(); topKalCiz(); if(!$('dTop').open) $('dTop').showModal(); }
+// one firm in the sending window: what is owed, since when, and what went out last
+function topSatir(x,i){ const m=x.m, n=TOP.tur==='tsk'?0:fatAcik(m), s=m.son, g=s&&s.t?String(s.t).slice(0,10):'', b=g===bugun(), sm=smsNolar(m).length, D=[];
+  if(n) D.push('<span>'+n+' açık fatura · En eski '+fatEski(m)+' gün ·</span>');
+  D.push(g?'<span>Son mesaj '+(b?'bugün':new Date(g+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long'}))+' · '+esc((KANAD[s.k]||['',s.k||''])[1].replace(' (Toplu)',''))+'</span>':'<span>Henüz mesaj gitmedi</span>');
+  const E=[]; if(x.neden) E.push(['p-yok e-kirmizi',x.neden==='link eksik'?'Ödeme Linki Eksik':x.neden]); if(b) E.push(['p-yok e-sari','Bugün Mesaj Gitti']); if(!x.mail.length) E.push(['p-yok e-kirmizi','E-posta Yok']); if(!x.tel&&!sm) E.push(['p-yok e-kirmizi','Telefon Yok']);
+  return '<label data-ti="'+i+'" data-ad="'+esc(gdNz(m.ad))+'"><input type="checkbox" data-i="'+i+'"'+(x.neden?' disabled':' checked')+'><span class="ta">'+esc(m.ad)+'<span class="td">'+D.join('')+E.map(e=>'<span class="pill '+e[0]+'">'+esc(e[1])+'</span>').join('')+'</span></span><span class="tt"><b>'+tl(tutarOf(x))+' TL</b><button type="button" class="ds-bag tkal" data-tkal="'+i+'" title="Bu firmaya bu mesaj gönderilmesin">Kaldır</button></span></label>'; }
+const topGorunen=()=>[...$('tList').querySelectorAll('label:not([hidden]) input:not(:disabled)')];
 function topKal(){ if(!TOP) return []; const t=bugun(); return all().filter(m=>TOP.tur==='tsk'?m.tskAtla===t:(m.asama&&m.asama[TOP.ay]&&m.asama[TOP.ay][TOP.sid]&&m.asama[TOP.ay][TOP.sid].k==='atla')).sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr')); }
 function topKalCiz(){ const el=$('tKal'); if(!el) return; const L=topKal(); el.innerHTML=L.length?'<details><summary>Kaldırılanlar ('+L.length+')</summary>'+L.map(m=>'<div class="tkal-r"><span>'+esc(m.ad)+'</span><button class="ds-dugme" type="button" data-tgeri="'+esc(m.id)+'">Listeye Geri Al</button></div>').join('')+'</details>':''; }
 const secili=()=>TOP?[...$('tList').querySelectorAll('input:checked')].map(c=>TOP.hed[+c.dataset.i]):[];
 const tutarOf=x=>TOP.tur==='tsk'?x.m.odeme.tutar:x.m.borc;
 function waBugun(){ const t=bugun(); return all().filter(m=>m.son&&m.son.k==='wa-toplu'&&String(m.son.t).slice(0,10)===t).length; }
 function topSay(){ const s=secili(), nm=s.filter(x=>x.mail.length).length, nw=s.filter(x=>x.tel).length, wb=waBugun(), lim=Number(TK.lim)||20;
-  const sf=s.filter(x=>!x.m.barter&&smsNolar(x.m).length), ns=sf.reduce((a,x)=>a+smsNolar(x.m).length,0); $('tSay').innerHTML=s.length+' seçili <span class="kan"><i title="WhatsApp">'+IK.wa+nw+'</i><i title="SMS">'+IK.sms+ns+'</i><i title="E-posta">'+IK.mail+nm+'</i></span>';
-  $('tSms').innerHTML=IK.sms+ns; $('tSms').title='SMS kuyruğuna ekle ('+sf.length+' firma, '+ns+' numara)'; $('tSms').disabled=!ns;
-  $('tMail').innerHTML=IK.mail+nm; $('tMail').title='E-postaları gönder ('+nm+')'; $('tMail').disabled=!nm;
-  const kal=s.filter(x=>x.tel).slice(TOP.waI); $('tWa').innerHTML=IK.wa+(kal.length?(wb>=lim?'Sınır doldu':(TOP.waI+1)+'/'+nw):'✓'); $('tWa').title=kal.length?(wb>=lim?'WhatsApp günlük sınırı doldu ('+lim+')':'WhatsApp: sıradakini aç'):'WhatsApp sırası bitti'; const dis=!kal.length||wb>=lim, nx=kal[0]; $('tWa').setAttribute('aria-disabled',dis?'true':'false'); $('tWa').href=!dis&&nx?waUrl(nx.tel,encodeURIComponent(doldur(TOP.tpl,nx.m,tutarOf(nx)))):'#';
-  $('tPrev').textContent=s[0]?doldur(TOP.tpl,s[0].m,tutarOf(s[0])):''; }
+  const sf=s.filter(x=>!x.m.barter&&smsNolar(x.m).length), ns=sf.reduce((a,x)=>a+smsNolar(x.m).length,0), top=s.reduce((a,x)=>a+(Number(tutarOf(x))||0),0);
+  $('tSay').textContent=s.length?s.length+' firma seçili · '+tl(top)+' TL':'Göndereceğiniz firmaları seçin';
+  $('tSms').innerHTML=IK.sms+'SMS'+(ns?' ('+ns+')':''); $('tSms').title='SMS kuyruğuna ekle ('+sf.length+' firma, '+ns+' numara)'; $('tSms').disabled=!ns;
+  $('tMail').innerHTML=IK.mail+'E-posta Gönder'+(nm?' ('+nm+')':''); $('tMail').disabled=!nm;
+  const kal=s.filter(x=>x.tel&&!TOP.waG.has(x.m.id)), dol=wb>=lim, dis=!kal.length||dol, nx=kal[0]; $('tWa').innerHTML=IK.wa+(dol&&nw?'WhatsApp Sınırı Doldu':'WhatsApp'+(kal.length?' ('+kal.length+')':'')); $('tWa').title=dol?'WhatsApp günlük sınırı doldu ('+lim+')':'WhatsApp: sıradaki firmayı açar'; $('tWa').setAttribute('aria-disabled',dis?'true':'false'); $('tWa').href=!dis&&nx?waUrl(nx.tel,encodeURIComponent(doldur(TOP.tpl,nx.m,tutarOf(nx)))):'#';
+  const G=topGorunen(), se=G.filter(c=>c.checked).length; $('tHep').checked=!!G.length&&se===G.length; $('tHep').indeterminate=se>0&&se<G.length; $('tHep').disabled=!G.length;
+  const o=s[0]||TOP.hed[0]; $('tPrev').textContent=o?doldur(TOP.tpl,o.m,tutarOf(o)):''; }
 $('tList').addEventListener('change',topSay);
+$('tHep').onchange=e=>{ topGorunen().forEach(c=>c.checked=e.target.checked); topSay(); };
+$('tAra').oninput=()=>{ const q=gdNz($('tAra').value); $('tList').querySelectorAll('label').forEach(l=>l.hidden=!!l.dataset.sil||!l.dataset.ad.includes(q)); topSay(); };
 $('tKal').addEventListener('click',e=>{ const b=e.target.closest('[data-tgeri]'); if(!b||!TOP) return; const m=find(b.dataset.tgeri); if(!m) return; write(m.cid,{m:{[m.id]:TOP.tur==='tsk'?{tsk:'',tskAtla:''}:{asama:{[TOP.ay]:{[TOP.sid]:null}}}}}); toast(m.ad.slice(0,40)+': listeye geri alındı.'); const tur=TOP.tur, sid=TOP.sid; setTimeout(()=>topAc(tur==='tsk'||tur==='fb'?tur:'adim',tur==='tsk'||tur==='fb'?undefined:sid),300); });
 $('tList').addEventListener('click',e=>{ const b=e.target.closest('[data-tkal]'); if(!b||!TOP) return; e.preventDefault(); e.stopPropagation(); const x=TOP.hed[+b.dataset.tkal]; if(!x) return; const t=new Date().toLocaleString('sv-SE');
   write(x.m.cid,{m:{[x.m.id]:TOP.tur==='tsk'?{tsk:bugun(),tskAtla:bugun()}:{asama:{[TOP.ay]:{[TOP.sid]:{t,k:'atla'}}}}}}); setTimeout(topKalCiz,300);
-  const r=b.closest('label'); const c=r.querySelector('input'); c.checked=false; c.disabled=true; r.style.display='none'; topSay(); toast(x.m.ad.slice(0,40)+': listeden kaldırıldı, bu mesaj gönderilmeyecek.'); });
+  const r=b.closest('label'); const c=r.querySelector('input'); c.checked=false; c.disabled=true; r.dataset.sil='1'; r.hidden=true; topSay(); toast(x.m.ad.slice(0,40)+': listeden kaldırıldı, bu mesaj gönderilmeyecek.'); });
 function isaretle(x,k,topla){ const t=new Date().toLocaleString('sv-SE'), n=k==='wa-toplu'?x.tel:k==='sms-toplu'?smsNolar(x.m).join(','):k==='mail-toplu'?[].concat(x.mail||[]).join(','):''; const d=TOP.tur==='tsk'?{tsk:bugun(),son:{t,k,n}}:{asama:{[TOP.ay]:{[TOP.sid]:{t,k}}},son:{t,k,n}}; if(!topla) return write(x.m.cid,{m:{[x.m.id]:d}}); (topla[x.m.cid]=topla[x.m.cid]||{})[x.m.id]=d; }
 $('tMail').onclick=async()=>{ const s=secili().filter(x=>x.mail.length); if(!s.length) return; durdur=false; $('tMail').disabled=true; $('tKapat').textContent='Durdur';
   const D=$('tDur'); D.hidden=false; let ok=0, hata=0, son='';
@@ -2337,12 +2349,12 @@ $('tMail').onclick=async()=>{ const s=secili().filter(x=>x.mail.length); if(!s.l
     catch(e){ hata++; son=MAILERR[e&&e.code]||('Kod: '+(e&&e.code||'bilinmiyor')); if(['server_not_connected','needs_reauth','not_granted','consent_required','not_in_manifest','blocked_by_policy','capability_disabled','approval_required'].includes(e&&e.code)) break; }
     await new Promise(r=>setTimeout(r,800)); }
   D.textContent=ok+' e-posta gönderildi'+(hata?', '+hata+' gönderilemedi. '+son:'.')+(durdur?' Durduruldu.':'')+(hata?' Gönderilip gönderilmediğini Gmail "Gönderilmiş" klasöründen kontrol edin.':'');
-  $('tKapat').textContent='Kapat'; durdur=false; setTimeout(()=>{ if($('dTop').open) topAc(TOP.tur); $('tDur').hidden=false; $('tDur').textContent=D.textContent; },600); };
+  $('tKapat').textContent='Kapat'; durdur=false; setTimeout(()=>{ if($('dTop').open) topAc(TOP.tur,TOP.tur==='adim'?TOP.sid:undefined); $('tDur').hidden=false; $('tDur').textContent=D.textContent; },600); };
 $('tSms').onclick=()=>{ const s=secili().filter(x=>!x.m.barter&&smsNolar(x.m).length); let n=0;
   let f=0; const topla={}; s.forEach(x=>{ const k=smsEkle(x.m,doldur(TOP.tpl,x.m,tutarOf(x)),TOP.tur==='adim'?TOP.sid:TOP.tur); if(k){ n+=k; f++; isaretle(x,'sms-toplu',topla); } });
   Object.entries(topla).forEach(([cid,m])=>write(cid,{m}));
   toast(f+' firmanın '+n+' numarasına SMS kuyruğa eklendi.'); setTimeout(()=>{ if($('dTop').open) topAc(TOP.tur,TOP.tur==='adim'?TOP.sid:undefined); },600); };
-$('tWa').addEventListener('click',e=>{ const el=$('tWa'); if(el.getAttribute('href')==='#'||el.getAttribute('aria-disabled')==='true'){ e.preventDefault(); return; } const s=secili().filter(x=>x.tel); const x=s[TOP.waI]; if(!x){ e.preventDefault(); return; } isaretle(x,'wa-toplu'); TOP.waI++; setTimeout(topSay,400); });
+$('tWa').addEventListener('click',e=>{ const el=$('tWa'); if(el.getAttribute('href')==='#'||el.getAttribute('aria-disabled')==='true'){ e.preventDefault(); return; } const x=secili().find(y=>y.tel&&!TOP.waG.has(y.m.id)); if(!x){ e.preventDefault(); return; } isaretle(x,'wa-toplu'); TOP.waG.add(x.m.id); setTimeout(topSay,400); });
 $('tKapat').onclick=()=>{ if($('tKapat').textContent==='Durdur'){ durdur=true; return; } $('dTop').close(); };
 $('tkGon').onclick=()=>topAc('adim');
 $('vHat').addEventListener('click',e=>{ const g=e.target.closest('[data-gon]'); if(g){ topAc('adim',g.dataset.gon); return; }
