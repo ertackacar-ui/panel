@@ -96,11 +96,11 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=186"></script>
+<script src="moduller.js?v=187"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=186">
+<link rel="stylesheet" href="kalip.css?v=187">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -644,7 +644,7 @@ button,select,.bar input[type=search],label input,label textarea,label select,.d
 .gb3.soru{align-items:start}
 @media (max-width:640px){  .ned select{padding-inline:8px 4px;font-size:16px;letter-spacing:-.02em} }
 /* Genel Bakış (karar 191): ayrıntı kartları altta ve açılır kapanır; üzerine gelince geçişli renk (renk firma sahibinin) */
-:root{--gecis:linear-gradient(90deg,#896eef,#a46de6 50%,#cb6ad8);--gecis-fg:#0b1424}
+:root{--gecis:linear-gradient(90deg,#896eef,#a46de6 50%,#cb6ad8);--gecis-fg:#fff}
 .gb3.soru{grid-template-columns:minmax(0,1fr);gap:12px}
 @media (min-width:1000px){ .sk .gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px} .sk .gl>.bos{grid-column:1/-1} }
 details.sk>summary{min-height:68px}
@@ -682,7 +682,7 @@ details.hk>summary:hover{background:var(--idle-soft)}
 .side .nv svg{width:21px;height:21px;stroke-width:2.1}
 .side .nv:hover,.side .nv[aria-current=true]{background:var(--gecis);color:var(--gecis-fg)}
 .side .nv[aria-current=true]{font-weight:700}
-.side .nv:hover em,.side .nv[aria-current=true] em{background:rgba(255,255,255,.6);color:var(--gecis-fg)}
+.side .nv:hover em,.side .nv[aria-current=true] em{background:rgba(255,255,255,.24);color:var(--gecis-fg)}
 .nv .ok{margin:0 4px 0 2px!important}
 .sb-f{gap:2px;padding:4px 0 8px;margin-left:20px;border-left:1px solid var(--line);padding-left:10px}
 .sf,.sf.sf-b{min-height:34px;align-items:center;padding:5px 8px;font-size:13px}

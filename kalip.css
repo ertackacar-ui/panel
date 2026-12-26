@@ -11,7 +11,7 @@
   --bg: #FFFAEF; --surface: #FFFFFF; --line: #E6DFCE; --fg: #15223B; --muted: #455671; --quiet: #596985; --idle-soft: #F8F0DD;
   --send: #6045B4; --send-fg: #FFFFFF; --send-soft: #ECE8F8; --tk1: #4361EE; --tk4: #9B5DE5;
   --good: #12805c; --warn: #8a5a00; --warn-soft: #fbf0d6; --bad: #b0307e; --bad-soft: #fbe3f2; --bar: #7a5ce6; --bar-soft: #eee9fd;
-  --gecis: linear-gradient(90deg, #896eef, #a46de6 50%, #cb6ad8); --gecis-fg: #0b1424;
+  --gecis: linear-gradient(90deg, #896eef, #a46de6 50%, #cb6ad8); --gecis-fg: #fff;
   /* role labels (decisions 707 and 708): one colour and one text colour per role, drawn as a flat soft fill; --et-notr is the label with no role (never beige) */
   --et-notr: #EEF1F7; --e-d: 15%; --e-dolgu-s: 32%;
   --er: #D92D20; --er-y: #B42318; --ey: #0E9F6E; --ey-y: #0A6B49; --es: #E5A100; --es-y: #7A5200; --em: #7A5CE6; --em-y: #5B3FD1; --ep: #D6409F; --ep-y: #B0277F;
