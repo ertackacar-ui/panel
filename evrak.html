@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Hat İptali Evrakı · Dijital Santral</title>
+<title>Hat Evrakı · Dijital Santral</title>
 <link rel="stylesheet" href="fonts/google-sans.css">
 <style>
-/* The page a customer opens to send signed papers (decision 820): take the operator's form, sign it, send the original to us by cargo, write the
+/* The page a customer opens to send signed papers (decisions 820, 821): take the operator's form, sign it, send the original to us by cargo, write the
    tracking number and add a picture. No login: the key in the link is the pass. Everything from the server is written as text. Look: firma.html. */
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -63,18 +63,19 @@ button.kop{margin-top:10px}.yuk{margin:8px 0 0;font-size:13px;line-height:18px;c
 <main>
   <div class="durum" id="durum"><b>Form Yükleniyor…</b></div>
   <article id="sayfa" hidden>
-    <p class="ust">Hat İptali Evrakı</p>
+    <p class="ust" id="ustY">Hat Evrakı</p>
     <h1 id="firma"></h1>
     <p id="bilgi">Formu indirip imzalayın, aslını bize kargolayın ve takip numarasını bu sayfadan iletin.</p>
     <div class="serit"></div>
     <div class="tamam" id="tamam" role="status" hidden><i aria-hidden="true"></i><span><b id="tb"></b><p id="tp"></p></span></div>
     <form id="f" novalidate>
-      <fieldset><legend>1. İptal Edilecek Hatlar</legend><p class="ip" id="opY"></p><ul class="hat" id="hatlar"></ul><p class="uyari" style="margin:12px 0 0">İptal edilen numara geri alınamayabilir. Listede yanlış bir numara varsa formu doldurmadan bize yazın.</p></fieldset>
-      <fieldset><legend>2. Formu İndirin ve İmzalayın</legend><p class="ip">Şirketseniz kaşeleyip imzalayın, şahıssanız imzalayın.</p><a class="ac" id="indir" rel="noopener">İptal Formunu İndir</a></fieldset>
-      <fieldset><legend>3. Aslını Bize Kargolayın</legend><p class="ip">İmzalı formun aslını ve şirket evraklarınızı aşağıdaki adrese gönderin. Operatöre biz iletiriz.</p><p class="kutu" id="adres"></p><button type="button" class="sade kop" id="kopya">Adresi Kopyala</button></fieldset>
+      <fieldset><legend id="l1">1. İptal Edilecek Hatlar</legend><p class="ip" id="opY"></p><ul class="hat" id="hatlar"></ul><dl class="kayit" id="taraf" style="margin-top:12px" hidden><dt>Devreden</dt><dd id="trA"></dd><dt>Devralan</dt><dd id="trB"></dd></dl><p class="uyari" id="uyr" style="margin:12px 0 0">İptal edilen numara geri alınamayabilir. Listede yanlış bir numara varsa formu doldurmadan bize yazın.</p></fieldset>
+      <fieldset><legend>2. Formu İndirin ve İmzalayın</legend><p class="ip" id="imzaY">Şirketseniz kaşeleyip imzalayın, şahıssanız imzalayın.</p><a class="ac" id="indir" rel="noopener">İptal Formunu İndir</a></fieldset>
+      <fieldset><legend>3. Aslını Bize Kargolayın</legend><p class="ip" id="kargoY">İmzalı formun aslını ve şirket evraklarınızı aşağıdaki adrese gönderin. Operatöre biz iletiriz.</p><p class="kutu" id="adres"></p><button type="button" class="sade kop" id="kopya">Adresi Kopyala</button></fieldset>
       <fieldset><legend>4. Kargo Bilgisi</legend><p class="ip"><b>Takip numarası zorunludur;</b> takip numarası paylaşılmayan evraklar için işlem başlatılmaz.</p><div class="eks"><label class="al">Kargo Firması <span class="zor">*</span><select id="kargo"><option value="">Seçin</option><option>Yurtiçi Kargo</option><option>Aras Kargo</option><option>MNG / DHL eCommerce</option><option>Sürat Kargo</option><option>PTT Kargo</option><option>UPS</option><option>HepsiJet</option><option value="diger">Diğer</option></select></label><label class="al">Takip Numarası <span class="zor">*</span><input type="text" id="takip" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><label class="al tam" id="digL" hidden>Kargo Firmasının Adı <span class="zor">*</span><input type="text" id="diger" maxlength="60" autocomplete="off"></label></div></fieldset>
-      <fieldset><legend>5. Evrakların Fotoğrafı</legend><div class="eks"><label class="al">İmzalı Form <span class="zor">*</span><input type="file" id="d_imzali" accept="application/pdf,image/jpeg,image/png"></label><label class="al">Şirket Evrakları (Vergi Levhası, İmza Sirküleri)<input type="file" id="d_evrak" accept="application/pdf,image/jpeg,image/png" multiple></label></div><p class="soluk">PDF ya da fotoğraf, her biri en fazla 10 MB; şirket evrakı en fazla 5 dosya.</p><p class="yuk" id="yuk" hidden></p></fieldset>
-      <fieldset><legend>6. Gönderen Yetkili</legend><div class="eks"><label class="al">Adınız Soyadınız <span class="zor">*</span><input type="text" id="ad" maxlength="80" autocomplete="name"></label><label class="al">Göreviniz<input type="text" id="gorev" maxlength="60" autocomplete="organization-title"></label></div></fieldset>
+      <fieldset><legend>5. Evrakların Fotoğrafı</legend><div class="eks"><label class="al">İmzalı Form <span class="zor">*</span><input type="file" id="d_imzali" accept="application/pdf,image/jpeg,image/png"></label><label class="al"><span id="evY">Şirket Evrakları (Vergi Levhası, İmza Sirküleri)</span><input type="file" id="d_evrak" accept="application/pdf,image/jpeg,image/png" multiple></label></div><p class="soluk">PDF ya da fotoğraf, her biri en fazla 10 MB; şirket evrakı en fazla 5 dosya.</p><p class="yuk" id="yuk" hidden></p></fieldset>
+      <fieldset id="alanF" hidden><legend>6. Devralan Yetkili</legend><p class="ip">Devrin tamamlanması için bu kişinin e-Devlet onayı gerekecek; gerektiğinde kendisini ararız.</p><div class="eks"><label class="al">Adı Soyadı <span class="zor">*</span><input type="text" id="alAd" maxlength="80" autocomplete="off"></label><label class="al">Cep Telefonu <span class="zor">*</span><input type="text" id="alTel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="05xx xxx xx xx"></label></div></fieldset>
+      <fieldset><legend id="l6">6. Gönderen Yetkili</legend><div class="eks"><label class="al">Adınız Soyadınız <span class="zor">*</span><input type="text" id="ad" maxlength="80" autocomplete="name"></label><label class="al">Göreviniz<input type="text" id="gorev" maxlength="60" autocomplete="organization-title"></label></div></fieldset>
       <p class="hata" role="alert" hidden></p><button id="gonder">Gönder</button>
       <p class="soluk" style="margin:0">Gönderiminiz tarihi, saati ve internet adresinizle (IP) birlikte kaydedilir.</p>
     </form>
@@ -87,26 +88,31 @@ button.kop{margin-top:10px}.yuk{margin:8px 0 0;font-size:13px;line-height:18px;c
   const $ = (id) => document.getElementById(id), el = (tag, yazi) => { const e = document.createElement(tag); if (yazi !== undefined) e.textContent = yazi; return e; }, EN = 10 * 1024 * 1024;
   const durum = (b, m) => { $('durum').replaceChildren(el('b', b), m || ''); $('durum').hidden = false; $('sayfa').hidden = true; };
   const tamam = (b, m) => { $('tb').textContent = b; $('tp').textContent = m; $('tamam').hidden = false; $('f').hidden = true; $('bilgi').textContent = ''; document.querySelector('main').scrollTo(0, 0); };
-  const ALINDI = (f, t) => tamam('Evrak Bilginiz Alındı', `${f} ${t} takip numarasıyla kargonuzu bekliyoruz. Evrak bize ulaşınca operatöre ileteceğiz; iptal tamamlanınca size e-postayla bildireceğiz.`);
+  const ALINDI = (f, t) => tamam('Evrak Bilginiz Alındı', `${f} ${t} takip numarasıyla kargonuzu bekliyoruz. Evrak bize ulaşınca operatöre ileteceğiz; işlem tamamlanınca size e-postayla bildireceğiz.`);
   const duz = (s) => s.replace(/\s+/g, ' ').trim(), telYaz = (n) => n.replace(/^90(\d{3})(\d{3})(\d{2})(\d{2})$/, '0$1 $2 $3 $4'), buyukAd = (s) => s.toLocaleLowerCase('tr').replace(/(^|\s)(\S)/g, (_, a, b) => a + b.toLocaleUpperCase('tr')).replace(/^Nac /, 'NAC ');
+  let devir = false;
   const yuklenen = new Set();   // files already on the server: a second press after an error does not send them again
   let imzaliVar = false; const yukYaz = (L) => { imzaliVar = L.some((x) => /İmzalı Form/.test(x)); $('yuk').textContent = L.length ? `Bize ulaşan dosya: ${L.length}` + (imzaliVar ? ' (imzalı form dahil)' : '') : ''; $('yuk').hidden = !L.length; };
   $('kargo').onchange = () => { $('digL').hidden = $('kargo').value !== 'diger'; };
   $('kopya').onclick = async () => { let ok = true; try { await navigator.clipboard.writeText($('adres').textContent); } catch { ok = false; } $('kopya').textContent = ok ? 'Kopyalandı' : 'Kopyalanamadı, elle seçin'; setTimeout(() => { $('kopya').textContent = 'Adresi Kopyala'; }, 2500); };
   $('f').addEventListener('input', () => { document.querySelector('.hata').hidden = true; });
-  const HATA = { closed: 'Bu form artık kapalı. Değişiklik için ' + YAZ, invalid: 'Bilgiler kabul edilmedi. Lütfen kontrol edip yeniden deneyin.', no_tracking: 'Kargo takip numarası eksik ya da yanlış görünüyor. Kargo fişindeki numarayı yazın.', no_paper: 'İmzalı formun fotoğrafını ya da PDF\'ini ekleyin.', too_big: 'Dosya 10 MB\'tan büyük. Daha küçük bir dosya seçin.', bad_type: 'Yalnız PDF, JPG ya da PNG dosyası yükleyebilirsiniz.' };
+  const HATA = { closed: 'Bu form artık kapalı. Değişiklik için ' + YAZ, invalid: 'Bilgiler kabul edilmedi. Lütfen kontrol edip yeniden deneyin.', no_tracking: 'Kargo takip numarası eksik ya da yanlış görünüyor. Kargo fişindeki numarayı yazın.', no_contact: 'Devralan yetkilinin adını, soyadını ve cep telefonunu yazın.', no_paper: 'İmzalı formun fotoğrafını ya da PDF\'ini ekleyin.', too_big: 'Dosya 10 MB\'tan büyük. Daha küçük bir dosya seçin.', bad_type: 'Yalnız PDF, JPG ya da PNG dosyası yükleyebilirsiniz.' };
   const gonder = async (url, o) => { const r = await fetch(url, { method: 'POST', ...o }), d = await r.json().catch(() => ({})); if (!r.ok || !d.ok) throw new Error(d.code || 'x'); };
   $('f').addEventListener('submit', async (ev) => { ev.preventDefault(); const h = document.querySelector('.hata'), b = $('gonder'), n = (x, a) => { h.textContent = x; h.hidden = false; a?.focus(); };
     const firma = $('kargo').value === 'diger' ? duz($('diger').value) : $('kargo').value, takip = $('takip').value.replace(/[\s.-]/g, '').toUpperCase(), ad = duz($('ad').value), form = $('d_imzali').files[0], ek = [...$('d_evrak').files];
     if (firma.length < 2) return n('Kargo firmasını seçin.', $('kargo').value === 'diger' ? $('diger') : $('kargo')); if (!/^[A-Z0-9]{6,40}$/.test(takip) || !/\d{4}/.test(takip)) return n(HATA.no_tracking, $('takip'));
     if (!form && !imzaliVar) return n(HATA.no_paper, $('d_imzali')); if (ek.length > 5) return n('Şirket evrakı olarak en fazla 5 dosya seçin.', $('d_evrak')); if (form?.size > EN) return n(HATA.too_big, $('d_imzali')); if (ek.some((x) => x.size > EN)) return n(HATA.too_big, $('d_evrak'));
+    const alAd = duz($('alAd').value), alTel = $('alTel').value.replace(/\D/g, '').replace(/^0?(?=5\d{9}$)/, '90');
+    if (devir && (alAd.length < 5 || !/ /.test(alAd))) return n(HATA.no_contact, $('alAd')); if (devir && !/^905\d{9}$/.test(alTel)) return n('Devralan yetkilinin cep telefonu eksik ya da yanlış görünüyor.', $('alTel'));
     if (ad.length < 5 || !/ /.test(ad)) return n('Adınızı ve soyadınızı yazın.', $('ad'));
     h.hidden = true; b.disabled = true;
     try { const L = [...(form ? [['imzali', form]] : []), ...ek.map((x) => ['evrak', x])].filter(([, x]) => !yuklenen.has(x)); let s = 0;
       for (const [t, x] of L) { b.textContent = `Dosya Yükleniyor… ${++s} / ${L.length}`; await gonder(`${API}?k=${k}&dosya=${t}`, { headers: { 'content-type': 'application/octet-stream' }, body: x }); yuklenen.add(x); }
-      b.textContent = 'Gönderiliyor…'; await gonder(API, { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k, ad, gorev: duz($('gorev').value), kargo_firma: firma, takip_no: takip }) }); ALINDI(firma, takip); }
+      b.textContent = 'Gönderiliyor…'; await gonder(API, { headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k, ad, gorev: duz($('gorev').value), kargo_firma: firma, takip_no: takip, ...(devir ? { devralan_kisi: alAd, devralan_tel: alTel } : {}) }) }); ALINDI(firma, takip); }
     catch (e) { b.disabled = false; b.textContent = 'Gönder'; n(HATA[e.message] || 'Gönderilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.'); } });
-  function ciz(d) { $('firma').textContent = d.firma || ''; $('durum').hidden = true; $('sayfa').hidden = false; if (d.durum === 'alindi') return ALINDI(d.kargo_firma, d.takip_no); if (d.durum !== 'acik') return tamam('Form Kapalı', 'Şu an sizden beklediğimiz bir evrak yok. Sorularınız için ' + YAZ);
+  function ciz(d) { devir = d.tur === 'devir'; $('ustY').textContent = devir ? 'Hat Devri Evrakı' : 'Hat İptali Evrakı';
+    if (devir) { $('l1').textContent = '1. Devredilecek Hatlar'; $('indir').textContent = 'Devir Formunu İndir'; $('uyr').textContent = 'Listede ya da firma adlarında bir yanlışlık varsa formu doldurmadan bize yazın.'; $('trA').textContent = d.firma || ''; $('trB').textContent = d.devralan || ''; $('taraf').hidden = false; $('imzaY').textContent = 'Devreden ve devralan ayrı ayrı imzalar. Şirket olan taraf ayrıca kaşe basar.'; $('kargoY').textContent = 'İmzalı formun aslını ve iki firmanın şirket evraklarını aşağıdaki adrese gönderin. Operatöre biz iletiriz.'; $('evY').textContent = 'İki Firmanın Evrakları (Vergi Levhası, İmza Sirküleri)'; $('alanF').hidden = false; $('l6').textContent = '7. Gönderen Yetkili'; }
+    $('firma').textContent = d.firma || ''; $('durum').hidden = true; $('sayfa').hidden = false; if (d.durum === 'alindi') return ALINDI(d.kargo_firma, d.takip_no); if (d.durum !== 'acik') return tamam('Form Kapalı', 'Şu an sizden beklediğimiz bir evrak yok. Sorularınız için ' + YAZ);
     $('opY').textContent = d.operator ? `Bu hatlar ${buyukAd(d.operator)} üzerinde kayıtlı.` : ''; $('opY').hidden = !d.operator; $('hatlar').replaceChildren(...d.numaralar.map((x) => el('li', telYaz(x)))); $('adres').textContent = d.adres || ''; $('indir').href = `${API}?k=${k}&bos=1`; yukYaz(d.yuklenen || []); }
   if (!/^[0-9a-f]{48}$/.test(k)) return durum('Bağlantı Geçersiz', 'Lütfen e-postadaki düğmeye yeniden tıklayın ya da ' + YAZ);
   fetch(API + '?k=' + k).then((r) => r.ok ? r.json() : Promise.reject(r.status)).then(ciz).catch((e) => durum(e === 404 ? 'Form Bulunamadı' : 'Form Açılamadı', e === 404 ? 'Bu bağlantı artık geçerli değil. Bize ' + YAZ : 'İnternet bağlantınızı kontrol edip sayfayı yenileyin.'));
