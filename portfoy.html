@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=191">
-<script src="moduller.js?v=191"></script>
+<link rel="stylesheet" href="kalip.css?v=192">
+<script src="moduller.js?v=192"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -235,8 +235,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .ik{width:16px;height:16px;flex:none;vertical-align:-3px}
 .kan{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
 .kan i{display:inline-flex;align-items:center;gap:2px;font-style:normal;font-variant-numeric:tabular-nums}
-#dTop .foot button{display:inline-flex;align-items:center;gap:6px;text-decoration:none}#dTop .foot .ds-dugme{display:inline-flex}
-#dTop .foot .ds-dugme[aria-disabled="true"]{opacity:.45;pointer-events:none}
 .smsl{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto;border-top:1px solid var(--line);padding-top:10px}
 .smsl .si{display:flex;gap:10px;align-items:center;font-size:13px}
 .smsl .si span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -308,9 +306,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .tbl th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line)}
 .tbl td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap} .tbl td.n,.tbl th.n{text-align:right}
 .tbl tr.on td{background:var(--send-soft)}
-.tlist{max-height:min(54vh,520px);overflow:auto;border:1px solid var(--line);border-radius:10px} .tlist:focus-visible{outline-offset:2px}
-#dTop .tlist label{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer} #dTop .tlist label:last-child{border-bottom:0} #dTop .tlist label:has(input:not(:checked)) :is(.ta,.tt b){color:var(--muted);font-weight:400} #dTop .tlist label:has(input:disabled){cursor:default} .tlist label[hidden]{display:none!important}
-.tlist .ta{min-width:0;font-size:14px;line-height:20px;font-weight:700;overflow-wrap:anywhere} .tlist .td{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:2px;font-size:13px;line-height:18px;font-weight:400;color:var(--muted)} .tlist .tt{display:flex;align-items:center;gap:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap} #dTop .tust{display:flex;align-items:center;gap:12px;flex-wrap:wrap} #dTop .tust>input{flex:1;min-width:180px} #dTop .tust label{font-weight:500;padding-left:15px} #dTop h3:focus{outline:none} #tKal:empty{display:none} .tornek>summary{cursor:pointer;color:var(--send);font-size:14px;font-weight:500} .tornek>pre{margin-top:8px}
 .c-krit{background:var(--fg)} .p-krit{background:var(--fg);color:var(--bg)}
 .c-bar{background:var(--muted)} .p-bar{background:var(--et-notr);color:var(--fg);border:1px solid var(--muted)}
 .c-send{background:var(--send)} .c-bad{background:var(--bad)} .c-warn{background:var(--warn)} .c-good{background:var(--good)}
@@ -391,7 +386,6 @@ svg text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
 .pill{border-radius:4px;padding:1px 7px;font-size:12px;font-weight:500}
 #fEdit input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad-soft)}
 .tkal-w details{margin-top:8px;font-size:13px} .tkal-w summary{cursor:pointer;color:var(--muted);padding:4px 0} .tkal-r{display:flex;align-items:center;gap:8px;padding:5px 4px;border-bottom:1px dashed var(--line)} .tkal-r span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .tkal-r button{padding:2px 8px;font-size:11px}
-@media (max-width:640px){ #dTop .tust label{padding-left:13px} #dTop .tlist label{padding:10px 12px;gap:2px 10px} #dTop .tlist label .tt{flex-direction:column;align-items:flex-end;gap:2px;align-self:start} #dTop .foot .grow{flex:1 0 100%} #dTop .foot .ds-dugme{flex:1 1 auto;justify-content:center} }
 .hl-wrap{grid-column:1/-1;display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
 .hl-g h4{margin:0 0 6px;font-size:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .hl-g h4 small{font-weight:400;color:var(--muted)}
