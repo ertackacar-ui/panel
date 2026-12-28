@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=197">
-<script src="moduller.js?v=197"></script>
+<link rel="stylesheet" href="kalip.css?v=198">
+<script src="moduller.js?v=198"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2170,7 +2170,7 @@ function cihazKart(cid, mid) {
       <label>Bağlı Dahili<input name="dahili_no" value="${esc(c?.dahili_no || '')}"></label></div>
     <div class="pf-g3"><label>Alış Tarihi<input name="alis_tarihi" type="date" value="${esc(c?.alis_tarihi || '')}"></label><label>Garanti Bitişi<input name="garanti_bitis" type="date" value="${esc(c?.garanti_bitis || '')}"></label>
       <label>Nasıl Verildi<select name="verilis"><option value="">Seçilmedi</option>${Object.entries(VR).map(([k, l]) => `<option value="${k}" ${(c?.verilis || (c?.kiralik ? 'kiralik' : '')) === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
-    ${yon() ? `<div class="pf-g2"><label>Alış Fiyatı (TL, + KDV)${t?.alis_fiyati ? ` · KDV Dahil ${tl(t.alis_fiyati * 1.2)}` : ''}${t?.ortak_id ? ` · ${esc(Ortak.adi(t.ortak_id))}, ${esc(Ortak.OD[t.odeme] || '')}` : ''}<input name="alis_fiyati" type="number" step="0.01" value="${t?.alis_fiyati ?? ''}"></label><label>Aylık Kira Bedeli<input name="kira_bedeli" type="number" step="0.01" value="${t?.kira_bedeli ?? ''}"></label></div>` : ''}
+    ${yon() ? `<div class="pf-g2"><label>Alış Fiyatı (TL, + KDV)${t?.alis_fiyati ? ` · KDV Dahil ${tl(t.alis_fiyati * 1.2)}` : ''}${t?.ortak_id ? ` · ${esc(Ortak.adi(t.ortak_id))}, ${esc(Ortak.odeme(t))}` : ''}<input name="alis_fiyati" type="number" step="0.01" value="${t?.alis_fiyati ?? ''}"></label><label>Aylık Kira Bedeli<input name="kira_bedeli" type="number" step="0.01" value="${t?.kira_bedeli ?? ''}"></label></div>` : ''}
     <label>Açıklama<input name="aciklama" value="${esc(c?.aciklama || '')}"></label>
     ${c ? `<h4>Cihazın Geçmişi</h4><div>${S.hareket.filter((h) => h.cihaz_id === cid).sort((a, b) => b.zaman.localeCompare(a.zaman)).map((h) => `<div class="pf-sat"><span>${h.konum === 'yolda' ? 'Firmaya Bağlandı' : KN[h.konum] || esc(h.konum)}${h.musteri_id ? ' · ' + esc(S.musteri.find((m) => m.id === h.musteri_id)?.ad || '') : ''}</span><span style="color:var(--muted)">${new Date(h.zaman).toLocaleDateString('tr-TR')}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Kayıt yok</span>'}</div>` : ''}
     <div class="note" id="kHata" hidden></div>
@@ -4196,20 +4196,20 @@ const Ortak = (() => {
   // bought at the supplier: the devices enter the depot with their price; the MAC addresses are read later from the label photos
   function aldim(id) { const u = O.urun.find((x) => x.id === id), d = $('#dlg'); if (!u) return;
     const k = kod(u.ad), ad = u.model || (k && modeller().find((m) => kod(m) === k)) || u.ad, tur = u.tur || (/DECT/i.test(u.ad) ? 'dect' : /kulakl[ıi]k|headset/i.test(u.ad) ? 'kulaklik' : /mikrotik|router|teltonika/i.test(u.ad) ? 'vpn' : 'telefon');
-    const var_ = Object.keys(OD).filter((x) => u[x] != null), ilk = var_.includes('taksit') ? 'taksit' : var_[0], bugun = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' }), yuv = (n) => n == null ? '' : (Math.round(n * 100) / 100).toFixed(2);
+    const SEC = Object.keys(OD).flatMap((x) => x === 'taksit' ? [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => ['taksit:' + n, n + ' Taksit']) : [[x, OD[x]]]), ilk = u.taksit != null ? 'taksit:3' : Object.keys(OD).find((x) => u[x] != null), od = (v) => v.split(':'), bugun = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' }), yuv = (n) => n == null ? '' : (Math.round(n * 100) / 100).toFixed(2);
     d.innerHTML = `<form class="dlg" id="fAl"><h3>Aldım, Stoka Ekle</h3><p class="or-p">${esc(ortakOf(u)?.ad || '')} · ${esc(u.ad)}</p>
       <div class="pf-g3"><label>Kaç Adet<input name="adet" type="number" min="1" max="200" step="1" required inputmode="numeric"></label>
-        <label>Ödeme<select name="odeme">${var_.map((x) => `<option value="${x}" ${x === ilk ? 'selected' : ''}>${OD[x]}</option>`).join('')}</select></label>
-        <label>Birim Fiyat (TL, KDV Dahil)<input name="fiyat" type="number" min="0.01" step="0.01" required value="${yuv(kd(lira(u, ilk)))}"></label></div>
+        <label>Ödeme<select name="odeme">${SEC.map(([x, l]) => `<option value="${x}" ${x === ilk ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label>Birim Fiyat (TL, KDV Dahil)<input name="fiyat" type="number" min="0.01" step="0.01" required placeholder="Ödediğiniz" value="${yuv(kd(lira(u, od(ilk)[0])))}"></label></div>
       <label>Cihaz Adı (Marka ve Model)<input name="model" required list="orL" value="${esc(ad)}"><datalist id="orL">${modeller().map((x) => `<option value="${esc(x)}">`).join('')}</datalist></label>
       <div class="pf-g2"><label>Cihaz Türü<select name="tur">${Object.entries(CTUR).map(([x, l]) => `<option value="${x}" ${x === tur ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label>Alış Tarihi<input name="tarih" type="date" max="${bugun}" value="${bugun}" required></label></div>
       <div class="or-top" id="orTop" aria-live="polite"></div><div id="orIb"></div>
       <div class="note" id="kHata" hidden></div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ds-dugme" id="kKapat">Kapat</button><button class="ds-dugme ana">Stoka Ekle</button></div></form>`;
-    const f = $('#fAl'), top = () => { const n = Number(f.adet.value) * Number(f.fiyat.value); $('#orTop').innerHTML = n > 0 ? `<span>Ödenecek (KDV Dahil)</span><b>${tlk(n)}</b><span>KDV Hariç</span><b>${tlk(n / KDV)}</b>` : ''; };
+    const f = $('#fAl'), top = () => { const n = Number(f.adet.value) * Number(f.fiyat.value), k = od(f.odeme.value)[1]; $('#orTop').innerHTML = n > 0 ? `<span>Ödenecek (KDV Dahil)</span><b>${tlk(n)}</b>${k ? `<span>${k} Taksit, Ayda</span><b>${tlk(n / k)}</b>` : ''}<span>KDV Hariç</span><b>${tlk(n / KDV)}</b>` : ''; };
     const iban = () => { $('#orIb').innerHTML = f.odeme.value === 'havale' ? hesapLer(ortakOf(u)) : ''; }; iban();
-    f.oninput = top; f.odeme.onchange = () => { f.fiyat.value = yuv(kd(lira(u, f.odeme.value))); top(); iban(); }; $('#kKapat').onclick = () => d.close();
+    f.oninput = top; f.odeme.onchange = () => { f.fiyat.value = yuv(kd(lira(u, od(f.odeme.value)[0]))); top(); iban(); }; $('#kKapat').onclick = () => d.close();
     f.onsubmit = async (e) => { e.preventDefault(); const n = $('#kHata'), b = $('.ana', f); b.disabled = true;
-      try { const a = await api.rpc('portfoy_ortak_aldim', { p_urun: u.id, p_adet: Number(f.adet.value), p_model: f.model.value.trim(), p_tur: f.tur.value, p_odeme: f.odeme.value, p_fiyat: Math.round(Number(f.fiyat.value) / KDV * 100) / 100, p_tarih: f.tarih.value });
+      try { const a = await api.rpc('portfoy_ortak_aldim', { p_urun: u.id, p_adet: Number(f.adet.value), p_model: f.model.value.trim(), p_tur: f.tur.value, p_odeme: od(f.odeme.value)[0], p_taksit: Number(od(f.odeme.value)[1]) || null, p_fiyat: Math.round(Number(f.fiyat.value) / KDV * 100) / 100, p_tarih: f.tarih.value });
         d.close(); await yukle(); ciz(); uyar(`${a} cihaz depoya eklendi. Cihazlar gelince MAC adreslerini Cihazlar ve Stok'ta Fotoğraftan Ekle ile okutun.`, true); }
       catch (x) { n.textContent = x?.message || 'Kaydedilemedi.'; n.hidden = false; b.disabled = false; } };
     if (!d.open) d.showModal(); f.adet.focus(); }
@@ -4241,7 +4241,7 @@ const Ortak = (() => {
     if (t.dataset.oriban != null) ibanlar(); else if (t.dataset.ortus != null) tus(); else if (t.dataset.oryapis != null) yapistir().catch(hata); else if (t.dataset.oraldim) aldim(t.dataset.oraldim); else if (!String(window.getSelection())) ac(t.dataset.orac).catch(hata); });
   document.addEventListener('change', (e) => { if (e.target.id === 'orMk') { mk = e.target.value; ciz(); } if (e.target.id === 'orSt') { stk = e.target.value; ciz(); } });
   window.Portfoy.gorunumEkle('ortak', ekran);
-  return { kod, OD, adi: (id) => O.ortak.find((o) => o.id === id)?.ad || '' };
+  return { kod, odeme: (t) => t.taksit_sayisi ? t.taksit_sayisi + ' Taksit' : OD[t.odeme] || '', adi: (id) => O.ortak.find((o) => o.id === id)?.ad || '' };
 })();
 
 </script>
