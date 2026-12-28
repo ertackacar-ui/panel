@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dijital Santral Omnichannel </title>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=192">
+<link rel="stylesheet" href="kalip.css?v=193">
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.OMNI_CANLI=true</script>
@@ -784,7 +784,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
    Text follows Tasarım Standardı v3: 28/36 page title, 20/28 section, 16/24 card title and body, 14/20 list and buttons, 13/18 time.
    List rows and message text are 14/20 on purpose (owner, 23 Dec 2026: "biraz büyük oldu", decision 674), below the standard's 16; titles stay.
    Colours come from the shared theme (teal --send, purple --tk2, amber --warn, pink --bad); green is never used here. */
-:root{--tk2:#7a5ce6}
+:root{--tk2:#7a5ce6;--mus:var(--tk1,#4361ee);--biz:var(--tk4,#9b5de5)}   /* who wrote: the customer blue, we purple (decision 836) */
 .o-i{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .o-i.k{width:16px;height:16px}
 .o-gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -836,27 +836,25 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
   .app .mhead>.sag{order:2;margin-left:0;display:flex;align-items:center;gap:4px}
 }
 
-/* channel strip */
-.o-serit{flex:none;display:flex;align-items:center;gap:12px;min-width:0;margin:18px 0 19px}
-.o-kn{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
-.o-kn::-webkit-scrollbar{display:none}
-.o-kb{flex:none;display:inline-flex;align-items:center;gap:10px;height:41px;padding:0 14px;border:1px solid transparent;border-radius:10px;background:none;color:var(--muted);font:500 14px/20px var(--sans);cursor:pointer;white-space:nowrap}
-.o-kb em{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--idle-soft);color:var(--muted);font:500 13px/22px var(--sans);font-style:normal;text-align:center;font-variant-numeric:tabular-nums}
+/* channels: icons only, above the list (owner, 27 Dec 2026: "simgesi olsa yeter") */
+.o-kn{flex:none;display:flex;gap:6px;padding:0 14px 12px}
+.o-kb{position:relative;flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0;border:1px solid transparent;border-radius:10px;background:none;color:var(--muted);cursor:pointer}
+.o-kb em{position:absolute;top:2px;left:calc(50% + 5px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--et-notr,var(--idle-soft));color:var(--fg);font:500 11px/16px var(--sans);font-style:normal;text-align:center;font-variant-numeric:tabular-nums}
 .o-kb:hover{color:var(--fg)}
 .o-kb[aria-pressed=true]{background:var(--send-soft);border-color:color-mix(in srgb,var(--send) 38%,transparent);color:var(--send)}
-.o-kb[aria-pressed=true] em{background:color-mix(in srgb,var(--send) 22%,transparent);color:var(--send)}
-.o-kb.yok{opacity:.62}
-.o-serit>.sag{margin-left:auto;display:flex;gap:11px;flex:none}
+.o-kb[aria-pressed=true] em{background:var(--send);color:var(--send-fg)}
+.o-kb.yok{opacity:.4}
+.app .o-kb[aria-pressed=true]:hover{border-color:transparent!important;background:linear-gradient(var(--send-soft),var(--send-soft)) padding-box,linear-gradient(var(--surface),var(--surface)) padding-box,var(--gecis) border-box!important}
 
 /* the two columns */
-.o-ana{flex:1;min-height:0;display:grid;grid-template-columns:372px minmax(0,1fr);gap:16px}
+.o-ana{flex:1;min-height:0;margin-top:18px;display:grid;grid-template-columns:372px minmax(0,1fr);gap:16px}
 .o-pan{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
 .o-lb{flex:none;display:flex;align-items:center;gap:8px;padding:9px 12px 0 18px}
 .o-kuyw{position:relative;min-width:0;flex:0 1 auto;display:flex}
 .o-kuyw .o-i{position:absolute;right:2px;top:10px;pointer-events:none;color:var(--muted)}
 .o-kuy{appearance:none;-webkit-appearance:none;min-width:0;max-width:100%;height:36px;padding:0 28px 0 0;border:0;border-radius:8px;background:none;color:var(--fg);font:500 20px/28px var(--sans);text-overflow:ellipsis;cursor:pointer}
 .o-kuy option{font-size:14px}
-.o-lb>.o-ikb{margin-left:auto}
+.o-lb>.o-menu{margin-left:auto}.o-lb{gap:2px}
 .o-ara{display:block;flex:none;position:relative;margin:5px 14px 12px}
 .o-ara .o-i{position:absolute;left:14px;top:10px;color:var(--muted);pointer-events:none}
 .o-ara input{width:100%;height:41px;padding:0 12px 0 44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--fg);font:400 14px/20px var(--sans)}
@@ -866,19 +864,22 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-suz button{flex:none;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--fg);font:500 13px/18px var(--sans);cursor:pointer}
 .o-suz button.t{border-color:transparent;color:var(--send)}
 .o-sl{flex:1;min-height:0;overflow:auto;padding:0 10px 10px}
-.o-sat{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:12px;width:100%;padding:15px 16px 15px 12px;border:1px solid transparent;border-radius:10px;background:none;color:var(--fg);font:400 14px/20px var(--sans);text-align:left;cursor:pointer}
+.o-sat{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:12px;width:100%;padding:12px 16px 12px 12px;border:1px solid transparent;border-radius:10px;background:none;color:var(--fg);font:400 14px/20px var(--sans);text-align:left;cursor:pointer}
 .o-sat+.o-sat::before{content:"";position:absolute;left:8px;right:8px;top:-1px;border-top:1px solid var(--line)}
 .o-sat.sel{--sbg:color-mix(in srgb,var(--send) 6%,var(--surface));background:linear-gradient(var(--sbg),var(--sbg)) padding-box,linear-gradient(120deg,#5470fe,#a66ce6 50%,#ff66c4) border-box}
 .o-sat.sel::before,.o-sat.sel+.o-sat::before{display:none}
 .o-sat:hover:not(.sel){background:var(--idle-soft)}
 .o-ki{width:34px;height:34px;border-radius:50%;background:var(--idle-soft);color:var(--muted);display:flex;align-items:center;justify-content:center;flex:none}
 .o-ki .o-i{width:18px;height:18px}
-.o-sat>.o-ki{grid-row:1/4}
-.o-sat.sel>.o-ki{background:var(--send-soft);color:var(--send)}
+.o-sat>.o-ki{grid-row:1/5}
+.o-sat{--kr:var(--mus)}.o-sat.biz{--kr:var(--biz)}
+.o-sat>.o-ki{background:color-mix(in srgb,var(--kr) 14%,var(--surface));color:color-mix(in srgb,var(--kr) 78%,var(--fg))}
 .o-sat b{min-width:0;font-weight:500;font-size:14px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .o-sat time{font-size:13px;line-height:20px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .o-sat.sel time{color:var(--send)}
-.o-sat .on{grid-column:2/4;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o-sat .on{grid-column:2/4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o-sat .oz{grid-column:2;font-size:13px;line-height:18px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o-sat .oz i{font-style:normal;font-weight:700;color:color-mix(in srgb,var(--biz) 78%,var(--fg))}
 .o-sat .alt{grid-column:2;display:flex;align-items:center;gap:10px;min-width:0;margin-top:7px;font-size:13px;line-height:18px;color:var(--muted)}
 .o-sat .alt>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .o-nk{grid-column:3;align-self:center;justify-self:end;width:8px;height:8px;border-radius:50%;background:var(--send)}
@@ -891,54 +892,70 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-gb p{margin:2px 0 0;font-size:16px;line-height:24px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .o-gb .br{flex:none;display:flex;align-items:center;gap:11px;padding-top:2px}
 .o-gb .br .o-btn,.o-eb>.o-btn:not(.pf-geri){min-width:138px}
-.o-serit>.sag .o-btn{padding:0 22px}
-.o-oz5 .o-btn{min-width:172px}
 .o-geri{display:none}
-.o-oz5{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.5fr) auto;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
-.o-oz5>div{min-width:0;padding:0 26px;border-left:1px solid var(--line)}
-.o-oz5>div:first-child{padding-left:0;border-left:0}
-.o-oz5>div:last-child{padding-right:0;border-left:0}
-.o-oz5 .et{display:flex;align-items:center;gap:9px;font-size:14px;line-height:20px;color:var(--muted)}
-.o-oz5 .et .o-i{width:17px;height:17px}
-.o-oz5 strong{display:block;margin-top:6px;font-weight:400;font-size:16px;line-height:24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.o-oz5 .akt .et{color:var(--send)}
+.o-oz5{flex:none;display:flex;align-items:center;gap:8px 22px;min-width:0;padding:9px 24px;border-bottom:1px solid var(--line);font-size:14px;line-height:20px}
+.o-oz5>div{display:flex;align-items:center;gap:8px;min-width:0}
+.o-oz5>div:last-child{margin-left:auto;flex:none}
+.o-oz5 .et{flex:none;display:flex;align-items:center;gap:7px;color:var(--muted)}
+.o-oz5 .et .o-i{width:16px;height:16px}
+.o-oz5 strong{min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .o-oz5 .gec strong{color:var(--er-y,var(--warn))}
 .o-zc{flex:1;min-height:0;overflow:auto;padding:16px 24px 6px}
 .o-gun{display:flex;align-items:center;gap:16px;margin:4px 0 14px;font:500 14px/20px var(--sans);color:var(--muted)}
 .o-gun::after{content:"";flex:1;border-top:1px solid var(--line)}
-.o-ol{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:16px;padding-bottom:18px}
-.o-ol::before{content:"";position:absolute;left:16.5px;top:34px;bottom:0;border-left:1px solid var(--line)}
-.o-ol:last-child::before{display:none}
-.o-ol>.o-ki{background:var(--surface);border:1px solid var(--line);color:var(--send);z-index:1}
+.o-ol{margin-bottom:12px}
 .o-ol .ic{min-width:0}
-.o-ol header{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:baseline;gap:12px;font:500 16px/24px var(--sans)}
-.o-ol header span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.o-ol header small{font-weight:400;font-size:13px;color:var(--muted);margin-left:8px}
-.o-ol header time{flex:none;font:400 13px/24px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
-.o-ol .kn{margin-top:2px;font-size:14px;line-height:20px;color:var(--muted)}
-.o-ol .mt{margin-top:4px;font-size:14px;line-height:20px;color:color-mix(in srgb,var(--fg) 82%,var(--muted));white-space:pre-wrap;overflow-wrap:anywhere}
-.o-ol .tk{display:flex;align-items:baseline;gap:6px 32px;flex-wrap:wrap;margin-top:4px}
-.o-ol .tk .mt{margin:0;flex:0 1 auto;min-width:0}
-.o-ol .tk .ekr{margin:0;flex:none}
-.o-ol .mt.kisa{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
-.o-ol .ekr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:6px;font-size:14px;line-height:20px;color:var(--muted)}
-.o-ol .ekr span{display:inline-flex;align-items:center;gap:8px}
-.o-ol.son .ic{margin:-8px 0 0;padding:14px 18px 16px;border:1px solid color-mix(in srgb,var(--send) 30%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--send) 8%,var(--surface))}
-.o-ol.son header span{color:var(--send)}
-.o-ol.son .mt{color:var(--fg)}
-.o-ol.not .ic{margin:-8px 0 0;padding:12px 16px 14px;border:1px dashed color-mix(in srgb,var(--warn) 60%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--warn) 8%,var(--surface))}
-.o-ol.not>.o-ki,.o-ol.not header span{color:var(--warn)}
-.o-ol.sis{padding-bottom:14px}
-.o-ol.sis>.o-ki{color:var(--muted);width:34px;height:24px;border:0;background:var(--surface)}
-.o-ol.sis .ic{font-size:14px;line-height:24px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+.o-ol header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:500 14px/20px var(--sans)}
+.o-ol header span{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.o-ol header .o-i{width:16px;height:16px}
+.o-ol header small{font-weight:400;font-size:13px;color:var(--muted)}
+.o-ol time{flex:none;font:400 13px/20px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.o-ol .mt{margin-top:4px;font-size:14px;line-height:20px;white-space:pre-wrap;overflow-wrap:anywhere}
+.o-ol.not .ic{padding:12px 16px 14px;border:1px dashed color-mix(in srgb,var(--warn) 60%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--warn) 8%,var(--surface))}
+.o-ol.not header span{color:var(--warn)}
+.o-ol.sis .ic{font-size:13px;line-height:18px;color:var(--muted);display:flex;justify-content:center;gap:12px}
+/* one mail: the band says who wrote it, the page below is the mail itself */
+.o-ml{--kr:var(--mus);margin-bottom:12px;border:1px solid color-mix(in srgb,var(--kr) 34%,var(--line));border-radius:12px;background:var(--surface);overflow:hidden}
+.o-ml.biz{--kr:var(--biz)}
+.o-mlb{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:9px 16px 9px 12px;border:0;color:var(--fg);font:400 14px/20px var(--sans);text-align:left;cursor:pointer;background:color-mix(in srgb,var(--kr) 9%,var(--surface))}
+.o-mlb:hover{background:color-mix(in srgb,var(--kr) 15%,var(--surface))}
+.o-mlb:focus-visible{outline:2px solid var(--kr);outline-offset:-2px;border-radius:12px}
+.o-mlb .o-avt{width:36px;height:36px;font-size:13px;background:color-mix(in srgb,var(--kr) 24%,var(--surface));color:color-mix(in srgb,var(--kr) 70%,var(--fg))}
+.o-mlb .k{flex:1;min-width:0}
+.o-mlb .u{display:flex;align-items:center;gap:10px;min-width:0}
+.o-mlb b{min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o-mlb .u em{flex:none;font:500 12px/18px var(--sans);font-style:normal;color:color-mix(in srgb,var(--kr) 74%,var(--fg))}
+.o-mlb small{display:block;font-size:13px;line-height:18px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o-mlb .sg{flex:none;display:flex;align-items:center;gap:12px;color:var(--muted)}
+.o-mlb .sg .o-i{width:16px;height:16px}
+.o-mlb .sg span{display:inline-flex;align-items:center;gap:4px;font-size:13px}
+.o-mlb time{font-size:13px;line-height:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.o-mlg{padding:16px 20px 18px}
+.o-mlg .mt{font-size:14px;line-height:22px;white-space:pre-wrap;overflow-wrap:anywhere}
+.o-mlg .mt .pa{display:block;height:10px}
+.o-ifr{color-scheme:light;--bag:color-mix(in srgb,var(--mus) 80%,var(--fg));display:block;width:100%;height:80px;border:0;background:transparent;color:var(--fg)}
+.o-ifr.kagit{box-sizing:border-box;width:calc(100% + 24px);margin:-4px -12px;padding:12px;background:#fff;border-radius:8px}   /* a mail with its own colours is read on white paper, day and night */
+.o-url{color:color-mix(in srgb,var(--mus) 82%,var(--fg));text-decoration:underline;text-underline-offset:2px}
+.o-eski{white-space:normal}
+.o-eski>summary{display:inline-block;margin-top:10px;padding:0 10px;border-radius:9px;background:var(--idle-soft);color:var(--muted);font:700 12px/18px var(--sans);cursor:pointer;list-style:none}
+.o-eski>summary::-webkit-details-marker{display:none}
+.o-eski>div{margin-top:8px;padding-left:14px;border-left:2px solid var(--line);color:var(--muted);white-space:pre-wrap}
+#soUst,#soAlt,#epUst,#epAlt{display:contents}
+#ekDlg{width:min(1000px,calc(100vw - 32px));max-width:none}
+.o-ekb{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.o-ekb h3{flex:1;min-width:0;margin:0;font:700 16px/24px var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ekGor iframe{display:block;width:100%;height:min(76vh,900px);border:0;border-radius:8px;background:#fff}
+#ekGor img{display:block;max-width:100%;max-height:76vh;margin:0 auto;border-radius:8px}
 .o-yz{flex:none;display:flex;flex-direction:column;margin:8px 22px 22px;border:1px solid var(--line);border-radius:12px}
 .o-yz:focus-within{border-color:var(--send)}
-.o-yu{display:flex;align-items:center;gap:14px;min-width:0;height:50px;padding:0 10px 0 16px;border-bottom:1px solid var(--line)}
+.o-yz textarea:is(:focus,:not(:placeholder-shown)){min-height:120px!important}
+@media (prefers-reduced-motion:reduce){.o-yz textarea{transition:none!important}}
+.o-yu{display:flex;align-items:center;gap:14px;min-width:0;height:42px;padding:0 10px 0 16px;border-bottom:1px solid var(--line)}
 .o-yu .kn{display:inline-flex;align-items:center;gap:9px;flex:none;color:var(--send);font:500 14px/20px var(--sans);white-space:nowrap}
 .o-yu .al{flex:1;min-width:0;padding-left:14px;border-left:1px solid var(--line);font-size:14px;line-height:20px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .o-icb{flex:none;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--muted);font:500 14px/20px var(--sans);cursor:pointer}
 .o-icb[aria-pressed=true]{background:var(--warn-soft);color:var(--warn)}
-.o-yz textarea{display:block;width:100%;min-height:72px;max-height:30vh;padding:14px 18px 6px;border:0;background:none;color:var(--fg);font:400 16px/24px var(--sans);resize:none;outline:none}
+.o-yz textarea{display:block;width:100%;min-height:46px;max-height:30vh;padding:12px 18px 6px;transition:min-height .16s ease-out;border:0;background:none;color:var(--fg);font:400 16px/24px var(--sans);resize:none;outline:none}
 .o-ya{display:flex;align-items:center;gap:4px;min-width:0;flex-wrap:wrap;padding:2px 14px 12px}
 .o-ya>.o-btn.main{margin-left:auto;min-width:128px}
 .o-ar{display:inline-flex;flex-direction:row;align-items:center;gap:8px;height:36px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--muted);font:500 14px/20px var(--sans);cursor:pointer;white-space:nowrap}
@@ -1016,27 +1033,12 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-eo b{font-weight:500}
 .o-eo .gec{color:var(--er-y,var(--warn))}
 .o-eo>.o-lnk{margin-left:auto;padding-left:16px}
-.o-em{padding:22px 26px 24px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.o-emh{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.o-avt{flex:none;width:44px;height:44px;border-radius:50%;background:var(--send-soft);color:var(--send);display:flex;align-items:center;justify-content:center;font:500 14px/1 var(--sans)}
-.o-emh .k{flex:1;min-width:0;font-size:14px;line-height:20px;color:var(--muted);overflow-wrap:anywhere}
-.o-emh .k b{font:500 16px/24px var(--sans);color:var(--fg);margin-right:10px}
-.o-emh time{flex:none;font-size:14px;line-height:20px;color:var(--muted);margin-right:8px;white-space:nowrap}
-.o-emm{padding:18px 4px 2px;font-size:16px;line-height:24px;white-space:pre-wrap;overflow-wrap:anywhere}
-.o-emm details{margin-top:12px;white-space:normal}
-.o-emm summary{cursor:pointer;color:var(--send);font:500 14px/20px var(--sans)}
-.o-emm details>div{margin-top:8px;padding-left:14px;border-left:2px solid var(--line);color:var(--muted);white-space:pre-wrap}
-.o-emm .pa,.o-esk .pa{display:block;height:10px}
-.o-dosl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}
-.o-dos{display:inline-flex;align-items:center;gap:12px;max-width:100%;padding:10px 16px;border:1px solid var(--line);border-radius:10px;font:500 14px/20px var(--sans)}
-.o-dos .o-i{color:var(--send)}
-.o-dos span{overflow-wrap:anywhere}
-.o-esk{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 22px}
-.o-esk>summary{padding:14px 0;cursor:pointer;font:500 14px/20px var(--sans);color:var(--muted)}
-.o-esk article{padding:14px 0;border-top:1px solid var(--line)}
-.o-esk article header{display:flex;justify-content:space-between;gap:12px;font:500 14px/20px var(--sans)}
-.o-esk article header time{font-weight:400;font-size:13px;color:var(--muted)}
-.o-esk article div{margin-top:6px;font-size:16px;line-height:24px;white-space:pre-wrap;overflow-wrap:anywhere;color:color-mix(in srgb,var(--fg) 82%,var(--muted))}
+.o-avt{flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font:500 14px/1 var(--sans)}
+.o-dosl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.o-dos{display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:500 14px/20px var(--sans);text-align:left;cursor:pointer}
+.o-dos .o-i{color:var(--muted);width:18px;height:18px}
+.o-dos span{min-width:0;overflow-wrap:anywhere}
+.o-dos small{color:var(--muted);font-weight:400;white-space:nowrap}
 .o-ey{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 4px -6px}
 .o-ey h3{margin:0;display:flex;align-items:center;gap:12px;color:var(--send);font:500 16px/24px var(--sans)}
 .o-ey span{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--muted)}
@@ -1051,18 +1053,12 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-ea .sag{margin-left:auto;display:flex;gap:11px}
 .o-ea .sag .o-btn.main{min-width:140px}
 
-@media (max-width:1180px) and (min-width:900px){.o-ana{grid-template-columns:320px minmax(0,1fr)}.o-oz5>div{padding:0 16px}.o-gb .br .o-btn span,.o-serit>.sag .o-btn span{display:none}}
+@media (max-width:1180px) and (min-width:900px){.o-ana{grid-template-columns:320px minmax(0,1fr)}.o-gb .br .o-btn span,.o-oz5 .et{font-size:0;gap:0}.o-gb .br .o-btn span{display:none}}
 @media (max-width:899px){
   .o-marka,.o-ben{display:none}
-  .o-serit{margin:10px 0 12px;gap:8px}
-  .o-serit>.sag{gap:6px}
-  .o-serit>.sag .o-btn{width:40px;padding:0}
-  .o-serit>.sag .o-btn span{display:none}
-  .o-kn{margin-left:-16px;padding-left:16px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);padding-right:20px}
-  .o-kb{height:40px;padding:0 12px;gap:8px}
-  .o-ana{grid-template-columns:minmax(0,1fr);height:calc(100dvh - 48px - 66px - 16px);flex:none;margin-bottom:16px}
-  .app:has(.o-ana.acik) .o-serit{display:none}
-  .o-ana.acik{height:calc(100dvh - 48px - 28px);margin-top:12px}
+  .o-ana{grid-template-columns:minmax(0,1fr);height:calc(100dvh - 48px - 24px);flex:none;margin:12px 0}
+  .o-oz5{padding:9px 16px;gap:6px 14px}.o-oz5>div:first-child,.o-oz5>div:nth-child(3){display:none}.o-oz5>.akt{flex:1}.o-genis{display:none!important}
+  .o-mlb{padding:9px 12px;gap:10px}.o-mlb .u{gap:4px 8px;flex-wrap:wrap}.o-mlg{padding:14px 14px 16px}
   .o-ana:not(.acik)>.o-gor,.o-ana.acik>.o-lst{display:none}
   .o-geri{display:inline-flex}
   .o-gb{padding:12px 12px 12px 8px;gap:4px;flex-wrap:wrap}
@@ -1073,15 +1069,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
   .o-gb h2{flex-wrap:wrap;gap:4px 10px}
   .o-gb h2>span:first-child{white-space:normal}
   .o-gb .br .o-btn,.o-eb>.o-btn:not(.pf-geri){min-width:0;width:44px}
-  .o-oz5 .o-btn{min-width:0;width:100%;padding:0 10px}
-  .o-ol header{flex-wrap:nowrap}
-  .o-oz5{grid-template-columns:1fr 1fr;gap:12px 0;padding:12px 16px}
-  .o-oz5>div{padding:0 12px}
-  .o-oz5>div:nth-child(3){padding-left:0;border-left:0}
-  .o-oz5>div:last-child{padding:0 0 0 12px;border-left:1px solid var(--line);align-self:end}
-  .o-oz5 strong{white-space:normal}
   .o-zc{padding:12px 16px 4px}
-  .o-ol{column-gap:12px}
   .o-yz{margin:6px 10px 10px}
   .o-ya>.o-btn.main{min-width:104px}
   .o-cek,.o-cek.dar{width:100vw;border-left:0}
@@ -1096,9 +1084,6 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
   .o-eo{flex-direction:column;align-items:stretch;padding:8px 16px}
   .o-eo>span{padding:6px 0;border-left:0}
   .o-eo>.o-lnk{margin:6px 0 4px;padding:0}
-  .o-em{padding:16px}
-  .o-emh{flex-wrap:wrap;gap:10px}
-  .o-emh time{order:5;flex-basis:100%;margin:0}
   .o-ef{padding:4px 16px 16px}
   .o-fr{grid-template-columns:64px minmax(0,1fr)}
   .o-fr .sg{grid-column:2;padding-bottom:8px}
@@ -1116,6 +1101,10 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-ikb,.o-lnk,.o-icb,.o-ar,.o-adb,.o-menu>div button{background:none!important;border:0!important}
 .o-ikb:hover,.o-menu>div button:hover{background:var(--idle-soft)!important}
 .o-icb[aria-pressed=true]{background:var(--warn-soft)!important}
+.o-mlb{border:0!important;background:color-mix(in srgb,var(--kr) 9%,var(--surface))!important}
+.o-mlb:hover{background:color-mix(in srgb,var(--kr) 15%,var(--surface))!important}
+.o-mlb,.o-mlb:hover,.o-dos,.o-dos:hover{color:var(--fg)!important}
+.o-dos{background:var(--surface)!important;border:1px solid var(--line)!important}
 .o-kb,.o-sat{background:none!important;border:1px solid transparent!important}
 .o-kb[aria-pressed=true]{background:var(--send-soft)!important;border-color:color-mix(in srgb,var(--send) 38%,transparent)!important}
 .o-sat:hover:not(.sel){background:var(--idle-soft)!important}
@@ -1125,7 +1114,6 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-ckp button[aria-pressed=true]{background:var(--send)!important;border-color:var(--send)!important}
 .o-ar select{display:inline-block;width:58px!important;min-height:0;padding:0!important;border:0!important;background:none!important}
 .o-kuy{border:0!important;background:none!important;padding:0 28px 0 0!important}
-.o-ol .mt.tek{-webkit-line-clamp:1}
 .o-ar{color:var(--muted)!important}
 .o-ar:hover{color:var(--fg)!important}
 .o-ar.vurgu{color:var(--tk2)!important}
@@ -1137,12 +1125,11 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .app .mhead .mod.mod.mod{font-size:28px!important;line-height:36px;letter-spacing:0}
 .app .wrap.wrap :is(.o-gb h2,.o-eb h2){font-size:20px;line-height:28px;font-weight:500}
 .app .wrap.wrap .o-ey h3{font-size:16px;line-height:24px;font-weight:500}
-.app .wrap.wrap .o-ol header small{font-size:13px}
 @media (max-width:899px){.app .mhead .mod.mod.mod{font-size:18px!important;line-height:48px}}
 
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=192" defer></script>
+<script src="moduller.js?v=193" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1175,7 +1162,6 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 <main class="wrap">
   <div class="mhead"><button type="button" class="tog" id="mMenu" aria-label="Menüyü Aç" title="Menü" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="ph"><h1>Gelen Kutusu</h1><span class="sub" id="phS"></span></div><div class="mod">Omnichannel</div><span class="o-marka" id="marka">Dijital Santral</span><div class="sag"><div class="kur" id="kur"><span>$ <b>–</b></span><span>€ <b>–</b></span></div><button type="button" class="tog tema" id="tema2" title="Gece / gündüz" aria-label="Gece veya gündüz görünümüne geç"><span class="t-gun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="t-gece"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg></span></button><button type="button" class="tog" id="ayar2" title="Ayarlar" aria-label="Ayarlar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><span class="o-ben"><span id="benAd"></span><i id="benAv" aria-hidden="true"></i></span></div></div>
   <section id="ozet" hidden></section>
-  <div class="o-serit" id="serit"></div>
   <div class="o-ana" id="grid">
     <section class="o-pan o-lst" id="liste" aria-label="Konu Listesi"></section>
     <section class="o-pan o-gor" id="sohbet" aria-label="Görüşme"></section>
@@ -1218,6 +1204,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
   <div class="sag"><div class="o-z">Karşı Tarafın Göreceği Mail</div><div id="fmOn"></div></div></div></div>
   <div class="o-df"><button class="o-btn" data-fm="kapat">Kapat</button><button class="o-btn main" data-fm="yerlestir">Cevaba Yerleştir</button></div>
 </dialog>
+<dialog class="o-dlg" id="ekDlg"><div class="o-ekb"><h3 id="ekAdi"></h3><a class="o-btn" id="ekInd" href="#">İndir</a><button type="button" class="o-btn" data-ekkapat>Kapat</button></div><div id="ekGor"></div></dialog>
 <dialog class="o-dlg" id="gDlg">
   <div class="o-dh"><h2>Teknik Ekibe Görev</h2></div>
   <div class="o-db"><label>Konu<input class="o-in" id="gKonu" maxlength="190"></label><label>Görev Metni<textarea class="o-ta" id="gMetin" style="min-height:220px"></textarea></label>
@@ -1256,9 +1243,8 @@ temaIsaret(); mq.addEventListener&&mq.addEventListener('change',temaIsaret);
 let gorunum='kutu';
 // Three views of the one page: 'kutu' the two columns, 'eposta' the wide e-mail view of the chosen topic, 'ozet' Genel Bakış.
 // The e-mail view has its own address (#eposta=<topic id>), so it can be opened directly and Geri brings the list back as it was.
-let epMsg=-1;
-function gorunumSec(g){ gorunum=g; if(g!=='eposta') epMsg=-1;
-  $('ozet').hidden=g!=='ozet'; $('grid').hidden=g!=='kutu'; $('serit').hidden=g!=='kutu'; $('epv').hidden=g!=='eposta';
+function gorunumSec(g){ gorunum=g;
+  $('ozet').hidden=g!=='ozet'; $('grid').hidden=g!=='kutu'; $('epv').hidden=g!=='eposta';
   document.querySelector('.ph h1').textContent=g==='ozet'?'Genel Bakış':'Gelen Kutusu';
   document.querySelector('.mhead .mod').textContent=g==='eposta'?'E-posta':'Omnichannel';
   document.querySelectorAll('.side .nv[data-k]').forEach(b=>b.setAttribute('aria-current',b.dataset.k===(g==='ozet'?'Özet':'Talepler')));
@@ -1378,40 +1364,55 @@ function kartMetin(metin, on) {
 }
 
 // Mail forms of the inbox. {Alan} = asked on screen; {Hitap} ("Ayşe Hanım") gives "Sayın Ayşe Hanım," and may stay empty ("Merhaba,"). Text marks: see kart.js.
-const SON='\n\nSaygılarımızla,\nDijital Santral Operasyon Ekibi';
+// The owner's own language (decision 838): short, plain sentences like the job card's messages. A mail never carries an offer price; yearly payment is two free months.
+const SON='\n\nİyi çalışmalar dileriz.\n\nSaygılarımızla,\nDijital Santral Operasyon Ekibi';
 const FORMLAR={
+ 'Talep Karşılama':{
+  'Talebinizi Aldık':'Sayın {Hitap},\n\n**{Talep Konusu}** talebinizi aldık, teşekkür ederiz.\n\nİnceleyip size bu e-posta üzerinden dönüş yapacağız. Eklemek istediğiniz bir bilgi olursa yanıt yazmanız yeterlidir.'+SON,
+  'Talebinizi E-posta ile İletin':'Sayın {Hitap},\n\nTalebinizin kaybolmaması ve doğru ekibe hemen ulaşması için **info@dijitalsantral.com** adresine e-posta göndermenizi rica ederiz.\n\n## E-postanın Konusuna Ne Yazmalısınız\n- Firma adınız ve talebiniz\n- Örnek: ==Örnek Ekspertiz · Anons Değişikliği==\n\nE-postanız ulaşınca işleminizi başlatır, aynı yazışmadan size bilgi veririz.'+SON,
+  'VPN Talebi Alındı':'Sayın {Hitap},\n\nVPN talebinizi aldık.\n\nBağlantıyı yalnız sizin izin verdiğiniz kişilere açıyoruz. Bunun için size kısa bir onay formu göndereceğiz; kişilerin adını ve cep telefonunu bu forma yazmanız yeterlidir.\n\n> Güvenliğiniz için lütfen e-postada şifre paylaşmayın.'+SON,
+  'Hat İptal Talebi Alındı':'Sayın {Hitap},\n\nHat iptal talebinizi aldık.\n\nİptal Edilecek Hat :: {Numara}\n\nHattın bağlı olduğu operatörden iptal formunu istiyoruz. Form bize ulaşınca size ileteceğiz; şu an yapmanız gereken bir işlem yok.\n\n! İptal edilen numara geri alınamayabilir. Numarada bir yanlışlık varsa lütfen hemen yazın.'+SON,
+  'Hat Devri Talebi Alındı':'Sayın {Hitap},\n\nHat devir talebinizi aldık.\n\nDevredilecek Hat :: {Numara}\nHattı Devralacak Firma :: {Devralan Firma}\n\nOperatörden devir formunu istiyoruz. Form bize ulaşınca size ileteceğiz. Devir sırasında devralan yetkilinin e-Devlet onayı da gerekecek.\n\nBilgilerde bir yanlışlık varsa bu e-postayı yanıtlamanız yeterlidir.'+SON,
+  'Toplu SMS Talebi Alındı':'Sayın {Hitap},\n\nToplu SMS talebinizi aldık.\n\nBaşvurunun nasıl yapılacağını, gerekli evrakları ve paket fiyatlarını size ayrı bir e-posta ile gönderiyoruz. Paketiniz, ödemeniz tamamlandıktan sonra tanımlanır.'+SON,
+  'Dahili Ekleme: Bilgi İste':'Sayın {Hitap},\n\nYeni dahili talebinizi aldık. Tanımlayabilmemiz için şu bilgileri yazmanızı rica ederiz:\n\n1. Dahiliyi kullanacak kişinin adı\n2. Masa telefonu, bilgisayar ya da cep telefonu: hangisinden kullanacak\n3. Hangi bölümün çağrıları bu dahilide çalsın\n4. Dış arama yapacak mı\n\nPaketinizin dahili sayısı yetmiyorsa size önce fiyat bilgisi vereceğiz.'+SON,
+  'Çağrı Sırası: Bilgi İste':'Sayın {Hitap},\n\nÇağrı sırası ve yönlendirme talebinizi aldık. Doğru ayarlayabilmemiz için şu bilgileri yazmanızı rica ederiz:\n\n1. Hangi numara ya da hangi tuş için değişecek\n2. Çağrı sırayla kimlerde çalsın (ad ve dahili)\n3. Hepsi aynı anda mı, sırayla mı çalsın\n4. Kimse açmazsa arama nereye gitsin'+SON,
+  'Yeni Cihaz: Bilgi İste':'Sayın {Hitap},\n\nCihaz talebinizi aldık. Size doğru ürünü önerebilmemiz için şu bilgileri yazmanızı rica ederiz:\n\n1. Kaç adet cihaz istiyorsunuz\n2. Masa telefonu mu, kablosuz telefon mu, kulaklık mı\n3. Cihazların kullanılacağı yerde internet kablosu var mı\n4. Teslimat adresi, teslim alacak kişinin adı ve telefonu\n\nBilgiler gelince teklifinizi göndereceğiz.'+SON},
  'Teklif ve Onay':{
-  'Teklif Gönderimi':'Sayın {Hitap},\n\nGörüşmemiz için teşekkür ederiz. Konuştuğumuz çözümü ve fiyatları **ekteki teklif dosyasında** sunuyoruz.\n\n## Teklif Özeti\nTek Seferlik Ücretler :: {Tek Seferlik Tutar} TL\nAylık Hizmet Bedeli :: {Aylık Tutar} TL\n= Genel Toplam :: {Genel Toplam} TL\n\nTeklifi uygun bulursanız ==onayınızı bu e-postaya yanıt olarak== iletmeniz yeterlidir. Onayınızın ardından gereken belgeleri ve kurulum adımlarını paylaşacağız.'+SON,
-  'Onay İsteği':'Sayın {Hitap},\n\n**{Teklif Konusu}** için hazırladığımız teklif ektedir. İnceleyip ==onayınızı bu e-postaya yanıt olarak== iletmenizi rica ederiz.\n\nDeğiştirilmesini istediğiniz bir yer varsa yazmanız yeterlidir.'+SON,
-  'Teklif Hatırlatma':'Sayın {Hitap},\n\n{Teklif Tarihi} tarihinde ilettiğimiz teklifle ilgili düşüncenizi öğrenmek isteriz. Sormak istediğiniz bir konu varsa yardımcı olmaktan memnuniyet duyarız.\n\nUygun bulursanız ==bu e-postaya onay yazmanız== yeterlidir.'+SON,
-  'Teklif İçin Bilgi':'Sayın {Hitap},\n\nİlginiz için teşekkür ederiz. Size en doğru teklifi hazırlayabilmemiz için aşağıdaki bilgileri paylaşmanızı rica ederiz:\n\n1. Firma adınız ve bulunduğunuz il\n2. Kaç kişi telefon kullanacak (dahili sayısı)\n3. Mevcut numaralarınız taşınacak mı, hangi operatördesiniz\n4. Masa telefonu mu, bilgisayar ve cepten kullanım mı istiyorsunuz'+SON},
+  'Teklif İçin Bilgi':'Sayın {Hitap},\n\nİlginiz için teşekkür ederiz. Size uygun teklifi hazırlayabilmemiz için şu bilgileri yazmanızı rica ederiz:\n\n1. Firma adınız ve bulunduğunuz il\n2. Kaç kişi telefon kullanacak\n3. Numaralarınız taşınacak mı, şu an hangi operatördesiniz\n4. Masa telefonu mu, bilgisayar ve cep telefonu mu kullanmak istiyorsunuz'+SON,
+  'Teklifiniz Hazırlanıyor':'Sayın {Hitap},\n\nBilgileriniz için teşekkür ederiz. Teklifinizi hazırlıyoruz ve **{Gün}** günü e-posta ile göndereceğiz.\n\nTeklifi açıp inceledikten sonra aynı e-postadaki düğmeden onaylayabileceksiniz.'+SON,
+  'Teklif Hatırlatma':'Sayın {Hitap},\n\n{Teklif Tarihi} tarihinde gönderdiğimiz teklifi inceleme fırsatınız oldu mu?\n\nSormak ya da değiştirmek istediğiniz bir yer varsa yazmanız yeterlidir. Uygun bulursanız ==teklif e-postasındaki düğmeden onaylayabilirsiniz==.'+SON,
+  'Teklif Değişikliği Alındı':'Sayın {Hitap},\n\nTeklifte istediğiniz değişikliği aldık:\n\n> {Değişiklik}\n\nYeni teklifinizi hazırlayıp göndereceğiz. Önceki teklifi dikkate almamanızı rica ederiz.'+SON},
  'Evrak ve Kurulum':{
-  'Belge ve Kargo Bilgisi İste':'Sayın {Hitap},\n\nOnayınız için teşekkür ederiz. İşlemlere başlayabilmemiz için aşağıdaki bilgi ve belgeleri **bu e-postaya yanıt olarak** göndermenizi rica ederiz.\n\n## 1. Taşınacak Numara\n- Alan koduyla birlikte, birden fazla numara varsa hepsi\n\n## 2. Belgeler\n- **Şirket ise:** vergi levhası, imza sirküleri ve yetkilinin kimlik fotokopisi\n- **Şahıs ise:** kimlik fotokopisi ve e-Devlet\'ten alınmış ikametgâh belgesi\n\n## 3. Cihaz Teslimatı\n- Teslim alacak kişinin adı soyadı ve telefon numarası\n- Teslimat adresi\n\nBilgiler ulaştığında taşıma başvurusunu ve kurulumu başlatacağız.'+SON,
-  'Eksik Evrak':'Sayın {Hitap},\n\nGönderdiğiniz belgeler için teşekkür ederiz. İşlemin tamamlanabilmesi için şu belge eksik görünüyor:\n\n- **{Eksik Belge}**\n\n==Bu e-postaya yanıt olarak== göndermeniz yeterlidir.'+SON,
-  'Evraklar Alındı':'Sayın {Hitap},\n\nEvraklarınızı aldık, teşekkür ederiz. Başvurunuzu operatöre iletiyoruz. Sonraki adımda yetkili kişinin **e-Devlet üzerinden onay** vermesi gerekecek; onay ekranı açıldığında size haber vereceğiz.'+SON,
-  'Cihaz Kargoda ve Kurulum':'Sayın {Hitap},\n\nCihazınız kargoya verildi.\n\nKargo Firması :: {Kargo Firması}\nTakip Numarası :: {Takip Numarası}\n\nCihaz elinize ulaştığında kurulum için ==0850 515 0404== numaralı WhatsApp teknik destek hattımıza firma adınızla yazmanız yeterlidir.'+SON,
-  'Panel Bilgisi':'Sayın {Hitap},\n\nNumaranız taşındı ve santraliniz aktif olarak çalışıyor.\n\nPanel ve şifre bilgilerinizi, kuyruk değişikliklerini, cep telefonu eklemelerini ve diğer teknik sorularınızı ==0850 515 0404== numaralı WhatsApp hattımızdan iletebilirsiniz.'+SON},
+  'Evrak ve Teslimat Bilgisi İste':'Sayın {Hitap},\n\nOnayınız için teşekkür ederiz. Başlayabilmemiz için aşağıdaki bilgi ve belgeleri **bu e-postaya yanıt olarak** göndermenizi rica ederiz.\n\n## 1. Taşınacak Numara\n- Alan koduyla birlikte, birden fazla numara varsa hepsi\n\n## 2. Belgeler\n- **Şirket ise:** vergi levhası, imza sirküleri ve yetkilinin kimlik fotokopisi\n- **Şahıs ise:** kimlik fotokopisi ve e-Devlet\'ten alınmış ikametgâh belgesi\n\n## 3. Cihaz Teslimatı\n- Teslim alacak kişinin adı soyadı ve telefonu\n- Teslimat adresi\n\nBilgiler gelince taşıma başvurusunu ve kurulumu başlatacağız.'+SON,
+  'Eksik Evrak':'Sayın {Hitap},\n\nGönderdiğiniz belgeler ulaştı, teşekkür ederiz. İşlemi tamamlayabilmemiz için bir belge daha gerekiyor:\n\n- **{Eksik Belge}**\n\nBu e-postaya yanıt olarak göndermeniz yeterlidir.'+SON,
+  'Evraklar Alındı':'Sayın {Hitap},\n\nEvraklarınız eksiksiz ulaştı, teşekkür ederiz. Başvurunuzu operatöre iletiyoruz.\n\nSıradaki adımda yetkili kişinin **e-Devlet onayı** gerekecek. Onay ekranı açılınca size haber vereceğiz.'+SON,
+  'Cihaz Kargoda':'Sayın {Hitap},\n\nCihazınız kargoya verildi.\n\nKargo Firması :: {Kargo Firması}\nTakip Numarası :: {Takip Numarası}\n\nCihaz elinize ulaşınca ==0850 515 0404== WhatsApp teknik destek hattımıza "Cihazlar geldi" yazmanız yeterlidir. Kurulumu sizinle birlikte uzaktan tamamlayacağız.'+SON,
+  'Kurulum Randevusu':'Sayın {Hitap},\n\nKurulumunuz için uygun olduğunuz zamanı öğrenmek isteriz.\n\n= Önerdiğimiz Zaman :: {Gün}, {Saat}\n\nBu saatte cihazların yanında bir kişinin olması ve internetin açık olması yeterlidir. Size uygun değilse başka bir saat yazabilirsiniz.'+SON,
+  'Santraliniz Hazır':'Sayın {Hitap},\n\nNumaranız taşındı, santraliniz çalışıyor.\n\nPanel bilgileriniz, dahili ve çağrı sırası değişiklikleri ile teknik sorularınız için ==0850 515 0404== WhatsApp destek hattımıza yazabilirsiniz (hafta içi 09:00–18:00).'+SON},
  'Anons ve Taşıma':{
-  'Anons Bilgilerini İste':'Sayın {Hitap},\n\nAnonsunuzu hazırlayabilmemiz için aşağıdaki bilgileri paylaşmanızı rica ederiz:\n\n1. Anonsta okunacak firma adı\n2. Çalışma saatleriniz (hafta içi, Cumartesi, Pazar)\n3. Öğle arası başlangıç ve bitiş saati\n4. Hangi tuşa basılınca hangi bölüm ve hangi dahililer çalacak\n5. Kimse açmazsa arama nereye yönlendirilsin\n\nBilgiler gelince anonsunuzu seslendirip santralinize yükleyeceğiz.'+SON,
-  'Anons Değişikliği: Tam Metni İste':'Sayın {Hitap},\n\nAnonsunuzu yeniden seslendireceğimiz için okunmasını istediğiniz **metnin tamamını** yazmanızı rica ederiz.\n\nŞunları da belirtirseniz tek seferde tamamlarız:\n\n1. Hangi anons değişecek (mesai içi karşılama, mesai dışı, öğle arası)?\n2. Anonsta çalışma saatleri okunacaksa hafta içi ve Cumartesi saatleriniz\n3. Mesai dışında arayanlar anons mu duysun, yoksa bir cep telefonuna mı yönlensin?'+SON,
-  'Anonslarınız Hazır':'Sayın {Hitap},\n\nAnonslarınız hazırlandı, ses dosyaları **ektedir**. Dinleyip uygun olup olmadığını bu e-postaya yanıt olarak yazmanızı rica ederiz.'+SON,
-  'Anons Yüklendi':'Sayın {Hitap},\n\nYeni anonsunuz santralinize yüklendi. Hattınızı arayıp her tuşu denemenizi rica ederiz. Düzeltilmesini istediğiniz bir yer olursa bu e-postaya yanıt yazmanız yeterlidir.'+SON,
-  'e-Devlet Onayı Bekleniyor':'Sayın {Hitap},\n\n**{Numara}** numaralı hattınızın taşıma başvurusu için ==e-Devlet onayınız== bekleniyor. Yetkili kişinin e-Devlet\'e girip taşıma talebini onaylaması gerekiyor. Onay verilmeden taşıma tamamlanamıyor.\n\nDestek isterseniz bu e-postaya yazabilirsiniz.'+SON,
-  'e-Devlet Onayı Alındı':'Sayın {Hitap},\n\ne-Devlet onayınız için teşekkür ederiz. Taşıma tarihi netleştiğinde size ayrıca bilgi vereceğiz.'+SON,
-  'Taşıma Tarihi ve Test Bilgisi':'Sayın {Hitap},\n\nNumaranızın taşınacağı **tarih ve saat belli oldu:**\n\nNumara :: {Numara}\n= Taşıma Tarihi ve Saati :: {Taşıma Tarihi}, {Saat}\n\nGeçiş sırasında hattınızda kısa süreli kesinti olabilir.\n\n## Saat {Saat} Sonrasında Test Edebilirsiniz\n1. Cep telefonunuzdan numaranızı arayın; karşılama anonsunu duymalısınız.\n2. Tuşlara tek tek basıp doğru kişiye bağlandığını kontrol edin.\n3. Masa telefonunuzdan dışarıyı arayıp sesi deneyin.\n\nDenemede bir sorun görürseniz bu e-postaya yanıt yazabilir ya da ==0850 515 0404== numaralı WhatsApp destek hattımıza ulaşabilirsiniz.\n\nHayırlı olsun.'+SON,
-  'Yeni Numara İçin Adres Belgesi':'Sayın {Hitap},\n\n{Şehir} için yeni hat talebinizi aldık, teşekkür ederiz.\n\n**{Alan Kodu} alan kodlu** coğrafi bir numara tanımlayabilmemiz için firmanızın **{Şehir} ilinde kayıtlı bir adresinin** bulunması gerekmektedir. Şubenizin açılışını gösteren ==Ticaret Sicil Gazetesi\'ni== bu e-postaya yanıt olarak göndermenizi rica ederiz.\n\n## Süreç\n1. Ticaret Sicil Gazetesi\'nin bize iletilmesi\n2. Numara tanımlama işleminin başlatılması\n3. Uygun numara seçeneklerinin sunulması ve seçiminiz\n4. Yeni hattın mevcut santralinize bağlanması'+SON},
+  'Anons Bilgilerini İste':'Sayın {Hitap},\n\nAnonsunuzu hazırlayabilmemiz için şu bilgileri yazmanızı rica ederiz:\n\n1. Anonsta okunacak firma adı\n2. Çalışma saatleriniz (hafta içi, Cumartesi, Pazar)\n3. Öğle arası başlangıç ve bitiş saati\n4. Hangi tuşa basılınca hangi bölüm ve hangi dahililer çalacak\n5. Kimse açmazsa arama nereye gitsin\n\nBilgiler gelince anonsunuzu seslendirip santralinize yükleyeceğiz.'+SON,
+  'Anons Değişikliği: Tam Metni İste':'Sayın {Hitap},\n\nAnonsunuzu baştan seslendireceğimiz için okunmasını istediğiniz **metnin tamamını** yazmanızı rica ederiz.\n\nŞunları da eklerseniz tek seferde tamamlarız:\n\n1. Hangi anons değişecek: karşılama, mesai dışı ya da öğle arası\n2. Çalışma saatleri okunacaksa hafta içi ve Cumartesi saatleriniz\n3. Mesai dışında arayan anons mu duysun, bir cep telefonuna mı bağlansın'+SON,
+  'Anonslarınız Hazır':'Sayın {Hitap},\n\nAnonslarınız hazır, ses dosyaları **ektedir**.\n\nDinleyip uygun olup olmadığını bu e-postaya yazmanızı rica ederiz. Onayınızdan sonra santralinize yükleyeceğiz.'+SON,
+  'Anons Yüklendi':'Sayın {Hitap},\n\nYeni anonsunuz santralinize yüklendi.\n\nHattınızı arayıp tuşları denemenizi rica ederiz. Düzeltilecek bir yer olursa bu e-postayı yanıtlamanız yeterlidir.'+SON,
+  'e-Devlet Onayı Bekleniyor':'Sayın {Hitap},\n\n**{Numara}** numaralı hattınızın taşınması için ==e-Devlet onayınız== bekleniyor.\n\nYetkili kişinin e-Devlet\'e girip bekleyen başvuruyu onaylaması gerekir. Onay verilmeden taşıma tamamlanamaz.\n\nTakıldığınız yerde bizi arayabilirsiniz; onayı birlikte verelim.'+SON,
+  'e-Devlet Onayı Alındı':'Sayın {Hitap},\n\ne-Devlet onayınız ulaştı, teşekkür ederiz. Taşıma günü ve saati belli olunca size yazacağız.'+SON,
+  'Taşıma Tarihi ve Test Bilgisi':'Sayın {Hitap},\n\nNumaranızın taşınacağı gün ve saat belli oldu.\n\nNumara :: {Numara}\n= Taşıma Zamanı :: {Taşıma Tarihi}, {Saat}\n\nGeçiş sırasında hattınızda kısa süreli kesinti olabilir.\n\n## Saat {Saat} Sonrasında Deneyin\n1. Cep telefonunuzdan numaranızı arayın; karşılama anonsunu duymalısınız.\n2. Tuşlara basıp doğru kişiye bağlandığını kontrol edin.\n3. Masa telefonunuzdan dışarıyı arayın.\n\nBir sorun görürseniz ==0850 515 0404== WhatsApp destek hattımıza yazabilirsiniz.'+SON,
+  'Yeni Numara İçin Adres Belgesi':'Sayın {Hitap},\n\n{Şehir} için yeni hat talebinizi aldık.\n\n**{Alan Kodu}** alan kodlu bir numara tanımlayabilmemiz için firmanızın {Şehir} ilinde kayıtlı bir adresi olması gerekir. Şubenizin açılışını gösteren ==Ticaret Sicil Gazetesi\'ni== bu e-postaya yanıt olarak göndermenizi rica ederiz.\n\nBelge ulaşınca size uygun numaraları sunacağız; seçtiğiniz numarayı santralinize bağlayacağız.'+SON},
  'Fatura ve Tahsilat':{
-  'Fatura Bilgisi Güncellendi':'Sayın {Hitap},\n\nFatura bilgileriniz aşağıdaki şekilde güncellendi:\n\nUnvan :: {Unvan}\nVergi Dairesi :: {Vergi Dairesi}\nVergi Numarası :: {Vergi Numarası}\n\nBir hata görürseniz bu e-postaya yazmanız yeterlidir.'+SON,
-  'Ödeme Hatırlatma':'Sayın {Hitap},\n\nHesabınızda ödenmemiş bir bakiye görünüyor:\n\n= Toplam Bakiye :: {Bakiye} TL\n\nÖdemenizi yaptıysanız bu mesajı dikkate almayınız. Sorularınız için bu e-postaya yazabilirsiniz.'+SON,
-  'Yıllık Peşin Teklifi':'Sayın {Hitap},\n\nHizmetinizi yıllık peşin ödemeye geçirmeniz durumunda **12 ay hizmeti 11 ay bedeliyle** sunuyoruz.\n\nAylık Bedel :: {Aylık Bedel} TL\nÜcretsiz Ay :: **1 ay**\n= Yıllık Peşin Toplam :: {Yıllık Toplam} TL\n\nUygun bulursanız ==bu e-postaya onay yazmanız== yeterlidir.'+SON,
-  'Muhasebeye İletildi':'Sayın {Hitap},\n\nTalebiniz muhasebe birimimize iletilmiştir; en kısa sürede size dönüş yapılacağını bilginize sunarız.'+SON,
-  'Ödeme Alındı':'Sayın {Hitap},\n\nÖdemeniz hesabımıza ulaşmıştır. İş birliğiniz için içtenlikle teşekkür ederiz.'+SON},
+  'Faturanız Ektedir':'Sayın {Hitap},\n\nİstediğiniz fatura **ektedir**.\n\nFatura Dönemi :: {Fatura Dönemi}\n\nFaturayla ilgili bir sorunuz olursa bu e-postayı yanıtlamanız yeterlidir.'+SON,
+  'Fatura Bilgisi İste':'Sayın {Hitap},\n\nFatura bilgilerinizi güncelleyebilmemiz için **vergi levhanızı** bu e-postaya yanıt olarak göndermenizi rica ederiz.\n\nBugüne kadar kesilen faturalar önceki adınıza kalır; değişiklik bundan sonraki faturalara uygulanır.'+SON,
+  'Fatura Bilgisi Güncellendi':'Sayın {Hitap},\n\nFatura bilgileriniz güncellendi:\n\nUnvan :: {Unvan}\nVergi Dairesi :: {Vergi Dairesi}\nVergi Numarası :: {Vergi Numarası}\n\nBir yanlışlık görürseniz bu e-postayı yanıtlamanız yeterlidir.'+SON,
+  'Ödeme Hatırlatma':'Sayın {Hitap},\n\nHesabınızda ödenmemiş bir bakiye görünüyor:\n\n= Toplam Bakiye :: {Bakiye} TL\n\nÖdemenizi yaptıysanız bu e-postayı dikkate almayabilirsiniz.'+SON,
+  'Ödeme Alındı':'Sayın {Hitap},\n\nÖdemeniz hesabımıza ulaştı, teşekkür ederiz.'+SON,
+  'Yıllık Peşin Ödeme':'Sayın {Hitap},\n\nHizmetinizi yıllık peşin ödemeye geçirirseniz **iki ay ücretsiz** olur: 12 ay hizmet alır, 10 ay ödersiniz.\n\nSize özel tutarı bir teklifle göndermemizi isterseniz bu e-postaya "Teklif rica ederim" yazmanız yeterlidir.'+SON,
+  'Muhasebeye İletildi':'Sayın {Hitap},\n\nTalebinizi muhasebe ekibimize ilettik. Size bu yazışmadan dönüş yapacaklar.'+SON},
  'Arıza':{
-  'Arızayı Aldık':'Sayın {Hitap},\n\nBildiriminizi aldık, teknik ekibimiz inceliyor. Sorunu daha hızlı çözebilmemiz için aşağıdaki bilgileri paylaşmanızı rica ederiz:\n\n1. Sorun tüm telefonlarda mı, yalnız bazı dahililerde mi?\n2. Ne zamandan beri yaşanıyor?\n3. Arayan mı duymuyor, siz mi duymuyorsunuz, yoksa hat hiç mi çalmıyor?'+SON,
-  'Arıza Giderildi':'Sayın {Hitap},\n\nBildirdiğiniz sorun giderildi. Kontrollerinizi sağlayıp bize bilgi verirseniz kaydı kapatacağız. Sorun sürüyorsa bu e-postaya yanıt yazmanız yeterlidir.'+SON},
+  'Arızayı Aldık':'Sayın {Hitap},\n\nBildiriminizi aldık, teknik ekibimiz inceliyor. Sorunu çabuk bulabilmemiz için şunları yazmanızı rica ederiz:\n\n1. Sorun bütün telefonlarda mı, bazı dahililerde mi\n2. Ne zamandan beri oluyor\n3. Karşı taraf mı duymuyor, siz mi duymuyorsunuz, hat hiç mi çalmıyor\n\nAcil durumlarda ==0850 515 0404== WhatsApp destek hattımıza da yazabilirsiniz.'+SON,
+  'Uzaktan Bağlantı Randevusu':'Sayın {Hitap},\n\nSorunu yerinde görebilmemiz için bilgisayarınıza uzaktan bağlanmamız gerekiyor.\n\n= Önerdiğimiz Zaman :: {Gün}, {Saat}\n\nBu saatte bilgisayarın başında bir kişinin olması yeterlidir. Size uygun değilse başka bir saat yazabilirsiniz.'+SON,
+  'Arıza Giderildi':'Sayın {Hitap},\n\nBildirdiğiniz sorunu giderdik. Kontrol edip bize yazarsanız kaydı kapatacağız.\n\nSorun sürüyorsa bu e-postayı yanıtlamanız yeterlidir.'+SON},
  'Genel':{
-  'Aldık, Dönüş Yapacağız':'Sayın {Hitap},\n\nMesajınız tarafımıza ulaşmıştır, teşekkür ederiz. İnceleyip en kısa sürede size dönüş yapacağımızı bilginize sunarız.'+SON,
-  'Teşekkür':'Sayın {Hitap},\n\nPaylaştığınız bilgi için içtenlikle teşekkür ederiz.'+SON}};
+  'Teşekkür':'Sayın {Hitap},\n\nBilgi için teşekkür ederiz.'+SON,
+  'Bilgi Bekliyoruz':'Sayın {Hitap},\n\nTalebinizi tamamlayabilmemiz için şu bilgiyi bekliyoruz:\n\n- **{Beklenen Bilgi}**\n\nBu e-postaya yazmanız yeterlidir.'+SON}};
 const FORM_GRUP={Anons:'Anons ve Taşıma','Numara Taşıma':'Anons ve Taşıma',Fatura:'Fatura ve Tahsilat',Teklif:'Teklif ve Onay','Arıza':'Arıza'};
 const formMetni=ad=>{ for(const g of Object.values(FORMLAR)) if(g[ad]) return g[ad]; return ''; };
 // the group of this conversation's request type comes first
@@ -1482,6 +1483,12 @@ const S=[
  {k:'in',kn:'EVRAKLAR',m:'Merhaba, evraklarımız ektedir. Hatlarımızı taşımak ve 20 dahililik santral kurmak istiyoruz.',z:'Dün 13:44',ek:['Vergi levhası.pdf','İmza sirküsü.jpg','Hat listesi.xlsx']},
  {k:'out',kn:'Re: EVRAKLAR',m:'Evraklarınız ulaştı. 12 numaranın hepsi taşınacak mı?',z:'Dün 14:06'},
  {k:'in',kn:'Re: EVRAKLAR',m:'İnternet hattı taşınmıyor, diğer hatlar taşınıyor.\n\n-----Original Message-----\nEvraklarınız ulaştı. 12 numaranın hepsi taşınacak mı?',z:'Dün 14:33'}]},
+{f:'Yıldız Ekspertiz',kim:'Deniz Yıldız',kisi:'deniz@yildiz.example',kt:'info',c:'E-Posta',z:'08:52',ok:0,t:{tur:'Teklif'},msgs:[
+ {k:'in',kn:'Santral yenileme hakkında',m:'Merhaba, santralimizi yenilemek istiyoruz. Teklif alabilir miyiz?',z:'Dün 16:20',t:bugunSaat(-8,20)},
+ {k:'out',kn:'Re: Santral yenileme hakkında',m:'Merhaba Deniz Bey,\n\nİlginiz için teşekkür ederiz. Dahili sayınızı ve taşınacak numaralarınızı yazmanız yeterlidir.\n\nİnternet sitemiz <https://dijitalsantral.com/santral?utm_source=mail&utm_medium=imza> üzerinden paketlere bakabilirsiniz.',z:'Dün 16:45',t:bugunSaat(-8,45),
+  html:'<div style="background:#FFF8EA;padding:20px;border-radius:14px;max-width:620px;font-family:Google Sans,Arial"><p style="color:#5470FE;font-weight:700;margin:0 0 6px;font-size:12px">BİLGİ · SANTRAL YENİLEME</p><h2 style="color:#0E1B4D;margin:0 0 12px">Teklifiniz İçin İki Bilgi</h2><p>Merhaba Deniz Bey,</p><p>İlginiz için teşekkür ederiz. Dahili sayınızı ve taşınacak numaralarınızı yazmanız yeterlidir.</p><table cellspacing="0" style="background:#fff;border:1px solid #EEE9DD;border-radius:10px;width:100%"><tr><td style="padding:12px">Dijital Santral Operasyon Ekibi</td></tr></table></div>'},
+ {k:'in',kn:'Re: Santral yenileme hakkında',m:'8 dahilimiz var, iki numaramız taşınacak.\n\n-----Original Message-----\nDahili sayınızı yazmanız yeterlidir.',z:'08:52',t:bugunSaat(8,52),ek:['Hat listesi.pdf','image001.png'],
+  html:'<div dir="ltr">Merhaba,<br><br><b>8 dahilimiz</b> var, iki numaramız taşınacak. Hat listesini ekledim.<ul><li>Masa telefonu: 6</li><li>Cep: 2</li></ul><a href="https://ornek.example/uzun/baglanti?x=1" onclick="window.KOTU=1">Ofisimizin konumu</a><br>Teşekkürler,<br>Deniz<img src="https://izle.example/a.gif" width="1" height="1"><img src="x" onerror="parent.KOTU=1"><script>parent.KOTU=1<\/script></div><br><div class="gmail_quote"><div>Dijital Santral yazdı:</div><blockquote>Dahili sayınızı ve taşınacak numaralarınızı yazmanız yeterlidir.</blockquote></div>'}]},
 {f:'Deniz Sigorta',kim:'Bora Avcı',kisi:'bora@deniz.example',kt:'muhasebe',c:'E-Posta',z:'Dün',ok:0,msgs:[
  {k:'in',kn:'Aralık faturası',m:'Merhaba, Aralık faturamızı tekrar gönderebilir misiniz? Ödemeyi bu hafta yapacağız.',z:'Dün 10:15'}]},
 {f:'Deneme Ekspertiz',kim:'Ayşe K.',kisi:'ayse@deneme.example',kt:'vpn',c:'E-Posta',z:'9 Aralık',ok:0,msgs:[
@@ -1626,12 +1633,13 @@ const IC={
  yanit:I('<polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>'),
  yanitTum:I('<polyline points="7 17 2 12 7 7"/><polyline points="12 17 7 12 12 7"/><path d="M22 18v-2a4 4 0 0 0-4-4H7"/>'),
  ilet:I('<polyline points="15 17 20 12 15 7"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/>'),
+ genis:I('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'), dar:I('<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>'),
  uc:I('<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>'),
  bina:I('<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/>'),
  kalem:I('<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z"/>','k'),
  nokta:I('<circle cx="12" cy="12" r="3"/>','k'),
  tamam:I('<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>')};
-const KANAL5=[['','Tümü','tum'],['WhatsApp','WhatsApp','whatsapp'],['Telefon','Telefon','telefon'],['Web Formu','Web','web'],['Instagram','Instagram','instagram'],['E-Posta','E-posta','eposta']];
+const KANAL5=[['','Tümü','tum'],['E-Posta','E-posta','eposta'],['WhatsApp','WhatsApp','whatsapp'],['Instagram','Instagram','instagram'],['Web Formu','Web Formu','web'],['Telefon','Telefon','telefon']];
 const KIK={'E-Posta':'eposta',WhatsApp:'whatsapp',Telefon:'telefon','Web Formu':'web',Instagram:'instagram'};
 const KAD={'E-Posta':'E-posta',WhatsApp:'WhatsApp',Telefon:'Telefon','Web Formu':'Web Formu',Instagram:'Instagram'};
 const kIk=c=>IC[KIK[c]]||IC.eposta;
@@ -1647,7 +1655,7 @@ const POSTA={info:'info@dijitalsantral.com',muhasebe:'muhasebe@dijitalsantral.co
 // the mailbox a reply leaves from: the server picks it by the unit of the last incoming mail (omnichannel-gonder)
 const gonderen=s=>{ const k=POSTA[s.kt]?s.kt:'info'; return (KUTU_AD[k]||'Operasyon')+' · '+POSTA[k]; };
 const alici=s=>(s.kim||'')+(s.kisi&&s.kisi!==s.kim?(s.kim?' <'+s.kisi+'>':s.kisi):'');
-const metinB=t=>$e(temiz(t)).replace(/\*(\S(?:[^*\n]*\S)?)\*/g,'<b>$1</b>').replace(/\n[ \t\u00a0]*(?:\n[ \t\u00a0]*)+\n/g,'\n\n').trim();
+const metinB=t=>linkli($e(duzM(t))).replace(/\*(\S(?:[^*\n]*\S)?)\*/g,'<b>$1</b>').replace(/\n[ \t\u00a0]*(?:\n[ \t\u00a0]*)+\n/g,'\n\n').trim();
 const saat2=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 // the follow-up time of a topic is its "ertele" date; a passed date on an open topic is said out loud
 const takip=s=>{ const e=s.t&&s.t.ertele; if(!e) return {yazi:'Tarih Yok',gec:false}; const d=new Date(e), b=new Date(), gec=d.getTime()<Date.now()&&kimde(s)!=='tamam';
@@ -1657,20 +1665,20 @@ const gunBas=t=>{ if(!t) return ''; const d=new Date(t), b=new Date(), dun=new D
 const basHarf=a=>String(a||'').trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0).toLocaleUpperCase('tr')).join('');
 // the quoted older mail under a reply is folded away; the message itself is never changed
 const ALINTI=/\n(?=(?:>|-{3,}\s*(?:Original|Özgün|Orijinal)|[^\n]{0,120}(?:tarihinde|şunu yazdı|wrote):\s*$|Kimden:|From:))/im;
-const alintili=t=>{ const x=temiz(t), m=ALINTI.exec(x); const par=h=>h.replace(/\n\n/g,'<i class="pa"></i>'); if(!m||m.index<20) return par(metinB(x)); return par(metinB(x.slice(0,m.index)))+`<details><summary>Önceki Yazışmayı Göster</summary><div>${$e(x.slice(m.index).trim())}</div></details>`; };
+const alintili=t=>{ const x=temiz(t), m=ALINTI.exec(x); const par=h=>h.replace(/\n\n/g,'<i class="pa"></i>'); if(!m||m.index<20) return par(metinB(x)); return par(metinB(x.slice(0,m.index)))+`<details class="o-eski"><summary title="Önceki Yazışmayı Göster">•••</summary><div>${metinB(x.slice(m.index))}</div></details>`; };
 const menuKapat=()=>document.querySelectorAll('.o-menu.ac').forEach(m=>m.classList.remove('ac'));
 
 // what is being typed is kept per topic and per kind (a reply and an inner note never mix), over redraws and view changes
-let cizKim='', cizMod='yanit'; const TASLAK=new Map(), acikM=new Set(), tKey=(id,mod)=>id+'|'+mod;
+let cizKim='', cizMod='yanit'; const TASLAK=new Map(), acikM=new Set(), kapaliM=new Set(), tKey=(id,mod)=>id+'|'+mod;
 function taslakAl(){ const y=$('yanit'); if(!y||!cizKim) return; if(y.value) TASLAK.set(tKey(cizKim,cizMod),y.value); else TASLAK.delete(tKey(cizKim,cizMod)); }
 let cekTur='', cekAlt='', cekAcan='', adAcik='';
 function ciz(){ taslakAl();
-  const sl=document.querySelector('.o-sl'), ly=sl?sl.scrollTop:0, zc=$('msgs'), eski=cizKim, zy=zc?zc.scrollTop:0, dipte=!zc||zc.scrollHeight-zc.scrollTop-zc.clientHeight<40, cg=document.querySelector('.o-cg'), cy=cg?cg.scrollTop:0, od=document.activeElement&&document.activeElement.id;
+  const sl=document.querySelector('.o-sl'), ly=sl?sl.scrollTop:0, zc=$('msgs'), eski=cizKim, zy=zc?zc.scrollTop:0, sayi0=zc?zc.querySelectorAll('.o-ml').length:0, cg=document.querySelector('.o-cg'), cy=cg?cg.scrollTop:0, od=document.activeElement&&document.activeElement.id;
   ciz0(); if(CANLI) canliSus(); cizKim=S[sec]?S[sec].id:''; cizMod=yazMod; if(gorunum==='ozet') ozetCiz();
-  const y=$('yanit'); if(y){ y.value=TASLAK.get(tKey(cizKim,yazMod))||''; if(y.value.length>300) y.rows=8; }
+  const y=$('yanit'); if(y){ const v=TASLAK.get(tKey(cizKim,yazMod))||''; if(y.value!==v) y.value=v; if(y.value.length>300) y.rows=8; }
   if(S[sec]&&$('ekL')) ekCiz();
   const sl2=document.querySelector('.o-sl'); if(sl2) sl2.scrollTop=ly;
-  const z2=$('msgs'); if(z2) z2.scrollTop=eski!==cizKim||dipte?z2.scrollHeight:zy;   // a redraw never pulls the reader away from where they are
+  const z2=$('msgs'); if(z2){ if(eski!==cizKim||z2.querySelectorAll('.o-ml').length>sayi0) sonIleti(); else z2.scrollTop=zy; }   // a redraw never pulls the reader away from where they are
   const c2=document.querySelector('.o-cg'); if(c2) c2.scrollTop=cy;
   if(od&&od!=='ara'&&$(od)&&document.activeElement!==$(od)) $(od).focus(); }
 
@@ -1680,19 +1688,19 @@ function ciz0(){
   $('nvTalep').textContent=oku||''; $('phS').textContent=oku+' konu sizde bekliyor';
   const ben=CANLI?(ROLLER.canli||[''])[0]:'Ertaç'; $('benAd').textContent=ben; $('benAv').textContent=basHarf(ben);
   $('marka').textContent=gorunum==='eposta'&&s?konuAd(s):'Dijital Santral';
-  // channel strip: how many topics of the chosen queue had their last outside contact on each channel
-  $('serit').innerHTML=`<div class="o-kn" role="group" aria-label="Kanallar">${KANAL5.map(([q,l,ik])=>{ const v=!q||kanalVar(q); return `<button class="o-kb ${v?'':'yok'}" aria-pressed="${kanal===q}" data-kn="${q}" title="${v?l:l+': henüz bağlı değil'}">${IC[ik]}<span>${l}</span><em>${sayi(q)}</em>${v?'':'<span class="o-gizli">, henüz bağlı değil</span>'}</button>`; }).join('')}</div>
-    <div class="sag"><button class="o-btn" data-v="eposta" title="E-posta Görünümü">${IC.epostaAcik}<span>E-posta Görünümü</span></button><div class="o-menu" id="ymenu"><button class="o-btn" data-a="ymenu" aria-haspopup="true" title="Yeni Konu">${IC.arti}<span>Yeni Konu</span></button><div><button data-a="anons">${KONU_IK.Anons}Anons Formu Aç</button>${s?`<button data-a="yusuf">${SIMGE.destek}Teknik Ekibe Görev Gönder</button>`:''}<hr><p>Telefon notu ve yeni e-posta ile konu açma henüz bağlı değil.</p></div></div></div>`;
   // the list: one row per topic
   const nF=[kutu,ilkK,turF,kis].filter(Boolean).length;
   const cip=[kutu&&['kutu','Birim: '+KUTU_AD[kutu]],ilkK&&['ilk','İlk Temas: '+KAD[ilkK]],turF&&['tur','Tür: '+turF],kis&&['kis',KISA[kis][0]]].filter(Boolean);
   const sira=S.map((x,i)=>i).filter(i=>gor(S[i])).sort((a,b)=>acilMi(S[b])-acilMi(S[a]));
-  const satirlar=sira.map(i=>{ const x=S[i], k=kimde(x), son=disMsg(x).pop()||{m:''}, sk=sonKanal(x), konu=konuAd(x), on=konu!=='Konu yok'?konu:temiz(son.m).slice(0,120), kisi=x.kim&&x.kim!==ad(x)?x.kim:'';
-    const alt=[kisi,(dur===''||ara||kis)?KIMDE[k]:'',ertMi(x)?'Takip '+gunAd(x.t.ertele):''].filter(Boolean).join(' · ');
-    return `<button class="o-sat ${i===sec?'sel':''}" data-i="${i}" ${i===sec?'aria-current="true"':''}><span class="o-ki" title="${KAD[sk]||sk}">${kIk(sk)}</span><b>${$e(ad(x))}</b><time>${x.z}</time><span class="on">${$e(on)}</span><span class="alt">${acilMi(x)?'<span class="o-rz pem">Acil</span>':''}<span class="o-rz ${KUTU_RENK[x.kt]||''}">${KUTU_AD[x.kt]||'Genel'}</span>${etPill(x)}<span>${$e(alt)}</span></span>${gecikti(x)?'<i class="o-nk gec" title="Bir günden fazla bekliyor"></i><span class="o-gizli">Bir günden fazla bekliyor</span>':x.ok?'<i class="o-nk" title="Okunmadı"></i><span class="o-gizli">Okunmadı</span>':''}</button>`; }).join('');
+  const satirlar=sira.map(i=>{ const x=S[i], k=kimde(x), son=disMsg(x).pop()||{m:''}, sk=sonKanal(x), konu=konuAd(x), biz=son.k==='out';
+    const alt=[(dur===''||ara||kis)?KIMDE[k]:'',ertMi(x)?'Takip '+gunAd(x.t.ertele):''].filter(Boolean).join(' · ');
+    return `<button class="o-sat ${biz?'biz':'mus'} ${i===sec?'sel':''}" data-i="${i}" ${i===sec?'aria-current="true"':''}><span class="o-ki" title="${KAD[sk]||sk}: ${biz?'son mesajı biz yazdık':'son mesajı müşteri yazdı'}">${kIk(sk)}</span><b>${$e(ad(x))}</b><time>${x.z}</time><span class="on">${$e(konu!=='Konu yok'?konu:KAD[sk]||'')}</span><span class="oz">${biz?'<i>Biz:</i> ':''}${$e(ozetM(son))}</span>${acilMi(x)||x.kt!=='info'||etk(x).length||alt?`<span class="alt">${acilMi(x)?'<span class="o-rz pem">Acil</span>':''}${x.kt!=='info'?`<span class="o-rz ${KUTU_RENK[x.kt]||''}">${KUTU_AD[x.kt]||'Genel'}</span>`:''}${etPill(x)}<span>${$e(alt)}</span></span>`:''}${gecikti(x)?'<i class="o-nk gec" title="Bir günden fazla bekliyor"></i><span class="o-gizli">Bir günden fazla bekliyor</span>':x.ok?'<i class="o-nk" title="Okunmadı"></i><span class="o-gizli">Okunmadı</span>':''}</button>`; }).join('');
+  const kanallar=KANAL5.map(([q,l,ik])=>{ const v=!q||kanalVar(q), n=v?sayi(q):0, y=v?(q?l:'Bütün Kanallar'):l+': henüz bağlı değil'; return `<button class="o-kb ${v?'':'yok'}" aria-pressed="${kanal===q}" data-kn="${q}" title="${y}" aria-label="${y}${n?', '+n+' konu':''}">${IC[ik]}${n?`<em>${n}</em>`:''}</button>`; }).join('');
+  const yeni=`<div class="o-menu" id="ymenu"><button class="o-ikb" data-a="ymenu" aria-haspopup="true" title="Yeni" aria-label="Yeni">${IC.arti}</button><div><button data-a="anons">${KONU_IK.Anons}Anons Formu Aç</button>${s?`<button data-a="yusuf">${SIMGE.destek}Teknik Ekibe Görev Gönder</button>`:''}</div></div>`;
   const bosYazi=kanal&&!kanalVar(kanal)?`${KAD[kanal]} henüz bağlı değil. Bağlantı kurulunca bu kanaldan gelen konular burada görünür.`:ara?'Aramaya uyan konu yok.':'Burada konu yok.';
-  $('liste').innerHTML=`<div class="o-lb"><span class="o-kuyw"><select class="o-kuy" id="kuySec" aria-label="Kuyruk">${[...DURUMLAR,['md','Müşteri Değil']].map(([q,l])=>`<option value="${q}" ${q===dur?'selected':''}>${l} (${dsay(q)})</option>`).join('')}</select>${IC.asagi}</span><button class="o-ikb" data-cek="filtre" title="Filtreler" aria-label="Filtreler${nF?', '+nF+' filtre açık':''}">${IC.ayar}${nF?`<em>${nF}</em>`:''}</button></div>
+  $('liste').innerHTML=`<div class="o-lb"><span class="o-kuyw"><select class="o-kuy" id="kuySec" aria-label="Kuyruk">${[...DURUMLAR,['md','Müşteri Değil']].map(([q,l])=>`<option value="${q}" ${q===dur?'selected':''}>${l} (${dsay(q)})</option>`).join('')}</select>${IC.asagi}</span>${yeni}<button class="o-ikb" data-cek="filtre" title="Filtreler" aria-label="Filtreler${nF?', '+nF+' filtre açık':''}">${IC.ayar}${nF?`<em>${nF}</em>`:''}</button></div>
     <label class="o-ara">${IC.ara}<span class="o-gizli">Ara</span><input class="o-ari" id="ara" type="search" placeholder="Firma, kişi veya konu ara" value="${$e(ara).replace(/"/g,'&quot;')}"></label>
+    <div class="o-kn" role="group" aria-label="Kanallar">${kanallar}</div>
     <div class="o-suz">${cip.map(([q,l])=>`<button data-fsil="${q}" title="Bu Filtreyi Kaldır">${$e(l)} ✕</button>`).join('')}${cip.length>1?'<button class="t" data-fsil="hepsi">Temizle</button>':''}</div>
     <div class="o-sl">${satirlar||`<div class="o-bos">${bosYazi}</div>`}</div>`;
   $('grid').classList.toggle('acik',acik);
@@ -1712,49 +1720,41 @@ const firsatBtn=(s,ik)=>`<button class="o-btn" data-a="firsat" title="Satış'ta
 
 function sohbetCiz(s){
   const k=kimde(s), konu=konuAd(s), digerAcik=grupOf(s).filter(x=>x!==s&&kimde(x)!=='tamam').length, adL=s.adim||[], adB=adL.filter(x=>x.bitti).length, adS=adL.find(x=>!x.bitti), tk=takip(s), sk=s.c, not=yazMod==='not';
-  const dm=disMsg(s), sonM=dm[dm.length-1]; let gun='';
+  let gun='';
   const akis=s.msgs.map((m,i)=>{ const g=gunBas(m.t), bas=g&&g!==gun?`<div class="o-gun">${g}</div>`:''; if(g) gun=g;
-    if(m.k==='sis') return bas+`<div class="o-ol sis"><span class="o-ki">${IC.nokta}</span><div class="ic"><span>${$e(m.m)}</span><time>${m.z}</time></div></div>`;
-    if(m.k==='not') return bas+`<div class="o-ol not"><span class="o-ki" title="İç Not">${IC.kilit}</span><div class="ic"><header><span>İç Not${m.kim?' · '+$e(m.kim):''}<small>Yalnızca Ekip</small></span><time>${m.z}</time></header><div class="mt">${$e(m.m)}</div></div></div>`;
-    const c=m.c||s.c, kim=m.k==='out'?(m.kim||'Dijital Santral'):(m.kim||s.kim||ad(s)), son=m===sonM&&m.k==='in', ep=c==='E-Posta', anahtar=s.id+':'+i, kapali=!son&&!acikM.has(anahtar), kisa=kapali&&(ep||temiz(m.m).length>220), ek=m.ek||[], mk=(m.kn||'').replace(/^\s*((re|ynt|fwd?|ilt)\s*:\s*)+/i,''), tek=ep&&kapali, govde=tek&&mk&&mk!==konu?$e(mk):metinB(m.m);
-    return bas+`<div class="o-ol ${m.k} ${son?'son':''}"><span class="o-ki" title="${KAD[c]||c}">${kIk(c)}</span><div class="ic"><header><span>${KAD[c]||$e(c)} · ${$e(kim)}<small>${m.k==='out'?'Giden':'Gelen'}</small></span><time>${m.z}</time></header>${ep&&!tek&&m.kn?`<div class="kn">${$e(m.kn)}</div>`:''}${tek?'<div class="tk">':''}<div class="mt ${kisa?'kisa':''} ${tek?'tek':''}" ${kisa?`data-ac="${anahtar}" title="Tamamını Göster" role="button" tabindex="0"`:''}>${govde}${!tek&&m.m.length>=3990?'\n\n… (devamı Gmail\'de)':''}</div>${ek.length||ep?`<div class="ekr">${ek.length?`<span title="${$e(ek.join(', ')).replace(/"/g,'&quot;')}">${I('<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/>','k')}${ek.length} ek</span>`:''}${ep?`<button class="o-lnk" data-v="eposta" data-m="${i}">E-postayı Aç ${IC.yukari}</button>`:''}</div>`:''}${tek?'</div>':''}</div></div>`; }).join('');
+    if(m.k==='sis') return bas+`<div class="o-ol sis"><div class="ic"><span>${$e(m.m)}</span><time>${m.z}</time></div></div>`;
+    if(m.k==='not') return bas+`<div class="o-ol not"><div class="ic"><header><span>${IC.kilit}İç Not${m.kim?' · '+$e(m.kim):''}<small>Yalnızca Ekip</small></span><time>${m.z}</time></header><div class="mt">${$e(m.m)}</div></div></div>`;
+    return bas+iletiKart(s,m,i); }).join('');
   const bagli=!CANLI||(sk==='E-Posta'&&/^[0-9a-f]+$/.test(s.id)), yazilamaz=['Telefon','Web Formu'].includes(sk);
-  $('sohbet').innerHTML=`<div class="o-gb"><button class="o-ikb o-geri" data-a="geri" aria-label="Listeye Dön" title="Listeye Dön">${IC.sol}</button><div class="bt"><h2><span>${$e(ad(s))}</span><span class="o-rz ${DURUM_RENK[k]||''}">${KIMDE[k]}</span></h2><p>${$e(konu)}${mdMi(s)?' · Müşteri Değil':''}${digerAcik?` · <button class="o-lnk" data-cek="ayrinti">${digerAcik} Açık Konu Daha</button>`:''}</p></div>
-    <div class="br">${firsatBtn(s)}<button class="o-btn" data-cek="ayrinti" title="Ayrıntılar">${IC.panel}<span>Ayrıntılar</span></button>${islemMenu(s)}</div></div>
+  if(!$('soUst')) $('sohbet').innerHTML='<div id="soUst"></div><div class="o-zc" id="msgs"></div><div id="soAlt"></div>';
+  parca('soUst',`<div class="o-gb"><button class="o-ikb o-geri" data-a="geri" aria-label="Listeye Dön" title="Listeye Dön">${IC.sol}</button><div class="bt"><h2><span>${$e(ad(s))}</span><span class="o-rz ${DURUM_RENK[k]||''}">${KIMDE[k]}</span></h2><p>${$e(konu)}${mdMi(s)?' · Müşteri Değil':''}${digerAcik?` · <button class="o-lnk" data-cek="ayrinti">${digerAcik} Açık Konu Daha</button>`:''}</p></div>
+    <div class="br">${firsatBtn(s)}<button class="o-btn" data-cek="ayrinti" title="Ayrıntılar">${IC.panel}<span>Ayrıntılar</span></button><button class="o-ikb o-genis" data-v="eposta" title="Geniş Göster" aria-label="Geniş Göster">${IC.genis}</button>${islemMenu(s)}</div></div>
     <div class="o-oz5"><div><span class="et">${IC.kisi}Sorumlu</span><strong>${$e(sorumlu(s))}</strong></div>
       <div class="akt"><span class="et">${IC.liste}İş Adımı${adL.length?` ${Math.min(adB+1,adL.length)} / ${adL.length}`:''}</span><strong>${adS?$e(adS.baslik):adL.length?'Bütün Adımlar Tamamlandı':'İş Türü Seçilmedi'}</strong></div>
       <div class="${tk.gec?'gec':''}"><span class="et">${IC.takvim}Sonraki Takip</span><strong>${tk.yazi}</strong></div>
-      <div><button class="o-btn" data-cek="adim">${IC.sirali}<span>Tüm Adımlar</span></button></div></div>
-    <div class="o-zc" id="msgs">${akis}</div>
-    <div class="o-yz ${not?'notm':''}"><div class="o-yu"><span class="kn">${not?IC.kilit:kIk(sk)}${not?'İç Not':KAD[sk]||$e(sk)}</span><span class="al">${not?'Yalnızca ekip görür, müşteriye gitmez':$e(sk==='E-Posta'?gonderen(s)+' → '+alici(s):s.kim||s.kisi||'')}</span><button class="o-icb" data-mod="${not?'yanit':'not'}" aria-pressed="${not}">${IC.kilit}İç Not</button></div>
-      <textarea class="o-yt" id="yanit" rows="2" aria-label="${not?'İç Not':'Yanıt'}" placeholder="${not?'Ekibe notunuzu yazın…':yazilamaz?KAD[sk]+' kaydına yanıt gönderilmez. İç not yazabilirsiniz.':bagli?'Yanıtınızı yazın…':KAD[sk]+' üzerinden yanıt henüz bağlı değil. İç not yazabilirsiniz.'}"></textarea>
-      <div class="o-ya">${not?'':`<label class="o-ar" title="Dosya Ekle">${IC.atac}<span class="o-gizli">Dosya Ekle</span><input type="file" id="ekSec" multiple accept=".pdf,.png,.jpg,.jpeg,.wav,.mp3,.docx,.xlsx" hidden></label><label class="o-ar" title="Şablon Seç">${IC.dosya}<select id="hazirSec" aria-label="Şablon"><option value="">Şablon</option>${formSecenek(turu(s))}</select></label><button class="o-ar" data-fm="ac">${IC.ara}Ön İzle</button><span id="ekL"></span>`}<button class="o-btn main" data-a="gonder">${IC.gonder}${not?'Notu Kaydet':'Gönder'}</button></div></div>`;
+      <div><button class="o-lnk" data-cek="adim">Tüm Adımlar${IC.sag}</button></div></div>`);
+  akisYaz(s,akis);
+  parca('soAlt',`<div class="o-yz ${not?'notm':''}"><div class="o-yu"><span class="kn">${not?IC.kilit:kIk(sk)}${not?'İç Not':KAD[sk]||$e(sk)}</span><span class="al">${not?'Yalnızca ekip görür, müşteriye gitmez':$e(sk==='E-Posta'?gonderen(s)+' → '+alici(s):s.kim||s.kisi||'')}</span><button class="o-icb" data-mod="${not?'yanit':'not'}" aria-pressed="${not}">${IC.kilit}İç Not</button></div>
+      <textarea class="o-yt" id="yanit" rows="1" aria-label="${not?'İç Not':'Yanıt'}" placeholder="${not?'Ekibe notunuzu yazın…':yazilamaz?KAD[sk]+' kaydına yanıt gönderilmez. İç not yazabilirsiniz.':bagli?'Yanıtınızı yazın…':KAD[sk]+' üzerinden yanıt henüz bağlı değil. İç not yazabilirsiniz.'}"></textarea>
+      <div class="o-ya">${not?'':`<label class="o-ar" title="Dosya Ekle">${IC.atac}<span class="o-gizli">Dosya Ekle</span><input type="file" id="ekSec" multiple accept=".pdf,.png,.jpg,.jpeg,.wav,.mp3,.docx,.xlsx" hidden></label><label class="o-ar" title="Şablon Seç">${IC.dosya}<select id="hazirSec" aria-label="Şablon"><option value="">Şablon</option>${formSecenek(turu(s))}</select></label><button class="o-ar" data-fm="ac">${IC.ara}Ön İzle</button><span id="ekL"></span>`}<button class="o-btn main" data-a="gonder">${IC.gonder}${not?'Notu Kaydet':'Gönder'}</button></div></div>`);
 }
+const parca=(id,h)=>{ const e=$(id); if(e._h!==h){ e.innerHTML=h; e._h=h; } };
+function akisYaz(s,h){ const z=$('msgs'); if(z._h===h) return; z.innerHTML=h; z._h=h; z.querySelectorAll('iframe[data-if]').forEach(f=>{ f._dip=!okunan.has(s.id); }); okunan.add(s.id); cerceveKur(z); postaKonu(s); }
+const sonIleti=()=>{ const z=$('msgs'), l=z&&z.querySelectorAll('.o-ml'), e=l&&(l[l.length-2]||l[0]); if(!e) return; const k=gorunum==='eposta'?$('epv'):z; k.scrollTop=l.length>1?Math.max(0,k.scrollTop+e.getBoundingClientRect().top-k.getBoundingClientRect().top-12):0; };   // the newest one, with the band before it in sight above it
+const okunan=new Set();   // a topic opens at its newest mail; later loads leave the reader where they are
 
 // ---------- the wide e-mail view: the same topic, the same reply, more room ----------
 function epCiz(s){
-  const em=s.msgs.map((m,i)=>[m,i]).filter(([m])=>(m.k==='in'||m.k==='out')&&(m.c||s.c)==='E-Posta');
-  const geri=`<button class="o-btn pf-geri" data-v="kutu">${IC.sol}<span>Omnichannel</span></button>`;
-  if(!em.length){ $('epv').innerHTML=`<div class="o-epi"><div class="o-eb">${geri}<h2>${$e(konuAd(s))}</h2></div><div class="o-bos">Bu konuda e-posta yok. Görüşme Omnichannel ekranında.</div></div>`; return; }
-  const [m,mi]=em.find(([,i])=>i===epMsg)||[...em].reverse().find(([x])=>x.k==='in')||em[em.length-1], diger=em.filter(([,i])=>i!==mi);
-  const adL=s.adim||[], adB=adL.filter(x=>x.bitti).length, adS=adL.find(x=>!x.bitti), tk=takip(s), gm=gmLink(s), gelen=m.k==='in', kim=gelen?(s.kim||ad(s)):'Dijital Santral', konu=(m.kn||konuAd(s)).replace(/^\s*((re|ynt|fwd?|ilt)\s*:\s*)+/i,''), ek=m.ek||[];
-  const adres=s.kisi&&s.kisi.includes('@')?s.kisi:'', bizim=POSTA[POSTA[s.kt]?s.kt:'info'];
-  $('epv').innerHTML=`<div class="o-epi">
-    <div class="o-eb">${geri}<h2>${$e(konu)}</h2>${firsatBtn(s)}<button class="o-btn" data-cek="ayrinti">${IC.panel}<span>Ayrıntılar</span></button>${islemMenu(s)}</div>
-    <div class="o-eo"><span>${IC.bina}<span><b>${$e(ad(s))}</b></span></span><span>${IC.kisi}<span>${$e(sorumlu(s))}</span></span><span>${IC.liste}<span>${adL.length?`${Math.min(adB+1,adL.length)} / ${adL.length} ${adS?$e(adS.baslik):'Tamamlandı'}`:'İş Türü Seçilmedi'}</span></span><span class="${tk.gec?'gec':''}">${IC.takvim}<span>Takip: ${tk.yazi}</span></span><button class="o-lnk" data-cek="adim">Tüm Adımlar ${IC.sag}</button></div>
-    ${diger.length?`<details class="o-esk" data-det="zincir"><summary>Zincirdeki Diğer İletiler (${diger.length})</summary>${diger.map(([x,i])=>`<article><header><span>${x.k==='out'?'Dijital Santral':$e(s.kim||ad(s))} · ${x.k==='out'?'Giden':'Gelen'}</span><time>${x.z}</time></header><div>${alintili(x.m)}</div><button class="o-lnk" data-v="eposta" data-m="${i}">Bu İletiyi Aç</button></article>`).join('')}</details>`:''}
-    <article class="o-em"><div class="o-emh"><span class="o-avt" aria-hidden="true">${gelen?$e(basHarf(kim)):'DS'}</span><div class="k"><b>${$e(kim)}</b>${gelen?$e(adres):$e(bizim)}<div>Alıcı · ${gelen?$e(bizim):$e(adres||s.kim||'')}</div></div><time>${m.t&&gunBas(m.t)==='Bugün'?'Bugün ':''}${m.z}</time>
-        <button class="o-ikb" data-a="yanitOdak" title="Yanıtla" aria-label="Yanıtla">${IC.yanit}</button><button class="o-ikb" data-a="yanitOdak" title="Tümünü Yanıtla: yanıt zincirdeki herkese gider" aria-label="Tümünü Yanıtla">${IC.yanitTum}</button><button class="o-ikb" data-a="bagliDegil" data-ne="İletme" aria-disabled="true" title="İlet: henüz bağlı değil" aria-label="İlet, henüz bağlı değil">${IC.ilet}</button>${gm?`<a class="o-ikb" target="_blank" rel="noopener" href="${gm}" title="Gmail'de Aç" aria-label="Gmail'de Aç">${IC.yukari}</a>`:''}</div>
-      <div class="o-emm">${alintili(m.m)}${m.m.length>=3990?'\n\n… (devamı Gmail\'de)':''}</div>
-      ${ek.length?`<div class="o-dosl">${ek.map(x=>`<span class="o-dos">${IC.dosya}<span>${$e(x)}</span></span>`).join('')}<span class="o-z">${gm?'Ekler Gmail\'de açılır.':'Ekler Gmail\'de açılır; bu ekranda indirilmez.'}</span></div>`:''}</article>
-    <div class="o-ey"><h3>${IC.eposta}Yanıtla</h3><span id="tasI" ${TASLAK.has(tKey(s.id,'yanit'))?'':'hidden'}>${IC.kalem}Taslak</span></div>
-    <div class="o-ef"><div class="o-fr"><span>Kimden</span><span>${$e(gonderen(s))}</span></div>
-      <div class="o-fr"><span>Kime</span><span>${$e(alici(s))}</span><span class="sg"><button class="o-lnk" data-a="bagliDegil" data-ne="Bilgi alıcısı ekleme">Bilgi (Cc)</button><button class="o-lnk" data-a="bagliDegil" data-ne="Gizli alıcı ekleme">Gizli (Bcc)</button></span></div>
-      <div class="o-fr"><span>Konu</span><span>Re: ${$e((em[0][0].kn||konuAd(s)).replace(/^\s*((re|ynt|fwd?|ilt)\s*:\s*)+/i,''))}</span></div>
-      <textarea class="o-yt" id="yanit" rows="3" aria-label="Yanıt" placeholder="Yanıtınızı yazın…"></textarea>
-      <div class="o-ea"><label class="o-ar">${IC.atac}Dosya Ekle<input type="file" id="ekSec" multiple accept=".pdf,.png,.jpg,.jpeg,.wav,.mp3,.docx,.xlsx" hidden></label><label class="o-ar" title="Şablon Seç">${IC.dosya}<select id="hazirSec" aria-label="Şablon"><option value="">Şablon</option>${formSecenek(turu(s))}</select></label><button class="o-ar vurgu" data-a="bagliDegil" data-ne="Tekliften ek seçme">${IC.canta}Teklif Ekle</button><span id="ekL"></span>
-        <span class="sag"><button class="o-btn" data-fm="ac">${IC.ara}Ön İzle</button><button class="o-btn main" data-a="gonder">${IC.gonder}Gönder</button></span></div></div></div>`;
-  $('epv').querySelectorAll('details[data-det]').forEach(d=>{ d.open=detAcik.has(d.dataset.det); d.ontoggle=()=>detAcik[d.open?'add':'delete'](d.dataset.det); });
+  const adL=s.adim||[], adB=adL.filter(x=>x.bitti).length, adS=adL.find(x=>!x.bitti), tk=takip(s), yaz=!['Telefon','Web Formu'].includes(s.c);
+  if(!$('epUst')) $('epv').innerHTML='<div class="o-epi"><div id="epUst"></div><div class="o-epm" id="msgs"></div><div id="epAlt"></div></div>';
+  parca('epUst',`<div class="o-eb"><button class="o-btn pf-geri" data-v="kutu">${IC.sol}<span>Omnichannel</span></button><h2>${$e(konuAd(s))}</h2>${firsatBtn(s)}<button class="o-btn" data-cek="ayrinti">${IC.panel}<span>Ayrıntılar</span></button><button class="o-ikb o-genis" data-v="kutu" title="Listeyle Göster" aria-label="Listeyle Göster">${IC.dar}</button>${islemMenu(s)}</div>
+    <div class="o-eo"><span>${IC.bina}<span><b>${$e(ad(s))}</b></span></span><span>${IC.kisi}<span>${$e(sorumlu(s))}</span></span><span>${IC.liste}<span>${adL.length?`${Math.min(adB+1,adL.length)} / ${adL.length} ${adS?$e(adS.baslik):'Tamamlandı'}`:'İş Türü Seçilmedi'}</span></span><span class="${tk.gec?'gec':''}">${IC.takvim}<span>Takip: ${tk.yazi}</span></span><button class="o-lnk" data-cek="adim">Tüm Adımlar ${IC.sag}</button></div>`);
+  akisYaz(s,s.msgs.map((m,i)=>m.k==='in'||m.k==='out'?iletiKart(s,m,i):'').join(''));
+  parca('epAlt',yaz?`<div class="o-ey"><h3>${IC.yanit}Yanıtla</h3><span id="tasI" ${TASLAK.has(tKey(s.id,'yanit'))?'':'hidden'}>${IC.kalem}Taslak</span></div>
+    <div class="o-ef"><div class="o-fr"><span>Kime</span><span>${$e(alici(s))}</span></div><div class="o-fr"><span>Kimden</span><span>${$e(gonderen(s))}</span></div>
+      <textarea class="o-yt" id="yanit" rows="4" aria-label="Yanıt" placeholder="Yanıtınızı yazın…"></textarea>
+      <div class="o-ea"><label class="o-ar">${IC.atac}Dosya Ekle<input type="file" id="ekSec" multiple accept=".pdf,.png,.jpg,.jpeg,.wav,.mp3,.docx,.xlsx" hidden></label><label class="o-ar" title="Şablon Seç">${IC.dosya}<select id="hazirSec" aria-label="Şablon"><option value="">Şablon</option>${formSecenek(turu(s))}</select></label><span id="ekL"></span>
+        <span class="sag"><button class="o-btn" data-fm="ac">${IC.ara}Ön İzle</button><button class="o-btn main" data-a="gonder">${IC.gonder}Gönder</button></span></div></div>`:'');
 }
 
 // ---------- drawers: Tüm Adımlar, Ayrıntılar, Filtreler. One at a time; closing gives the screen back as it was ----------
@@ -1814,10 +1814,10 @@ document.addEventListener('click',ev=>{ const t=ev.target, q=x=>t.closest&&t.clo
   if(q('[data-kapat]')){ cekKapat(); return; }
   if((b=q('[data-alt]'))){ cekAlt=cekAlt===b.dataset.alt?'':b.dataset.alt; ciz(); const y=document.querySelector('.o-cg'); if(y) y.scrollTop=0; return; }
   if((b=q('[data-v]'))){ ev.stopPropagation(); const v=b.dataset.v;
-    if(v==='eposta'){ if(b.dataset.m!==undefined) epMsg=+b.dataset.m; else if(!s||!s.msgs.some(m=>(m.c||s.c)==='E-Posta')){ const i=S.findIndex(x=>gor(x)&&x.msgs.some(m=>(m.c||x.c)==='E-Posta')); if(i<0) return bildir('Bu listede açılacak e-posta yok.'); sec=i; }
+    if(v==='eposta'){ if(!s||!s.msgs.some(m=>(m.c||s.c)==='E-Posta')){ const i=S.findIndex(x=>gor(x)&&x.msgs.some(m=>(m.c||x.c)==='E-Posta')); if(i<0) return bildir('Bu listede açılacak e-posta yok.'); sec=i; }
       taslakAl(); if(gorunum==='eposta') ciz(); else gorunumSec('eposta'); $('epv').scrollTop=0; return; }
     gorunumSec('kutu'); return; }
-  if((b=q('[data-ac]'))){ acikM.add(b.dataset.ac); ciz(); return; }
+  if((b=q('[data-ac]'))){ const k=b.dataset.ac, ac=b.getAttribute('aria-expanded')==='true'; (ac?acikM:kapaliM).delete(k); (ac?kapaliM:acikM).add(k); ciz(); const y=document.querySelector(`[data-ac="${k}"]`); if(y) y.focus({preventScroll:true}); return; }
   if((b=q('[data-adac]'))){ adAcik=adAcik===b.dataset.adac?'':b.dataset.adac; ciz(); return; }
   if((b=q('[data-kis]'))){ kis=kis===b.dataset.kis?'':b.dataset.kis; ciz(); return; }
   if((b=q('[data-fsil]'))){ const f=b.dataset.fsil; if(f==='kutu'||f==='hepsi') kutu=''; if(f==='ilk'||f==='hepsi') ilkK=''; if(f==='tur'||f==='hepsi') turF=''; if(f==='kis'||f==='hepsi') kis=''; ciz(); return; }
@@ -1837,9 +1837,82 @@ document.addEventListener('input',ev=>{ if(ev.target.id==='yanit'){ const i=$('t
 document.addEventListener('keydown',ev=>{
   if(ev.key==='Escape'){ if(document.querySelector('.o-menu.ac')) return menuKapat(); if(cekTur&&!document.querySelector('dialog[open]')) cekKapat(); return; }
   if(ev.key==='Enter'&&(ev.metaKey||ev.ctrlKey)&&ev.target.id==='yanit'){ const g=document.querySelector('[data-a="gonder"]'); if(g) g.click(); return; }
-  if((ev.key==='Enter'||ev.key===' ')&&ev.target.dataset&&ev.target.dataset.ac){ ev.preventDefault(); ev.target.click(); return; }
   if(ev.key==='Tab'&&cekTur){ const f=[...$('cek').querySelectorAll('button,select,input,a[href],summary,textarea')].filter(e=>e.offsetParent); if(!f.length) return;   // keyboard stays inside the open drawer
     if(!$('cek').contains(document.activeElement)){ ev.preventDefault(); f[0].focus(); } else if(ev.shiftKey&&document.activeElement===f[0]){ ev.preventDefault(); f[f.length-1].focus(); } else if(!ev.shiftKey&&document.activeElement===f[f.length-1]){ ev.preventDefault(); f[0].focus(); } } });
+
+// ---------- Mails as they were written (decision 837) ----------
+// A mail is a card: a blue band when the customer wrote it, a purple one when we did. A click on the band opens and closes it in place,
+// as in Gmail; the last one is open. The text we keep is shown at once, the original HTML comes from omnichannel-oku and replaces it.
+const POSTALAR=new Map(), postaYolda=new Set();   // message id -> what the server gave ({html|metin, kime, ekler}); ids being asked for
+const URLM=/https?:\/\/[^\s<>"')\]]+/g, URLK=/\s*[<[(]\s*(?:https?:\/\/|mailto:|cid:)[^>\])]*[>\])]|\[(?:image|resim):[^\]]*\]/gi;   // "text <https://…>" pairs and picture names left by the plain copy
+const linkli=h=>h.replace(URLM,u=>{ const y=u.replace(/(?:[.,;:!?]|&amp;)+$/,''), a=y.replace(/^https?:\/\/(www\.)?/,'').split(/[/?#]/)[0]; return `<a class="o-url" href="${y}" target="_blank" rel="noopener noreferrer" title="${y}">${a}</a>`+u.slice(y.length); });
+const duzM=t=>temiz(t).replace(URLK,'').replace(/[ \t]{2,}/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+const ozetM=m=>{ const x=duzM(m.m), q=ALINTI.exec(x); return (q&&q.index>=20?x.slice(0,q.index):x).replace(URLM,'').replace(/\s+/g,' ').trim().slice(0,180); };
+
+const YASAK='script,iframe,frame,object,embed,link,meta,base,form>input,input,button,select,textarea,audio,video,noscript,template,portal';
+// untrusted HTML -> what may be shown. The frame has no scripts either way; this is the second lock.
+function mailTemiz(html){ const d=new DOMParser().parseFromString(String(html||''),'text/html');
+  d.querySelectorAll(YASAK).forEach(e=>e.remove());
+  d.querySelectorAll('*').forEach(e=>{ for(const a of [...e.attributes]) if(/^on/i.test(a.name)||/^(srcset|ping|formaction|contenteditable|autofocus)$/i.test(a.name)) e.removeAttribute(a.name);
+    for(const n of ['href','xlink:href','action','background']){ const v=e.getAttribute(n); if(v&&!/^\s*(https?:|mailto:|tel:|#)/i.test(v)) e.removeAttribute(n); }
+    if(e.localName==='a'){ e.setAttribute('target','_blank'); e.setAttribute('rel','noopener noreferrer'); }
+    if(e.localName==='img'){ const v=e.getAttribute('src')||''; if(!/^\s*(https:|data:image\/(png|jpe?g|gif|webp);)/i.test(v)||[e.getAttribute('width'),e.getAttribute('height')].some(x=>x==='1'||x==='0')) e.remove(); else e.setAttribute('referrerpolicy','no-referrer'); } });   // 1 px pictures only tell the sender it was opened
+  // the older mail under a reply is folded, as Gmail does; a forwarded mail stays open because it is the message
+  const G=d.body, uz=e=>(e.textContent||'').replace(/\s+/g,'').length;
+  let q=G.querySelector('.gmail_quote_container,.gmail_quote,blockquote[type=cite],.yahoo_quoted,.moz-cite-prefix,#divRplyFwdMsg,[id$=divRplyFwdMsg],#appendonsend')
+    ||[...G.querySelectorAll('div[style*="border-top"],div[style*="border:none"]')].find(e=>/^\s*(Kimden|Gönderen|From)\s*:/i.test(e.textContent));
+  if(q&&!/^[\s-]*(Forwarded message|İletilen ileti|Yönlendirilen)/i.test(q.textContent)){ const s=d.createElement('div'); s.className='ds-eski'; s.hidden=true; let n=q; while(q.previousSibling&&(q.previousSibling.nodeName==='BR'||(q.previousSibling.nodeType===3&&!q.previousSibling.textContent.trim()))) q.previousSibling.remove(); q.before(s);
+    while(n){ const y=n.nextSibling; s.append(n); n=y; }
+    for(let u=s.parentNode;u&&u!==G;u=u.parentNode) while(u.nextSibling&&!/^(td|tr|tbody|table)$/.test(u.localName)) s.append(u.nextSibling);
+    if(uz(G)-uz(s)<2){ s.hidden=false; } else { const b=d.createElement('div'); b.className='ds-daha'; b.setAttribute('role','button'); b.setAttribute('tabindex','0'); b.setAttribute('title','Önceki Yazışmayı Göster'); b.textContent='•••'; s.before(b); } }
+  const stil=[...d.querySelectorAll('style')].map(x=>x.textContent).join(''), renkli=/background|(^|[^-])color\s*:/i.test(stil)||!!G.querySelector('[bgcolor],[color],[style*="background"],[style*="color"]')||G.hasAttribute('bgcolor')||/background/i.test(G.getAttribute('style')||'');
+  return {ic:(stil?'<style>'+stil.replace(/<\/?style/gi,'').replace(/@import[^;]*;?/gi,'')+'</style>':'')+`<div style="${(G.getAttribute('style')||'').replace(/"/g,'&quot;')}">${G.innerHTML}</div>`,kagit:renkli}; }
+const YAZI_YOL=new URL('fonts/',location.href).href;
+const cerceveSayfa=(x)=>`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https:; style-src 'unsafe-inline'; font-src ${new URL(YAZI_YOL).origin}"><style>@font-face{font-family:"Google Sans";src:url("${YAZI_YOL}GoogleSans-Regular.ttf")}@font-face{font-family:"Google Sans";font-weight:700;src:url("${YAZI_YOL}GoogleSans-Bold.ttf")}html,body{margin:0;padding:0;background:transparent;overflow:hidden}body{font:14px/1.55 "Google Sans",Arial,sans-serif;overflow-wrap:anywhere}img{max-width:100%;height:auto}a{color:var(--bag,#3f5bd9)}pre{white-space:pre-wrap}blockquote{margin:0 0 0 6px;padding-left:12px;border-left:2px solid #cbd3e3}p{margin:0 0 10px}.ds-daha{display:inline-block;margin:10px 0;padding:0 10px;border-radius:9px;background:#e4e8f1;color:#3b4766;font:700 12px/18px Arial;cursor:pointer;user-select:none}[hidden]{display:none!important}</style></head><body>${x.ic}</body></html>`;
+function cerceveBoy(f){ const d=f.contentDocument, B=d&&d.body; if(!B) return; B.style.zoom=''; const kp=f.classList.contains('kagit')?24:0, g=f.clientWidth-kp, w=Math.max(B.scrollWidth,d.documentElement.scrollWidth); if(g&&w>g+2) B.style.zoom=Math.max(.45,g/w); f.style.height=Math.ceil(B.getBoundingClientRect().height+1)+kp+'px'; const p=POSTALAR.get(f.dataset.if); if(p) p.boy=f.style.height; }
+function cerceveRenk(f){ const B=f.contentDocument&&f.contentDocument.body; if(!B||f.classList.contains('kagit')) return; B.style.color=getComputedStyle(f).color; B.style.setProperty('--bag',getComputedStyle(f).getPropertyValue('--bag')||'#3f5bd9'); }   // a plain mail wears the panel's own ink
+function cerceveKur(kok){ kok.querySelectorAll('iframe[data-if]').forEach(f=>{ if(f._ds) return; f._ds=1; const p=POSTALAR.get(f.dataset.if); if(!p) return; if(!p.x) p.x=mailTemiz(p.html);
+  f.classList.toggle('kagit',p.x.kagit); f.style.height=p.boy||'80px';
+  f.onload=()=>{ const d=f.contentDocument; if(!d||!d.body) return; cerceveRenk(f); const dh=d.querySelector('.ds-daha');
+    if(dh){ const ac=()=>{ const s=dh.nextElementSibling; s.hidden=!s.hidden; dh.title=s.hidden?'Önceki Yazışmayı Göster':'Önceki Yazışmayı Gizle'; cerceveBoy(f); }; dh.addEventListener('click',ac); dh.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); ac(); } }); }
+    cerceveBoy(f); if(d.fonts) d.fonts.ready.then(()=>cerceveBoy(f)); if(f._dip) sonIleti(); };
+  f.srcdoc=cerceveSayfa(p.x); }); }
+let boyS=0; addEventListener('resize',()=>{ clearTimeout(boyS); boyS=setTimeout(()=>document.querySelectorAll('iframe[data-if]').forEach(cerceveBoy),120); });
+new MutationObserver(()=>document.querySelectorAll('iframe[data-if]:not(.kagit)').forEach(cerceveRenk)).observe(document.documentElement,{attributes:true});   // day / night
+
+// asks for the originals: first what is open, then the rest of the topic, so the next click is immediate
+async function postaGetir(idler){ const l=[...new Set(idler)].filter(x=>x&&!POSTALAR.has(x)&&!postaYolda.has(x)).slice(0,12); if(!l.length||!CANLI||!sb) return false; l.forEach(x=>postaYolda.add(x));
+  try{ const {data}=await sb.functions.invoke('omnichannel-oku',{body:{iletiler:l}}); for(const x of (data&&data.iletiler)||[]) POSTALAR.set(x.id,x); return !!(data&&data.iletiler&&data.iletiler.length); }
+  catch(e){ return false; } finally{ l.forEach(x=>postaYolda.delete(x)); } }
+async function postaKonu(s){ const l=s.msgs.map((m,i)=>[m,i]).filter(([m])=>m.id), ac=l.filter(([m,i])=>acikMi(s,m,i)).map(([m])=>m.id).reverse();
+  if(await postaGetir(ac)&&S[sec]===s) ciz();
+  await postaGetir(l.map(([m])=>m.id).reverse()); }
+let onceS=0; function postaOnce(){ clearTimeout(onceS); onceS=setTimeout(()=>postaGetir(S.filter(gor).slice(0,10).map(x=>{ const m=disMsg(x).pop(); return m&&m.id; })),2500); }   // the newest topics open without waiting
+
+const ekSimge=/^(image|logo|imza|operasyon)[\w-]*\.(png|jpe?g|gif)$/i;   // pictures of a signature: not something the customer sent
+const ekler=m=>{ const p=POSTALAR.get(m.id); return p&&p.ekler?p.ekler:(m.ek||[]).filter(x=>!ekSimge.test(x)).map(ad=>({ad})); };
+const boyYaz=b=>!b?'':b>1048576?(b/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const acikMi=(s,m,i)=>{ const a=s.id+':'+i; if(acikM.has(a)) return true; if(kapaliM.has(a)) return false; return m===disMsg(s).pop()||(m.c||s.c)!=='E-Posta'; };
+const kisiYaz=l=>(l||[]).map(x=>x.ad&&x.ad!==x.adres?x.ad:x.adres).join(', ');
+function iletiKart(s,m,i){ const c=m.c||s.c, biz=m.k==='out', ep=c==='E-Posta', ac=acikMi(s,m,i), p=POSTALAR.get(m.id)||(m.html?{html:m.html}:null), kim=biz?(m.kim||'Dijital Santral'):(m.kim||s.kim||ad(s)), ek=ekler(m), a=s.id+':'+i;
+  if(p&&!POSTALAR.has(m.id||a)) POSTALAR.set(m.id||a,p);
+  const kime=p&&p.kime&&p.kime.length?kisiYaz(p.kime):biz?(s.kim||s.kisi||''):'bize', alt=ac?(ep?'Kime: '+kime+(p&&p.bilgi&&p.bilgi.length?' · Bilgi: '+kisiYaz(p.bilgi):''):KAD[c]||c):ozetM(m);
+  const govde=!ac?'':p&&p.html?`<iframe class="o-ifr" data-if="${m.id||a}" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" title="E-posta Metni"></iframe>`:`<div class="mt">${alintili(m.m)}</div>`;
+  return `<article class="o-ml ${biz?'biz':'mus'} ${ac?'ac':''}"><button class="o-mlb" data-ac="${a}" aria-expanded="${ac}" title="${ac?'Kapat':'Aç'}"><span class="o-avt" aria-hidden="true">${biz?'DS':$e(basHarf(kim))}</span><span class="k"><span class="u"><b>${$e(kim)}</b><em>${biz?'Biz Yazdık':'Müşteri Yazdı'}</em></span><small>${$e(alt)}</small></span><span class="sg">${ek.length?`<span class="at" title="${ek.length} ek">${IC.atac}${ek.length}</span>`:''}${ep?'':`<span title="${KAD[c]||c}">${kIk(c)}</span>`}<time>${m.z}</time></span></button>
+    ${ac?`<div class="o-mlg">${govde}${ek.length?`<div class="o-dosl">${ek.map(x=>`<button class="o-dos" data-ek="${$e(x.no||'').replace(/"/g,'')}" data-mi="${i}" data-ead="${$e(x.ad).replace(/"/g,'&quot;')}">${IC.dosya}<span>${$e(x.ad)}</span>${x.boy?`<small>${boyYaz(x.boy)}</small>`:''}</button>`).join('')}</div>`:''}</div>`:''}</article>`; }
+
+// an attachment opens on top of the screen; anything that is not a picture or a PDF is only saved
+let ekUrl='';
+async function ekAc(m,no,adi){ if(!CANLI) return bildir('Deneme ekranında ek açılmaz.'); if(!m||!m.id) return bildir('Bu ek birazdan açılabilir; e-posta eşitleniyor.');
+  bildir('Ek açılıyor…');
+  if(!no){ await postaGetir([m.id]); const x=((POSTALAR.get(m.id)||{}).ekler||[]).find(x=>x.ad===adi); if(!x) return bildir('Bu ek açılamadı. İşlemler menüsünden Gmail\'de açabilirsiniz.'); no=x.no; }
+  let d; try{ d=(await sb.functions.invoke('omnichannel-oku',{body:{ileti:m.id,no}})).data; }catch(e){}
+  if(!d||!d.veri) return bildir(d&&d.code==='too_large'?'Ek çok büyük; İşlemler menüsünden Gmail\'de açın.':'Bu ek açılamadı. İşlemler menüsünden Gmail\'de açabilirsiniz.');
+  const uz=(d.ad.match(/\.(pdf|png|jpe?g|gif|webp)$/i)||[])[1], tur=uz?(/pdf/i.test(uz)?'application/pdf':'image/'+uz.toLowerCase().replace('jpg','jpeg')):'application/octet-stream', b=atob(d.veri), dz=new Uint8Array(b.length); for(let i=0;i<b.length;i++) dz[i]=b.charCodeAt(i);
+  if(ekUrl) URL.revokeObjectURL(ekUrl); ekUrl=URL.createObjectURL(new Blob([dz],{type:tur}));
+  if(!uz){ const l=document.createElement('a'); l.href=ekUrl; l.download=d.ad; l.click(); return bildir('Ek indirildi: '+d.ad); }
+  $('ekAdi').textContent=d.ad; const i=$('ekInd'); i.href=ekUrl; i.download=d.ad; $('ekGor').innerHTML=tur==='application/pdf'?`<iframe src="${ekUrl}" title="Ek"></iframe>`:`<img src="${ekUrl}" alt="">`; $('ekDlg').showModal(); }
+document.addEventListener('click',ev=>{ const b=ev.target.closest&&ev.target.closest('[data-ek]'); if(b){ ekAc(S[sec].msgs[+b.dataset.mi],b.dataset.ek,b.dataset.ead); return; } if(ev.target.closest&&ev.target.closest('[data-ekkapat]')){ $('ekDlg').close(); $('ekGor').innerHTML=''; } });
 
 // ---------- Anons Formu (şablonlar: moduller/omnichannel/anons/) ----------
 const EK={1:"1'i",2:"2'yi",3:"3'ü",4:"4'ü"};
@@ -2056,7 +2129,7 @@ function canliSus(){
 }
 async function canliYukle(){
   const [{data:rows,error},{data:ben},{data:takip},firmalar]=await Promise.all([
-    sb.from('mesajlar').select('id,alinma,kanal,yon,kisi,kisi_ad,metin,konu,yazisma_id,ekler,kutu,firma_id').order('alinma',{ascending:false}).limit(1000), // ponytail: newest 1000 messages; page when the inbox outgrows it
+    sb.from('mesajlar').select('id,harici_id,alinma,kanal,yon,kisi,kisi_ad,metin,konu,yazisma_id,ekler,kutu,firma_id').order('alinma',{ascending:false}).limit(1000), // ponytail: newest 1000 messages; page when the inbox outgrows it
     sb.from('omni_kullanicilar').select('ad,hepsi,kutular').maybeSingle(),
     sb.from('omni_takip').select('*'),
     sb.from('tahsilat_belgeler').select('veri').eq('koleksiyon','crm').in('id',['m0','m1','m2','m3'])]);
@@ -2071,7 +2144,7 @@ async function canliYukle(){
     const s=g.get(key), t=new Date(r.alinma).getTime();
     s.sonYon=r.yon==='gelen'?'in':'out'; if(r.yon==='gelen'){ s.sonGelen=t; s.kim=r.kisi_ad||r.kisi; if(r.kutu) s.kt=r.kutu; if(t>(gor0[key]||0)) s.ok=1; }
     const f=fad[r.firma_id]; if(f&&f.ad) s.f=f.ad;
-    s.son=t; s.z=zaman(r.alinma); s.msgs.push({t,k:r.yon==='gelen'?'in':'out',kn:r.konu||'',m:r.metin||'(Metin yok, yalnız ek)',z:zaman(r.alinma),ek:r.ekler||[]}); }
+    s.son=t; s.z=zaman(r.alinma); s.msgs.push({t,id:r.kanal==='eposta'?r.harici_id:'',k:r.yon==='gelen'?'in':'out',kn:r.konu||'',m:r.metin||'(Metin yok, yalnız ek)',z:zaman(r.alinma),ek:r.ekler||[]}); }
   const {data:notlar}=await sb.from('omni_not').select('yazisma,metin,yazan_ad,zaman').order('zaman',{ascending:true});
   for(const n of (notlar||[])){ const x=g.get(n.yazisma); if(x) x.msgs.push({t:new Date(n.zaman).getTime(),k:'not',m:n.metin,z:zaman(n.zaman),kim:n.yazan_ad||''}); }
   const {data:adimlar}=await sb.from('omni_adim').select('id,yazisma,sira,baslik,kime,bitti').order('sira',{ascending:true});
@@ -2079,7 +2152,7 @@ async function canliYukle(){
   for(const x of g.values()){ x.msgs.sort((a,b)=>(a.t||0)-(b.t||0)); if(x.t&&x.t.kutu) x.kt=x.t.kutu; }
   const secili=S[sec]&&S[sec].id;
   S.length=0; S.push(...[...g.values()].sort((a,b)=>b.son-a.son));
-  sec=Math.max(0,S.findIndex(x=>x.id===secili)); ciz();
+  sec=Math.max(0,S.findIndex(x=>x.id===secili)); ciz(); postaOnce();
 }
 async function canliEsitle(sessiz){
   try{ const {data}=await sb.functions.invoke('omnichannel-eposta',{body:{}});
