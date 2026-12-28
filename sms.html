@@ -46,6 +46,7 @@ input[type=text]{height:44px} .bs{letter-spacing:.5px;font-weight:500}
 input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #6045B4;outline-offset:2px}
 button{align-self:flex-start;height:48px;padding:0 24px;border:0;border-radius:10px;background:linear-gradient(90deg,#896eef,#cb6ad8);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16px;background:#fff;border:1px solid #cfc8b8;color:#15223B;font-weight:500}
+.onay{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff;font-size:16px;line-height:24px;font-weight:500;cursor:pointer}.onay input{flex:none;width:24px;height:24px;margin:0;accent-color:#6045B4}.onay:has(:checked){border-color:#6045B4;box-shadow:inset 0 0 0 1px #6045B4;background:#F3EFFC}
 .hata{margin:0;font-size:14px;line-height:20px;color:#B3261E;font-weight:500}
 .tamam{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff}
 .tamam i{flex:none;width:34px;height:34px;border-radius:50%;background:#12805c;display:grid;place-items:center}
@@ -71,11 +72,13 @@ button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16
       <p class="hata" role="alert" hidden></p><button>Bilgiyi Gönder</button>
     </form>
     <form id="fPaket" novalidate hidden>
-      <fieldset><legend>1. SMS Paketiniz</legend><p class="ip">Fiyatlara KDV dahildir.</p><div class="pk" id="paketler"></div></fieldset>
-      <fieldset><legend>2. SMS Başlığınız</legend><p class="ip">Mesajlarınızda gönderen adı olarak görünür. En fazla 11 karakter; Türkçe harfler kendiliğinden çevrilir.</p>
+      <fieldset><legend>1. e-Devlet Onayınız</legend><p class="ip">Başvurunuz e-Devlet'te onayınızı bekliyor. Henüz vermediyseniz e-postamızdaki adımları izleyin, sonra bu kutuyu işaretleyin.</p>
+        <label class="onay"><input type="checkbox" id="edevlet"><span>e-Devlet onayımı verdim.</span></label></fieldset>
+      <fieldset><legend>2. SMS Paketiniz</legend><p class="ip">Fiyatlara KDV dahildir.</p><div class="pk" id="paketler"></div></fieldset>
+      <fieldset><legend>3. SMS Başlığınız</legend><p class="ip">Mesajlarınızda gönderen adı olarak görünür. En fazla 11 karakter; Türkçe harfler kendiliğinden çevrilir.</p>
         <div class="ik"><label class="al">SMS Başlığı<input type="text" class="bs" id="baslik" maxlength="11" placeholder="ORNEKEKSPER" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
         <div class="tel" aria-hidden="true"><b id="onAd">ORNEKEKSPER</b><p>Sayın müşterimiz, dosyanız işleme alınmıştır.</p><small>Müşterinizin telefonunda böyle görünür.</small></div></div></fieldset>
-      <fieldset><legend>3. Eklemek İstedikleriniz</legend><p class="ip">Zorunlu değil. Birden çok başlık kullanacaksanız ya da bize bir notunuz varsa yazın.</p>
+      <fieldset><legend>4. Eklemek İstedikleriniz</legend><p class="ip">Zorunlu değil. Birden çok başlık kullanacaksanız ya da bize bir notunuz varsa yazın.</p>
         <div class="eks"><label class="al">Ek Başlık 1<input type="text" class="bs ek" maxlength="11" placeholder="ORNEKHASAR" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><label class="al">Ek Başlık 2<input type="text" class="bs ek" maxlength="11" autocomplete="off" autocapitalize="characters" spellcheck="false"></label></div>
         <label class="al" style="margin-top:12px">Notunuz<textarea id="not" rows="3" maxlength="500"></textarea></label></fieldset>
       <p class="hata" role="alert" hidden></p><button>Talebimi Gönder</button>
@@ -98,8 +101,11 @@ button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16
   function ciz(d) {
     $('firma').textContent = d.firma || ''; $('durum').hidden = true; $('sayfa').hidden = false;
     if (d.asama === 'sahip') { if (d.sahip) return SAHIP_OK(d.sahip); $('bilgi').textContent = 'Başvurunuzu NAC Telekom\'a bildirebilmemiz için tek bir bilgi yeterli.'; $('fSahip').hidden = false; return; }
-    if (d.asama === 'paket') { $('bilgi').textContent = 'e-Devlet onayınızı verdikten sonra paketinizi ve başlığınızı buradan seçin.';
-      $('paketler').replaceChildren(...(d.paketler || []).map(([n, f]) => { const l = el('label'), i = el('input'); i.type = 'radio'; i.name = 'paket'; i.value = n; l.append(i, el('b', sms(n)), el('span', Number(f).toLocaleString('tr-TR') + ' TL')); return l; })); $('fPaket').hidden = false; return; }
+    if (d.asama === 'paket') { $('bilgi').textContent = 'e-Devlet onayınızı verdiğinizi işaretleyin, paketinizi ve başlığınızı seçin.';
+      $('paketler').replaceChildren(...(d.paketler || []).map(([n, f]) => { const l = el('label'), i = el('input'); i.type = 'radio'; i.name = 'paket'; i.value = n; l.append(i, el('b', sms(n)), el('span', Number(f).toLocaleString('tr-TR') + ' TL')); return l; }));
+      // what we already know is filled in; the customer can change it
+      const h = d.hazir || {}, r = [...document.querySelectorAll('[name=paket]')].find((x) => Number(x.value) === h.paket); if (r) r.checked = true; if (h.baslik) $('onAd').textContent = $('baslik').value = cevir(String(h.baslik)).slice(0, 11); document.querySelectorAll('.ek').forEach((x, n) => { x.value = cevir(String((h.ek || [])[n] || '')).slice(0, 11); });
+      $('fPaket').hidden = false; return; }
     if (d.secim) return PAKET_OK(d.secim); tamam('Bilgileriniz Tamam', 'Şu an sizden beklediğimiz bir bilgi yok. Sorularınız için ' + YAZ);
   }
   const HATA = { closed: 'Bu bilgi artık değiştirilemiyor. Düzeltme için ' + YAZ, invalid: 'Bilgiler kabul edilmedi. Lütfen kontrol edip yeniden deneyin.' };
@@ -109,8 +115,9 @@ button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16
     catch (e) { b.disabled = false; b.textContent = eski; n(HATA[e.message] || 'Gönderilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.'); } });
   gonder($('fSahip'), (n) => { const s = $('sahip').value.replace(/\s+/g, ' ').trim(); return s.length < 3 ? n('Lütfen başvuru sahibinin adını yazın.', $('sahip')) : { asama: 'sahip', sahip: s }; });
   gonder($('fPaket'), (n) => { const p = document.querySelector('[name=paket]:checked'), s = $('baslik').value.trim(), E = [...document.querySelectorAll('.ek')], kotu = E.find((x) => x.value.trim() && !uygun(x.value.trim()));
+    if (!$('edevlet').checked) return n('Önce e-Devlet onayınızı verin, sonra "e-Devlet onayımı verdim" kutusunu işaretleyin.', $('edevlet'));
     if (!p) return n('Lütfen bir paket seçin.', document.querySelector('[name=paket]')); if (!uygun(s)) return n('SMS başlığı 3 ile 11 karakter arasında olmalı.', $('baslik')); if (kotu) return n('Ek başlık 3 ile 11 karakter arasında olmalı.', kotu);
-    return { asama: 'paket', paket: Number(p.value), baslik: s, ek: E.map((x) => x.value.trim()).filter((x) => x && x !== s), not: $('not').value.trim() }; });
+    return { asama: 'paket', edevlet: true, paket: Number(p.value), baslik: s, ek: E.map((x) => x.value.trim()).filter((x) => x && x !== s), not: $('not').value.trim() }; });
   if (!/^[0-9a-f]{48}$/.test(k)) return durum('Bağlantı Geçersiz', 'Lütfen e-postadaki düğmeye yeniden tıklayın ya da ' + YAZ);
   fetch(API + '?k=' + k).then((r) => r.ok ? r.json() : Promise.reject(r.status)).then(ciz).catch((e) => durum(e === 404 ? 'Form Bulunamadı' : 'Form Açılamadı', e === 404 ? 'Bu bağlantı artık geçerli değil. Bize ' + YAZ : 'İnternet bağlantınızı kontrol edip sayfayı yenileyin.'));
 })();

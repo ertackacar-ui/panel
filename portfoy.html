@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=201">
-<script src="moduller.js?v=201"></script>
+<link rel="stylesheet" href="kalip.css?v=202">
+<script src="moduller.js?v=202"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2645,7 +2645,7 @@ const Isler = (() => {
       const g = ak.gerekli || [], cihazAd = g.includes('cihaz_mac') && !ak.kilit, kargoAd = ak.mesaj === 'kargo', teknikAd = ak.kilit && ak.kuyruk === 'teknik_santral', yerAd = /Yerinde Kurulumu/.test(ak.baslik), kim = esc(kisi(ak.sorumlu) || 'Teknik Destek');
       const son = !ad.some((a) => a.sira > ak.sira), sonra = ad.find((a) => a.sira > ak.sira);
       // Toplu SMS: one line per step saying what happens now (the owner asked what "NAC Firma Tanımı" means, 24 Dec 2026)
-      const SMSNE = { 'Başvuru Bilgisi': 'Müşteriye Mesaj ile başvuru bilgisini gönderin; müşteri evraklarını KEP ile NAC\'a iletir.', 'NAC Firma Tanımı': 'Başvuruyu kimin adına yaptıklarını müşteriye sorun, sonra NAC\'a bildirin. NAC "e-Devlet\'e gönderildi" deyince adımı bitirin.', 'Paket ve Başlık': 'Müşteriye Mesaj ile e-Devlet onayını, fiyatları ve formu gönderin. Müşteri formu doldurunca paket ve başlık buraya kendiliğinden yazılır, iş ilerler.', 'Ödeme ve Muhasebe': 'Faturayı Paraşüt\'te kesip buradan seçin, maili gönderin. Ödeme gelmeden SMS tanımlanmaz.', 'NAC\'a SMS Talebi': 'Ödeme alındı. Talebi kontrol edip NAC\'a gönderin; SMS tanımlanınca adımı bitirin.', 'Müşteriye Bilgi': 'SMS\'in tanımlandığını Müşteriye Mesaj ile bildirin. Bitirince SMS firmanın kartına yazılır.' };
+      const SMSNE = { 'Başvuru Bilgisi': 'Müşteriye Mesaj ile başvuru bilgisini gönderin; müşteri evraklarını KEP ile NAC\'a iletir.', 'NAC Firma Tanımı': 'Başvuruyu kimin adına yaptıklarını müşteriye sorun, sonra NAC\'a bildirin. NAC "e-Devlet\'e gönderildi" deyince adımı bitirin.', 'Paket ve Başlık': 'Müşteriye Mesaj ile e-Devlet onayını, fiyatları ve formu gönderin. Müşteri formda onayı verdiğini işaretleyip paketini seçince hepsi buraya yazılır, iş ilerler.', 'Ödeme ve Muhasebe': 'Faturayı Paraşüt\'te kesip buradan seçin, maili gönderin. Ödeme gelmeden SMS tanımlanmaz.', 'NAC\'a SMS Talebi': 'Ödeme alındı. Talebi kontrol edip NAC\'a gönderin; SMS tanımlanınca adımı bitirin.', 'Müşteriye Bilgi': 'SMS\'in tanımlandığını Müşteriye Mesaj ile bildirin. Bitirince SMS firmanın kartına yazılır.' };
       const ts = tsl(i), EGT = `Müşteriye Mesaj ile kullanım rehberini gönderin.${ts?.onay ? ' Teslim formu onaylandı.' : ts?.hazir ? ' Onaylanmayan teslim formunun bağlantısı da mesaja eklenir.' : ts ? ' Cihazlar henüz teslim edilmedi; teslim formu sonra çıkar.' : ''}`;
       const GONNE = { 'Cihaz Hazırlığı': 'Gönderilecek cihazı bağlayın ve adresi kontrol edin.', 'Eğitim ve Teslim': EGT, 'Ödeme ve Muhasebe': 'Cihaz ücretliyse ödemeyi alın ve faturayı açın; ücretsizse Adımı Atla\'ya basın.' };
       const VPNNE = { 'Kişiler ve Onay': 'Müşteriye Mesaj ile onay formunu gönderin. Müşteri kişileri yazıp onaylayınca liste buraya kendiliğinden düşer, iş ilerler.', 'VPN Ekibine ve Müşteriye Bilgi': `Onaylanan kişileri VPN ekibine${vpnKisi() ? ` (${vpnKisi()})` : ''} WhatsApp'tan iletin, sonra Müşteriye Mesaj ile firmaya nereye yazacaklarını bildirin.`, 'VPN Tanımlama': `${vpnKisi() || 'VPN ekibi'} "kuruldu" deyince kişileri işaretleyin; son kişiyle birlikte iş kendiliğinden biter.` };
@@ -2848,7 +2848,7 @@ const Isler = (() => {
   const smsIs = (i) => i?.sablon === 'toplu_sms';
   const smsPaketler = () => (S.sms?.paketler || []).map(([n, f]) => ({ n: +n, f: smsFiyat(+f) }));
   const smsAd = (n) => `${Number(n).toLocaleString('tr-TR')} SMS`, smsTl = (f) => `${Number(f).toLocaleString('tr-TR')} TL`;
-  const smsSecim = (i) => { const s = i?.sms || {}, p = smsPaketler().find((x) => x.n === +s.paket); return { p, baslik: String(s.baslik || '').trim(), ek: (Array.isArray(s.ek) ? s.ek : []).map(String), notu: String(s.not || '').trim(), sahip: String(s.sahip || '').trim(), form: s.form || null }; };
+  const smsSecim = (i) => { const s = i?.sms || {}, p = smsPaketler().find((x) => x.n === +s.paket); return { p, baslik: String(s.baslik || '').trim(), ek: (Array.isArray(s.ek) ? s.ek : []).map(String), notu: String(s.not || '').trim(), sahip: String(s.sahip || '').trim(), form: s.form || null, edevlet: s.edevlet || null }; };
   // Two mails go to the operator, each after the owner has seen it (decision 794): "the application is in, please define the firm" and "please define this package".
   const NACN = { basvuru: "NAC'a başvuru bildirimi", paket: "NAC'a SMS talebi" }, nacZaman = (i, tur) => S.notlar.filter((n) => n.is_id === i.id && n.metin.startsWith(NACN[tur])).map((n) => n.zaman).sort().at(-1);
   const nacBekler = (i) => { if (!smsIs(i) || i.durum !== 'acik') return false; const a = aktifAdim(i.id)?.baslik, s = smsSecim(i); return (a === 'NAC Firma Tanımı' && !!s.sahip && !nacZaman(i, 'basvuru')) || (a === "NAC'a SMS Talebi" && !!s.p && !!s.baslik && !nacZaman(i, 'paket')); };
@@ -2878,7 +2878,7 @@ const Isler = (() => {
       d.close(); ciz(); uyar(yon() ? 'Fatura eklendi. Maili Hazırla\'ya basın.' : 'Fatura eklendi. Maili yönetici gönderecek.', true); };
   }
   // The customer's form: one link per job, asked for when a message that carries it is opened. It gets the prices this screen shows.
-  const SF = {}, SMSF = { sms_basvuru: 'Başvuru Bilgisini Yaz', sms_sahip: 'Başvuru Bilgisini Yaz', sms_paket: 'Paketi ve Başlığı Seç' };
+  const SF = {}, SMSF = { sms_basvuru: 'Başvuru Bilgisini Yaz', sms_sahip: 'Başvuru Bilgisini Yaz', sms_paket: 'e-Devlet Onayını Verdim, Paketimi Seç' };
   // What goes to the operator. A missing value is a visible gap, and a text with a gap never leaves the card.
   // The operator knows the customer by the name on the KEP application, which may be another company than the one on our card. That name goes alone:
   // our own name and tax number beside it would make two firms of one (owner, 26 Dec 2026, decision 813).
@@ -2914,7 +2914,7 @@ const Isler = (() => {
       await yenile(); d.close(); uyar(bitti, true); };
     if (!d.open) d.showModal(); d.scrollTop = 0; }
   function smsKutu(i, ak) {
-    const { p, baslik, ek, notu, sahip, form } = smsSecim(i), P = smsPaketler(), duz = yon() && i.durum === 'acik', yabanci = /[^\x20-\x7E]/.test(baslik), tur = ak.baslik === 'NAC Firma Tanımı' ? 'basvuru' : 'paket', talep = smsTalep(i, tur), bosluk = /\[[^\]]* Yok\]/.test(talep), nac = String(S.sms?.nac_eposta || '').trim(), cc = String(S.sms?.nac_cc || '').split(',').map((x) => x.trim()).filter(Boolean).join(','), m = S.musteri.find((x) => x.id === i.musteri_id);
+    const { p, baslik, ek, notu, sahip, form, edevlet } = smsSecim(i), P = smsPaketler(), duz = yon() && i.durum === 'acik', yabanci = /[^\x20-\x7E]/.test(baslik), tur = ak.baslik === 'NAC Firma Tanımı' ? 'basvuru' : 'paket', talep = smsTalep(i, tur), bosluk = /\[[^\]]* Yok\]/.test(talep), nac = String(S.sms?.nac_eposta || '').trim(), cc = String(S.sms?.nac_cc || '').split(',').map((x) => x.trim()).filter(Boolean).join(','), m = S.musteri.find((x) => x.id === i.musteri_id);
     if (ak.sira < 3 && tur !== 'basvuru') return '';
     const gitti = nacZaman(i, tur);
     const secim = tur === 'basvuru' ? bolum(sahip ? 'tamam' : 'eksik', 'Başvuru Sahibi', sahip ? '' : 'müşteri formu doldurunca kendiliğinden yazılır; siz de yazabilirsiniz', '', `<label class="pf-lb">Başvuru Kimin Adına Yapıldı<input class="pf-in" data-ksms="sahip" maxlength="160" value="${esc(sahip)}" autocomplete="off" ${duz ? '' : 'disabled'}></label>${sahip && !tanidik(sahip, m) ? `<div class="pf-eksik"><b>Farklı Firma:</b> Bu ad kayıttaki unvan, yetkili ve hat sahibi adlarıyla uyuşmuyor. Kayıtta: ${esc(m?.unvan || m?.ad || '–')}. ${frmSoz(m?.id) || 'Bundan sonraki faturaların kime kesileceğini müşteriye sorun.'}${yon() && !frmSoz(m?.id) ? `<div style="margin-top:8px"><button type="button" class="ds-dugme kucuk" data-frmsor="${i.id}">Müşteriye Sor</button></div>` : ''}</div>` : ''}`) : bolum(p && baslik ? 'tamam' : 'eksik', 'Paket ve Başlık', p ? `${smsAd(p.n)}${para() ? ' · ' + tl(p.f) + ' KDV Dahil' : ''}${form ? ` · müşteri doldurdu ${saat(form)}` : ''}` : 'müşteri formu doldurunca kendiliğinden yazılır; siz de yazabilirsiniz', '',
@@ -2925,7 +2925,9 @@ const Isler = (() => {
     const istek = (tur === 'basvuru' || ak.baslik === "NAC'a SMS Talebi") && yon() ? bolum(bosluk ? 'eksik' : gitti ? 'tamam' : 'bekle', tur === 'basvuru' ? 'NAC\'a Başvuru Bildirimi' : 'NAC İçin Talep', bosluk ? (tur === 'basvuru' ? 'önce başvuru sahibi gelsin' : 'önce paketi ve başlığı girin') : gitti ? `gönderildi ${saat(gitti)}` : 'siz göndermeden gitmez',
       bosluk ? '' : `<button type="button" class="ds-dugme" data-ksmskopya="">Kopyala</button>${/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(nac) ? `<button type="button" class="ds-dugme ${gitti ? '' : 'ana'}" data-ksmsposta="${tur}">${gitti ? 'Yeniden Gönder' : 'E-posta Gönder'}</button>` : ''}`,
       `<textarea class="pf-in" id="smsTalep" rows="11" readonly aria-label="NAC İçin Talep Metni">${esc(talep)}</textarea>`) : '';
-    return secim + istek;
+    // The customer ticks it on the form; the owner can write it down after a phone call (decision 865).
+    const edv = tur === 'basvuru' ? '' : bolum(edevlet ? 'tamam' : 'bekle', 'e-Devlet Onayı', edevlet ? `verildi ${saat(edevlet)}` : ak.baslik === 'Paket ve Başlık' ? 'müşteri formda işaretleyince kendiliğinden yazılır' : 'müşteri bildirmedi', duz && !edevlet ? '<button type="button" class="ds-dugme" data-ksmsedv="">Onay Verildi</button>' : '', '');
+    return edv + secim + istek;
   }
   // ---- Firma Bilgisi Güncelleme (decision 814, sunucu/041). The customer says who the invoices go to; nothing on the card changes until the owner presses.
   const FL = {}, frmIs = (i) => i?.sablon === 'firma_guncelleme', frm = (isId) => (S.frm || []).find((x) => x.is_id === isId), frmYeni = (i) => frmIs(i) ? String(i.aciklama || '').trim() : '';
@@ -4040,7 +4042,7 @@ const Isler = (() => {
     if (t.dataset.kdahili) { const n = t.value === '' ? null : Number(t.value); if (n != null && !(Number.isInteger(n) && n >= 0)) return uyar('Dahili sayısını tam sayı yazın.'); return firmaDegistir(t.dataset.kdahili, { dahili: n }); }
   });
   document.addEventListener('click', (e) => {
-    const k = e.target.closest('[data-iskart],[data-isgeri],[data-knot],[data-knotkaydet],[data-kdosya],[data-kmesaj],[data-ksira],[data-eksikle],[data-kargoyaz],[data-tasimaac],[data-haber],[data-kcihaz],[data-ksmskopya],[data-ksmsposta],[data-gonac],[data-kfatura],[data-vpnbilgi],[data-vpnis],[data-vpnac],[data-vpnonay],[data-szonay],[data-frmsor],[data-frmisle],[data-frmkopya],[data-disbilgi],[data-disis],[data-disac],[data-disuzat],[data-disonay],[data-sfrac],[data-sfrbilgi],[data-sfrkarar],[data-sfronay],[data-hatac],[data-hatedv],[data-hatmail],[data-hatilerle]');
+    const k = e.target.closest('[data-iskart],[data-isgeri],[data-knot],[data-knotkaydet],[data-kdosya],[data-kmesaj],[data-ksira],[data-eksikle],[data-kargoyaz],[data-tasimaac],[data-haber],[data-kcihaz],[data-ksmskopya],[data-ksmsposta],[data-ksmsedv],[data-gonac],[data-kfatura],[data-vpnbilgi],[data-vpnis],[data-vpnac],[data-vpnonay],[data-szonay],[data-frmsor],[data-frmisle],[data-frmkopya],[data-disbilgi],[data-disis],[data-disac],[data-disuzat],[data-disonay],[data-sfrac],[data-sfrbilgi],[data-sfrkarar],[data-sfronay],[data-hatac],[data-hatedv],[data-hatmail],[data-hatilerle]');
     if (k && !k.closest('dialog')) {
       if (k.dataset.gonac) return gonderimAc(S.is.find((x) => x.id === k.dataset.gonac)?.musteri_id);
       if (k.dataset.kfatura) return faturaSec(k.dataset.kfatura);
@@ -4071,6 +4073,8 @@ const Isler = (() => {
         p[a] = p[a] > 0 ? 0 : kalan; return isDegistir(S.kid, { cihaz: planCihaz(p), cihaz_plan: p }); }
       if (k.dataset.haber) return haberVer(k.dataset.haber, k.dataset.hbtur);
       if (k.dataset.ksmsposta != null) return nacPosta(S.kid, k.dataset.ksmsposta || 'paket');
+      if (k.dataset.ksmsedv != null) { const id = S.kid, i0 = S.is.find((x) => x.id === id); if (!i0 || !yon()) return; k.disabled = true;
+        return dene(() => api.bul('portfoy_is', { id }, 'olusturma', 1), []).then((r) => isDegistir(id, { sms: { ...(r?.[0]?.sms || i0.sms || {}), edevlet: new Date().toISOString() } })); }
       if (k.dataset.ksmskopya != null) { const x = document.getElementById('smsTalep'); if (!x) return; return navigator.clipboard.writeText(x.value).then(() => uyar('Talep metni kopyalandı. NAC\'a ilettikten sonra, NAC tanımlayınca adımı bitirin.', true), () => { x.focus(); x.select(); uyar('Kopyalanamadı; metni seçip elle kopyalayın.'); }); }
       if (k.dataset.kargoyaz) return kargoYaz(k.dataset.kargoyaz, true);
       if (k.dataset.tasimaac != null) { const m = S.musteri.find((x) => x.id === S.is.find((i) => i.id === S.kid)?.musteri_id);
