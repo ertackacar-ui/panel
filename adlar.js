@@ -1,11 +1,11 @@
 (() => {
 // Names stored in capitals are SHOWN in title case (owner, 23 Dec 2026, decision 680: "büyük-küçük göster"). Display only: the stored
 // value, search, copy buttons and form fields are untouched. Turkish casing (İ/i, I/ı); known abbreviations and codes stay as written.
-const DS_KISA = new Set('A.Ş. A.Ş AŞ A.O. T.C. T.A.Ş. DS VAE VPN NAC SMS GSM IBAN CRM TL USD EUR API PBX IP KDV VKN TCKN TC PDF NGN AI SIP IVR POS EFT FAST QR NCVAV PTT PSTN FCT DID ID CC BCC URL SSL ERP İK IT BT TV UPS LED USB PC WAV MP3 SGK BES OSGB KOBİ KEP MERSİS NFC DTMF DECT WIFI LAN WAN FTP HTTP HTTPS XML CSV ISO CEO'.split(' '));
+const DS_KISA = new Set('VOIP POE VDSL ADSL LTE SFP PMR A.Ş. A.Ş AŞ A.O. T.C. T.A.Ş. DS VAE VPN NAC SMS GSM IBAN CRM TL USD EUR API PBX IP KDV VKN TCKN TC PDF NGN AI SIP IVR POS EFT FAST QR NCVAV PTT PSTN FCT DID ID CC BCC URL SSL ERP İK IT BT TV UPS LED USB PC WAV MP3 SGK BES OSGB KOBİ KEP MERSİS NFC DTMF DECT WIFI LAN WAN FTP HTTP HTTPS XML CSV ISO CEO'.split(' '));
 const DS_BAG = new Set(['VE', 'İLE', 'VEYA', 'YA', 'DA', 'DE']);
 const dsHarf = /[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]/g;
 // foreign brand and product words keep the plain i (Turkish casing would write a dotless ı)
-const DS_YABANCI = new Set('YEALINK GIGASET MIRAX WIFI GIGABIT FANVIL GRANDSTREAM MIKROTIK LINKSYS CISCO ZOIPER MICROSIP WHATSAPP INSTAGRAM LINKEDIN IYZICO GOOGLE MICROSOFT WINDOWS OFFICE OUTLOOK GMAIL DRIVE ONLINE DIGITAL SIPGATE TELEKOM VODAFONE TURKCELL SUPERONLINE TURKNET NETGSM VERIMOR BULUTFON KARELPORT PANASONIC SAMSUNG XIAOMI IPHONE ANDROID WEBPHONE SOFTPHONE WIRELESS BLUETOOTH PREMIUM BUSINESS LIMITED'.split(' '));
+const DS_YABANCI = new Set('YEALINK GIGASET MIRAX RUIJIE LINK SWITCH WIFI GIGABIT FANVIL GRANDSTREAM MIKROTIK LINKSYS CISCO ZOIPER MICROSIP WHATSAPP INSTAGRAM LINKEDIN IYZICO GOOGLE MICROSOFT WINDOWS OFFICE OUTLOOK GMAIL DRIVE ONLINE DIGITAL SIPGATE TELEKOM VODAFONE TURKCELL SUPERONLINE TURKNET NETGSM VERIMOR BULUTFON KARELPORT PANASONIC SAMSUNG XIAOMI IPHONE ANDROID WEBPHONE SOFTPHONE WIRELESS BLUETOOTH PREMIUM BUSINESS LIMITED'.split(' '));
 // A token is "in capitals" when every letter is capital, or the only small letters are stray i / ı among at least two capitals (EKSPERTiZ).
 function dsBuyukMu(t) { if (t === t.toLocaleUpperCase('tr-TR')) return true; const k = t.replace(/[iı]/g, ''); return k !== t && k === k.toLocaleUpperCase('tr-TR') && (k.match(/[A-ZÇĞİÖŞÜ]/g) || []).length >= 2; }
 // Frequent business words are often saved without Turkish dots (SIGORTA, HIZMETLERI, DEGERLEME). They are shown correctly; the key is the
