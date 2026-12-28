@@ -18,7 +18,7 @@ const DS_SOZLUK = {}; ('Sigorta Ekspertiz Eksperlik Eksper Hizmetleri Hizmet Lim
 function dsDuz(w) { return w.toLocaleUpperCase('tr-TR').replace(/İ/g, 'I').replace(/Ş/g, 'S').replace(/Ğ/g, 'G').replace(/Ü/g, 'U').replace(/Ö/g, 'O').replace(/Ç/g, 'C').replace(/Â/g, 'A').replace(/Î/g, 'I').replace(/Û/g, 'U'); }
 function dsAdYaz(s) {
   const P = s.split(/([\s·\-–—\/(),:;"“”]+)/); const aday = P.map((t, i) => { if (i % 2) return false; const h = t.match(dsHarf); if (!h || h.length < 2 || /[\d@_]/.test(t) || !dsBuyukMu(t)) return false;
-    const cip = t.replace(/[.,]+$/, ''); return !(DS_KISA.has(t) || DS_KISA.has(cip) || /^(?:[A-ZÇĞİÖŞÜ]\.){2,}$/.test(t)); });
+    const cip = t.replace(/[.,]+$/, ''); return !(DS_KISA.has(t) || DS_KISA.has(cip.split(/['’]/)[0]) || /^(?:[A-ZÇĞİÖŞÜ]\.){2,}$/.test(t)); });
   const uzun = (i) => (P[i].match(dsHarf) || []).length >= 5 || !!DS_SOZLUK[dsDuz(P[i].replace(/[iı]/g, 'I').replace(/[.,]+$/, ''))]; const komsu = (i) => (i - 2 >= 0 && aday[i - 2] && /^\s+$/.test(P[i - 1])) || (i + 2 < P.length && aday[i + 2] && /^\s+$/.test(P[i + 1]));
   let ilk = true;
   return P.map((t, i) => { if (i % 2 || !t) return t; const bas = ilk; ilk = false; if (!aday[i] || !(uzun(i) || komsu(i))) return t; const cip = t.replace(/[.,]+$/, '');
