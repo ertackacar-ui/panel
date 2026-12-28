@@ -96,11 +96,11 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=199"></script>
+<script src="moduller.js?v=200"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=199">
+<link rel="stylesheet" href="kalip.css?v=200">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -1149,7 +1149,7 @@ const yeniMi=(id,f)=>typeof f.yeni==='boolean'?f.yeni:/^y/.test(id);
 const yeniE=f=>f.yf?' <span class="pill p-yeni">Yeni Firma</span>':'';
 function all(){ if(ALLC) return ALLC; const out=[];
   for(const [cid,d] of Object.entries(chunks)) for(const [id,f] of Object.entries(d.f||{})){
-    const nums=Object.entries(f.nums||{}).filter(([,n])=>n&&typeof n==='object').sort((a,b)=>a[0].localeCompare(b[0])).map(([k,n])=>{ const a=asama(f,n), ds=dsMi(f,n,a); return {k,...n,a,ds,dev:devirMi(n,a,ds),edv:edevletMi(n,a),edvd:edevletMi(n,a)&&/DEVİR İÇİN E-DEVLET/.test(n.durum||''),edvt:edevletMi(n,a)&&!/DEVİR İÇİN E-DEVLET/.test(n.durum||'')&&n.durum!=='TARİH BEKLENİYOR VE ŞİFRE BEKLENİYOR',evr:evrakMi(n,a),kim:a!=='iptal'&&n.durum==='KİMLİK GÖNDERİLECEK',fat:a!=='iptal'&&/FATURA/.test(n.durum||'')}; });
+    const nums=Object.entries(f.nums||{}).filter(([,n])=>n&&typeof n==='object').sort((a,b)=>a[0].localeCompare(b[0])).map(([k,n])=>{ const a=asama(f,n), ds=dsMi(f,n,a); return {k,...n,...(n.durum===RED?{edvOk:null,edv1:null}:{}),a,ds,dev:devirMi(n,a,ds),edv:n.durum!==RED&&edevletMi(n,a),edvd:edevletMi(n,a)&&/DEVİR İÇİN E-DEVLET/.test(n.durum||''),edvt:edevletMi(n,a)&&!/DEVİR İÇİN E-DEVLET/.test(n.durum||'')&&n.durum!=='TARİH BEKLENİYOR VE ŞİFRE BEKLENİYOR'&&n.durum!==RED,evr:evrakMi(n,a),kim:a!=='iptal'&&n.durum==='KİMLİK GÖNDERİLECEK',fat:a!=='iptal'&&/FATURA/.test(n.durum||'')}; });
     nums.forEach(n=>{ n.devh=n.dev&&!n.edvd&&!n.fat; });
     const kd=kisDurum(f,nums), adrK=!String(f.adres||'').trim()||!!f.adresKontrol; const yf=yeniMi(id,f); nums.forEach(n=>{ n.kd=n.a!=='iptal'?kd:''; n.adrK=adrK; n.yf=yf; });
     out.push({id,cid,...f,tel:f.tel||{},nums,kd,yf}); }
@@ -1186,17 +1186,19 @@ function secenek(sel,vals,ilk){ const cur=sel.value; sel.innerHTML='<option valu
 function sablonSec(){ if(sabIdx>=sablonlar.length) sabIdx=0; }
 // Müşteriye mesaj sadece Can Telekom'dan NAC'a taşınacak numaraları olan firmalara gider (evrak, ikametgah, e-Devlet + video)
 // NAC'a taşınacak her numara (Can Telekom, Türk Telekom...) e-Devlet onayı mesajı alır.
-const SIFRE='TARİH BEKLENİYOR VE ŞİFRE BEKLENİYOR';
+const SIFRE='TARİH BEKLENİYOR VE ŞİFRE BEKLENİYOR', RED='TAŞIMA RED ALDI';
+// A refused number (decision 863) is not on its way any more: no date to wait for, no approval message, no operator list. Its earlier e-Devlet approval belongs to the refused request.
+const redNolar=f=>(f.nums||[]).filter(n=>n.a!=='iptal'&&n.durum===RED&&n.no);
 // Tarih ve şifre bekleyenler ile onayı kayıtlı olanlar (edvOk) e-Devlet onayını vermiş; devir numarası da taşınmaz: onlara taşıma mesajı gitmez (karar 462)
-const canHedef=f=>(f.nums||[]).filter(n=>n.op&&n.op!=='NAC TELEKOM'&&n.a==='tasinacak'&&n.durum!==SIFRE&&!n.edvOk&&!n.dev&&!n.ds);
+const canHedef=f=>(f.nums||[]).filter(n=>n.op&&n.op!=='NAC TELEKOM'&&n.a==='tasinacak'&&n.durum!==SIFRE&&n.durum!==RED&&!n.edvOk&&!n.dev&&!n.ds);
 const rowSab={}, ACIK=new Set();
-const SIRA=[['kim','Kimlik Bekleniyor','p-warn'],['edvt','Taşıma İçin e-Devlet Onayı','p-warn'],['sif','Tarih ve Şifre Bekleniyor','p-devir'],['akt','Aktivasyon İşleminde','p-warn'],['tas','Taşınacak','p-warn'],['fat','Devir İçin Fatura İbrazı','p-idle'],['edvd','Devir İçin e-Devlet Onayı','p-idle'],['devh','Devredilecek','p-devir'],['ds',"Dijital Santral'e Ait",'p-nac'],['nac',"NAC Telekom'da",'p-nac'],['kalacak','Can Telekom','p-idle'],['iptal','İptal','p-iptal']];
+const SIRA=[['red','Taşıma Red Aldı','e-kirmizi'],['kim','Kimlik Bekleniyor','p-warn'],['edvt','Taşıma İçin e-Devlet Onayı','p-warn'],['sif','Tarih ve Şifre Bekleniyor','p-devir'],['akt','Aktivasyon İşleminde','p-warn'],['tas','Taşınacak','p-warn'],['fat','Devir İçin Fatura İbrazı','p-idle'],['edvd','Devir İçin e-Devlet Onayı','p-idle'],['devh','Devredilecek','p-devir'],['ds',"Dijital Santral'e Ait",'p-nac'],['nac',"NAC Telekom'da",'p-nac'],['kalacak','Can Telekom','p-idle'],['iptal','İptal','p-iptal']];
 // Yasal isim (numara taşımadaki hat sahibi): numarada ayrıca yazılmamışsa fatura ismiyle aynıdır
 // Line owners in full for the firm header (decision 511): every distinct owner of the firm's live numbers, in capitals; ours by its full legal name.
 const hatSahipleri=f=>{ const a=[...new Set((f.nums||[]).filter(n=>n.a!=='iptal').map(n=>(n.ds||dsAd(n.yasal)?DS_YASAL:(n.yasal||f.ad||'').trim()).toLocaleUpperCase('tr')).filter(Boolean))]; return a.length?a:[(f.ad||'').toLocaleUpperCase('tr')]; };   // no owner written: the firm itself, as everywhere else in this panel
 const yasallar=f=>{ const a=[...new Set((f.nums||[]).map(n=>(n.yasal||f.ad||'').trim()).filter(Boolean))]; return a.length?a:[f.ad||'']; };
 // Firmanın numaraları farklı aşamalardaysa hepsi ayrı etiketle ve sayısıyla görünür (ör. Aktivasyon İşleminde 2 · Dijital Santral'e Ait 2)
-const numUy=(n,k)=>k==='tas'?n.a==='tasinacak':k==='akt'?n.a==='tasinacak'&&n.islem==='AKTİVASYON İŞLEMİ':k==='sif'?n.a!=='iptal'&&n.durum===SIFRE:k==='nac'?n.a==='nac':k==='kalacak'?n.a==='kalacak':k==='iptal'?n.a==='iptal':!!n[k];
+const numUy=(n,k)=>k==='red'?n.a!=='iptal'&&n.durum===RED:k==='tas'?n.a==='tasinacak':k==='akt'?n.a==='tasinacak'&&n.islem==='AKTİVASYON İŞLEMİ':k==='sif'?n.a!=='iptal'&&n.durum===SIFRE:k==='nac'?n.a==='nac':k==='kalacak'?n.a==='kalacak':k==='iptal'?n.a==='iptal':!!n[k];
 function numDurumlar(f){ const say={}; (f.nums||[]).forEach(n=>{ const r=SIRA.find(([k])=>numUy(n,k)); if(r) say[r[0]]=(say[r[0]]||0)+1; });
   const L=SIRA.filter(([k])=>say[k]).map(([k,ad,c])=>[ad,c,say[k]]); return L.length?L:[['Numara Yok','p-idle',0]]; }
 // Kimlik fotokopisi ve ikametgah mesajı: numara Aktivasyon İşlemi ya da e-Devlet onayı aşamasındaysa istenmez (sadece e-Devlet + video);
@@ -1301,7 +1303,7 @@ function renderIc(){
         '<div class="mrow"><span class="mlbl">E-posta<small>info@ üzerinden</small></span><div class="mcon">'+(mailAdr(f)?'<button type="button" class="send sms" data-mail="'+esc(f.id)+'">E-posta Gönder<span>'+esc(mailAdr(f))+'</span></button>':'<span class="miss">E-posta<span>Adres Yok</span></span>')+'</div></div>'+
         (f.kd==='kisitlanacak'||f.kd==='kisitli'?'<div class="mrow"><span class="mlbl">Kısıtlama Uyarısı<small>'+(f.kis.u?'Gönderildi '+esc(trh(f.kis.u.t)):'Gönderilmedi')+'</small></span><div class="mcon">'+(kisSends(f)||'<span class="yok">Cep numarası yok</span>')+'</div></div>':'')+
         '<div class="mrow"><span class="mlbl">SMS<small>Video Linkiyle</small></span><div class="mcon">'+(smsNolar(f).length?'<button type="button" class="send sms" data-sms="'+esc(f.id)+'">SMS Gönder'+(smsNolar(f).length>1?' ('+smsNolar(f).length+' numara)':'')+'<span>'+smsNolar(f).map(n=>esc(fmtNo(n))).join(', ')+'</span></button>':'<span class="miss">SMS<span>Cep Numarası Yok</span></span>')+'</div></div>'+
-      '</div>':'<span class="yok">'+(f.nums.some(n=>n.a!=='iptal'&&(n.durum===SIFRE||n.edvOk&&n.op!=='NAC TELEKOM'))?'Müşteriye mesaj gönderilmez: e-Devlet onayı verildi, taşıma tarihi ve şifre bekleniyor.':'Müşteriye mesaj gerekmiyor (başka operatörden taşınacak numarası yok)')+'</span>')+
+      '</div>':'<span class="yok">'+(f.nums.some(n=>n.a!=='iptal'&&(n.durum===SIFRE||n.edvOk&&n.op!=='NAC TELEKOM'))?'Müşteriye mesaj gönderilmez: e-Devlet onayı verildi, taşıma tarihi ve şifre bekleniyor.':redNolar(f).length?'':'Müşteriye mesaj gerekmiyor (başka operatörden taşınacak numarası yok)')+'</span>')+redDug(f)+
       upDug(f)+kurDug(f)+acMesaj(f)+'<div class="kalt">'+kisDug(f)+((f.nums||[]).some(n=>n.a!=='iptal'&&n.no)?'<button class="ds-dugme kucuk" data-nkop="'+esc(f.id)+'">Numaraları Kopyala</button>':'')+'<button class="ds-dugme kucuk" data-edit="'+esc(f.id)+'">Firmayı Düzenle</button></div></div>'; }).join('');
 }
 
@@ -1310,9 +1312,10 @@ const queue={};
 // Kartın bekleyen değişikliklerini tek seferde kaydeder
 function kartKaydet(id){ const f=find(id), b=BEKLEYEN[id]; if(!f||!b) return; if(!db) return toast('Veri deposuna ulaşılamıyor.');
   const now=new Date().toLocaleString('sv-SE').slice(0,16), nums={};
-  for(const [k,p] of Object.entries(b)){ const n=f.nums.find(x=>x.k===k)||{}; const d={...p}; if(p.op==='NAC TELEKOM'&&n.op!=='NAC TELEKOM') d.tarih=now; if(aitDurum(p.durum)) d.yasal=DS_YASAL; nums[k]=d; }
+  for(const [k,p] of Object.entries(b)){ const n=f.nums.find(x=>x.k===k)||{}; const d={...p}; if(p.op==='NAC TELEKOM'&&n.op!=='NAC TELEKOM') d.tarih=now; if(aitDurum(p.durum)) d.yasal=DS_YASAL; if(p.durum&&(p.durum===RED||n.durum===RED)){ d.edvOk=null; d.edv1=null; } nums[k]=d; }
+  const ret=Object.values(b).some(p=>p.durum===RED);
   const say=Object.keys(nums).length; delete BEKLEYEN[id];
-  write(f.cid,{f:{[f.id]:{nums}}}).then(()=>toast(baslikAd(f).slice(0,40)+': '+say+' numara kaydedildi.')); render(); }
+  write(f.cid,{f:{[f.id]:{nums,...(ret?{hb:{ret:null}}:{})}}}).then(()=>toast(baslikAd(f).slice(0,40)+': '+say+' numara kaydedildi.')); render(); }
 $('list').addEventListener('click',e=>{ const ab=e.target.closest('[data-ana]'); if(ab){ const f=find(ab.dataset.fid), n=f&&f.nums.find(x=>x.k===ab.dataset.ana); if(!f||!n) return; if(!db) return toast('Veri deposuna ulaşılamıyor.');
     const sec=!n.ana, nums={}; f.nums.forEach(x=>{ if(x.k===n.k) nums[x.k]={ana:sec}; else if(x.ana) nums[x.k]={ana:false}; });
     write(f.cid,{f:{[f.id]:{nums}}}).then(()=>toast((n.no?fmtNo(n.no):'Numara')+(sec?': Ana Numara Olarak Seçildi':': Ana Numara İşareti Kaldırıldı'))); return; }
@@ -1326,8 +1329,9 @@ function numYaz(f,keys,alan,v){ const nums={}; const now=new Date().toLocaleStri
   keys.forEach(k=>{ const n=f.nums.find(x=>x.k===k)||{}; const d={[alan]:v};
     if(alan==='op'&&v==='NAC TELEKOM'&&n.op!=='NAC TELEKOM') d.tarih=now; // NAC'a geçtiği an taşıma tarihi olur
     if(alan==='durum'&&aitDurum(v)) d.yasal=DS_YASAL; // devri onaylanan hattın sahibi Dijital Santral olur
+    if(alan==='durum'&&(v===RED||n.durum===RED)){ d.edvOk=null; d.edv1=null; }
     nums[k]=d; });
-  return write(f.cid,{f:{[f.id]:{nums}}}); }
+  return write(f.cid,{f:{[f.id]:{nums,...(alan==='durum'&&v===RED?{hb:{ret:null}}:{})}}}); }
 $('list').addEventListener('change',e=>{ const t=e.target; if(!db) return toast('Veri deposuna ulaşılamıyor.');
   if(t.dataset.ned){ const f=find(t.dataset.fid); if(!f) return; const n=f.nums.find(x=>x.k===t.dataset.k)||{};
     const b=BEKLEYEN[f.id]=BEKLEYEN[f.id]||{}, p=b[t.dataset.k]=b[t.dataset.k]||{};
@@ -1354,7 +1358,7 @@ $('list').addEventListener('click',e=>{
 // Güncel Durum kutusu: basınca o kutunun firmaları altında listelenir (karar 193). Koşullar kutudaki sayıyla birebir aynı.
 let durSec='', durAra='', durHtml='';
 const DUR={'NAC TELEKOM':['NAC Telekom',n=>n.op==='NAC TELEKOM'],'CAN TELEKOM':['Can Telekom',n=>n.op==='CAN TELEKOM'],DS:['Dijital Santral',n=>!!(n.ds||n.dev)],t_sif:['Tarih ve Şifre Bekleyen',n=>n.a!=='iptal'&&n.durum===SIFRE],devir:['Devredilecek',n=>!!n.devh],edvd:['Devir Onayı Bekleyen',n=>!!n.edvd],fatura:['Devir Faturası Bekleyen',n=>!!n.fat],iptal:['İptal',n=>n.a==='iptal']};
-const numEt=n=>n.a==='iptal'?'İptal':n.fat?'Devir Faturası':n.edvd?'Devir Onayı':n.edvt?'Taşıma Onayı':n.kim?'Kimlik':n.ds?'Dijital Santral\'e Ait':n.dev?'Devredilecek':n.a==='nac'?'NAC\'ta':n.a==='kalacak'?'Can\'da Kalacak':'Taşınacak';
+const numEt=n=>n.a==='iptal'?'İptal':n.durum===RED?'Taşıma Red Aldı':n.fat?'Devir Faturası':n.edvd?'Devir Onayı':n.edvt?'Taşıma Onayı':n.kim?'Kimlik':n.ds?'Dijital Santral\'e Ait':n.dev?'Devredilecek':n.a==='nac'?'NAC\'ta':n.a==='kalacak'?'Can\'da Kalacak':'Taşınacak';
 function durAc(k){ durSec=durSec===k?'':k; durAra=''; render(); if(durSec) $('detay').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); }
 $('durum').addEventListener('click',e=>{ const b=e.target.closest('.ds-kutu'); if(b) durAc(b.dataset.op||b.dataset.f); });
 function durSuz(){ const q=nz(durAra), qd=durAra.replace(/\D/g,''); let g=0; document.querySelectorAll('#durL .r').forEach(x=>{ const m=!durAra.trim()||nz(x.dataset.ara).includes(q)||(qd.length>3&&x.dataset.no.includes(qd.replace(/^0/,''))); x.hidden=!m; if(m) g++; }); $('durYok').hidden=g>0; }
@@ -1382,7 +1386,7 @@ $('kapsam').addEventListener('click',e=>{ if(e.target.id!=='kpTemiz') return; op
 // Bölümler Excel'deki İşlem sütununa göre: Numara Taşıma, Devir, Yeni Tesis; e-Devlet Onayı ve Eksik Evrak işlemler arası bakış.
 const ak=n=>n.a!=='iptal', isl=v=>n=>ak(n)&&n.islem===v, dur=v=>n=>ak(n)&&n.durum===v, dsur=n=>ak(n)&&/^DEVİR (YAPILACAK|İÇİN)|^DEVİR ONAYLANDI/.test(n.durum||'');
 const GRUP={g_tas:n=>ak(n)&&(['İŞLEM BEKLİYOR','E-DEVLET ONAYI','AKTİVASYON İŞLEMİ'].includes(n.islem)||n.islem==='TAMAMLANDI'&&n.op==='NAC TELEKOM')&&n.durum!==SIFRE,
-  t_evr:n=>isl('İŞLEM BEKLİYOR')(n)&&n.durum!==SIFRE,t_edv:n=>isl('E-DEVLET ONAYI')(n)&&n.durum!==SIFRE,t_akt:n=>isl('AKTİVASYON İŞLEMİ')(n)&&n.durum!==SIFRE,t_sif:dur('TARİH BEKLENİYOR VE ŞİFRE BEKLENİYOR'),t_red:dur('TAŞIMA RED ALDI'),t_tsd:n=>isl('TAMAMLANDI')(n)&&n.op==='NAC TELEKOM',
+  t_evr:n=>isl('İŞLEM BEKLİYOR')(n)&&n.durum!==SIFRE&&n.durum!==RED,t_edv:n=>isl('E-DEVLET ONAYI')(n)&&n.durum!==SIFRE&&n.durum!==RED,t_akt:n=>isl('AKTİVASYON İŞLEMİ')(n)&&n.durum!==SIFRE&&n.durum!==RED,t_sif:dur('TARİH BEKLENİYOR VE ŞİFRE BEKLENİYOR'),t_red:dur('TAŞIMA RED ALDI'),t_tsd:n=>isl('TAMAMLANDI')(n)&&n.op==='NAC TELEKOM',
   g_dev:dsur,d_yap:dur('DEVİR YAPILACAK'),d_edv:dur('DEVİR İÇİN E-DEVLET ONAYI VERİLECEK'),d_fat:dur('DEVİR İÇİN FATURA EKSİK'),d_ok:dur('DEVİR ONAYLANDI'),
   g_yt:isl('YENİ TESİS'),g_edv:n=>!!n.edv,g_evr:n=>ak(n)&&EVRAK.includes(n.durum),e_tas:dur('NUMARA TAŞIMA İÇİN EVRAKLAR DÜZENLENECEK'),e_kim:dur('KİMLİK GÖNDERİLECEK'),e_fat:dur('DEVİR İÇİN FATURA EKSİK'),
   g_kis:n=>!!n.kd&&n.kd!=='acildi',k_ed:n=>n.kd==='kisitlanacak',k_li:n=>n.kd==='kisitli',k_ac:n=>n.kd==='acilacak',
@@ -1435,7 +1439,7 @@ function panoCiz(fs,o){ try{ kisCiz(); }catch(e){} try{ aktCiz(); }catch(e){} co
     mesKartA('ikm','İkametgah','İkametgah Belgesi Mesajı',sirala(erkenH),null,'İkametgah istenecek firma yok.'),
     kisMusCiz(fs),
     kart('tel','Eksik','Telefonu Eksik Firmalar',['p-warn e-kirmizi','Bilgi Eksik'],telH.length?telH.length+' firmanın cep numarası yok':'Telefonu eksik firma yok','',telH.length?'<div class="hl-wrap">'+hlGrup('tel','Firmalar',sirala(telH),f=>satirG(f,f.kisi||'Yetkili adı yok',''))+'</div>':'')];
-  $('hatBil').innerHTML=hA[0]; $('hatOnay').innerHTML=hA[2]+hA[1]; $('hatEvrak').innerHTML=hA[3]+hA[4]+hA[6]; $('hatKis').innerHTML=hA[5];
+  $('hatBil').innerHTML=mesKartA('ret','Ret','Taşıma Reddi Mesajı',sirala(fs.filter(f=>redNolar(f).length)),f=>'Ret: '+redNolar(f).map(x=>fmtNo(x.no)).join(', '),'Ret alan numara yok.')+hA[0]; $('hatOnay').innerHTML=hA[2]+hA[1]; $('hatEvrak').innerHTML=hA[3]+hA[4]+hA[6]; $('hatKis').innerHTML=hA[5];
   KSAY.tel=telH.map(f=>f.id);
   nacCiz(); katSay(); { const dv=nacDevBekleyen().length, u=$('nacUyari'), parca=[];
     if(eoH.length) parca.push('Eksik Onay: '+eoH.length+' Firma'); if(dv) parca.push('Devir Onayı: '+dv+' Taşıma');
@@ -1618,7 +1622,7 @@ $('eNums').addEventListener('click',e=>{ const b=e.target.closest('[data-nsil]')
 $('eSil').onclick=firmaSil;
 $('fEdit').addEventListener('submit',e=>{ e.preventDefault(); if(!db) return toast('Veri deposuna ulaşılamıyor.');
   const v=formVals(); let p, sil=0;
-  if(editId){ const f=find(editId); f.nums.forEach(n=>{ if(!(n.k in v.nums)){ v.nums[n.k]=null; sil++; } }); p=write(f.cid,{f:{[f.id]:v}}); }
+  if(editId){ const f=find(editId); f.nums.forEach(n=>{ if(!(n.k in v.nums)){ v.nums[n.k]=null; sil++; } else if(v.nums[n.k].durum!==(n.durum||'')&&(v.nums[n.k].durum===RED||n.durum===RED)) Object.assign(v.nums[n.k],{edvOk:null,edv1:null}); }); p=write(f.cid,{f:{[f.id]:v}}); }
   else { const cid=Object.keys(chunks).filter(k=>/^f\d+$/.test(k)).sort((a,b)=>a.slice(1)-b.slice(1)).pop(), id='y'+Date.now().toString(36);
     p=cid?write(cid,{f:{[id]:v}}):db.doc('tasima/f0').set({f:{[id]:v}}).catch(e=>toast('Kaydedilemedi: '+(e&&e.code||'hata'))); }
   p.then(()=>toast(sil?'Kaydedildi · '+sil+' numara silindi':'Kaydedildi')); $('dEdit').close(); });
@@ -1703,7 +1707,7 @@ document.addEventListener('click',e=>{ const k=e.target.closest('[data-upkop]'),
   const p=document.querySelector('[data-upp="'+CSS.escape(f.id)+'"]'); if(!p) return; p.hidden=!p.hidden; p.textContent=upMesaj(f); g.textContent=p.hidden?'Yazıyı Gör':'Yazıyı Gizle'; });
 // Dijital Kurye (karar 462): yalnız taşıma için e-Devlet onayını HÂLÂ bekleyen ya da durumu "Dijital Kurye" olan numaralar.
 // Devir, NAC'ta tamamlanmış, onayı alınmış, Upload / aktivasyon, kimlik bekleyen ve iptal numaralarda satır çıkmaz, numara mesaja yazılmaz.
-const kurUygun=n=>!!n.no&&n.a==='tasinacak'&&!n.dev&&!n.ds&&!n.edvOk&&(n.durum===KURYE||n.islem==='E-DEVLET ONAYI'&&![SIFRE,'UPLOAD','KİMLİK GÖNDERİLECEK'].includes(n.durum));
+const kurUygun=n=>!!n.no&&n.a==='tasinacak'&&!n.dev&&!n.ds&&!n.edvOk&&(n.durum===KURYE||n.islem==='E-DEVLET ONAYI'&&![SIFRE,'UPLOAD','KİMLİK GÖNDERİLECEK','TAŞIMA RED ALDI'].includes(n.durum));
 const kurNolar=f=>f.nums.filter(kurUygun);
 function kurMesaj(f){ return 'Merhaba,\n\nAşağıdaki firmanın sistemde kayıtlı tüm numaralarına ulaşabilecekleri dijital kurye yönlendirmesinin oluşturulması gerekmektedir. Bilginize.\n\nFirma: '+baslikAd(f)+'\nAdres: '+(f.adres||'(adres kayıtlı değil)')+'\nNumaralar: '+kurNolar(f).map(n=>fmtNo(n.no)).join(', ')+(kurCep(f).length?'\n\nYetkili Cep Numaraları:\n'+kurCep(f).join('\n'):'')+'\n\nTeşekkürler,\nDijital Santral'; }
 function kurCep(f){ const g=new Set, out=[]; KANAL.forEach(([k,ad])=>{ const n=telNorm(f.tel[k]); if(!cepMi(n)||g.has(n)) return; g.add(n); out.push('- '+(k==='y'&&f.kisi?'Yetkili ('+f.kisi+')':ad)+': '+fmtNo(n)); }); return out; }
@@ -1742,6 +1746,7 @@ const mailUrl=(to,su,body)=>'https://mail.google.com/mail/?authuser='+encodeURIC
 const mailKonu=ad=>'Dijital Santral - Numara Taşıma'+(ad?': '+ad:'');
 const sabBul=re=>Math.max(0,sablonlar.findIndex(s=>re.test(s.ad||'')));
 const HM={bil:{ad:'Bilgilendirme',metin:f=>mesaj(f,sabBul(BIL_SAB)),kayit:f=>(f.hb&&f.hb.bil)||(f.son&&BIL_SAB.test(f.son.s||'')&&f.son.t),yaz:t=>({hb:{bil:t}}),sil:()=>({hb:{bil:null}})},
+  ret:{ad:'Taşıma Reddi',metin:f=>redMesaj(f),kayit:f=>f.hb&&f.hb.ret,yaz:t=>({hb:{ret:t}}),sil:()=>({hb:{ret:null}})},
   edv:{ad:'e-Devlet Onayı',metin:f=>mesaj(f,sabBul(/e-Devlet/i)),kayit:f=>f.son&&f.son.t,yaz:t=>({son:{t,k:'liste',s:'e-Devlet Onayı'}}),sil:()=>({son:null})},
   uy:{ad:'Kısıtlama Uyarısı',metin:f=>kisMesajF(f),kayit:f=>f.kis&&f.kis.u&&f.kis.u.t,yaz:t=>({kis:{u:{t}}}),sil:()=>({kis:{u:null}})},
   km:{ad:'Hattınız Kısıtlandı',metin:f=>mesaj(f,0,[{ad:'',metin:kisitlandiT}]),kayit:f=>f.kis&&f.kis.km,yaz:t=>({kis:{km:t}}),sil:()=>({kis:{km:null}})},
@@ -1751,12 +1756,19 @@ const HM={bil:{ad:'Bilgilendirme',metin:f=>mesaj(f,sabBul(BIL_SAB)),kayit:f=>(f.
   am:{ad:'Hattınız Açıldı',metin:f=>{ const m=mesaj(f,0,[{ad:'',metin:acildiT}]); return eksikVar(f.nums)?m.replace(/Evraklarınız tamamlanmış olup\s*/,''):m; },kayit:f=>f.kis&&f.kis.am,yaz:t=>({kis:{am:t}}),sil:()=>({kis:{am:null}})}};
 // Yetkili numarası, yoksa sırayla WhatsApp, GSM 1-3 (Tahsilat kuralı)
 const yetkiliCep=f=>{ for(const k of ['y','wa','g1','g2','g3']){ const n=telNorm(f.tel&&f.tel[k]); if(n&&n!=='X'&&cepMi(n)) return [k,n]; } return null; };
+// The customer hears about a refused number too (owner, 28 Dec 2026)
+function redMesaj(f){ const no=L=>L.map(n=>fmtNo(n.no)).join('\n'), r=redNolar(f), ok=f.nums.filter(n=>n.a==='nac'&&n.islem==='TAMAMLANDI'&&n.no);
+  return 'Sayın '+(window.dsAdYaz||baslikHarf)(kartFirma(baslikAd(f)))+',\n\nNumara taşıma başvurunuzda '+(r.length>1?'şu numaraların':'şu numaranın')+' taşınması reddedildi:\n'+no(r)+(ok.length?'\n\nTaşınması onaylanan '+(ok.length>1?'numaralarınız':'numaranız')+':\n'+no(ok):'')+
+    '\n\nReddedilen '+(r.length>1?'numaralar':'numara')+' şu anki operatörünüzde çalışmaya devam eder, hattınızda kesinti olmaz.\n\nRet genellikle hat sahibi bilgisinin başvurudakiyle aynı olmamasından, ödenmemiş borçtan ya da devam eden taahhütten kaynaklanır. Lütfen şu anki operatörünüzü arayıp nedenini öğrenin ve bize yazın. Engel kalkınca başvurunuzu yeniden yaparız.\n\nDijital Santral'; }
+function redDug(f){ const r=redNolar(f); if(!r.length) return '';
+  return '<div class="ds-bolum mpanel"><div class="mrow"><span class="mlbl">Ret Bilgisi<small>'+r.length+' numara · Müşteriye</small></span><div class="mcon">'+mesDug(f,'ret')+'<button type="button" class="ds-dugme kucuk" data-rgor aria-expanded="false">Mesajı Gör</button></div></div><pre class="prev" data-ham style="max-height:none;border-width:1px 0 0;border-radius:0" hidden>'+esc(redMesaj(f))+'</pre></div>'; }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-rgor]'); if(!b) return; const p=b.closest('.mpanel').querySelector('pre'); p.hidden=!p.hidden; b.textContent=p.hidden?'Mesajı Gör':'Mesajı Gizle'; b.setAttribute('aria-expanded',String(!p.hidden)); });
 function mesDug(f,tur){ const h=HM[tur], gitti=h.kayit(f), yc=yetkiliCep(f), sn=smsNolar(f).length;
   const wa=yc?'<a class="send hwa" target="dswa" rel="noopener" data-id="'+esc(f.id)+'" data-tur="'+tur+'" href="'+esc(waUrl(yc[1],encodeURIComponent(h.metin(f))))+'">WhatsApp ('+(KANAL.find(x=>x[0]===yc[0])||['',''])[1]+')</a>':'<span class="dur">Cep numarası yok</span>';
   return (gitti?'<span class="dur ok2">Gönderildi '+esc(trh(gitti))+'</span><button type="button" class="ds-dugme kucuk" data-hgeri="'+esc(f.id)+'" data-tur="'+tur+'">Geri Al</button>':
       wa+(mailAdr(f)?'<button type="button" class="ds-dugme kucuk" data-hmail="'+esc(f.id)+'" data-tur="'+tur+'">E-posta</button>':'')+(sn?'<button type="button" class="ds-dugme kucuk" data-hsms="'+esc(f.id)+'" data-tur="'+tur+'">SMS ('+sn+')</button>':'')+'<button type="button" class="ds-dugme kucuk" data-hok="'+esc(f.id)+'" data-tur="'+tur+'">Gönderildi</button>'); }
 // Hatırlatma: Tahsilat'taki adım kartlarıyla aynı; firma listesi kartın içinde açılır-kapanır başlıkta
-const IKON={edv:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',uy:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',km:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M16 2l6 6M22 2l-6 6"/></svg>',am:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M15 3l2 2 4-4"/></svg>',tel:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2"/><path d="M17 14l5 5M22 14l-5 5"/></svg>',kes:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M3 3l18 18"/></svg>',sms:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>',kim:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 13h3"/></svg>',ikm:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',eo:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg>',nac:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',bil:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a3 3 0 0 1 0 6M19 6a7 7 0 0 1 0 12"/></svg>'};
+const IKON={ret:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',edv:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',uy:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',km:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M16 2l6 6M22 2l-6 6"/></svg>',am:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M15 3l2 2 4-4"/></svg>',tel:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2"/><path d="M17 14l5 5M22 14l-5 5"/></svg>',kes:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/><path d="M3 3l18 18"/></svg>',sms:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>',kim:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4M14 13h3"/></svg>',ikm:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>',eo:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg>',nac:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',bil:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a3 3 0 0 1 0 6M19 6a7 7 0 0 1 0 12"/></svg>'};
 const HAC=new Set(), HONZ=new Set();
 const hlGrup=(key,bas,liste,satir,bos)=>!liste.length&&!bos?'':'<details class="ds-bolum hl-g" data-hg="'+key+'"'+(HAC.has(key)?' open':'')+'><summary><h4>'+bas+' <small>'+liste.length+' firma</small><i class="ok" aria-hidden="true"></i></h4></summary>'+(liste.length?liste.map(satir).join(''):'<div class="hl-bos">'+bos+'</div>')+'</details>';
 // One message kind = one card; its firms open in the sending window (#dGon), as in Tahsilat (decision 835)
@@ -1928,14 +1940,14 @@ function nacUygula(m,c){ const t=nacTarih(m), kay={t,ts:String(m.date||m.interna
     if(n.a==='iptal'){ kay.k.push({no,fid:f.id,neden:'Numara iptal'}); return; }
     if(c.tur==='edv'){ if(n.op==='NAC TELEKOM'&&n.islem==='TAMAMLANDI'){ kay.k.push({no,fid:f.id,neden:'Zaten NAC\'ta tamamlanmış'}); return; } if(n.edvOk||n.durum===SIFRE) return; // onaylar zaten tamam: fazladan posta sessizce atlanır
       // NAC her numara için iki aynı posta yollar (abonelik sözleşmesi + numara taşıma onayı); ikincisi gelince Tarih ve Şifre Bekleniyor (karar 179)
-      if(n.edv1){ adim=2; yeni={durum:SIFRE,edvOk:t.slice(0,10)}; } else { adim=1; yeni={edv1:t}; } }
+      if(n.edv1){ adim=2; yeni={durum:SIFRE,edvOk:t.slice(0,10)}; } else { adim=1; yeni={edv1:t,...(n.durum===RED?{durum:EKSIK_D}:{})}; } }   // an approval for a refused number: it was applied for again
     else { if(!c.zaman){ kay.k.push({no,fid:f.id,neden:'Taşıma zamanı okunamadı'}); return; } yeni={op:'NAC TELEKOM',islem:'TAMAMLANDI',tarih:c.zaman,durum:'DEVİR YAPILACAK'}; }
     write(f.cid,{f:{[f.id]:{nums:{[n.k]:yeni}}}}); kay.d.push({no,fid:f.id,cid:f.cid,k:n.k,eski,yeni,adim}); });
   // Porting approved for some numbers of a firm: its other numbers that were waiting for the porting date in the same request were refused (decision 510).
   // NAC names every number of a request in one mail (36 mails, never two for one firm). Kept apart from kay.d, so "Devir Onayla" never touches a refused number.
   if(c.tur==='tas'&&kay.d.length){ kay.r=[]; new Set(kay.d.map(x=>x.fid)).forEach(fid=>{ const f=find(fid); if(!f) return;
     f.nums.forEach(n=>{ if(n.a==='iptal'||n.durum!==SIFRE||c.nolar.includes(String(n.no))) return;
-      write(f.cid,{f:{[f.id]:{nums:{[n.k]:{durum:'TAŞIMA RED ALDI'}}}}}); kay.r.push({no:n.no,fid:f.id,cid:f.cid,k:n.k,eski:{durum:n.durum}}); }); }); if(!kay.r.length) delete kay.r; }
+      write(f.cid,{f:{[f.id]:{hb:{ret:null},nums:{[n.k]:{durum:RED,edvOk:null,edv1:null}}}}}); kay.r.push({no:n.no,fid:f.id,cid:f.cid,k:n.k,eski:{durum:n.durum,edvOk:n.edvOk||null,edv1:n.edv1||null}}); }); }); if(!kay.r.length) delete kay.r; }
   kay.durum=kay.d.length?'uygulandi':kay.k.length?'kontrol':'yok'; return kay; }
 // Devir onayı bekleyen taşıma: numaralarından en az biri hâlâ "Devir Yapılacak" (karar 181). Devir firma kartından ya da
 // toplu durum değişikliğiyle onaylansa da kayıt listeden düşer; yalnızca kayıttaki işarete bakılmaz.
@@ -1952,7 +1964,7 @@ async function nacKontrol(elle){ if(nacCalisiyor||!db||!loaded) return; nacCalis
   nacCalisiyor=false; render(); if(elle||yeni) toast(nacDurum); }
 setInterval(()=>{ if(document.visibilityState==='visible') nacKontrol(false); },600e3);
 // One press used to put a finished porting back to "waiting" without a question, and a processed mail is never read again (decision 859): it asks, and can be redone.
-function nacYeniden(id){ const k=NAC[id]; if(!k||!k.geri) return; k.d.forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:x.yeni}}}})); (k.r||[]).forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:{durum:'TAŞIMA RED ALDI'}}}}})); k.geri=null; nacYaz(id,k); render(); }
+function nacYeniden(id){ const k=NAC[id]; if(!k||!k.geri) return; k.d.forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:x.yeni}}}})); (k.r||[]).forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:{durum:RED,edvOk:null,edv1:null}}}}})); k.geri=null; nacYaz(id,k); render(); }
 function nacGeri(id){ const k=NAC[id]; if(!k||k.geri) return;
   if(!confirm(nacFirma(k)+'\n'+k.d.map(x=>fmtNo(x.no)).join(', ')+'\n\nNAC\'ın bu onayı geri alınsın mı? Numaralar onaydan önceki hâline döner ve yine bekleyenler listesine düşer.')) return;
   k.d.forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:x.eski}}}})); (k.r||[]).forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:x.eski}}}})); k.geri=new Date().toLocaleString('sv-SE').slice(0,16); nacYaz(id,k); render(); }
@@ -1971,11 +1983,11 @@ function nacSatir([id,k]){ const nos=k.d.map(x=>fmtNo(x.no)).join(', ')||k.k.map
 // Hatırlatma kategorileri: açılır-kapanır, açık olanlar hatırlanır (karar 184)
 function katSay(){ const s=(...k)=>new Set(k.flatMap(x=>KSAY[x]||[])).size, set=(id,n)=>{ const e=$('kat_'+id); if(!e) return; e.textContent=n||''; e.classList.toggle('sifir',!n); e.title=n?n+' firma bekliyor':''; };
   let nac=0; try{ nac=nacDevBekleyen().length+aktListe().filter(f=>!aktGitti(f)).length; }catch(e){}
-  set('nac',nac); set('bil',s('bil')); set('onay',s('edv','eo')); set('evrak',s('kim','ikm','tel')); set('kis',s('uy','km','am'));
+  set('nac',nac); set('bil',s('bil','ret')); set('onay',s('edv','eo')); set('evrak',s('kim','ikm','tel')); set('kis',s('uy','km','am'));
   // What waits, written under each closed heading
   const n=k=>(KSAY[k]||[]).length, g=k=>HLIST[k]?HLIST[k].liste.length-n(k):0, yaz=(id,L)=>{ const e=$('kt_'+id); if(e) e.textContent=L.filter(Boolean).join(' · ')||'Bekleyen yok'; }, x=(s,ad)=>s?s+' '+ad:'';
   let dv=0, kn=0, ak=0; try{ dv=nacDevBekleyen().length; kn=Object.values(NAC).filter(k=>k&&k.durum!=='yok'&&k.k.length&&!k.gizle).length; ak=aktListe().filter(f=>!aktGitti(f)).length; }catch(e){}
-  yaz('nac',[x(dv,'devir onayı'),x(kn,'kontrol edilecek posta'),x(ak,'aktivasyon bildirimi')]); yaz('bil',[x(n('bil'),'firma bekliyor'),x(g('bil'),'firmaya gönderildi')]); yaz('onay',[x(n('edv'),'e-Devlet onayı'),x(n('eo'),'eksik onay')]);
+  yaz('nac',[x(dv,'devir onayı'),x(kn,'kontrol edilecek posta'),x(ak,'aktivasyon bildirimi')]); yaz('bil',[x(n('ret'),'ret bilgisi'),x(n('bil'),'firma bekliyor'),x(g('bil'),'firmaya gönderildi')]); yaz('onay',[x(n('edv'),'e-Devlet onayı'),x(n('eo'),'eksik onay')]);
   yaz('evrak',[x(n('kim'),'kimlik'),x(n('ikm'),'ikametgah'),x(n('tel'),'telefonu eksik')]); yaz('kis',[x(n('uy'),'uyarı'),x(n('km'),'kısıtlandı mesajı'),x(n('am'),'açıldı mesajı'),x(all().filter(f=>f.kd==='acilacak').length,'açılacak')]);
   const sm=Object.values(SMSQ).filter(v=>v&&v.durum==='bekliyor').length; set('sms',sm); yaz('sms',[x(sm,'SMS bekliyor')]); }
 { let ac=[]; try{ ac=JSON.parse(localStorage.getItem('ozetKart')||'[]'); }catch(e){} const D=[...document.querySelectorAll('details.sk')];
@@ -1996,7 +2008,7 @@ $('nacAdm').addEventListener('click',e=>{ const g=e.target.closest('[data-ngeri]
 // Eksik e-Devlet onayı: bir numara onaylı, diğeri hâlâ onay bekliyor
 // Durumu elle "E-Devlet Onayı Eksik" yapılan numara da eksik onay sayılır (karar 163)
 const EKSIK_D='E-DEVLET ONAYI EKSİK';
-const eksikNolar=f=>{ const el=f.nums.filter(x=>x.a!=='iptal'&&x.durum===EKSIK_D); return el.length?el:f.nums.filter(x=>x.a==='tasinacak'&&x.op&&x.op!=='NAC TELEKOM'&&x.durum!==SIFRE&&!x.edvOk); };
+const eksikNolar=f=>{ const el=f.nums.filter(x=>x.a!=='iptal'&&x.durum===EKSIK_D); return el.length?el:f.nums.filter(x=>x.a==='tasinacak'&&x.op&&x.op!=='NAC TELEKOM'&&x.durum!==SIFRE&&x.durum!==RED&&!x.edvOk); };
 const eksikOnayMi=f=>f.nums.some(x=>x.a!=='iptal'&&x.durum===EKSIK_D)||(f.nums.some(x=>x.a!=='iptal'&&(x.edvOk||x.durum===SIFRE))&&eksikNolar(f).length>0);
 $('nacUyari').onclick=()=>goster('hatirlatma');
 
