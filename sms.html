@@ -98,7 +98,7 @@ button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16
   function ciz(d) {
     $('firma').textContent = d.firma || ''; $('durum').hidden = true; $('sayfa').hidden = false;
     if (d.asama === 'sahip') { if (d.sahip) return SAHIP_OK(d.sahip); $('bilgi').textContent = 'Başvurunuzu NAC Telekom\'a bildirebilmemiz için tek bir bilgi yeterli.'; $('fSahip').hidden = false; return; }
-    if (d.asama === 'paket') { $('bilgi').textContent = 'Firma tanımınız tamamlandı. Paketinizi ve başlığınızı seçin, tanımlamayı hemen başlatalım.';
+    if (d.asama === 'paket') { $('bilgi').textContent = 'e-Devlet onayınızı verdikten sonra paketinizi ve başlığınızı buradan seçin.';
       $('paketler').replaceChildren(...(d.paketler || []).map(([n, f]) => { const l = el('label'), i = el('input'); i.type = 'radio'; i.name = 'paket'; i.value = n; l.append(i, el('b', sms(n)), el('span', Number(f).toLocaleString('tr-TR') + ' TL')); return l; })); $('fPaket').hidden = false; return; }
     if (d.secim) return PAKET_OK(d.secim); tamam('Bilgileriniz Tamam', 'Şu an sizden beklediğimiz bir bilgi yok. Sorularınız için ' + YAZ);
   }
