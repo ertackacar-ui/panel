@@ -319,3 +319,21 @@ dialog[id][id].ds-gonder .tust label { font-weight: 500; padding-left: 15px; }
   .ds-gonder .foot .grow { flex: 1 0 100%; }
   .ds-gonder .foot .ds-dugme { flex: 1 1 auto; justify-content: center; }
 }
+
+/* Drop-down lists open DOWNWARDS (decision 860). The Mac's own list puts the chosen row over the field, so with a low choice it ran up over the card.
+   Chrome only, with a mouse; phones keep their own list. Where the page ends, moduller.js scrolls first so there is room below. */
+@supports (appearance: base-select) {
+  @media (hover: hover) and (pointer: fine) {
+    select:not([multiple]):not([size]) { appearance: base-select; line-height: 20px; align-items: center; justify-content: space-between; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    ::picker(select) { appearance: base-select; }
+    select:not([multiple]):not([size]):not([hidden]):not([style*="display"]) { display: inline-flex; }
+    select:not([multiple]):not([size])::picker-icon { content: ""; flex: none; width: 7px; height: 7px; margin: -3px 3px 0 0; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); opacity: .7; }
+    ::picker(select) { position-area: block-end span-inline-end; position-try-fallbacks: block-end span-inline-start, flip-block; position-try-order: normal; margin: 4px 0; box-sizing: border-box; inline-size: max-content; min-inline-size: anchor-size(self-inline); max-inline-size: min(560px, 92vw);
+      max-block-size: calc-size(stretch, min(size, 360px)); overflow-y: auto; overscroll-behavior: contain; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); box-shadow: 0 12px 32px rgb(0 0 0 / .22); }
+    select:has(option:nth-of-type(5))::picker(select) { min-block-size: 180px; }
+    select:not([multiple]):not([size]) option { min-height: 36px; padding: 8px 10px; border-radius: 8px; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--fg); background: transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    select:not([multiple]):not([size]) option:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--send) 12%, transparent); outline: none; }
+    select:not([multiple]):not([size]) option:checked { color: var(--send); font-weight: 500; }
+    select:not([multiple]):not([size]) option:disabled { opacity: .5; }
+  }
+}

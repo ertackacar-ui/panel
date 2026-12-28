@@ -236,7 +236,7 @@
       // is ONLY for money that came in (set on those figures in the pages; counts and other numbers stay in the text colour).
       ':is(.wrap,dialog) :is(.chip,.pf-btn.chip)[aria-pressed=true],:is(.wrap,dialog) .pf-btn.chip.ana{background:var(--send,#0e8f9a)!important;color:var(--send-fg,#fff)!important;border-color:var(--send,#0e8f9a)!important;font-weight:500}' +
       // the same thin blue-to-pink line on every bordered button, and the purple of that line on every field, when the pointer is on it (owner, decision 537)
-      '@media (hover:hover) and (pointer:fine){:is(.wrap,dialog) :is(.pf-btn:not(.ana):not(.primary),.btn:not(.primary),button.sm,.xls,.chip:not([aria-pressed=true]),.o-btn:not(.main),.gd-filt>button:not(.primary),button:not([class]),.kutu.opbtn,.kutu.stat,.send,button.act,.gd-bolb,button.g,.ot-gun>button):not(:disabled):hover{border-color:transparent!important;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#5470fe,#a66ce6 50%,#ff66c4) border-box!important}' +
+      '@media (hover:hover) and (pointer:fine){:is(.wrap,dialog) :is(.pf-btn:not(.ana):not(.primary),.btn:not(.primary),button.sm,.xls,.chip:not([aria-pressed=true]),.o-btn:not(.main),.gd-filt>button:not(.primary),button:not([class]),.kutu.opbtn,.kutu.stat,.send,button.act,.gd-bolb,button.g,.ot-gun>button):not(:disabled):hover{border-color:transparent!important;color:var(--fg)!important;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#5470fe,#a66ce6 50%,#ff66c4) border-box!important}' +
       ':is(.wrap,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):not(:disabled):hover{border-color:#a66ce6}}' +
       // Omnichannel's own buttons keep their dark ground on hover, so their text must not take the dark-on-gradient colour of the page's generic hover rule (it vanished at night)
       ':is(.wrap,dialog) :is(.o-kb:not([aria-pressed=true]),.o-btn:not(.main),.o-ikb,.o-icb:not([aria-pressed=true]),.o-menu>div button):not(:disabled):hover{color:var(--fg)!important}:is(.wrap,dialog) :is(.o-kb[aria-pressed=true],.o-lnk):hover{color:var(--send)!important}:is(.wrap,dialog) .o-icb[aria-pressed=true]:hover{color:var(--warn)!important}' +
@@ -520,6 +520,14 @@
   };
   // names stored in capitals are shown in title case (decision 680); adlar.js is shared with the shell
   const adlarYukle = () => { if (document.getElementById('ds-adlar')) return; const s = document.createElement('script'); s.id = 'ds-adlar'; s.src = 'adlar.js?v=' + ((document.currentScript && document.currentScript.src.split('v=')[1]) || (document.querySelector('script[src*="moduller.js"]') || { src: '' }).src.split('v=')[1] || '0'); document.head.appendChild(s); };
-  const basla = () => { ayIsareti(); kur(); gorunum(); document.head.appendChild(st3); adlarYukle(); harfKur(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
+  // A list near the end of the screen has no room to open downwards (decision 860): scroll first, then open it, so it never runs up over the card.
+  const listeYeri = () => { if (!CSS.supports('appearance', 'base-select')) return;
+    document.addEventListener('mousedown', (e) => { const s = e.button === 0 && e.target.closest && e.target.closest('select'); if (!s || s.disabled || s.matches(':open') || getComputedStyle(s).appearance !== 'base-select') return;
+      const gerek = Math.min(300, s.options.length * 36 + 24) - (innerHeight - s.getBoundingClientRect().bottom); if (gerek <= 0) return;
+      let k = s.parentElement; while (k && !(k.scrollHeight - k.clientHeight - k.scrollTop > 1 && /auto|scroll/.test(getComputedStyle(k).overflowY))) k = k.parentElement;
+      k = k || document.scrollingElement; if (k.scrollHeight - k.clientHeight - k.scrollTop < 2) return;
+      e.preventDefault(); k.scrollBy({ top: gerek, behavior: 'instant' }); s.focus({ preventScroll: true });
+      document.addEventListener('mouseup', () => setTimeout(() => { try { s.showPicker(); } catch (x) {} }, 0), { once: true, capture: true }); }, true); };
+  const basla = () => { listeYeri(); ayIsareti(); kur(); gorunum(); document.head.appendChild(st3); adlarYukle(); harfKur(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();

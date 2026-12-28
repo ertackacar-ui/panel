@@ -96,11 +96,11 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=198"></script>
+<script src="moduller.js?v=199"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=198">
+<link rel="stylesheet" href="kalip.css?v=199">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -761,7 +761,6 @@ details.hk>summary:hover{background:var(--idle-soft)}
 :is(main,dialog) button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.ds-kutu):not(.row-head):not(.kutu):not(.stat):not(.tema),:is(main,dialog) .btn:not(.primary),.adm a.btn:not(.primary){background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--gecis) border-box;border:1px solid transparent;color:var(--fg)}
 :is(main,dialog) button:not(.ds-dugme):not(.ds-cip):not(.ds-sekme):not(.ds-simge):not(.ds-bag):not(.primary):not(.tog):not(.link):not(.nv):not(.sf):not(.tab):not(.chip):not(.ds-kutu):not(.row-head):not(.kutu):not(.stat):not(.tema):not(:disabled):hover,:is(main,dialog) .btn:not(.primary):hover,.adm a.btn:not(.primary):hover{background:var(--gecis);color:var(--gecis-fg)}
 .send,.send.sms,.send.vid,.send.mail{background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--gecis) border-box;border:1px solid transparent;color:var(--fg)}
-.send:hover,.send:focus-visible,.send.sms:hover,.send.vid:hover{background:var(--gecis);color:var(--gecis-fg)}
 
 
 
@@ -776,7 +775,7 @@ details.hk>summary:hover{background:var(--idle-soft)}
 /* One list pattern for every module (decision 534, Portföy is the measure): summary band, then search with drop-down filters, then the list */
 #vList .lsum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface)} #vList .lsum .lf{font-weight:700;margin-right:auto} #vList .lsum .lv{display:flex;flex-direction:column;gap:2px} #vList .lsum .lv small{font-size:12px;color:var(--muted)} #vList .lsum .lv b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 #chips,#vList>.bar:not(.suz){display:none!important}
-#vList .bar.suz{display:flex;flex-wrap:nowrap;gap:8px;align-items:center} #vList .bar.suz input[type=search]{flex:1 1 auto;width:auto;min-width:0} #vList .bar.suz select:is(#fGrup,#fSek){display:block!important;width:auto;flex:none;max-width:260px}
+#vList .bar.suz{display:flex;flex-wrap:nowrap;gap:8px;align-items:center} #vList .bar.suz input[type=search]{flex:1 1 auto;width:auto;min-width:0} #vList .bar.suz select:is(#fGrup,#fSek){display:flex!important;width:auto;flex:none;max-width:260px}
 @media (max-width:899px){ #vList .bar.suz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)} #vList .bar.suz input[type=search]{grid-column:1/-1;width:100%} #vList .bar.suz select:is(#fGrup,#fSek){width:100%;max-width:none} }
 #vList .bar.suz input[type=search]{flex:1 1 100%;width:100%}
 
@@ -1952,7 +1951,11 @@ async function nacKontrol(elle){ if(nacCalisiyor||!db||!loaded) return; nacCalis
   }catch(e){ const k=e&&e.code||'hata'; nacDurum=k==='not_granted'||k==='capability_disabled'?'Gmail izni yok: panelin izinler menüsünden Gmail\'e izin verin':'Gmail okunamadı ('+k+')'; }
   nacCalisiyor=false; render(); if(elle||yeni) toast(nacDurum); }
 setInterval(()=>{ if(document.visibilityState==='visible') nacKontrol(false); },600e3);
-function nacGeri(id){ const k=NAC[id]; if(!k||k.geri) return; k.d.forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:x.eski}}}})); (k.r||[]).forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:x.eski}}}})); k.geri=new Date().toLocaleString('sv-SE').slice(0,16); nacYaz(id,k); render(); }
+// One press used to put a finished porting back to "waiting" without a question, and a processed mail is never read again (decision 859): it asks, and can be redone.
+function nacYeniden(id){ const k=NAC[id]; if(!k||!k.geri) return; k.d.forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:x.yeni}}}})); (k.r||[]).forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:{durum:'TAŞIMA RED ALDI'}}}}})); k.geri=null; nacYaz(id,k); render(); }
+function nacGeri(id){ const k=NAC[id]; if(!k||k.geri) return;
+  if(!confirm(nacFirma(k)+'\n'+k.d.map(x=>fmtNo(x.no)).join(', ')+'\n\nNAC\'ın bu onayı geri alınsın mı? Numaralar onaydan önceki hâline döner ve yine bekleyenler listesine düşer.')) return;
+  k.d.forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:x.eski}}}})); (k.r||[]).forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:x.eski}}}})); k.geri=new Date().toLocaleString('sv-SE').slice(0,16); nacYaz(id,k); render(); }
 function nacDevir(id){ const k=NAC[id]; if(!k||k.devir) return; k.d.forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:{durum:'DEVİR ONAYLANDI',yasal:DS_YASAL}}}}})); k.devir=new Date().toLocaleString('sv-SE').slice(0,16); nacYaz(id,k); render(); }
 function nacFirma(k){ const f=k.d[0]&&find(k.d[0].fid); return f?baslikAd(f):(k.ad||'Bilinmeyen firma'); }
 const nacEdvYazi=k=>k.d.length&&k.d.every(x=>x.adim===1)?'e-Devlet 1. onay geldi (1/2) → ikinci onay bekleniyor':'e-Devlet onayı tamam (2/2) → Tarih ve Şifre Bekleniyor';
@@ -1964,7 +1967,7 @@ function nacSatir([id,k]){ const nos=k.d.map(x=>fmtNo(x.no)).join(', ')||k.k.map
     (k.k.length?'<span class="dur" style="color:var(--warn)">'+esc(k.k.map(x=>(x.no?fmtNo(x.no)+': ':'')+x.neden).join(' · '))+'</span>':'')+
     (k.d.length?'<span class="dur'+(k.geri?'':' ok2')+'">'+esc(k.geri?'Geri alındı '+trh(k.geri):ne)+'</span>':'')+
     (k.tur==='tas'&&k.d.length&&!k.geri?(k.devir?'<span class="dur ok2">Devir onaylandı '+esc(trh(k.devir))+'</span>':'<button type="button" class="ds-dugme kucuk ana" data-ndevir="'+esc(id)+'">Devri Onayla</button>'):'')+
-    (k.d.length&&!k.geri&&!k.devir?'<button type="button" class="ds-dugme kucuk" data-ngeri="'+esc(id)+'">Geri Al</button>':'')+'</div>'; }
+    (k.d.length&&!k.geri&&!k.devir?'<button type="button" class="ds-dugme kucuk" data-ngeri="'+esc(id)+'">Geri Al</button>':'')+(k.d.length&&k.geri?'<button type="button" class="ds-dugme kucuk" data-nyeni="'+esc(id)+'">Yeniden İşle</button>':'')+'</div>'; }
 // Hatırlatma kategorileri: açılır-kapanır, açık olanlar hatırlanır (karar 184)
 function katSay(){ const s=(...k)=>new Set(k.flatMap(x=>KSAY[x]||[])).size, set=(id,n)=>{ const e=$('kat_'+id); if(!e) return; e.textContent=n||''; e.classList.toggle('sifir',!n); e.title=n?n+' firma bekliyor':''; };
   let nac=0; try{ nac=nacDevBekleyen().length+aktListe().filter(f=>!aktGitti(f)).length; }catch(e){}
@@ -1989,7 +1992,7 @@ function nacCiz(){ const el=$('nacAdm'); if(!el) return;
     '<div class="bt"><button type="button" class="ds-dugme ana" id="nacBtn"'+(nacCalisiyor?' disabled':'')+'>'+(nacCalisiyor?'Kontrol Ediliyor…':'Şimdi Kontrol Et')+'</button></div>'+
     '<div class="hl-wrap">'+hlGrup('n_dev','Devir Onayı Bekleyenler',dev,sat)+hlGrup('n_kon','Kontrol Edilecekler',kon,sat)+hlGrup('n_son','Son İşlenen Postalar',son,sat)+'</div></div>';
   const b=$('nacBtn'); if(b) b.onclick=()=>nacKontrol(true); }
-$('nacAdm').addEventListener('click',e=>{ const g=e.target.closest('[data-ngeri]'), d=e.target.closest('[data-ndevir]'); if(g){ e.stopPropagation(); nacGeri(g.dataset.ngeri); } else if(d){ e.stopPropagation(); nacDevir(d.dataset.ndevir); } },true);
+$('nacAdm').addEventListener('click',e=>{ const g=e.target.closest('[data-ngeri]'), d=e.target.closest('[data-ndevir]'), y=e.target.closest('[data-nyeni]'); if(y){ e.stopPropagation(); nacYeniden(y.dataset.nyeni); } else if(g){ e.stopPropagation(); nacGeri(g.dataset.ngeri); } else if(d){ e.stopPropagation(); nacDevir(d.dataset.ndevir); } },true);
 // Eksik e-Devlet onayı: bir numara onaylı, diğeri hâlâ onay bekliyor
 // Durumu elle "E-Devlet Onayı Eksik" yapılan numara da eksik onay sayılır (karar 163)
 const EKSIK_D='E-DEVLET ONAYI EKSİK';
