@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#0f1535">
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=194">
-<script src="moduller.js?v=194"></script>
+<link rel="stylesheet" href="kalip.css?v=195">
+<script src="moduller.js?v=195"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1208,6 +1208,9 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 .ds-serit.pf-kpi{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
 .pf-tw{overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .pf-tw .tbl tr{cursor:pointer}
+.or-t .tbl tr{cursor:default}@media(max-width:899px){.bar:has(#orMk){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bar:has(#orMk) #q{grid-column:1/-1}.bar:has(#orMk)>*{width:100%!important;min-width:0}
+.pf-tw.or-t.or-t :is(.tbl,tbody){display:block;width:100%;min-width:0}.pf-tw.or-t.or-t thead{display:none}.pf-tw.or-t.or-t tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;padding:14px 16px;border-bottom:1px solid var(--line);align-items:end}.pf-tw.or-t.or-t tbody tr:last-child{border-bottom:0}
+.pf-tw.or-t.or-t tbody td{display:block;padding:0;border:0;text-align:left;min-width:0;position:static;box-shadow:none;background:none}.pf-tw.or-t.or-t td.or-ad{grid-column:1/-1;font-weight:700}.pf-tw.or-t.or-t td.or-st{grid-column:1/-1;margin-top:-8px;font-size:13px;color:var(--muted)}.pf-tw.or-t.or-t td[data-l]::before{content:attr(data-l);display:block;font-size:12px;line-height:18px;color:var(--muted)}.pf-tw.or-t.or-t td.sabit{text-align:right}}.or-t td.n{white-space:nowrap}.or-ad{white-space:normal!important;min-width:220px}.or-dv{display:block;font-size:12px;color:var(--muted)}.or-not,.or-p{margin:0;font-size:13px;line-height:18px;color:var(--muted)}.or-yol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:20px}.or-sur{display:flex;justify-content:center;padding:20px;border:1px dashed var(--line);border-radius:10px}.or-sur a{cursor:grab;text-decoration:none}.or-top{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:14px;color:var(--muted)}.or-top b{color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
 /* the action column stays in view when a wide table scrolls sideways: Düzenle and Sil are never cut at the right edge */
 .pf-tw .tbl :is(td,th).sabit{position:sticky;right:0;background:var(--surface);box-shadow:-1px 0 0 var(--line)}
 .pf-tw .tbl th.sabit{z-index:6} .pf-tw .tbl tbody tr:hover td{background:var(--idle-soft)}
@@ -1402,6 +1405,7 @@ dialog.pf-genis{width:min(860px,calc(100vw - 24px))}
     <button class="nv" data-v="dakika"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Paket Kullanımı</span></button>
     <div class="sb-grp" aria-hidden="true">Envanter</div>
     <button class="nv" data-v="cihaz"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h1M8 12h3M8 15h3M15 11h2v5h-2z"/></svg><span>Cihazlar ve Stok</span><em id="nvC"></em></button>
+    <button class="nv" data-v="ortak" id="nvOrtak" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 20v-6h6v6"/></svg><span>Çözüm Ortakları</span></button>
     <div class="sb-grp" aria-hidden="true">Veri</div>
     <button class="nv" data-v="eksik"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span>Eksik Bilgi</span><em id="nvE"></em></button>
     <button class="nv" data-v="aktar" id="nvAktar" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>İçe Aktar</span></button>
@@ -1573,6 +1577,8 @@ const SK = { eksper: 'Eksper', sigorta: 'Sigorta', diger: 'Diğer Sektör', ai: 
 // Ready device names: always offered, also when no such device is in the records (they used to come from the records only).
 // Device kinds, in menu order. DECT is its own kind (decision 703); in a job it counts as a phone.
 const CTUR = { telefon: 'Telefon', dect: 'DECT', vpn: 'VPN Cihazı', kulaklik: 'Kulaklık' }, turEt = (c) => c.tur && c.tur !== 'telefon' && CTUR[c.tur] ? ` <span class="pill">${CTUR[c.tur]}</span>` : '';
+// a bought device waits in the depot without a MAC (decision 845): a label read later fills that row instead of adding a second device
+const macBekler = (model, tur, kullanilan) => S.cihaz.find((x) => x.konum === 'depo' && !x.mac && !x.seri_no && x.tur === tur && tr(x.model).trim() === tr(model).trim() && !kullanilan?.has(x.id));
 const MDL = ['Yealink SIP-T30 Classic IP Phone', 'Yealink SIP-T31P Classic IP Phone', 'Yealink SIP-T33G Classic IP Phone', 'Yealink W73P DECT IP Phone', 'Yealink W73H DECT IP Phone', 'MikroTik hEX S'], modeller = () => [...new Set([...MDL, ...S.cihaz.map((x) => x.model)])];
 const adSec = (tur) => `<span class="pf-adsec" role="group" aria-label="Hazır Cihaz Adları">${modeller().filter((x) => !tur || (/mikrotik|teltonika/i.test(x) === (tur === 'vpn') && (tur === 'vpn' || tur === 'kulaklik' || /dect/i.test(x) === (tur === 'dect')))).slice(0, 8).map((x) => `<button type="button" class="ds-dugme kucuk" data-adsec="${esc(x)}">${esc(x)}</button>`).join('')}</span>`;
 const KN = { depo: 'Depoda', musteri: 'Müşteride', yolda: 'Yolda', servis: 'Serviste', hurda: 'Hurda' };
@@ -1692,7 +1698,7 @@ function ciz() {
   $('#sbF').innerHTML = [['', 'Hepsi', S.musteri.length], ...Object.entries(SK).map(([k, l]) => [k, l, S.musteri.filter((m) => m.sektor === k).length]), ['pasif', 'Pasif', S.musteri.length - aktif().length], ['gunc', 'Güncellenecek', S.musteri.filter((m) => m.guncellenecek).length]]
     .map(([k, l, n]) => `<button class="sf" data-sek="${k}" aria-pressed="${S.v === 'musteri' && S.sek === k}"><span>${l}</span><em>${n}</em></button>`).join('');
   $('#nvI').textContent = Isler.banaDusen().length || '';
-  $('#nvAktar').hidden = !yon(); $('#btnYeni').hidden = !yon(); $('#btnExcel').hidden = !yon();
+  $('#nvAktar').hidden = $('#nvOrtak').hidden = !yon(); $('#btnYeni').hidden = !yon(); $('#btnExcel').hidden = !yon();
   if (!S.rol) { $('#v').innerHTML = '<div class="note">Bu hesaba Portföy yetkisi verilmemiş. Yöneticiden yetki isteyin.</div>'; return; }
   const gorunum = ({ ozet, musteri: liste, firsat, dakika, cihaz: cihazlar, eksik, aktar, firma, ...EK })[S.v];
   $('#v').innerHTML = gorunum ? gorunum() : '<div class="note" style="background:var(--idle-soft);color:var(--muted)">Bu bölüm henüz hazır değil.</div>';
@@ -2163,7 +2169,7 @@ function cihazKart(cid, mid) {
       <label>Bağlı Dahili<input name="dahili_no" value="${esc(c?.dahili_no || '')}"></label></div>
     <div class="pf-g3"><label>Alış Tarihi<input name="alis_tarihi" type="date" value="${esc(c?.alis_tarihi || '')}"></label><label>Garanti Bitişi<input name="garanti_bitis" type="date" value="${esc(c?.garanti_bitis || '')}"></label>
       <label>Nasıl Verildi<select name="verilis"><option value="">Seçilmedi</option>${Object.entries(VR).map(([k, l]) => `<option value="${k}" ${(c?.verilis || (c?.kiralik ? 'kiralik' : '')) === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
-    ${yon() ? `<div class="pf-g2"><label>Alış Fiyatı<input name="alis_fiyati" type="number" step="0.01" value="${t?.alis_fiyati ?? ''}"></label><label>Aylık Kira Bedeli<input name="kira_bedeli" type="number" step="0.01" value="${t?.kira_bedeli ?? ''}"></label></div>` : ''}
+    ${yon() ? `<div class="pf-g2"><label>Alış Fiyatı (TL, + KDV)${t?.ortak_id ? ` · ${esc(Ortak.adi(t.ortak_id))}, ${esc(Ortak.OD[t.odeme] || '')}` : ''}<input name="alis_fiyati" type="number" step="0.01" value="${t?.alis_fiyati ?? ''}"></label><label>Aylık Kira Bedeli<input name="kira_bedeli" type="number" step="0.01" value="${t?.kira_bedeli ?? ''}"></label></div>` : ''}
     <label>Açıklama<input name="aciklama" value="${esc(c?.aciklama || '')}"></label>
     ${c ? `<h4>Cihazın Geçmişi</h4><div>${S.hareket.filter((h) => h.cihaz_id === cid).sort((a, b) => b.zaman.localeCompare(a.zaman)).map((h) => `<div class="pf-sat"><span>${h.konum === 'yolda' ? 'Firmaya Bağlandı' : KN[h.konum] || esc(h.konum)}${h.musteri_id ? ' · ' + esc(S.musteri.find((m) => m.id === h.musteri_id)?.ad || '') : ''}</span><span style="color:var(--muted)">${new Date(h.zaman).toLocaleDateString('tr-TR')}</span></div>`).join('') || '<span style="color:var(--muted);font-size:13px">Kayıt yok</span>'}</div>` : ''}
     <div class="note" id="kHata" hidden></div>
@@ -2175,8 +2181,10 @@ function cihazKart(cid, mid) {
       const m = f.mac.trim() ? mac(f.mac) : null; if (f.mac.trim() && !m) throw new Error('MAC adresi 12 haneli olmalı (örnek: 80:5E:C0:12:34:56).');
       if (['musteri', 'yolda'].includes(f.konum) && !f.musteri_id) throw new Error('Cihaz müşterideyse ya da yoldaysa firmayı seçin.');
       const row = { model: f.model.trim(), tur: f.tur, mac: m, seri_no: bos(f.seri_no.trim()), konum: f.konum, musteri_id: ['musteri', 'yolda'].includes(f.konum) ? f.musteri_id : null, dahili_no: bos(f.dahili_no.trim()), verilis: bos(f.verilis), kiralik: f.verilis === 'kiralik', alis_tarihi: bos(f.alis_tarihi), garanti_bitis: bos(f.garanti_bitis), aciklama: bos(f.aciklama.trim()) };
-      const id = c ? (await api.degistir('portfoy_cihaz', { id: cid }, row), cid) : (await api.ekle('portfoy_cihaz', row)).id;
-      if (yon() && (f.alis_fiyati !== '' || f.kira_bedeli !== '' || t)) await api.yaz('portfoy_cihaz_tutar', { cihaz_id: id, alis_fiyati: bos(f.alis_fiyati), kira_bedeli: bos(f.kira_bedeli) }, 'cihaz_id');
+      const b = !c && (row.mac || row.seri_no) && macBekler(row.model, row.tur), eskiId = c ? cid : b?.id;
+      if (b) for (const k of ['alis_tarihi', 'garanti_bitis', 'aciklama']) row[k] ??= b[k];
+      const id = eskiId ? (await api.degistir('portfoy_cihaz', { id: eskiId }, row), eskiId) : (await api.ekle('portfoy_cihaz', row)).id;
+      if (yon() && (f.alis_fiyati !== '' || f.kira_bedeli !== '' || t)) await api.yaz('portfoy_cihaz_tutar', { cihaz_id: id, alis_fiyati: bos(f.alis_fiyati) ?? (b ? S.ctutar.find((x) => x.cihaz_id === id)?.alis_fiyati ?? null : null), kira_bedeli: bos(f.kira_bedeli) }, 'cihaz_id');
       await yukle(); ciz(); d.close(); uyar('Cihaz kaydedildi.', true);
     } catch (e) { n.textContent = /mac_tek/.test(e?.message || '') ? 'Bu MAC adresi başka bir cihazda kayıtlı.' : /seri_tek/.test(e?.message || '') ? 'Bu seri no başka bir cihazda kayıtlı.' : e?.code === '42501' ? 'Bu işlem için yetkiniz yok.' : (e?.message || 'Kaydedilemedi.'); n.hidden = false; } };
   if (!d.open) d.showModal();
@@ -3525,6 +3533,9 @@ const Isler = (() => {
     return y ? { ...y, seri: seri || y.seri } : { mac: [], model: '', seri, kaynak: '' };
   }
   // Without a job (isId empty) this is the stock window of Stok ve Cihazlar: what is read goes to the depot, to no firm (decision 701).
+  // a new device, or the MAC of one that was bought and waits in the depot
+  const cihazYaz = async (r, dolan) => { const b = (r.mac || r.seri_no) && macBekler(r.model, r.tur, dolan); if (!b) return api.ekle('portfoy_cihaz', r);
+    const { model, tur, ...y } = r; if (!await api.degistir('portfoy_cihaz', { id: b.id, konum: 'depo' }, y)) throw new Error('Bu cihaz az önce başka bir yere bağlandı.'); dolan?.add(b.id); };
   async function cihazBagla(isId, dosyalar, ilkTur) {
     const stk = !isId, i = stk ? null : S.is.find((x) => x.id === isId); if (!stk && !i) return; const d = $('#dlg'), mid = i?.musteri_id || null;
     if (!cihazYazar()) return uyar(stk ? 'Cihaz eklemeyi yalnız yönetici ve teknik yapabilir.' : 'Cihaz bağlamayı yalnız yönetici ve teknik yapabilir.');
@@ -3578,12 +3589,12 @@ const Isler = (() => {
         if (b.dataset.osil) { okunan.splice(Number(b.dataset.osil), 1); return ciz2(); }
         if (b.dataset.obagla != null) { const L = bagli(); if (L.some((r) => !durumu(r)[2] && !r.model)) return ciz2(['Cihazın adını yazın.']);
           const net = L.filter((r) => durumu(r)[1] === 'bak').map((r) => mac(r.mac)); if (net.length && !confirm(`Fotoğrafı net olmayan ${net.length} cihaz var:\n${net.join('\n')}\n\nEtikette yazanla aynı mı?`)) return;
-          b.disabled = true; let n = 0, hata = null; const vm = L.filter((r) => r.tur === 'vpn').map((r) => mac(r.mac));
-          for (const r of L) { const m = mac(r.mac), c = durumu(r)[2]; try { if (c) { if (!await api.degistir('portfoy_cihaz', { id: c.id, konum: 'depo' }, { musteri_id: mid, konum })) throw new Error('Bu cihaz az önce başka bir yere bağlandı.'); } else await api.ekle('portfoy_cihaz', { model: r.model, mac: m, seri_no: r.seri || null, musteri_id: mid, konum, tur: r.tur, ...(r.ipui ? { aciklama: 'IPUI: ' + r.ipui } : {}) }); okunan = okunan.filter((x) => x !== r); n++; } catch (x) { hata = macHata(x); } }
-          await yukle(); if (S.v === 'is') await kartYukle(); ciz(); const yeniV = !hata && S.cihaz.find((x) => vm.includes(x.mac) && x.musteri_id === mid); if (yeniV && !stk) { okunan = okunan.filter((r) => r.tur !== 'vpn' && r.mac); if (!okunan.length) return vpnHaber(yeniV.id, vpnEk); } return ciz2(hata ? [`${n} cihaz ${stk ? 'depoya eklendi' : 'bağlandı'}. ${hata}`] : [`${n} cihaz ${stk ? 'depoya eklendi' : 'firmaya bağlandı'}.`, true]); }
+          b.disabled = true; let n = 0, hata = null; const dolan = new Set(), vm = L.filter((r) => r.tur === 'vpn').map((r) => mac(r.mac));
+          for (const r of L) { const m = mac(r.mac), c = durumu(r)[2]; try { if (c) { if (!await api.degistir('portfoy_cihaz', { id: c.id, konum: 'depo' }, { musteri_id: mid, konum })) throw new Error('Bu cihaz az önce başka bir yere bağlandı.'); } else await cihazYaz({ model: r.model, mac: m, seri_no: r.seri || null, musteri_id: mid, konum, tur: r.tur, ...(r.ipui ? { aciklama: 'IPUI: ' + r.ipui } : {}) }, dolan); okunan = okunan.filter((x) => x !== r); n++; } catch (x) { hata = macHata(x); } }
+          await yukle(); if (S.v === 'is') await kartYukle(); ciz(); const yeniV = !hata && S.cihaz.find((x) => vm.includes(x.mac) && x.musteri_id === mid); if (yeniV && !stk) { okunan = okunan.filter((r) => r.tur !== 'vpn' && r.mac); if (!okunan.length) return vpnHaber(yeniV.id, vpnEk); } return ciz2(hata ? [`${n} cihaz ${stk ? 'depoya eklendi' : 'bağlandı'}. ${hata}`] : [dolan.size ? `${n} cihaz ${stk ? 'kaydedildi' : 'firmaya bağlandı'}; ${dolan.size} tanesi satın aldığınız cihazların yerine yazıldı.` : `${n} cihaz ${stk ? 'depoya eklendi' : 'firmaya bağlandı'}.`, true]); }
         if (b.dataset.cyeni != null) { const md = $('#cbM').value.trim(), ma = mac($('#cbA').value);
           if (!md) return ciz2(['Cihazın adını yazın.']); if (!ma && !['kulaklik', 'dect'].includes($('#cbT').value)) return ciz2(['MAC adresi 12 haneli olmalı (örnek: 80:5E:C0:12:34:56).']);  // a headset or a DECT handset has no MAC
-          b.disabled = true; try { await api.ekle('portfoy_cihaz', { model: md, mac: ma || null, musteri_id: mid, konum, tur: $('#cbT').value }); await yukle(); if (S.v === 'is') await kartYukle(); ciz(); return ciz2(['Cihaz eklendi ve firmaya bağlandı.', true]); } catch (e) { return ciz2([macHata(e)]); } }
+          b.disabled = true; try { await cihazYaz({ model: md, mac: ma || null, musteri_id: mid, konum, tur: $('#cbT').value }); await yukle(); if (S.v === 'is') await kartYukle(); ciz(); return ciz2(['Cihaz eklendi ve firmaya bağlandı.', true]); } catch (e) { return ciz2([macHata(e)]); } }
         if (b.dataset.dac) return dosyaAc(b.dataset.dac);
         if (b.dataset.cfoto) return dosyaEkle(isId, 'cihaz_foto', { cihazId: b.dataset.cfoto, sonra: () => cihazBagla(isId) });
         const cid = b.dataset.bagla || b.dataset.cmackaydet, ham = $(`[data-cmac="${cid}"]`, d).value.trim(), m = ham ? mac(ham) : null, ad = $(`[data-cad="${cid}"]`, d)?.value.trim();
@@ -4105,6 +4116,92 @@ const Isler = (() => {
   });
 
   return { vpnBolumu, kargoDurumu, cihazKargo, cihazYer, cihazBekleyen, stokAta, stokGonder, isCihaz, acik, aktifAdim, banaDusen, kart, kartAc, tamKart, ac, adimlar, kisiSayilari, acPencere, mesajDoldur, mesajUygun, mesajAc, dosyaEkle, dosyaYukle, dosyaAc, evrakBolumu, evrakGorur, belgeBolumu, yazismalar, mailHata: CVH, fotoOku, senaryoFormu, senaryoBolumu, cihazBagla, teslimFormu, teslimHtml, teslimVeri, kargoKartHtml, takipOku };
+})();
+
+// Çözüm Ortakları (decision 845): what the suppliers ask for a device, owner only. The list is read from the supplier's dealer page
+// by a bookmark in the owner's own browser (fiyat-oku.js) and pasted here; the panel never knows a dealer password.
+const Ortak = (() => {
+  const OKUYUCU = "(async () => {\n  const eski = document.getElementById('ds-fiyat'); if (eski) eski.remove();\n  const kutu = document.createElement('div'); kutu.id = 'ds-fiyat'; kutu.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:2147483647'; document.body.appendChild(kutu);\n  const g = kutu.attachShadow({ mode: 'open' });\n  g.innerHTML = '<style>div{font:16px/1.45 Arial,sans-serif;background:#16204a;color:#fff;border-radius:14px;padding:18px 20px;width:300px;box-shadow:0 12px 40px rgba(0,0,0,.35)}p{margin:0 0 12px}button{font:bold 15px Arial,sans-serif;border:0;border-radius:9px;padding:11px 16px;margin-right:8px;cursor:pointer;background:#fffaef;color:#16204a}button.k{background:transparent;color:#fff;border:1px solid #7f8bb8}<\/style><div><p id=\"m\" role=\"status\"><\/p><button id=\"b\" hidden>Kopyala<\/button><button id=\"k\" class=\"k\">Kapat<\/button><\/div>';\n  const $ = (x) => g.getElementById(x), de = (t) => { $('m').textContent = t; }; $('k').onclick = () => kutu.remove();\n  if (!/(^|\\.)asyatelekom\\.net$|^localhost$/.test(location.hostname)) return de('Bu tuş yalnız Asya Telekom sayfasında çalışır.');\n  const sayi = (t) => { const m = /([\\d.]+(?:,\\d+)?)\\s*(\\$|₺|€|TL)/.exec(t || ''); return m && { n: Number(m[1].replace(/\\./g, '').replace(',', '.')), p: { $: 'USD', '€': 'EUR' }[m[2]] || 'TRY' }; };\n  const temiz = (e) => (e ? e.textContent : '').replace(/\\s+/g, ' ').trim();\n  const AD = [[/TEK ÇEKİM/, 'tek_cekim'], [/TAKSİT/, 'taksit'], [/BAYİ/, 'bayi'], [/LİSTE/, 'liste'], [/HAVALE/, 'havale']];\n  const kart = (a) => {\n    const ad = a.querySelector('.sf-pcard-title'); if (!ad) return null;\n    const u = { kod: ad.getAttribute('href').split(/[?#]/)[0].split('/').filter(Boolean).pop(), ad: temiz(ad), marka: temiz(a.querySelector('.sf-pcard-brand')), stok: temiz(a.querySelector('.sf-stock')) };\n    const yaz = (etiket, tutar) => { const k = AD.find(([r]) => r.test(etiket)), s = sayi(tutar); if (k && s && s.n > 0 && (!u.para || u.para === s.p)) { u.para = s.p; u[k[1]] = s.n; } };\n    yaz(temiz(a.querySelector('.sf-pcard-special')), temiz(a.querySelector('.sf-pcard-amount')));\n    a.querySelectorAll('.sf-pcard-tier').forEach((t) => { const f = temiz(t.querySelector('.sf-pcard-tier-amount')); yaz(temiz(t).replace(f, ''), f); });\n    return u;\n  };\n  try {\n    const kur = (k) => { const m = new RegExp(k + '\\\\s*(\\\\d+[.,]\\\\d+)').exec(document.body.textContent); return m ? Number(m[1].replace(',', '.')) : null; };\n    const U = new Map(), ilk = new URL(location.href); ilk.searchParams.delete('page'); ilk.hash = '';\n    let adres = ilk.href, n = 0;\n    while (adres && n < 40) {\n      de('Fiyatlar okunuyor… ' + U.size + ' ürün');\n      if (n) await new Promise((r) => setTimeout(r, 500));\n      const c = await fetch(adres, { credentials: 'same-origin' }); if (!c.ok) throw new Error('sayfa ' + c.status);\n      const d = new DOMParser().parseFromString(await c.text(), 'text/html');\n      d.querySelectorAll('article[data-product-card]').forEach((a) => { const u = kart(a); if (u) U.set(u.kod, u); });\n      const s = d.querySelector('a[rel=next]'), y = s && new URL(s.getAttribute('href'), adres); n++;\n      adres = y && y.origin === location.origin && y.href !== adres ? y.href : null;\n    }\n    const L = [...U.values()], F = L.filter((u) => u.para);\n    if (!L.length) return de('Bu sayfada ürün listesi yok. Telefonlar gibi bir ürün listesi açıp yeniden basın.');\n    if (!F.length) return de('Ürünler var ama fiyat görünmüyor. Bayi girişi yapıp yeniden basın.');\n    const metin = JSON.stringify({ ds: 'fiyat', v: 1, site: 'asyatelekom.net', zaman: new Date().toISOString(), kur: { USD: kur('USD'), EUR: kur('EUR') }, yarim: !!adres, urun: F });\n    window.dsFiyatMetni = metin;\n    de(F.length + ' ürünün fiyatı okundu.' + (adres ? ' Liste çok uzun, kalanı için daha dar bir liste açın.' : '')); $('b').hidden = false; $('b').focus();\n    $('b').onclick = async () => {\n      try { await navigator.clipboard.writeText(metin); } catch (e) { const t = document.createElement('textarea'); t.value = metin; g.appendChild(t); t.select(); const oldu = document.execCommand('copy'); t.remove(); if (!oldu) return de('Kopyalanamadı. Yeniden deneyin.'); }\n      $('b').hidden = true; de('Kopyalandı. Panelde Çözüm Ortakları ekranını açıp Fiyatları Yapıştır\\'a basın.');\n    };\n  } catch (e) { de('Fiyatlar okunamadı (' + e.message + '). Sayfayı yenileyip yeniden deneyin.'); }\n})();";
+  const OD = { havale: 'Havale', tek_cekim: 'Tek Çekim', taksit: 'Taksit' };
+  const O = { ortak: [], urun: [], satis: [], sf: [] }; let mk = '', stk = '';
+  const tek = (p) => p.catch(() => []);
+  const oku = async () => { [O.ortak, O.urun] = await Promise.all([tek(api.hepsi('portfoy_ortak')), tek(api.hepsi('portfoy_ortak_urun'))]); };
+  YK.push(async (hafif) => { if (hafif || S.rol !== 'yonetici') return; [O.satis, O.sf] = (await Promise.all([oku(), tek(api.hepsi('satis_urun')), tek(api.hepsi('satis_urun_fiyat'))])).slice(1); });
+  // the short code in a device's name (T30, T31P, W73H, A690): how the supplier's name and ours are matched
+  const kod = (ad) => (/(?:^|[\s-])([A-Z]{1,3}\d{2,4}[A-Z]{0,3})(?=$|[\s,)-])/.exec(String(ad || '').toUpperCase()) || [])[1] || '';
+  const ortakOf = (u) => O.ortak.find((o) => o.id === u.ortak_id);
+  const lira = (u, k) => { const n = u[k]; if (n == null) return null; if (u.para === 'TRY') return Number(n); const r = Number(ortakOf(u)?.kur?.[u.para]); return r > 0 ? Number(n) * r : null; };
+  const satisFiyat = (u) => { const k = kod(u.model || u.ad), s = k && O.satis.find((x) => x.kategori === 'cihaz' && x.aktif !== false && kod(x.ad) === k); const f = s && O.sf.find((x) => x.urun_id === s.id)?.fiyat; return f == null || s.para !== 'TRY' ? null : Number(f); };
+  const doviz = (u, k) => u.para === 'TRY' || u[k] == null ? '' : `<small class="or-dv">${gizli ? '•••' : Number(u[k]).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 3 })} ${u.para === 'USD' ? '$' : '€'}</small>`;
+  const gun = (z) => z ? Math.floor((Date.now() - new Date(z)) / 864e5) : null;
+  const yok = (u) => /tükendi/i.test(String(u.stok || '').toLocaleLowerCase('tr'));
+  const degis = (u) => { if (!u.onceki_havale || !u.havale || gun(u.degisme) > 30) return ''; const y = Math.round((u.havale / u.onceki_havale - 1) * 1000) / 10; return y ? `<span class="pf-et ${y > 0 ? 'e-kirmizi' : 'e-yesil'}">%${Math.abs(y).toLocaleString('tr-TR')} ${y > 0 ? 'Zam' : 'İndi'}</span>` : ''; };
+
+  function ekran() {
+    if (!yon()) return '<div class="note">Bu bölümü yalnız yönetici görür.</div>';
+    const dolu = O.ortak.filter((o) => o.fiyat_zamani), q = tr(S.q).trim(), markalar = [...new Set(O.urun.map((u) => u.marka).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
+    if (mk && !markalar.includes(mk)) mk = '';
+    const r = O.urun.filter((u) => (!mk || u.marka === mk) && (!stk || !yok(u)) && (!q || q.split(/\s+/).every((k) => tr(u.ad + ' ' + (u.model || '')).includes(k)))).sort((a, b) => a.ad.localeCompare(b.ad, 'tr', { numeric: true }) || String(a.ortak_id).localeCompare(b.ortak_id));
+    const cok = dolu.length > 1, h = (u, k) => `<td class="n" data-l="${OD[k]}">${tl(lira(u, k))}${doviz(u, k)}</td>`;
+    const ust = `<div class="lsum"><span class="lf">${esc(mk ? mk : 'Bütün Cihazlar')}</span><div class="lv"><small>Ürün</small><b>${r.length.toLocaleString('tr-TR')}</b></div>${dolu.map((o) => { const g = gun(o.fiyat_zamani); return `<div class="lv"><small>${esc(o.ad)}</small><b>${new Date(o.fiyat_zamani).toLocaleDateString('tr-TR')}</b></div>${o.kur?.USD ? `<div class="lv"><small>Dolar</small><b>${Number(o.kur.USD).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b></div>` : ''}${g > 7 ? `<span class="pf-et e-sari">Fiyatlar ${g} Günlük</span>` : ''}`; }).join('')}<span class="lc">${r.length.toLocaleString('tr-TR')} ürün${dolu.map((o) => ` · ${new Date(o.fiyat_zamani).toLocaleDateString('tr-TR')}`)[0] || ''}</span></div>`;
+    const cubuk = `<div class="bar"><input type="search" id="q" placeholder="Cihaz ya da Model Ara" value="${esc(S.q)}">
+      <select class="pf-in" id="orMk" style="width:auto" aria-label="Marka"><option value="">Tüm Markalar</option>${markalar.map((m) => `<option value="${esc(m)}" ${mk === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select>
+      <select class="pf-in" id="orSt" style="width:auto" aria-label="Stok"><option value="">Tüm Stoklar</option><option value="var" ${stk ? 'selected' : ''}>Yalnız Stokta Olanlar</option></select>
+      <button class="ds-dugme" data-ortus="">Fiyat Tuşu</button><button class="ds-dugme ana" data-oryapis="">Fiyatları Yapıştır</button></div>`;
+    if (!O.urun.length) return `${cubuk}<div class="ds-bolum pf-kart"><b>Henüz Fiyat Yok</b><ol class="or-yol"><li>Fiyat Tuşu'na basın, çıkan tuşu tarayıcınızın yer imi çubuğuna bir kez sürükleyin.</li><li>Asya Telekom'a bayi girişinizi yapın, Telefonlar gibi bir listeyi açın ve yer imindeki tuşa basın.</li><li>Kopyala deyip buraya dönün, Fiyatları Yapıştır'a basın.</li></ol></div>`;
+    return `${ust}${cubuk}<div class="pf-tw or-t"><table class="tbl"><thead><tr><th>Cihaz</th>${cok ? '<th>Nereden</th>' : ''}<th>Stok</th><th class="n">Havale</th><th class="n">Tek Çekim</th><th class="n">Taksit</th><th class="n">Bizim Satış</th><th class="n">Taksitle Kâr</th><th class="sabit"></th></tr></thead>
+      <tbody>${r.map((u) => { const s = satisFiyat(u), m = lira(u, 'taksit') ?? lira(u, 'havale'), kar = s != null && m != null ? s - m : null;
+        return `<tr><td class="or-ad">${esc(u.ad)} ${degis(u)}</td>${cok ? `<td>${esc(ortakOf(u)?.ad || '')}</td>` : ''}<td class="or-st">${yok(u) ? '<span class="pf-et">Tükendi</span>' : esc(u.stok || '')}</td>${h(u, 'havale')}${h(u, 'tek_cekim')}${h(u, 'taksit')}<td class="n" data-l="Bizim Satış">${tl(s)}</td><td class="n" data-l="Taksitle Kâr">${kar == null ? '–' : kar < 0 ? `<span class="pf-et e-kirmizi">${tl(kar)}</span>` : tl(kar)}</td><td class="sabit"><button type="button" class="ds-dugme kucuk" data-oraldim="${u.id}" aria-label="${esc(u.ad)} Aldım">Aldım</button></td></tr>`; }).join('') || `<tr><td colspan="${cok ? 9 : 8}">Bu aramaya uyan cihaz yok.</td></tr>`}</tbody></table></div>
+      <p class="or-not">Bütün tutarlar + KDV. Dolar fiyatları tedarikçinin o günkü kuruyla çevrildi.</p>`;
+  }
+
+  // the bookmark: dragged once to the bookmarks bar of the browser where the owner signs in to the dealer page
+  function tus() { const d = $('#dlg');
+    d.innerHTML = `<div class="dlg"><h3>Fiyat Tuşu</h3><p class="or-p">Bu tuşu yer imi çubuğuna sürükleyin. Çubuk görünmüyorsa ⌘ + Shift + B'ye basın.</p>
+      <div class="or-sur"><a class="ds-dugme ana" id="orBag" draggable="true">Fiyatları Al</a></div>
+      <ol class="or-yol"><li>Asya Telekom'a bayi girişinizi yapın.</li><li>Telefonlar gibi bir ürün listesi açın, yer imindeki <b>Fiyatları Al</b> tuşuna basın.</li><li>Kopyala deyin, panelde <b>Fiyatları Yapıştır</b>'a basın.</li></ol>
+      <div class="note" id="kHata" hidden></div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ds-dugme" id="kKapat">Kapat</button></div></div>`;
+    const a = $('#orBag'); a.href = 'javascript:' + encodeURIComponent(OKUYUCU); a.onclick = (e) => { e.preventDefault(); const n = $('#kHata'); n.textContent = 'Bu tuş burada değil, Asya sayfasında çalışır. Basmayın, yer imi çubuğuna sürükleyin.'; n.hidden = false; };
+    $('#kKapat').onclick = () => d.close(); if (!d.open) d.showModal(); }
+
+  const coz = (t) => { let v = null; try { v = JSON.parse(t); } catch {} if (v?.ds !== 'fiyat' || !Array.isArray(v.urun)) throw new Error('Kopyalanan şey fiyat listesi değil. Asya sayfasında Fiyatları Al tuşuna basıp Kopyala deyin.'); return v; };
+  async function al(t) { const v = coz(t), r = await api.rpc('portfoy_ortak_fiyat_al', { p_veri: v }); await oku(); ciz();
+    if (r.eski === r.toplam) return uyar('Bu liste, kayıtlı olandan daha eski. Fiyatlar değişmedi.');
+    uyar(`${r.ortak}: ${r.toplam} ürünün fiyatı alındı. ${[r.yeni && r.yeni + ' yeni ürün', r.degisen && r.degisen + ' ürünün fiyatı değişmiş'].filter(Boolean).join(', ') || 'Fiyatlar aynı'}.${v.yarim ? ' Liste yarım kaldı.' : ''}`, true); }
+  // the browser may refuse to hand over the clipboard: then the owner pastes by hand into the box
+  async function yapistir() { let t = ''; try { t = await navigator.clipboard.readText(); } catch {}
+    if (t) { try { coz(t); return await al(t); } catch (e) { if (!/fiyat listesi değil/.test(e?.message || '')) return hata(e); } }
+    const d = $('#dlg'); d.innerHTML = `<form class="dlg" id="fYap"><h3>Fiyatları Yapıştır</h3><label>Kopyalanan Liste<textarea id="orM" rows="4" placeholder="Buraya tıklayıp ⌘ + V ile yapıştırın"></textarea></label>
+      <div class="note" id="kHata" ${t ? '' : 'hidden'}>${t ? 'Kopyalanan şey fiyat listesi değil. Asya sayfasında Fiyatları Al tuşuna basıp Kopyala deyin.' : ''}</div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ds-dugme" id="kKapat">Kapat</button><button class="ds-dugme ana">Fiyatları Al</button></div></form>`;
+    $('#kKapat').onclick = () => d.close();
+    $('#fYap').onsubmit = async (e) => { e.preventDefault(); const n = $('#kHata'), b = $('#fYap .ana'); b.disabled = true; try { await al($('#orM').value); d.close(); } catch (x) { n.textContent = x?.message || 'Alınamadı.'; n.hidden = false; b.disabled = false; } };
+    if (!d.open) d.showModal(); $('#orM').focus(); }
+
+  // bought at the supplier: the devices enter the depot with their price; the MAC addresses are read later from the label photos
+  function aldim(id) { const u = O.urun.find((x) => x.id === id), d = $('#dlg'); if (!u) return;
+    const k = kod(u.ad), ad = u.model || (k && modeller().find((m) => kod(m) === k)) || u.ad, tur = u.tur || (/DECT/i.test(u.ad) ? 'dect' : /kulakl[ıi]k|headset/i.test(u.ad) ? 'kulaklik' : /mikrotik|router|teltonika/i.test(u.ad) ? 'vpn' : 'telefon');
+    const var_ = Object.keys(OD).filter((x) => u[x] != null), ilk = var_.includes('taksit') ? 'taksit' : var_[0], bugun = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' }), yuv = (n) => n == null ? '' : (Math.round(n * 100) / 100).toFixed(2);
+    d.innerHTML = `<form class="dlg" id="fAl"><h3>Aldım, Stoka Ekle</h3><p class="or-p">${esc(ortakOf(u)?.ad || '')} · ${esc(u.ad)}</p>
+      <div class="pf-g3"><label>Kaç Adet<input name="adet" type="number" min="1" max="200" step="1" required inputmode="numeric"></label>
+        <label>Ödeme<select name="odeme">${var_.map((x) => `<option value="${x}" ${x === ilk ? 'selected' : ''}>${OD[x]}</option>`).join('')}</select></label>
+        <label>Birim Fiyat (TL, + KDV)<input name="fiyat" type="number" min="0.01" step="0.01" required value="${yuv(lira(u, ilk))}"></label></div>
+      <label>Cihaz Adı (Marka ve Model)<input name="model" required list="orL" value="${esc(ad)}"><datalist id="orL">${modeller().map((x) => `<option value="${esc(x)}">`).join('')}</datalist></label>
+      <div class="pf-g2"><label>Cihaz Türü<select name="tur">${Object.entries(CTUR).map(([x, l]) => `<option value="${x}" ${x === tur ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label>Alış Tarihi<input name="tarih" type="date" max="${bugun}" value="${bugun}" required></label></div>
+      <div class="or-top" id="orTop" aria-live="polite"></div>
+      <div class="note" id="kHata" hidden></div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ds-dugme" id="kKapat">Kapat</button><button class="ds-dugme ana">Stoka Ekle</button></div></form>`;
+    const f = $('#fAl'), top = () => { const n = Number(f.adet.value) * Number(f.fiyat.value); $('#orTop').innerHTML = n > 0 ? `<span>Toplam (+ KDV)</span><b>${tl(n)}</b><span>KDV Dahil</span><b>${tl(n * 1.2)}</b>` : ''; };
+    f.oninput = top; f.odeme.onchange = () => { f.fiyat.value = yuv(lira(u, f.odeme.value)); top(); }; $('#kKapat').onclick = () => d.close();
+    f.onsubmit = async (e) => { e.preventDefault(); const n = $('#kHata'), b = $('.ana', f); b.disabled = true;
+      try { const a = await api.rpc('portfoy_ortak_aldim', { p_urun: u.id, p_adet: Number(f.adet.value), p_model: f.model.value.trim(), p_tur: f.tur.value, p_odeme: f.odeme.value, p_fiyat: Number(f.fiyat.value), p_tarih: f.tarih.value });
+        d.close(); await yukle(); ciz(); uyar(`${a} cihaz depoya eklendi. Cihazlar gelince MAC adreslerini Cihazlar ve Stok'ta Fotoğraftan Ekle ile okutun.`, true); }
+      catch (x) { n.textContent = x?.message || 'Kaydedilemedi.'; n.hidden = false; b.disabled = false; } };
+    if (!d.open) d.showModal(); f.adet.focus(); }
+
+  document.addEventListener('click', (e) => { const t = e.target.closest('[data-ortus],[data-oryapis],[data-oraldim]'); if (!t || t.closest('dialog') || !yon()) return;
+    if (t.dataset.ortus != null) tus(); else if (t.dataset.oryapis != null) yapistir().catch(hata); else aldim(t.dataset.oraldim); });
+  document.addEventListener('change', (e) => { if (e.target.id === 'orMk') { mk = e.target.value; ciz(); } if (e.target.id === 'orSt') { stk = e.target.value; ciz(); } });
+  window.Portfoy.gorunumEkle('ortak', ekran);
+  return { kod, OD, adi: (id) => O.ortak.find((o) => o.id === id)?.ad || '' };
 })();
 
 </script>

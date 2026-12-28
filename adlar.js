@@ -5,7 +5,7 @@ const DS_KISA = new Set('A.Ş. A.Ş AŞ A.O. T.C. T.A.Ş. DS VAE VPN NAC SMS GSM
 const DS_BAG = new Set(['VE', 'İLE', 'VEYA', 'YA', 'DA', 'DE']);
 const dsHarf = /[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]/g;
 // foreign brand and product words keep the plain i (Turkish casing would write a dotless ı)
-const DS_YABANCI = new Set('YEALINK FANVIL GRANDSTREAM MIKROTIK LINKSYS CISCO ZOIPER MICROSIP WHATSAPP INSTAGRAM LINKEDIN IYZICO GOOGLE MICROSOFT WINDOWS OFFICE OUTLOOK GMAIL DRIVE ONLINE DIGITAL SIPGATE TELEKOM VODAFONE TURKCELL SUPERONLINE TURKNET NETGSM VERIMOR BULUTFON KARELPORT PANASONIC SAMSUNG XIAOMI IPHONE ANDROID WEBPHONE SOFTPHONE WIRELESS BLUETOOTH PREMIUM BUSINESS LIMITED'.split(' '));
+const DS_YABANCI = new Set('YEALINK GIGASET MIRAX WIFI GIGABIT FANVIL GRANDSTREAM MIKROTIK LINKSYS CISCO ZOIPER MICROSIP WHATSAPP INSTAGRAM LINKEDIN IYZICO GOOGLE MICROSOFT WINDOWS OFFICE OUTLOOK GMAIL DRIVE ONLINE DIGITAL SIPGATE TELEKOM VODAFONE TURKCELL SUPERONLINE TURKNET NETGSM VERIMOR BULUTFON KARELPORT PANASONIC SAMSUNG XIAOMI IPHONE ANDROID WEBPHONE SOFTPHONE WIRELESS BLUETOOTH PREMIUM BUSINESS LIMITED'.split(' '));
 // A token is "in capitals" when every letter is capital, or the only small letters are stray i / ı among at least two capitals (EKSPERTiZ).
 function dsBuyukMu(t) { if (t === t.toLocaleUpperCase('tr-TR')) return true; const k = t.replace(/[iı]/g, ''); return k !== t && k === k.toLocaleUpperCase('tr-TR') && (k.match(/[A-ZÇĞİÖŞÜ]/g) || []).length >= 2; }
 // Frequent business words are often saved without Turkish dots (SIGORTA, HIZMETLERI, DEGERLEME). They are shown correctly; the key is the
