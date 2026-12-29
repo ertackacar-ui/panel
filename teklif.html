@@ -8,6 +8,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
 <style>
 /* The offer a customer opens from the mail and approves with their name (decision 764). No login: the key in the link is the pass.
+   A new customer goes on from here to the information form with the same key (bilgi.html, decision 873).
    Everything from the server is written as text, never as HTML. Colours and sizes follow the panel's own look. */
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -62,6 +63,7 @@ button:disabled{opacity:.55;cursor:default}
     <div class="uyari" id="uyari" role="status" hidden></div>
     <section><p id="selam"></p><p>Teklifiniz hazır. Çözümün ayrıntılarını ve fiyatları teklif dosyasında bulabilirsiniz.</p>
       <p><a class="ac" id="ac" target="_blank" rel="noopener">Teklifi Görüntüle (PDF)</a></p>
+      <p class="soluk" id="devam" hidden>Onayınızdan sonra kurulum için gereken bilgileri ve evrakları aynı bağlantıdan iletirsiniz.</p>
       <p class="soluk" id="sonra">Teklifi görüntüledikten sonra onay bölümü bu sayfada açılır.</p></section>
     <section><h2>Destek</h2><p class="kutu">WhatsApp: 0850 515 0404 · Hafta içi 09:00–18:00</p></section>
   </article>
@@ -82,6 +84,7 @@ button:disabled{opacity:.55;cursor:default}
   const $ = (id) => document.getElementById(id);
   const el = (tag, yazi, sinif) => { const e = document.createElement(tag); if (yazi !== undefined) e.textContent = yazi; if (sinif) e.className = sinif; return e; };
   const durum = (baslik, metin) => { $('durum').replaceChildren(el('b', baslik), metin || ''); $('durum').hidden = false; $('teklif').hidden = true; $('alt').hidden = true; };
+  let yeni = false; const devam = () => location.replace('bilgi.html?k=' + k);
   const onaylandi = (o) => { $('onayla').hidden = true; $('kim').textContent = `${o.ad} · ${o.zaman}. Teşekkür ederiz; kurulum için sizinle iletişime geçeceğiz.`; $('tamam').hidden = false; $('alt').hidden = false; };
   // No price on this page (decision 778): the figures are in the PDF, which the customer opens first; only then does the approval
   // part appear. The PDF comes from the server by the same key, drawn from the copy that was sent.
@@ -95,7 +98,8 @@ button:disabled{opacity:.55;cursor:default}
   }
   if (!/^[0-9a-f]{48}$/.test(k)) return durum('Bağlantı Geçersiz', 'Lütfen e-postadaki bağlantıya yeniden tıklayın ya da ' + HAT);
   fetch(API + '?k=' + k).then((r) => r.ok ? r.json() : Promise.reject(r.status)).then((d) => {
-    ciz(d.veri || {});
+    if (d.onay && d.form && !q.get('geri')) return devam();
+    ciz(d.veri || {}); yeni = !!d.form; $('devam').hidden = !yeni;
     if (d.onay) return onaylandi(d.onay);
     if (d.durum === 'ok') { const goster = () => { $('alt').hidden = false; $('sonra').hidden = true; }; if (acildi()) return goster(); $('sonra').hidden = false; $('ac').addEventListener('click', () => { acildi(true); goster(); }); return; }
     $('uyari').textContent = (d.durum === 'expired' ? 'Bu teklifin geçerlilik süresi doldu. ' : 'Bu teklif artık onaya açık değil. ') + 'Güncel teklif için ' + HAT; $('uyari').hidden = false;
@@ -107,7 +111,7 @@ button:disabled{opacity:.55;cursor:default}
     try {
       const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k, ad }) }), d = await r.json().catch(() => ({}));
       if (!r.ok || !d.ok) throw new Error(d.code || 'x');
-      onaylandi(d.onay || { ad, zaman: '' });
+      if (yeni) return devam(); onaylandi(d.onay || { ad, zaman: '' });
     } catch (e) {
       b.disabled = false; b.textContent = 'Teklifi Onaylıyorum';
       h.textContent = { invalid_name: 'Lütfen adınızı ve soyadınızı yazın.', expired: 'Teklifin geçerlilik süresi doldu; onay alınamadı. Güncel teklif için bize yazın.', closed: 'Bu teklif artık onaya açık değil. Güncel teklif için bize yazın.' }[e.message] || 'Onay kaydedilemedi. Lütfen yeniden deneyin.'; h.hidden = false;

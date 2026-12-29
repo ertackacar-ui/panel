@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dijital Santral Omnichannel </title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=205">
+<link rel="stylesheet" href="kalip.css?v=206">
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.OMNI_CANLI=true</script>
@@ -1135,7 +1135,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=205" defer></script>
+<script src="moduller.js?v=206" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1967,10 +1967,10 @@ function anSablon(v){ // v: form values -> [{k,ad,dosya,metin}]
   const E=v.sek==='eksper', H=v.oku+' hoş geldiniz.';
   const il=v.il||`Talep ve belgelerinizi ${v.wa} numaralı WhatsApp hattımıza veya ${v.mail} e-posta adresimize gönderebilirsiniz.`;
   const son='Anlayışınız için teşekkür eder, iyi günler dileriz.';
-  const kap=E?`İlk iş günü sabah saat ${v.bas}dan itibaren bize telefonla ulaşabilirsiniz. ${il} Bildirimleriniz ilk iş gününde değerlendirilerek en kısa sürede size dönüş yapılacaktır. ${son}`:`Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`;
+  const kap=E?`İlk iş günü sabah saat ${v.bas}${/[eiöü][^aıoueiöü]*$/i.test(v.bas)?'den':'dan'} itibaren bize telefonla ulaşabilirsiniz. ${il} Bildirimleriniz ilk iş gününde değerlendirilerek en kısa sürede size dönüş yapılacaktır. ${son}`:`Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`;
   const L=[['karsilama','Karşılama',E?`${H} ${v.kay||'Görüşmelerimiz hizmet kalitesinin artırılması amacıyla kayıt altına alınmaktadır.'} ${il} ${v.tus}Operatöre bağlanmak için lütfen bekleyiniz.`:`${H} Kalite standartlarımız gereği görüşmelerimiz kayıt altına alınmaktadır. Dahili numarayı biliyorsanız lütfen tuşlayınız. ${v.tus}Operatöre bağlanmak için lütfen bekleyiniz.`]];
   if(E) L.push(['ogle-arasi','Öğle Arası',`${H} Şu anda öğle arasındayız. Öğle aramız saat ${v.ogle} arasındadır. ${il} Bildirimleriniz öğle arası sonrasında değerlendirilerek en kısa sürede size dönüş yapılacaktır. ${son}`]);
-  L.push(['mesai-disi','Mesai Dışı',E?`${H} Şu anda mesai saatlerimizin dışındayız. Hafta içi sabah saat ${v.bas}dan itibaren bize telefonla ulaşabilirsiniz. ${il} Bildirimleriniz bir sonraki mesai başlangıcında değerlendirmeye alınarak en kısa sürede size dönüş yapılacaktır. ${son}`:`${H} Şu anda mesai saatlerimizin dışındayız. Mesai saatlerimiz hafta içi ${v.hi} arasındadır. Hafta sonları hizmet verilememektedir. Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`]);
+  L.push(['mesai-disi','Mesai Dışı',E?`${H} Şu anda mesai saatlerimizin dışındayız. Hafta içi sabah saat ${v.bas}${/[eiöü][^aıoueiöü]*$/i.test(v.bas)?'den':'dan'} itibaren bize telefonla ulaşabilirsiniz. ${il} Bildirimleriniz bir sonraki mesai başlangıcında değerlendirmeye alınarak en kısa sürede size dönüş yapılacaktır. ${son}`:`${H} Şu anda mesai saatlerimizin dışındayız. Mesai saatlerimiz hafta içi ${v.hi} arasındadır. Hafta sonları hizmet verilememektedir. Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`]);
   L.push(['hafta-sonu','Hafta Sonu',E?`${H} Hafta sonu tatili nedeniyle şu anda mesai saatlerimizin dışındayız. ${il} Bildirimleriniz ilk iş gününde değerlendirilerek en kısa sürede size dönüş yapılacaktır. ${son}`:`${H} Hafta sonu tatili nedeniyle şu anda mesai saatlerimizin dışındayız. ${kap}`]);
   L.push(['yogunluk-veya-cevapsiz','Yoğunluk / Cevapsız',`Yoğunluk sebebiyle şu anda çağrınıza yanıt veremiyoruz. Aradığınız dahililerimiz meşguldür. ${E?(v.il||`Talep ve belgelerinizi ${v.wa} numaralı WhatsApp hattımıza veya ${v.mail} e-posta adresimize de gönderebilirsiniz.`)+' ':''}En kısa sürede size dönüş yapılacaktır. Anlayışınız için teşekkür ederiz.`]);
   for(const [k,a,c,n] of TATIL) L.push(['tatil-'+k,a,`${H} ${c} ${n} nedeniyle şu anda mesai saatlerimizin dışındayız. ${kap}`]);
