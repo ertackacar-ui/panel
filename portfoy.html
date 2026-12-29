@@ -10,8 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=206">
-<script src="moduller.js?v=206"></script>
+<link rel="stylesheet" href="kalip.css?v=207">
+<script src="moduller.js?v=207"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2982,7 +2982,7 @@ const Isler = (() => {
   const YEV = { vergi: 'Vergi Levhası', imza: 'İmza Sirküleri', kimlik: 'Kimlik', ikamet: 'İkametgâh Belgesi' }, YAL = { unvan: 'Fatura Unvanı', vergi_no: 'Vergi No', vergi_dairesi: 'Vergi Dairesi', adres: 'Adres', il: 'İl', ilce: 'İlçe', numara: 'Numara' };
   const saatAra = (x) => x ? `${x.bas} - ${x.bit}` : '';
   function yeniKutu(i, ak) {
-    const f = yf(i.id), c = f?.cevap; if (!yon()) return c?.dahililer?.length ? bolum('tamam', 'Dahili Listesi', 'müşteriden geldi', '', frmListe(c.dahililer.map((x, n) => [esc(x.no || String(n + 1)), x.ad]))) : '';
+    const f = yf(i.id), c = f?.cevap; if (!yon()) return '';
     const tasimaSira = adimlar(i.id).find((a) => a.baslik === 'Numara Taşıma')?.sira || 99;
     if (!c) { if (ak.sira > tasimaSira) return '';
       const g = (S.kk?.mesaj || []).filter((x) => x.kod === 'bilgi_form').map((x) => x.zaman).sort().at(-1), eksik = f && !f.evrak_elden ? (f.sahis ? ['kimlik', 'ikamet'] : ['vergi', 'imza', 'kimlik']).filter((x) => !(f.evrak || []).includes(x)) : [];
@@ -2993,10 +2993,9 @@ const Isler = (() => {
       return `<div class="pf-yfr"><span class="im">${ik(nm ? 'telefon' : 'Not')}</span><span class="ad"><b>${YAL[x.alan] || esc(x.alan)}</b><small><span>${nm ? 'Numara' : 'Müşteri'}: ${esc(nm ? no(x.yeni) : x.yeni)}</span><span>${nm ? 'Kayıtlı Firma' : 'Kartta'}: ${esc(x.eski || 'Boş')}</span>${x.not ? `<span>${esc(x.not)}</span>` : ''}</small></span><span class="dg">${nm ? `<button type="button" class="ds-dugme kucuk" ${d('eski')}>Gördüm</button>` : `<button type="button" class="ds-dugme kucuk" ${d('yeni')}>Müşterininkini Yaz</button><button type="button" class="ds-dugme kucuk" ${d('eski')}>Kart Kalsın</button>`}</span></div>`; }).join('')}</div>`) : '';
     const grup = (ad, ic) => ic ? `<h4 class="pf-ybs">${ad}</h4>${ic}` : '', L = (o) => o.some(([, x]) => x) ? frmListe(o) : '';
     const ic = grup('Kişiler', L(c.kisiler.map((x) => [esc(x.ad), [x.gorev, no(x.telefon), x.whatsapp && x.whatsapp !== x.telefon ? 'WhatsApp ' + no(x.whatsapp) : '', x.eposta].filter(Boolean).join(' · ') || '–']))) + grup('Fatura ve Teslimat', L([['Fatura E-postası', c.fatura?.eposta], ['Muhasebe', [c.fatura?.ad, no(c.fatura?.telefon)].filter(Boolean).join(' · ')], ['Teslim Alacak', [c.teslim.ad, no(c.teslim.telefon)].join(' · ')], ['Teslim Adresi', [c.teslim.adres, `${c.teslim.ilce} / ${c.teslim.il}`].join(', ')]]))
-      + grup('Taşınacak Numaralar', c.numaralar.length ? L(c.numaralar.map((x) => [no(x.no), [x.operator || 'Operatör yazılmadı', x.sahip].filter(Boolean).join(' · ')])) : '<p class="pf-bos">Taşınacak numara yok.</p>') + grup('Dahili Listesi', c.dahililer.length ? L(c.dahililer.map((x, n) => [esc(x.no || `${n + 1}. sıra`), x.ad])) : '')
-      + grup('Çalışma Saatleri ve Tuşlar', L([['Hafta İçi', saatAra(a.hafta)], ['Cumartesi', saatAra(a.cumartesi)], ['Öğle Arası', saatAra(a.ogle)], ...(a.tuslar || []).map((x, n) => [`${n + 1} Tuşu`, [x.ad, x.kim].filter(Boolean).join(' · ')]), ['Tuşa Basmayan', a.diger], ['Okunacak Ad', a.oku]]));
-    const vpn = c.vpn?.length ? bolum(f.vpn_is ? 'tamam' : 'bekle', 'VPN Kullanacak Kişiler', f.vpn_is ? 'VPN Ekleme işi açıldı' : `${c.vpn.length} kişi onaylandı; VPN işini santral kurulunca açın`, f.vpn_is ? '' : '<button type="button" class="ds-dugme" data-yvpn="">VPN İşini Aç</button>', frmListe(c.vpn.map((x) => [esc(x.ad), [no(x.telefon), x.yer, x.cihaz].filter(Boolean).join(' · ')]))) : '';
-    return fark + bolum('tamam', 'Müşteriden Gelen Bilgiler', `${esc(c.dolduran.ad)} · ${saat(f.cevap_zaman)}`, '', `<details class="pf-son"><summary>Gelen Bilgileri Göster</summary>${ic}</details>`) + vpn;
+      + grup('Taşınacak Numaralar', c.numaralar.length ? L(c.numaralar.map((x) => [no(x.no), [x.operator || 'Operatör yazılmadı', x.sahip].filter(Boolean).join(' · ')])) : '<p class="pf-bos">Taşınacak numara yok.</p>')
+      + grup('Çalışma Saatleri', L([['Hafta İçi', saatAra(a.hafta)], ['Cumartesi', saatAra(a.cumartesi)], ['Öğle Arası', saatAra(a.ogle)]]));
+    return fark + bolum('tamam', 'Müşteriden Gelen Bilgiler', saat(f.cevap_zaman), '', `<details class="pf-son"><summary>Gelen Bilgileri Göster</summary>${ic}</details>`);
   }
   const yeniYap = async (fn, arg, tamam) => { try { const r = await api.rpc(fn, { p_is: S.kid, ...arg }); S.kk.hata = ''; TSM = null; await yenile(); uyar(tamam, true); return r; } catch (e) { S.kk.hata = kartHata(e); ciz(); } };
   // ---- VPN Ekleme (decision 804, sunucu/039). The people come from the form the firm approves; only their numbers are served. Nothing leaves by itself.
@@ -4060,7 +4059,7 @@ const Isler = (() => {
     const kur = yok ? 'Cihaz kurulumu yok; çağrılar cep telefonlarına yönlendirilecek. Numaraları senaryoyla birlikte ileteceğiz.' : yer ? 'Cihazlar yerinde kuruldu. Adnan Bey\'in verdiği uzaktan bağlantıyla cihazları santrale tanıtabilirsiniz.'
       : kendi ? 'Firma WhatsApp destek hattına yazdığında kendi telefonlarını santrale tanıtabilirsiniz.' : 'Cihazlar firmaya ulaşınca destek hattına WhatsApp\'tan yazacaklar; yazdıklarında cihazları kurabilirsiniz.';
     const makdos = /makdos/i.test(String(m.santral_turu || '') + ' ' + String(ST_[m.santral_turu] || '')) ? '\n! Küçük bir rica: Makdos\'ta santrali açınca aşağıdaki üç satırı doldurup bu e-postaya yanıt olarak yazarsanız sistem firma kartına kendiliğinden kaydeder.\n\nSunucu:\nIP:\nPort:\n' : '';
-    return `${ust}**${m.ad}** için santral kurulumunda sıra sizde. Bilgiler aşağıda:\n\n${sat('Kurulum', KS[i.kurulum_sekli])}${sat('Santral', ST_[m.santral_turu] || '-')}${sat('Açılacak Dahili', kul ?? '-')}${sat('Cihaz', cihaz)}${sat('Kargo', !yok && !kendi && !yer && kg ? [kg.kargo_firma, kg.takip_no].filter(Boolean).join(' · ') : '')}${cih.length ? `\n## Cihazlar\n${cih.map((c) => `- ${c.model} · ${c.mac || 'MAC yok'}`).join('\n')}\n` : ''}${cepBl}${yf(i.id)?.cevap?.dahililer?.length ? `\n## Dahili Listesi\n${yf(i.id).cevap.dahililer.map((x, n) => `${x.no || n + 1 + '. sıra'} :: ${x.ad}`).join('\n')}\n` : ''}${is([...ekIs, `${ST_[m.santral_turu] ? ST_[m.santral_turu] + ' üzerinde santrali' : 'Santrali'} açıp${kul ? ` ${kul} dahiliyi tanımlayabilir` : ' hazırlayabilir'} misiniz?`, kur, 'Bitince bu mesaja **"Kurulum yapıldı"** diye yanıt verirseniz senaryo ve anonsları hemen göndeririz.'])}${kisiler}${makdos}${not}${son}`;
+    return `${ust}**${m.ad}** için santral kurulumunda sıra sizde. Bilgiler aşağıda:\n\n${sat('Kurulum', KS[i.kurulum_sekli])}${sat('Santral', ST_[m.santral_turu] || '-')}${sat('Açılacak Dahili', kul ?? '-')}${sat('Cihaz', cihaz)}${sat('Kargo', !yok && !kendi && !yer && kg ? [kg.kargo_firma, kg.takip_no].filter(Boolean).join(' · ') : '')}${cih.length ? `\n## Cihazlar\n${cih.map((c) => `- ${c.model} · ${c.mac || 'MAC yok'}`).join('\n')}\n` : ''}${cepBl}${is([...ekIs, `${ST_[m.santral_turu] ? ST_[m.santral_turu] + ' üzerinde santrali' : 'Santrali'} açıp${kul ? ` ${kul} dahiliyi tanımlayabilir` : ' hazırlayabilir'} misiniz?`, kur, 'Bitince bu mesaja **"Kurulum yapıldı"** diye yanıt verirseniz senaryo ve anonsları hemen göndeririz.'])}${kisiler}${makdos}${not}${son}`;
   }
   const anonsDosya = (isId) => (S.dosya || []).filter((x) => x.is_id === isId && x.tur === 'anons' && /\.(wav|mp3)$/i.test(x.ad)).sort((x, y) => x.ad.localeCompare(y.ad, 'tr'));
   const duzMetin = (t) => t.replace(/\n?\[\[ZIP\]\]\n?/, '\n').replace(/^[!>] /gm, '').replace(/^## (.+)$/gm, '*$1*').replace(/\*\*(.+?)\*\*/g, '*$1*').replace(/ :: /g, ': ');
@@ -4122,7 +4121,7 @@ const Isler = (() => {
     if (t.dataset.kdahili) { const n = t.value === '' ? null : Number(t.value); if (n != null && !(Number.isInteger(n) && n >= 0)) return uyar('Dahili sayısını tam sayı yazın.'); return firmaDegistir(t.dataset.kdahili, { dahili: n }); }
   });
   document.addEventListener('click', (e) => {
-    const k = e.target.closest('[data-iskart],[data-isgeri],[data-knot],[data-knotkaydet],[data-kdosya],[data-kmesaj],[data-ksira],[data-eksikle],[data-kargoyaz],[data-tasimaac],[data-haber],[data-kcihaz],[data-ksmskopya],[data-ksmsposta],[data-ksmsedv],[data-isyaz],[data-gonac],[data-kfatura],[data-vpnbilgi],[data-vpnis],[data-vpnac],[data-vpnonay],[data-szonay],[data-frmsor],[data-frmisle],[data-yfark],[data-yelden],[data-yvpn],[data-ytasima],[data-frmkopya],[data-disbilgi],[data-disis],[data-disac],[data-disuzat],[data-disonay],[data-sfrac],[data-sfrbilgi],[data-sfrkarar],[data-sfronay],[data-hatac],[data-hatedv],[data-hatmail],[data-hatilerle]');
+    const k = e.target.closest('[data-iskart],[data-isgeri],[data-knot],[data-knotkaydet],[data-kdosya],[data-kmesaj],[data-ksira],[data-eksikle],[data-kargoyaz],[data-tasimaac],[data-haber],[data-kcihaz],[data-ksmskopya],[data-ksmsposta],[data-ksmsedv],[data-isyaz],[data-gonac],[data-kfatura],[data-vpnbilgi],[data-vpnis],[data-vpnac],[data-vpnonay],[data-szonay],[data-frmsor],[data-frmisle],[data-yfark],[data-yelden],[data-ytasima],[data-frmkopya],[data-disbilgi],[data-disis],[data-disac],[data-disuzat],[data-disonay],[data-sfrac],[data-sfrbilgi],[data-sfrkarar],[data-sfronay],[data-hatac],[data-hatedv],[data-hatmail],[data-hatilerle]');
     if (k && !k.closest('dialog')) {
       if (k.dataset.gonac) return gonderimAc(S.is.find((x) => x.id === k.dataset.gonac)?.musteri_id);
       if (k.dataset.kfatura) return faturaSec(k.dataset.kfatura);
@@ -4148,7 +4147,6 @@ const Isler = (() => {
       if (k.dataset.frmisle) return frmIsle(k.dataset.frmisle);
       if (k.dataset.yfark) return yeniYap('portfoy_yeni_fark', { p_alan: k.dataset.alan, p_yeni: k.dataset.yeni, p_sec: k.dataset.yfark }, k.dataset.yfark === 'yeni' ? 'Müşterinin yazdığı firma kartına geçti.' : 'Karttaki bilgi kaldı.');
       if (k.dataset.yelden) return yeniYap('portfoy_yeni_elden', { p_elden: k.dataset.yelden === '1' }, k.dataset.yelden === '1' ? 'Müşteri artık evrak yüklemeden de gönderebilir. Evrakları karta siz ekleyin.' : 'Evraklar yeniden müşteriden beklenecek.');
-      if (k.dataset.yvpn != null) return yeniYap('portfoy_yeni_vpn', {}, 'VPN Ekleme işi açıldı; kişiler ve onay hazır.');
       if (k.dataset.ytasima != null) return yeniYap('portfoy_yeni_tasima', {}, 'Numara Taşıma\'da kayıt açıldı; numaralar formdan geldi.');
       if (k.dataset.frmkopya != null) { const b = frm(S.kid)?.bilgi; return b && navigator.clipboard.writeText(`Unvan: ${b.unvan}\nVergi No: ${b.vergi_no}\nVergi Dairesi: ${b.vergi_dairesi}\nAdres: ${b.adres}\nE-posta: ${b.eposta}`).then(() => uyar('Yeni firma bilgileri kopyalandı.', true), () => uyar('Kopyalanamadı; bilgileri elle seçin.')); }
       if (k.dataset.ksira) return sekilYap(S.kid, k.dataset.ksira);
