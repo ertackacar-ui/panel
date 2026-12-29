@@ -96,11 +96,11 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=202"></script>
+<script src="moduller.js?v=203"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=202">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
+<link rel="stylesheet" href="kalip.css?v=203">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -935,7 +935,7 @@ details.hk>summary:hover{background:var(--idle-soft)}
       <div class="sor"><textarea id="asSoru" rows="2" placeholder="Bir soru yazın, örneğin: Eksper firmalarında kaç numara kaldı?"></textarea><button class="ds-dugme ana" id="asGit">Sor</button></div>
     </section>
     <section class="ds-bolum kart" id="asKart" hidden>
-      <div class="foot" style="justify-content:space-between"><b id="asBas" style="font-size:14px"></b><span><button class="ds-dugme" id="asKop">Kopyala</button> <button class="ds-dugme" id="asDur">Durdur</button></span></div>
+      <div class="foot" style="justify-content:space-between"><b id="asBas" style="font-size:var(--y14)"></b><span><button class="ds-dugme" id="asKop">Kopyala</button> <button class="ds-dugme" id="asDur">Durdur</button></span></div>
       <div class="cevap" id="asCev" aria-live="polite"></div>
     </section>
   </div>
@@ -1014,7 +1014,7 @@ details.hk>summary:hover{background:var(--idle-soft)}
 </div></dialog>
 
 <dialog id="dMail"><div class="dlg">
-  <h3>E-posta Gönder<small style="display:block;font-weight:400;color:var(--muted);font-size:12px">info@dijitalsantral.com hesabından gider</small></h3>
+  <h3>E-posta Gönder<small style="display:block;font-weight:400;color:var(--muted);font-size:var(--y12)">info@dijitalsantral.com hesabından gider</small></h3>
   <label>Kime<input id="epKime" type="email" multiple></label>
   <label>Konu<input id="epKonu"></label>
   <label>Mesaj<textarea id="epMetin" rows="9"></textarea></label>

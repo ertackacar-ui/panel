@@ -1,7 +1,9 @@
 /* Google Sans, served from the panel itself (decision 675, owner approved the download on 23 Dec 2026).
    Files: official release v14.000 of github.com/googlefonts/googlesans (SIL Open Font License 1.1, see OFL.txt), the static
-   Regular (400), Medium (500) and Bold (700) builds. Bold is for headings only (decision 678); nothing is faked. */
-@font-face{font-family:"Google Sans";font-style:normal;font-weight:400;font-display:swap;src:url(GoogleSans-Regular.ttf) format("truetype")}
-@font-face{font-family:"Google Sans";font-style:normal;font-weight:500 600;font-display:swap;src:url(GoogleSans-Medium.ttf) format("truetype")}
-@font-face{font-family:"Google Sans";font-style:normal;font-weight:700 900;font-display:swap;src:url(GoogleSans-Bold.ttf) format("truetype")}
+   Regular (400), Medium (500) and Bold (700) builds. Bold is for headings only (decision 678); nothing is faked.
+   The WOFF2 files are the same letters in a sixth of the size (moduller/ortak-kontrol/yazi-kucult.mjs): on a phone the 1 MB of TTF came late
+   and the phone showed its own font until then. Pages preload them; "block" keeps a late text empty for a moment instead of drawing it in another font. */
+@font-face{font-family:"Google Sans";font-style:normal;font-weight:400;font-display:block;src:url(GoogleSans-Regular.woff2) format("woff2"),url(GoogleSans-Regular.ttf) format("truetype")}
+@font-face{font-family:"Google Sans";font-style:normal;font-weight:500 600;font-display:block;src:url(GoogleSans-Medium.woff2) format("woff2"),url(GoogleSans-Medium.ttf) format("truetype")}
+@font-face{font-family:"Google Sans";font-style:normal;font-weight:700 900;font-display:block;src:url(GoogleSans-Bold.woff2) format("woff2"),url(GoogleSans-Bold.ttf) format("truetype")}
 html{font-synthesis:none}

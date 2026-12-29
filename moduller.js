@@ -277,7 +277,7 @@
       'summary.gd-alt{display:grid!important;grid-template-columns:minmax(0,1fr) auto 20px;column-gap:10px;align-items:center}summary.gd-alt>span{grid-column:1;grid-row:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}summary.gd-alt>small{grid-column:1;grid-row:2;white-space:nowrap}' +
       'summary.gd-alt>b{grid-column:2;grid-row:1/3;margin:0!important;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}summary.gd-alt>.ok{grid-column:3;grid-row:1/3;margin:0!important;justify-self:center}' +
       '.gd-filt:has(>button[data-ga="alt-hepsi"]){display:grid;grid-template-columns:1fr 1fr;gap:8px}.gd-filt:has(>button[data-ga="alt-hepsi"])>button{margin:0!important;min-height:42px;white-space:nowrap}' +
-      ':is(.wrap.wrap,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){font-size:16px!important}.wrap.wrap input[type=search]{min-height:44px}' +
+      ':is(.wrap.wrap,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){font-size:17px!important}.wrap.wrap input[type=search]{min-height:44px}' +
       '.row-head h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.row-head{display:grid!important;grid-template-columns:minmax(0,1fr) 20px;column-gap:10px;row-gap:6px;align-items:center}.row-head>.rh{grid-column:1;grid-row:1}.row-head>.sd{grid-column:1;grid-row:2;justify-content:flex-start;margin:0!important;padding-left:0!important}.row-head>.ok{grid-column:2;grid-row:1/3;align-self:center;justify-self:end}' +
       // the day / night button stays in the phone bar next to Geri, and is also a row of the open menu (owner, 25 Dec 2026: "açık renk yapamıyorum, dönmüyor")
       '.ds-gerili .mhead #gizle2{display:none!important}.sb-act.sb-act :is(#tema,#pfTema){display:flex!important}.wrap.wrap .bar>input{min-width:0;flex:1 1 0}' +
@@ -528,6 +528,14 @@
       k = k || document.scrollingElement; if (k.scrollHeight - k.clientHeight - k.scrollTop < 2) return;
       e.preventDefault(); k.scrollBy({ top: gerek, behavior: 'instant' }); s.focus({ preventScroll: true });
       document.addEventListener('mouseup', () => setTimeout(() => { try { s.showPicker(); } catch (x) {} }, 0), { once: true, capture: true }); }, true); };
-  const basla = () => { listeYeri(); ayIsareti(); kur(); gorunum(); document.head.appendChild(st3); adlarYukle(); harfKur(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); };
+  // Phone text size (decision 867): every 12 / 13 / 14 / 16 px in the page's rules becomes a name whose value kalip.css sets, larger on the phone.
+  // Buttons, chips, tabs, menus and labels grow a little less than text. A line height given in px grows with its text; the computer sees no change.
+  const telefonBoyu = () => { const AD = { 12: 'y12', 13: 'y13', 14: 'y14', 16: 'y16' }, DUG = /ds-dugme|ds-cip|ds-sekme|ds-etiket|\.pill|\.pf-et|\.o-rz|\.n-et|button|\.btn|select|\.nv\b|\.tog\b/;
+    const yuru = (K) => { for (const k of K) { if (k.style) { const f = /^([\d.]+)(px|rem)$/.exec(k.style.fontSize), h = /^([\d.]+)px$/.exec(k.style.lineHeight), o = k.style.getPropertyPriority('font-size'), b = f && +f[1] * (f[2] === 'rem' ? 16 : 1), ad = b && AD[Math.round(b)];
+        if (ad) { k.style.setProperty('font-size', `var(--${ad}${(b === 14 || b === 13) && DUG.test(k.selectorText || '') ? 'k' : ''},${b}px)`, o); if (h && +h[1] < 30) k.style.setProperty('line-height', `calc(${+h[1] / b} * 1em)`, k.style.getPropertyPriority('line-height')); }
+        else if (!f && h && +h[1] >= 16 && +h[1] <= 24) k.style.setProperty('line-height', `max(${h[1]}px, var(--ysat, 0px))`, k.style.getPropertyPriority('line-height')); }
+      if (k.cssRules && k.cssRules.length) yuru(k.cssRules); } };
+    for (const s of document.styleSheets) try { yuru(s.cssRules); } catch {} };
+  const basla = () => { listeYeri(); ayIsareti(); kur(); gorunum(); document.head.appendChild(st3); adlarYukle(); harfKur(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); telefonBoyu(); if (document.readyState !== 'complete') addEventListener('load', telefonBoyu, { once: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();

@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-title" content="Dijital Santral">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0f1535">
-<link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=202">
-<script src="adlar.js?v=202" defer></script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
+<link rel="stylesheet" href="kalip.css?v=203">
+<script src="adlar.js?v=203" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -292,6 +292,17 @@
     if (k.style.textTransform === 'uppercase') k.style.setProperty('text-transform', 'none', k.style.getPropertyPriority('text-transform'));
     if (k.cssRules && k.cssRules.length) yuru(k.cssRules); } };
   for (const s of document.styleSheets) try { if (s.ownerNode && (s.ownerNode.id === 'ds-kalin' || /kalip\.css/.test(s.href || ''))) continue; yuru(s.cssRules); } catch {} })();
+{
+  // Phone text size (decision 867): every 12 / 13 / 14 / 16 px in the page's rules becomes a name whose value kalip.css sets, larger on the phone.
+  // Buttons, chips, tabs, menus and labels grow a little less than text. A line height given in px grows with its text; the computer sees no change.
+  const telefonBoyu = () => { const AD = { 12: 'y12', 13: 'y13', 14: 'y14', 16: 'y16' }, DUG = /ds-dugme|ds-cip|ds-sekme|ds-etiket|\.pill|\.pf-et|\.o-rz|\.n-et|button|\.btn|select|\.nv\b|\.tog\b/;
+    const yuru = (K) => { for (const k of K) { if (k.style) { const f = /^([\d.]+)(px|rem)$/.exec(k.style.fontSize), h = /^([\d.]+)px$/.exec(k.style.lineHeight), o = k.style.getPropertyPriority('font-size'), b = f && +f[1] * (f[2] === 'rem' ? 16 : 1), ad = b && AD[Math.round(b)];
+        if (ad) { k.style.setProperty('font-size', `var(--${ad}${(b === 14 || b === 13) && DUG.test(k.selectorText || '') ? 'k' : ''},${b}px)`, o); if (h && +h[1] < 30) k.style.setProperty('line-height', `calc(${+h[1] / b} * 1em)`, k.style.getPropertyPriority('line-height')); }
+        else if (!f && h && +h[1] >= 16 && +h[1] <= 24) k.style.setProperty('line-height', `max(${h[1]}px, var(--ysat, 0px))`, k.style.getPropertyPriority('line-height')); }
+      if (k.cssRules && k.cssRules.length) yuru(k.cssRules); } };
+    for (const s of document.styleSheets) try { yuru(s.cssRules); } catch {} };
+  telefonBoyu(); addEventListener('load', telefonBoyu, { once: true });
+}
 </script>
 <style id="ds-kalin">
   /* headings are Bold, the page title Medium (decision 678); own sheet so the rounding above leaves it alone */
@@ -325,7 +336,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 202;
+  const SURUM = 203;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -414,6 +425,12 @@
   window.dsSatisaAktar = (bilgi) => window.dsGec('satis').then(async () => { const w = cerceve['portfoy.html'].contentWindow;
     for (let n = 0; n < 60 && !(w.Satis?.aktar && w.Portfoy?.S?.musteri?.length); n++) await new Promise((r) => setTimeout(r, 200));
     w.Satis?.aktar(bilgi); });
+  // Omnichannel and the jobs (decision 868). Asking never leaves the screen: null means Portföy is still coming up behind it. Doing goes to Portföy.
+  window.dsIsSor = (L) => { try { return cerceve['portfoy.html']?.contentWindow.dsIsBilgi?.(L) ?? null; } catch { return null; } };
+  window.dsIsBagla = (is, y) => cerceve['portfoy.html'].contentWindow.dsIsBagla(is, y);
+  window.dsIsGit = (ne, ...a) => window.dsGec('portfoy').then(async () => { const w = cerceve['portfoy.html'].contentWindow;
+    for (let n = 0; n < 60 && !(w[ne] && w.Portfoy?.S?.musteri?.length); n++) await new Promise((r) => setTimeout(r, 200)); return w[ne]?.(...a); });
+  window.dsYazismaGit = (id) => window.dsGec('omni').then(() => { try { return cerceve['omnichannel.html'].contentWindow.dsYazismaAc(id); } catch {} });
   window.dsAnonsBitti = () => window.dsGec('portfoy', true).then(() => { try { cerceve['portfoy.html'].contentWindow.dsAnonsYenile(); } catch {} });
   window.dsGec = async (anahtar, geri) => {
     const eski = simdi(); if (!geri && eski && eski.k !== anahtar) izKoy(eski);

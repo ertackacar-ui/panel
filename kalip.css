@@ -5,6 +5,11 @@
 
 @property --kp { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
 
+/* Text sizes by role. The phone sizes are the owner's (29 Dec 2026, decision 867: the iPhone account screen he sent, measured: line 17, the line
+   under it 15). Rules everywhere keep saying 13 / 14 / 16 px; telefonBoyu() in moduller.js and ana.html ties them to these names. */
+:root { --y12: 12px; --y13: 13px; --y13k: 13px; --y14: 14px; --y14k: 14px; --y16: 16px; --ysat: 0px; }
+@media (max-width: 899px) { :root { --y12: 14px; --y13: 15px; --y13k: 14px; --y14: 17px; --y14k: 16px; --y16: 18px; --ysat: 1.25em; } }
+
 /* Colour names. The module pages still get theirs from moduller.js and their own sheets; these are the same values in one place.
    :where() keeps them the weakest rule, so a page never loses its own value to this list. */
 :where(:root) {
@@ -336,4 +341,14 @@ dialog[id][id].ds-gonder .tust label { font-weight: 500; padding-left: 15px; }
     select:not([multiple]):not([size]) option:checked { color: var(--send); font-weight: 500; }
     select:not([multiple]):not([size]) option:disabled { opacity: .5; }
   }
+}
+
+/* Phone (decision 867): every field speaks the panel's own typeface, and a drop-down is drawn by us (44px, one arrow), not by the phone's browser */
+input, select, textarea, button { font-family: inherit; }
+@media (max-width: 899px) {
+  select:not([multiple]):not([size]):not(#hazirSec):not(.o-kuy) { -webkit-appearance: none; appearance: none; min-height: 44px; padding-right: 34px; text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%238793ab' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 12px center !important; }
+  .wrap :is(.row-head, .pf-fil, .gd-filt, .fil) > select, .wrap select.pf-in[id^=f] { flex: 1 1 140px; min-width: 0; max-width: none; }
+  .wrap .lsum.lsum > .ds-dugme { flex: 1 1 0; margin: 0; }
+  td.sabit, th.sabit { position: static !important; box-shadow: none !important; }
 }
