@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dijital Santral Omnichannel </title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=209">
+<link rel="stylesheet" href="kalip.css?v=210">
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.OMNI_CANLI=true</script>
@@ -1135,7 +1135,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=209" defer></script>
+<script src="moduller.js?v=210" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -2042,9 +2042,18 @@ function anGorev(){ const v=anDeger(), M=[...document.querySelectorAll('.an-m')]
   $('gKonu').value=(`${ad2} – Anons ve Kuyruk Kurulumu`).slice(0,190);
   $('gMetin').value=`Merhaba Yusuf,\n\n${ad2} için anonslar ve kuyruk ayarları aşağıdadır. ${gEk?'Ses dosyaları ektedir.':'Ses dosyaları dosya adlarıyla ayrıca iletilecektir.'}\n\n📢 ANONSLAR\n\n${an}\n\n☎️ KUYRUK / DAHİLİ YÖNLENDİRME\n${ku?ku+'\n\n':''}➔ Herhangi bir şey tuşlanmadığında (Operatör):\nÇağrının düşeceği dahililer: ${v.op.trim()||'[BOŞ]'}${cal(v.opc)}${v.sec.includes('yogunluk-veya-cevapsiz')?`\n\n📈 YOĞUNLUK KURALI\nFirmada ${v.dah} dahili (cihaz) var. Aynı anda ${v.dah} çağrı doluyken gelen ${v.dah+1}. çağrıya yoğunluk anonsu okunsun.`:''}${v.saat?'\n\n🕘 ÇALIŞMA SAATLERİ\n'+v.saat:''}\n\nKurulumdan sonra test araması yapıp bana yazman yeterli.\n\nEline sağlık.`;
   $('anDlg').close(); $('gDlg').showModal(); }
+// the name an expert office is greeted with: "EKSPER ÖRNEK KİŞİ" -> Örnek Kişi, "ÖRNEK DENİZ RİSK … SİGORTA EKSPERTİZ …" -> Örnek Deniz
+const anKisa=fa=>(window.dsAdYaz||(x=>x))(String(fa||'')).trim().replace(/^eksper\s+/i,'').split(/\s+(?=S[iİ]gorta|Eksp|R[iİ]sk|Hasar|Uluslar|Danışman|Otomotiv|Gayrimenkul|Değerleme)/i)[0];
+const anDosyaAd=(s,f)=>!f?'':s==='eksper'?slug(f.split(/\s+/)[0])+'-ekspertiz':slug(f.split(/\s+/).filter(w=>!['anonim','limited','şirketi','ltd.','ltd','şti.','şti','a.ş.','ticaret','sanayi','ve'].includes(trKucuk(w))).join(' '));
+// Portföy's "Eksper" label decides, not the word in the name: 62 expert offices carry a person's name (owner, 30 Dec 2026, decision 877). A record saved as "Diğer" before
+// is put right: greeting, file name and choice of announcements are renewed only where they were the automatic ones; what was typed stays.
+function anSektor(o,sektor,fa){ if(sektor!=='eksper'||o.sek==='eksper') return o;
+  const f=o.firma||'', ay=(a,b)=>trKucuk(a||'')===trKucuk(b||''), d=anSablon({sek:'diger',oku:'',dosya:'',tus:'',bas:'',hi:''}).map(x=>x.k), s=o.sec&&o.sec.map(tire), n={...o,sek:'eksper'};
+  if(!f||ay(f,fa)) n.firma=''; if(!o.oku||ay(o.oku,yonelme(f))) n.oku=''; if(!o.dosya||tire(o.dosya)===anDosyaAd('diger',f)) n.dosya='';
+  if(!s||d.every(k=>s.includes(k))) n.sec=undefined; return n; }
 function anDoldur(k){ const fa=anAd();
   $('anSek').value=k.sek||(/eksper/i.test(fa+' '+((FIRMA[fa]||{}).d||''))?'eksper':'diger');
-  $('anFirma').value=k.firma||($('anSek').value==='eksper'?fa.split(/\s+/)[0]:fa); $('anOku').value=k.oku||''; $('anDosya').value=tire(k.dosya);
+  $('anFirma').value=k.firma||($('anSek').value==='eksper'?anKisa(fa):fa); $('anOku').value=k.oku||''; $('anDosya').value=tire(k.dosya);
   for(const [i,f,d] of [['anWa','wa',''],['anMail','mail',''],['anBas9','bas','dokuz'],['anOgle','ogle','on iki otuz ile on üç otuz'],['anHi','hi','09:00 - 17:00'],['anIl','il',''],['anKay','kay',''],['anSaat','saat',''],['anDah','dah','']]) $(i).value=k[f]||d;
   anTusCiz(Object.assign({op:k.op,opc:k.opc},k.tus||{})); anOtomatik(!k.oku,!k.dosya); anSecCiz(k.sec&&k.sec.map(tire)); anMetin(); }
 function anAc(firma,id,is){ anFa=firma||null; anIs=is||null; let k={}; try{ k=JSON.parse(localStorage.getItem(anAnahtar())||'{}'); }catch(e){}
@@ -2062,10 +2071,11 @@ async function anPortfoy(fa){ const f=FIRMA[fa]||{};
   if(error||!id){ $('anDurum').textContent='Portföy\'de eşleşen firma bulunamadı; bilgiler yalnız bu bilgisayarda saklanır.'; return; }
   return anPfYukle(id,fa); }
 async function anPfYukle(id,fa){
-  const {data}=await sb.from('portfoy_musteri').select('anons_ayar').eq('id',id).maybeSingle();
+  const {data}=await sb.from('portfoy_musteri').select('anons_ayar,sektor').eq('id',id).maybeSingle();
   if(anAd()!==fa) return; anPf=id; anSon(id,fa);
-  if(data&&data.anons_ayar&&Object.keys(data.anons_ayar).length){ anDoldur(data.anons_ayar); $('anDurum').textContent='Bilgiler Portföy firma kaydından geldi; değişiklikler oraya kaydedilir.'; }
-  else $('anDurum').textContent='Portföy firma kaydı bulundu; doldurdukça oraya kaydedilir.'; }
+  const sk=(data||{}).sektor;
+  if(data&&data.anons_ayar&&Object.keys(data.anons_ayar).length){ anDoldur(anSektor(data.anons_ayar,sk,fa)); $('anDurum').textContent='Bilgiler Portföy firma kaydından geldi; değişiklikler oraya kaydedilir.'; }
+  else { if(sk==='eksper'&&$('anSek').value!=='eksper') anDoldur(anSektor(anNesne(),sk,fa)); $('anDurum').textContent='Portföy firma kaydı bulundu; doldurdukça oraya kaydedilir.'; } }
 // the firm's voiced announcements kept in Portföy (decision 612): shown again whenever the form opens, newest first
 async function anSon(id,fa){ try{ const {data}=await sb.from('portfoy_dosya').select('ad,yol,zaman').eq('musteri_id',id).eq('tur','anons').order('zaman',{ascending:false}).limit(30);
     if(!data||!data.length||anAd()!==fa||anSesD) return;
@@ -2075,7 +2085,7 @@ async function anSon(id,fa){ try{ const {data}=await sb.from('portfoy_dosya').se
   }catch(e){} }
 function anOtomatik(oku,dosya){ const s=$('anSek').value, f=$('anFirma').value.trim();
   if(oku) $('anOku').value=f?(s==='eksper'?f+' Sigorta Ekspertiz Hizmetlerine':yonelme(f)):'';
-  if(dosya) $('anDosya').value=f?(s==='eksper'?slug(f.split(/\s+/)[0])+'-ekspertiz':slug(f.split(/\s+/).filter(w=>!['anonim','limited','şirketi','ltd.','ltd','şti.','şti','a.ş.','ticaret','sanayi','ve'].includes(trKucuk(w))).join(' '))):''; }
+  if(dosya) $('anDosya').value=anDosyaAd(s,f); }
 document.addEventListener('input',ev=>{ if(ev.target.id==='yanit'&&ev.target.value==='/'&&$('hazirSec')){ ev.target.value=''; const h=$('hazirSec'); h.focus(); try{ h.showPicker(); }catch(e){} return; }
   if(ev.target.id==='ara'){ ara=ev.target.value; ciz(); const a=$('ara'); a.focus(); a.setSelectionRange(ara.length,ara.length); return; }
   if(ev.target.closest('#anDlg')){ const id=ev.target.id; ev.target.removeAttribute('aria-invalid'); if(id==='anFirma'||id==='anSek') anOtomatik(true,true); if(ev.target.classList.contains('an-m')) return anSakla(); if(id==='anSek') anSecCiz();
