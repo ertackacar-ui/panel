@@ -442,3 +442,67 @@ input, select, textarea, button { font-family: inherit; }
 .ds-gor { margin-right: 4px; }
 @media (max-width: 899px) { .mhead .ds-gor { display: none; } }
 @media (min-width: 900px) { .side .ds-gor2 { display: none !important; } }
+
+/* ==================== İşler: Sıra and Pano (decision 883) ====================
+   Two more layouts of the job screen in Portföy, for both looks. The id outranks the size rounding of the module pages. */
+#v :is(.pf-dz, .pf-dsec) { display: flex; gap: 2px; padding: 4px; border-radius: 12px; background: color-mix(in srgb, var(--fg) 7%, transparent); overflow-x: auto; scrollbar-width: none; flex: none; max-width: 100%; }
+#v :is(.pf-dz, .pf-dsec) button { flex: none; min-height: 34px; padding: 0 14px; border: 0; border-radius: 9px; background: none; color: var(--muted); font: inherit; font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background .18s, color .18s; }
+#v :is(.pf-dz, .pf-dsec) button[aria-pressed="true"] { background: var(--surface); color: var(--fg); }
+#v :is(.pf-dz, .pf-dsec) button:focus-visible, #v :is(.pf-dk, .pf-ds):focus-visible { outline: 2px solid var(--send); outline-offset: 2px; }
+#v .pf-dsec { align-self: flex-start; }
+#v .pf-dsec em { font-style: normal; font-weight: 400; margin-left: 4px; font-variant-numeric: tabular-nums; }
+#v .bar .pf-dz { margin-left: auto; }
+#v .pf-dbas { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 32px; margin: 12px 0 20px; }
+#v .pf-dbas h1 { margin: 0; font-size: clamp(34px, 3.8vw, 56px); line-height: 1.06; font-weight: 700; letter-spacing: -.028em; color: var(--fg); text-wrap: balance; }
+#v .pf-dbas h1 em { font-style: normal; color: var(--bad); display: inline-block; }
+#v .pf-dbas p { margin: 10px 0 0; font-size: 18px; line-height: 27px; color: var(--muted); max-width: 70ch; text-wrap: pretty; } #v .pf-dbas p b { color: var(--fg); font-weight: 500; }
+#v .pf-dbas > .dg { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 6px; }
+/* board */
+#v .pf-pano { display: grid; grid-template-columns: repeat(auto-fit, minmax(264px, 1fr)); gap: 28px 20px; align-items: start; }
+#v .pf-pano section { min-width: 0; display: flex; flex-direction: column; gap: 12px; max-width: 460px; }
+#v .pf-pano h2 { margin: 0 4px 2px; font-size: 20px; line-height: 28px; font-weight: 700; } #v .pf-pano h2 small { font-size: 16px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+#v .bos { margin: 0; padding: 4px; color: var(--muted); font-size: 14px; line-height: 20px; }
+#v .pf-dk { display: flex; flex-direction: column; align-items: stretch; width: 100%; padding: 18px 20px; font: inherit; text-align: left; cursor: pointer; transition: transform .18s cubic-bezier(.23, 1, .32, 1), box-shadow .18s; }
+#v .pf-dk > b { font-size: 16px; line-height: 22px; font-weight: 700; overflow-wrap: anywhere; } #v .pf-dk > small { font-size: 13px; line-height: 18px; color: var(--muted); }
+#v .pf-dk > strong { margin: 14px 0 12px; font-size: 17px; line-height: 24px; font-weight: 500; text-wrap: balance; } #v .pf-dk > .et { margin: -4px 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+#v .pf-dk > .al { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: 13px; line-height: 18px; color: var(--muted); }
+#v .pf-dk[aria-current] { box-shadow: 0 0 0 2px var(--send) !important; }
+@media (hover: hover) and (pointer: fine) { #v .pf-dk:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgb(15 28 46 / .1); } #v .pf-ds:hover { background: color-mix(in srgb, var(--fg) 3%, transparent); } }
+#v :is(.pf-dk, .pf-ds, .pf-yeni) .pf-yol { display: flex; gap: 3px; } #v :is(.pf-dk, .pf-ds) .pf-yol i { height: 5px; }
+#v :is(.pf-dk, .pf-ds, .pf-yeni) .pf-yol i.simdi { background: var(--send); }
+#v .gn { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; line-height: 20px; } #v .gn.gec { color: var(--bad); font-weight: 500; } #v .pf-dk .gn { font-size: 13px; line-height: 18px; }
+/* sentences */
+#v .pf-dl2 { padding: 0; overflow: hidden; } #v .pf-dl2 > .bos { padding: 24px 22px; }
+#v .pf-ds { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.5fr) 150px 90px 12px; gap: 20px; align-items: center; width: 100%; padding: 16px 22px; border: 0; border-radius: 0; background: none; font: inherit; color: var(--fg); text-align: left; cursor: pointer; transition: background .16s; }
+#v .pf-ds + .pf-ds { border-top: 1px solid var(--line); }
+#v .pf-ds .fr b { display: block; font-size: 16px; line-height: 22px; font-weight: 700; overflow-wrap: anywhere; } #v .pf-ds .fr small { display: block; font-size: 13px; line-height: 18px; color: var(--muted); }
+#v .pf-ds .ne { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } #v .pf-ds .ne strong { font-size: 16px; line-height: 22px; font-weight: 500; } #v .pf-ds .et { display: flex; flex-wrap: wrap; gap: 6px; }
+#v .pf-ds .gn { text-align: right; } #v .pf-ds .ok { width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); }
+#v .pf-dkap { margin-top: 12px; } #v .pf-dkap > div { border-top: 1px solid var(--line); }
+/* the card of both layouts: one column, the step at hand is the largest thing on it */
+#v .pf-tek { width: 100%; max-width: 980px; margin: 0 auto; }
+#v .pf-yeni { display: flex; flex-direction: column; gap: 16px; }
+#v .pf-yeni .pf-kbas { margin: 4px 0 8px; } #v .pf-yeni .pf-kbas .fa { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -.028em; font-weight: 700; } #v .pf-yeni .pf-kbas p { margin-top: 8px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--muted); }
+#v .pf-yeni .pf-simdi { padding: 28px; border-radius: 20px; gap: 18px; } #v .pf-yeni .pf-bslk { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.018em; } #v .pf-yeni .pf-simdi .pf-sbas p { font-size: 16px; line-height: 24px; }
+#v .pf-yeni .pf-kt { padding: 18px 20px; } #v .pf-yeni :is(.pf-adl > summary b, .pf-kt h3) { font-size: 17px; line-height: 24px; font-weight: 700; }
+#v .pf-yeni .pf-adl[open] > summary { margin-bottom: 14px; }
+#v .pf-yeni .pf-ozt > div { grid-template-columns: 120px minmax(0, 1fr); padding: 9px 0; font-size: 14px; line-height: 20px; }
+#v .pf-dson { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: flex-end; }
+/* at the side of the board */
+#v .pf-arka { display: contents; }
+#v .pf-perde { position: fixed; inset: 0; z-index: 40; background: rgb(15 28 46 / .3); } #v .pf-perde.gir { animation: pf-perde .24s ease; } @keyframes pf-perde { from { opacity: 0; } }
+#v .pf-yan { position: fixed; z-index: 41; inset: 0 0 0 auto; width: min(680px, calc(100vw - 80px)); box-sizing: border-box; padding: 24px 28px 40px; overflow: auto; overscroll-behavior: contain; background: var(--bg); box-shadow: -24px 0 70px rgb(15 28 46 / .18); } #v .pf-yan.gir { animation: pf-yan .3s cubic-bezier(.23, 1, .32, 1); } @keyframes pf-yan { from { transform: translateX(60px); opacity: 0; } }
+#v .pf-yan > .pf-yk { position: absolute; right: 20px; top: 20px; z-index: 1; font-size: 26px; } #v .pf-yan .pf-kbas { padding-right: 48px; } #v .pf-yan .pf-kbas .fa { font-size: 32px; }
+#v .pf-cz { padding: 4px 0 0; } #v .pf-cz > .pf-ks { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 1px 14px; padding-bottom: 14px; font-size: 16px; } #v .pf-cz > .pf-ks::before { left: 13.5px; top: 30px; width: 2px; } #v .pf-cz > .pf-ks.tamam::before { background: var(--good); }
+#v .pf-cz .no { width: 28px; height: 28px; font-size: 13px; border: 0; background: color-mix(in srgb, var(--fg) 8%, transparent); } #v .pf-cz .tamam .no { background: var(--good); } #v .pf-cz .aktif .no { background: var(--send); color: var(--send-fg); }
+#v .pf-cz .ad { line-height: 28px; font-size: 16px; } #v .pf-cz .kilit .ad { color: var(--muted); } #v .pf-cz .aktif > .ad { font-size: 20px; font-weight: 700; } #v .pf-cz .ad em { display: none; }
+#v .pf-cz .kim { grid-column: 3; grid-row: 1; align-self: center; font-size: 13px; justify-content: flex-end; text-align: right; } #v .pf-cz .kim select { font-size: 13px; } #v .pf-cz .kbl { grid-column: 2 / -1; } #v .pf-cz .aktif > .kim { display: none; }
+#v .pf-cz .cz { grid-column: 2 / -1; padding: 8px 0 6px; position: relative; z-index: 1; min-width: 0; } #v .pf-cz .pf-simdi { padding: 20px; } #v .pf-cz .pf-simdi :is(.pf-yol, .pf-bslk, .say) { display: none; } #v .pf-cz .pf-g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } #v .pf-cz :is(.pf-krg, .pf-gol) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 899px) {
+  #v .pf-dbas { margin: 4px 0 8px; } #v .pf-dbas p { font-size: 16px; line-height: 24px; } #v .pf-dbas > .dg { width: 100%; } #v .pf-dbas .pf-dz { width: 100%; } #v .pf-dbas .pf-dz button { flex: 1; } #v .pf-dbas > .dg > .ds-dugme { flex: 1; }
+  #v .pf-pano section { max-width: none; }
+  #v .pf-ds { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 16px; } #v .pf-ds .ok { display: none; } #v .pf-ds .gn { grid-column: 2; grid-row: 1; align-self: start; } #v .pf-ds :is(.ne, .pf-yol) { grid-column: 1 / -1; } #v .pf-ds .pf-yol { margin-top: 6px; }
+  #v :is(.pf-arka, .pf-perde, .pf-yk) { display: none; } #v .pf-yan { position: static; width: auto; padding: 0; box-shadow: none; background: none; overflow: visible; animation: none; } #v .pf-yan .pf-kbas { padding-right: 0; }
+  #v .pf-yeni .pf-simdi { padding: 18px 16px; } #v .pf-yeni .pf-bslk { font-size: 24px; line-height: 30px; } #v .pf-cz > .pf-ks { grid-template-columns: 28px minmax(0, 1fr); gap: 1px 10px; } #v .pf-cz .kim { grid-column: 2; grid-row: auto; justify-content: flex-start; text-align: left; } #v .pf-cz .cz { grid-column: 1 / -1; } #v .pf-cz :is(.pf-g4, .pf-krg, .pf-gol) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { #v :is(.pf-perde, .pf-yan) { animation: none !important; } #v .pf-dk { transition: none; } }
