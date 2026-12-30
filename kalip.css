@@ -382,6 +382,13 @@ input, select, textarea, button { font-family: inherit; }
 :root[data-sade]:is([data-theme="dark"], [data-koyu]) .side .md-grp a.nv[href^="portfoy.html"] { --ik: #8FA2FF; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) .side .md-grp a.nv[href*="satis"] { --ik: #C39BF7; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) .side .md-grp a.nv[href="tahsilat.html"] { --ik: #35C8F5; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) .side .md-grp a.nv[href="tasima.html"] { --ik: #F58AC8; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) .side .md-grp a.nv[href="omnichannel.html"] { --ik: #2BE0C4; }
 :root[data-sade] .side .sf[aria-pressed="true"], :root[data-sade] .side .sf.on { background: var(--s-sec) !important; color: var(--fg) !important; }
 :root[data-sade].ds-ustte.ds-ustte .side .sb-nav.sb-nav > .nv[aria-current="true"] > :is(span, svg) { color: var(--muted) !important; font-weight: 500 !important; }
+/* the logo is smaller here and stands exactly in the middle of the menu, without the word "CRM"; folded, "ds" stands over the icons (owner, 31 Dec 2026, decision 887) */
+:root[data-sade] .app.app .side .sb-brand .sb-t.ds-crm.ds-crm { display: none !important; }
+:root[data-sade] .app .side .sb-brand img.lg.lg.lg { height: 24.5px !important; width: auto !important; }
+@media (min-width: 900px) {
+  :root[data-sade] .app.app .side .sb-brand img.lg.lg.lg, :root[data-sade] .app.app .side .sb-brand img.sm.sm.sm { left: 50% !important; right: auto !important; margin: 0 !important; translate: -50% 0; }
+  :root[data-sade] .app .side .sb-brand img.sm.sm.sm { scale: .8; }
+}
 /* boxes: white, round, no edge line and no travelling light */
 :root[data-sade] :where(.wrap, #bugun, dialog) :is(.ds-bolum, .ds-ozet, .ds-tablo-k, .ds-uyari, .lsum, .pf-tw, .gd-tw, .list, .gd-liste, .ot-uyari, .ds-liste, .ds-serit) { background: var(--surface) !important; border-color: transparent !important; border-radius: 18px !important; box-shadow: var(--s-gol) !important; }
 :root[data-sade] .wrap :is(.ds-bolum, .list, .pf-tw) :is(.ds-bolum, .list, .ds-serit) { box-shadow: none !important; }
