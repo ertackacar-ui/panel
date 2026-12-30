@@ -13,7 +13,7 @@
 /* Colour names. The module pages still get theirs from moduller.js and their own sheets; these are the same values in one place.
    :where() keeps them the weakest rule, so a page never loses its own value to this list. */
 :where(:root) {
-  --bg: #FFFAEF; --surface: #FFFFFF; --line: #E6DFCE; --fg: #15223B; --muted: #455671; --quiet: #596985; --idle-soft: #F8F0DD;
+  --bg: #F6F6EE; --surface: #FFFFFF; --line: #E3E2D6; --fg: #15223B; --muted: #455671; --quiet: #596985; --idle-soft: #EDEDE2;
   --send: #6045B4; --send-fg: #FFFFFF; --send-soft: #ECE8F8; --tk1: #4361EE; --tk4: #9B5DE5;
   --good: #12805c; --warn: #8a5a00; --warn-soft: #fbf0d6; --bad: #b0307e; --bad-soft: #fbe3f2; --bar: #7a5ce6; --bar-soft: #eee9fd;
   --gecis: linear-gradient(90deg, #896eef, #a46de6 50%, #cb6ad8); --gecis-fg: #fff;
@@ -357,7 +357,7 @@ input, select, textarea, button { font-family: inherit; }
    One program, two looks. "Klasik" is everything above and stays as it is; every rule below starts with :root[data-sade], which moduller.js and
    ana.html set from localStorage "dsGorunum". Colours, corners and movement follow the calm screen of Dijital Eksper. Change Sade only here. */
 :root[data-sade] {
-  --bg: #F5F5F7 !important; --zemin: #F5F5F7 !important; --surface: #FFFFFF !important; --line: #E3E3E8 !important; --fg: #1D1D1F !important; --muted: #5F5F66 !important; --quiet: #6A6A71 !important; --idle-soft: #EFEFF3 !important;
+  --bg: #F6F6EE !important; --zemin: #F6F6EE !important; --surface: #FFFFFF !important; --line: #E3E3E8 !important; --fg: #1D1D1F !important; --muted: #5F5F66 !important; --quiet: #6A6A71 !important; --idle-soft: #EFEFF3 !important;
   --a-yuz: #FFFFFF !important; --a-yazi: #1D1D1F !important; --a-soluk: #5F5F66 !important; --a-sessiz: #6A6A71 !important; --a-cizgi: #E3E3E8 !important; --a-yumusak: #EFEFF3 !important;
   --send: #4053DC !important; --send-fg: #FFFFFF !important; --send-soft: #ECEFFE !important; --tk1: #4A5FE8 !important; --tk2: #4053DC !important; --vurgu: #4A5FE8 !important; --bar: #4053DC !important; --bar-soft: #ECEFFE !important;
   --gecis: linear-gradient(#4A5FE8, #4A5FE8) !important; --ds-r: 18px; --ds-rk: 12px; --s-git: cubic-bezier(.23, 1, .32, 1); --s-tasi: cubic-bezier(.77, 0, .175, 1);

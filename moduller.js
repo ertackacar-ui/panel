@@ -34,6 +34,7 @@
   const MOD = [
     { ad: 'Bugün', k: 'bugun', href: 'index.html#bugun', i: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/>' },
     { ad: 'Not Defterim', k: 'not', href: 'index.html#not', i: '<path d="M6 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M10 8h5M10 12h5M10 16h3"/>' },
+    { ad: 'Şirket Özeti', k: 'genel', yonetici: true, href: 'index.html#genel', i: '<path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/>' }, // charts for the manager (decision 884)
     // One Asistan for every module (owner, 14 Dec 2026). shortcut: today it opens Tahsilat's assistant screen, the only one
     // that works on the server; it becomes the all-module assistant when Claude is connected there (YAPILACAKLAR).
     { ad: 'Asistan', k: 'asistan', sayfa: 'tahsilat', href: 'tahsilat.html#v=asistan', v: 'asistan', i: '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>' },
@@ -65,7 +66,7 @@
     e.preventDefault();
     // Asistan always brings its own screen (Tahsilat's Asistan view) and opens the question panel over it (owner, 23 Dec 2026, decision 697)
     if (k === 'asistan' && kabuk.dsAsistan) { kabuk.dsGec('asistan'); kabuk.dsAsistan(true); return; }
-    if ((k === 'bugun' || k === 'not') && kabuk.dsBugun) { kabuk.dsBugun(true, k); return; } // the Asistan panel opens over the current module
+    if ((k === 'bugun' || k === 'not' || k === 'genel') && kabuk.dsBugun) { kabuk.dsBugun(true, k); return; } // the Asistan panel opens over the current module
     if (m && m.sayfa === sayfa) { window.dsModulAc(k); return; }
     kabuk.dsGec(k);
   }, true);
@@ -95,6 +96,8 @@
     const q = k.getBoundingClientRect(); k.style.setProperty('--mx', Math.round(e.clientX - q.left) + 'px'); k.style.setProperty('--my', Math.round(e.clientY - q.top) + 'px');
   }, { passive: true });
 
+  const rolYon = () => { try { return localStorage.getItem('dsRol') === 'yonetici'; } catch { return false; } };
+  addEventListener('storage', (e) => { if (e.key === 'dsRol') document.querySelectorAll('[data-yon]').forEach((a) => { a.hidden = !rolYon(); }); });
   const kur = () => {
     const nav = document.querySelector('.sb-nav');
     if (!nav || nav.querySelector('.md-grp')) return;
@@ -104,7 +107,7 @@
     kutu.innerHTML = MOD.map((m, k) => (m.k === 'portfoy' ? '<div class="sb-grp" aria-hidden="true">Modüller</div>' : '') +
       (m.yakinda
         ? '<span class="nv" style="opacity:.55;cursor:default" title="' + m.ad + ': hazırlanıyor">' + ic(m.i) + '<span>' + m.ad + '</span><em>Yakında</em></span>'
-        : '<a class="nv" data-md="' + k + '" href="' + m.href + '" title="' + m.ad + '" style="text-decoration:none' + '' + '"' + (m.yeni ? ' target="_blank" rel="noopener"' : '') + '>' + ic(m.i) + '<span>' + m.ad + '</span></a>')).join('') +
+        : '<a class="nv"' + (m.yonetici ? ' data-yon' + (rolYon() ? '' : ' hidden') : '') + ' data-md="' + k + '" href="' + m.href + '" title="' + m.ad + '" style="text-decoration:none' + '' + '"' + (m.yeni ? ' target="_blank" rel="noopener"' : '') + '>' + ic(m.i) + '<span>' + m.ad + '</span></a>')).join('') +
       '<div class="sb-grp" aria-hidden="true">' + ({ portfoy: 'Portföy', tasima: 'Numara Taşıma', omni: 'Omnichannel' }[sayfa] || 'Tahsilat') + '</div>';
     nav.prepend(kutu);
     // A link to a screen of the page we are already on switches the screen instead of reloading.
@@ -117,7 +120,7 @@
   // ponytail: applied here, over each page's own stylesheet, so the three pages cannot drift apart;
   // move these values into the pages' stylesheets if the pages are ever merged into one.
   // 16 Dec 2026 (owner, decision 673): lighter cream, darker text everywhere.
-  const GUN = '--bg:#FFFAEF;--surface:#FFFFFF;--line:#E6DFCE;--fg:#15223B;--muted:#455671;--quiet:#596985;--idle-soft:#F8F0DD;--send:#6045B4;--send-fg:#FFFFFF;--send-soft:#ECE8F8;--tk1:#4361EE;--tk2:#6045B4;--tk3:#8a5a00;--tk4:#9B5DE5';
+  const GUN = '--bg:#F6F6EE;--surface:#FFFFFF;--line:#E3E2D6;--fg:#15223B;--muted:#455671;--quiet:#596985;--idle-soft:#EDEDE2;--send:#6045B4;--send-fg:#FFFFFF;--send-soft:#ECE8F8;--tk1:#4361EE;--tk2:#6045B4;--tk3:#8a5a00;--tk4:#9B5DE5';
   // Night: the panel's own softer navy (owner, 14 Dec 2026: the website's night blue was too dark for all-day work); small text stays the brighter tone.
   const GECE = '--bg:#0E1B2E;--surface:#16263B;--line:#31455F;--fg:#F7F9FE;--muted:#C2CFE3;--quiet:#A8B9D1;--idle-soft:#1d2c44;--send:#B9A6FF;--send-fg:#101A32;--send-soft:#2A2850;--tk1:#00BBF9;--tk2:#B9A6FF;--tk3:#e9b866;--tk4:#9B5DE5';
   // ONE text scale for every module (v5 standard, owner's brief 23 Dec 2026, decision 665; it replaces decision 461). Roles, size / line, weight:
@@ -226,6 +229,7 @@
       '.app.app .side .sb-brand .sb-t.ds-crm{position:absolute;left:18px;top:42px;margin:0;width:auto;visibility:visible;line-height:14px;font-size:12px;font-weight:500;letter-spacing:.06em;text-align:left;display:block!important;opacity:1!important;background:var(--gecis);-webkit-background-clip:text;background-clip:text;color:transparent!important}' +
       '.md-grp{padding-top:8px}.app.app .side .nv,.app.app.dar .side .nv{justify-content:flex-start;padding:8px 10px 8px 15px;white-space:nowrap}.app.app .side .nv svg{flex:none}' +
       '.app.app .side .sb-grp,.app.app.dar .side .sb-grp{box-sizing:border-box;height:32px;margin:0;padding:13px 0 0 15px;border:0;font-size:12px;line-height:15px;font-weight:500;letter-spacing:.06em;text-transform:none;color:var(--muted);white-space:nowrap;overflow:hidden}' +
+      '.md-grp .nv[hidden]{display:none!important}' +
       '.app.app.dar .side .sb-grp{color:transparent;background:linear-gradient(var(--line),var(--line)) 14px 18px/23px 1px no-repeat}.app.app .side .sb-grp:has(+ .nv[hidden]){display:none}' +
       // One slim top row: Geri, the module's name in regular Google Sans like the mail card, and the tools; no title band pushing the page down (decisions 466, 467).
       '.wrap.wrap,.app.dar .wrap.wrap{padding-top:14px;padding-left:24px;padding-right:24px}' /* v5: page edge 24px, given once here; 16px on the phone layout below (starts at 899px, decision 529) */ +
@@ -436,7 +440,7 @@
     if (sayfa === 'portfoy' && v.startsWith('satis-')) return 'satis';
     return sayfa;
   };
-  const AD = { bugun: 'Bugün', not: 'Not Defterim', asistan: 'Asistan', satis: 'Satış', portfoy: 'Portföy', tahsilat: 'Tahsilat', tasima: 'Numara Taşıma', omni: 'Omnichannel' };
+  const AD = { bugun: 'Bugün', not: 'Not Defterim', genel: 'Şirket Özeti', asistan: 'Asistan', satis: 'Satış', portfoy: 'Portföy', tahsilat: 'Tahsilat', tasima: 'Numara Taşıma', omni: 'Omnichannel' };
   let bugunAcik = false;
   window.dsBugunIsaret = (a, h) => { bugunAcik = a ? h || 'bugun' : false; isaretle(); };
   // Geri (owner, 16 Dec 2026: "bir yere tıklıyorum, geri gelemiyorum"): the shell draws one button for every screen and keeps the
@@ -475,7 +479,7 @@
     if (kabuk && kabuk.dsIz) { izBirak(); kabuk.dsGeriCiz(); }
     const k = bugunAcik || simdiki();
     document.querySelectorAll('.md-grp a[data-md]').forEach((a) => a.classList.toggle('ds-on', MOD[a.dataset.md].k === k));
-    if (document.documentElement.classList.contains('ds-ustte') !== (k === 'bugun' || k === 'not' || k === 'asistan')) document.documentElement.classList.toggle('ds-ustte');
+    if (document.documentElement.classList.contains('ds-ustte') !== (k === 'bugun' || k === 'not' || k === 'genel' || k === 'asistan')) document.documentElement.classList.toggle('ds-ustte');
     const mod = document.querySelector('.mhead .mod');
     if (mod && (k === 'asistan' || (sayfa === 'tahsilat' && mod.textContent === 'Asistan'))) { const ad = AD[k]; if (mod.textContent !== ad) mod.textContent = ad; }
     if (kabuk && !bugunAcik && window.frameElement && window.frameElement.classList.contains('acik')) {

@@ -12,13 +12,13 @@
 <meta name="theme-color" content="#0f1535">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
 <script>/* Klasik / Sade (decision 882) */ window.dsGorunum = (y) => { try { if (y) localStorage.setItem('dsGorunum', y); document.documentElement.toggleAttribute('data-sade', localStorage.getItem('dsGorunum') === 'sade'); } catch {} }; dsGorunum(); addEventListener('storage', (e) => { if (e.key === 'dsGorunum') dsGorunum(); });</script>
-<link rel="stylesheet" href="kalip.css?v=216">
-<script src="adlar.js?v=216" defer></script>
+<link rel="stylesheet" href="kalip.css?v=217">
+<script src="adlar.js?v=217" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--zemin); }
-  :root { --zemin: #FFFAEF; }
+  :root { --zemin: #F6F6EE; }
   :root[data-koyu] { --zemin: #0E1B2E; }
   iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--zemin);
            visibility: hidden; opacity: 0; transition: opacity 140ms cubic-bezier(0.23, 1, 0.32, 1); }
@@ -27,7 +27,7 @@
            transition: width 600ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease; opacity: 0; }
   #cubuk.yuk { width: 70%; opacity: 1; }
   /* Asistan: one wide panel that slides in from the right over any module (owner, 14 Dec 2026) */
-  :root { --a-yuz: #fff; --a-yazi: #15223B; --a-soluk: #455671; --a-sessiz: #596985; --a-cizgi: #E6DFCE; --a-yumusak: #F8F0DD; }
+  :root { --a-yuz: #fff; --a-yazi: #15223B; --a-soluk: #455671; --a-sessiz: #596985; --a-cizgi: #E3E2D6; --a-yumusak: #EDEDE2; }
   :root[data-koyu] { --a-yuz: #16263B; --a-yazi: #F7F9FE; --a-soluk: #C2CFE3; --a-sessiz: #A8B9D1; --a-cizgi: #31455F; --a-yumusak: #1d2c44; }
   /* kalip.css reads the common colour names; here they follow the shell's own day and night values (decision 685) */
   :root { --bg: var(--zemin); --surface: var(--a-yuz); --line: var(--a-cizgi); --fg: var(--a-yazi); --muted: var(--a-soluk); --quiet: var(--a-sessiz); --idle-soft: var(--a-yumusak); --send: #6045B4; --send-fg: #FFFFFF; --send-soft: #ECE8F8; --tk1: #4361EE; --good: #12805c; --warn: #8a5a00; --warn-soft: #fbf0d6; --bad: #b0307e; --bad-soft: #fbe3f2; --bar: #7a5ce6; --bar-soft: #eee9fd; }
@@ -337,7 +337,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 216;
+  const SURUM = 217;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -392,7 +392,7 @@
     return f;
   };
   // The trail of screens the user came through (owner, 16 Dec 2026). The button and the browser's own Back both walk it.
-  const iz = [], YER = { bugun: 'Bugün', not: 'Not Defterim', asistan: 'Asistan', satis: 'Satış', portfoy: 'Portföy', tahsilat: 'Tahsilat', tasima: 'Numara Taşıma', omni: 'Omnichannel' };
+  const iz = [], YER = { bugun: 'Bugün', not: 'Not Defterim', genel: 'Şirket Özeti', asistan: 'Asistan', satis: 'Satış', portfoy: 'Portföy', tahsilat: 'Tahsilat', tasima: 'Numara Taşıma', omni: 'Omnichannel' };
   let sus = Infinity; // no trail while the panel is opening, or while a screen is being opened by the shell itself
   const bugunMu = () => document.body.classList.contains('bugunAcik');
   const simdi = () => { if (bugunMu()) return { k: window.dsEkran ? window.dsEkran() : 'bugun', y: document.getElementById('bugun').scrollTop }; try { return acik && acik.contentWindow.dsNerede(); } catch { return null; } };
@@ -409,7 +409,7 @@
   const detayKapat = () => { try { const s = iz[iz.length - 1]; return !bugunMu() && !(s && s.d && acik.contentWindow.dsDetay() === 'kart') && acik.contentWindow.dsDetayKapat(); } catch { return false; } };
   const geriGit = async () => {
     const x = iz.pop(); if (!x) return; sus = Infinity;
-    if (x.k === 'bugun' || x.k === 'not') { window.dsBugun(true, x.k); document.getElementById('bugun').scrollTop = x.y; }
+    if (x.k === 'bugun' || x.k === 'not' || x.k === 'genel') { window.dsBugun(true, x.k); document.getElementById('bugun').scrollTop = x.y; }
     else { await window.dsGec(x.k, true); try { acik.contentWindow.dsDon(x); } catch {} }
     sus = Date.now() + 500; window.dsGeriCiz();
   };
@@ -659,6 +659,7 @@
   };
   const bugunBoya = () => {
     if (ekran === 'not') return notBoya();
+    if (ekran === 'genel') return genelBoya();
     const ic = $a('bugunIc'), [b1, b2] = sinir(), rows = olaylar || [], mail = akisV && akisV.mail, kutu = $a('planYeni');
     const [plan, yan] = olaylar ? yanKur(mail) : [];
     const yazilan = kutu ? [kutu.value, document.activeElement === kutu] : null; // a redraw must not eat a half-written plan
@@ -669,6 +670,23 @@
     $a('bIpucu').hidden = true;
     const y = $a('planYeni'); if (y && yazilan) { y.value = yazilan[0]; if (yazilan[1]) y.focus(); }
   };
+  // ---- Şirket Özeti (decision 884): the manager's screen with charts; drawn by genel.js, its figures come from panel_genel, which answers only the manager ----
+  let gDon = 'ay', gNo = 0, gVeri = null, gYuk = null; const G_VERI = {};
+  const genelBoya = () => { if (ekran !== 'genel') return; $a('bIpucu').hidden = true; if (window.dsGenel) window.dsGenel.ciz($a('bugunIc'), gVeri, { para, gizli, esc, acik: acikG }, gDon); else $a('bugunIc').innerHTML = '<p>Sayılar okunuyor…</p>'; };
+  const genelCiz = async (sessiz) => {
+    const ben = ++gNo, d = gDon; if (!sessiz) { gVeri = G_VERI[d] || null; genelBoya(); }
+    try {
+      await (gYuk = gYuk || new Promise((r, h) => { const s = document.createElement('script'); s.src = 'genel.js?v=' + SURUM; s.onload = r; s.onerror = () => { gYuk = null; h(); }; document.head.append(s); }));
+      if (!sessiz && ben === gNo) genelBoya();
+      const r = await fetch(SUPA + '/rest/v1/rpc/panel_genel', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + jeton() }, body: JSON.stringify({ p_donem: d }) });
+      if (!r.ok) throw 0; G_VERI[d] = await r.json() || {}; if (ben !== gNo) return; gVeri = G_VERI[d];
+    } catch { if (ben !== gNo || sessiz) return; gVeri = undefined; }
+    genelBoya();
+  };
+  let gBoy = 0; new ResizeObserver(() => { clearTimeout(gBoy); gBoy = setTimeout(() => { if (ekran === 'genel' && bugunMu() && window.dsGenel) window.dsGenel.boy(); }, 120); }).observe($a('bugun'));
+  // the menu row is only for the manager: the module pages read dsRol (moduller.js); the server refuses everyone else in any case
+  const rolOku = async () => { const tok = jeton(); if (!tok) return; try { const r = await fetch(SUPA + '/rest/v1/rpc/portfoy_rol', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + tok }, body: '{}' }); if (r.ok) localStorage.setItem('dsRol', await r.json() || ''); } catch {} };
+  rolOku(); addEventListener('storage', (e) => { if (/^sb-.*-auth-token$/.test(e.key || '')) e.newValue ? rolOku() : localStorage.removeItem('dsRol'); });
   const planIstek = (yol, o) => fetch(SUPA + '/rest/v1/panel_plan' + yol, { ...o, headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + jeton(), prefer: 'return=minimal' } });
   const planOku = async () => {
     const g = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
@@ -744,10 +762,10 @@
     const tok = jeton(); if (!tok || Date.now() - sonEsitleme < 12e4) return; sonEsitleme = Date.now();
     try { const r = await fetch(SUPA + '/functions/v1/omnichannel-eposta', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + tok }, body: '{}' }); const j = await r.json(); if (j.yeni > 0 && document.body.classList.contains('bugunAcik')) bugunCiz(true); } catch {}
   };
-  setInterval(() => { if (!document.body.classList.contains('bugunAcik') || document.hidden) return; if (ekran !== 'not') { bugunCiz(true); epostaEsitle(); } else if (!document.activeElement.closest('#notForm, .n-ac')) notCiz(); }, 18e4);
+  setInterval(() => { if (!document.body.classList.contains('bugunAcik') || document.hidden) return; if (ekran === 'genel') genelCiz(true); else if (ekran !== 'not') { bugunCiz(true); epostaEsitle(); } else if (!document.activeElement.closest('#notForm, .n-ac')) notCiz(); }, 18e4);
   // Not signed in: the module's sign-in form must stay in sight, so Bugün waits and opens by itself after the sign-in (owner's phone, 19 Dec 2026)
   let girisBekle = null;
-  addEventListener('storage', (e) => { if (e.key === 'gizli' && olaylar) bugunBoya(); if (girisBekle && /^sb-.*-auth-token$/.test(e.key || '') && e.newValue) { const h = girisBekle; girisBekle = null; setTimeout(() => window.dsBugun(true, h), 400); } });
+  addEventListener('storage', (e) => { if (e.key === 'gizli' && (olaylar || ekran === 'genel')) bugunBoya(); if (girisBekle && /^sb-.*-auth-token$/.test(e.key || '') && e.newValue) { const h = girisBekle; girisBekle = null; setTimeout(() => window.dsBugun(true, h), 400); } });
   const ipucu = (e) => { const h = e.target.closest && e.target.closest('[data-ip]'), k = $a('bIpucu'); if (!h) { k.hidden = true; return; }
     const [a, b] = h.dataset.ip.split('|'), r = h.getBoundingClientRect(); k.replaceChildren(Object.assign(document.createElement('b'), { textContent: a }), b); k.hidden = false;
     const yk = h.firstElementChild ? h.firstElementChild.getBoundingClientRect().top : r.top; k.style.left = Math.min(innerWidth - k.offsetWidth / 2 - 8, Math.max(k.offsetWidth / 2 + 8, r.left + r.width / 2)) + 'px'; k.style.top = yk + 'px'; };
@@ -771,15 +789,19 @@
     document.body.classList.toggle('bugunAcik', ac);
     try { acik && acik.contentWindow.dsBugunIsaret && acik.contentWindow.dsBugunIsaret(ac, ekran); } catch {}
     if (!ac) return;
-    history.replaceState(null, '', '#' + ekran); document.title = (ekran === 'not' ? 'Not Defterim' : 'Bugün') + ' · Dijital Santral'; $a('bAd').textContent = ekran === 'not' ? 'Not Defterim' : 'Bugün';
+    history.replaceState(null, '', '#' + ekran); document.title = YER[ekran] + ' · Dijital Santral'; $a('bAd').textContent = YER[ekran];
     window.dsSol(); window.dsGeriCiz();
     if (ekran === 'not') { notCiz(); return; }
+    if (ekran === 'genel') { genelCiz(); return; }
     bugunCiz(!!olaylar); epostaEsitle();
   };
   $a('bugunIc').addEventListener('click', (e) => {
     const a = e.target.closest('[data-ar]'); if (a) { aralik = a.dataset.ar; suz = ''; akisHep = false; acikG.clear(); bugunCiz(); return; }
     if (e.target.closest('[data-hep]')) { akisHep = true; bugunBoya(); return; }
     const z = e.target.closest('[data-suz]'); if (z) { suz = z.dataset.suz; bugunBoya(); return; }
+    const gd = e.target.closest('[data-gnd]'); if (gd) { if (gd.dataset.gnd !== gDon) { gDon = gd.dataset.gnd; genelCiz(); } return; }
+    const gy = e.target.closest('[data-gny]'); if (gy) { window.dsGenel.yuzde(gy.dataset.gny === '1'); return; }
+    if (e.target.closest('[data-gnr]')) { print(); return; }
     if (e.target.closest('[data-not]')) { window.dsBugun(true, 'not'); return; }
     const b = (s) => e.target.closest('[' + s + ']'), sat = e.target.closest('[data-nduz]'), sid = sat && sat.dataset.nduz;
     let n;
@@ -841,7 +863,7 @@
     });
     return;
   }
-  window.dsGec(ilk in MOD && ilk !== 'asistan' ? ilk : 'tahsilat').then(() => { if (!ilk || ilk === 'bugun') window.dsBugun(true); else if (ilk === 'not') window.dsBugun(true, 'not'); else if (ilkEp) try { cerceve['omnichannel.html'].contentWindow.dsEpostaAc(decodeURIComponent(ilkEp)); } catch {} sus = Date.now() + 2500; onYukle(); });
+  window.dsGec(ilk in MOD && ilk !== 'asistan' ? ilk : 'tahsilat').then(() => { if (!ilk || ilk === 'bugun') window.dsBugun(true); else if (ilk === 'not' || ilk === 'genel') window.dsBugun(true, ilk); else if (ilkEp) try { cerceve['omnichannel.html'].contentWindow.dsEpostaAc(decodeURIComponent(ilkEp)); } catch {} sus = Date.now() + 2500; onYukle(); });
   if (ilk === 'asistan') window.dsAsistan(true);
 })();
 </script>
