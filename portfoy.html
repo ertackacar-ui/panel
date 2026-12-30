@@ -10,8 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=213">
-<script src="moduller.js?v=213"></script>
+<link rel="stylesheet" href="kalip.css?v=214">
+<script src="moduller.js?v=214"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2571,7 +2571,7 @@ const Isler = (() => {
     Object.assign(S, { v: 'is', kid: isId, kk: { id: isId, hata: '', notAcik: false } });
     ciz(); scrollTo(0, 0);   // drawn at once from what is in memory; the details below fill in when they arrive
     TSM = null;   // a card that is opened reads the porting records afresh
-    faturaTaze(isId);
+    faturaTaze(isId); faturaBekle(isId, 0);
     const ak = aktifAdim(isId);
     const gordum = ak && !ak.goruldu && ak.sorumlu && ak.sorumlu === benId() ? (async () => { try { await api.rpc('portfoy_adim_gordum', { p_adim: ak.id }); const [y] = await api.bul('portfoy_is_adim', { id: ak.id }, 'sira', 1); if (y) Object.assign(ak, y); } catch {} })() : null;
     { const i1 = S.is.find((x) => x.id === isId); if (smsIs(i1) || vpnEk(i1) || frmIs(i1) || disIs(i1) || sfrIs(i1) || hatIs(i1) || yeniIs(i1)) await smsBak(); }
@@ -2880,6 +2880,8 @@ const Isler = (() => {
   // A draft and the official invoice each get their own mail (decision 879): "Ödeme maili" carries Hemen Öde only, "Fatura maili" both buttons.
   const FMAIL = (f) => f?.resmi === false ? 'Ödeme maili gönderildi' : 'Fatura maili gönderildi', ODM = 'Ödeme ve Muhasebe';
   const faturaGitti = (i) => S.notlar.filter((n) => n.is_id === i.id && n.metin.startsWith(FMAIL(FT[i.id]))).map((n) => n.zaman).sort().at(-1);
+  // Paraşüt gives the number and the PDF minutes after the invoice was cut (first real one, 30 Dec 2026, decision 881). Until both are here nothing can be mailed.
+  const faturaHazir = (f) => f.resmi === false || (f.pdf !== false && f.no !== 'Taslak');
   const faturaTutmaz = (f) => f?.beklenen != null && Math.abs(Number(f.tutar) - Number(f.beklenen)) > 0.02;
   const faturaBekler = (i) => i.durum === 'acik' && aktifAdim(i.id)?.baslik === ODM && !!FT[i.id] && !faturaGitti(i);
   // The payment step of an SMS job that was finished without its money: asked for from the finished card, no step is reopened.
@@ -2900,17 +2902,23 @@ const Isler = (() => {
     const f = FT[i.id], g = f && faturaGitti(i), tas = f?.resmi === false, od = f && f.kalan === 0, dg = (ne, ad, s = '') => `<button type="button" class="ds-dugme ${s}" data-kftne="${ne}" data-kftis="${i.id}">${ad}</button>`, getir = (s, ad) => `<button type="button" class="ds-dugme ${s}" data-kfatura="${i.id}">${ad}</button>`;
     if (!f) return smsIs(i) && smsSecim(i).p ? bolum('bekle', 'Fatura', `${smsAd(smsSecim(i).p.n)} · ${tl(smsSecim(i).p.f)}`, `${dg('taslak', 'Taslak Oluştur', 'ana')}${dg('kes', 'Faturayı Kes')}${getir('sade', 'Faturayı Getir')}`, '')
       : bolum('bekle', 'Fatura', 'Paraşüt\'te kestikten sonra buradan seçin', getir('ana', 'Faturayı Getir'), '');
-    const et = od ? '<span class="pf-et e-yesil">Ödendi</span>' : f.kalan > 0 ? '<span class="pf-et e-sari">Ödeme Bekleniyor</span>' : '', mailVar = !faturaTutmaz(f) && (tas ? !od : f.pdf !== false);
-    return bolum(tas ? 'bekle' : 'tamam', tas ? 'Taslak' : 'Fatura', tas ? 'resmî fatura kesilmedi' : f.panel ? 'panelden kesildi' : 'Paraşüt\'ten seçildi', tas ? dg('kes', 'Faturayı Kes', od ? 'ana' : '') : f.panel ? '' : getir('', 'Başka Fatura Seç'),
-      `<div class="pf-chl"><div><span class="im">${ik('Dosya')}</span><span class="ad"><b data-ham>${esc(tas ? smsAd(smsSecim(i).p?.n || 0) : f.no)}</b><small>${[f.tarih && 'Tarih ' + faturaGun(f.tarih), !od && f.vade && 'Son Ödeme ' + faturaGun(f.vade)].filter(Boolean).map((x) => `<span>${x}</span>`).join('')}</small></span><span class="dg">${et}<b class="pf-ftl">${faturaTl(f)}</b>${f.kalan > 0 ? `<button type="button" class="ds-dugme kucuk" data-kftdurum="${i.id}">Ödemeyi Kontrol Et</button>` : ''}${!tas && f.pdf !== false ? `<a class="ds-dugme kucuk" href="${FATURA_URL}${esc(f.anahtar)}" target="_blank" rel="noopener">PDF'i Aç</a>` : ''}</span></div></div>${faturaTutmaz(f) ? `<div class="pf-eksik"><b>Tutar Farklı:</b> Paraşüt ${faturaTl(f)} hesapladı, beklenen ${faturaTl({ ...f, tutar: f.beklenen })}. Taslağı Paraşüt'te düzeltin.</div>` : ''}`)
+    const et = od ? '<span class="pf-et e-yesil">Ödendi</span>' : f.kalan > 0 ? '<span class="pf-et e-sari">Ödeme Bekleniyor</span>' : '', mailVar = !faturaTutmaz(f) && (tas ? !od : faturaHazir(f)), gelmedi = !faturaHazir(f);
+    return bolum(tas ? 'bekle' : 'tamam', tas ? 'Taslak' : 'Fatura', tas ? 'resmî fatura kesilmedi' : gelmedi ? 'kesildi · Paraşüt\'te PDF hazırlanıyor, birkaç dakika sürebilir' : f.panel ? 'panelden kesildi' : 'Paraşüt\'ten seçildi', tas ? dg('kes', 'Faturayı Kes', od ? 'ana' : '') : f.panel ? '' : getir('', 'Başka Fatura Seç'),
+      `<div class="pf-chl"><div><span class="im">${ik('Dosya')}</span><span class="ad"><b data-ham>${esc(tas || gelmedi ? smsAd(smsSecim(i).p?.n || 0) : f.no)}</b><small>${[f.tarih && 'Tarih ' + faturaGun(f.tarih), !od && f.vade && 'Son Ödeme ' + faturaGun(f.vade)].filter(Boolean).map((x) => `<span>${x}</span>`).join('')}</small></span><span class="dg">${et}<b class="pf-ftl">${faturaTl(f)}</b>${f.kalan > 0 || gelmedi ? `<button type="button" class="ds-dugme kucuk" data-kftdurum="${i.id}">${gelmedi ? 'Şimdi Bak' : 'Ödemeyi Kontrol Et'}</button>` : ''}${!tas && !gelmedi ? `<a class="ds-dugme kucuk" href="${FATURA_URL}${esc(f.anahtar)}" target="_blank" rel="noopener">PDF'i Aç</a>` : ''}</span></div></div>${faturaTutmaz(f) ? `<div class="pf-eksik"><b>Tutar Farklı:</b> Paraşüt ${faturaTl(f)} hesapladı, beklenen ${faturaTl({ ...f, tutar: f.beklenen })}. Taslağı Paraşüt'te düzeltin.</div>` : ''}`)
       + (!mailVar && !g ? '' : bolum(g ? 'tamam' : 'bekle', tas ? 'Ödeme Maili' : 'Fatura ve Ödeme Maili', g ? `gönderildi ${saat(g)}` : yon() ? 'siz göndermeden gitmez' : 'hazır; yönetici gönderecek', yon() && mailVar ? `<button type="button" class="ds-dugme ${g ? '' : 'ana'}" data-kmesaj="${i.id}" data-adim="${ak?.id || ''}">${g ? 'Yeniden Gönder' : 'Maili Hazırla'}</button>` : '', ''));
   }
   // Payment and official state are read again when the card is opened, at most once a minute per job, and with "Ödemeyi Kontrol Et".
   const FZ = {};
+  // The open card asks again by itself, slower each time, for about ten minutes; opening the card starts over.
+  const FB = {};
+  function faturaBekle(isId, n) {
+    const f = FT[isId], x = FB[isId] ||= { n: 0 }; if (n === 0) x.n = 0; clearTimeout(x.t); if (!f || faturaHazir(f) || x.n > 24) return;
+    x.t = setTimeout(() => { if (S.v !== 'is' || S.kid !== isId || document.querySelector('dialog[open]')) return S.kid === isId ? faturaBekle(isId) : undefined; x.n++; FZ[isId] = 0; faturaTaze(isId); }, window.FATURA_ARA || Math.min(10000 + x.n * 2000, 40000));
+  }
   async function faturaTaze(isId, elle) {
-    const f = FT[isId]; if (!para() || !f || (!elle && (f.kalan === 0 && f.resmi !== false && f.pdf !== false || Date.now() - (FZ[isId] || 0) < 60000))) return; FZ[isId] = Date.now();
-    try { const y = (await api.fatura({ islem: 'durum', is: isId })).fatura; if (y) FT[isId] = y; else delete FT[isId]; ciz(); if (elle) uyar(!y ? 'Taslak Paraşüt\'te silinmiş.' : y.kalan === 0 ? 'Ödeme gelmiş.' : 'Ödeme henüz gelmemiş.', y?.kalan === 0); }
-    catch (e) { if (elle) uyar(FTH[e?.message] || 'Paraşüt\'e ulaşılamadı. Biraz sonra yeniden deneyin.'); }
+    const f = FT[isId]; if (!para() || !f || (!elle && (f.kalan === 0 && f.resmi !== false && faturaHazir(f) || Date.now() - (FZ[isId] || 0) < 60000))) return; FZ[isId] = Date.now();
+    try { const y = (await api.fatura({ islem: 'durum', is: isId })).fatura; if (y) FT[isId] = y; else delete FT[isId]; ciz(); faturaBekle(isId); if (elle) uyar(!y ? 'Taslak Paraşüt\'te silinmiş.' : !faturaHazir(y) ? 'PDF henüz hazır değil; gelince kendiliğinden çıkar.' : !faturaHazir(f) ? 'Fatura hazır. Maili Hazırla\'ya basın.' : y.kalan === 0 ? 'Ödeme gelmiş.' : 'Ödeme henüz gelmemiş.', y?.kalan === 0 || (y && faturaHazir(y) && !faturaHazir(f))); }
+    catch (e) { faturaBekle(isId); if (elle) uyar(FTH[e?.message] || 'Paraşüt\'e ulaşılamadı. Biraz sonra yeniden deneyin.'); }
   }
   // Draft or official invoice: everything that will be written is shown first, nothing is written before the button in this window.
   async function faturaKes(isId, ne) {
@@ -2924,7 +2932,7 @@ const Isler = (() => {
       ${acik ? '' : `<div class="pf-g2"><label class="pf-lb">Paraşüt Ürünü${sec('fkU', h.urunler, h.urun, `<option value="yeni" ${h.urun ? '' : 'selected'}>Yeni Ürün Aç: Toplu SMS Paketi</option>`)}</label><label class="pf-lb">Satış Kategorisi${sec('fkK', h.kategoriler, h.kategori, '<option value="">Kategorisiz</option>')}</label></div>`}
       ${kes ? '<div class="pf-eksik"><b>Dikkat:</b> Resmî fatura kesildikten sonra panelden geri alınamaz.</div>' : ''}`;
     g.disabled = false; g.onclick = async () => { n(''); g.disabled = true; $('#kKapat').disabled = true; g.textContent = kes ? 'Kesiliyor…' : 'Açılıyor…';
-      try { const y = (await api.fatura({ islem: ne, is: isId, urun: $('#fkU')?.value || 'yeni', kategori: $('#fkK')?.value || '', toplam: k.toplam })).fatura; FT[isId] = y; FZ[isId] = Date.now(); d.close(); ciz(); uyar(kes ? (y.pdf === false ? 'Fatura kesildi. PDF birazdan gelir.' : 'Fatura kesildi. Maili Hazırla\'ya basın.') : 'Taslak açıldı. Maili Hazırla\'ya basın.', true); }
+      try { const y = (await api.fatura({ islem: ne, is: isId, urun: $('#fkU')?.value || 'yeni', kategori: $('#fkK')?.value || '', toplam: k.toplam })).fatura; FT[isId] = y; FZ[isId] = Date.now(); d.close(); ciz(); faturaBekle(isId, 0); uyar(kes ? (!faturaHazir(y) ? 'Fatura kesildi. PDF gelince mail düğmesi çıkar.' : 'Fatura kesildi. Maili Hazırla\'ya basın.') : 'Taslak açıldı. Maili Hazırla\'ya basın.', true); }
       catch (e) { if (!$('#fkG')) return; g.disabled = false; $('#kKapat').disabled = false; g.textContent = ad; hata(e); dene(() => api.rpc('portfoy_fatura_oku', { p_is: isId }), []).then((L) => { if (L?.[0]) { FT[isId] = L[0]; ciz(); } }); } };
   }
   async function faturaSec(isId) {
