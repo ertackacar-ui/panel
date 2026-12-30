@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#0f1535">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
 <script>/* Klasik / Sade (decision 882) */ window.dsGorunum = (y) => { try { if (y) localStorage.setItem('dsGorunum', y); document.documentElement.toggleAttribute('data-sade', localStorage.getItem('dsGorunum') === 'sade'); } catch {} }; dsGorunum(); addEventListener('storage', (e) => { if (e.key === 'dsGorunum') dsGorunum(); });</script>
-<link rel="stylesheet" href="kalip.css?v=217">
-<script src="adlar.js?v=217" defer></script>
+<link rel="stylesheet" href="kalip.css?v=218">
+<script src="adlar.js?v=218" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -337,7 +337,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 217;
+  const SURUM = 218;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);

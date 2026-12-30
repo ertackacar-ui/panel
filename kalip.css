@@ -355,35 +355,55 @@ input, select, textarea, button { font-family: inherit; }
 
 /* ==================== SADE: the second look (owner, 30 Dec 2026, decision 882) ====================
    One program, two looks. "Klasik" is everything above and stays as it is; every rule below starts with :root[data-sade], which moduller.js and
-   ana.html set from localStorage "dsGorunum". Colours, corners and movement follow the calm screen of Dijital Eksper. Change Sade only here. */
+   ana.html set from localStorage "dsGorunum". Since 31 Dec 2026 (decision 886) it follows Şirket Özeti and the examples the owner sent: cream ground, white
+   cards with a soft shadow, a black main button, thin-edged white second buttons, one clearly chosen row in the menu, colour only in icons, charts and
+   labels. Change Sade only here. */
 :root[data-sade] {
-  --bg: #F6F6EE !important; --zemin: #F6F6EE !important; --surface: #FFFFFF !important; --line: #E3E3E8 !important; --fg: #1D1D1F !important; --muted: #5F5F66 !important; --quiet: #6A6A71 !important; --idle-soft: #EFEFF3 !important;
-  --a-yuz: #FFFFFF !important; --a-yazi: #1D1D1F !important; --a-soluk: #5F5F66 !important; --a-sessiz: #6A6A71 !important; --a-cizgi: #E3E3E8 !important; --a-yumusak: #EFEFF3 !important;
-  --send: #4053DC !important; --send-fg: #FFFFFF !important; --send-soft: #ECEFFE !important; --tk1: #4A5FE8 !important; --tk2: #4053DC !important; --vurgu: #4A5FE8 !important; --bar: #4053DC !important; --bar-soft: #ECEFFE !important;
-  --gecis: linear-gradient(#4A5FE8, #4A5FE8) !important; --ds-r: 18px; --ds-rk: 12px; --s-git: cubic-bezier(.23, 1, .32, 1); --s-tasi: cubic-bezier(.77, 0, .175, 1);
+  --bg: #F6F6EE !important; --zemin: #F6F6EE !important; --surface: #FFFFFF !important; --line: #E4E3DA !important; --fg: #111113 !important; --muted: #5F5F66 !important; --quiet: #6A6A71 !important; --idle-soft: #EFEEE5 !important;
+  --a-yuz: #FFFFFF !important; --a-yazi: #111113 !important; --a-soluk: #5F5F66 !important; --a-sessiz: #6A6A71 !important; --a-cizgi: #E4E3DA !important; --a-yumusak: #EFEEE5 !important;
+  --send: #3A54D6 !important; --send-fg: #FFFFFF !important; --send-soft: #ECEFFE !important; --tk1: #4361EE !important; --tk2: #9B5DE5 !important; --vurgu: #4361EE !important; --bar: #3A54D6 !important; --bar-soft: #ECEFFE !important;
+  --gecis: linear-gradient(180deg, #3A3A3C, #0E0E10) !important; --gecis-fg: #FFFFFF !important; --s-gol: 0 1px 2px rgb(17 17 19 / .05), 0 10px 24px -14px rgb(17 17 19 / .18); --s-sec: rgb(17 17 19 / .075); --s-kn: #DDDCD2; --ds-r: 18px; --ds-rk: 12px; --s-git: cubic-bezier(.23, 1, .32, 1); --s-tasi: cubic-bezier(.77, 0, .175, 1);
 }
 :root[data-sade]:is([data-theme="dark"], [data-koyu]) {
   --bg: #0F1C2E !important; --zemin: #0F1C2E !important; --surface: #182942 !important; --line: #26395A !important; --fg: #F4F6FB !important; --muted: #B6C2D6 !important; --quiet: #A9B6CB !important; --idle-soft: #203351 !important;
   --a-yuz: #182942 !important; --a-yazi: #F4F6FB !important; --a-soluk: #B6C2D6 !important; --a-sessiz: #A9B6CB !important; --a-cizgi: #26395A !important; --a-yumusak: #203351 !important;
   --send: #9AA8FF !important; --send-fg: #0F1C2E !important; --send-soft: #263A66 !important; --tk1: #9AA8FF !important; --tk2: #9AA8FF !important; --vurgu: #9AA8FF !important; --bar: #9AA8FF !important; --bar-soft: #263A66 !important;
-  --gecis: linear-gradient(#9AA8FF, #9AA8FF) !important; --gecis-fg: #0F1C2E !important;
+  --gecis: linear-gradient(180deg, #FFFFFF, #D9E0EC) !important; --gecis-fg: #0F1C2E !important; --s-gol: none; --s-sec: rgb(255 255 255 / .1); --s-kn: #34496D;
 }
-/* side menu: no ground of its own; the open screen is a white row, not a gradient */
+/* side menu: no ground of its own; ONE filled row, the open screen; the module it belongs to is only written in the full ink, with its coloured icon */
 :root[data-sade] .app .side { background: var(--bg) !important; border: 0 !important; box-shadow: none !important; }
 :root[data-sade] .side :is(.nv, .md-grp a.nv) { border-radius: 12px !important; color: var(--muted) !important; font-weight: 500 !important; background: none !important; transition: background .16s, color .16s; }
 :root[data-sade] .side :is(.nv, .md-grp a.nv) :is(span, svg) { color: inherit !important; }
 :root[data-sade] .side .nv:hover { color: var(--fg) !important; }
-:root[data-sade] .side .sb-nav > .nv[aria-current="true"], :root[data-sade] .side .md-grp a.nv.ds-on { color: var(--fg) !important; background: var(--surface) !important; }
+:root[data-sade] .side .sb-nav > .nv[aria-current="true"], :root[data-sade] .side .md-grp a.nv.ds-on { color: var(--fg) !important; background: var(--s-sec) !important; font-weight: 700 !important; }
+:root[data-sade]:not(.ds-ustte) .side .md-grp a.nv.ds-on { background: none !important; }
+:root[data-sade] .side .md-grp a.nv:nth-of-type(n+5) svg { color: var(--ik) !important; }
+:root[data-sade] .side .md-grp a.nv[href^="portfoy.html"] { --ik: #4361EE; } :root[data-sade] .side .md-grp a.nv[href*="satis"] { --ik: #9B5DE5; } :root[data-sade] .side .md-grp a.nv[href="tahsilat.html"] { --ik: #0E8FBF; } :root[data-sade] .side .md-grp a.nv[href="tasima.html"] { --ik: #D9429C; } :root[data-sade] .side .md-grp a.nv[href="omnichannel.html"] { --ik: #0B9C84; }
+:root[data-sade]:is([data-theme="dark"], [data-koyu]) .side .md-grp a.nv[href^="portfoy.html"] { --ik: #8FA2FF; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) .side .md-grp a.nv[href*="satis"] { --ik: #C39BF7; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) .side .md-grp a.nv[href="tahsilat.html"] { --ik: #35C8F5; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) .side .md-grp a.nv[href="tasima.html"] { --ik: #F58AC8; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) .side .md-grp a.nv[href="omnichannel.html"] { --ik: #2BE0C4; }
+:root[data-sade] .side .sf[aria-pressed="true"], :root[data-sade] .side .sf.on { background: var(--s-sec) !important; color: var(--fg) !important; }
+:root[data-sade].ds-ustte.ds-ustte .side .sb-nav.sb-nav > .nv[aria-current="true"] > :is(span, svg) { color: var(--muted) !important; font-weight: 500 !important; }
 /* boxes: white, round, no edge line and no travelling light */
-:root[data-sade] :where(.wrap, #bugun, dialog) :is(.ds-bolum, .ds-ozet, .ds-tablo-k, .ds-uyari, .lsum, .pf-tw, .gd-tw, .list, .gd-liste, .ot-uyari, .ds-liste, .ds-serit) { background: var(--surface) !important; border-color: transparent !important; border-radius: 18px !important; box-shadow: none !important; }
+:root[data-sade] :where(.wrap, #bugun, dialog) :is(.ds-bolum, .ds-ozet, .ds-tablo-k, .ds-uyari, .lsum, .pf-tw, .gd-tw, .list, .gd-liste, .ot-uyari, .ds-liste, .ds-serit) { background: var(--surface) !important; border-color: transparent !important; border-radius: 18px !important; box-shadow: var(--s-gol) !important; }
+:root[data-sade] .wrap :is(.ds-bolum, .list, .pf-tw) :is(.ds-bolum, .list, .ds-serit) { box-shadow: none !important; }
 :root[data-sade] .ds-serit > .ds-kutu::after { display: none; }
 :root[data-sade] :is(.list > .row, .gd-liste > .gd-r, .ds-liste > .ds-satir) { background: var(--surface) !important; }
 /* controls */
-:root[data-sade] .ds-dugme { min-height: 40px; border-radius: 20px; padding: 0 18px; border-color: transparent; background: var(--idle-soft); transition: filter .16s, background .16s, transform .14s var(--s-git); }
-:root[data-sade] .ds-dugme.kucuk { min-height: 34px; padding: 0 14px; }
-:root[data-sade] .ds-dugme.sade { background: none; padding: 0 12px; }
-:root[data-sade] .ds-dugme.ana { background: var(--gecis); color: var(--gecis-fg); }
+:root[data-sade] .ds-dugme { min-height: 40px; border-radius: 12px; padding: 0 16px; border: 1px solid var(--s-kn); background: var(--surface); color: var(--fg); font-weight: 500; box-shadow: 0 1px 1px rgb(17 17 19 / .04); transition: border-color .16s, background .16s, filter .16s, transform .14s var(--s-git); }
+:root[data-sade] .ds-dugme:not(.ana, .sade, .tehlike):hover { border-color: var(--quiet); background: var(--surface); }
+:root[data-sade] .ds-dugme.kucuk { min-height: 34px; padding: 0 12px; border-radius: 10px; }
+:root[data-sade] .ds-dugme.sade { background: none; border-color: transparent; box-shadow: none; padding: 0 12px; } :root[data-sade] .ds-dugme.sade:hover { background: var(--s-sec); }
+:root[data-sade] .ds-dugme.ana { background: var(--gecis); color: var(--gecis-fg); border-color: transparent; box-shadow: 0 1px 2px rgb(17 17 19 / .2); } :root[data-sade] .ds-dugme.ana:hover { filter: brightness(1.25); }
+:root[data-sade]:is([data-theme="dark"], [data-koyu]) .ds-dugme.ana:hover { filter: brightness(.93); }
+:root[data-sade] .ds-dugme.tehlike { color: var(--bad); } :root[data-sade] .ds-dugme.tehlike:hover { background: var(--bad-soft); }
 :root[data-sade] .ds-dugme:active { transform: scale(.97); }
+:root[data-sade] .ds-cip { border-radius: 10px; border-color: var(--s-kn); background: var(--surface); color: var(--fg); }
+:root[data-sade] .ds-cip[aria-pressed="true"], :root[data-sade] #v :is(.pf-dz, .pf-dsec) button[aria-pressed="true"], :root[data-sade] #bugun .b-sec button[aria-pressed="true"] { background: var(--gecis); color: var(--gecis-fg); border-color: transparent; box-shadow: none; }
+:root[data-sade] #v :is(.pf-dz, .pf-dsec), :root[data-sade] #bugun .b-sec { background: var(--surface); border: 0; border-radius: 14px; padding: 4px; box-shadow: var(--s-gol); } :root[data-sade] #bugun .b-sec button { border-radius: 10px; min-height: 34px; padding: 0 14px; }
+:root[data-sade] .ds-sekme[aria-selected="true"] { color: var(--fg); border-color: var(--fg); font-weight: 700; } :root[data-sade] .ds-sekme[aria-selected="true"]::after { background: var(--fg); }
+/* the amber of a bar is lively; the dark amber is only for text */
+:root[data-sade] :is(.c-warn, .g-ev) { background: #F2A43A !important; }
+/* labels: a small dot in the label's own colour, softer corners */
+:root[data-sade] :is(.ds-etiket, .pill, .pf-et, .o-rz):not(.onemli, :empty) { border-radius: 8px !important; } :root[data-sade] :is(.ds-etiket, .pf-et):not(.onemli, :empty)::before { content: ""; display: inline-block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; }
 /* page name, top bar, fields */
 :root[data-sade] .mhead .mod.mod.mod { font-size: 32px !important; font-weight: 700 !important; letter-spacing: -.02em !important; }
 :root[data-sade] #dsGeri { box-shadow: none !important; border-color: transparent !important; background: var(--a-yuz) !important; }
@@ -391,12 +411,13 @@ input, select, textarea, button { font-family: inherit; }
 /* Bugün or Not Defterim is on top: the screen underneath is not marked */
 :root[data-sade].ds-ustte.ds-ustte .side .sb-nav.sb-nav > .nv[aria-current="true"] { background: none !important; color: var(--muted) !important; }
 :root[data-sade].ds-ustte.ds-ustte .side .sb-nav.sb-nav::before { display: none; }
-:root[data-sade] .side .nv[aria-current="true"] :is(.say, .n, em, small, .rz, .sy) { color: var(--fg) !important; background: var(--idle-soft) !important; }
+:root[data-sade] .side .nv[aria-current="true"] :is(.say, .n, em, small, .rz, .sy) { color: var(--fg) !important; }
+:root[data-sade] .side .nv :is(.say, .n, em, small, .rz, .sy) { background: none !important; border-color: transparent !important; font-weight: 500; font-variant-numeric: tabular-nums; }
 /* the open screen's white row glides from one menu row to the next (browsers without anchors keep the plain row) */
 @supports (anchor-name: --a) and (top: anchor(top)) {
   :root[data-sade] .side .sb-nav { position: relative; isolation: isolate; }
   :root[data-sade] .side .sb-nav > .nv[aria-current="true"] { anchor-name: --s-secili; background: none !important; }
-  :root[data-sade] .side .sb-nav:has(> .nv[aria-current="true"])::before { content: ""; position: absolute; z-index: -1; position-anchor: --s-secili; inset: anchor(top) anchor(right) anchor(bottom) anchor(left); border-radius: 12px; background: var(--surface); transition: top .28s var(--s-tasi), bottom .28s var(--s-tasi); }
+  :root[data-sade] .side .sb-nav:has(> .nv[aria-current="true"])::before { content: ""; position: absolute; z-index: -1; position-anchor: --s-secili; inset: anchor(top) anchor(right) anchor(bottom) anchor(left); border-radius: 12px; background: var(--s-sec); transition: top .28s var(--s-tasi), bottom .28s var(--s-tasi); }
 }
 /* collapsible sections open and close softly; new content never replays it, because only a change of [open] is a transition */
 :root[data-sade] { interpolate-size: allow-keywords; }
@@ -404,16 +425,16 @@ input, select, textarea, button { font-family: inherit; }
 :root[data-sade] details[open]::details-content { block-size: auto; opacity: 1; overflow: visible; transition: block-size .26s var(--s-git), opacity .2s ease, content-visibility .26s allow-discrete, overflow 0s .26s allow-discrete; }
 :root[data-sade] details[open] > summary { background: none !important; border-bottom-color: transparent !important; }
 /* windows: rounder, lighter shade behind, a short soft entrance and exit */
-:root[data-sade] dialog[id][id], :root[data-sade] dialog { border-color: transparent !important; border-radius: 22px !important; box-shadow: 0 24px 80px rgb(15 28 46 / .22); }
+:root[data-sade] dialog[id][id], :root[data-sade] dialog { border-color: transparent !important; border-radius: 20px !important; box-shadow: 0 24px 80px rgb(15 28 46 / .22); }
 :root[data-sade] dialog::backdrop { background: rgb(15 28 46 / .32) !important; }
 :root[data-sade] dialog:modal { opacity: 1; transform: none; transition: opacity .2s var(--s-git), transform .2s var(--s-git), overlay .2s allow-discrete, display .2s allow-discrete; }
 :root[data-sade] dialog:not([open]) { opacity: 0; transform: scale(.97); transition: opacity .16s var(--s-git), transform .16s var(--s-git), overlay .16s allow-discrete, display .16s allow-discrete; }
 @starting-style { :root[data-sade] dialog:modal { opacity: 0; transform: scale(.97); } }
-:root[data-sade] dialog .ds-bolum { background: var(--bg) !important; }
+:root[data-sade] dialog .ds-bolum { background: var(--bg) !important; box-shadow: none !important; }
 /* firm card and job card */
 :root[data-sade] .pf-fh { padding: 24px !important; }
 :root[data-sade] .pf-fh::before { display: none; }
-:root[data-sade] .pf-fh h1 { font-size: clamp(30px, 3.4vw, 48px) !important; line-height: 1.1 !important; font-weight: 700 !important; letter-spacing: -.028em !important; }
+:root[data-sade] .pf-fh h1 { font-size: clamp(26px, 2.6vw, 36px) !important; line-height: 1.12 !important; font-weight: 700 !important; letter-spacing: -.028em !important; }
 :root[data-sade] .pf-av { background: var(--send-soft); color: var(--send); }
 :root[data-sade] .pf-yol i.simdi { background: var(--tk1); }
 :root[data-sade] .wrap .pf-gr > .pf-fg > .pf-kart { border-radius: 0 !important; margin-top: 0; }
@@ -422,18 +443,18 @@ input, select, textarea, button { font-family: inherit; }
 :root[data-sade] .wrap .pf-gr > .pf-fg > .pf-kart:only-child { border-radius: 18px !important; }
 :root[data-sade] .pf-gr > .pf-fg > .pf-kart + .pf-kart::before { content: ""; position: absolute; inset: 0 16px auto; height: 1px; background: var(--line); }
 /* Bugün: what waits for you comes first, money after it, one large day name */
-:root[data-sade] #bugunIc { gap: 40px; }
-:root[data-sade] #bugun .b-ust h1 { font-size: clamp(52px, 5.2vw, 72px); line-height: 1.05; font-weight: 700; letter-spacing: -.028em; }
-:root[data-sade] #bugun .b-cumle { font-size: 20px; line-height: 30px; margin-top: 16px; }
-:root[data-sade] #bugun .b-bas h2, :root[data-sade] #bugun .b-para h2 { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -.012em; }
+:root[data-sade] #bugunIc { gap: 24px; }
+:root[data-sade] #bugun .b-ust h1 { font-size: 40px; line-height: 1.08; font-weight: 700; letter-spacing: -.028em; }
+:root[data-sade] #bugun .b-cumle { font-size: 16px; line-height: 25px; margin-top: 10px; }
+:root[data-sade] #bugun .b-bas h2, :root[data-sade] #bugun .b-para h2 { font-size: 19px; line-height: 26px; font-weight: 700; letter-spacing: -.012em; }
 :root[data-sade] #bugun .b-uc { order: 1; } :root[data-sade] #bugun .b-para { order: 2; }
 :root[data-sade] #bugun .b-uc > .b-yan:last-child:not(:first-child) { order: -1; }
 :root[data-sade] #bugun .b-k .b-bas h2::before { display: none; }
-@media (max-width: 899px) { :root[data-sade] #bugun .b-ust h1 { font-size: 40px; } :root[data-sade] #bugunIc { gap: 28px; } :root[data-sade] #bugun .b-cumle { font-size: 16px; line-height: 25px; } :root[data-sade] .mhead .mod.mod.mod { font-size: 20px !important; } :root[data-sade] .pf-fh { padding: 18px 16px !important; } }
+@media (max-width: 899px) { :root[data-sade] #bugun .b-ust h1 { font-size: 32px; } :root[data-sade] #bugunIc { gap: 18px; } :root[data-sade] #bugun .b-cumle { font-size: 16px; line-height: 25px; } :root[data-sade] .mhead .mod.mod.mod { font-size: 20px !important; } :root[data-sade] .pf-fh { padding: 18px 16px !important; } }
 /* Omnichannel */
-:root[data-sade] .wrap :is(.o-pan, .o-kut, .o-sk) { border-color: transparent !important; border-radius: 18px !important; background: var(--surface) !important; }
+:root[data-sade] .wrap :is(.o-pan, .o-kut, .o-sk) { border-color: transparent !important; border-radius: 18px !important; background: var(--surface) !important; box-shadow: var(--s-gol) !important; }
 :root[data-sade] .o-sat.o-sat { border-radius: 12px; } :root[data-sade] .o-sat.sel.sel { border-color: transparent; background: var(--send-soft) !important; }
-:root[data-sade] .o-btn { border-radius: 20px; border-color: transparent; background: var(--idle-soft); } :root[data-sade] .o-btn.main { background: var(--gecis); color: var(--gecis-fg) !important; }
+:root[data-sade] .o-btn { border-radius: 12px; border-color: var(--s-kn); background: var(--surface); } :root[data-sade] .o-btn.main { background: var(--gecis); color: var(--gecis-fg) !important; }
 :root[data-sade] :is(.o-ml, .o-yz) { border-radius: 16px; }
 @media (prefers-reduced-motion: reduce) { :root[data-sade] :is(dialog, dialog:modal, .ds-dugme, .sb-nav::before, details::details-content) { transition: none !important; } }
 /* the "DS" round at night: a little lighter, it was just under the readable limit */
