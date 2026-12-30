@@ -11,6 +11,24 @@
     let n = 0; try { n = +sessionStorage.getItem('dsKabuk') || 0; sessionStorage.setItem('dsKabuk', n + 1); } catch {}
     if (n < 2) { location.replace('index.html?y=' + Date.now() + '#' + k + (k === 'omni' && /^#eposta=/.test(location.hash) ? '/' + location.hash.slice(1) : '')); return; } // at most twice per tab, never a loop; Omnichannel's e-mail address is carried over
   }
+  // Klasik / Sade (decision 882): one choice for the whole panel, kept in this browser; the look itself is the last part of kalip.css.
+  const sadeKoy = () => { let s = false; try { s = localStorage.getItem('dsGorunum') === 'sade'; } catch {} document.documentElement.toggleAttribute('data-sade', s); };
+  const sadeMi = () => document.documentElement.hasAttribute('data-sade');
+  const gorYaz = () => document.querySelectorAll('.ds-gor, .ds-gor2 span').forEach((e) => { e.textContent = sadeMi() ? 'Klasik Görünüm' : 'Sade Görünüm'; });
+  sadeKoy(); addEventListener('storage', (e) => { if (e.key === 'dsGorunum') { sadeKoy(); gorYaz(); } });
+  const gorDegis = () => { try { localStorage.setItem('dsGorunum', sadeMi() ? 'klasik' : 'sade'); } catch {} sadeKoy(); gorYaz(); try { kabuk && kabuk.dsGorunum(); } catch {} };
+  const gorDugme = () => {
+    const sag = document.querySelector('.mhead .sag'), act = document.querySelector('.sb-act'), yap = (sinif, ic) => { const b = document.createElement('button'); b.type = 'button'; b.className = sinif; b.innerHTML = ic; b.onclick = gorDegis; return b; };
+    if (sag && !sag.querySelector('.ds-gor')) sag.prepend(yap('ds-dugme kucuk ds-gor', ''));
+    if (act && !act.querySelector('.ds-gor2')) act.prepend(yap('nv ds-gor2', ic('<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18"/>') + '<span></span>'));
+    gorYaz();
+    // Sade only: the part that was just opened or changed to comes in softly. Tied to the click, so a data refresh never moves the screen.
+    document.addEventListener('click', (e) => { if (!sadeMi() || matchMedia('(prefers-reduced-motion:reduce)').matches || !e.target.closest) return;
+      const kart = e.target.closest('.pf-kart > h3'), satir = e.target.closest('.row [data-ac]'), tz = e.target.closest('.tz-b'), nv = e.target.closest('.side .sb-nav > .nv'), id = satir && satir.closest('.row').id;
+      if (!kart && !satir && !tz && !nv) return;
+      requestAnimationFrame(() => { const hedef = tz ? (tz.parentElement.classList.contains('ac') ? tz.parentElement.querySelector(':scope > .tz-ic') : null) : kart ? (kart.parentElement.classList.contains('kapali') ? null : kart.parentElement.querySelector(':scope > .bkg')) : satir ? (id ? document.getElementById(id) : satir.closest('.row')) : document.querySelector('.wrap');
+        if (hedef && hedef.isConnected && (!satir || hedef.classList.contains('acik'))) hedef.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' }); }); });
+  };
   const ic = (d) => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   const sayfa = /portfoy\.html$/.test(location.pathname) ? 'portfoy' : /tasima\.html$/.test(location.pathname) ? 'tasima' : /omnichannel\.html$/.test(location.pathname) ? 'omni' : 'tahsilat';
   const MOD = [
@@ -536,6 +554,6 @@
         else if (!f && h && +h[1] >= 16 && +h[1] <= 24) k.style.setProperty('line-height', `max(${h[1]}px, var(--ysat, 0px))`, k.style.getPropertyPriority('line-height')); }
       if (k.cssRules && k.cssRules.length) yuru(k.cssRules); } };
     for (const s of document.styleSheets) try { yuru(s.cssRules); } catch {} };
-  const basla = () => { listeYeri(); ayIsareti(); kur(); gorunum(); document.head.appendChild(st3); adlarYukle(); harfKur(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); telefonBoyu(); if (document.readyState !== 'complete') addEventListener('load', telefonBoyu, { once: true }); };
+  const basla = () => { listeYeri(); ayIsareti(); kur(); gorDugme(); gorunum(); document.head.appendChild(st3); adlarYukle(); harfKur(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); telefonBoyu(); if (document.readyState !== 'complete') addEventListener('load', telefonBoyu, { once: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();

@@ -10,8 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=214">
-<script src="moduller.js?v=214"></script>
+<link rel="stylesheet" href="kalip.css?v=215">
+<script src="moduller.js?v=215"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -3234,7 +3234,7 @@ const Isler = (() => {
     d.VPN_FORM = sfrIs(i) ? (QL[isId] ? `[Formu Aç ve Cevapla](${SAYFA}vpn.html?k=${QL[isId]})` : '') : disIs(i) ? (DL[isId] ? `[Formu Aç ve Cevapla](${SAYFA}vpn.html?k=${DL[isId]})` : '') : VL[isId] ? `[Kişileri Yaz ve Onayla](${SAYFA}vpn.html?k=${VL[isId]})` : ''; d.VPN_KISILER = vpnKisiler(isId).map((x) => `- ${x.ad} · ${telYaz(x.telefon)}`).join('\n') || '[Kişi Listesi Yok]';
     d.SMS_FORM = SF[isId] && SMSF[kod] ? `[${SMSF[kod]}](${SAYFA}sms.html?k=${SF[isId]})` : '';
     { const { p, baslik, ek } = smsSecim(i); d.PAKETLER = smsPaketler().map((x) => `- ${smsAd(x.n)}: ${smsTl(x.f)}`).join('\n') || '[Paket Listesi Yok]'; d.PAKET = p ? smsAd(p.n) : '[Paket Yok]'; d.TUTAR = p ? smsTl(p.f) : '[Tutar Yok]'; d.BASLIK = [baslik, ...ek].filter(Boolean).join(', ') || '[Başlık Yok]';
-      d.SMS_ODEME = smsIs(i) ? `Toplu SMS paketiniz (${d.PAKET}, başlık: ${d.BASLIK}), ${S.adim.some((x) => x.is_id === isId && x.baslik === "NAC'a SMS Talebi" && x.durum === 'tamam') ? 'tanımlanmıştır' : 'ödemeniz tamamlandıktan sonra tanımlanacaktır'}.` : ''; }   // decision 826: paid first, defined after
+      d.SMS_ODEME = smsIs(i) ? `Toplu SMS paketiniz (${d.PAKET}, başlık: ${d.BASLIK}), ${(S.tslm || []).some((x) => x.is_id === isId && x.kod === 'sms_tanimlandi') || S.adim.some((x) => x.is_id === isId && x.baslik === "NAC'a SMS Talebi" && x.durum === 'tamam') ? 'tanımlanmıştır' : 'ödemeniz tamamlandıktan sonra tanımlanacaktır'}.` : ''; }   // decision 826: paid first, defined after
     // The Paraşüt page goes as a button named "Ödeme Linki" in a mail and as a named link elsewhere (owner, 21 Dec 2026, decision 630).
     if (/^https:\/\/\S+$/.test(d.PARASUT)) d.PARASUT = `[Ödeme Linki](${d.PARASUT})`;
     // Eğitim ve Teslim (decision 625): the guide of the phone model the firm has, and the form's approval link. A part whose link is missing is left out whole.

@@ -11,8 +11,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0f1535">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=214">
-<script src="adlar.js?v=214" defer></script>
+<script>/* Klasik / Sade (decision 882) */ window.dsGorunum = (y) => { try { if (y) localStorage.setItem('dsGorunum', y); document.documentElement.toggleAttribute('data-sade', localStorage.getItem('dsGorunum') === 'sade'); } catch {} }; dsGorunum(); addEventListener('storage', (e) => { if (e.key === 'dsGorunum') dsGorunum(); });</script>
+<link rel="stylesheet" href="kalip.css?v=215">
+<script src="adlar.js?v=215" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -336,7 +337,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 214;
+  const SURUM = 215;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -662,7 +663,7 @@
     const [plan, yan] = olaylar ? yanKur(mail) : [];
     const yazilan = kutu ? [kutu.value, document.activeElement === kutu] : null; // a redraw must not eat a half-written plan
     const tarih = aralik === 'hafta' ? gunTR(b1, { day: 'numeric', month: 'long' }) + ' – ' + gunTR(new Date(b2 - 1), { day: 'numeric', month: 'long' }) : gunTR(b1, { day: 'numeric', month: 'long', weekday: 'long' });
-    ic.innerHTML = '<header class="b-ust"><div><h1>' + esc(tarih) + '</h1><p class="b-cumle">' + (hata ? 'Günün bilgileri okunamadı. Sayfayı yenileyip yeniden deneyin.' : olaylar ? cumleKur(rows, mail) : 'Günün bilgileri okunuyor…') + '</p></div><div class="b-sag">' + (sonOkuma ? '<small>Güncellendi ' + saat(sonOkuma) + '</small>' : '') +
+    ic.innerHTML = '<header class="b-ust"><div><h1>' + esc(tarih) + '</h1><p class="b-cumle">' + (hata ? 'Günün bilgileri okunamadı. Sayfayı yenileyip yeniden deneyin.' : olaylar ? cumleKur(rows, mail) : 'Günün bilgileri okunuyor…') + '</p></div><div class="b-sag"><button type="button" class="ds-dugme kucuk" data-gor>' + (document.documentElement.hasAttribute('data-sade') ? 'Klasik Görünüm' : 'Sade Görünüm') + '</button>' + (sonOkuma ? '<small>Güncellendi ' + saat(sonOkuma) + '</small>' : '') +
       '<div class="b-sec" role="group" aria-label="Dönem">' + [['bugun', 'Bugün'], ['dun', 'Dün'], ['hafta', 'Son 7 Gün']].map(([k, a]) => '<button type="button" data-ar="' + k + '" aria-pressed="' + (k === aralik) + '">' + a + '</button>').join('') + '</div></div></header>' +
       (olaylar ? paraKur(rows) + '<div class="b-uc"><div class="b-yan">' + mailKur(mail) + plan + '</div>' + akisKur(rows, mail) + yan + '</div>' : '');
     $a('bIpucu').hidden = true;
@@ -795,6 +796,7 @@
     if (e.target.closest('[data-plan], #planForm')) return;
     const y = e.target.closest('[data-y]'); if (y) { // open that conversation in Omnichannel
       window.dsGec('omni').then(() => { try { cerceve['omnichannel.html'].contentWindow.dsYazismaAc(y.dataset.y); } catch {} }); return; }
+    if (e.target.closest('[data-gor]')) { window.dsGorunum(document.documentElement.hasAttribute('data-sade') ? 'klasik' : 'sade'); return bugunBoya(); }
     const g = e.target.closest('[data-git]'); if (g) window.dsGec(g.dataset.git);
   });
   $a('bugunIc').addEventListener('change', (e) => {
