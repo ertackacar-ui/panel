@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#0f1535">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
 <script>/* Klasik / Sade (decision 882) */ window.dsGorunum = (y) => { try { if (y) localStorage.setItem('dsGorunum', y); document.documentElement.toggleAttribute('data-sade', localStorage.getItem('dsGorunum') === 'sade'); } catch {} }; dsGorunum(); addEventListener('storage', (e) => { if (e.key === 'dsGorunum') dsGorunum(); });</script>
-<link rel="stylesheet" href="kalip.css?v=219">
-<script src="adlar.js?v=219" defer></script>
+<link rel="stylesheet" href="kalip.css?v=220">
+<script src="adlar.js?v=220" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -337,7 +337,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 219;
+  const SURUM = 220;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -672,16 +672,18 @@
   };
   // ---- Şirket Özeti (decision 884): the manager's screen with charts; drawn by genel.js, its figures come from panel_genel, which answers only the manager ----
   let gDon = 'ay', gNo = 0, gVeri = null, gYuk = null; const G_VERI = {};
-  const genelBoya = () => { if (ekran !== 'genel') return; $a('bIpucu').hidden = true; if (window.dsGenel) window.dsGenel.ciz($a('bugunIc'), gVeri, { para, gizli, esc, acik: acikG }, gDon); else $a('bugunIc').innerHTML = '<p>Sayılar okunuyor…</p>'; };
+  const genelBoya = (oyna) => { if (ekran !== 'genel') return; $a('bIpucu').hidden = true; if (window.dsGenel) window.dsGenel.ciz($a('bugunIc'), gVeri, { para, gizli, esc, acik: acikG }, gDon, oyna === true); else $a('bugunIc').innerHTML = '<p>Sayılar okunuyor…</p>'; };
   const genelCiz = async (sessiz) => {
-    const ben = ++gNo, d = gDon; if (!sessiz) { gVeri = G_VERI[d] || null; genelBoya(); }
+    const ben = ++gNo, d = gDon; let oynadi = 0; const goster = () => { genelBoya(!sessiz && !oynadi && !!(gVeri && gVeri.bas)); if (gVeri && gVeri.bas) oynadi = oynadi || Date.now(); }; // the movement plays once per opening or period
+    if (!sessiz) { gVeri = G_VERI[d] || null; if (window.dsGenel) goster(); else genelBoya(); }
     try {
       await (gYuk = gYuk || new Promise((r, h) => { const s = document.createElement('script'); s.src = 'genel.js?v=' + SURUM; s.onload = r; s.onerror = () => { gYuk = null; h(); }; document.head.append(s); }));
-      if (!sessiz && ben === gNo) genelBoya();
+      if (!sessiz && ben === gNo && !oynadi) goster();
       const r = await fetch(SUPA + '/rest/v1/rpc/panel_genel', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + jeton() }, body: JSON.stringify({ p_donem: d }) });
-      if (!r.ok) throw 0; G_VERI[d] = await r.json() || {}; if (ben !== gNo) return; gVeri = G_VERI[d];
+      if (!r.ok) throw 0; const yeni = await r.json() || {}, ayni = JSON.stringify(yeni) === JSON.stringify(G_VERI[d]); G_VERI[d] = yeni; if (oynadi && !ayni) await new Promise((c) => setTimeout(c, Math.max(0, 1300 - (Date.now() - oynadi))));
+      if (ben !== gNo) return; gVeri = yeni; if (ayni && document.querySelector('.gn-dort')) return;
     } catch { if (ben !== gNo || sessiz) return; gVeri = undefined; }
-    genelBoya();
+    goster();
   };
   let gBoy = 0; new ResizeObserver(() => { clearTimeout(gBoy); gBoy = setTimeout(() => { if (ekran === 'genel' && bugunMu() && window.dsGenel) window.dsGenel.boy(); }, 120); }).observe($a('bugun'));
   // the menu row is only for the manager: the module pages read dsRol (moduller.js); the server refuses everyone else in any case
@@ -801,7 +803,7 @@
     const z = e.target.closest('[data-suz]'); if (z) { suz = z.dataset.suz; bugunBoya(); return; }
     const gd = e.target.closest('[data-gnd]'); if (gd) { if (gd.dataset.gnd !== gDon) { gDon = gd.dataset.gnd; genelCiz(); } return; }
     const gy = e.target.closest('[data-gny]'); if (gy) { window.dsGenel.yuzde(gy.dataset.gny === '1'); return; }
-    if (e.target.closest('[data-gnr]')) { print(); return; }
+    if (e.target.closest('[data-gnr]')) { window.dsGenel.rapor(() => print()); return; }
     if (e.target.closest('[data-not]')) { window.dsBugun(true, 'not'); return; }
     const b = (s) => e.target.closest('[' + s + ']'), sat = e.target.closest('[data-nduz]'), sid = sat && sat.dataset.nduz;
     let n;
