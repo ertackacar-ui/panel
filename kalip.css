@@ -353,6 +353,28 @@ input, select, textarea, button { font-family: inherit; }
   td.sabit, th.sabit { position: static !important; box-shadow: none !important; }
 }
 
+/* ==================== five small movements (decision 890), for both looks; what starts them is in moduller.js ==================== */
+@keyframes ds-don { to { transform: rotate(1turn); } } @keyframes ds-ciz { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -2px 0 0); } } @keyframes ds-gel { from { opacity: 0; transform: translateY(45%); } }
+/* 1 a pressed button that is working: a turning ring before its words · 2 done: "Gönderildi ✓" or "Kopyalandı ✓" stands over the button for a moment */
+button.ds-bekler { position: relative; } button.ds-bekler:not(.ds-simge)::before { content: ""; display: inline-block; flex: none; width: 13px; height: 13px; margin-right: 8px; vertical-align: -2px; box-sizing: border-box; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: ds-don .7s linear infinite; }
+button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { content: attr(data-ds-tamam); position: absolute; inset: -1px; z-index: 2; display: grid; place-items: center; min-width: max-content; padding: 0 10px; border-radius: inherit; background: var(--good); color: #fff; font: 500 14px/20px "Google Sans", system-ui, sans-serif; white-space: nowrap; animation: ds-gel .24s cubic-bezier(.23, 1, .32, 1); }
+:root:is([data-theme="dark"], [data-koyu]) button[data-ds-tamam]::after { color: #0F1C2E; }
+/* a notice of success: the tick is drawn */
+:is(#toast, #note).ds-ok::before { content: ""; display: inline-block; flex: none; width: 16px; height: 16px; margin-right: 8px; vertical-align: -3px; background: currentColor; -webkit-mask: var(--ds-tik) center / contain no-repeat; mask: var(--ds-tik) center / contain no-repeat; animation: ds-ciz .34s .08s cubic-bezier(.65, 0, .35, 1) backwards; }
+:root { --ds-tik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.6l3.3 3.3L13 4.8'/%3E%3C/svg%3E"); }
+/* 3 tick boxes: the tick is drawn when it is set */
+:where(.wrap, dialog, #bugun .b-pl) input[type="checkbox"]:not([role="switch"], .n-sat *) { appearance: none; -webkit-appearance: none; box-sizing: border-box; flex: none; width: 18px !important; height: 18px !important; padding: 0 !important; min-height: 0; display: inline-grid; place-items: center; border: 1.5px solid var(--muted); border-radius: 5px; background: transparent; cursor: pointer; vertical-align: -4px; transition: background .14s, border-color .14s; }
+:where(.wrap, dialog, #bugun .b-pl) input[type="checkbox"]:not([role="switch"], .n-sat *):is(:checked, :indeterminate) { background: var(--send) !important; border-color: var(--send) !important; }
+:where(.wrap, dialog, #bugun .b-pl) input[type="checkbox"]:not([role="switch"], .n-sat *):is(:checked, :indeterminate)::before { content: ""; width: 12px; height: 12px; background: var(--send-fg); -webkit-mask: var(--ds-tik) center / contain no-repeat; mask: var(--ds-tik) center / contain no-repeat; }
+:where(.wrap, dialog, #bugun .b-pl) input[type="checkbox"]:not([role="switch"], .n-sat *):indeterminate::before { -webkit-mask: none; mask: none; height: 2px; border-radius: 1px; }
+:where(.wrap, dialog, #bugun .b-pl) input[type="checkbox"].ds-yeniTik::before { animation: ds-ciz .22s cubic-bezier(.65, 0, .35, 1) backwards; }
+:where(.wrap, dialog, #bugun .b-pl) input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
+#bugun .n-sat input[type="checkbox"].ds-yeniTik::after { animation: ds-ciz .22s cubic-bezier(.65, 0, .35, 1) backwards; }
+/* 4 e-mail that arrived while another screen was open */
+.side .md-grp a.nv.ds-yeni { position: relative; } .side .md-grp a.nv.ds-yeni::after { content: ""; width: 8px; height: 8px; margin-left: auto; border-radius: 50%; background: var(--tk1); flex: none; animation: ds-gel .3s cubic-bezier(.23, 1, .32, 1); }
+.app.dar .side .md-grp a.nv.ds-yeni::after { position: absolute; top: 5px; left: 28px; margin: 0; }
+@media (prefers-reduced-motion: reduce) { :is(button.ds-bekler)::before { animation-duration: 2.4s; } button[data-ds-tamam]::after, :is(#toast, #note).ds-ok::before, input[type="checkbox"].ds-yeniTik::before, .side .md-grp a.nv.ds-yeni::after { animation: none; } }
+
 /* ==================== SADE: the second look (owner, 30 Dec 2026, decision 882) ====================
    One program, two looks. "Klasik" is everything above and stays as it is; every rule below starts with :root[data-sade], which moduller.js and
    ana.html set from localStorage "dsGorunum". Since 31 Dec 2026 (decision 886) it follows Şirket Özeti and the examples the owner sent: cream ground, white
@@ -428,6 +450,7 @@ input, select, textarea, button { font-family: inherit; }
 :root[data-sade] .mhead .mod.mod.mod { font-size: 32px !important; font-weight: 700 !important; letter-spacing: -.02em !important; }
 :root[data-sade] #dsGeri { box-shadow: none !important; border-color: transparent !important; background: var(--a-yuz) !important; }
 :root[data-sade] :is(.wrap, dialog) :is(input:not([type=checkbox], [type=radio], [type=range], [type=file]), select, textarea):not([class^="o-"]) { border-radius: 12px !important; }
+:root[data-sade] .mhead.mhead :is(#gizle2, #tema2, #ayar2, .tog):hover { background: var(--s-sec) !important; color: var(--fg) !important; }
 /* Bugün or Not Defterim is on top: the screen underneath is not marked */
 :root[data-sade].ds-ustte.ds-ustte .side .sb-nav.sb-nav > .nv[aria-current="true"] { background: none !important; color: var(--muted) !important; }
 :root[data-sade].ds-ustte.ds-ustte .side .sb-nav.sb-nav::before { display: none; }

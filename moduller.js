@@ -48,6 +48,29 @@
   const ac = (v) => { const b = document.querySelector('.nv[data-v="' + v + '"]'); if (b && (b.offsetParent || v === 'asistan')) { b.click(); return true; } };
   const ac2 = (v) => { if (ac(v)) return; let n = 0; const t = setInterval(() => { if (ac(v) || ++n > 60) clearInterval(t); }, 250); };
   window.dsAc = ac2; // the shell opens a screen of this page (Satış) through this
+
+  // ---- five small movements for every module (owner, 31 Dec 2026, decision 890). They only watch what the modules already do: a pressed button that is
+  // disabled is working, a notice that says "gönderildi" or "kopyalandı" is a success. No text of a button is ever changed; the looks are in kalip.css.
+  const durgun = () => matchMedia('(prefers-reduced-motion: reduce)').matches, YOLU = 'cubic-bezier(.23,1,.32,1)';
+  let basilan = null, basZaman = 0;
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button:not(.nv, .sf)'); if (!b) return; basilan = b; basZaman = Date.now();
+    setTimeout(() => { if (!b.isConnected || !b.disabled || b.classList.contains('ds-bekler')) return; b.classList.add('ds-bekler'); const g = new MutationObserver(() => { if (!b.disabled) { b.classList.remove('ds-bekler'); g.disconnect(); } }); g.observe(b, { attributes: true, attributeFilter: ['disabled'] }); }, 60); }, true);
+  const OLUMLU = /(gönderildi|kopyalandı|kaydedildi|eklendi|güncellendi|tamamlandı|işlendi|yazıldı|silindi|oluşturuldu)(?![a-zçğıöşü])/i, OLUMSUZ = /(medi|madı|amadı|emedi|hata|olmadı|bulunamadı|deneyin|önce )/i;
+  window.dsTamam = (b, yazi) => { if (!b || !b.isConnected || !b.offsetWidth) return; b.dataset.dsTamam = yazi; clearTimeout(b._dsT); b._dsT = setTimeout(() => { delete b.dataset.dsTamam; }, 1600); };
+  const bildirim = (k) => { const oku = () => { const t = k.textContent.trim(), iyi = !!t && !k.hidden && OLUMLU.test(t) && !OLUMSUZ.test(t); if (!iyi) { k.classList.remove('ds-ok'); k._dsS = ''; return; } if (k._dsS === t) return; k._dsS = t; k.classList.remove('ds-ok'); void k.offsetWidth; k.classList.add('ds-ok');
+      const g = /kopyaland/i.test(t) ? 'Kopyalandı ✓' : /gönderildi/i.test(t) ? 'Gönderildi ✓' : ''; if (g && basilan && Date.now() - basZaman < 3e4) { window.dsTamam(basilan, g); basilan = null; } };
+    new MutationObserver(oku).observe(k, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); };
+  // a count in the menu that goes up: the row's icon swings once like a bell; e-mail that arrives leaves a dot on Omnichannel until it is opened
+  const zil = (a) => { if (!a || durgun()) return; const s = a.querySelector('svg'); if (s) s.animate({ transform: [0, 16, -13, 9, -6, 3, 0].map((d) => 'rotate(' + d + 'deg)') }, { duration: 780, easing: 'ease-in-out' }); };
+  window.dsZil = (k) => { const a = document.querySelectorAll('.md-grp a[data-md]')[MOD.findIndex((m) => m.k === k)]; if (!a || a.classList.contains('ds-on')) return; a.classList.add('ds-yeni'); zil(a); };
+  const sayaclar = () => { const son = new WeakMap(), hazirZ = Date.now() + 6000, sayi = (e) => { const n = parseInt(e.textContent.replace(/\D/g, ''), 10); return isNaN(n) ? 0 : n; }, K = [...document.querySelectorAll('.side .sb-nav > .nv')];
+    const bak = () => K.forEach((a) => { const e = a.querySelector('em, .say, .n, small'); if (!e) return; const n = sayi(e), o = son.get(a); son.set(a, n); if (o == null || n <= o || Date.now() < hazirZ) return; zil(a); if (!durgun()) e.animate({ transform: ['scale(1)', 'scale(1.45)', 'scale(1)'] }, { duration: 420, easing: YOLU }); }); bak();
+    let t = 0; const g = new MutationObserver(() => { cancelAnimationFrame(t); t = requestAnimationFrame(bak); }); K.forEach((a) => g.observe(a, { childList: true, characterData: true, subtree: true })); };
+  document.addEventListener('change', (e) => { const c = e.target; if (c.type === 'checkbox') c.classList.toggle('ds-yeniTik', c.checked); }, true);
+  // sun and moon: the new sign turns in
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('#tema, #tema2, #pfTema'); if (!b || durgun()) return; requestAnimationFrame(() => { const s = [...b.querySelectorAll('svg')].find((x) => x.getClientRects().length); if (s) s.animate({ transform: ['rotate(-110deg) scale(.4)', 'none'], opacity: [0, 1] }, { duration: 420, easing: YOLU }); }); });
+  const hareketKur = () => { document.querySelectorAll('#toast, #note').forEach(bildirim); sayaclar(); };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', hareketKur) : hareketKur();
   let kabuk = null; try { if (window.parent !== window && window.parent.dsGec) kabuk = window.parent; } catch {}
   // Pages reached by a link: which module key each one is, for the shell.
   const SAYFA = { '': 'tahsilat', 'index.html': 'tahsilat', 'tahsilat.html': 'tahsilat', 'portfoy.html': 'portfoy', 'tasima.html': 'tasima', 'omnichannel.html': 'omni' };
@@ -478,7 +501,7 @@
   const isaretle = () => {
     if (kabuk && kabuk.dsIz) { izBirak(); kabuk.dsGeriCiz(); }
     const k = bugunAcik || simdiki();
-    document.querySelectorAll('.md-grp a[data-md]').forEach((a) => a.classList.toggle('ds-on', MOD[a.dataset.md].k === k));
+    document.querySelectorAll('.md-grp a[data-md]').forEach((a) => { const ac = MOD[a.dataset.md].k === k; a.classList.toggle('ds-on', ac); if (ac && a.classList.contains('ds-yeni')) a.classList.remove('ds-yeni'); }); // a remove() that changes nothing still counts as a mutation and would call this again without end
     if (document.documentElement.classList.contains('ds-ustte') !== (k === 'bugun' || k === 'not' || k === 'genel' || k === 'asistan')) document.documentElement.classList.toggle('ds-ustte');
     const mod = document.querySelector('.mhead .mod');
     if (mod && (k === 'asistan' || (sayfa === 'tahsilat' && mod.textContent === 'Asistan'))) { const ad = AD[k]; if (mod.textContent !== ad) mod.textContent = ad; }

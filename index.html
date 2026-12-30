@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#0f1535">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
 <script>/* Klasik / Sade (decision 882) */ window.dsGorunum = (y) => { try { if (y) localStorage.setItem('dsGorunum', y); document.documentElement.toggleAttribute('data-sade', localStorage.getItem('dsGorunum') === 'sade'); } catch {} }; dsGorunum(); addEventListener('storage', (e) => { if (e.key === 'dsGorunum') dsGorunum(); });</script>
-<link rel="stylesheet" href="kalip.css?v=220">
-<script src="adlar.js?v=220" defer></script>
+<link rel="stylesheet" href="kalip.css?v=221">
+<script src="adlar.js?v=221" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -337,7 +337,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 220;
+  const SURUM = 221;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -762,7 +762,7 @@
   let sonEsitleme = 0;
   const epostaEsitle = async () => {
     const tok = jeton(); if (!tok || Date.now() - sonEsitleme < 12e4) return; sonEsitleme = Date.now();
-    try { const r = await fetch(SUPA + '/functions/v1/omnichannel-eposta', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + tok }, body: '{}' }); const j = await r.json(); if (j.yeni > 0 && document.body.classList.contains('bugunAcik')) bugunCiz(true); } catch {}
+    try { const r = await fetch(SUPA + '/functions/v1/omnichannel-eposta', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + tok }, body: '{}' }); const j = await r.json(); if (j.yeni > 0) { for (const f of document.querySelectorAll('iframe')) try { f.contentWindow.dsZil && f.contentWindow.dsZil('omni'); } catch {} if (document.body.classList.contains('bugunAcik')) bugunCiz(true); } } catch {}
   };
   setInterval(() => { if (!document.body.classList.contains('bugunAcik') || document.hidden) return; if (ekran === 'genel') genelCiz(true); else if (ekran !== 'not') { bugunCiz(true); epostaEsitle(); } else if (!document.activeElement.closest('#notForm, .n-ac')) notCiz(); }, 18e4);
   // Not signed in: the module's sign-in form must stay in sight, so Bugün waits and opens by itself after the sign-in (owner's phone, 19 Dec 2026)
@@ -777,10 +777,11 @@
   $a('bugunIc').addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.ak; if (k) e.target.open ? acikG.add(k) : acikG.delete(k); }, true);
   // the screen sits to the right of the active module's side menu, whatever its width (wide, narrow, phone rail)
   const solAyarla = () => { try { const s = acik && acik.contentDocument.querySelector('.side'); const w = s ? Math.round(s.getBoundingClientRect().width) : 0; document.body.style.setProperty('--sol', w + 'px'); document.body.classList.toggle('menuAcik', w > 0 && matchMedia('(max-width: 899px)').matches); } catch {} };
+  $a('bugunIc').addEventListener('change', (e) => { if (e.target.type === 'checkbox') e.target.classList.toggle('ds-yeniTik', e.target.checked); }, true); // the tick is drawn (kalip.css)
   // phone: the menu lives in the module page under this screen; its button here opens that one
   $a('bMenu').onclick = () => { try { acik.contentDocument.getElementById('mMenu').click(); } catch {} };
   // the theme belongs to the module pages; this button presses the one in the page under this screen, and the shell follows as always
-  $a('bTema').onclick = () => { try { acik.contentDocument.querySelector('#tema2, #tema, #pfTema').click(); } catch {} temaKoy(); };
+  $a('bTema').onclick = () => { try { acik.contentDocument.querySelector('#tema2, #tema, #pfTema').click(); } catch {} temaKoy(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(() => { const s = [...$a('bTema').querySelectorAll('svg')].find((x) => x.getClientRects().length); if (s) s.animate({ transform: ['rotate(-110deg) scale(.4)', 'none'], opacity: [0, 1] }, { duration: 420, easing: 'cubic-bezier(.23,1,.32,1)' }); }); };
   let solGozcu = null;
   window.dsSol = () => { solAyarla(); try { solGozcu && solGozcu.disconnect(); solGozcu = new ResizeObserver(solAyarla); solGozcu.observe(acik.contentDocument.querySelector('.side')); } catch {} };
   window.dsEkran = () => ekran;
