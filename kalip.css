@@ -491,8 +491,18 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 :root[data-sade] #bugun .b-cumle { font-size: 16px; line-height: 25px; margin-top: 10px; }
 :root[data-sade] #bugun .b-bas h2, :root[data-sade] #bugun .b-para h2 { font-size: 19px; line-height: 26px; font-weight: 700; letter-spacing: -.012em; }
 :root[data-sade] #bugun .b-uc { order: 1; } :root[data-sade] #bugun .b-para { order: 2; }
-:root[data-sade] #bugun .b-uc > .b-yan:last-child:not(:first-child) { order: -1; }
+:root[data-sade] #bugun .b-uc:not(.b-yeni) > .b-yan:last-child:not(:first-child) { order: -1; }
 :root[data-sade] #bugun .b-k .b-bas h2::before { display: none; }
+/* the lower half of the new Bugün (decision 891): two columns, tighter rows, lines that stop before the edge */
+:root[data-sade] #bugun .b-yeni { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } :root[data-sade] #bugun .b-yeni > .b-yan { grid-column: auto; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start; order: 0; }
+:root[data-sade] #bugun .b-yeni .ds-bolum { border-radius: 22px; padding-bottom: 8px; } :root[data-sade] #bugun .b-yeni .b-bas { padding: 18px 22px 10px; } :root[data-sade] #bugun .b-yeni .b-bas h2 { white-space: nowrap; }
+:root[data-sade] #bugun .b-yeni :is(.b-sat, .b-saat, .b-pl li, .b-yok) { border-top: 0; position: relative; } :root[data-sade] #bugun .b-yeni :is(.b-sat, .b-pl li, .b-yok) { padding-left: 22px; padding-right: 22px; }
+:root[data-sade] #bugun .b-yeni :is(.b-sat + .b-sat, .b-saat + .b-saat, .b-pl li + li)::before { content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 1px; background: var(--a-cizgi); }
+:root[data-sade] #bugun .b-yeni .b-m { padding-top: 9px; padding-bottom: 9px; } :root[data-sade] #bugun .b-yeni .b-suz { margin: 0 22px 4px; }
+:root[data-sade] #bugun .b-yeni .b-saat { padding: 4px 0; } :root[data-sade] #bugun .b-yeni .b-saat > time { padding: 8px 0 0 22px; } :root[data-sade] #bugun .b-yeni .b-o { padding: 5px 22px 5px 4px; } :root[data-sade] #bugun .b-yeni .b-plan form { padding: 0 22px 10px; }
+@media (max-width: 1150px) { :root[data-sade] #bugun .b-yeni { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 899px) { :root[data-sade] #bugun .b-yeni, :root[data-sade] #bugun .b-yeni > .b-yan { gap: 16px; } :root[data-sade] #bugun .b-yeni .b-bas { padding: 16px 16px 8px; flex-wrap: wrap; gap: 0 10px; } :root[data-sade] #bugun .b-yeni .b-bas:has(.ds-bag) small { order: 3; flex-basis: 100%; } :root[data-sade] #bugun .b-yeni :is(.b-sat, .b-pl li, .b-yok) { padding-left: 16px; padding-right: 16px; }
+  :root[data-sade] #bugun .b-yeni :is(.b-sat + .b-sat, .b-saat + .b-saat, .b-pl li + li)::before { left: 16px; right: 16px; } :root[data-sade] #bugun .b-yeni .b-suz { margin: 0 16px 4px; } :root[data-sade] #bugun .b-yeni .b-saat > time { padding: 8px 16px 0; } :root[data-sade] #bugun .b-yeni .b-o { padding: 5px 16px; } :root[data-sade] #bugun .b-yeni .b-plan form { padding: 0 16px 10px; } }
 @media (max-width: 899px) { :root[data-sade] #bugun .b-ust h1 { font-size: 32px; } :root[data-sade] #bugunIc { gap: 18px; } :root[data-sade] #bugun .b-cumle { font-size: 16px; line-height: 25px; } :root[data-sade] .mhead .mod.mod.mod { font-size: 20px !important; } :root[data-sade] .pf-fh { padding: 18px 16px !important; } }
 /* Omnichannel */
 :root[data-sade] .wrap :is(.o-pan, .o-kut, .o-sk) { border-color: transparent !important; border-radius: 18px !important; background: var(--surface) !important; box-shadow: var(--s-gol) !important; }

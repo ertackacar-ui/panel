@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#0f1535">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
 <script>/* Klasik / Sade (decision 882) */ window.dsGorunum = (y) => { try { if (y) localStorage.setItem('dsGorunum', y); document.documentElement.toggleAttribute('data-sade', localStorage.getItem('dsGorunum') === 'sade'); } catch {} }; dsGorunum(); addEventListener('storage', (e) => { if (e.key === 'dsGorunum') dsGorunum(); });</script>
-<link rel="stylesheet" href="kalip.css?v=221">
-<script src="adlar.js?v=221" defer></script>
+<link rel="stylesheet" href="kalip.css?v=222">
+<script src="adlar.js?v=222" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -266,7 +266,7 @@
   @media (max-width: 899px) { .b-ic { padding: 18px 16px 36px; gap: 18px; } .b-uc, .b-yan { gap: 16px; } .b-ust h1 { font-size: 20px; } .b-ust > div:first-child { flex-basis: 100%; } .b-cumle { font-size: 16px; }
     .b-para > div { padding: 18px 16px; } .b-rk { font-size: 28px; } .b-eks span:nth-child(even):not(.on) { visibility: hidden; } .b-sag { flex-wrap: wrap; gap: 6px 14px; } .b-sec button { padding: 7px 12px; }
     .b-bas, .b-plan form { padding-left: 16px; padding-right: 16px; } .b-suz { margin: 0 16px 12px; } .b-sat, .b-pl li, .b-yok { padding-left: 16px; padding-right: 16px; }
-    .b-saat { grid-template-columns: 1fr; } .b-saat > time { padding: 8px 16px 0; font-weight: 600; } .b-o { padding: 8px 16px; } .b-ic2 { margin: 2px 16px 8px 32px; } .b-ay dd { font-size: 14px; } }
+    .b-pl li { grid-template-columns: 20px minmax(0, 1fr) fit-content(38%); } .b-pl small { white-space: normal; text-align: right; } .b-saat { grid-template-columns: 1fr; } .b-saat > time { padding: 8px 16px 0; font-weight: 600; } .b-o { padding: 8px 16px; } .b-ic2 { margin: 2px 16px 8px 32px; } .b-ay dd { font-size: 14px; } }
   @media (prefers-reduced-motion: reduce) { iframe, #cubuk, #asis, #asisArka { transition: none !important; } }
   /* v5 text roles and inks (owner's brief 23 Dec 2026, decision 665); the same scale moduller.js gives the module pages.
      page 28/36 400 · section 20/28 500 · title 16/24 500 · body 16/24 400 · data 14/20 400 · control 14/20 500 · meta 13/18 400 · total 32/40 500.
@@ -337,7 +337,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 221;
+  const SURUM = 222;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -641,7 +641,7 @@
   };
   const yanKur = (mail) => {
     const d = durum || {}, gunStr = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' }), l = [];
-    const ekle = (hedef, ad, alt, yan, gec) => l.push('<button type="button" class="b-sat b-w" ' + hedef + '><b class="b-tek">' + esc(ad) + '</b><em class="' + (gec ? 'gec' : '') + '">' + esc(yan) + '</em><small class="b-tek">' + esc(alt) + '</small></button>');
+    const L2 = [], ekle = (hedef, ad, alt, yan, gec) => { const h = '<button type="button" class="b-sat b-w" ' + hedef + '><b class="b-tek">' + esc(ad) + '</b><em class="' + (gec ? 'gec' : '') + '">' + esc(yan) + '</em><small class="b-tek">' + esc(alt) + '</small></button>'; l.push(h); L2.push([/^Acil/.test(yan) ? 0 : gec ? 1 : 2, h]); };
     const onayli = (d.teklifler || []).filter((x) => x.onay);
     onayli.forEach((x) => ekle('data-git="satis"', x.firma || 'Teklif', 'Müşteri teklifi onayladı, işi açabilirsiniz' + (x.no ? ' · ' + x.no : ''), once(x.onay.zaman), true));
     (d.bekleyen || []).filter((x) => x.benim).forEach((x) => ekle('data-git="portfoy"', x.firma || x.is, 'Sıra sizde: ' + x.adim, x.gun ? x.gun + ' gündür' : 'Bugün', x.gun > 2));
@@ -650,34 +650,48 @@
     const b = (mail && mail.bekleyen) || []; b.forEach((x) => ekle('data-y="' + esc(x.y) + '"', x.firma || x.kim, konuT(x.konu), (x.acil ? 'Acil · ' : '') + once(x.z), x.acil || Date.now() - new Date(x.z) > 864e5));
     const fazla = mail ? mail.bekleyen_n - b.length : 0, dig = {}; (d.bekleyen || []).filter((x) => !x.benim).forEach((x) => { (dig[x.kisi] = dig[x.kisi] || []).push(x); });
     const ekip = Object.entries(dig).map(([k, a]) => '<button type="button" class="b-sat b-w" data-git="portfoy"><b class="b-tek">' + esc(k) + '</b><em>' + a.length + ' iş</em><small class="b-tek">' + esc(a.slice(0, 2).map((x) => (x.firma ? x.firma + ': ' : '') + x.adim).join(' · ')) + '</small></button>').join('');
+    const ekipK = ekip ? '<section class="ds-bolum b-k"><div class="b-bas"><h2>Ekipte Bekleyen İşler</h2></div>' + ekip + '</section>' : '';
     const st = d.stok || {}, kendi = (planlar || []).filter((x) => x.tur !== 'not' && (x.durum === 'tamam' ? new Date(x.bitis) >= new Date(gunStr + 'T00:00:00+03:00') : x.tarih <= gunStr)).map((x) => '<li class="' + (x.bitti ? 'bitti' : '') + '"><input type="checkbox" data-plan="' + esc(x.id) + '"' + (x.bitti ? ' checked' : '') + ' aria-label="Tamamlandı"><span>' + esc(x.metin) + '</span><small>' + (x.durum === 'bekliyor' ? esc(x.bekleyen || 'Cevap Bekleniyor') + ' ' : x.tarih < gunStr && !x.bitti ? 'Önceki Günden ' : '') + '<button type="button" class="ds-bag tehlike" data-plansil="' + esc(x.id) + '">Sil</button></small></li>').join('');
     return ['<section class="ds-bolum b-k b-plan"><div class="b-bas"><h2>Not Defterim</h2><small>Bugün</small><button type="button" class="ds-bag" data-not>Tümünü Aç</button></div><form id="planForm"><input type="text" id="planYeni" maxlength="300" placeholder="Bugün ne yapacaksınız?" aria-label="Yeni Plan"><button class="ds-dugme ana">Ekle</button></form>' + (kendi ? '<ul class="b-pl">' + kendi + '</ul>' : '') + '</section>',
       '<div class="b-yan"><section class="ds-bolum b-k"><div class="b-bas"><h2>Sizi Bekleyenler</h2></div>' + (l.join('') || '<p class="b-yok">Bekleyen e-posta, iş ya da teklif yok.</p>') +
       (fazla > 0 ? '<button type="button" class="b-sat" data-git="omni"><span class="ds-bag">Cevap bekleyen ' + fazla + ' e-posta daha</span></button>' : '') + '</section>' +
-      (ekip ? '<section class="ds-bolum b-k"><div class="b-bas"><h2>Ekipte Bekleyen İşler</h2></div>' + ekip + '</section>' : '') +
-      (st.toplam ? '<section class="ds-bolum b-k"><div class="b-bas"><h2>Stok</h2><small>Depoda ' + st.depo + ' · Müşteride ' + st.musteri + (st.yolda ? ' · Kargo Sürecinde ' + st.yolda : '') + (st.servis ? ' · Serviste ' + st.servis : '') + '</small><button type="button" class="ds-bag" data-git="portfoy">Aç</button></div></section>' : '') + '</div>'];
+      ekipK +
+      stokK(st) + '</div>', { L2, fazla, ekipK, stok: stokK(st) }];
+  };
+  const stokK = (st) => (st.toplam ? '<section class="ds-bolum b-k"><div class="b-bas"><h2>Stok</h2><small>Depoda ' + st.depo + ' · Müşteride ' + st.musteri + (st.yolda ? ' · Kargo Sürecinde ' + st.yolda : '') + (st.servis ? ' · Serviste ' + st.servis : '') + '</small><button type="button" class="ds-bag" data-git="portfoy">Aç</button></div></section>' : '');
+  // Sade: the upper half of Bugün, drawn by genel.js (decision 891). The figures are the same ones Klasik shows in paraKur and yanKur.
+  let bekHep = false, bOyna = true;
+  const ustKur = (rows, mail, par) => {
+    const seri = (akisV && akisV.seri) || [], pr = (durum && durum.para) || {}, gorur = seri.some((x) => x.n) || pr.ay_tahsilat != null, od = rows.filter((x) => x.tur === 'odeme'), dolu = seri.slice(0, -1).filter((x) => x.n), benim = ((durum && durum.bekleyen) || []).filter((x) => x.benim), b = (mail && mail.bekleyen) || [];
+    const L = par.L2.slice().sort((x, y) => x[0] - y[0]).map((x) => x[1]), SON = 6, liste = bekHep || L.length <= SON + 1 ? L : L.slice(0, SON);
+    const daha = (liste.length < L.length ? '<button type="button" class="gn-git" data-bekhep>Hepsini Göster (' + L.length + ')</button>' : '') + (par.fazla > 0 ? '<button type="button" class="gn-git" data-git="omni">Cevap bekleyen ' + par.fazla + ' e-posta daha</button>' : '');
+    window.dsGenel.bugun($a('bUst'), { seri: gorur ? seri : [], giren: od.reduce((s, x) => s + Number(x.tutar || 0), 0), odeme: od.length, ort: dolu.length ? dolu.reduce((s, x) => s + Number(x.giren), 0) / dolu.length : 0, bosPara: { bugun: 'Bugün henüz ödeme gelmedi', dun: 'Dün ödeme gelmedi', hafta: 'Son yedi günde ödeme gelmedi' }[aralik],
+      alacak: gorur ? pr.alacak : null, borclu: pr.borclu, ay: gorur && pr.ay_tahsilat != null ? [Number(pr.ay_tahsilat || 0), Number(pr.ay_gider || 0)] : null, is: benim.length, isGec: benim.filter((x) => x.gun > 2).length,
+      mail: mail ? mail.bekleyen_n : null, mailEski: b.length ? once(b.reduce((a, x) => new Date(x.z) < new Date(a) ? x.z : a, b[0].z)) : '', liste, dahaHTML: daha ? '<div class="gn-dh">' + daha + '</div>' : '' }, { para, gizli, esc, acik: acikG }, bOyna); bOyna = false;
   };
   const bugunBoya = () => {
     if (ekran === 'not') return notBoya();
     if (ekran === 'genel') return genelBoya();
     const ic = $a('bugunIc'), [b1, b2] = sinir(), rows = olaylar || [], mail = akisV && akisV.mail, kutu = $a('planYeni');
-    const [plan, yan] = olaylar ? yanKur(mail) : [];
+    const [plan, yan, par] = olaylar ? yanKur(mail) : [], yeniD = !!(olaylar && window.dsGenel && document.documentElement.hasAttribute('data-sade'));
     const yazilan = kutu ? [kutu.value, document.activeElement === kutu] : null; // a redraw must not eat a half-written plan
     const tarih = aralik === 'hafta' ? gunTR(b1, { day: 'numeric', month: 'long' }) + ' – ' + gunTR(new Date(b2 - 1), { day: 'numeric', month: 'long' }) : gunTR(b1, { day: 'numeric', month: 'long', weekday: 'long' });
     ic.innerHTML = '<header class="b-ust"><div><h1>' + esc(tarih) + '</h1><p class="b-cumle">' + (hata ? 'Günün bilgileri okunamadı. Sayfayı yenileyip yeniden deneyin.' : olaylar ? cumleKur(rows, mail) : 'Günün bilgileri okunuyor…') + '</p></div><div class="b-sag"><button type="button" class="ds-dugme kucuk" data-gor>' + (document.documentElement.hasAttribute('data-sade') ? 'Klasik Görünüm' : 'Sade Görünüm') + '</button>' + (sonOkuma ? '<small>Güncellendi ' + saat(sonOkuma) + '</small>' : '') +
       '<div class="b-sec" role="group" aria-label="Dönem">' + [['bugun', 'Bugün'], ['dun', 'Dün'], ['hafta', 'Son 7 Gün']].map(([k, a]) => '<button type="button" data-ar="' + k + '" aria-pressed="' + (k === aralik) + '">' + a + '</button>').join('') + '</div></div></header>' +
-      (olaylar ? paraKur(rows) + '<div class="b-uc"><div class="b-yan">' + mailKur(mail) + plan + '</div>' + akisKur(rows, mail) + yan + '</div>' : '');
+      (yeniD ? '<div class="gn" id="bUst" style="--acil:var(--uyari)"></div><div class="b-uc b-yeni"><div class="b-yan">' + mailKur(mail) + plan + '</div><div class="b-yan">' + akisKur(rows, mail) + par.ekipK + par.stok + '</div></div>' : olaylar ? paraKur(rows) + '<div class="b-uc"><div class="b-yan">' + mailKur(mail) + plan + '</div>' + akisKur(rows, mail) + yan + '</div>' : '');
+    if (yeniD) ustKur(rows, mail, par);
     $a('bIpucu').hidden = true;
     const y = $a('planYeni'); if (y && yazilan) { y.value = yazilan[0]; if (yazilan[1]) y.focus(); }
   };
   // ---- Şirket Özeti (decision 884): the manager's screen with charts; drawn by genel.js, its figures come from panel_genel, which answers only the manager ----
   let gDon = 'ay', gNo = 0, gVeri = null, gYuk = null; const G_VERI = {};
   const genelBoya = (oyna) => { if (ekran !== 'genel') return; $a('bIpucu').hidden = true; if (window.dsGenel) window.dsGenel.ciz($a('bugunIc'), gVeri, { para, gizli, esc, acik: acikG }, gDon, oyna === true); else $a('bugunIc').innerHTML = '<p>Sayılar okunuyor…</p>'; };
+  const genelYuk = () => gYuk = gYuk || new Promise((r, h) => { const s = document.createElement('script'); s.src = 'genel.js?v=' + SURUM; s.onload = r; s.onerror = () => { gYuk = null; h(); }; document.head.append(s); });
   const genelCiz = async (sessiz) => {
     const ben = ++gNo, d = gDon; let oynadi = 0; const goster = () => { genelBoya(!sessiz && !oynadi && !!(gVeri && gVeri.bas)); if (gVeri && gVeri.bas) oynadi = oynadi || Date.now(); }; // the movement plays once per opening or period
     if (!sessiz) { gVeri = G_VERI[d] || null; if (window.dsGenel) goster(); else genelBoya(); }
     try {
-      await (gYuk = gYuk || new Promise((r, h) => { const s = document.createElement('script'); s.src = 'genel.js?v=' + SURUM; s.onload = r; s.onerror = () => { gYuk = null; h(); }; document.head.append(s); }));
+      await genelYuk();
       if (!sessiz && ben === gNo && !oynadi) goster();
       const r = await fetch(SUPA + '/rest/v1/rpc/panel_genel', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + jeton() }, body: JSON.stringify({ p_donem: d }) });
       if (!r.ok) throw 0; const yeni = await r.json() || {}, ayni = JSON.stringify(yeni) === JSON.stringify(G_VERI[d]); G_VERI[d] = yeni; if (oynadi && !ayni) await new Promise((c) => setTimeout(c, Math.max(0, 1300 - (Date.now() - oynadi))));
@@ -685,7 +699,7 @@
     } catch { if (ben !== gNo || sessiz) return; gVeri = undefined; }
     goster();
   };
-  let gBoy = 0; new ResizeObserver(() => { clearTimeout(gBoy); gBoy = setTimeout(() => { if (ekran === 'genel' && bugunMu() && window.dsGenel) window.dsGenel.boy(); }, 120); }).observe($a('bugun'));
+  let gBoy = 0, bEn = 0; new ResizeObserver(() => { clearTimeout(gBoy); gBoy = setTimeout(() => { if (!bugunMu() || !window.dsGenel) return; if (ekran === 'genel') window.dsGenel.boy(); else if (ekran === 'bugun' && $a('bUst') && $a('bUst').clientWidth !== bEn) { bEn = $a('bUst').clientWidth; bugunBoya(); } }, 120); }).observe($a('bugun'));
   // the menu row is only for the manager: the module pages read dsRol (moduller.js); the server refuses everyone else in any case
   const rolOku = async () => { const tok = jeton(); if (!tok) return; try { const r = await fetch(SUPA + '/rest/v1/rpc/portfoy_rol', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + tok }, body: '{}' }); if (r.ok) localStorage.setItem('dsRol', await r.json() || ''); } catch {} };
   rolOku(); addEventListener('storage', (e) => { if (/^sb-.*-auth-token$/.test(e.key || '')) e.newValue ? rolOku() : localStorage.removeItem('dsRol'); });
@@ -752,7 +766,7 @@
     const don = { p_bas: b1.toISOString(), p_bit: b2.toISOString() };
     try {
       if (!tok) throw 0;
-      const [o, a, d] = await Promise.all([al('panel_olaylar', don), al('panel_akis', don).catch(() => null), al('panel_durum', {}).catch(() => null), planOku()]);
+      const [o, a, d] = await Promise.all([al('panel_olaylar', don), al('panel_akis', don).catch(() => null), al('panel_durum', {}).catch(() => null), planOku(), document.documentElement.hasAttribute('data-sade') ? genelYuk().catch(() => null) : null]);
       if (ben !== istekNo) return; // the period was changed meanwhile
       olaylar = o; akisV = a; durum = d; sonOkuma = new Date(); hata = false;
     } catch { if (ben !== istekNo || sessiz) return; hata = true; olaylar = null; }
@@ -799,9 +813,10 @@
     bugunCiz(!!olaylar); epostaEsitle();
   };
   $a('bugunIc').addEventListener('click', (e) => {
-    const a = e.target.closest('[data-ar]'); if (a) { aralik = a.dataset.ar; suz = ''; akisHep = false; acikG.clear(); bugunCiz(); return; }
+    const a = e.target.closest('[data-ar]'); if (a) { bOyna = true; aralik = a.dataset.ar; suz = ''; akisHep = false; acikG.clear(); bugunCiz(); return; }
     if (e.target.closest('[data-hep]')) { akisHep = true; bugunBoya(); return; }
     const z = e.target.closest('[data-suz]'); if (z) { suz = z.dataset.suz; bugunBoya(); return; }
+    if (e.target.closest('[data-bekhep]')) { bekHep = true; bugunBoya(); return; }
     const gd = e.target.closest('[data-gnd]'); if (gd) { if (gd.dataset.gnd !== gDon) { gDon = gd.dataset.gnd; genelCiz(); } return; }
     const gy = e.target.closest('[data-gny]'); if (gy) { window.dsGenel.yuzde(gy.dataset.gny === '1'); return; }
     if (e.target.closest('[data-gnr]')) { window.dsGenel.rapor(() => print()); return; }
@@ -822,7 +837,7 @@
     const y = e.target.closest('[data-y]'); if (y) { // open that conversation in Omnichannel
       window.dsGec('omni').then(() => { try { cerceve['omnichannel.html'].contentWindow.dsYazismaAc(y.dataset.y); } catch {} }); return; }
     if (e.target.closest('[data-gor]')) { window.dsGorunum(document.documentElement.hasAttribute('data-sade') ? 'klasik' : 'sade'); return bugunBoya(); }
-    const g = e.target.closest('[data-git]'); if (g) window.dsGec(g.dataset.git);
+    const g = e.target.closest('[data-git]'); if (g) window.dsGec(g.dataset.git).then(() => { if (g.dataset.ek) try { acik.contentWindow.dsAc(g.dataset.ek); } catch {} });
   });
   $a('bugunIc').addEventListener('change', (e) => {
     const nt = e.target.closest('[data-ntarih]'); if (nt && nt.value) { nAcik = null; planYaz(nt.closest('[data-nduz]').dataset.nduz, { tarih: nt.value }); return; }
