@@ -533,6 +533,7 @@
   // Sade: the top row says the screen, not only its module ("Portföy" stood over every one of its screens; owner, 31 Dec 2026, decision 898). The module's first screen keeps the module's name.
   window.dsEkranAdi = () => { if (!document.documentElement.hasAttribute('data-sade') || !['portfoy', 'tasima'].includes(sayfa)) return ''; if (document.querySelector('#v > .pf-fh, #v > * > .pf-fh')) return 'Firma Kartı'; if (document.querySelector('#v .pf-tek')) return 'İş Kartı';
     const n = document.querySelector('.sb-nav > .nv[aria-current=true]'); return !n || n.dataset.v === 'ozet' ? '' : n.querySelector('span').textContent.trim(); };
+  let sonSec = null;
   const isaretle = () => {
     if (kabuk && kabuk.dsIz) { izBirak(); kabuk.dsGeriCiz(); }
     const k = bugunAcik || simdiki();
@@ -541,6 +542,9 @@
     const mod = document.querySelector('.mhead .mod'), md = simdiki(); if (document.documentElement.dataset.mod !== md) document.documentElement.dataset.mod = md;
     if (mod && (k === 'asistan' || (sayfa === 'tahsilat' && mod.textContent === 'Asistan'))) { const ad = AD[k]; if (mod.textContent !== ad) mod.textContent = ad; }
     if (mod && ['portfoy', 'tasima'].includes(sayfa)) { const ad = window.dsEkranAdi() || AD[simdiki()]; if (mod.textContent !== ad) mod.textContent = ad; }
+    // the open screen's row is never left under the closing rows (decision 921)
+    const sec = document.documentElement.hasAttribute('data-sade') && document.querySelector('.side .sb-nav > .nv[aria-current="true"]'), sd = sec && sec.closest('.side'), alt = sd && sd.querySelector('.sb-act');
+    if (sec && sec !== sonSec && alt && matchMedia('(min-width:900px)').matches && sec.offsetHeight) { sonSec = sec; const fark = sec.getBoundingClientRect().bottom + 12 - alt.getBoundingClientRect().top; if (fark > 0) sd.scrollTop += fark; }
     if (kabuk && !bugunAcik && window.frameElement && window.frameElement.classList.contains('acik')) {
       if (kabuk.location.hash !== '#' + k && !(k === 'omni' && kabuk.location.hash.startsWith('#omni/'))) kabuk.history.replaceState(null, '', '#' + k);
       kabuk.document.title = AD[k] + ' · Dijital Santral';
