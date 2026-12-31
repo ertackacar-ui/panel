@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dijital Santral Omnichannel </title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=230">
+<link rel="stylesheet" href="kalip.css?v=231">
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.OMNI_CANLI=true</script>
@@ -1138,7 +1138,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=230" defer></script>
+<script src="moduller.js?v=231" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -2174,9 +2174,7 @@ const zaman=t=>{const d=new Date(t),b=new Date(),s=String(d.getHours()).padStart
 let sb=null;
 const gorulen=()=>{try{return JSON.parse(localStorage.getItem('omniGorulen')||'{}');}catch(e){return {};}};
 function canliSus(){
-  if(!$('hYenile')){ document.querySelector('.mhead .sag').insertAdjacentHTML('afterbegin','<button type="button" class="tog" id="hYenile" data-a="yenile" title="Yenile" aria-label="Yenile"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>');
-    document.querySelector('.sb-act').insertAdjacentHTML('beforeend','<button class="nv" data-a="cikis" title="Çıkış Yap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Çıkış Yap</span></button>'); }
-  
+  if(!$('hYenile')){ document.querySelector('.mhead .sag').insertAdjacentHTML('afterbegin','<button type="button" class="tog" id="hYenile" data-a="yenile" title="Yenile" aria-label="Yenile"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>'); } // the sign-out row is in the page itself (#dsCikisBtn); a second one was added here until panel 230
 
 }
 async function canliYukle(){

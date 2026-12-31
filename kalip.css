@@ -850,15 +850,15 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 
 /* ==== Owner, 31 Dec 2026 (decisions 905-907) ==== */
 /* day ground: the light presentation's soft lilac and pink on near-white (moduller/satis/sunum/sunum.py, look "acik"); the night keeps its navy */
-:root[data-sade]:not([data-theme="dark"], [data-koyu]) { --bg: #F9F9FD !important; --zemin: #F9F9FD !important; --s-zem: radial-gradient(ellipse 760px 640px at 5% 3%, #DDE2FF 0, rgb(221 226 255 / 0) 100%), radial-gradient(ellipse 800px 700px at 100% 90%, #FBE3F3 0, rgb(251 227 243 / 0) 100%); --muted: #4A5672 !important; --a-soluk: #4A5672 !important; }
+:root[data-sade]:not([data-theme="dark"], [data-koyu]) { --bg: #F9F9FD !important; --zemin: #F9F9FD !important; --s-zem: radial-gradient(ellipse 760px 640px at 22% 0%, #EBEEFF 0, rgb(235 238 255 / 0) 100%), radial-gradient(ellipse 800px 700px at 100% 90%, #FCEBF6 0, rgb(252 235 246 / 0) 100%); --muted: #3F4A66 !important; --a-soluk: #3F4A66 !important; }
 @media (min-width: 900px) {
   :root[data-sade]:not([data-theme="dark"], [data-koyu]) body:not(:has(> iframe)), :root[data-sade]:not([data-theme="dark"], [data-koyu]) #bugun, :root[data-sade]:not([data-theme="dark"], [data-koyu]) .wrap:not(:has(.o-pan)) > .mhead.mhead::before, :root[data-sade]:not([data-theme="dark"], [data-koyu]) #bugun::before { background-color: #F9F9FD !important; background-image: var(--s-zem) !important; background-attachment: fixed !important; }
-  :root[data-sade]:not([data-theme="dark"], [data-koyu]) .app .side.side, :root[data-sade]:not([data-theme="dark"], [data-koyu]) .app.app .side.side :is(.sb-brand, .sb-act) { background-color: #F1F3FB !important; background-image: var(--s-zem) !important; background-attachment: fixed !important; } /* the menu keeps a ground of its own (decision 897) */
+  :root[data-sade]:not([data-theme="dark"], [data-koyu]) .app .side.side, :root[data-sade]:not([data-theme="dark"], [data-koyu]) .app.app .side.side :is(.sb-brand, .sb-act) { background-color: #FFFFFF !important; background-image: none !important; } /* the menu is plain white, like a window (owner, decision 909: "çok mavi oldu, silik oldu") */
 }
 @media (max-width: 899px) { :root[data-sade]:not([data-theme="dark"], [data-koyu]) :is(body:not(:has(> iframe)), #bugun) { background-image: linear-gradient(180deg, #ECEFFE, rgb(236 239 254 / 0) 420px) !important; } :root[data-sade]:not([data-theme="dark"], [data-koyu]) :is(.mhead.mhead, .b-tb) { background: #ECEFFE !important; } }
 @media (min-width: 900px) { :root[data-sade]:not([data-theme="dark"], [data-koyu]) .app .wrap:not(:has(.o-pan)) > .mhead.mhead::before { background-attachment: scroll !important; background-size: 100vw 100vh !important; background-position: calc(-1 * var(--yan, 264px)) 0 !important; background-repeat: no-repeat !important; } } /* a sticky strip does not follow "fixed": the same ground, moved by hand */
 /* the menu reads clearly: full ink, a module that holds screens is bold */
-:root[data-sade] { --s-mn: #2B3550; --s-mi: #55617F; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) { --s-mn: #DCE4F1; --s-mi: #B6C2D6; }
+:root[data-sade] { --s-mn: #161D31; --s-mi: #3F4A68; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) { --s-mn: #DCE4F1; --s-mi: #B6C2D6; }
 :root[data-sade]:root .app .side.side :is(.sb-nav, .sb-act) .nv.nv.nv, :root[data-sade]:root .app .side.side .sf.sf.sf { color: var(--s-mn) !important; }
 :root[data-sade]:root:root:root .app.app .side.side .nv.nv.nv:not(.ds-on) svg { color: var(--s-mi) !important; }
 :root[data-sade]:root .app .side.side .md-grp > a.nv.nv.nv:nth-of-type(n+5) { font-weight: 700 !important; color: var(--fg) !important; }
@@ -888,3 +888,16 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 @media (max-width: 400px) { :root[data-sade] .mhead.mhead > .sag .tog.tog, :root[data-sade] #bugun .b-tb > :is(#bGoz, #bTema, #bAyar) { width: 34px !important; } :root[data-sade] .mhead.mhead .mod.mod.mod { font-size: 15px !important; line-height: 18px !important; white-space: normal; text-overflow: clip; } } /* a long screen name takes two lines instead of being cut */
 /* quiet text and the money green are a step darker, so they read on the pink corner too */
 :root[data-sade]:not([data-theme="dark"], [data-koyu]) { --quiet: #58617A !important; --a-sessiz: #58617A !important; --good: #0D6B4C !important; }
+/* Omnichannel's own Yenile stands left of the shared group, so the group keeps its place (906) */
+:root[data-sade] .mhead > .sag > #hYenile { order: -1; }
+/* on the white menu the open screen is a filled row */
+:root[data-sade]:not([data-theme="dark"], [data-koyu]):root .app .side.side .nv.nv.nv:is([aria-current="true"], .ds-on):not(.md-grp > a:nth-of-type(n+5)) { background: #E9EDFD !important; box-shadow: none !important; }
+:root[data-sade]:not([data-theme="dark"], [data-koyu]).ds-ustte:root .app .side.side .sb-nav > .nv.nv.nv[aria-current="true"] { background: none !important; }
+:root[data-sade]:not([data-theme="dark"], [data-koyu]) .app .side.side .sf.sf:is([aria-pressed="true"], .on) { background: #E9EDFD !important; }
+@media (hover: hover) and (pointer: fine) { :root[data-sade]:not([data-theme="dark"], [data-koyu]):root .app .side.side .nv.nv.nv:not([aria-current="true"], .ds-on):hover { background: #F2F4FA !important; } }
+/* long list with a search box (decision 908) */
+.ds-uzun { position: fixed; inset: auto; margin: 0; padding: 0; box-sizing: border-box; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); box-shadow: 0 16px 40px rgb(15 23 42 / .24); overflow: hidden; } .ds-uzun:popover-open { display: flex; flex-direction: column; }
+.ds-uzun > input[type=search] { flex: none; box-sizing: border-box; width: calc(100% - 16px) !important; min-height: 42px; margin: 8px !important; padding: 9px 12px !important; border: 1px solid var(--line); border-radius: 10px; background: var(--idle-soft); color: var(--fg); font: 400 16px/22px "Google Sans", sans-serif; outline: none; } .ds-uzun > input[type=search]:focus { border-color: var(--send); }
+.ds-uzun > div { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 6px 6px; } .ds-uzun small { display: block; padding: 10px 10px 4px; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--muted); } .ds-uzun p { margin: 0; padding: 10px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.ds-uzun.ds-uzun.ds-uzun button { all: unset; box-sizing: border-box; border: 0 !important; box-shadow: none !important; min-height: 0 !important; display: block; width: 100%; padding: 9px 10px; border-radius: 9px; font: 400 14px/20px "Google Sans", sans-serif; color: var(--fg); cursor: pointer; } .ds-uzun.ds-uzun.ds-uzun button:is(:hover, .uzerinde) { background: color-mix(in srgb, var(--send) 12%, transparent) !important; } .ds-uzun.ds-uzun.ds-uzun button[aria-selected="true"] { font-weight: 700; color: var(--send); }
+@media (max-width: 899px) { .ds-uzun.ds-uzun.ds-uzun button { padding: 12px 10px; font-size: 16px; line-height: 22px; } }
