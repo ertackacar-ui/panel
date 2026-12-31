@@ -96,12 +96,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=228"></script>
+<script src="moduller.js?v=229"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=228">
+<link rel="stylesheet" href="kalip.css?v=229">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -1871,8 +1871,8 @@ function render(){ sbT();
     h+='<button type="button" id="xlsBtn" class="ds-dugme" title="Bu listedeki firmaları ve tüm ödemeleri Excel dosyası olarak indir">Excel\'e Aktar</button>'; $('lSum').innerHTML=h; }
   const sr=$('sirala').value; if(filtre==='soz') rows.sort((a,b)=>sozT(a).localeCompare(sozT(b))); else if(filtre.startsWith('od')) rows.sort((a,b)=>String(b.odeme.t).localeCompare(String(a.odeme.t))); else if(sr!=='ad') rows.sort((a,b)=>{ const x=Number(a.borc)||0,y=Number(b.borc)||0; return (sr==='borcAzalan'?y-x:x-y)||String(a.ad).localeCompare(String(b.ad),'tr'); });
   LSON={rows,ad:((document.querySelector('.sf[data-sf="'+filtre+'"] span')||{}).textContent||'Liste')};
-  if(!rows.length){ $('list').innerHTML='<div class="empty">'+(ms.length?'Bu filtreye uyan müşteri yok.':'Henüz müşteri yok. "Yeni müşteri" ile ekleyin.')+'</div>'; return; }
-  $('list').innerHTML=rows.map(m=>{
+  const yanda=yanMi(), satirCiz=(m,yan)=>{ const formda=!yanda||yan; // a closed row draws its hidden buttons too: a form belongs to the window only
+
     const can=Number(m.borc)>0&&linkOk(m.link); const tsk=!!m.od&&!(Number(m.borc)>0); const txt=can?encodeURIComponent(mesaj(m)):tsk?encodeURIComponent(mesajT(m)):'';
     const ml=String(m.mail||'').trim().split(/[\s,;]+/).filter(Boolean); const mlOk=ml.length&&ml.every(mailOk)&&!/^eks[iİıI]k/i.test(ml[0]);
     const mailBtn=!ml.length||/^eks[iİıI]k/i.test(ml[0])?'<span class="miss">E-posta<span>Eksik Veri</span></span>':!mlOk?'<span class="miss bad">E-posta<span>Hatalı Adres</span></span>':!(can||tsk)?'<span class="miss">E-posta<span>'+esc(ml.join(', '))+'</span></span>':'<button type="button" class="send mail" data-mail="'+esc(m.id)+'"'+(tsk?' data-t="1"':'')+'>E-posta '+(tsk?'Teşekkür':'Gönder')+'<span>'+esc(ml.join(', '))+'</span></button>';
@@ -1882,9 +1882,14 @@ function render(){ sbT();
       if(n==='X') return '<span class="miss bad">'+lab+'<span>Hatalı Numara</span></span>';
       if(m.d!=='hazir'&&!tsk) return '<span class="miss">'+lab+'<span class="mono">'+esc(n)+'</span></span>';
       return '<a class="send" target="dswa" rel="noopener" data-id="'+esc(m.id)+'" data-k="'+k+'" href="'+esc(waUrl(n,txt))+'">'+lab+(tsk?' Teşekkür':' Gönder')+'<span>+'+esc(n)+'</span></a>'; }).join('');
-    const ac=acik.has(m.id);
-    return '<div class="row'+(ac?' acik':'')+'"'+(ac?'':' data-bh="'+esc(basH(m.ad))+'"')+'><div class="rh" data-ac="'+esc(m.id)+'" role="button" tabindex="0" aria-expanded="'+ac+'"><h2>'+esc(m.ad)+'</h2><div class="amt">'+tl(m.borc)+'<small>TL</small></div><span class="ok" aria-hidden="true"></span></div>'+rozet(m,ac)+sonSatir(m)+(ac?fatDetay(m):'')+
-      '<div class="sends">'+(m.barter?'<span class="miss">Barter<span>Bu firmaya hiçbir mesaj gönderilmez</span></span>':sends+smsBtn+mailBtn)+'<button class="ds-bag" data-edit="'+esc(m.id)+'">Düzenle / Mesajı Gör</button>'+(m.odeme&&Number(m.odeme.tutar)>0&&m.odeme.t?(geriId===m.id?'<span class="miss bad">Emin misiniz?<span>'+tl(m.odeme.tutar)+' TL borca geri eklenecek</span></span><button type="button" data-odegeriok="'+esc(m.id)+'" class="ds-dugme ana" style="padding:5px 10px;font-size:var(--y12)">Evet, Geri Al</button><button class="ds-dugme" type="button" data-odegerino="1" style="padding:5px 10px;font-size:var(--y12)">Vazgeç</button>':'<button class="ds-dugme" type="button" data-odegeri="'+esc(m.id)+'" style="padding:5px 10px;font-size:var(--y12)">Ödemeyi Geri Al</button>'):'')+(Number(m.borc)>0?(odeId===m.id?'<span class="miss">Ödenen Tutar<span>Borç '+tl(m.borc)+' TL · eksik ya da fazla ödendiyse tutarı değiştirin</span></span><input type="text" inputmode="decimal" class="odetut" data-odetut="'+esc(m.id)+'" value="'+esc(ODETUT[m.id]!=null?ODETUT[m.id]:String(m.borc).replace('.',','))+'" aria-label="Ödenen Tutar" style="width:110px;padding:5px 8px;font:inherit;font-size:var(--y13);border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)"><input type="date" class="odetar" data-odetar="'+esc(m.id)+'" value="'+esc(ODETAR[m.id]||bugun())+'" max="'+bugun()+'" aria-label="Ödeme Tarihi" title="Para daha önce yattıysa o günü seçin" style="padding:4px 6px;font:inherit;font-size:var(--y13);border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)"><button data-odeok="'+esc(m.id)+'" data-y="eft" class="ds-dugme ana" style="padding:5px 10px;font-size:var(--y12)">EFT / Havale ile Ödedi</button><button data-odeok="'+esc(m.id)+'" data-y="kk" class="ds-dugme ana" style="padding:5px 10px;font-size:var(--y12)">Kredi Kartıyla Ödedi</button><button class="ds-dugme" data-odeno="1" style="padding:5px 10px;font-size:var(--y12)">Vazgeç</button>':'<button class="ds-dugme" data-ode="'+esc(m.id)+'" style="padding:5px 10px;font-size:var(--y12)">Ödendi</button>'):'')+sozBtn(m)+hatBtn(m)+'</div></div>'; }).join('');
+    const ac=yan||(!yanda&&acik.has(m.id));
+    return '<div class="row'+(ac?' acik':yanda&&acik.has(m.id)?' secili':'')+'"'+(ac?'':' data-bh="'+esc(basH(m.ad))+'"')+'>'+(yan?yanBas(m):'<div class="rh" data-ac="'+esc(m.id)+'" role="button" tabindex="0" aria-expanded="'+ac+'"><h2>'+esc(m.ad)+'</h2><div class="amt">'+tl(m.borc)+'<small>TL</small></div><span class="ok" aria-hidden="true"></span></div>')+rozet(m,ac)+(yan?yolCiz(m)+eksikCiz(m):'')+sonSatir(m)+(ac?fatDetay(m):'')+
+      '<div class="sends">'+(m.barter?'<span class="miss">Barter<span>Bu firmaya hiçbir mesaj gönderilmez</span></span>':sends+smsBtn+mailBtn)+'<button class="ds-bag" data-edit="'+esc(m.id)+'">Düzenle / Mesajı Gör</button>'+(m.odeme&&Number(m.odeme.tutar)>0&&m.odeme.t?(formda&&geriId===m.id?'<span class="miss bad">Emin misiniz?<span>'+tl(m.odeme.tutar)+' TL borca geri eklenecek</span></span><button type="button" data-odegeriok="'+esc(m.id)+'" class="ds-dugme ana" style="padding:5px 10px;font-size:var(--y12)">Evet, Geri Al</button><button class="ds-dugme" type="button" data-odegerino="1" style="padding:5px 10px;font-size:var(--y12)">Vazgeç</button>':'<button class="ds-dugme" type="button" data-odegeri="'+esc(m.id)+'" style="padding:5px 10px;font-size:var(--y12)">Ödemeyi Geri Al</button>'):'')+(Number(m.borc)>0?(formda&&odeId===m.id?'<span class="miss">Ödenen Tutar<span>Borç '+tl(m.borc)+' TL · eksik ya da fazla ödendiyse tutarı değiştirin</span></span><input type="text" inputmode="decimal" class="odetut" data-odetut="'+esc(m.id)+'" value="'+esc(ODETUT[m.id]!=null?ODETUT[m.id]:String(m.borc).replace('.',','))+'" aria-label="Ödenen Tutar" style="width:110px;padding:5px 8px;font:inherit;font-size:var(--y13);border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)"><input type="date" class="odetar" data-odetar="'+esc(m.id)+'" value="'+esc(ODETAR[m.id]||bugun())+'" max="'+bugun()+'" aria-label="Ödeme Tarihi" title="Para daha önce yattıysa o günü seçin" style="padding:4px 6px;font:inherit;font-size:var(--y13);border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)"><button data-odeok="'+esc(m.id)+'" data-y="eft" class="ds-dugme ana" style="padding:5px 10px;font-size:var(--y12)">EFT / Havale ile Ödedi</button><button data-odeok="'+esc(m.id)+'" data-y="kk" class="ds-dugme ana" style="padding:5px 10px;font-size:var(--y12)">Kredi Kartıyla Ödedi</button><button class="ds-dugme" data-odeno="1" style="padding:5px 10px;font-size:var(--y12)">Vazgeç</button>':'<button class="ds-dugme" data-ode="'+esc(m.id)+'" style="padding:5px 10px;font-size:var(--y12)">Ödendi</button>'):'')+sozBtn(m,formda)+hatBtn(m)+'</div></div>'; };
+  let html=rows.length?rows.map(m=>satirCiz(m,false)).join(''):'<div class="empty">'+(ms.length?'Bu filtreye uyan müşteri yok.':'Henüz müşteri yok. "Yeni müşteri" ile ekleyin.')+'</div>';
+  // Sade: the open firm in a window at the right (decision 903); it stays open when a change takes the firm out of the filter
+  const ym=yanda&&acik.size?ms.find(m=>acik.has(m.id)):null, eski=document.querySelector('#list .ny .row'), yer=eski&&ym&&yanId===ym.id?eski.scrollTop:-1;
+  if(ym) html+='<div class="ny'+(yer<0?' gir':'')+'" role="dialog" aria-modal="true" aria-label="'+esc(ym.ad)+'"><div class="ny-perde"></div>'+satirCiz(ym,true)+'</div>';
+  $('list').innerHTML=html; yanId=ym?ym.id:''; yanYer=yer;
 }
 
 const queue={};
@@ -1893,12 +1898,26 @@ let tt, odeId=null, geriId=null, sozId=null; const ODETUT={}, ODETAR={}; functio
 function find(id){ return all().find(m=>m.id===id); }
 
 const acik=new Set();
+/* The open firm in Sade: a window at the right, the list stays where it is (decision 903), as in Numara Taşıma (902). Klasik opens it in the list. */
+const yanMi=()=>document.documentElement.hasAttribute('data-sade');
+let yanId='', yanYer=-1;
+const yanBas=m=>'<header class="ny-ust"><div><h2>'+esc(m.ad)+'</h2><div class="ny-tut"><b>'+tl(m.borc)+' TL</b><span>'+(Number(m.borc)>0?'Açık Borç':'Borç Yok')+'</span></div></div><button type="button" class="ds-simge ny-kpt" data-ac="'+esc(m.id)+'" aria-label="Kapat">×</button></header>';
+function yolCiz(m){ if(!(Number(m.borc)>0)||m.barter) return ''; const o=m.odeme, od=o&&Number(o.tutar)>0?String(o.t||''):'', son=m.son&&m.son.t&&String(m.son.t)>od?String(m.son.t):'', sz=sozT(m), fa=fatAcik(m), gec=sz&&sz<bugun(), g=t=>gunAd(t.slice(0,10));
+  const A=[['tamam','Fatura',fa?fa+' açık fatura · en eskisi '+fatEski(m)+' gün':''],[son?'tamam':'aktif','Mesaj',son?'Son mesaj '+g(son):od?'Son ödemeden sonra gönderilmedi':'Henüz gönderilmedi'],[sz?(gec?'aktif':'tamam'):'bekle','Ödeme Sözü',sz?(gec?'Geçti · ':'')+gunAd(sz):'Alınmadı'],[son||sz?'aktif':'bekle','Ödeme',o&&o.kismi&&od?'Kısmi ödendi '+g(od)+' · kalan '+tl(m.borc)+' TL':sz&&!gec?gunAd(sz)+' bekleniyor':'Bekleniyor']];
+  return '<section class="ny-b"><h3>Nerede?</h3><ol class="ny-yol">'+A.map(([d,b,k])=>'<li class="'+d+'"'+(d==='aktif'?' aria-current="step"':'')+'><b>'+b+'</b>'+(k?'<span>'+esc(k)+'</span>':'')+'</li>').join('')+'</ol></section>'; }
+function eksikCiz(m){ const ml=String(m.mail||'').trim().split(/[\s,;]+/).filter(Boolean), v=x=>!!String(x||'').trim();
+  const L=[[KANAL.some(([k])=>telNorm(m.tel[k]).length===12),'Telefon Kayıtlı','Telefon Yok'],[ml.length&&ml.every(mailOk),'E-posta Kayıtlı',ml.length&&!/^eks[iİıI]k/i.test(ml[0])?'E-posta Hatalı':'E-posta Yok'],[linkOk(m.link),'Paraşüt Linki Kayıtlı','Paraşüt Linki Eksik'],[v(m.yad),'Yetkili Yazılı','Yetkili Yok'],[v(m.adres),'Adres Kayıtlı','Adres Yok'],[!vergiEksik(m),'Vergi Bilgisi Tam','Vergi Bilgisi Eksik']].sort((a,b)=>!!a[0]-!!b[0]), e=L.filter(x=>!x[0]).length;
+  return '<section class="ny-b ny-eks"><h3>'+(e?'Eksikler · '+e:'Eksik Yok')+'</h3><ul>'+L.map(([o,a,b])=>'<li class="'+(o?'var':'yok')+'">'+(o?a:b)+'</li>').join('')+'</ul></section>'; }
+function yanKapat(){ if(!yanMi()||!acik.size) return; const id=yanId; acik.clear(); odeId=geriId=sozId=null; render(); const r=document.querySelector('#list > .row > [data-ac="'+CSS.escape(id)+'"]'); if(r) r.focus({preventScroll:true}); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.querySelector('#list .ny')&&!document.querySelector('dialog[open]')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||'')) yanKapat(); });
+document.addEventListener('click',e=>{ if(e.target.closest('.ny-perde')) yanKapat(); });
+new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-sade']});
 $('list').addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-fdtum]'); if(!b) return; const id=b.dataset.fdtum; fdTum.has(id)?fdTum.delete(id):fdTum.add(id); render(); });
 $('list').addEventListener('input',e=>{ const t=e.target.closest&&e.target.closest('[data-odetut]'); if(t) ODETUT[t.dataset.odetut]=t.value; const d=e.target.closest&&e.target.closest('[data-odetar]'); if(d) ODETAR[d.dataset.odetar]=d.value; });
 $('list').addEventListener('change',e=>{ const d=e.target.closest&&e.target.closest('[data-odetar]'); if(d) ODETAR[d.dataset.odetar]=d.value; });
 $('list').addEventListener('keydown',e=>{ const r=e.target.closest&&e.target.closest('[data-ac]'); if(r&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); r.click(); } });
 $('list').addEventListener('click',e=>{
-  const rh=e.target.closest('[data-ac]'); if(rh){ const id=rh.dataset.ac; acik.has(id)?acik.delete(id):acik.add(id); render(); const el=document.querySelector('[data-ac="'+CSS.escape(id)+'"]'); el&&el.focus({preventScroll:true}); return; }
+  const rh=e.target.closest('[data-ac]'); if(rh){ const id=rh.dataset.ac; if(yanMi()){ if(acik.has(id)) return yanKapat(); acik.clear(); acik.add(id); render(); return; } acik.has(id)?acik.delete(id):acik.add(id); render(); const el=document.querySelector('[data-ac="'+CSS.escape(id)+'"]'); el&&el.focus({preventScroll:true}); return; }
   const a=e.target.closest('a.send'); if(a){ const m=find(a.dataset.id); if(m&&db) write(m.cid,{m:{[m.id]:{son:{t:new Date().toLocaleString('sv-SE'),k:a.dataset.k,n:telNorm(m.tel[a.dataset.k])}}}}); return; }
   const z0=e.target.closest('[data-soz]'); if(z0){ sozId=z0.dataset.soz; render(); const i=document.querySelector('[data-soztar="'+CSS.escape(sozId)+'"]'); i&&i.focus(); return; }
   if(e.target.closest('[data-sozno]')){ sozId=null; render(); return; }
@@ -2187,8 +2206,8 @@ const YOL={eft:'EFT / Havale',kk:'Kredi Kartı'};
 const odYol=o=>o&&o.yontem&&YOL[o.yontem]?YOL[o.yontem]:o&&o.kaynak==='parasut'?'Paraşüt dökümü':'elle işaretlendi';
 const HATP={kesilecek:'<span class="pill p-sent">Hattı Kesilecek</span>',kesildi:'<span class="pill p-numara">Hattı Kesildi</span>',acilacak:'<span class="pill p-hazir">Hattı Açılacak</span>',kapandi:'<span class="pill p-krit onemli">Hizmet Durduruldu</span>'};
 const hb2=(id,d,lab,pri)=>'<button data-hat="'+esc(id)+'" data-hd="'+d+'"'+(pri?' class="ds-dugme ana"':'')+' style="padding:5px 10px;font-size:var(--y12)">'+lab+'</button>';
-function sozBtn(m){ if(Number(m.borc)<=0||m.barter) return ''; const v=sozT(m), st='padding:4px 6px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)';
-  if(sozId!==m.id) return '<button class="ds-dugme" type="button" data-soz="'+esc(m.id)+'" style="padding:5px 10px;font-size:var(--y12)">'+(v?'Sözü Değiştir':'Ödeme Sözü')+'</button>';
+function sozBtn(m,formda=true){ if(Number(m.borc)<=0||m.barter) return ''; const v=sozT(m), st='padding:4px 6px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)';
+  if(!formda||sozId!==m.id) return '<button class="ds-dugme" type="button" data-soz="'+esc(m.id)+'" style="padding:5px 10px;font-size:var(--y12)">'+(v?'Sözü Değiştir':'Ödeme Sözü')+'</button>';
   const yarin=new Date(Date.now()+864e5).toLocaleDateString('sv-SE');
   return '<span class="miss">Ödeme Sözü<span>Firmanın ödeyeceğini söylediği gün</span></span><input type="date" data-soztar="'+esc(m.id)+'" value="'+esc(v||yarin)+'" min="'+bugun()+'" aria-label="Söz Tarihi" style="'+st+'"><input type="text" inputmode="decimal" data-soztut="'+esc(m.id)+'" value="'+esc(v&&Number(m.soz.tutar)>0?String(m.soz.tutar).replace('.',','):'')+'" placeholder="Tutar (İsteğe Bağlı)" aria-label="Söz Tutarı" style="width:150px;'+st+'"><button type="button" data-sozok="'+esc(m.id)+'" class="ds-dugme ana" style="padding:5px 10px;font-size:var(--y12)">Sözü Kaydet</button>'+(v?'<button class="ds-dugme" type="button" data-sozsil="'+esc(m.id)+'" style="padding:5px 10px;font-size:var(--y12)">Sözü Kaldır</button>':'')+'<button class="ds-dugme" type="button" data-sozno="1" style="padding:5px 10px;font-size:var(--y12)">Vazgeç</button>'; }
 function hatBtn(m){ const d=hatD(m); if(m.barter) return '';
@@ -2464,7 +2483,7 @@ function gbCiz(ms,o){ if(!$('vTkv').hidden) tkvCiz(ms); if($('vOzet').hidden) re
   const sn=ms.filter(m=>m.son&&m.son.t).sort((a,b)=>String(b.son.t).localeCompare(String(a.son.t))).slice(0,5);
   $('gbSonT').textContent='En son mesaj açılan firmalar'; $('kMes').textContent=o.nB; const kb=akt?adimHedef(ms,akt.sid,A.ay).filter(x=>!x.neden).length:0; $('kBek').textContent=kb; $('kBekN').textContent=akt?akt.ad:'bu ay henüz yok';
   $('gbSon').innerHTML=sn.length?sn.map(m=>'<div class="r" data-mus="'+esc(m.id)+'"><span class="a">'+esc(m.ad)+'</span><span class="s">'+zm(m.son.t)+' · '+esc(KAN[m.son.k]||m.son.k||'')+'</span><span class="v">'+(Number(m.borc)>0?tl(m.borc):'<span style="color:var(--good);font-weight:600">Ödendi</span>')+'</span></div>').join(''):'<div class="bos">Henüz mesaj gönderilmedi.</div>'; }
-function musteriAc(id){ const m=find(id); if(!m) return; $('q').value=m.ad; acik.add(id); filtreSec('hepsi'); }
+function musteriAc(id){ const m=find(id); if(!m) return; $('q').value=m.ad; if(yanMi()) acik.clear(); acik.add(id); filtreSec('hepsi'); }
 $('vTkv').addEventListener('click',e=>{ const yf=e.target.closest('[data-yfix]'); if(yf){ e.stopPropagation(); const y=yf.dataset.yfix, m=find(yf.dataset.id); if(db) db.doc('crm/'+yf.dataset.did).update({od:{[yf.dataset.eid]:{yontem:y}}}).catch(()=>{}); if(LOG[yf.dataset.did]&&LOG[yf.dataset.did].od&&LOG[yf.dataset.did].od[yf.dataset.eid]) LOG[yf.dataset.did].od[yf.dataset.eid].yontem=y; if(m&&m.odeme&&String(m.odeme.t)===yf.dataset.t) write(m.cid,{m:{[m.id]:{odeme:{yontem:y}}}}); toast('Ödeme yöntemi kaydedildi: '+YOL[y]+'.'); tkvCiz(all()); return; } const r=e.target.closest('[data-mus]'); if(r){ musteriAc(r.dataset.mus); return; } const tg=e.target.closest('[data-tkv]'); if(tg){ TKV.gun=TKV.gun===tg.dataset.tkv?'':tg.dataset.tkv; tkvCiz(all()); return; } if(e.target.closest('#tkvOnce')||e.target.closest('#tkvSonra')){ const [y,m]=TKV.ay.split('-').map(Number), d=new Date(y,m-1+(e.target.closest('#tkvOnce')?-1:1),1); TKV.ay=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); TKV.gun=''; tkvCiz(all()); return; } });
 $('vOzet').addEventListener('click',e=>{ const y=e.target.closest('[data-gby]'); if(y){ window.__gbY[+y.dataset.gby](); return; } const r=e.target.closest('[data-mus]'); if(r) musteriAc(r.dataset.mus); });
 
@@ -3934,8 +3953,10 @@ function kartDuzen(){ document.querySelectorAll('#list .row.acik').forEach(r=>{ 
   const w=document.createElement('div'); w.className='kalt';
   const m=document.createElement('section'); m.className='kbol kmsg'; m.innerHTML='<h4>Mesaj Gönder</h4>'; { const so=r.querySelector(':scope>.sonl'); if(so) m.appendChild(so); } m.appendChild(kg);
   const i=document.createElement('section'); i.className='kbol kisl'; i.innerHTML='<h4>İşlemler</h4>'; if(ed) i.firstChild.appendChild(ed); i.appendChild(ki);
-  if(kg.children.length) w.appendChild(m); if(ki.children.length||ed) w.appendChild(i); s.replaceWith(w); }); }
-{ const _rk=render; render=function(){ _rk.apply(this,arguments); kartDuzen(); }; }
+  if(kg.children.length) w.appendChild(m); if(r.closest('.ny')){ // side window: the company's details last, the actions in the bar at the bottom
+    s.replaceWith(w); const bl=r.querySelector(':scope>.kbil'); if(bl) r.appendChild(bl); const alt=document.createElement('div'); alt.className='ny-alt'; const od=ki.querySelector('[data-ode]'); if(od) od.classList.add('ana'); if(ed) ki.appendChild(ed); alt.appendChild(ki); r.appendChild(alt); return; }
+  if(ki.children.length||ed) w.appendChild(i); s.replaceWith(w); }); }
+{ const _rk=render; render=function(){ _rk.apply(this,arguments); kartDuzen(); const y=document.querySelector('#list .ny .row'); if(y&&yanYer>0) y.scrollTop=yanYer; else if(y&&yanYer<0&&y.parentNode.classList.contains('gir')) y.querySelector('.ny-kpt').focus({preventScroll:true}); }; }
 /* Sade görünüm (karar 673): boş listeler ve işi bitmiş kartlar gizlenir, eski "Hattınız Açıldı" kayıtları kendiliğinden düşer. */
 // "Hattınız Açıldı" listesi: yalnızca son 3 günde açılan ve henüz mesaj gitmemiş firmalar. Açıldıktan sonra firmaya herhangi bir mesaj gittiyse (toplu dahil) bitmiş sayılır.
 acListe=function(){ const g=new Date(Date.now()-3*864e5).toLocaleString('sv-SE');
