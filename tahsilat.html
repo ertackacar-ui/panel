@@ -96,12 +96,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=239"></script>
+<script src="moduller.js?v=240"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=239">
+<link rel="stylesheet" href="kalip.css?v=240">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -4022,7 +4022,7 @@ function sadeMenu(){
     'Bu Ay Para Yetecek mi?':ic=>{ const k=ic.querySelectorAll('.gd-ozet3 .ds-kutu'); const s=k[k.length-1]; return s?[m(q(s,'b')),'Ay Sonunda · '+m(q(s,'em')),/yetiyor/i.test(m(s))?'iyi':'kotu']:null; },
     'Kim Ödemedi?':ic=>{ const k=ic.querySelectorAll('.gd-ozet3 .ds-kutu b'); return k.length>1?[m(k[1]),m(k[0])+' Firma']:null; },
     'İş Büyüyor mu?':ic=>{ const k=ic.querySelectorAll('.gd-ozet3 .ds-kutu b'); return k.length>1?[m(k[0]),'Bu Ay · Tahsilat Oranı '+m(k[1])]:null; } };
-  const ACIK=new Set(['Alacağın Dağılımı','Davet Gönderilecek','Davet Bekliyor','Kart Talimatlı','EFT Talimatlı','Çekilemedi','Gün Gün Kasa','Etiketi Eksik']), ACIKS=new Set(['Kasaya Giren','Kasadan Çıkan']), ilkAcik=a=>ACIK.has(a)||SADE()&&ACIKS.has(a);
+  const ACIK=new Set(['Alacağın Dağılımı','Davet Gönderilecek','Davet Bekliyor','Kart Talimatlı','EFT Talimatlı','Çekilemedi','Gün Gün Kasa','Etiketi Eksik']), ilkAcik=a=>ACIK.has(a);
   const kart=(el)=>{ const h=q(el,':scope>h3')||q(el,':scope>.tz-b>h3'); if(!h) return; const a=ad(h); bolum(el,a,ilkAcik(a)||el.contains(document.getElementById('otLst')),CEVAP[a]||sonTop); };
   // İstatistik: each question and what follows it becomes one section
   const sorular=()=>{ const o=document.getElementById('istOz'); if(!o) return; [...o.querySelectorAll(':scope>h3.io-h')].forEach(h=>{ if(!h.nextElementSibling) return h.remove(); const s=document.createElement('section'); s.className='ds-bolum kart'; h.before(s); let n=h.nextElementSibling; h.classList.remove('io-h'); s.append(h); while(n&&!n.matches('h3.io-h')){ const x=n.nextElementSibling; s.append(n); n=x; } }); o.querySelectorAll(':scope>.kart:not(details)').forEach(kart); };
@@ -4036,23 +4036,17 @@ function sadeMenu(){
     const n=parseInt(T('sTopN'))||0, b=parseInt(T('sOdBN'))||0, hf=parseInt(T('sOdHN'))||0, bk=parseInt(T('kBek'))||0; if(T('sTop')==='–') return;
     const h=(n?'<b>'+n+' firmadan '+esc(T('sTop'))+' TL</b> alacağınız var. ':'Açık alacağınız yok. ')+(b?'Bugün <b>'+b+' firma '+esc(T('sOdB'))+' TL</b> ödedi':'Bugün henüz ödeme işlenmedi')+(hf>b?', bu hafta toplam <b>'+esc(T('sOdH'))+' TL</b> geldi':'')+'.'+(bk?' Hatırlatma bekleyen <b>'+bk+' firma</b> var.':'');
     if(p.dataset.h!==h){ p.dataset.h=h; p.innerHTML=h; } };
-  // Sade (karar 896): these sections stand side by side as tiles; the chosen one opens under them, one at a time. Klasik keeps its own memory of what is open.
-  const GR=[['ist','istOz',()=>true],['gel','gelIc',o=>q(o,'.b-gelir')],['gid','gdIc',o=>q(o,':scope>.gd-kasaO')]];
-  const gruplar=()=>GR.forEach(([k,i,kos])=>{ const o=document.getElementById(i); if(!o) return; const L=[...o.querySelectorAll(':scope>.tz,:scope>.gd-2>.tz')], s=SADE()&&L.length>1&&!!kos(o); if(!s&&!o.classList.contains('sg')) return;
-    o.classList.toggle('sg',s); o.style.setProperty('--sg',L.length); const sec='s:'+k in D?D['s:'+k]:L[0]&&L[0].dataset.tz;
-    L.forEach(e=>{ const a=s?e.dataset.tz===sec:acikMi(e.dataset.tz,ilkAcik(e.dataset.tz)); e.classList.toggle('ac',a); q(e,':scope>.tz-b').setAttribute('aria-expanded',a); }); });
   // the screen name stands in the top row; the same name under it is not written twice (Sade)
   const adlar=()=>W.querySelectorAll('.gd-ust h2,.ihead h2').forEach(h=>h.classList.toggle('ayni',m(h)===T('sbT')));
-  // Sade: the cards of these two screens stand open at first, can be closed, and what is closed stays closed (karar 925); Klasik keeps its own memory
-  const genis=matchMedia('(min-width:900px)'), acikEv=e=>SADE()&&!!e.closest(genis.matches?'#vOzet,#vTal':'#vOzet');
-  const evler=()=>W.querySelectorAll('#vOzet .tz,#vTal .tz').forEach(e=>{ const id=e.dataset.tz, a=acikEv(e)?acikMi('y:'+id,true):acikMi(id,ilkAcik(id)||e.contains(document.getElementById('otLst'))); if(e.classList.contains('ac')!==a){ e.classList.toggle('ac',a); q(e,':scope>.tz-b').setAttribute('aria-expanded',a); } });
+  // Sade: every card is a closed line across the page, like Klasik: the heading at the left, its answer at the right (owner, 31 Dec 2026, karar 928); only the list one works in stands open
+  const evler=()=>W.querySelectorAll('#vOzet .tz,#vTal .tz').forEach(e=>{ const id=e.dataset.tz, l=e.contains(document.getElementById('otLst')), a=SADE()?acikMi('y:'+id,l):acikMi(id,ilkAcik(id)||l); if(e.classList.contains('ac')!==a){ e.classList.toggle('ac',a); q(e,':scope>.tz-b').setAttribute('aria-expanded',a); } }), acikEv=e=>SADE()&&!!e.closest('#vOzet,#vTal');
   const kur=()=>{ cumle(); sorular(); adlar();
     W.querySelectorAll('#vOzet .gb3>.kart,#vTal .kart,#gelIc .kart:not(details),#gdIc .kart:not(details)').forEach(kart);
-    gruplar(); evler();
+    evler();
     W.querySelectorAll('#vGid details.gd-acil,#vGid details.gd-altd').forEach(kutu); W.querySelectorAll('#vHat .adm').forEach(adim);
     W.querySelectorAll('#vHat>.sub').forEach(bilgi);
     W.querySelectorAll('.ot-s[data-id]').forEach(e=>e.classList.toggle('ac',!!D['t:'+e.dataset.id])); };
-  const cevir=(el,id,b)=>{ const a=!el.classList.contains('ac'), g=el.matches('.sg>.tz,.sg>.gd-2>.tz')&&el.closest('.sg').id; if(g){ D['s:'+GR.find(x=>x[1]===g)[0]]=a?id:''; yaz(); gruplar(); if(a) dispatchEvent(new Event('resize')); return; } el.classList.toggle('ac',a); D[(el.matches('.tz')&&acikEv(el)?'y:':'')+id]=a; yaz(); if(b) b.setAttribute('aria-expanded',a); if(a) dispatchEvent(new Event('resize')); };
+  const cevir=(el,id,b)=>{ const a=!el.classList.contains('ac'); el.classList.toggle('ac',a); D[(el.matches('.tz')&&acikEv(el)?'y:':'')+id]=a; yaz(); if(b) b.setAttribute('aria-expanded',a); if(a) dispatchEvent(new Event('resize')); };
   const bas=e=>{ const t=e.target; if(!t.closest) return; const b=t.closest('.tz-b'); if(b&&t.closest('a')) return; if(b) return cevir(b.parentElement,b.parentElement.dataset.tz,b)||true;
     if(t.closest('button,a,input,select,textarea,label,pre')) return; const s=t.closest('summary'); if(s&&s.parentElement.dataset.tzk){ D[s.parentElement.dataset.tzk]=!s.parentElement.open; yaz(); return; }
     const c=t.closest('.adm>.tar,.adm>.ic,.adm>.tz-o'); if(c){ cevir(c.parentElement,c.parentElement.dataset.tz,q(c.parentElement,'.ic')); return true; }
@@ -4062,7 +4056,7 @@ function sadeMenu(){
   W.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-ga="alt-hepsi"]')) setTimeout(()=>{ W.querySelectorAll('#gdIc details[data-tzk]').forEach(d=>{ D[d.dataset.tzk]=d.open; }); yaz(); },0); });
   W.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.tz-b,.adm>.ic')&&bas(e)) e.preventDefault(); });
   let is=false; const calis=()=>{ if(is) return; is=true; try{ kur(); }catch(e){ console.error('temiz',e); } G.takeRecords(); is=false; };
-  const G=new MutationObserver(calis); G.observe(W,{childList:true,subtree:true,characterData:true}); new MutationObserver(calis).observe(document.documentElement,{attributes:true,attributeFilter:['data-sade']}); genis.addEventListener('change',calis); calis(); })();
+  const G=new MutationObserver(calis); G.observe(W,{childList:true,subtree:true,characterData:true}); new MutationObserver(calis).observe(document.documentElement,{attributes:true,attributeFilter:['data-sade']}); calis(); })();
 /*GD-JS-END*/
 /*OT-JS*/
 /* Ödeme Talimatları (Modül 7). Durum: talimat/durum {dur, f:{firmaId:{d,gun,dt,kt,s4,banka,atla,hata,ht}}}; çekimler: talimat/cekim-YYYY-MM {l:{k:{f,t,tu,d,n}}}.

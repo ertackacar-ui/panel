@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#0f1535">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
 <script>/* Klasik / Sade (decision 882) */ window.dsGorunum = (y) => { try { if (y) localStorage.setItem('dsGorunum', y); document.documentElement.toggleAttribute('data-sade', localStorage.getItem('dsGorunum') === 'sade'); } catch {} }; dsGorunum(); addEventListener('storage', (e) => { if (e.key === 'dsGorunum') dsGorunum(); });</script>
-<link rel="stylesheet" href="kalip.css?v=239">
-<script src="adlar.js?v=239" defer></script>
+<link rel="stylesheet" href="kalip.css?v=240">
+<script src="adlar.js?v=240" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -339,7 +339,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 239;
+  const SURUM = 240;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -808,10 +808,17 @@
     const yk = h.firstElementChild ? h.firstElementChild.getBoundingClientRect().top : r.top; k.style.left = Math.min(innerWidth - k.offsetWidth / 2 - 8, Math.max(k.offsetWidth / 2 + 8, r.left + r.width / 2)) + 'px'; k.style.top = yk + 'px'; };
   $a('bugunIc').addEventListener('pointermove', (e) => { const k = e.target.closest('.b-k'); if (!k) return; const q = k.getBoundingClientRect(); k.style.setProperty('--mx', Math.round(e.clientX - q.left) + 'px'); k.style.setProperty('--my', Math.round(e.clientY - q.top) + 'px'); }, { passive: true });
   $a('bugunIc').addEventListener('pointerover', ipucu); $a('bugunIc').addEventListener('focusin', ipucu); $a('bugunIc').addEventListener('pointerleave', () => { $a('bIpucu').hidden = true; });
-  // Sade (karar 925): every card of Bugün, Not Defterim and Şirket Özeti closes and opens from its heading; closed ones are remembered per screen
-  { let KP = {}; try { KP = JSON.parse(localStorage.getItem('kartKapali') || '{}') || {}; } catch {} const ic = $a('bugunIc'), KS = '.gn-k, .b-k', bas = (k) => { const h = k.firstElementChild; return h && h.matches('.gn-b, .b-bas') ? h : null; }, ad = (k) => ekran + ':' + k.querySelector('h2').textContent.trim();
-    const kur = () => ic.querySelectorAll(KS).forEach((k) => { const h = bas(k); if (!h || !h.querySelector('h2')) return; let d = h.querySelector(':scope > .kp-ok'); if (!d) { d = document.createElement('button'); d.type = 'button'; d.className = 'kp-ok'; d.setAttribute('aria-label', h.querySelector('h2').textContent.trim() + ': Aç ya da Kapat'); h.append(d); } const a = !KP[ad(k)]; if (k.classList.contains('kp') === a) k.classList.toggle('kp', !a); if (d.getAttribute('aria-expanded') !== String(a)) d.setAttribute('aria-expanded', a); });
-    ic.addEventListener('click', (e) => { if (!document.documentElement.hasAttribute('data-sade')) return; const h = e.target.closest('.gn-b, .b-bas'), k = h && h.parentElement; if (!k || !k.matches(KS) || bas(k) !== h || e.target.closest('button:not(.kp-ok), a, input, select, label')) return; const n = ad(k); if (KP[n]) delete KP[n]; else KP[n] = 1; try { localStorage.setItem('kartKapali', JSON.stringify(KP)); } catch {} kur(); if (!KP[n]) dispatchEvent(new Event('resize')); });
+  // Sade (karar 928): every card of Bugün, Not Defterim and Şirket Özeti is a line across the page: heading left, its answer right, closed until pressed; only the lists one works in stand open. Remembered per screen
+  { let KP = {}; try { KP = JSON.parse(localStorage.getItem('kartAcik') || '{}') || {}; } catch {} const ic = $a('bugunIc'), KS = '.gn-k, .b-k', ILK = /^(Sizi Bekleyenler|Yapılacaklar|Yeni Kayıt)$/, bas = (k) => { const h = k.firstElementChild; return h && h.matches('.gn-b, .b-bas') ? h : null; };
+    const oku = (e) => (!e ? '' : window.dsGozOku ? window.dsGozOku(e) : e.textContent).replace(/\s+/g, ' ').trim(), baslik = (k) => oku(k.querySelector('h2')), ad = (k) => ekran + ':' + baslik(k), acikMi = (k) => { const n = ad(k); return n in KP ? !!KP[n] : ILK.test(baslik(k)); };
+    // the answer at the right: [figure, what it is], read from the card itself
+    const say = (k, s) => k.querySelectorAll(s).length, TL = /(-?−?[\d.]+(?:,\d+)? ?(?:TL|₺))/, cevap = (k) => { const h = baslik(k), p = oku(k.querySelector('.gn-b p')), s = oku(k.querySelector('.b-bas > small')); let m;
+      if ((m = p.match(new RegExp('[Kk]alan ' + TL.source)))) return [m[1], 'Kalan']; if (h === 'Son 14 Gün' && (m = p.match(/([\d.]+) TL.*?([\d.]+) TL/))) { const f = +m[1].replaceAll('.', '') - +m[2].replaceAll('.', ''); return [f.toLocaleString('tr-TR') + ' TL', 'Gelen − Çıkan']; }
+      if (/^Alacak Kaç/.test(h) && (m = p.match(TL))) return [m[1], '30 Günü Geçen']; if (/^Müşteriler Ne Zaman/.test(h)) { const e = [...k.querySelectorAll('strong, b')].find((x) => /\d\d:00/.test(oku(x))); return e ? [oku(e), 'En Yoğun Saat'] : null; }
+      if ((m = p.match(TL))) return [m[1], p.replace(m[1], '').replace(/[,\s]+$/, '').trim()]; if (/^\d+ /.test(s)) return [s, '']; if (h === 'Not Defterim') { const n = say(k, '.b-pl li'); return [n ? n + ' İş' : 'İş Yok', s]; } if (h === 'Ekipte Bekleyen İşler') return [say(k, '.b-sat') + ' İş', '']; if (h === 'Sizi Bekleyenler') { const n = say(k, '.b-sat'); return n ? [n + ' Konu', 'En Acil Olanlar'] : ['Bekleyen Yok', '']; } if (h === 'Yapılacaklar') return [say(k, '.n-s:not(.bitti)') + ' İş', '']; if (h === 'Notlar') { const n = say(k, '.n-s, .n-l > li'); return [n ? n + ' Not' : 'Not Yok', '']; } return null; };
+    const kur = () => ic.querySelectorAll(KS).forEach((k) => { const h = bas(k); if (!h || !h.querySelector('h2')) return; let d = h.querySelector(':scope > .kp-ok'), c = h.querySelector(':scope > .kp-c'); if (!d) { c = document.createElement('div'); c.className = 'kp-c'; d = document.createElement('button'); d.type = 'button'; d.className = 'kp-ok'; d.setAttribute('aria-label', baslik(k) + ': Aç ya da Kapat'); h.append(c, d); }
+      const y = cevap(k), z = y ? y.join('|') : ''; if (c.dataset.h !== z) { c.dataset.h = z; c.replaceChildren(...(y ? [Object.assign(document.createElement('b'), { textContent: y[0] }), Object.assign(document.createElement('span'), { textContent: y[1] || '' })] : [])); } const a = acikMi(k); if (k.classList.contains('kp') === a) k.classList.toggle('kp', !a); if (d.getAttribute('aria-expanded') !== String(a)) d.setAttribute('aria-expanded', a); });
+    ic.addEventListener('click', (e) => { if (!document.documentElement.hasAttribute('data-sade')) return; const h = e.target.closest('.gn-b, .b-bas'), k = h && h.parentElement; if (!k || !k.matches(KS) || bas(k) !== h || e.target.closest('button:not(.kp-ok), a, input, select, label')) return; const n = ad(k), a = !acikMi(k); KP[n] = a ? 1 : 0; try { localStorage.setItem('kartAcik', JSON.stringify(KP)); } catch {} kur(); if (a) dispatchEvent(new Event('resize')); });
     new MutationObserver(kur).observe(ic, { childList: true, subtree: true }); kur(); }
   $a('bugun').addEventListener('scroll', () => { $a('bIpucu').hidden = true; }, { passive: true });
   $a('bugunIc').addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.ak; if (k) e.target.open ? acikG.add(k) : acikG.delete(k); }, true);

@@ -96,11 +96,11 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=239"></script>
+<script src="moduller.js?v=240"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=239">
+<link rel="stylesheet" href="kalip.css?v=240">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -874,7 +874,6 @@ details.hk>summary:hover{background:var(--idle-soft)}
   </div>
 
   <div id="vHat" style="display:flex;flex-direction:column;gap:16px" hidden>
-    <section class="ds-serit" id="hatSec" role="group" aria-label="Mesaj Türleri"></section>
     <details class="ds-bolum kart hk kat" data-kat="nac"><summary><span class="hk-t"><b>NAC Telekom</b><small id="kt_nac"></small></span><em class="hk-n sifir" id="kat_nac"></em><span class="ok" aria-hidden="true"></span></summary>
       <div class="hk-ic">
     <div class="adimlar" id="nacAdm"></div>
@@ -1478,7 +1477,7 @@ function panoCiz(fs,o){ try{ kisCiz(); }catch(e){} try{ aktCiz(); }catch(e){} co
     kart('tel','Eksik','Telefonu Eksik Firmalar',['p-warn e-kirmizi','Bilgi Eksik'],telH.length?telH.length+' firmanın cep numarası yok':'Telefonu eksik firma yok','',telH.length?'<div class="hl-wrap">'+hlGrup('tel','Firmalar',sirala(telH),f=>satirG(f,f.kisi||'Yetkili adı yok',''))+'</div>':'')];
   $('hatBil').innerHTML=mesKartA('ret','Ret','Taşıma Reddi Mesajı',sirala(fs.filter(f=>redNolar(f).length)),f=>'Ret: '+redNolar(f).map(x=>fmtNo(x.no)).join(', '),'Ret alan numara yok.')+hA[0]; $('hatOnay').innerHTML=hA[2]+hA[1]; $('hatEvrak').innerHTML=hA[3]+hA[4]+hA[6]; $('hatKis').innerHTML=hA[5];
   KSAY.tel=telH.map(f=>f.id);
-  nacCiz(); katSay(); hatSecCiz(); skAc(); { const dv=nacDevBekleyen().length, u=$('nacUyari'), parca=[];
+  nacCiz(); katSay(); skAc(); { const dv=nacDevBekleyen().length, u=$('nacUyari'), parca=[];
     if(eoH.length) parca.push('Eksik Onay: '+eoH.length+' Firma'); if(dv) parca.push('Devir Onayı: '+dv+' Taşıma');
     u.hidden=!parca.length; const yz=document.createElement('span'), dg=document.createElement('span'); yz.textContent=parca.join(' · '); dg.className='git'; dg.textContent='Hatırlatma\'ya Git'; u.replaceChildren(yz,dg); }
   if(gorunum==='istatistik') istCiz(fs);
@@ -2020,17 +2019,8 @@ function nacSatir([id,k]){ const nos=k.d.map(x=>fmtNo(x.no)).join(', ')||k.k.map
     (k.tur==='tas'&&k.d.length&&!k.geri?(k.devir?'<span class="dur ok2">Devir onaylandı '+esc(trh(k.devir))+'</span>':'<button type="button" class="ds-dugme kucuk ana" data-ndevir="'+esc(id)+'">Devri Onayla</button>'):'')+
     (k.d.length&&!k.geri&&!k.devir?'<button type="button" class="ds-dugme kucuk" data-ngeri="'+esc(id)+'">Geri Al</button>':'')+(k.d.length&&k.geri?'<button type="button" class="ds-dugme kucuk" data-nyeni="'+esc(id)+'">Yeniden İşle</button>':'')+'</div>'; }
 // Hatırlatma kategorileri: açılır-kapanır, açık olanlar hatırlanır (karar 184)
-// Sade on a wide screen (decision 923): the six kinds of message are figures on top, the chosen one stands open beneath; Klasik and the phone keep the closed sections
-const hatGenis=()=>yanMi()&&matchMedia('(min-width:900px)').matches;
-let hatK=''; try{ hatK=localStorage.getItem('tHatSec')||''; }catch(e){}
-function hatSecCiz(){ const D=[...document.querySelectorAll('details.kat')], g=hatGenis(), say=d=>+(d.querySelector('.hk-n').textContent)||0, ad=d=>d.querySelector('.hk-t b').textContent;
-  let s=D.find(d=>d.dataset.kat===hatK)||D.find(say)||D[0]; const h=D.map(d=>'<button type="button" class="ds-kutu" data-hsec="'+d.dataset.kat+'" aria-pressed="'+(d===s)+'"><span>'+esc(ad(d))+'</span><b>'+say(d)+'</b><em>'+esc(say(d)?'firma bekliyor':'bekleyen yok')+'</em></button>').join('');
-  const k=$('hatSec'); if(k.dataset.h!==h){ k.dataset.h=h; k.innerHTML=h; } D.forEach(d=>{ d.classList.toggle('sec',d===s); const a=g?d===s:KAT.has(d.dataset.kat); if(g||hatOnce){ if(d.open!==a) d.open=a; } }); hatOnce=g; }
-let hatOnce=false;
-$('hatSec').addEventListener('click',e=>{ const b=e.target.closest('[data-hsec]'); if(!b) return; hatK=b.dataset.hsec; try{ localStorage.setItem('tHatSec',hatK); }catch(x){} hatSecCiz(); });
-matchMedia('(min-width:900px)').addEventListener('change',()=>{ if(loaded) hatSecCiz(); });
-let skOnce=false; // the cards of Genel Bakış stand open in Sade until the person closes one, and that stays closed (karar 925); Klasik gets its own remembered state back
-function skAc(){ const g=yanMi(); if(!g&&!skOnce) return; let ac=[]; try{ ac=JSON.parse(localStorage.getItem(g?'tSkKapali':'ozetKart')||'[]')||[]; }catch(e){} document.querySelectorAll('details.sk').forEach(d=>{ const a=ac.includes(d.dataset.sk)!==g; if(d.open!==a) d.open=a; }); skOnce=g; }
+let skOnce=false; // the cards of Genel Bakış are closed lines in Sade too (karar 928); what is open there is remembered apart; Klasik gets its own remembered state back
+function skAc(){ const g=yanMi(); if(!g&&!skOnce) return; let ac=[]; try{ ac=JSON.parse(localStorage.getItem(g?'tSkAcik':'ozetKart')||'[]')||[]; }catch(e){} document.querySelectorAll('details.sk').forEach(d=>{ const a=ac.includes(d.dataset.sk); if(d.open!==a) d.open=a; }); skOnce=g; }
 function katSay(){ const s=(...k)=>new Set(k.flatMap(x=>KSAY[x]||[])).size, set=(id,n)=>{ const e=$('kat_'+id); if(!e) return; e.textContent=n||''; e.classList.toggle('sifir',!n); e.title=n?n+' firma bekliyor':''; };
   let nac=0; try{ nac=nacDevBekleyen().length+aktListe().filter(f=>!aktGitti(f)).length; }catch(e){}
   set('nac',nac); set('bil',s('bil','ret')); set('onay',s('edv','eo')); set('evrak',s('kim','ikm','tel')); set('kis',s('uy','km','am'));
@@ -2041,9 +2031,9 @@ function katSay(){ const s=(...k)=>new Set(k.flatMap(x=>KSAY[x]||[])).size, set=
   yaz('evrak',[x(n('kim'),'kimlik'),x(n('ikm'),'ikametgah'),x(n('tel'),'telefonu eksik')]); yaz('kis',[x(n('uy'),'uyarı'),x(n('km'),'kısıtlandı mesajı'),x(n('am'),'açıldı mesajı'),x(all().filter(f=>f.kd==='acilacak').length,'açılacak')]);
   const sm=Object.values(SMSQ).filter(v=>v&&v.durum==='bekliyor').length; set('sms',sm); yaz('sms',[x(sm,'SMS bekliyor')]); }
 { let ac=[]; try{ ac=JSON.parse(localStorage.getItem('ozetKart')||'[]'); }catch(e){} const D=[...document.querySelectorAll('details.sk')];
-  D.forEach(d=>{ d.open=ac.includes(d.dataset.sk); d.addEventListener('toggle',()=>{ if(yanMi()){ if(skOnce) try{ localStorage.setItem('tSkKapali',JSON.stringify(D.filter(x=>!x.open).map(x=>x.dataset.sk))); }catch(e){} return; } try{ localStorage.setItem('ozetKart',JSON.stringify(D.filter(x=>x.open).map(x=>x.dataset.sk))); }catch(e){} }); }); }
+  D.forEach(d=>{ d.open=ac.includes(d.dataset.sk); d.addEventListener('toggle',()=>{ if(yanMi()){ if(skOnce) try{ localStorage.setItem('tSkAcik',JSON.stringify(D.filter(x=>x.open).map(x=>x.dataset.sk))); }catch(e){} return; } try{ localStorage.setItem('ozetKart',JSON.stringify(D.filter(x=>x.open).map(x=>x.dataset.sk))); }catch(e){} }); }); }
 const KAT=new Set((()=>{ try{ return JSON.parse(localStorage.getItem('hatKat')||'[]'); }catch(e){ return []; } })());
-document.querySelectorAll('details.kat').forEach(d=>{ if(KAT.has(d.dataset.kat)) d.open=true; d.addEventListener('toggle',()=>{ if(hatGenis()) return; d.open?KAT.add(d.dataset.kat):KAT.delete(d.dataset.kat); try{ localStorage.setItem('hatKat',JSON.stringify([...KAT])); }catch(e){} }); });
+document.querySelectorAll('details.kat').forEach(d=>{ if(KAT.has(d.dataset.kat)) d.open=true; d.addEventListener('toggle',()=>{ d.open?KAT.add(d.dataset.kat):KAT.delete(d.dataset.kat); try{ localStorage.setItem('hatKat',JSON.stringify([...KAT])); }catch(e){} }); });
 function nacCiz(){ const el=$('nacAdm'); if(!el) return;
   const L=Object.entries(NAC).filter(([,k])=>k&&k.durum!=='yok').sort((a,b)=>String(b[1].t).localeCompare(String(a[1].t)));
   const dv0=new Set(nacDevBekleyen()), dev=L.filter(([,k])=>dv0.has(k)), kon=L.filter(([,k])=>k.k.length&&!k.gizle), son=L.slice(0,40);
