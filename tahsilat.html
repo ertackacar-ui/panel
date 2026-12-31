@@ -96,12 +96,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=236"></script>
+<script src="moduller.js?v=237"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=236">
+<link rel="stylesheet" href="kalip.css?v=237">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -174,7 +174,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px
 #tema2{display:none}
 .wrap{width:100%;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .app.dar .wrap{padding-left:max(24px,env(safe-area-inset-left,0px))}
-@media (min-width:900px){ .app:not(.dar) #chips{display:none} }
+@media (min-width:900px){ #chips{display:none} } @media (max-width:899px){ .bar #fSuz{display:none} }
 #mMenu,#mKapat,#mBack{display:none}
 @media (max-width:899px){
   .app,.app.dar{grid-template-columns:minmax(0,1fr)}
@@ -1579,6 +1579,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
       <option value="borcArtan">Borç: Düşükten Yükseğe</option>
       <option value="ad">Firma Adına Göre (A-Z)</option>
     </select>
+    <select id="fSuz" aria-label="Süzgeç" style="font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px"></select>
     <select id="sektor" aria-label="Sektör" style="font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px">
       <option value="">Tüm Sektörler</option><option value="Eksper">Eksper</option><option value="Sigorta">Sigorta</option><option value="Yapay Zekâ">Yapay Zekâ</option><option value="Diğer">Diğer</option><option value="Bilinmiyor">Bilinmeyen</option>
     </select>
@@ -1863,6 +1864,7 @@ function render(){ sbT();
   if(!$('sektor').value) odF='';
   fBtnCiz(); const borclu=m=>Number(m.borc)>0, rows=rows0.filter(m=>!odF||(odF==='odemedi'?borclu(m):!borclu(m)));
   const skSec=$('sektor').value; document.querySelectorAll('[data-sc]').forEach(el=>{ const n=ms.filter(m=>fOk(m,el.dataset.sc,t,hb)).length; el.textContent=n; const b=el.closest('.sf'); if(b){ const k=el.dataset.sc, sec=k.startsWith('sk:')?k==='sk:'+skSec:k===filtre; b.hidden=!n&&!sec&&k!=='hepsi'; } }); document.querySelectorAll('[data-gs]').forEach(d=>{ const b=document.querySelector('.sf-g[data-g="'+d.dataset.gs+'"]'); if(b&&d.dataset.gs!=='sektor') b.hidden=![...d.querySelectorAll('.sf')].some(x=>!x.hidden); }); $('nvCnt').textContent=ms.length;
+  suzCiz();
   { const skv=$('sektor').value, ad=((document.querySelector('.sf[data-sf="'+filtre+'"] span')||{}).textContent||'Liste')+(skv?' · '+$('sektor').selectedOptions[0].textContent:''), q=$('q').value.trim(), tb=rows.reduce((s,m)=>s+(Number(m.borc)>0?Number(m.borc):0),0), nb=rows.filter(m=>Number(m.borc)>0).length;
     let h='<span class="lf">'+esc(ad)+(q?' · "'+esc(q)+'" araması':'')+'</span><span class="lv"><small>Firma</small><b>'+rows.length+'</b></span><span class="lv"><small>Toplam Borç ('+nb+' borçlu)</small><b>'+tl(tb)+' TL</b></span><span class="lc">'+rows.length+' Firma · '+tl(tb)+' TL</span>';
     if(filtre.startsWith('od')){ const to=rows.reduce((s,m)=>s+(m.odeme&&Number(m.odeme.tutar)>0?Number(m.odeme.tutar):0),0); h+='<span class="lv"><small>Tahsil Edilen</small><b style="color:var(--good)">'+tl(to)+' TL</b></span>'; }
@@ -2140,6 +2142,11 @@ function istat(ms,o){
 let gorunum='ozet';
 const GOR={ozet:'vOzet',musteri:'vList',hatirlatma:'vHat',asistan:'vAsis',istatistik:'vIst',takvim:'vTkv',gelir:'vGel',gider:'vGid',hareket:'vGid',kz:'vGid',kasa:'vGid',butce:'vGid'};
 function goster(v){ const deg=gorunum!==v; gorunum=v; for(const id of new Set(Object.values(GOR))) $(id).hidden=GOR[v]!==id; if(deg) window.scrollTo(0,0); if(deg&&v==='ozet') gbCan(); document.querySelectorAll('.nv[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v)); try{ localStorage.setItem('gorunum',v); }catch(e){} render(); }
+// the menu's filters in one drop-down beside the search box, so they are at hand when the menu is folded (decisions 534 and 922: no rows of buttons above a list)
+function suzCiz(){ const s=$('fSuz'); if(!s||document.activeElement===s) return; const op=b=>{ const f=b.dataset.sf; return f.startsWith('sk:')||b.hidden&&f!==filtre?'':'<option value="'+esc(f)+'"'+(f===filtre?' selected':'')+'>'+esc(b.querySelector('span').textContent)+' · '+b.querySelector('em').textContent+'</option>'; };
+  let h='',g=''; document.querySelectorAll('#sbF .sf').forEach(b=>{ if(b.classList.contains('sf-g')){ if(g) h+='</optgroup>'; g=b.dataset.g; h+='<optgroup label="'+esc((b.querySelector('span')||b).textContent.trim())+'">'; } else h+=op(b); }); if(g) h+='</optgroup>';
+  h=h.replace(/<optgroup[^>]*><\/optgroup>/g,''); if(s.dataset.h!==h){ s.dataset.h=h; s.innerHTML=h; } }
+$('fSuz').addEventListener('change',e=>{ const f=e.target.value; e.target.blur(); filtreSec(f); });
 function filtreSec(f){ { const b=document.querySelector('.sf[data-sf="'+f+'"]'), d=b&&b.closest('[data-gs]'); if(d&&!GA.has(d.dataset.gs)) gAc(d.dataset.gs,true); } if(f.startsWith('sk:')){ $('sektor').value=f.slice(3); f='hepsi'; } filtre=f; $('app').classList.add('fAcik'); document.querySelectorAll('.ds-cip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f)); const sk=$('sektor').value; document.querySelectorAll('.sf[data-sf]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.sf.startsWith('sk:')?c.dataset.sf==='sk:'+sk:(c.dataset.sf===f&&!(f==='hepsi'&&sk)))); goster('musteri'); }
 document.querySelectorAll('.nv[data-v]').forEach(b=>b.onclick=()=>{ let v=b.dataset.v, app=$('app');
 

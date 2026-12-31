@@ -10,8 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=236">
-<script src="moduller.js?v=236"></script>
+<link rel="stylesheet" href="kalip.css?v=237">
+<script src="moduller.js?v=237"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -85,7 +85,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px
 #tema2{display:none}
 .wrap{width:100%;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px;padding-block:22px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .app.dar .wrap{padding-left:max(24px,env(safe-area-inset-left,0px))}
-@media (min-width:900px){ .app:not(.dar) #chips{display:none} }
+@media (min-width:900px){ #chips{display:none} } @media (max-width:899px){ .bar #fSuz{display:none} }
 #mMenu,#mKapat,#mBack{display:none}
 @media (max-width:899px){
   .app,.app.dar{grid-template-columns:minmax(0,1fr)}
