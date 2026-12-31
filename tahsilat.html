@@ -96,12 +96,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=224"></script>
+<script src="moduller.js?v=225"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=224">
+<link rel="stylesheet" href="kalip.css?v=225">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -1253,7 +1253,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 @media (min-width:1100px){
   #list .row:not(.acik){position:relative;padding:0} #list .row:not(.acik)>.rh{padding:12px 16px} #list .row:not(.acik) h2{font-size:14px;flex:0 1 40%;max-width:40%;} #list .row:not(.acik) .amt{margin-left:auto;font-size:14px} #list .row:not(.acik) h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #list .row:not(.acik)>:is(.meta,.sonl){position:absolute;top:50%;transform:translateY(-50%);margin:0;padding:0;border:0;pointer-events:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex-wrap:nowrap}
-  #list .row:not(.acik)>.meta{left:42%;width:22%} #list .row:not(.acik)>.sonl{left:65%;width:21%;font-size:12px}
+  #list .row:not(.acik)>.meta{left:42%;width:22%} #list .row:not(.acik)>.sonl{left:65%;width:min(21%,calc(35% - 160px));font-size:12px}
   #list .row:not(.acik):hover{background:var(--idle-soft)}
 }
 /* Hatırlatma adımları: kapalıyken ad, durum, sayı ve ana düğme */

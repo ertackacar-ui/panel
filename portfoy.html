@@ -10,8 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=224">
-<script src="moduller.js?v=224"></script>
+<link rel="stylesheet" href="kalip.css?v=225">
+<script src="moduller.js?v=225"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1164,7 +1164,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 @media (min-width:1100px){
   #list .row:not(.acik){position:relative;padding:0} #list .row:not(.acik)>.rh{padding:12px 16px} #list .row:not(.acik) h2{font-size:14px;flex:0 1 40%;max-width:40%;} #list .row:not(.acik) .amt{margin-left:auto;font-size:14px} #list .row:not(.acik) h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #list .row:not(.acik)>:is(.meta,.sonl){position:absolute;top:50%;transform:translateY(-50%);margin:0;padding:0;border:0;pointer-events:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex-wrap:nowrap}
-  #list .row:not(.acik)>.meta{left:42%;width:22%} #list .row:not(.acik)>.sonl{left:65%;width:21%;font-size:12px}
+  #list .row:not(.acik)>.meta{left:42%;width:22%} #list .row:not(.acik)>.sonl{left:65%;width:min(21%,calc(35% - 160px));font-size:12px}
   #list .row:not(.acik):hover{background:var(--idle-soft)}
 }
 /* Hatırlatma adımları: kapalıyken ad, durum, sayı ve ana düğme */
@@ -1712,7 +1712,7 @@ function ciz() {
   const yanY = $('#v .pf-yan')?.scrollTop;   // the job card at the side keeps its place when it is redrawn
   $('#v').innerHTML = gorunum ? gorunum() : '<div class="note" style="background:var(--idle-soft);color:var(--muted)">Bu bölüm henüz hazır değil.</div>';
   if (yanY && $('#v .pf-yan')) $('#v .pf-yan').scrollTop = yanY;
-  bolumler();
+  bolumler(); { const ad = window.dsEkranAdi?.(); if (ad) $('#modAd').textContent = ad; }
 }
 
 // Firm card sections are accordions: closed by default, open ones are remembered across redraws (owner, 15 Dec 2026).
@@ -1842,7 +1842,7 @@ function dakika() {
   const hepsi = kullanimlar(S.kd), f = { asan: (x) => x.oran > 1, yakin: (x) => x.oran > 0.8 && x.oran <= 1, hepsi: () => true, yok: (x) => !x.paket };
   const r = hepsi.filter(f[S.kf] || f.asan).sort((a, b) => (b.oran ?? -1) - (a.oran ?? -1) || b.dk - a.dk);
   const onceki = new Date(new Date().getFullYear(), new Date().getMonth() - 1, 15).toISOString().slice(0, 7);
-  return `${yon() ? `<div class="row" style="border:1px solid var(--line);border-radius:8px;gap:10px"><b>Operatör Raporu Yükle</b>
+  return `${yon() ? `<div class="ds-bolum dizi"><b>Operatör Raporu Yükle</b>
       <span style="color:var(--muted);font-size:var(--y13)">Operatörün aylık Excel raporunu seçin.</span>
       <div class="bar"><input type="month" class="pf-in" id="dAy" value="${onceki}" style="width:auto"><input type="file" id="dDosya" accept=".xlsx"></div><div id="dSonuc"></div></div>` : ''}
   ${S.bek.length ? `<h3 style="margin:6px 0 0;font-size:var(--y14)">Firması Bulunamayan Rapor Satırları · ${S.bek.length}</h3><span style="color:var(--muted);font-size:var(--y13)">Her biri için firmayı bir kez seçin; sonraki aylarda kendiliğinden tanınır.</span>
@@ -2500,7 +2500,7 @@ const Isler = (() => {
   function yeniListe() {
     const G = gruplar(), siz = G[0][1], gec = siz.filter((i) => gunSay(i) > 2).length, dg = G.slice(1), pano = duzen() === 'pano', kap = S.is.filter((i) => i.durum !== 'acik').sort((a, b) => String(b.olusturma).localeCompare(String(a.olusturma)));
     if (S.dzk !== 'hepsi' && !G.some(([k]) => k === S.dzk)) S.dzk = 'siz'; const sec = S.dzk || 'siz', L = sec === 'hepsi' ? G.flatMap(([k, l]) => l.map((i) => [i, k])) : G.find(([k]) => k === sec)[1].map((i) => [i, sec]);
-    return `<header class="pf-dbas"><div><h1>${siz.length ? `${siz.length} iş sizde.` : 'Sizde iş kalmadı.'}${gec ? ` <em>${gec === siz.length && gec > 1 ? 'Hepsi' : gec === 1 ? 'Biri' : gec + ' tanesi'} gecikti.</em>` : ''}</h1>${dg.length ? `<p>${dg.map(([k, l]) => `<b>${l.length} iş</b> ${esc(k === MUS ? 'müşteride' : k === 'Atanmadı' ? 'kimseye atanmadı' : DE(k))}`).join(', ')}.</p>` : ''}</div>
+    return `<header class="pf-dbas"><p><b>${siz.length ? `${siz.length} iş sizde` : 'Sizde iş yok'}</b>${gec ? `, <em>${gec === siz.length && gec > 1 ? 'hepsi' : gec === 1 ? 'biri' : gec + ' tanesi'} gecikti</em>` : ''}.${dg.length ? ` ${dg.map(([k, l]) => `<b>${l.length} iş</b> ${esc(k === MUS ? 'müşteride' : k === 'Atanmadı' ? 'kimseye atanmadı' : DE(k))}`).join(', ')}.` : ''}</p>
       <div class="dg">${dzSec()}${S.rol !== 'vpn' ? `${yon() ? '<button type="button" class="ds-dugme" data-kurac="">Yeni Kurulum</button>' : ''}<button type="button" class="ds-dugme ana" data-isac="">İş Aç</button>` : ''}</div></header>
     ${pano ? `<div class="pf-pano">${G.filter(([k, l]) => l.length || k === 'siz').map(([k, l]) => `<section><h2>${esc(grAd(k))} <small>${l.length}</small></h2>${l.map((i) => dzKart(i, k)).join('') || '<p class="bos">Bekleyen iş yok.</p>'}</section>`).join('')}</div>`
       : `<div class="pf-dsec" role="group" aria-label="Kimde">${[...G.map(([k, l]) => [k, grAd(k), l.length]), ['hepsi', 'Hepsi', acik().length]].map(([k, l, n]) => `<button type="button" data-isdk="${esc(k)}" aria-pressed="${sec === k}">${esc(l)} <em>${n}</em></button>`).join('')}</div><div class="ds-bolum pf-dl2">${L.map(([i, k]) => dzSatir(i, k)).join('') || '<p class="bos">Şu an size düşen bir iş yok.</p>'}</div>`}

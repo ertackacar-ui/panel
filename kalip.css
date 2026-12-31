@@ -384,13 +384,13 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
   --bg: #FFFFFF !important; --zemin: #FFFFFF !important; --surface: #FFFFFF !important; --line: #E4E6EF !important; --fg: #111113 !important; --muted: #5F5F66 !important; --quiet: #6A6A71 !important; --idle-soft: #F1F3FA !important;
   --a-yuz: #FFFFFF !important; --a-yazi: #111113 !important; --a-soluk: #5F5F66 !important; --a-sessiz: #6A6A71 !important; --a-cizgi: #E4E6EF !important; --a-yumusak: #F1F3FA !important;
   --send: #3A54D6 !important; --send-fg: #FFFFFF !important; --send-soft: #ECEFFE !important; --tk1: #4361EE !important; --tk2: #9B5DE5 !important; --vurgu: #4361EE !important; --bar: #3A54D6 !important; --bar-soft: #ECEFFE !important;
-  --gecis: linear-gradient(100deg, #3D5AF1, #8B45E0) !important; --gecis-fg: #FFFFFF !important; --s-gol: 0 0 0 1px #E6E8F1, 0 12px 26px -18px rgb(47 62 140 / .3); --s-sec: linear-gradient(90deg, rgb(67 97 238 / .15), rgb(155 93 229 / .08)); --s-kn: #D9DCEA; --ds-r: 18px; --ds-rk: 12px; --s-git: cubic-bezier(.23, 1, .32, 1); --s-tasi: cubic-bezier(.77, 0, .175, 1);
+  --gecis: linear-gradient(100deg, #3D5AF1, #8B45E0) !important; --gecis-fg: #FFFFFF !important; --s-gol: 0 0 0 1px #E6E8F1, 0 12px 26px -18px rgb(47 62 140 / .3); --s-sec: linear-gradient(90deg, rgb(67 97 238 / .15), rgb(155 93 229 / .08)); --s-kn: #D9DCEA; --s-yan: #F6F7FC; --s-yanc: #DFE2EE; --s-ac: #FFFFFF; --ds-r: 18px; --ds-rk: 12px; --s-git: cubic-bezier(.23, 1, .32, 1); --s-tasi: cubic-bezier(.77, 0, .175, 1);
 }
 :root[data-sade]:is([data-theme="dark"], [data-koyu]) {
-  --bg: #0F1C2E !important; --zemin: #0F1C2E !important; --surface: #182942 !important; --line: #26395A !important; --fg: #F4F6FB !important; --muted: #B6C2D6 !important; --quiet: #A9B6CB !important; --idle-soft: #203351 !important;
-  --a-yuz: #182942 !important; --a-yazi: #F4F6FB !important; --a-soluk: #B6C2D6 !important; --a-sessiz: #A9B6CB !important; --a-cizgi: #26395A !important; --a-yumusak: #203351 !important;
+  --bg: #0F1C2E !important; --zemin: #0F1C2E !important; --surface: #182942 !important; --line: #324769 !important; --fg: #F4F6FB !important; --muted: #B6C2D6 !important; --quiet: #A9B6CB !important; --idle-soft: #203351 !important;
+  --a-yuz: #182942 !important; --a-yazi: #F4F6FB !important; --a-soluk: #B6C2D6 !important; --a-sessiz: #A9B6CB !important; --a-cizgi: #324769 !important; --a-yumusak: #203351 !important;
   --send: #9AA8FF !important; --send-fg: #0F1C2E !important; --send-soft: #263A66 !important; --tk1: #9AA8FF !important; --tk2: #9AA8FF !important; --vurgu: #9AA8FF !important; --bar: #9AA8FF !important; --bar-soft: #263A66 !important;
-  --gecis: linear-gradient(180deg, #FFFFFF, #D9E0EC) !important; --gecis-fg: #0F1C2E !important; --s-gol: none; --s-sec: rgb(255 255 255 / .1); --s-kn: #34496D;
+  --gecis: linear-gradient(180deg, #FFFFFF, #D9E0EC) !important; --gecis-fg: #0F1C2E !important; --s-gol: 0 0 0 1px #30456A; --s-sec: rgb(255 255 255 / .1); --s-kn: #34496D; --s-yan: #0A1524; --s-yanc: #2A3D5F; --s-ac: #16263E;
 }
 :root[data-sade]:is([data-theme="dark"], [data-koyu]) #sbGdBek { color: var(--bg); }
 /* day (owner, 31 Dec 2026, decision 893): a plain white ground, coloured by the Electric Dream palette at a middle level: menu icons, the chosen row, the main
@@ -404,8 +404,8 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 :root[data-sade]:not([data-theme="dark"], [data-koyu]) .wrap .ds-serit:not(.kart .ds-serit)::before, :root[data-sade]:not([data-theme="dark"], [data-koyu]) #bugun .gn-dort::before { content: ""; position: absolute; z-index: 1; top: 0; left: 22px; right: 22px; height: 2px; border-radius: 2px; pointer-events: none; background: linear-gradient(90deg, transparent, #00F5D4 8%, #00BBF9 28%, #4361EE 50%, #9B5DE5 72%, #F15BB5 92%, transparent); opacity: .85; }
 :root[data-sade]:not([data-theme="dark"], [data-koyu]) .wrap .ds-serit:not(.kart .ds-serit), :root[data-sade]:not([data-theme="dark"], [data-koyu]) #bugun .gn-dort { background: linear-gradient(100deg, rgb(0 187 249 / .085), rgb(67 97 238 / .06) 45%, rgb(155 93 229 / .07) 75%, rgb(241 91 181 / .075)), #FFFFFF !important; }
 :root[data-sade]:not([data-theme="dark"], [data-koyu]) button[data-ds-tamam]::after { color: #FFFFFF; }
-/* side menu: no ground of its own; ONE filled row, the open screen; the module it belongs to is only written in the full ink, with its coloured icon */
-:root[data-sade] .app .side { background: var(--bg) !important; border: 0 !important; box-shadow: none !important; }
+/* side menu: its own ground and a line beside it (decision 897); ONE filled row, the open screen; the module it belongs to is only written in the full ink, with its coloured icon */
+:root[data-sade] .app .side { background: var(--s-yan) !important; border: 0 !important; border-right: 1px solid var(--s-yanc) !important; box-shadow: none !important; }
 :root[data-sade] .side :is(.nv, .md-grp a.nv) { border-radius: 12px !important; color: var(--muted) !important; font-weight: 500 !important; background: none !important; transition: background .16s, color .16s; }
 :root[data-sade] .side :is(.nv, .md-grp a.nv) :is(span, svg) { color: inherit !important; }
 :root[data-sade] .side .nv:hover { color: var(--fg) !important; }
@@ -470,7 +470,7 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 /* labels: a small dot in the label's own colour, softer corners */
 :root[data-sade] :is(.ds-etiket, .pill, .pf-et, .o-rz):not(.onemli, :empty) { border-radius: 8px !important; } :root[data-sade] :is(.ds-etiket, .pf-et):not(.onemli, :empty)::before { content: ""; display: inline-block; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; }
 /* page name, top bar, fields */
-:root[data-sade] .mhead .mod.mod.mod { font-size: 32px !important; font-weight: 700 !important; letter-spacing: -.02em !important; }
+:root[data-sade] .mhead .mod.mod.mod { font-size: 28px !important; font-weight: 700 !important; letter-spacing: -.02em !important; }
 :root[data-sade] #dsGeri { box-shadow: none !important; border-color: transparent !important; background: var(--a-yuz) !important; }
 :root[data-sade] :is(.wrap, dialog) :is(input:not([type=checkbox], [type=radio], [type=range], [type=file]), select, textarea):not([class^="o-"]) { border-radius: 12px !important; }
 :root[data-sade] .mhead.mhead :is(#gizle2, #tema2, #ayar2, .tog):hover { background: var(--s-sec) !important; color: var(--fg) !important; }
@@ -500,7 +500,7 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 /* firm card and job card */
 :root[data-sade] .pf-fh { padding: 24px !important; }
 :root[data-sade] .pf-fh::before { display: none; }
-:root[data-sade] .pf-fh h1 { font-size: clamp(26px, 2.6vw, 36px) !important; line-height: 1.12 !important; font-weight: 700 !important; letter-spacing: -.028em !important; }
+:root[data-sade] .pf-fh h1 { font-size: 26px !important; line-height: 34px !important; font-weight: 700 !important; letter-spacing: -.02em !important; }
 :root[data-sade] .pf-av { background: var(--send-soft); color: var(--send); }
 :root[data-sade] .pf-yol i.simdi { background: var(--tk1); }
 :root[data-sade] .wrap .pf-gr > .pf-fg > .pf-kart { border-radius: 0 !important; margin-top: 0; }
@@ -526,7 +526,7 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 @media (max-width: 1150px) { :root[data-sade] #bugun .b-yeni { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 899px) { :root[data-sade] #bugun .b-yeni, :root[data-sade] #bugun .b-yeni > .b-yan { gap: 16px; } :root[data-sade] #bugun .b-yeni .b-bas { padding: 16px 16px 8px; flex-wrap: wrap; gap: 0 10px; } :root[data-sade] #bugun .b-yeni .b-bas:has(.ds-bag) small { order: 3; flex-basis: 100%; } :root[data-sade] #bugun .b-yeni :is(.b-sat, .b-pl li, .b-yok) { padding-left: 16px; padding-right: 16px; }
   :root[data-sade] #bugun .b-yeni :is(.b-sat + .b-sat, .b-saat + .b-saat, .b-pl li + li)::before { left: 16px; right: 16px; } :root[data-sade] #bugun .b-yeni .b-suz { margin: 0 16px 4px; } :root[data-sade] #bugun .b-yeni .b-saat > time { padding: 8px 16px 0; } :root[data-sade] #bugun .b-yeni .b-o { padding: 5px 16px; } :root[data-sade] #bugun .b-yeni .b-plan form { padding: 0 16px 10px; } }
-@media (max-width: 899px) { :root[data-sade] #bugun .b-ust h1 { font-size: 32px; } :root[data-sade] #bugunIc { gap: 18px; } :root[data-sade] #bugun .b-cumle { font-size: 16px; line-height: 25px; } :root[data-sade] .mhead .mod.mod.mod { font-size: 20px !important; } :root[data-sade] .pf-fh { padding: 18px 16px !important; } }
+@media (max-width: 899px) { :root[data-sade] #bugun .b-ust h1 { font-size: 32px; } :root[data-sade] #bugunIc { gap: 18px; } :root[data-sade] #bugun .b-cumle { font-size: 16px; line-height: 25px; } :root[data-sade] .mhead .mod.mod.mod { font-size: 17px !important; } :root[data-sade] .pf-fh { padding: 18px 16px !important; } }
 :root[data-sade] .wrap .tkv button.g.cok :is(.n, .f) { color: var(--fg) !important; }
 /* Tahsilat's Genel Bakış (decision 892): numbers, then what is to do beside the balance, then debtors beside the spread and the last payments; always open */
 :root:not([data-sade]) :is(.gb-mini, .gb-is), .as-ozet .gb-mini { display: none !important; }
@@ -607,11 +607,9 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 #v .pf-dsec { align-self: flex-start; }
 #v .pf-dsec em { font-style: normal; font-weight: 400; margin-left: 4px; font-variant-numeric: tabular-nums; }
 #v .bar .pf-dz { margin-left: auto; }
-#v .pf-dbas { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 32px; margin: 12px 0 20px; }
-#v .pf-dbas h1 { margin: 0; font-size: clamp(34px, 3.8vw, 56px); line-height: 1.06; font-weight: 700; letter-spacing: -.028em; color: var(--fg); text-wrap: balance; }
-#v .pf-dbas h1 em { font-style: normal; color: var(--bad); display: inline-block; }
-#v .pf-dbas p { margin: 10px 0 0; font-size: 18px; line-height: 27px; color: var(--muted); max-width: 70ch; text-wrap: pretty; } #v .pf-dbas p b { color: var(--fg); font-weight: 500; }
-#v .pf-dbas > .dg { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 6px; }
+#v .pf-dbas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; margin: 4px 0 8px; }
+#v .pf-dbas p { margin: 0; flex: 1 1 320px; font-size: 16px; line-height: 24px; color: var(--muted); max-width: 80ch; text-wrap: pretty; } #v .pf-dbas p b { color: var(--fg); font-weight: 500; } #v .pf-dbas p em { font-style: normal; font-weight: 500; color: var(--bad); }
+#v .pf-dbas > .dg { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 /* board */
 #v .pf-pano { display: grid; grid-template-columns: repeat(auto-fit, minmax(264px, 1fr)); gap: 28px 20px; align-items: start; }
 #v .pf-pano section { min-width: 0; display: flex; flex-direction: column; gap: 12px; max-width: 460px; }
@@ -637,7 +635,7 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 /* the card of both layouts: one column, the step at hand is the largest thing on it */
 #v .pf-tek { width: 100%; max-width: 980px; margin: 0 auto; }
 #v .pf-yeni { display: flex; flex-direction: column; gap: 16px; }
-#v .pf-yeni .pf-kbas { margin: 4px 0 8px; } #v .pf-yeni .pf-kbas .fa { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -.028em; font-weight: 700; } #v .pf-yeni .pf-kbas p { margin-top: 8px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--muted); }
+#v .pf-yeni .pf-kbas { margin: 4px 0 8px; } #v .pf-yeni .pf-kbas .fa { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: 700; } #v .pf-yeni .pf-kbas p { margin-top: 8px; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--muted); }
 #v .pf-yeni .pf-simdi { padding: 28px; border-radius: 20px; gap: 18px; } #v .pf-yeni .pf-bslk { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.018em; } #v .pf-yeni .pf-simdi .pf-sbas p { font-size: 16px; line-height: 24px; }
 #v .pf-yeni .pf-kt { padding: 18px 20px; } #v .pf-yeni :is(.pf-adl > summary b, .pf-kt h3) { font-size: 17px; line-height: 24px; font-weight: 700; }
 #v .pf-yeni .pf-adl[open] > summary { margin-bottom: 14px; }
@@ -647,7 +645,7 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 #v .pf-arka { display: contents; }
 #v .pf-perde { position: fixed; inset: 0; z-index: 40; background: rgb(15 28 46 / .3); } #v .pf-perde.gir { animation: pf-perde .24s ease; } @keyframes pf-perde { from { opacity: 0; } }
 #v .pf-yan { position: fixed; z-index: 41; inset: 0 0 0 auto; width: min(680px, calc(100vw - 80px)); box-sizing: border-box; padding: 24px 28px 40px; overflow: auto; overscroll-behavior: contain; background: var(--bg); box-shadow: -24px 0 70px rgb(15 28 46 / .18); } #v .pf-yan.gir { animation: pf-yan .3s cubic-bezier(.23, 1, .32, 1); } @keyframes pf-yan { from { transform: translateX(60px); opacity: 0; } }
-#v .pf-yan > .pf-yk { position: absolute; right: 20px; top: 20px; z-index: 1; font-size: 26px; } #v .pf-yan .pf-kbas { padding-right: 48px; } #v .pf-yan .pf-kbas .fa { font-size: 32px; }
+#v .pf-yan > .pf-yk { position: absolute; right: 20px; top: 20px; z-index: 1; font-size: 26px; } #v .pf-yan .pf-kbas { padding-right: 48px; } #v .pf-yan .pf-kbas .fa { font-size: 26px; line-height: 34px; }
 #v .pf-cz { padding: 4px 0 0; } #v .pf-cz > .pf-ks { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 1px 14px; padding-bottom: 14px; font-size: 16px; } #v .pf-cz > .pf-ks::before { left: 13.5px; top: 30px; width: 2px; } #v .pf-cz > .pf-ks.tamam::before { background: var(--good); }
 #v .pf-cz .no { width: 28px; height: 28px; font-size: 13px; border: 0; background: color-mix(in srgb, var(--fg) 8%, transparent); } #v .pf-cz .tamam .no { background: var(--good); } #v .pf-cz .aktif .no { background: var(--send); color: var(--send-fg); }
 #v .pf-cz .ad { line-height: 28px; font-size: 16px; } #v .pf-cz .kilit .ad { color: var(--muted); } #v .pf-cz .aktif > .ad { font-size: 20px; font-weight: 700; } #v .pf-cz .ad em { display: none; }
@@ -661,3 +659,69 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
   #v .pf-yeni .pf-simdi { padding: 18px 16px; } #v .pf-yeni .pf-bslk { font-size: 24px; line-height: 30px; } #v .pf-cz > .pf-ks { grid-template-columns: 28px minmax(0, 1fr); gap: 1px 10px; } #v .pf-cz .kim { grid-column: 2; grid-row: auto; justify-content: flex-start; text-align: left; } #v .pf-cz .cz { grid-column: 1 / -1; } #v .pf-cz :is(.pf-g4, .pf-krg, .pf-gol) { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { #v :is(.pf-perde, .pf-yan) { animation: none !important; } #v .pf-dk { transition: none; } }
+/* ---- where one part ends and the next begins (owner, 31 Dec 2026, decision 897: "the whole screen looks like one piece") ----
+   The menu has its own ground, every group of it starts with a line, an opened list and its title are ONE framed box, numbers and arrows keep one column.
+   Rows of a list have a line between them again: the white ground of Sade had covered it. */
+:root[data-sade] .wrap :is(.list > .row, .gd-liste > .gd-r, .ds-liste > .ds-satir) { box-shadow: 0 -1px 0 var(--line); }
+:root[data-sade] .side .sf .gt-n { display: none; }
+:root[data-sade] .side .sf-g.ilk { margin-top: 0; padding-top: 4px; border-top: 0; }
+:root[data-sade] .side :is(.sf.ds-sifir, .sb-g:has(> .ds-sifir)) { display: none !important; }
+:root[data-sade] .side .sb-act { border-top: 1px solid var(--s-yanc); }
+@media (min-width: 900px) {
+  :root[data-sade] .app.app .side { padding-bottom: 0 !important; } :root[data-sade] .app.app .side .sb-act { position: sticky; bottom: 0; z-index: 2; background: var(--s-yan); margin: auto -10px 0; padding: 8px 10px 12px; }
+  :root[data-sade] .app.app .side .sb-brand { position: sticky; top: -14px; z-index: 3; background: var(--s-yan); }
+  :root[data-sade] .app.app .side .sb-grp.sb-grp { box-sizing: border-box; height: 40px; margin: 0; padding: 18px 0 0 12px; border: 0; font-size: 12px; line-height: 16px; background: linear-gradient(var(--s-yanc), var(--s-yanc)) 0 9px / 100% 1px no-repeat; }
+  :root[data-sade] .app.app.dar .side .sb-grp.sb-grp { height: 19px; font-size: 0; }
+}
+/* the open group: title and list in one frame */
+:root[data-sade] .app .side :is(.sb-f, .sb-gd) { margin: 0 0 6px; padding: 4px 6px 6px; gap: 1px; border: 1px solid var(--s-yanc); border-top: 0; border-radius: 0 0 12px 12px; background: var(--s-ac); }
+:root[data-sade] .app .side .sf.sf { box-sizing: border-box; flex: none; padding-left: 14px !important; padding-right: 23px !important; color: var(--muted); opacity: 1; font-weight: 400; }
+:root[data-sade] .app .side .sf.sf:is(.sf-g, .sf-b:has(.ok2)) { padding-right: 3px !important; color: var(--fg); font-weight: 500; }
+:root[data-sade] .app .side .sf.sf:is(:hover, [aria-pressed="true"], .on) { color: var(--fg) !important; } :root[data-sade] .app .side .sf.sf:is([aria-pressed="true"], .on) { font-weight: 700; }
+:root[data-sade] .app .side .sf > em { min-width: 0; margin-left: auto; } :root[data-sade] .app .side .sf-b::after { content: none !important; }
+:root[data-sade] .app .side :is(.sf > .ok, .sf > .ok2, .nv > .ok) { box-sizing: border-box; flex: none; width: 8px; height: 8px; margin: 0 0 0 12px !important; transform: rotate(45deg) !important; translate: 0 -2px; } :root[data-sade] .app .side .nv > .ok { margin-left: 2px !important; }
+:root[data-sade] .app .side :is(.fAcik [data-v="musteri"] > .ok, .lAcik [data-v="gelir"] > .ok, .gAcik [data-v="gider"] > .ok, .hAcik [data-v="hareket"] > .ok, .oAcik #nvOp > .ok, .sf-g[aria-expanded="true"] > .ok, .sb-g.acik > .sf-b > .ok2) { transform: rotate(225deg) !important; translate: 0 2px; }
+:root[data-sade] .app .side #sbGdBek { margin-right: -6px; }
+:root[data-sade] .app .side :is(.sb-s, .sb-alt, .sb-ge) { gap: 1px; margin: 0 0 4px 14px; padding: 0 0 0 6px; border-left: 1px solid var(--s-yanc); }
+:root[data-sade] .app .side :is(.sb-s, .sb-alt, .sb-ge) .sf.sf { padding-left: 8px !important; font-size: 13px; }
+:root[data-sade] .app .side .sb-nav > .nv > em { background: none !important; padding: 0; }
+:root[data-sade] .app .side .sb-nav > .nv:not(:has(> .ok)) > em { margin-right: 20px; }
+@media (min-width: 900px) {
+  :root[data-sade] .app.app:not(.dar) .side .sb-nav > .nv.nv:is(.fAcik [data-v="musteri"], .lAcik [data-v="gelir"], .gAcik [data-v="gider"], .hAcik [data-v="hareket"], .oAcik #nvOp) { margin-top: 5px; border-radius: 12px 12px 0 0 !important; background: var(--s-ac) !important; box-shadow: inset 0 0 0 1px var(--s-yanc); }
+  :root[data-sade] .app.app .side .sb-nav > .nv + :is(.sb-f, .sb-gd) { margin-top: -2px; position: relative; z-index: 1; }
+  :root[data-sade] .app:is(.fAcik, .lAcik, .gAcik, .hAcik, .oAcik):not(.dar) .side .sb-nav:has(:is(.sb-f, .sb-gd) .sf:is([aria-pressed="true"], .on))::before { opacity: 0; }
+}
+@media (max-width: 899px) {
+  :root[data-sade] .app.mAcik .side .sb-grp.sb-grp { margin: 10px 0 0; padding: 14px 0 6px 10px; border-top: 1px solid var(--s-yanc); }
+  :root[data-sade] .app.mAcik .side .sb-nav > .nv.nv:is(.fAcik [data-v="musteri"], .lAcik [data-v="gelir"], .gAcik [data-v="gider"], .hAcik [data-v="hareket"], .oAcik #nvOp) { border-radius: 12px 12px 0 0 !important; background: var(--s-ac) !important; box-shadow: inset 0 0 0 1px var(--s-yanc); }
+  :root[data-sade] .app.mAcik .side .sb-nav > .nv + :is(.sb-f, .sb-gd) { margin-top: -3px; position: relative; z-index: 1; }
+  :root[data-sade] .app.mAcik:is(.fAcik, .lAcik, .gAcik, .hAcik, .oAcik) .side .sb-nav:has(:is(.sb-f, .sb-gd) .sf:is([aria-pressed="true"], .on))::before { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) { :root[data-sade] .app .side :is(.sb-f, .sb-gd, .sb-s, .sb-alt, .sb-ge) { transition: opacity .18s ease-out; @starting-style { opacity: 0; } } }
+/* ---- the menu in two parts (owner, 31 Dec 2026, decision 899; example: x.com/yasirahmadnoori): the whole company and the modules on a rail with small names, the open
+   module's own rows beside it. Desktop only; folded (logo) it is the old narrow column, on Bugün, Not Defterim, Şirket Özeti and Asistan only the rail is left.
+   Portföy and Satış share a page: each shows its own rows. Hidden rows stay laid out (visibility), because the shell opens screens by pressing them. */
+.ds-mad { display: none; }
+:root[data-sade] { --s-ray: #EBEDF8; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) { --s-ray: #060E19; }
+@media (min-width: 900px) {
+  :root[data-sade] .app.app:not(.dar) { --yan: 300px !important; } :root[data-sade] .app.app:not(.dar) { transition: none !important; }
+  :root[data-sade].ds-ustte .app.app:not(.dar) { --yan: 80px !important; }
+  :root[data-sade] .app.app:not(.dar) .side { padding: 0 10px 0 90px !important; }
+  :root[data-sade] .app.app:not(.dar) .side .sb-brand { top: 0; margin: 0 -10px 0 -90px !important; height: 62px !important; min-height: 62px !important; }
+  :root[data-sade] .app.app:not(.dar) .side .md-grp { position: fixed; left: 0; top: 62px; bottom: 0; width: 80px; box-sizing: border-box; padding: 8px 4px; gap: 2px !important; display: flex; flex-direction: column; overflow: hidden auto; scrollbar-width: none; background: var(--s-ray); border-top: 1px solid var(--s-yanc); border-right: 1px solid var(--s-yanc); border-radius: 0 14px 0 0; }
+  :root[data-sade] .app.app:not(.dar) .side .md-grp a.nv.nv.nv { flex: none; flex-direction: column; justify-content: center; align-items: center; gap: 4px !important; width: 100%; height: auto; min-height: 52px !important; padding: 6px 2px !important; border-radius: 12px !important; white-space: normal; text-align: center; }
+  :root[data-sade] .app.app:not(.dar) .side .md-grp a.nv > span { flex: none !important; width: 100%; white-space: normal !important; overflow: visible !important; font-size: 11px; line-height: 13px; letter-spacing: -.01em; }
+  :root[data-sade] .app.app:not(.dar) .side .md-grp a.nv.nv.nv svg { width: 20px; height: 20px; }
+  :root[data-sade] .app.app:not(.dar) .side .md-grp a.nv.ds-on.ds-on { background: var(--s-sec) !important; }
+  :root[data-sade] .app.app:not(.dar) .side .md-grp a.nv:hover { background: var(--s-ac) !important; }
+  :root[data-sade] .app.app:not(.dar) .side .md-grp a.nv { position: relative; } :root[data-sade] .app.app:not(.dar) .side .md-grp a.nv.ds-yeni::after { position: absolute; top: 7px; right: 22px; margin: 0; }
+  :root[data-sade] .app.app:not(.dar) .side .md-grp > .sb-grp.sb-grp { flex: none; height: 13px; margin: 0 14px; padding: 0; font-size: 0; background-position: 0 6px; } :root[data-sade] .app.app:not(.dar) .side .md-grp > .sb-grp ~ .sb-grp { display: none; }
+  :root[data-sade] .app:not(.dar) .side .ds-mad { display: block; padding: 2px 0 8px 12px; font-size: 18px; line-height: 26px; font-weight: 700; letter-spacing: -.01em; color: var(--fg); }
+  :root[data-sade] .app.app:not(.dar) .side .sb-brand img.lg.lg.lg { top: 19px; } :root[data-sade] .app.app:not(.dar) .side .sb-brand img.sm.sm.sm { top: 15px; }
+  /* only the rail */
+  :root[data-sade].ds-ustte .app.app:not(.dar) .side { overflow: hidden !important; border-right: 0 !important; padding: 0 !important; } :root[data-sade].ds-ustte .app:not(.dar) .side :is(.sb-nav, .sb-act) { visibility: hidden; } :root[data-sade].ds-ustte .app:not(.dar) .side .md-grp { visibility: visible; }
+  :root[data-sade].ds-ustte .app.app:not(.dar) .side .sb-brand { margin: 0 !important; }
+  :root[data-sade].ds-ustte .app.app:not(.dar) .side .sb-brand img.lg.lg.lg { opacity: 0 !important; } :root[data-sade].ds-ustte .app.app:not(.dar) .side .sb-brand img.sm.sm.sm { opacity: 1 !important; }
+  /* Portföy and Satış: one page, two modules */
+  :root[data-sade][data-mod="portfoy"] .app:not(.dar) .side :is(#sbSatis, .sb-nav > .nv[data-v^="satis-"]), :root[data-sade][data-mod="satis"] .app:not(.dar) .side .sb-nav > :is(.sb-grp, .nv:not([data-v^="satis-"]), .sb-f) { position: absolute !important; visibility: hidden !important; pointer-events: none; }
+}

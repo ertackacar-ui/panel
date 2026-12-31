@@ -53,6 +53,12 @@
   // disabled is working, a notice that says "gönderildi" or "kopyalandı" is a success. No text of a button is ever changed; the looks are in kalip.css.
   const durgun = () => matchMedia('(prefers-reduced-motion: reduce)').matches, YOLU = 'cubic-bezier(.23,1,.32,1)';
   let basilan = null, basZaman = 0;
+  // Sade's menu stays short (decision 897): one inner group open at a time, and a filter with no firm in it is not listed (the chosen one, Hepsi and Gönderilebilir always are).
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.side .sf-g[data-g]'); if (!b || !e.isTrusted || !document.documentElement.hasAttribute('data-sade')) return;
+    setTimeout(() => { if (b.getAttribute('aria-expanded') === 'true') document.querySelectorAll('.side .sf-g[aria-expanded="true"]').forEach((x) => { if (x !== b) x.click(); }); }, 0); }, true);
+  const sifirlar = () => document.querySelectorAll('.side .sb-f').forEach((k) => { const isle = () => k.querySelectorAll('.sf:not(.sf-g)').forEach((b) => { const m = b.querySelector('em'), a = b.dataset.sf ?? b.dataset.sek; b.classList.toggle('ds-sifir', !!m && m.textContent.trim() === '0' && b.getAttribute('aria-pressed') !== 'true' && !b.classList.contains('on') && !['', 'hepsi', 'hazir'].includes(a)); });
+    isle(); new MutationObserver(isle).observe(k, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] }); });
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', sifirlar) : sifirlar();
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('button:not(.nv, .sf)'); if (!b) return; basilan = b; basZaman = Date.now();
     setTimeout(() => { if (!b.isConnected || !b.disabled || b.classList.contains('ds-bekler')) return; b.classList.add('ds-bekler'); const g = new MutationObserver(() => { if (!b.disabled) { b.classList.remove('ds-bekler'); g.disconnect(); } }); g.observe(b, { attributes: true, attributeFilter: ['disabled'] }); }, 60); }, true);
   const OLUMLU = /(gönderildi|kopyalandı|kaydedildi|eklendi|güncellendi|tamamlandı|işlendi|yazıldı|silindi|oluşturuldu)(?![a-zçğıöşü])/i, OLUMSUZ = /(medi|madı|amadı|emedi|hata|olmadı|bulunamadı|deneyin|önce )/i;
@@ -132,7 +138,7 @@
         ? '<span class="nv" style="opacity:.55;cursor:default" title="' + m.ad + ': hazırlanıyor">' + ic(m.i) + '<span>' + m.ad + '</span><em>Yakında</em></span>'
         : '<a class="nv"' + (m.yonetici ? ' data-yon' + (rolYon() ? '' : ' hidden') : '') + ' data-md="' + k + '" href="' + m.href + '" title="' + m.ad + '" style="text-decoration:none' + '' + '"' + (m.yeni ? ' target="_blank" rel="noopener"' : '') + '>' + ic(m.i) + '<span>' + m.ad + '</span></a>')).join('') +
       '<div class="sb-grp" aria-hidden="true">' + ({ portfoy: 'Portföy', tasima: 'Numara Taşıma', omni: 'Omnichannel' }[sayfa] || 'Tahsilat') + '</div>';
-    nav.prepend(kutu);
+    nav.prepend(kutu); { const mad = document.createElement('div'); mad.className = 'ds-mad'; mad.setAttribute('aria-hidden', 'true'); kutu.after(mad); }   // Sade's two-part menu: the open module's name over its own rows (decision 899)
     // A link to a screen of the page we are already on switches the screen instead of reloading.
     kutu.addEventListener('click', (e) => {
       const a = e.target.closest('a[data-md]'), m = a && MOD[a.dataset.md];
@@ -502,13 +508,17 @@
   // v5: a tile row with exactly six tiles gets .ds-alti so it lays out as 6 / 3 / 2 / 1 columns. Checked when a screen is drawn, once per frame at most.
   let altiSira = 0; const altiKutu = () => { if (altiSira) return; altiSira = requestAnimationFrame(() => { altiSira = 0;
     document.querySelectorAll('.wrap .ds-serit:not(.an-bant)').forEach((g) => { let n = 0; for (const c of g.children) if (!c.hidden) n++; g.classList.toggle('ds-alti', n === 6); }); }); };
+  // Sade: the top row says the screen, not only its module ("Portföy" stood over every one of its screens; owner, 31 Dec 2026, decision 898). The module's first screen keeps the module's name.
+  window.dsEkranAdi = () => { if (!document.documentElement.hasAttribute('data-sade') || !['portfoy', 'tasima'].includes(sayfa)) return ''; if (document.querySelector('#v > .pf-fh, #v > * > .pf-fh')) return 'Firma Kartı'; if (document.querySelector('#v .pf-tek')) return 'İş Kartı';
+    const n = document.querySelector('.sb-nav > .nv[aria-current=true]'); return !n || n.dataset.v === 'ozet' ? '' : n.querySelector('span').textContent.trim(); };
   const isaretle = () => {
     if (kabuk && kabuk.dsIz) { izBirak(); kabuk.dsGeriCiz(); }
     const k = bugunAcik || simdiki();
     document.querySelectorAll('.md-grp a[data-md]').forEach((a) => { const ac = MOD[a.dataset.md].k === k; a.classList.toggle('ds-on', ac); if (ac && a.classList.contains('ds-yeni')) a.classList.remove('ds-yeni'); }); // a remove() that changes nothing still counts as a mutation and would call this again without end
     if (document.documentElement.classList.contains('ds-ustte') !== (k === 'bugun' || k === 'not' || k === 'genel' || k === 'asistan')) document.documentElement.classList.toggle('ds-ustte');
-    const mod = document.querySelector('.mhead .mod');
+    const mod = document.querySelector('.mhead .mod'), md = simdiki(), mad = document.querySelector('.ds-mad'); if (document.documentElement.dataset.mod !== md) document.documentElement.dataset.mod = md; if (mad && mad.textContent !== AD[md]) mad.textContent = AD[md];
     if (mod && (k === 'asistan' || (sayfa === 'tahsilat' && mod.textContent === 'Asistan'))) { const ad = AD[k]; if (mod.textContent !== ad) mod.textContent = ad; }
+    if (mod && ['portfoy', 'tasima'].includes(sayfa)) { const ad = window.dsEkranAdi() || AD[simdiki()]; if (mod.textContent !== ad) mod.textContent = ad; }
     if (kabuk && !bugunAcik && window.frameElement && window.frameElement.classList.contains('acik')) {
       if (kabuk.location.hash !== '#' + k && !(k === 'omni' && kabuk.location.hash.startsWith('#omni/'))) kabuk.history.replaceState(null, '', '#' + k);
       kabuk.document.title = AD[k] + ' · Dijital Santral';
@@ -528,7 +538,7 @@
   window.dsModulAc = (k) => { if (simdiki() !== k && ILK[k]) ac2(ILK[k]); };
   const izle = () => {
     isaretle();
-    new MutationObserver(isaretle).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'class', 'open'], childList: true, characterData: true });
+    new MutationObserver(isaretle).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'class', 'open'], childList: true, characterData: true }); new MutationObserver(isaretle).observe(document.documentElement, { attributes: true, attributeFilter: ['data-sade'] });
   };
   // One place for the closing buttons: Gece / Gündüz, Tutarları Gizle and Ayarlar are in the top bar of every module, so their
   // copies in the side menu are hidden (still there: the top-bar buttons click them); Çıkış Yap is always the last row.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dijital Santral Omnichannel </title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=224">
+<link rel="stylesheet" href="kalip.css?v=225">
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.OMNI_CANLI=true</script>
@@ -1135,7 +1135,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=224" defer></script>
+<script src="moduller.js?v=225" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1226,18 +1226,18 @@ const $=id=>document.getElementById(id);
 const mobilEkran=()=>matchMedia('(max-width:899px)').matches;
 function logoEt(){ const l=document.querySelector('.sb-brand'); const ac=mobilEkran()?$('app').classList.contains('mAcik'):!$('app').classList.contains('dar'); const tt=ac?'Menüyü kapat':'Menüyü aç'; l.title=tt; l.setAttribute('aria-label','Dijital Santral, '+tt.toLowerCase()); l.setAttribute('aria-expanded',ac); }
 function daralt(d){ $('app').classList.toggle('dar',d); try{ localStorage.setItem('menuDar',d?'1':'0'); }catch(e){} logoEt(); }
-function mMenu(ac){ $('app').classList.toggle('mAcik',ac); $('mBack').hidden=!ac; $('mMenu').setAttribute('aria-expanded',ac); document.body.style.overflow=ac?'hidden':''; logoEt(); }
+function mMenu(ac){ $('app').classList.toggle('mAcik',ac); if(!mobilEkran()){ let d=false; try{ d=localStorage.getItem('menuDar')==='1'; }catch(e){} $('app').classList.toggle('dar',!ac&&d); } try{ if(parent!==window) parent.document.body.classList.toggle('omniMenu',ac); }catch(e){} $('mBack').hidden=!ac; $('mMenu').setAttribute('aria-expanded',ac); document.body.style.overflow=ac?'hidden':''; logoEt(); }
 $('mMenu').onclick=()=>mMenu(!$('app').classList.contains('mAcik'));
 $('mBack').onclick=()=>mMenu(false);
 $('mKapat').onclick=e=>{ e.stopPropagation(); mMenu(false); };
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('app').classList.contains('mAcik')) mMenu(false); });
 $('sbTog').onclick=e=>{ if(mobilEkran()){ e.stopPropagation(); mMenu(true); return; } daralt(!$('app').classList.contains('dar')); };
 const logoTus=document.querySelector('.sb-brand'); logoTus.setAttribute('role','button'); logoTus.tabIndex=0;
-function logoBas(){ if(mobilEkran()) mMenu(!$('app').classList.contains('mAcik')); else daralt(!$('app').classList.contains('dar')); }
+function logoBas(){ if(mobilEkran()||$('app').classList.contains('mAcik')) mMenu(!$('app').classList.contains('mAcik')); else daralt(!$('app').classList.contains('dar')); }
 logoTus.addEventListener('click',e=>{ if(e.target.closest('#sbTog,#mKapat')) return; logoBas(); });
 logoTus.addEventListener('keydown',e=>{ if(e.target===logoTus&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); logoBas(); } });
 matchMedia('(min-width:900px)').addEventListener('change',()=>{ mMenu(false); logoEt(); });
-try{ if(localStorage.getItem('menuDar')!=='0'&&!mobilEkran()) $('app').classList.add('dar'); }catch(e){ $('app').classList.add('dar'); }
+try{ if(localStorage.getItem('menuDar')==='1'&&!mobilEkran()) $('app').classList.add('dar'); }catch(e){}
 logoEt();
 const mq=matchMedia('(prefers-color-scheme: dark)');
 function koyuMu(){ const t=document.documentElement.dataset.theme; return t?t==='dark':mq.matches; }
