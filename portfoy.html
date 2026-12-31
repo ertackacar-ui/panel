@@ -10,8 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=225">
-<script src="moduller.js?v=225"></script>
+<link rel="stylesheet" href="kalip.css?v=226">
+<script src="moduller.js?v=226"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1722,10 +1722,25 @@ function bolumler() {
     const h = c.querySelector(':scope > h3'); if (!h) return;
     const kg = document.createElement('div'); kg.className = 'bkg'; while (h.nextSibling) kg.appendChild(h.nextSibling); c.appendChild(kg);
     c.dataset.bol = (h.querySelector('.bi')?.textContent || '').trim(); c.classList.toggle('kapali', !S.bol.has(c.dataset.bol));
+    // in Sade the open section needs no summary of itself, only its labels
+    h.querySelectorAll('small, small > span:not(.pf-et)').forEach((x) => [...x.childNodes].filter((n) => n.nodeType === 3 && n.data.trim()).forEach((n) => { const o = document.createElement('span'); o.className = 'oz'; n.replaceWith(o); o.append(n); }));
   });
+  gruplar();
 }
+// Sade look on a computer (decision 900): the four groups are tiles, the chosen one's sections stand open under them. The markup is the same in every look; kalip.css shows it.
+const kartGrup = () => SADE() && matchMedia('(min-width: 900px)').matches;
+function gruplar() {
+  const G = $$('#v .pf-gr'); if (!G.length) return; const ad = (g) => g.querySelector('h2').textContent;
+  if (!G.some((g) => ad(g) === S.grup)) S.grup = ad(G[0]);
+  const bar = document.createElement('div'); bar.className = 'pf-gb'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Firma Kartı Bölümleri');
+  bar.innerHTML = G.map((g) => { const K = [...g.querySelectorAll('.pf-kart')], uy = K.flatMap((c) => [...c.querySelectorAll(':scope > h3 .pf-et:is(.e-kirmizi, .e-sari, .uyari, .kotu)')].filter((e) => !/Kiralık$/.test(e.textContent)).map((e) => [e.className, /, .*Eksik$/.test(e.textContent) ? `${e.textContent.split(',').length} Kimlik Bilgisi Eksik` : e.textContent.trim() + (c.dataset.bol === 'İşler' ? ' İş' : '')]));
+    return `<button type="button" data-grup="${esc(ad(g))}" aria-pressed="${ad(g) === S.grup}"><b>${esc(ad(g))}</b><small>${K.map((c) => esc(c.dataset.bol)).join(', ')}</small>${uy.length ? `<span class="et">${uy.slice(0, 2).map(([c, y]) => `<span class="${c}">${esc(y)}</span>`).join('')}${uy.length > 2 ? `<span class="pf-et">+${uy.length - 2}</span>` : ''}</span>` : ''}</button>`; }).join('');
+  G[0].before(bar); G.forEach((g) => g.classList.toggle('sec', ad(g) === S.grup));
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('.pf-gb > button'); if (!b) return; S.grup = b.dataset.grup;
+  $$('#v .pf-gb > button').forEach((x) => x.setAttribute('aria-pressed', x === b)); $$('#v .pf-gr').forEach((g) => g.classList.toggle('sec', g.querySelector('h2').textContent === S.grup)); });
 document.addEventListener('click', (e) => {
-  const h = e.target.closest('.pf-fg > .pf-kart > h3'); if (!h || e.target.closest('button,a,input,select,textarea')) return;
+  const h = e.target.closest('.pf-fg > .pf-kart > h3'); if (!h || kartGrup() || e.target.closest('button,a,input,select,textarea')) return;
   const c = h.parentElement, ad = c.dataset.bol; c.classList.toggle('kapali'); if (c.classList.contains('kapali')) S.bol.delete(ad); else S.bol.add(ad);
 });
 
@@ -1791,6 +1806,13 @@ function suz() {
     (!q || ara(m.ad).includes(q) || no(m).toLowerCase().includes(q) || ara(m.il).includes(q) || ara(m.operator).includes(q) || of(S.kisi, m.id).some((k) => ara(k.ad).includes(q)) ||
       (qn.length > 3 && (of(S.iletisim, m.id).some((i) => i.deger.includes(qn)) || of(S.numara, m.id).some((n) => n.numara.includes(qn))))));
 }
+// Sade look (decision 900): the 13 dot columns become one "Hizmetler" cell in words, so the monthly amount and the invoice stay on the screen.
+const SADE = () => document.documentElement.hasAttribute('data-sade');
+const kimTel = (m) => { const k = (of(S.kisi, m.id).find((x) => x.ana) || of(S.kisi, m.id)[0])?.ad, t = of(S.iletisim, m.id).find((i) => i.tur === 'cep') || of(S.iletisim, m.id).find((i) => i.tur !== 'eposta'); return [k ? (ayniAd(k, m.ad) ? '' : esc(k)) : 'Yetkili Yok', t ? `<span class="tel">${esc(telG(t.deger))}</span>` : ''].filter(Boolean).join(' · '); };
+const hizHucre = (m) => { const g = (d) => HZ.filter(([t]) => durum(m.id, t) === d).map(([t, l]) => t === 'santral' ? 'Santral' : l.replace(' Numara', '')), yok = g('yok');   // what was never asked is on the firm card ("Sorulmadı") and in the services filter
+  return `<div class="pf-hzc">${g('var').map((l) => `<span class="v">${l}</span>`).join('')}${g('dusunuyor').map((l) => `<span class="d">${l}: Düşünüyor</span>`).join('')}${g('baska').map((l) => `<span class="b">${l}: Başka Sağlayıcı</span>`).join('')}${yok.length ? `<small>Almıyor: ${yok.join(', ')}</small>` : ''}</div>`; };
+const sadeTablo = (r, sth) => `<div class="pf-tw pf-ml"><table class="tbl"><thead><tr>${sth('ad', 'Firma')}${sth('no', 'No', 'no')}<th class="se">Sektör</th><th class="op">Operatör</th>${sth('dahili', 'Dahili', 'n dh')}<th>Hizmetler</th>${para() ? '<th class="n">Aylık</th><th class="ft">Fatura</th>' : ''}</tr></thead>
+  <tbody>${r.map((m) => { const ay = of(S.tutar, m.id).reduce((x, t) => x + Number(t.aylik), 0); return `<tr data-m="${m.id}"><td class="fa"><span class="pf-av" aria-hidden="true">${esc(bas(m.ad))}</span><span><b>${esc(adG(m.ad))}</b>${m.durum === 'pasif' ? ' <span class="pill">Pasif</span>' : ''}${m.guncellenecek ? ` <span class="pill pf-gnc" title="${esc(m.guncellenecek)}">Güncellenecek</span>` : ''}<span class="pf-alt">${S.sek === 'gunc' ? `<b style="font-weight:500;color:var(--fg)">${esc(m.guncellenecek)}</b> · ` : ''}${kimTel(m)}</span><span class="pf-tl">${[no(m), SK[m.sektor], esc(ilG(m.il || '')), esc(m.operator || ''), para() ? esc(faturaKisa(m)) : ''].filter(Boolean).join(' · ')}${m.dahili ? `<i> · ${m.dahili} dahili</i>` : ''}</span></span></td><td class="no">${no(m)}</td><td class="se">${SK[m.sektor]}<span class="pf-alt">${esc(ilG(m.il || '')) || '–'}</span></td><td class="op">${esc(m.operator || '–')}</td><td class="n dh"${paketYaz(m.dahili) ? ` title="${paketYaz(m.dahili)}"` : ''}>${m.dahili ?? '–'}</td><td class="hi" title="Sorulmadı: ${HZ.filter(([t]) => durum(m.id, t) === 'bilinmiyor').map(([, l]) => l).join(', ') || 'Yok'}">${hizHucre(m)}</td>${para() ? `<td class="n ay"><b>${tl(ay || null)}</b></td><td class="ft">${esc(faturaKisa(m)) || '–'}</td>` : ''}</tr>`; }).join('') || '<tr><td colspan="8" class="empty">Kayıt yok.</td></tr>'}</tbody></table></div>`;
 function liste() {
   const r = suz(), sr = S.sr;
   if (sr) r.sort((a, b) => sr.y * (sr.k === 'no' ? a.musteri_no - b.musteri_no : sr.k === 'dahili' ? (a.dahili || 0) - (b.dahili || 0) : String(a.ad).localeCompare(String(b.ad), 'tr')));
@@ -1802,11 +1824,11 @@ function liste() {
     <select class="pf-in" id="fHz" style="width:auto"><option value="">Tüm Hizmetler</option>${HZ.map(([k, l]) => `<option value="${k}" ${S.hz === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
     ${S.hz ? `<select class="pf-in" id="fDr" style="width:auto" aria-label="Hizmet Durumu" title="Seçilen Hizmetin Durumu">${Object.entries(DR).map(([k, l]) => `<option value="${k}" ${(S.dr || 'var') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>` : ''}
 </div>
-  <div class="pf-leg"><span><i class="pf-d var"></i>Var</span><span><i class="pf-d dusunuyor"></i>Düşünüyor</span><span><i class="pf-d baska"></i>Başka Sağlayıcı</span><span><i class="pf-d yok"></i>Yok</span><span><i class="pf-d"></i>Bilinmiyor</span></div>
+  ${SADE() ? sadeTablo(r, sth) : `<div class="pf-leg"><span><i class="pf-d var"></i>Var</span><span><i class="pf-d dusunuyor"></i>Düşünüyor</span><span><i class="pf-d baska"></i>Başka Sağlayıcı</span><span><i class="pf-d yok"></i>Yok</span><span><i class="pf-d"></i>Bilinmiyor</span></div>
   <div class="pf-tw pf-mt"><table class="tbl"><thead><tr>${sth('no', 'No')}${sth('ad', 'Firma')}<th>Sektör</th><th>İl</th><th>Operatör</th>${sth('dahili', 'Dahili', 'n dh')}${HZ.map(([, l, k]) => `<th class="hz" title="${l}"><abbr title="${l}">${k}</abbr></th>`).join('')}${para() ? '<th class="n">Aylık</th><th>Fatura</th>' : ''}</tr></thead>
   <tbody>${r.map((m) => `<tr data-m="${m.id}"><td>${no(m)}</td><td style="white-space:normal;min-width:240px"><b>${esc(adG(m.ad))}</b>${m.durum === 'pasif' ? ' <span class="pill">Pasif</span>' : ''}${m.guncellenecek ? `<span class="pill pf-gnc" title="${esc(m.guncellenecek)}">Güncellenecek</span>` : ''}<span class="pf-alt">${S.sek === 'gunc' ? `<b style="font-weight:500;color:var(--fg)">${esc(m.guncellenecek)}</b> · ` : ''}${(() => { const k = (of(S.kisi, m.id).find((x) => x.ana) || of(S.kisi, m.id)[0])?.ad, t = of(S.iletisim, m.id).find((i) => i.tur === 'cep') || of(S.iletisim, m.id).find((i) => i.tur !== 'eposta'); return [k ? (ayniAd(k, m.ad) ? '' : esc(k)) : 'Yetkili Yok', t ? `<span class="tel">${esc(telG(t.deger))}</span>` : ''].filter(Boolean).join(' · '); })()}</span></td><td>${SK[m.sektor]}</td><td>${esc(ilG(m.il || ''))}</td><td>${esc(m.operator || '')}</td><td class="n dh"${paketYaz(m.dahili) ? ` title="${paketYaz(m.dahili)}"` : ''}>${m.dahili ?? ''}</td>
     ${HZ.map(([t, l]) => { const d = durum(m.id, t); return `<td class="hz" title="${l}: ${DR[d]}"><i class="pf-d ${d}"></i></td>`; }).join('')}
-    ${para() ? `<td class="n">${tl(of(S.tutar, m.id).reduce((x, t) => x + Number(t.aylik), 0) || null)}</td><td>${esc(faturaKisa(m))}</td>` : ''}</tr>`).join('') || `<tr><td colspan="20" class="empty">Kayıt yok.</td></tr>`}</tbody></table></div>`;
+    ${para() ? `<td class="n">${tl(of(S.tutar, m.id).reduce((x, t) => x + Number(t.aylik), 0) || null)}</td><td>${esc(faturaKisa(m))}</td>` : ''}</tr>`).join('') || `<tr><td colspan="20" class="empty">Kayıt yok.</td></tr>`}</tbody></table></div>`}`;
 }
 
 function firsat() {
@@ -2509,7 +2531,7 @@ const Isler = (() => {
   const isKart = () => { const d = duzen(); if (d === 'liste') return tamKart(); const yan = d === 'pano' && (!S.geriIs || S.geriIs === 'isler'), gir = S.dzGir ? ' gir' : ''; S.dzGir = false;
     return yan ? `<div class="pf-arka">${yeniListe()}</div><div class="pf-perde${gir}" data-isgeri=""></div><aside class="pf-yan${gir}" aria-label="İş Kartı"><button type="button" class="ds-simge pf-yk" data-isgeri="" aria-label="Kapat">×</button>${tamKart()}</aside>` : `<div class="pf-tek">${tamKart()}</div>`; };
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.v === 'is' && document.querySelector('#v .pf-yan') && !document.querySelector('dialog[open]') && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName || '')) document.querySelector('#v .pf-perde').click(); });
-  { let s = document.documentElement.hasAttribute('data-sade'); new MutationObserver(() => { const y = document.documentElement.hasAttribute('data-sade'); if (y === s) return; s = y; if (['is', 'isler'].includes(S.v) && !document.querySelector('dialog[open]')) ciz(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-sade'] }); }
+  { let s = document.documentElement.hasAttribute('data-sade'); new MutationObserver(() => { const y = document.documentElement.hasAttribute('data-sade'); if (y === s) return; s = y; if (['is', 'isler', 'musteri'].includes(S.v) && !document.querySelector('dialog[open]')) ciz(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-sade'] }); }
 
   function liste() {
     if (duzen() !== 'liste') return yeniListe();

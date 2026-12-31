@@ -24,9 +24,9 @@
     gorYaz();
     // Sade only: the part that was just opened or changed to comes in softly. Tied to the click, so a data refresh never moves the screen.
     document.addEventListener('click', (e) => { if (!sadeMi() || matchMedia('(prefers-reduced-motion:reduce)').matches || !e.target.closest) return;
-      const kart = e.target.closest('.pf-kart > h3'), satir = e.target.closest('.row [data-ac]'), tz = e.target.closest('.tz-b'), nv = e.target.closest('.side .sb-nav > .nv'), id = satir && satir.closest('.row').id;
-      if (!kart && !satir && !tz && !nv) return;
-      requestAnimationFrame(() => { const hedef = tz ? (tz.parentElement.classList.contains('ac') ? tz.parentElement.querySelector(':scope > .tz-ic') : null) : kart ? (kart.parentElement.classList.contains('kapali') ? null : kart.parentElement.querySelector(':scope > .bkg')) : satir ? (id ? document.getElementById(id) : satir.closest('.row')) : document.querySelector('.wrap');
+      const kart = e.target.closest('.pf-kart > h3'), satir = e.target.closest('.row [data-ac]'), tz = e.target.closest('.tz-b'), gb = e.target.closest('.pf-gb > button'), nv = e.target.closest('.side .sb-nav > .nv'), id = satir && satir.closest('.row').id;
+      if (!kart && !satir && !tz && !gb && !nv) return;
+      requestAnimationFrame(() => { const hedef = gb ? document.querySelector('.pf-gr.sec > .pf-fg') : tz ? (tz.parentElement.classList.contains('ac') ? tz.parentElement.querySelector(':scope > .tz-ic') : null) : kart ? (kart.parentElement.classList.contains('kapali') || (document.querySelector('.pf-gb')?.getClientRects().length) ? null : kart.parentElement.querySelector(':scope > .bkg')) : satir ? (id ? document.getElementById(id) : satir.closest('.row')) : document.querySelector('.wrap');
         if (hedef && hedef.isConnected && (!satir || hedef.classList.contains('acik'))) hedef.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' }); }); });
   };
   const ic = (d) => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';

@@ -96,12 +96,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=225"></script>
+<script src="moduller.js?v=226"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=225">
+<link rel="stylesheet" href="kalip.css?v=226">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -1746,6 +1746,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const basH=ad=>String(ad||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toLocaleUpperCase('tr'); // initials drawn in front of a closed row (Sade, decision 900)
 const KANAL=[['y','Yetkili'],['g1','GSM 1'],['g2','GSM 2'],['g3','GSM 3'],['wa','WhatsApp']];
 const VARS_SABLON='Sayın {FIRMA},\n\n{TUTAR} TL tutarındaki güncel borç detayınız: {LINK}';
 let gonderen='info@dijitalsantral.com', konu='Dijital Santral - Güncel Borç Hatırlatması', waMod='app';
@@ -1882,7 +1883,7 @@ function render(){ sbT();
       if(m.d!=='hazir'&&!tsk) return '<span class="miss">'+lab+'<span class="mono">'+esc(n)+'</span></span>';
       return '<a class="send" target="dswa" rel="noopener" data-id="'+esc(m.id)+'" data-k="'+k+'" href="'+esc(waUrl(n,txt))+'">'+lab+(tsk?' Teşekkür':' Gönder')+'<span>+'+esc(n)+'</span></a>'; }).join('');
     const ac=acik.has(m.id);
-    return '<div class="row'+(ac?' acik':'')+'"><div class="rh" data-ac="'+esc(m.id)+'" role="button" tabindex="0" aria-expanded="'+ac+'"><h2>'+esc(m.ad)+'</h2><div class="amt">'+tl(m.borc)+'<small>TL</small></div><span class="ok" aria-hidden="true"></span></div>'+rozet(m,ac)+sonSatir(m)+(ac?fatDetay(m):'')+
+    return '<div class="row'+(ac?' acik':'')+'"'+(ac?'':' data-bh="'+esc(basH(m.ad))+'"')+'><div class="rh" data-ac="'+esc(m.id)+'" role="button" tabindex="0" aria-expanded="'+ac+'"><h2>'+esc(m.ad)+'</h2><div class="amt">'+tl(m.borc)+'<small>TL</small></div><span class="ok" aria-hidden="true"></span></div>'+rozet(m,ac)+sonSatir(m)+(ac?fatDetay(m):'')+
       '<div class="sends">'+(m.barter?'<span class="miss">Barter<span>Bu firmaya hiçbir mesaj gönderilmez</span></span>':sends+smsBtn+mailBtn)+'<button class="ds-bag" data-edit="'+esc(m.id)+'">Düzenle / Mesajı Gör</button>'+(m.odeme&&Number(m.odeme.tutar)>0&&m.odeme.t?(geriId===m.id?'<span class="miss bad">Emin misiniz?<span>'+tl(m.odeme.tutar)+' TL borca geri eklenecek</span></span><button type="button" data-odegeriok="'+esc(m.id)+'" class="ds-dugme ana" style="padding:5px 10px;font-size:var(--y12)">Evet, Geri Al</button><button class="ds-dugme" type="button" data-odegerino="1" style="padding:5px 10px;font-size:var(--y12)">Vazgeç</button>':'<button class="ds-dugme" type="button" data-odegeri="'+esc(m.id)+'" style="padding:5px 10px;font-size:var(--y12)">Ödemeyi Geri Al</button>'):'')+(Number(m.borc)>0?(odeId===m.id?'<span class="miss">Ödenen Tutar<span>Borç '+tl(m.borc)+' TL · eksik ya da fazla ödendiyse tutarı değiştirin</span></span><input type="text" inputmode="decimal" class="odetut" data-odetut="'+esc(m.id)+'" value="'+esc(ODETUT[m.id]!=null?ODETUT[m.id]:String(m.borc).replace('.',','))+'" aria-label="Ödenen Tutar" style="width:110px;padding:5px 8px;font:inherit;font-size:var(--y13);border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)"><input type="date" class="odetar" data-odetar="'+esc(m.id)+'" value="'+esc(ODETAR[m.id]||bugun())+'" max="'+bugun()+'" aria-label="Ödeme Tarihi" title="Para daha önce yattıysa o günü seçin" style="padding:4px 6px;font:inherit;font-size:var(--y13);border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)"><button data-odeok="'+esc(m.id)+'" data-y="eft" class="ds-dugme ana" style="padding:5px 10px;font-size:var(--y12)">EFT / Havale ile Ödedi</button><button data-odeok="'+esc(m.id)+'" data-y="kk" class="ds-dugme ana" style="padding:5px 10px;font-size:var(--y12)">Kredi Kartıyla Ödedi</button><button class="ds-dugme" data-odeno="1" style="padding:5px 10px;font-size:var(--y12)">Vazgeç</button>':'<button class="ds-dugme" data-ode="'+esc(m.id)+'" style="padding:5px 10px;font-size:var(--y12)">Ödendi</button>'):'')+sozBtn(m)+hatBtn(m)+'</div></div>'; }).join('');
 }
 

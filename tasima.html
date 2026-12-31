@@ -96,11 +96,11 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=225"></script>
+<script src="moduller.js?v=226"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=225">
+<link rel="stylesheet" href="kalip.css?v=226">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -1056,6 +1056,7 @@ details.hk>summary:hover{background:var(--idle-soft)}
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const basH=ad=>String(ad||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toLocaleUpperCase('tr'); // initials drawn in front of a closed row (Sade, decision 900)
 const KANAL=[['y','Yetkili'],['g1','GSM 1'],['g2','GSM 2'],['g3','GSM 3'],['wa','WhatsApp']];
 const VARS_SABLON=[
   {ad:'Bilgilendirme',metin:'Sayın {FIRMA},\n\nSize daha sağlıklı ve kaliteli hizmet verebilmek için iletişim altyapımızı yeniliyor ve altyapı sağlayıcımızı değiştiriyoruz. Bu kapsamda {NUMARALAR} numaralı hattınız, numaranız aynı kalarak yeni altyapı sağlayıcımız NAC Telekom\'a taşınacaktır.\n\nTaşıma işlemi için sizden e-Devlet üzerinden kısa bir onay isteyeceğiz; nasıl yapılacağını ayrıca adım adım ileteceğiz. Süreç boyunca her adımda yanınızdayız.\n\nSorularınız için bu numaradan bize her zaman ulaşabilirsiniz. Gösterdiğiniz anlayış için teşekkür ederiz.\n\nDijital Santral'},
@@ -1290,7 +1291,7 @@ function renderIc(){
     // Kapalı kart: firma adı, sektör · il · yetkili, son durum. Tıklayınca ayrıntı açılır.
     const ayniAd=(a,b)=>String(a||'').trim().toLocaleUpperCase('tr')===String(b||'').trim().toLocaleUpperCase('tr'); // phone hides a line that only repeats the title
     const bas='<button type="button" class="row-head" data-ac="'+esc(f.id)+'" aria-expanded="'+acik+'"><span class="ok">'+''+'</span><span class="rh"><h2>'+esc(baslikAd(f))+yeniE(f)+(ysB.length>1?' <span class="ek">+'+(ysB.length-1)+' hat sahibi daha</span>':'')+'</h2>'+'<span class="hs'+(hatSahipleri(f).length===1&&ayniAd(hatSahipleri(f)[0],baslikAd(f))?' ayni':'')+'">Hat Sahibi: '+hatSahipleri(f).map(esc).join(' · ')+'</span>'+'<span class="fat'+(ayniAd(f.ad,baslikAd(f))?' ayni':'')+'">Fatura İsmi: '+esc(f.ad)+'</span>'+'<span class="alt">'+esc([SEK[f.sek]||f.sek,ilAd(f.il),f.kisi].filter(Boolean).join(' · '))+'</span></span><span class="sd">'+sd.map(([ad,c,s])=>'<span class="pill '+c+'">'+esc(ad)+(sd.length>1?' · '+s:'')+'</span>').join('')+(f.sent?'<span class="pill p-warn">Bugün mesaj açıldı</span>':'')+'<span class="cnt">'+f.hit.length+' numara'+(gizli?' <span title="Firmanın toplam numarası">/ '+f.nums.length+'</span>':'')+'</span></span></button>';
-    if(!acik) return '<div class="row" id="r_'+esc(f.id)+'">'+bas+'</div>';
+    if(!acik) return '<div class="row" id="r_'+esc(f.id)+'" data-bh="'+esc(basH(baslikAd(f)))+'">'+bas+'</div>';
     return '<div class="row acik" id="r_'+esc(f.id)+'">'+bas+
       '<div class="meta">'+
       (f.sent?'<span>Bugün '+esc(String(f.son.t).slice(11,16))+' açıldı'+(f.son.s?' · '+esc(f.son.s):'')+'</span>':(f.son?'<span>Son Mesaj: '+esc(trh(f.son.t))+(f.son.s?' · '+esc(f.son.s):'')+'</span>':''))+

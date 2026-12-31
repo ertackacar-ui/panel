@@ -725,3 +725,43 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
   /* Portföy and Satış: one page, two modules */
   :root[data-sade][data-mod="portfoy"] .app:not(.dar) .side :is(#sbSatis, .sb-nav > .nv[data-v^="satis-"]), :root[data-sade][data-mod="satis"] .app:not(.dar) .side .sb-nav > :is(.sb-grp, .nv:not([data-v^="satis-"]), .sb-f) { position: absolute !important; visibility: hidden !important; pointer-events: none; }
 }
+/* ---- Müşteriler and the firm card in Sade (owner, 31 Dec 2026, decision 900): services in words instead of 13 columns of dots; the card's four groups are tiles and the
+   chosen one's sections stand open side by side. On the phone the list is one block per firm and the card keeps its closed sections. */
+.pf-gb { display: none; }
+.pf-ml .pf-av { width: 34px; height: 34px; border-radius: 10px; font-size: 12px; }
+.pf-ml td.fa > span:last-child { display: block; min-width: 0; } .pf-ml .pf-alt { display: block; font-size: 13px; line-height: 18px; color: var(--muted); }
+.pf-hzc { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; } .pf-hzc > span { padding: 1px 8px; border-radius: 7px; font-size: 13px; line-height: 20px; white-space: nowrap; background: var(--et-notr, var(--idle-soft)); color: var(--fg); }
+.pf-hzc > .d { background: var(--send-soft); color: var(--send); } .pf-hzc > .b { background: var(--warn-soft); color: var(--warn); } .pf-hzc > small { flex: 1 0 100%; font-size: 12px; line-height: 16px; color: var(--muted); }
+@media (min-width: 900px) {
+  .pf-ml .tbl { width: 100%; } .wrap.wrap .pf-ml .tbl td { padding: 10px 10px; vertical-align: middle; } .wrap.wrap .pf-ml .tbl :is(th, td):first-child { padding-left: 18px; } .wrap.wrap .pf-ml .tbl :is(th, td):last-child { padding-right: 18px; }
+  .wrap.wrap .pf-ml .tbl td.fa { position: relative; white-space: normal; min-width: 300px; padding-left: 64px; } .pf-ml td.fa > .pf-av { position: absolute; left: 18px; top: 50%; translate: 0 -50%; } .pf-tl { display: none; } .pf-ml td:is(.no, .se, .op, .ft) { white-space: nowrap; } .pf-ml td.no { color: var(--muted); } .pf-ml td.hi { white-space: normal; min-width: 200px; width: 30%; }
+  :root[data-sade] .pf-gb { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  :root[data-sade] .pf-gb > button { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; min-height: 0; padding: 16px 18px; border: 0 !important; border-radius: 18px !important; background: var(--surface); box-shadow: var(--s-gol); color: var(--fg); font: inherit; text-align: left; cursor: pointer; transition: background .18s; }
+  :root[data-sade] .pf-gb b { font-size: 16px; line-height: 24px; font-weight: 700 !important; } :root[data-sade] .pf-gb small { font-size: 13px; line-height: 18px; color: var(--muted); } :root[data-sade] .pf-gb .et > * { max-width: 100%; overflow: hidden; text-overflow: ellipsis; } :root[data-sade] .pf-gb .et { display: flex; max-width: 100%; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  :root[data-sade] .pf-gb > button[aria-pressed="true"] { background: var(--s-sec); box-shadow: inset 0 0 0 1.5px var(--e2); } :root[data-sade] .pf-gb > button:focus-visible { outline: 2px solid var(--send); outline-offset: 2px; }
+  :root[data-sade] .pf-gr:not(.sec) { display: none; } :root[data-sade] .pf-gr > h2 { display: none; }
+  :root[data-sade] .wrap .pf-gr > .pf-fg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  :root[data-sade] .wrap.wrap .pf-gr > .pf-fg > .pf-kart.pf-kart { border-radius: 18px !important; margin: 0; padding: 18px 20px !important; gap: 12px; } :root[data-sade] .pf-gr > .pf-fg > .pf-kart + .pf-kart::before { display: none; }
+  :root[data-sade] .pf-gr .pf-kart.kapali > .bkg { display: flex; } :root[data-sade] .pf-gr .pf-kart > h3 { cursor: default; user-select: auto; min-height: 28px; } :root[data-sade] .pf-gr .pf-kart > h3::after, :root[data-sade] .pf-gr .pf-kart > h3 .oz { display: none; }
+  :root[data-sade] .pf-gr [data-bol="Açık Faturalar"] > h3 .oz { display: inline; font-size: 14px; line-height: 20px; color: var(--fg); } :root[data-sade] .pf-gr .pf-kart > h3 .bi { flex: none; } :root[data-sade] .pf-gr .pf-kart > h3 small { justify-content: flex-end; } :root[data-sade] .pf-gr .bkg .pf-dl { grid-template-columns: minmax(120px, 170px) minmax(0, 1fr); }
+  :root[data-sade] .pf-gr [data-bol="İşler"] { grid-column: 1; grid-row: span 2; } :root[data-sade] .pf-gr :is([data-bol="Notlar"], [data-bol="Teklifler ve Sunumlar"]) { grid-column: 2; }
+  :root[data-sade] .pf-gr :is([data-bol="Teknik"], [data-bol="Hizmetler"]) { order: -2; } :root[data-sade] .pf-gr [data-bol="Açık Faturalar"] { order: -1; } :root[data-sade] .pf-gr [data-bol="Cihazlar"] { order: -1; } :root[data-sade] .pf-gr :is([data-bol="VPN Kullanıcıları"], [data-bol="Senaryo ve Anonslar"]) { grid-column: auto; } :root[data-sade] .pf-gr .pf-fg:not(:has([data-bol="VPN Kullanıcıları"])) > [data-bol="Senaryo ve Anonslar"] { grid-column: 1 / -1; }
+}
+@media (min-width: 900px) and (max-width: 1339px) { .pf-ml :is(th, td):is(.no, .se, .op, .ft) { display: none; } .wrap .pf-ml .pf-tl { display: block; font-size: 13px; line-height: 18px; color: var(--muted); } .pf-tl i { display: none; } .wrap.wrap .pf-ml .tbl td.fa { min-width: 240px; } :root[data-sade] .pf-gb { gap: 12px; } }
+@media (min-width: 900px) and (max-width: 1199px) { :root[data-sade] .pf-gb { grid-template-columns: repeat(2, minmax(0, 1fr)); } :root[data-sade] .wrap .pf-gr > .pf-fg { grid-template-columns: minmax(0, 1fr); } :root[data-sade] .wrap .pf-gr > .pf-fg > .pf-kart.pf-kart { grid-column: auto; grid-row: auto; } }
+@media (hover: hover) and (pointer: fine) { :root[data-sade] .pf-gb > button:not([aria-pressed="true"]):hover { background: var(--s-parla); } }
+@media (max-width: 899px) {
+  .pf-ml :is(.tbl, tbody) { display: block; width: 100%; min-width: 0; } .pf-ml thead { display: none; }
+  .wrap.wrap .pf-ml tbody tr { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 16px; } .wrap.wrap .pf-ml tbody tr + tr { border-top: 1px solid var(--line); } .wrap.wrap .pf-ml tbody td { display: block; padding: 0; border: 0; text-align: left; min-width: 0; background: none; white-space: normal; }
+  .wrap.wrap .pf-ml td.fa { display: contents; } .pf-ml td.fa > .pf-av { grid-row: 1 / span 2; } .pf-ml td.fa > span:last-child { grid-column: 2; } .wrap.wrap .pf-ml td.ay { grid-column: 3; grid-row: 1; text-align: right; } .wrap.wrap .pf-ml td.hi { grid-column: 2 / -1; padding-top: 6px; }
+  .wrap.wrap .pf-ml td:is(.no, .se, .op, .dh, .ft) { display: none; } .wrap .pf-ml .pf-tl { display: block; font-size: 13px; line-height: 18px; color: var(--muted); } .pf-tl i { font-style: normal; }
+  :root[data-sade] .wrap .lsum:not(:has(.lc)) .lv { display: flex; }
+}
+/* the same initials in front of a closed row in Tahsilat's and Numara Taşıma's lists */
+.pf-ml .tel { white-space: nowrap; }
+:root[data-sade] .wrap.wrap .list > .row[data-bh]:not(.acik) { position: relative; padding-left: 60px; } @media (min-width: 900px) { :root[data-sade] #list > .row[data-bh]:not(.acik) > .rh { padding-left: 60px; } } @media (max-width: 899px) { :root[data-sade] #list#list > .row[data-bh]:not(.acik) { padding-left: 60px; } }
+:root[data-sade] .list > .row[data-bh]:not(.acik)::before { content: attr(data-bh); position: absolute; left: 16px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--send-soft); color: var(--send); font-size: 12px; line-height: 16px; font-weight: 700; pointer-events: none; }
+@media (max-width: 899px) { :root[data-sade] .list > .row[data-bh]:not(.acik)::before { top: 14px; translate: none; } }
+/* the top row fits a narrow desktop window in both looks: the exchange rates give way first, then a long title is shortened; the settings button never leaves the window */
+@media (min-width: 900px) and (max-width: 1099px) { .app .mhead > .sag .kur { display: none !important; } :root[data-sade] .app .mhead > .mod.mod.mod { font-size: 23px !important; } }
+@media (min-width: 900px) { .app .mhead > .mod { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .app .mhead > .sag { flex: none; } }
