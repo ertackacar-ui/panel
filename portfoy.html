@@ -10,8 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=231">
-<script src="moduller.js?v=231"></script>
+<link rel="stylesheet" href="kalip.css?v=232">
+<script src="moduller.js?v=232"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1459,7 +1459,7 @@ const api = (() => {
     // The server returns at most 1000 rows per request, so read in pages.
     sec: async (t, kolon) => { const out = []; for (let i = 0; ; i += 1000) { const r = ok(await sb.from(t).select(kolon).range(i, i + 999)); out.push(...r); if (r.length < 1000) return out; } },   // chosen columns only
     hepsi: async (t) => { const out = []; for (let i = 0; ; i += 1000) { const r = ok(await sb.from(t).select('*').range(i, i + 999)); out.push(...r); if (r.length < 1000) return out; } },
-    bul: async (t, m, sira, n) => ok(await eq(sb.from(t).select('*'), m).order(sira, { ascending: false }).limit(n)),
+    bul: async (t, m, sira, n, sut = '*') => ok(await eq(sb.from(t).select(sut), m).order(sira, { ascending: false }).limit(n)),
     ekle: async (t, row) => ok(await sb.from(t).insert(row).select().single()),
     degistir: async (t, m, patch) => ok(await eq(sb.from(t).update(patch), m).select().maybeSingle()),
     yaz: async (t, row, onConflict) => ok(await sb.from(t).upsert(row, { onConflict }).select().single()),
@@ -3344,6 +3344,30 @@ const Isler = (() => {
       return g && { id: T[n], konu: String(L[0].konu || '(Konu Yok)').replace(/^\s*((re|ynt|fwd?|ilt)\s*:\s*)+/i, ''), son: L[0].alinma, kime: g.kisi, gelen: true }; })
       .filter(Boolean).sort((a, b) => (b.id === bagli) - (a.id === bagli) || String(b.son).localeCompare(String(a.son))).slice(0, 5);
   }
+  // Which mail does a job answer? (decision 910, owner: "aynı mailin içinde cevap vermem lazım", in every job.) In order: the mail tied to the job, the mails this job
+  // itself has sent (also while the customer has not answered yet), the firm's own conversations and the ones that carry its name, newest customer mail first.
+  // The rest of the last incoming mails is offered too, never chosen by itself. isId is empty while a job is being opened.
+  const MGENEL = new Set('sigorta ekspertiz eksper ekspertizi hizmetleri hizmet limited sirketi sirket ltd sti ticaret sanayi san tic aracilik danismanlik anonim muhendislik insaat otomotiv oto dijital santral vpn kurulum kurulumu'.split(' '));
+  const mduz = (s) => String(s || '').toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, ''), mkel = (s) => [...new Set(mduz(s).split(/[^a-z0-9]+/).filter((x) => x.length > 2 && !MGENEL.has(x)))];
+  // an operator or a supplier writes about a firm by its name as well: only a personal mailbox or the firm's own domain counts as the firm
+  const MKISISEL = /@(gmail|googlemail|hotmail|outlook|windowslive|live|yahoo|icloud|yandex|mynet|msn)\./;
+  async function isMailleri(mid, isId = '') {
+    const m = S.musteri.find((x) => x.id === mid), A = [...new Set(S.iletisim.filter((x) => x.musteri_id === mid && x.tur === 'eposta').map((x) => String(x.deger || '').trim().toLowerCase()).filter((x) => /@/.test(x)))], bagli = isId ? isYazisma(isId) : '';
+    const SU = 'alinma,yon,kisi,kisi_ad,konu,yazisma_id', oku = (k, n) => dene(() => api.bul('mesajlar', { kanal: 'eposta', ...k }, 'alinma', n, SU), []), eskiT = Date.now() - 45 * 864e5;
+    const [K, G, MS] = await Promise.all([yazismalar(mid, null, bagli), oku({ yon: 'gelen' }, 250), isId && A.length ? dene(() => api.bul('portfoy_is_mesaj', { is_id: isId }, 'zaman', 50), []) : []]);
+    const bizim = MS.filter((x) => x.kanal === 'eposta').map((x) => Date.parse(x.zaman)), D = bizim.length ? (await Promise.all(A.slice(0, 4).map((kisi) => oku({ kisi, yon: 'giden' }, 60)))).flat().filter((x) => x.yazisma_id && bizim.some((z) => Math.abs(z - Date.parse(x.alinma)) < 18e4)) : [];
+    const temiz = (s) => String(s || '(Konu Yok)').replace(/^\s*((re|ynt|fwd?|ilt)\s*:\s*)+/i, ''), Y = new Map(K.map((y) => [y.id, { ...y, grup: 'firma' }]));
+    for (const x of D) { const y = Y.get(x.yazisma_id); if (y) y.is = true; else Y.set(x.yazisma_id, { id: x.yazisma_id, konu: temiz(x.konu), son: x.alinma, kime: x.kisi, gelen: false, is: true, grup: 'firma' }); }
+    const adlar = [m?.ad, m?.unvan, ...S.kisi.filter((k) => k.musteri_id === mid).map((k) => k.ad)].map(mkel).filter((L) => L.length > 1), alan = A.map((x) => x.split('@')[1]);
+    for (const g of [...G].sort((a, b) => String(b.alinma).localeCompare(String(a.alinma)))) { const e = String(g.kisi || '').toLowerCase(), v = Y.get(g.yazisma_id); if (v) { v.ad ||= g.kisi_ad; v.gz ||= g.alinma; if (v.is && !v.gelen) Object.assign(v, { gelen: true, kime: g.kisi }); continue; }
+      if (!g.yazisma_id || !/@/.test(e) || Date.parse(g.alinma) < eskiT) continue; const s = new Set(mkel(`${g.kisi_ad || ''} ${g.konu || ''}`)), baska = yazanFirma({ eposta: e });
+      const bu = A.includes(e) || (!baska || baska.id === mid) && (MKISISEL.test(e) || alan.includes(e.split('@')[1])) && adlar.some((L) => L.filter((k) => s.has(k)).length > 1);
+      Y.set(g.yazisma_id, { id: g.yazisma_id, konu: temiz(g.konu), son: g.alinma, gz: g.alinma, kime: g.kisi, ad: g.kisi_ad, gelen: true, grup: bu ? 'firma' : 'diger' }); }
+    const kartta = (y) => A.includes(String(y.kime || '').trim().toLowerCase()), sira = (y) => y.id === bagli ? 0 : y.is ? 1 : 2;
+    return [...Y.values()].map((y) => ({ ...y, kartta: kartta(y) })).sort((a, b) => (b.grup === 'firma') - (a.grup === 'firma') || sira(a) - sira(b) || String(b.gz || b.son).localeCompare(String(a.gz || a.son)));
+  }
+  const mailSec = (L, bos) => { const o = (y) => `<option value="${esc(y.id)}">${y.gelen ? 'Cevap' : 'Devam'}: ${esc(y.konu)} · ${y.kartta || !(y.ad || y.kime) ? '' : esc(y.ad || y.kime) + ' · '}${gunKisa(y.son)}</option>`, g = (ad, x) => x ? `<optgroup label="${ad}">${x}</optgroup>` : '';
+    return g('Bu Firmanın Mailleri', L.filter((y) => y.grup === 'firma').map(o).join('')) + bos + g('Son Gelen Diğer Mailler', L.filter((y) => y.grup === 'diger').map(o).join('')); };
   // The plain message text in the mail card's marks: titles, a device table, phone numbers in colour, the name not in capitals.
   const adBas = (s) => s === s.toLocaleUpperCase('tr') ? s.split(/(\s+)/).map((w) => w.length <= 3 && !/[AEIİOÖUÜ]/.test(w) ? w : w.charAt(0) + w.slice(1).toLocaleLowerCase('tr')).join('') : s;
   // A paragraph that opens with a line in capitals ("TEKNİK DESTEK") becomes a section title with its lines in an info box.
@@ -3387,11 +3411,11 @@ const Isler = (() => {
       <span style="color:var(--muted);font-size:var(--y13)">${esc(m?.ad || '')}${a ? ' · ' + esc(a.baslik) : ''}</span>
       <label>Hazır Mesaj<select id="mKod"><option value="">Mesaj Seçin</option>${[...new Set([...Object.keys(MSJ), ...Object.keys(msj)])].filter((k) => msj[k] && mesajUygun(k, i)).map((k) => `<option value="${esc(k)}" ${k === kod ? 'selected' : ''}>${esc(MSJ[msjAd(k)] || k)}</option>`).join('')}</select></label>
       <label>Mesaj<textarea id="mMetin" rows="${['bilgilendirme', 'kargo', 'egitim', 'teslim_form', 'fatura', 'vpn_form', 'vpn_yonlendir', 'vpn_dis_form', 'vpn_dis_bilgi', 'vpn_kuruldu', 'vpn_dis_kuruldu', 'sifre_form', 'bilgi_form', 'firma_soru', 'firma_guncellendi', 'iptal_alindi', 'iptal_form', 'iptal_tamam', 'devir_alindi', 'devir_form', 'devir_edevlet', 'devir_tamam'].includes(kod) ? 14 : 6}">${esc(kod ? mesajDoldur(kod, isId) : '')}</textarea></label>
-      ${posta ? '<label>E-posta<select id="mYaz"><option value="">Yazışmalara Bakılıyor…</option></select></label>' : ''}
+      <label>Hangi Maile<select id="mYaz"><option value="">Yazışmalara Bakılıyor…</option></select><small id="mKime" style="color:var(--muted);font-size:var(--y13)"></small></label>
       <span id="mAck" style="color:var(--muted);font-size:var(--y13)">Göndermeden önce metni düzeltebilirsiniz. WhatsApp'tan ya da kopyalayarak gönderdiyseniz sonra Gönderildi'ye basın; mesaj işin geçmişine yazılır.</span>
       <div class="note" id="mNot" hidden></div>
       <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="ds-dugme" id="kKapat">Kapat</button><button type="button" class="ds-dugme" data-mkopya="">Kopyala</button>
-        <button type="button" class="ds-dugme" data-mwa="" ${wa ? '' : 'disabled title="Firmanın WhatsApp numarası yok"'}>WhatsApp'ta Aç</button><button type="button" class="ds-dugme" data-mposta="" ${posta ? '' : 'disabled title="Firmanın e-posta adresi yok"'}>Yeni Mail Gönder</button><button type="button" class="ds-dugme ana" data-mgonder="">Gönderildi</button></div></div>`;
+        <button type="button" class="ds-dugme" data-mwa="" ${wa ? '' : 'disabled title="Firmanın WhatsApp numarası yok"'}>WhatsApp'ta Aç</button><button type="button" class="ds-dugme" data-mposta="" disabled>Yeni Mail Gönder</button><button type="button" class="ds-dugme ana" data-mgonder="">Gönderildi</button></div></div>`;
     const not = (t, iyi) => { const n = $('#mNot'); n.textContent = t; n.style.cssText = iyi ? 'background:var(--send-soft);color:var(--send)' : ''; n.hidden = false; };
     const metin = () => $('#mMetin').value.trim();
     // A text with an unfilled gap ("[Takip No Yok]") never leaves the window.
@@ -3405,19 +3429,22 @@ const Isler = (() => {
       kanal = 'whatsapp'; window.open(`https://wa.me/${wa}?text=${encodeURIComponent(waMetni(t))}`, '_blank', 'noopener'); };
     // A running conversation is chosen by itself; a new subject is opened only when the owner picks it.
     let YZ = [];
-    const yazCiz = () => { const y = YZ.find((x) => x.id === $('#mYaz')?.value), b = $('[data-mposta]', d), g = $('[data-mgonder]', d); if (!b || !posta) return; b.textContent = y ? 'Maile Cevap Yaz' : 'Yeni Mail Gönder'; b.classList.add('ana', 'primary'); g.classList.remove('ana', 'primary'); };
-    if (posta) { $('#mYaz').onchange = yazCiz; $('[data-mposta]', d).disabled = true; yazismalar(i.musteri_id, null, isYazisma(i.id)).then((L) => { if (!$('#mYaz')) return; YZ = L; $('#mYaz').innerHTML = L.map((y) => `<option value="${esc(y.id)}">Cevap: ${esc(y.konu)} · ${gunKisa(y.son)}</option>`).join('') + '<option value="">Yeni Konu Aç</option>'; $('[data-mposta]', d).disabled = false; yazCiz(); }); }
+    const yazCiz = () => { const y = YZ.find((x) => x.id === $('#mYaz')?.value), b = $('[data-mposta]', d), g = $('[data-mgonder]', d); if (!b) return; b.disabled = !y && !posta; b.textContent = y ? 'Maile Cevap Yaz' : 'Yeni Mail Gönder'; $('#mKime').textContent = y ? `Aynı mailin içinden gider: ${y.kime}${y.kartta ? '' : '. Bu adres firma kartında yazmıyor.'}` : posta ? `Ayrı bir mail açılır: ${posta}` : 'Firma kartında e-posta adresi yok. Listeden müşterinin mailini seçin.';
+      if (b.disabled) return; b.classList.add('ana', 'primary'); g.classList.remove('ana', 'primary'); };
+    const mYaz = $('#mYaz'); mYaz.onchange = yazCiz; isMailleri(i.musteri_id, i.id).catch(() => []).then((L) => { if ($('#mYaz') !== mYaz) return; YZ = L; mYaz.innerHTML = mailSec(L, posta ? '<option value="">Yeni Konu Aç</option>' : '<option value="">Mail Seçin</option>'); mYaz.value = L[0]?.grup === 'firma' ? L[0].id : ''; yazCiz(); });
     // One mail template (decision 702): the label is "JOB · FIRM", the title is the kind of message (or the subject of a free text).
     // Written from an address that is not on the card: the reply goes to the writer, a copy to the firm's own address, so that the owner of the firm sees it too.
-    const bilgi = (y) => !y.yeni && posta && !il.some((x) => x.tur === 'eposta' && String(x.deger || '').trim().toLowerCase() === String(y.kime || '').trim().toLowerCase()) ? { musteri: i.musteri_id, kime: posta.trim() } : null;
+    // A mail of ours that nobody has answered yet goes on only to an address on the card, and the server checks that again.
+    const bilgi = (y) => !y.yeni && !y.gelen ? { musteri: i.musteri_id, kime: y.kime } : !y.yeni && posta && !il.some((x) => x.tur === 'eposta' && String(x.deger || '').trim().toLowerCase() === String(y.kime || '').trim().toLowerCase()) ? { musteri: i.musteri_id, kime: posta.trim() } : null;
     const onizle = (y, t) => { const eskiMetin = t, eskiKod = $('#mKod').value, mm = `@ ${i.baslik.split(' · ')[0]} · ${kartFirma(m?.ad)}\n# ${(MSJ[msjAd(eskiKod)] || y.konu).split(' · ').pop().replace(/\s*\(.*\)$/, '')}\n` + mailMetni(t);
-      const o = document.createElement('div'); o.className = 'dlg pf-onz'; o.innerHTML = `<h3>Mail Önizleme</h3><dl class="pf-ozt"><div><dt>Kime</dt><dd>${esc(y.kime)}</dd></div>${bilgi(y) ? `<div><dt>Bilgi</dt><dd>${esc(bilgi(y).kime)}</dd></div>` : ''}<div><dt>Konu</dt><dd>${y.yeni ? '' : 'Re: '}${esc(y.konu)}</dd></div></dl>
+      const o = document.createElement('div'); o.className = 'dlg pf-onz'; o.innerHTML = `<h3>Mail Önizleme</h3><dl class="pf-ozt"><div><dt>Kime</dt><dd>${esc(y.kime)}</dd></div>${bilgi(y) && bilgi(y).kime !== y.kime ? `<div><dt>Bilgi</dt><dd>${esc(bilgi(y).kime)}</dd></div>` : ''}<div><dt>Konu</dt><dd>${y.yeni ? '' : 'Re: '}${esc(y.konu)}</dd></div></dl>
         <div class="pf-krt" data-ham>${kartHtml(mm, 'imza/operasyon.png')}</div><div class="note" id="cvNot" hidden></div>
         <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ds-dugme" id="cvGeri">Geri Dön</button><button type="button" class="ds-dugme ana" id="cvGit">Gönder</button></div>`;
       const eski = d.firstElementChild; eski.hidden = true; d.append(o); d.scrollTop = 0; const kapa = () => { o.remove(); eski.hidden = false; }, n = (x) => { const e = $('#cvNot'); e.textContent = x; e.hidden = false; };
       $('#cvGeri').onclick = kapa;
       $('#cvGit').onclick = async (ev) => { const b = ev.currentTarget; b.disabled = true; $('#cvGeri').disabled = true; b.textContent = 'Gönderiliyor…';
         try { await (y.yeni ? api.yeniMail(i.musteri_id, y.kime, y.konu, mm) : api.cevap(y.id, mm, undefined, bilgi(y))); } catch (e) { $('#cvGeri').disabled = false; const k = CVH[e?.message]; b.textContent = 'Gönder'; b.disabled = !k; return n(k || 'Mailin gidip gitmediği anlaşılamadı. Gmail\'de Gönderilmiş Postalar\'a bakın; yoksa pencereyi kapatıp yeniden deneyin.'); }
+        if (!y.yeni) await dene(() => bagla(isId, y.id));   // the job stays with this mail
         // It has left: from here on nothing may invite a second sending.
         let yazildi = true; try { await api.ekle('portfoy_is_mesaj', { is_id: isId, adim_id: a?.id || null, kod: eskiKod || null, metin: eskiMetin, kanal: 'eposta' }); } catch { yazildi = false; }
         if (eskiKod === 'fatura') await dene(() => api.ekle('portfoy_not', { musteri_id: i.musteri_id, is_id: isId, metin: `${FMAIL(FT[isId])}: ${FT[isId]?.no || ''}.`, yazan_rol: S.rol }));
@@ -3432,7 +3459,7 @@ const Isler = (() => {
       $('#whG').onclick = () => { const x = $('#whM').value.trim(); if (!x) return n('Önce metni yazın.'); window.open(`https://wa.me/${wa}?text=${encodeURIComponent(x)}`, '_blank', 'noopener'); d.close();
         api.ekle('portfoy_not', { musteri_id: i.musteri_id, is_id: isId, metin: `${m?.ad || 'Müşteri'} için mail haberi WhatsApp'ta açıldı: ${y.konu}`, yazan_rol: S.rol }).then(yenile).catch(() => {}); };
       if (!d.open) d.showModal(); };
-    $('[data-mposta]', d).onclick = () => { if (!posta) return; const t = metin(); if (!t) return not('Önce mesajı yazın.'); if (eksikMi(t)) return;
+    $('[data-mposta]', d).onclick = () => { const t = metin(); if (!t) return not('Önce mesajı yazın.'); if (eksikMi(t)) return;
       // a new subject goes from the server with the same card design, never as plain text in a Gmail window (decision 627)
       onizle(YZ.find((x) => x.id === $('#mYaz').value) || { yeni: true, kime: posta, konu: 'Dijital Santral - ' + (MSJ[msjAd($('#mKod').value)] || 'Bilgilendirme') }, t); };
     $('[data-mgonder]', d).onclick = async (ev) => { const t = metin(), b = ev.currentTarget; if (!t) return not('Önce mesajı yazın.'); if (eksikMi(t)) return; b.disabled = true;
@@ -3560,6 +3587,12 @@ const Isler = (() => {
     const x = (S.dosya || []).find((y) => y.id === id); if (!x || !confirm(`"${x.ad}" kalıcı olarak silinsin mi?`)) return;
     try { await api.dosyaSil(x.yol); await api.sil('portfoy_dosya', { id }); S.dosya = S.dosya.filter((y) => y.id !== id); await yenile(); uyar(x.tur === 'evrak' ? 'Evrak silindi.' : 'Dosya silindi.', true); } catch (e) { uyar(kartHata(e)); }
   }
+  // every announcement file of a firm at once (decision 912)
+  async function anonsSil(mid, b) {
+    const L = (S.dosya || []).filter((x) => x.musteri_id === mid && x.tur === 'anons'), m = S.musteri.find((x) => x.id === mid); if (!L.length || !confirm(`${m?.ad || ''}\n\n${L.length} anons dosyasının hepsi kalıcı olarak silinsin mi? Geri alınamaz; anons metinleri kalır.`)) return;
+    b.disabled = true; let n = 0; try { for (const x of L) { await api.dosyaSil(x.yol); await api.sil('portfoy_dosya', { id: x.id }); S.dosya = S.dosya.filter((y) => y.id !== x.id); n++; } } catch (e) { uyar(`${n} anons silindi, ${L.length - n} tanesi silinemedi. ${kartHata(e)}`); return yenile(); }
+    await yenile(); uyar(`${n} anons silindi.`, true);
+  }
   async function tekPdf(dosyalar, ilerle = () => {}) {
     const { PDFDocument } = await kutup('PDFLib'), son = await PDFDocument.create(), W = 595.28, H = 841.89, K = 20;
     for (const [n, f] of dosyalar.entries()) { ilerle(n + 1, dosyalar.length); await new Promise((r) => setTimeout(r, 30));   // let the screen show the step before the heavy work
@@ -3594,7 +3627,7 @@ const Isler = (() => {
   function senaryoBolumu(mid) {
     const an = (S.dosya || []).filter((x) => x.musteri_id === mid && x.tur === 'anons').sort((a, b) => String(b.zaman).localeCompare(String(a.zaman)));
     const is_ = acik().find((i) => i.musteri_id === mid && adimlar(i.id).some((a) => (a.gerekli || []).includes('anons')));
-    return `${senaryoFormu(mid)}<h4 style="margin:6px 0 0">Anons Dosyaları</h4>${an.map(dosyaSatir).join('') || '<span style="color:var(--muted);font-size:var(--y13)">Henüz anons dosyası yok.</span>'}
+    return `${senaryoFormu(mid)}<h4 style="margin:6px 0 0">Anons Dosyaları</h4>${yon() && an.length > 1 ? `<button type="button" class="ds-dugme sade tehlike kucuk" data-ansil="${mid}" style="align-self:flex-start">Anonsların Hepsini Sil (${an.length})</button>` : ''}${an.map(dosyaSatir).join('') || '<span style="color:var(--muted);font-size:var(--y13)">Henüz anons dosyası yok.</span>'}
       <button type="button" class="ds-dugme" data-danons="${is_ ? is_.id : ''}" data-dm="${mid}" style="align-self:flex-start">Anons Ekle</button>`;
   }
 
@@ -4030,7 +4063,7 @@ const Isler = (() => {
   // ---- Omnichannel and the jobs (decision 868): a conversation SHOWS the job kept here, opens one here with the same window and the same rules,
   // or is tied to one (portfoy_is_yazisma). Omnichannel keeps no steps of its own any more. The calls below come through the shell (ana.html).
   let YB = null;   // conversation id -> job ids
-  const bagOku = async () => { const M = new Map(); for (const x of await dene(() => api.hepsi('portfoy_is_yazisma'), [])) M.set(x.yazisma_id, [...(M.get(x.yazisma_id) || []), x.is_id]); YB = M; };
+  const bagOku = async () => { const M = new Map(); for (const x of (await dene(() => api.hepsi('portfoy_is_yazisma'), [])).sort((a, b) => String(a.zaman).localeCompare(String(b.zaman)))) M.set(x.yazisma_id, [...(M.get(x.yazisma_id) || []), x.is_id]); YB = M; };
   YK.push(async (hafif) => { if (!hafif || !YB) await bagOku(); });
   const isYazisma = (isId) => YB && [...YB].filter(([, L]) => L.includes(isId)).map(([y]) => y).pop() || '';
   const bagla = async (isId, yazisma) => { if (!yazisma || YB?.get(yazisma)?.includes(isId)) return; await api.ekle('portfoy_is_yazisma', { is_id: isId, yazisma_id: yazisma }); await bagOku(); };
@@ -4067,6 +4100,7 @@ const Isler = (() => {
     const oku = () => { ad = ad.map((x, n) => [$(`[data-ab="${n}"]`, d).value, $(`[data-ak="${n}"]`, d).value]); };
     d.innerHTML = `<form class="dlg" id="fIs"><h3>İş Aç</h3>
       <label>Firma<select name="musteri_id" required><option value="">Firma Seçin</option>${S.musteri.map((m) => `<option value="${m.id}" ${musteriId === m.id ? 'selected' : ''}>${esc(m.ad)}</option>`).join('')}</select></label>
+      ${yazisma ? '' : '<label>Müşterinin Maili<select id="isMail" disabled><option value="">Önce Firma Seçin</option></select><small id="isMailN" style="color:var(--muted);font-size:var(--y13)"></small></label>'}
       <label>Ne Yapılacak?<select id="isSab">${hazir.map((x) => `<option value="s:${esc(x.kod)}">${esc(x.ad)}</option>`).join('')}${SABLON.map(([l], n) => hazir.some((x) => x.ad === l) ? '' : `<option value="${n}">${l}</option>`).join('')}</select></label>
       <div id="isOzel" style="display:flex;flex-direction:column;gap:10px">
       <div class="pf-g2"><label>İletişim Şekli<select name="iletisim_modu"><option value="resmi">Resmi · E-posta İzli</option><option value="anlik">Anlık · WhatsApp ve Uzaktan</option></select></label>
@@ -4085,16 +4119,23 @@ const Isler = (() => {
       $('#isHazir').innerHTML = sb ? sb.adimlar.map((a, n) => `<div class="pf-kis"><span><b>${n + 1}.</b> ${esc(a.baslik)}</span><span style="color:var(--muted)">${/Adnan Bey/.test(a.baslik) ? 'Adnan Bey' : esc(S.ekip.find((k) => k.rol === a.rol)?.ad || KY[a.kuyruk])}</span></div>`).join('') : '';
       if (sb) return; const [l, tur, mod, a] = SABLON[v]; ad = a.map((x) => [...x]); $('[name=baslik]', d).value = l === 'Özel' ? '' : l; $('[name=tur]', d).value = tur; $('[name=iletisim_modu]', d).value = mod; ciz2(); };
     $('#kKapat').onclick = () => d.close();
+    // the mail the request came with: the job is tied to it and every message of the job goes into that mail (decision 910)
+    const fs = $('[name=musteri_id]', d), ms = $('#isMail'); let ML = [];
+    const mailNot = () => { const y = ML.find((x) => x.id === ms.value); $('#isMailN').textContent = y ? `Bu işin mesajları bu mailin içinden gider: ${y.kime}` : ML.length ? 'Talep mailden geldiyse seçin; mesajlar o mailin içinden gider.' : ''; };
+    const mailOku = async () => { if (!ms) return; const mid = fs.value; ML = []; ms.disabled = true; ms.innerHTML = `<option value="">${mid ? 'Maillere Bakılıyor…' : 'Önce Firma Seçin'}</option>`; mailNot(); if (!mid) return;
+      const L = await isMailleri(mid).catch(() => []); if ($('#isMail') !== ms || fs.value !== mid) return; ML = L; ms.innerHTML = mailSec(L, '<option value="">Mailden Gelmedi</option>'); ms.disabled = false;
+      const y = L[0]; ms.value = y?.grup === 'firma' && Date.now() - Date.parse(y.gz || 0) < 7 * 864e5 ? y.id : ''; mailNot(); };
+    if (ms) { fs.addEventListener('change', mailOku); ms.onchange = mailNot; mailOku(); }
     $('#isSab').onchange = sec; if (sablon && hazir.some((x) => x.kod === sablon)) $('#isSab').value = 's:' + sablon;
     $('#isEkle').onclick = () => { oku(); ad.push(['', ad[ad.length - 1]?.[1] || 'satis_finans']); ciz2(); };
     $('#isAd').onclick = (e) => { const b = e.target.closest('[data-as]'); if (!b) return; oku(); if (ad.length > 1) ad.splice(Number(b.dataset.as), 1); ciz2(); };
     $('#fIs').onsubmit = async (ev) => { ev.preventDefault(); const n = $('#kHata');
-      try { const f = Object.fromEntries(new FormData(ev.target)), v = $('#isSab').value;
-        if (v.startsWith('s:')) { const yid = await ac(f.musteri_id, v.slice(2)); await bagla(yid, yazisma).catch(() => {}); d.close(); await kartAc(yid); return uyar(yazisma ? 'İş açıldı ve maile bağlandı; ilk adım sizde.' : 'İş açıldı; ilk adım sizde.', true); }
+      try { const f = Object.fromEntries(new FormData(ev.target)), v = $('#isSab').value, yz = yazisma || ms?.value || '';
+        if (v.startsWith('s:')) { const yid = await ac(f.musteri_id, v.slice(2)); await bagla(yid, yz).catch(() => {}); d.close(); await kartAc(yid); return uyar(yz ? 'İş açıldı ve maile bağlandı; ilk adım sizde.' : 'İş açıldı; ilk adım sizde.', true); }
         oku(); if (!String(f.baslik || '').trim()) throw new Error('İşin adını yazın.');
         if (ad.some(([b]) => !b.trim())) throw new Error('Her adımın adını yazın.');
         const eid = await api.rpc('portfoy_is_ac', { p: { ...f, adimlar: ad.map(([baslik, kuyruk]) => ({ baslik: baslik.trim(), kuyruk })) } });
-        if (typeof eid === 'string') await bagla(eid, yazisma).catch(() => {});
+        if (typeof eid === 'string') await bagla(eid, yz).catch(() => {});
         await yukle(); ciz(); d.close(); uyar('İş açıldı.', true);
       } catch (e) { n.textContent = e?.code === '42501' ? 'Bu işlem için yetkiniz yok.' : (e?.message || 'Kaydedilemedi.'); n.hidden = false; } };
     sec();
@@ -4320,7 +4361,7 @@ const Isler = (() => {
       if (k.dataset.knotkaydet != null) { const x = $('#kNot').value.trim(), i = S.is.find((y) => y.id === S.kid); if (!x) return uyar('Önce notu yazın.');
         return api.ekle('portfoy_not', { musteri_id: i.musteri_id, metin: x, is_id: i.id, yazan_rol: S.rol }).then(() => { S.kk.notAcik = false; return yenile(); }).then(() => uyar('Not eklendi.', true)).catch(hata); }
     }
-    const f = e.target.closest('[data-omni],[data-dac],[data-danons],[data-cbagla],[data-teslim],[data-ulasti],[data-dindir],[data-dsil],[data-cduzen],[data-kkart],[data-takipsec],[data-vpnhaber],[data-evmail],[data-evgetir],[data-evbir],[data-gelfiyat],[data-gelsec],[data-geldurum]');
+    const f = e.target.closest('[data-omni],[data-dac],[data-danons],[data-cbagla],[data-teslim],[data-ulasti],[data-dindir],[data-dsil],[data-ansil],[data-cduzen],[data-kkart],[data-takipsec],[data-vpnhaber],[data-evmail],[data-evgetir],[data-evbir],[data-gelfiyat],[data-gelsec],[data-geldurum]');
     if (f && !f.closest('dialog')) {
       if (f.dataset.omni != null) return OMNI(f.dataset.omni, f.dataset.ois);
       if (f.dataset.dac) return dosyaAc(f.dataset.dac);
@@ -4336,6 +4377,7 @@ const Isler = (() => {
       if (f.dataset.vpnhaber) return vpnHaber(f.dataset.vpnhaber);
       if (f.dataset.dindir) return dosyaIndir(f.dataset.dindir);
       if (f.dataset.dsil) return evrakSil(f.dataset.dsil);
+      if (f.dataset.ansil) return anonsSil(f.dataset.ansil, f);
       if (f.dataset.danons != null) return dosyaEkle(f.dataset.danons || null, 'anons', { musteriId: f.dataset.dm });
       if (f.dataset.cbagla) return cihazBagla(f.dataset.cbagla);
       if (f.dataset.teslim) return teslimFormu(f.dataset.teslim);
