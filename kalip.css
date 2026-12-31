@@ -549,6 +549,37 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 @media (max-width: 899px) { :root[data-sade] #vOzet.gb-ev:not([hidden]) { gap: 16px !important; } :root[data-sade] #vOzet.gb-ev .ds-kutu { padding: 16px; } :root[data-sade] #vOzet.gb-ev .ds-kutu > b.b, :root[data-sade] #vOzet.gb-ev .ds-kutu > b:is(.uz, :not(.uz)) { font-size: 21px; line-height: 30px; } :root[data-sade] #vOzet.gb-ev .tz > .tz-ic { padding: 4px 16px 18px !important; } :root[data-sade] #vOzet.gb-ev .tz-b { padding: 18px 16px 10px !important; } }
 @media (prefers-reduced-motion: no-preference) { .gb-can .gb-mini i { animation: gbY .42s cubic-bezier(.23, 1, .32, 1) backwards; transform-origin: 50% 100%; } .gb-can .gb-yol { animation: gbX .9s cubic-bezier(.35, 0, .15, 1) backwards; } .gb-can .gb-f i { animation: gbX .62s cubic-bezier(.23, 1, .32, 1) .14s backwards; } }
 @keyframes gbY { from { transform: scaleY(0); } } @keyframes gbX { from { clip-path: inset(-20px 100% -20px 0); } to { clip-path: inset(-20px 0 -20px 0); } }
+/* The other Tahsilat screens (decision 896). The number tiles of the expense screens were still grey: they stand on the strip's own ground */
+:root[data-sade] .wrap.wrap #vGid :is(.gd-bas, .gd-ozet3) .ds-kutu { background: transparent; } :root[data-sade] .wrap.wrap #vGid .kart.tz.ac > .tz-b { background: none; border-bottom-color: transparent; }
+:root[data-sade] .wrap.wrap :is(#vGid, #vGel) .tz:not([data-kap^="yol:"]) .gd-top.gd-top { background: none; } :root[data-sade] .ds-kutu .gd-dot { margin-right: 6px; } :root[data-sade] .ds-kutu > em { text-wrap: pretty; } :root[data-sade] .wrap .gd-pl { opacity: 1; color: var(--muted); }
+:root[data-sade]:not([data-theme="dark"], [data-koyu]) .wrap.wrap .sg .tz.ac > .tz-b small { color: #4C4C55; } :root[data-sade]:not([data-theme="dark"], [data-koyu]) .wrap.wrap .sg .tz.ac > .tz-b > .tz-c.iyi { color: #0A6A49; } :root[data-sade] :is(.gd-ust, .ihead) h2.ayni { display: none; }
+@media (min-width: 900px) {
+  /* tiles side by side, the chosen one opens under them */
+  :root[data-sade] .wrap .sg.sg { display: grid !important; grid-template-columns: repeat(var(--sg, 3), minmax(0, 1fr)); gap: 16px; align-items: stretch; } :root[data-sade] .sg > * { grid-column: 1 / -1; }
+  :root[data-sade] .wrap .sg > .gd-2.gd-2, :root[data-sade] .wrap.wrap .sg > .tz.tz, :root[data-sade] .wrap.wrap .sg > .gd-2 > .tz.tz { display: contents !important; }
+  :root[data-sade] .wrap :is(.sg, .sg > .gd-2) > .tz > .tz-b.tz-b { grid-column: auto; order: 1; grid-template-columns: minmax(0, 1fr) 12px; align-content: start; gap: 4px 12px; padding: 18px 20px; border-radius: 18px; background: var(--surface); box-shadow: var(--s-gol); transition: background .18s; }
+  :root[data-sade] .wrap :is(.sg, .sg > .gd-2) > .tz > .tz-b > .tz-c { grid-column: 1; text-align: left; font-size: 22px; line-height: 30px; } :root[data-sade] :is(.sg, .sg > .gd-2) > .tz > .tz-b > .tz-c > small { font-size: 13px; line-height: 18px; } :root[data-sade] :is(.sg, .sg > .gd-2) > .tz > .tz-b > .tz-o { grid-column: 2; grid-row: 1; }
+  :root[data-sade] .wrap.wrap :is(.sg, .sg > .gd-2) > .tz.ac > .tz-b.tz-b { background: var(--s-sec) !important; box-shadow: inset 0 0 0 1.5px var(--e2); } :root[data-sade] #gdIc.sg .tz-b h3 > :is(small, .gd-ek) { display: none; }
+  :root[data-sade] .wrap :is(.sg, .sg > .gd-2) > .tz > .tz-ic.tz-ic { order: 2; grid-column: 1 / -1; padding: 20px 22px; border-radius: 18px; background: var(--surface); box-shadow: var(--s-gol); }
+}
+@media (min-width: 900px) and (max-width: 1239px) { :root[data-sade] .wrap .sg .gd-ozet3.gd-ozet3:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 899px) { .wrap.wrap .tkv.tkv .g .t { font-size: 12px !important; letter-spacing: -.02em !important; } }
+@media (min-width: 1100px) {
+  /* Kasa: the days beside what came in and what went out */
+  :root[data-sade] .gd-kd { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+  /* Hatırlatma: the four steps of the month in one line */
+  :root[data-sade] .wrap #tkKart.adimlar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  :root[data-sade] .wrap.wrap #tkKart > .adm.adm { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 18px 20px; position: relative; } :root[data-sade] #tkKart .tar.tar { display: flex; flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 6px; width: auto; text-align: left; } :root[data-sade] #tkKart .tar b { font-size: 28px; line-height: 34px; }
+  :root[data-sade] #tkKart .bs { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; } :root[data-sade] #tkKart .tz-o.tz-o { position: absolute; right: 20px; top: 28px; } :root[data-sade] #tkKart .bt.bt { width: 100%; min-width: 0; margin-top: auto; flex-wrap: wrap; justify-content: flex-start; } :root[data-sade] #tkKart .bt:not(:has(.ana)) { display: none; } :root[data-sade] #tkKart .ac > .bt.bt { display: flex; }
+  :root[data-sade] .wrap.wrap #tkKart > .adm.on { box-shadow: inset 0 0 0 1.5px var(--e2), var(--s-gol); background: var(--s-sec); } :root[data-sade] #tkKart pre { white-space: pre-wrap; margin: 0; max-height: none !important; border: 0; border-radius: 12px; background: var(--idle-soft); padding: 12px 14px; } :root[data-sade] .wrap #tkKart.adimlar:has(pre:not([hidden])) { align-items: start; }
+  /* Takvim: the chosen day beside the calendar */
+  :root[data-sade] .wrap #tkvKart:not(.bosay) { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 12px 24px; } :root[data-sade] #tkvKart:not(.bosay) > * { grid-column: 1; }
+  :root[data-sade] #tkvKart:not(.bosay) > #tkvGun { grid-column: 2; grid-row: 1 / span 3; height: 0; min-height: 100%; overflow: auto; box-sizing: border-box; padding: 14px 18px; border-radius: 16px; background: var(--idle-soft); }
+  :root[data-sade] #tkvGun h3 { margin: 0 0 8px !important; }
+}
+/* Takvim under the pointer: the day lights its edge and keeps its colour, the big box stays as it is so the day's list keeps its own ground */
+:root[data-sade] .wrap.wrap #tkvKart#tkvKart:hover { background: var(--surface) !important; } :root[data-sade] .wrap.wrap .tkv button.g.var:hover { background: color-mix(in srgb, var(--e2) 20%, var(--surface)) !important; } :root[data-sade] .wrap.wrap .tkv button.g.cok:hover { background: color-mix(in srgb, var(--e2) 38%, var(--surface)) !important; }
+@media (hover: hover) and (pointer: fine) { :root[data-sade] .wrap.wrap :is(.sg, .sg > .gd-2) > .tz:not(.ac) > .tz-b:hover { background: var(--s-parla) !important; } }
 /* Omnichannel */
 :root[data-sade] .wrap :is(.o-pan, .o-kut, .o-sk) { border-color: transparent !important; border-radius: 18px !important; background: var(--surface) !important; box-shadow: var(--s-gol) !important; }
 :root[data-sade] .o-sat.o-sat { border-radius: 12px; } :root[data-sade] .o-sat.sel.sel { border-color: transparent; background: var(--send-soft) !important; }
