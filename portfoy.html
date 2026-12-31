@@ -10,8 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=240">
-<script src="moduller.js?v=240"></script>
+<link rel="stylesheet" href="kalip.css?v=241">
+<script src="moduller.js?v=241"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1722,25 +1722,21 @@ function bolumler() {
     const h = c.querySelector(':scope > h3'); if (!h) return;
     const kg = document.createElement('div'); kg.className = 'bkg'; while (h.nextSibling) kg.appendChild(h.nextSibling); c.appendChild(kg);
     c.dataset.bol = (h.querySelector('.bi')?.textContent || '').trim(); c.classList.toggle('kapali', !S.bol.has(c.dataset.bol));
-    // in Sade the open section needs no summary of itself, only its labels
-    h.querySelectorAll('small, small > span:not(.pf-et)').forEach((x) => [...x.childNodes].filter((n) => n.nodeType === 3 && n.data.trim()).forEach((n) => { const o = document.createElement('span'); o.className = 'oz'; n.replaceWith(o); o.append(n); }));
   });
   gruplar();
 }
-// Sade look on a computer (decision 900): the four groups are tiles, the chosen one's sections stand open under them. The markup is the same in every look; kalip.css shows it.
-const kartGrup = () => SADE() && matchMedia('(min-width: 900px)').matches;
+// Sade look (decision 929, replaces the four tiles of 900): the four groups are lines across the page like every other card; a press opens the group's own lines inside the same frame.
+// The markup is the same in every look; kalip.css shows it. Several can stand open, and what is open is remembered in this browser.
+let GAC; try { GAC = new Set(JSON.parse(localStorage.getItem('fkAcik') || '["Takip"]')); } catch { GAC = new Set(['Takip']); }
 function gruplar() {
-  const G = $$('#v .pf-gr'); if (!G.length) return; const ad = (g) => g.querySelector('h2').textContent;
-  if (!G.some((g) => ad(g) === S.grup)) S.grup = ad(G[0]);
-  const bar = document.createElement('div'); bar.className = 'pf-gb'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Firma Kartı Bölümleri');
-  bar.innerHTML = G.map((g) => { const K = [...g.querySelectorAll('.pf-kart')], uy = K.flatMap((c) => [...c.querySelectorAll(':scope > h3 .pf-et:is(.e-kirmizi, .e-sari, .uyari, .kotu)')].filter((e) => !/Kiralık$/.test(e.textContent)).map((e) => [e.className, /, .*Eksik$/.test(e.textContent) ? `${e.textContent.split(',').length} Kimlik Bilgisi Eksik` : e.textContent.trim() + (c.dataset.bol === 'İşler' ? ' İş' : '')]));
-    return `<button type="button" data-grup="${esc(ad(g))}" aria-pressed="${ad(g) === S.grup}"><b>${esc(ad(g))}</b><small>${K.map((c) => esc(c.dataset.bol)).join(', ')}</small>${uy.length ? `<span class="et">${uy.slice(0, 2).map(([c, y]) => `<span class="${c}">${esc(y)}</span>`).join('')}${uy.length > 2 ? `<span class="pf-et">+${uy.length - 2}</span>` : ''}</span>` : ''}</button>`; }).join('');
-  G[0].before(bar); G.forEach((g) => g.classList.toggle('sec', ad(g) === S.grup));
+  $$('#v .pf-gr').forEach((g) => { const ad = g.querySelector('h2').textContent, a = GAC.has(ad), K = [...g.querySelectorAll('.pf-kart')], uy = K.flatMap((c) => [...c.querySelectorAll(':scope > h3 .pf-et:is(.e-kirmizi, .e-sari, .uyari, .kotu)')].filter((e) => !/Kiralık$/.test(e.textContent)).map((e) => [e.className, /, .*Eksik$/.test(e.textContent) ? `${e.textContent.split(',').length} Kimlik Bilgisi Eksik` : e.textContent.trim() + (c.dataset.bol === 'İşler' ? ' İş' : '')]));
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pf-gb'; b.dataset.grup = ad; b.setAttribute('aria-expanded', a); g.classList.toggle('ac', a);
+    b.innerHTML = `<span class="ad"><b>${esc(ad)}</b><small>${K.map((c) => esc(c.dataset.bol)).join(', ')}</small></span>${uy.length ? `<span class="et">${uy.slice(0, 2).map(([c, y]) => `<span class="${c}">${esc(y)}</span>`).join('')}${uy.length > 2 ? `<span class="pf-et">+${uy.length - 2}</span>` : ''}</span>` : ''}`; g.prepend(b); });
 }
-document.addEventListener('click', (e) => { const b = e.target.closest('.pf-gb > button'); if (!b) return; S.grup = b.dataset.grup;
-  $$('#v .pf-gb > button').forEach((x) => x.setAttribute('aria-pressed', x === b)); $$('#v .pf-gr').forEach((g) => g.classList.toggle('sec', g.querySelector('h2').textContent === S.grup)); });
+document.addEventListener('click', (e) => { const b = e.target.closest('.pf-gb'); if (!b) return; const ad = b.dataset.grup, a = b.parentElement.classList.toggle('ac'); b.setAttribute('aria-expanded', a);
+  if (a) GAC.add(ad); else GAC.delete(ad); try { localStorage.setItem('fkAcik', JSON.stringify([...GAC])); } catch {} });
 document.addEventListener('click', (e) => {
-  const h = e.target.closest('.pf-fg > .pf-kart > h3'); if (!h || kartGrup() || e.target.closest('button,a,input,select,textarea')) return;
+  const h = e.target.closest('.pf-fg > .pf-kart > h3'); if (!h || e.target.closest('button,a,input,select,textarea')) return;
   const c = h.parentElement, ad = c.dataset.bol; c.classList.toggle('kapali'); if (c.classList.contains('kapali')) S.bol.delete(ad); else S.bol.add(ad);
 });
 

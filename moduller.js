@@ -24,9 +24,9 @@
     gorYaz();
     // Sade only: the part that was just opened or changed to comes in softly. Tied to the click, so a data refresh never moves the screen.
     document.addEventListener('click', (e) => { if (!sadeMi() || matchMedia('(prefers-reduced-motion:reduce)').matches || !e.target.closest) return;
-      const kart = e.target.closest('.pf-kart > h3'), satir = e.target.closest('.row [data-ac]'), tz = e.target.closest('.tz-b'), gb = e.target.closest('.pf-gb > button'), nv = e.target.closest('.side .sb-nav > .nv'), id = satir && satir.closest('.row').id;
+      const kart = e.target.closest('.pf-kart > h3'), satir = e.target.closest('.row [data-ac]'), tz = e.target.closest('.tz-b'), gb = e.target.closest('.pf-gb'), nv = e.target.closest('.side .sb-nav > .nv'), id = satir && satir.closest('.row').id;
       if (!kart && !satir && !tz && !gb && !nv) return;
-      requestAnimationFrame(() => { const hedef = gb ? document.querySelector('.pf-gr.sec > .pf-fg') : tz ? (tz.parentElement.classList.contains('ac') ? tz.parentElement.querySelector(':scope > .tz-ic') : null) : kart ? (kart.parentElement.classList.contains('kapali') || (document.querySelector('.pf-gb')?.getClientRects().length) ? null : kart.parentElement.querySelector(':scope > .bkg')) : satir ? (id ? document.getElementById(id) : satir.closest('.row')) : document.querySelector('.wrap');
+      requestAnimationFrame(() => { const hedef = gb ? (gb.parentElement.classList.contains('ac') ? gb.parentElement.querySelector('.pf-fg') : null) : tz ? (tz.parentElement.classList.contains('ac') ? tz.parentElement.querySelector(':scope > .tz-ic') : null) : kart ? (kart.parentElement.classList.contains('kapali') ? null : kart.parentElement.querySelector(':scope > .bkg')) : satir ? (id ? document.getElementById(id) : satir.closest('.row')) : document.querySelector('.wrap');
         if (hedef && hedef.isConnected && (!satir || hedef.classList.contains('acik'))) hedef.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' }); }); });
   };
   // The same group at the top right of every page (decision 906): Klasik Görünüm, rates, eye, day / night, settings. Pages without an eye or without rates get them here;
