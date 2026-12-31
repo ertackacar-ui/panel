@@ -45,3 +45,27 @@ function dsAdresYaz(s) { const SOZ = /[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâî�
   window.dsAdYaz = dsAdYaz; window.dsAdresYaz = dsAdresYaz;
   if (document.body) dsAdKur(document.body); else document.addEventListener('DOMContentLoaded', () => dsAdKur(document.body));
 })();
+
+// THE EYE (decision 907, owner 31 Dec 2026: "göz kapattığın zaman bütün istatistikleri, sayıları kapatmalı; tüm ekranlarda"). While <html data-gizli> is set
+// every figure on the page reads "•••". Display only: the digits of a text node are kept in memory and put back when the eye opens. Dates, clock times,
+// phone numbers, codes (DS-1001), ordinals and lengths of time stay, they are not figures. Forms, windows, message texts and the open firm are left alone,
+// because their text is copied or saved from there; amounts in them are already hidden by the pages themselves.
+(() => {
+  const AY = '(?:Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara)[a-zçğıöşü]*', IM = '\u2060•••';
+  const KORU = new RegExp('(' + ['\\d{1,2}[./]\\d{1,2}[./]\\d{2,4}', '\\d{1,2}:\\d{2}(?:[–-]\\d{1,2}:\\d{2})?', '\\d{1,2}(?:[–-]\\d{1,2})? ' + AY + '(?: 20\\d\\d)?', AY + ' 20\\d\\d', '\\+?(?:90 ?)?\\(?0\\d{3}\\)?[ ]?\\d{3}[ ]?\\d{2}[ ]?\\d{2}', '\\b(?:0850|444) (?=[A-ZÇĞİÖŞÜ])',
+    '[A-Za-zÇĞİÖŞÜçğıöşü]+-?\\d[\\w-]*', '(?:[İi]lk|[Ss]on|Borçlu|Öncelikli|Ayın|7/) ?\\d+', '^\\d{1,2} · (?=\\d|Ayın|Ciddi)', '\\d{1,2}\\. (?=[A-Za-zÇĞİÖŞÜçğıöşü])', '\\d{1,2}[–-]\\d{1,2}(?=$| gün)', '\\d+ ?(?:gün|saat|dk|dakika|hafta|ay|yıl|Gün|Saat|Ay|Yıl)(?![a-zçğıöşü]{4})'].join('|') + ')|\\d+(?:[.,]\\d+)*', 'g');
+  const HARIC = 'script,style,textarea,input,pre,code,[contenteditable],[data-ham],.kur,dialog,.ny,.pf-yan,.num .no,.side,#asCev,.gn-is text,.n-m,#notForm', kok = document.documentElement, eski = new WeakMap(), izli = new Set(), omni = /omnichannel\.html$/.test(location.pathname);
+  const olur = (e) => e && !e.closest(HARIC) && !(omni && !e.closest('.o-kuy, .o-sel, .o-kn')) && (omni || !e.closest('option')) && !(e.closest('#v') && document.querySelector('#v .pf-fh'));
+  const ort = (n) => { const s = n.data; if (!/\d/.test(s) || !olur(n.parentElement)) return; const T = [], y = s.replace(KORU, (m, k) => { if (k) return m; T.push(m); return IM; }); if (!T.length) return; eski.set(n, T); izli.add(n); n.data = y; };
+  const gez = (k) => { if (k.nodeType === 3) return ort(k); if (k.nodeType !== 1) return; const w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT), L = []; while (w.nextNode()) L.push(w.currentNode); L.forEach(ort); };
+  const ac = () => { for (const n of izli) { const T = eski.get(n); let i = 0; if (n.data.includes(IM)) n.data = n.data.replaceAll(IM, () => T[i++] ?? ''); eski.delete(n); } izli.clear(); };
+  const kapali = () => kok.hasAttribute('data-gizli');
+  const goz = new MutationObserver((M) => { for (const m of M) { if (m.type === 'characterData') ort(m.target); else { m.addedNodes.forEach(gez); m.removedNodes.forEach((n) => { if (n.nodeType === 3) izli.delete(n); }); } } });
+  const kur = () => { goz.disconnect(); if (kapali()) { gez(document.body); goz.observe(document.body, { childList: true, subtree: true, characterData: true }); } else ac(); };
+  // for code that reads or copies figures off the page: they are there while f runs
+  window.dsGozAcik = (f) => { if (!kapali()) return f(); goz.disconnect(); ac(); try { return f(); } finally { kur(); } };
+  // the real text of an element without touching the page (parts matching 'haric' left out)
+  window.dsGozOku = (e, haric) => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let s = ''; while (w.nextNode()) { const n = w.currentNode, x = haric && n.parentElement.closest(haric); if (x && x !== e && e.contains(x)) continue; const T = eski.get(n); let i = 0; s += T ? n.data.replaceAll(IM, () => T[i++] ?? '') : n.data; } return s; };
+  const basla = () => { kur(); new MutationObserver(kur).observe(kok, { attributes: true, attributeFilter: ['data-gizli'] }); };
+  document.body ? basla() : document.addEventListener('DOMContentLoaded', basla);
+})();

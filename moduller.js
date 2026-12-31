@@ -29,6 +29,27 @@
       requestAnimationFrame(() => { const hedef = gb ? document.querySelector('.pf-gr.sec > .pf-fg') : tz ? (tz.parentElement.classList.contains('ac') ? tz.parentElement.querySelector(':scope > .tz-ic') : null) : kart ? (kart.parentElement.classList.contains('kapali') || (document.querySelector('.pf-gb')?.getClientRects().length) ? null : kart.parentElement.querySelector(':scope > .bkg')) : satir ? (id ? document.getElementById(id) : satir.closest('.row')) : document.querySelector('.wrap');
         if (hedef && hedef.isConnected && (!satir || hedef.classList.contains('acik'))) hedef.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' }); }); });
   };
+  // The same group at the top right of every page (decision 906): Klasik Görünüm, rates, eye, day / night, settings. Pages without an eye or without rates get them here;
+  // the eye is one choice for the whole panel, so a page that hears it from another page follows.
+  const gizliMi = () => { try { return localStorage.getItem('gizli') === '1'; } catch { return false; } };
+  const ustGrup = () => {
+    const sag = document.querySelector('.mhead .sag'), t2 = sag && sag.querySelector('#tema2'); let g = document.getElementById('gizle2');
+    if (t2 && !g) { g = document.createElement('button'); g.type = 'button'; g.className = 'tog goz'; g.id = 'gizle2'; g.innerHTML = '<span class="g-ac"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="g-kap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.9 10.9 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a10.6 10.6 0 0 0 5.4-1.5M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></span>'; t2.before(g);
+      const yaz = () => { document.documentElement.toggleAttribute('data-gizli', gizliMi()); g.title = gizliMi() ? 'Tutarları Göster' : 'Tutarları Gizle'; g.setAttribute('aria-label', g.title); };
+      g.onclick = () => { try { localStorage.setItem('gizli', gizliMi() ? '0' : '1'); } catch {} yaz(); }; yaz(); g.dsYaz = yaz; }
+    addEventListener('storage', (e) => { if (e.key === 'gizli' && g && document.documentElement.hasAttribute('data-gizli') !== gizliMi()) g.dsYaz ? g.dsYaz() : g.click(); if (e.key === 'kur') kurCiz(); });
+    const k = document.getElementById('kur'), kurCiz = () => { if (sayfa !== 'omni' || !k) return; let v = null; try { v = JSON.parse(localStorage.getItem('kur') || 'null'); } catch {} k.hidden = !v; if (v) k.querySelectorAll('b').forEach((b, i) => { b.textContent = [v.usd, v.eur][i].toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }); };
+    kurCiz();
+  };
+  // Who is signed in, at the foot of the menu (decision 905). The shell reads the name and writes it to 'dsKisi'; text only, never HTML.
+  const kisiCiz = () => {
+    const act = document.querySelector('.sb-act'); if (!act) return; let v = null; try { v = JSON.parse(localStorage.getItem('dsKisi') || 'null'); } catch {}
+    let k = act.querySelector('.ds-kisi'); if (!v || !v.ad) { if (k) k.remove(); return; }
+    if (!k) { k = document.createElement('div'); k.className = 'ds-kisi'; k.innerHTML = '<i aria-hidden="true" data-ham></i><span><b data-ham></b><small></small></span>'; act.append(k); }
+    const p = v.ad.trim().split(/\s+/), h = (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toLocaleUpperCase('tr-TR');
+    k.title = v.ad; k.querySelector('i').textContent = h; k.querySelector('b').textContent = v.ad; k.querySelector('small').textContent = { yonetici: 'Yönetici', muhasebe: 'Muhasebe', teknik: 'Teknik Destek', vpn: 'VPN' }[v.rol] || '';
+  };
+  addEventListener('storage', (e) => { if (e.key === 'dsKisi') kisiCiz(); });
   const ic = (d) => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   const sayfa = /portfoy\.html$/.test(location.pathname) ? 'portfoy' : /tasima\.html$/.test(location.pathname) ? 'tasima' : /omnichannel\.html$/.test(location.pathname) ? 'omni' : 'tahsilat';
   const MOD = [
@@ -331,7 +352,7 @@
       ':is(.wrap.wrap,dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){font-size:17px!important}.wrap.wrap input[type=search]{min-height:44px}' +
       '.row-head h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.row-head{display:grid!important;grid-template-columns:minmax(0,1fr) 20px;column-gap:10px;row-gap:6px;align-items:center}.row-head>.rh{grid-column:1;grid-row:1}.row-head>.sd{grid-column:1;grid-row:2;justify-content:flex-start;margin:0!important;padding-left:0!important}.row-head>.ok{grid-column:2;grid-row:1/3;align-self:center;justify-self:end}' +
       // the day / night button stays in the phone bar next to Geri, and is also a row of the open menu (owner, 25 Dec 2026: "açık renk yapamıyorum, dönmüyor")
-      '.ds-gerili .mhead #gizle2{display:none!important}.sb-act.sb-act :is(#tema,#pfTema){display:flex!important}.wrap.wrap .bar>input{min-width:0;flex:1 1 0}' +
+      '.sb-act.sb-act :is(#tema,#pfTema){display:flex!important}.wrap.wrap .bar>input{min-width:0;flex:1 1 0}' +
       // air on the phone (owner: "ekranlar çok sıkışık", decision 535): wider side margins, more room between and inside boxes
       '' +
       '.wrap.wrap :is(.gd-kasa,.lsum,.hero,.pf-kart,.pf-is,.adm,.kutu){padding:18px 16px}.wrap.wrap details:is(.hk,.gd-acil,.ist-bol,.io-l10)>summary{padding-top:16px;padding-bottom:16px}.wrap.wrap :is(#v,#vList,.gd-sayfa,#vIst,#vOzet)>*+*{margin-top:4px}' +
@@ -424,11 +445,12 @@
     const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
     const kutular = (d) => [...d.querySelectorAll('.ds-serit .ds-kutu')].filter((k) => !k.closest('.as-ozet') && !/sırası gelmiş adım/.test(k.textContent)).map((k) => {
       const c = document.importNode(k, true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id')); return c; });
+    const goster = (d, f) => { const g = d.defaultView.dsGozAcik; return g ? g(f) : f(); }; // the eye may be closed: copy the real figures, this page hides them again itself
     // Satış's tiles exist only while its screen is drawn: draw it in the hidden Portföy frame, copy, and put the old screen back.
     const satis = async (d) => {
       const nv = d.querySelector('.nv[data-v="satis-ozet"]'), eski = d.querySelector('.nv[aria-current=true]');
       if (!nv || nv.hidden || d.defaultView.getComputedStyle(nv).display === 'none') return [];
-      nv.click(); await bekle(500); const k = kutular(d); if (eski && eski !== nv) eski.click(); return k;
+      nv.click(); await bekle(500); const k = goster(d, () => kutular(d)); if (eski && eski !== nv) eski.click(); return k;
     };
     const bolum = (ad, alt, anahtar, k) => {
       const s = document.createElement('section'); s.className = 'ds-bolum kart as-ozet'; // NOT ds-ozet: that name is the list band pattern in kalip.css and its rules squeezed these sections (decision 698) s.dataset.git = anahtar; s.style.cursor = 'pointer';
@@ -445,7 +467,7 @@
         if (p) {
           const o = p.querySelector('.nv[aria-current=true]'), oz = p.querySelector('.nv[data-v="ozet"]');
           if (oz && o !== oz) { oz.click(); await bekle(400); }
-          const ust = p.querySelector('.hero .top'); const pk = kutular(p);
+          const ust = p.querySelector('.hero .top'); const pk = goster(p, () => kutular(p));
           if (oz && o && o !== oz) o.click();
           yeni.push(bolum('Portföy', ust ? [...ust.children].map((x) => x.textContent.trim()).join(' ') : 'Müşteriler ve işler', 'portfoy', pk.slice(0, 8)));
           const sk = await satis(p); if (sk.length) yeni.push(bolum('Satış', 'Adaylar, teklifler, sevkiyat', 'satis', sk));
@@ -545,6 +567,7 @@
   const altButonlar = () => {
     const act = document.querySelector('.sb-act'), cik = document.getElementById('dsCikisBtn');
     if (act && cik && cik.parentElement !== act) act.append(cik);
+    const kisi = act && act.querySelector('.ds-kisi'); if (kisi && act.lastElementChild !== kisi) act.append(kisi);
   };
   if (kabuk) document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && kabuk.document.body.classList.contains('asisAcik')) kabuk.dsAsistan(false); });
   // One night sign for every page (owner, 18 Dec 2026): a plain crescent with a small star instead of the lopsided one drawn in each page.
@@ -595,6 +618,6 @@
         else if (!f && h && +h[1] >= 16 && +h[1] <= 24) k.style.setProperty('line-height', `max(${h[1]}px, var(--ysat, 0px))`, k.style.getPropertyPriority('line-height')); }
       if (k.cssRules && k.cssRules.length) yuru(k.cssRules); } };
     for (const s of document.styleSheets) try { yuru(s.cssRules); } catch {} };
-  const basla = () => { listeYeri(); ayIsareti(); kur(); gorDugme(); gorunum(); document.head.appendChild(st3); adlarYukle(); harfKur(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); telefonBoyu(); if (document.readyState !== 'complete') addEventListener('load', telefonBoyu, { once: true }); };
+  const basla = () => { listeYeri(); ayIsareti(); kur(); gorDugme(); ustGrup(); kisiCiz(); gorunum(); document.head.appendChild(st3); adlarYukle(); harfKur(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); telefonBoyu(); if (document.readyState !== 'complete') addEventListener('load', telefonBoyu, { once: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();

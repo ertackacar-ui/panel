@@ -96,12 +96,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=229"></script>
+<script src="moduller.js?v=230"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=229">
+<link rel="stylesheet" href="kalip.css?v=230">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -3983,9 +3983,10 @@ function sadeMenu(){
   let D={}; try{ D=JSON.parse(localStorage.getItem('tzAcik')||'{}'); }catch(e){}
   const yaz=()=>{ try{ localStorage.setItem('tzAcik',JSON.stringify(D)); }catch(e){} };
   const acikMi=(id,v)=>id in D?D[id]:!!v, SADE=()=>document.documentElement.hasAttribute('data-sade');
-  const m=e=>(e&&e.textContent||'').replace(/\s+/g,' ').trim();
+  const oku=(e,s)=>!e?'':window.dsGozOku?window.dsGozOku(e,s):e.textContent; // the real text while the eye is closed (karar 907)
+  const m=e=>oku(e).replace(/\s+/g,' ').trim();
   // key of a section: its title without the month, so it stays the same next month
-  const ad=h=>{ const c=h.cloneNode(true); c.querySelectorAll('small,.v,.pill,em').forEach(x=>x.remove()); return m(c).replace(/(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık) \d{4}/g,'').replace(/\s+/g,' ').trim(); };
+  const ad=h=>{ let t; if(window.dsGozOku) t=oku(h,'small,.v,.pill,em'); else { const c=h.cloneNode(true); c.querySelectorAll('small,.v,.pill,em').forEach(x=>x.remove()); t=c.textContent; } return t.replace(/\s+/g,' ').trim().replace(/(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık) \d{4}/g,'').replace(/\s+/g,' ').trim(); };
   const cevapKoy=(el,c)=>{ const k=el.querySelector(':scope>.tz-b>.tz-c'); if(!k) return; const [a,b,r]=c||[]; const h=(a?esc(a):'')+(b?'<small>'+esc(b)+'</small>':''); if(k.dataset.h!==h){ k.dataset.h=h; k.innerHTML=h; k.className='tz-c'+(r?' '+r:''); } };
   function bolum(el,id,v,cevap){ if(el.dataset.tz===undefined){ const h=el.querySelector(':scope>h3,:scope>h2'); if(!h) return; const ic=document.createElement('div'), b=document.createElement('div'); ic.className='tz-ic'; [...el.childNodes].forEach(n=>n!==h&&ic.appendChild(n));
       b.className='tz-b'; b.tabIndex=0; b.setAttribute('role','button'); b.append(h,Object.assign(document.createElement('div'),{className:'tz-c'}),Object.assign(document.createElement('i'),{className:'tz-o'})); el.append(b,ic); el.classList.add('tz'); el.dataset.tz=id; const a=acikMi(id,v); el.classList.toggle('ac',a); b.setAttribute('aria-expanded',a); }
