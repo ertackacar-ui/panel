@@ -96,12 +96,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=238"></script>
+<script src="moduller.js?v=239"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=238">
+<link rel="stylesheet" href="kalip.css?v=239">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -3668,11 +3668,9 @@ function istGidCiz(){ const d=document.querySelector('#vIst details[data-ik="gid
   const ort=dolu.length?dolu.reduce((s,x)=>s+x.top,0)/dolu.length:0, fark=ort?Math.round((bu.top-ort)*100/ort):0;
   const B=GDA.planlar.filter(p=>gdPlanB(p)==='banka'&&(p.tur==='kart'||p.tur==='taksit')), kb=B.reduce((s,p)=>s+gdPlanKalan(p,son),0);
   let h='<div class="ds-serit gd-bas"><div class="ds-kutu"><span>'+gdAyAd(son)+' Gideri</span><b>'+tl(bu.top)+' TL</b><em>İşletme + banka faiz ve masraf + aile</em></div><div class="ds-kutu"><span>Aylık Ortalama</span><b>'+tl(ort)+' TL</b><em>'+dolu.length+' ay veri</em></div><div class="ds-kutu"><span>Ortalamaya Göre</span><b style="color:'+(fark>0?'var(--bad)':'var(--good)')+'">'+(dolu.length>1?(fark>0?'+':'')+fark+'%':'—')+'</b><em>'+(dolu.length>1?(fark>0?'Bu ay daha fazla harcandı':'Bu ay daha az harcandı'):'Karşılaştırma için en az 2 ay gerekir')+'</em></div><button type="button" class="ds-kutu" data-gt="yol"><span>Kalan Banka Borcu</span><b>'+tl(kb)+' TL</b><em>Ayrıntısı Borcum\'da ›</em></button></div>';
-  const mx=Math.max(1,...O.map(x=>x.top));
-  h+='<div class="ds-bolum kart"><h3>Aylık Gider<small><i class="gd-dot b-santral"></i> İşletme &nbsp; <i class="gd-dot b-banka"></i> Banka faiz ve masraf &nbsp; <i class="gd-dot b-aile"></i> Aile</small></h3><div class="gd-cbar">'+O.map(x=>'<div title="'+gdAyAd(x.m)+': '+tlR(x.top)+' TL"><i style="height:'+(x.a*100/mx).toFixed(1)+'%" class="b-aile"></i><i style="height:'+(x.b*100/mx).toFixed(1)+'%" class="b-banka"></i><i style="height:'+(x.s*100/mx).toFixed(1)+'%" class="b-santral"></i></div>').join('')+'</div><div class="gd-cx">'+O.map(x=>'<span>'+gdAyAd(x.m,1).replace(' 20',' ')+'</span>').join('')+'</div></div>';
   const kl={}; ays.forEach(m=>{ const o=gdAyOzet(m); Object.entries(o.kalem).forEach(([id,v])=>{ const k=gdKl(id); if(k&&k.g!=='gelir'&&v>0) kl[id]=(kl[id]||0)+v; }); });
   const L=Object.entries(kl).sort((a,b)=>b[1]-a[1]).slice(0,10), lm=L.length?L[0][1]:1, lt=Object.values(kl).reduce((s,v)=>s+v,0);
-  h+='<div class="ds-bolum kart"><h3>En Çok Harcanan 10 Etiket<small>'+gdAyAd(ays[0])+' – '+gdAyAd(son)+' · dokununca hareketleri açılır</small></h3>'+(L.length?'<div class="kl">'+L.map(([id,v])=>{ const k=gdKl(id); return '<div class="kr" data-eid="'+esc(id)+'"><div class="kt"><button type="button" class="ds-bag" data-ist-etk="'+esc(id)+'"><i class="gd-dot b-'+k.b+'"></i> '+esc(k.ad)+'</button><b>'+tl(v)+' TL · %'+Math.round(v*100/(lt||1))+'</b></div><div class="t"><i style="width:'+(v*100/lm).toFixed(1)+'%"></i></div></div>'; }).join('')+'</div>':'<div class="bos">Henüz etiketli gider yok. Hareketler yüklenince burada görünür.</div>')+'</div>';
+  h+='<div class="ds-bolum kart"><h3>En Çok Harcanan 10 Etiket<small>'+(ays[0]===son?'':gdAyAd(ays[0])+' – ')+gdAyAd(son)+' · kartla alınanlar içinde, kart ve kredi borcu ödemesi dışında · dokununca hareketleri açılır</small></h3>'+(L.length?'<div class="kl">'+L.map(([id,v])=>{ const k=gdKl(id); return '<div class="kr" data-eid="'+esc(id)+'"><div class="kt"><button type="button" class="ds-bag" data-ist-etk="'+esc(id)+'"><i class="gd-dot b-'+k.b+'"></i> '+esc(k.ad)+'</button><b>'+tl(v)+' TL · %'+Math.round(v*100/(lt||1))+'</b></div><div class="t"><i style="width:'+(v*100/lm).toFixed(1)+'%"></i></div></div>'; }).join('')+'</div>':'<div class="bos">Henüz etiketli gider yok. Hareketler yüklenince burada görünür.</div>')+'</div>';
   ic.innerHTML=h; }
 $('vIst').addEventListener('click',e=>{ const b=e.target.closest('[data-ist-etk]'); if(!b) return; gdF={g:'',k:'',q:'',e:b.dataset.istEtk}; gdAyS=null; gdGit('har'); });
 { const _r2=render; render=function(){ _r2(); if(gorunum==='istatistik') istGidCiz(); }; }
@@ -3724,14 +3722,16 @@ function anGidCiz(){ const d=document.querySelector('#vIst details[data-ik="gid"
   const A=anAylar(6).filter(m=>m>=GD_BAS_AY), ay=A.map(m=>{ const g=ybGercek(m), K=ybKalemler(m).filter(x=>x.kova==='santral'||x.kova==='banka'||x.kova==='aile'); return {m,K,gel:g.eft+g.kk+g.dig,isl:g.santral,ban:g.banka,ail:g.aile,gid:g.santral+g.banka+g.aile}; });
   if(!ay.length){ el.innerHTML=''; return; }
   const B=ay[ay.length-1], G=ay[ay.length-2], net=B.gel-B.gid, P=GDA.planlar.filter(p=>gdPlanB(p)==='banka'&&(p.tur==='kart'||p.tur==='taksit')), kb=P.reduce((s,p)=>s+gdPlanKalan(p,B.m),0), son=P.map(gdPlanSon).filter(Boolean).sort().pop();
-  let h='<div class="ds-serit an-bant">'+anKutu(gdAyAd(B.m)+' Gideri',anTl(B.gid),G?'Geçen ay '+anTl(G.gid):'İşletme + banka + aile',{fark:G?anFark(B.gid,G.gid,false):''})
+  let h='<div class="ds-serit an-bant">'+anKutu(gdAyAd(B.m)+' Gideri',anTl(B.gid),G?'Geçen ay '+anTl(G.gid):'İşletme, kart ve kredi, aile',{fark:G?anFark(B.gid,G.gid,false):''})
     +anKutu(gdAyAd(B.m)+' Geliri',anTl(B.gel),G?'Geçen ay '+anTl(G.gel):'Kasaya giren',{fark:G?anFark(B.gel,G.gel,true):'',renk:'good'})
     +anKutu(net>=0?'Bu Ay Kalan':'Bu Ay Açık',anTl(Math.abs(net)),'Gelir − gider · ay henüz bitmedi',{renk:net>=0?'good':'bad'})
     +anKutu('Kalan Banka Borcu',anTl(kb),son?'Son taksit: '+gdAyAd(son)+' · ayrıntısı Borcum\'da ›':'Ayrıntısı Borcum\'da ›',{git:'yol'})+'</div>';
   const s=anSec.gid, ayS=ay.find(x=>x.m===s), mxN=Math.max(1,...ay.map(x=>Math.abs(x.gel-x.gid)));
-  h+='<div class="an-g"><div class="ds-bolum kart an-s2"><h3>Nereye Gitti? Son '+ay.length+' Ay<small>Bir aya basınca o ayın en büyük ödemeleri listelenir</small></h3>'+anCubuk('gid',ay,[['isl','İşletme','g1'],['ban','Banka Faiz ve Masraf','g2'],['ail','Aile','g3']])
+  // with one or two months a column chart is mostly empty: the present month is shown as lines instead (karar 926)
+  const az=ay.length<3, yz=v=>'%'+Math.round(v*100/(B.gid||1))+(G?' · ':''), SR=[['isl','İşletme','g1'],['ban','Kart ve Kredi Ödemesi','g2'],['ail','Aile','g3']];
+  h+='<div class="an-g"><div class="ds-bolum kart an-s2"><h3>Nereye Gitti? '+(az?gdAyAd(B.m):'Son '+ay.length+' Ay')+'<small>Kasadan çıkan para · '+(az?'bir satıra':'bir aya')+' basınca o ayın en büyük ödemeleri listelenir</small></h3>'+(az?anYatay('gid',SR.map(([k,l,c])=>({ad:l,v:B[k],c,k:B.m,alt:yz(B[k])+(G?'geçen ay '+anTl(G[k]):'')}))):anCubuk('gid',ay,[['isl','İşletme','g1'],['ban','Kart ve Kredi Ödemesi','g2'],['ail','Aile','g3']]))
     +(ayS?anListe('gid',gdAyAd(ayS.m)+' · En Büyük 10 Ödeme',ayS.K.length+' kalem · '+anTl(ayS.gid),ayS.K.slice().sort((a,b)=>b.v-a.v).slice(0,10).map(x=>'<div class="an-r"><span class="ad">'+esc(x.g)+(x.a?'<small>'+esc(String(x.a).slice(0,60))+'</small>':'')+'</span><span>'+(x.t?esc(String(x.t).slice(8,10)+'.'+String(x.t).slice(5,7)):'')+'</span><b>'+anTl(x.v)+'</b></div>')):'')+'</div>'
-    +'<div class="ds-bolum kart"><h3>Kazanç mı, Açık mı?<small>Her ay gelir − gider</small></h3><div class="an-net">'+ay.map(x=>{ const n=x.gel-x.gid; return '<div title="'+esc(gdAyAd(x.m)+': gelir '+tlR(x.gel)+' TL, gider '+tlR(x.gid)+' TL')+'"><em>'+gdAyAd(x.m,1).replace(/ 20\d\d/,'')+'</em><span class="cu '+(n>=0?'art':'eks')+'"><i style="width:'+(Math.abs(n)*50/mxN).toFixed(1)+'%"></i></span><b class="'+(n>=0?'iyi':'kotu')+'">'+(n>=0?'+':'−')+anTl(Math.abs(n))+'</b></div>'; }).join('')+'</div></div></div>';
+    +'<div class="ds-bolum kart"><h3>Kazanç mı, Açık mı?<small>'+(ay.length>1?'Her ay gelir − gider':'Kasaya giren ve çıkan')+'</small></h3>'+(ay.length>1?'':anYatay('gid',[{ad:'Gelir',v:B.gel,c:'y0'},{ad:'Gider',v:B.gid,c:'an-gd'}]))+'<div class="an-net">'+ay.map(x=>{ const n=x.gel-x.gid; return '<div title="'+esc(gdAyAd(x.m)+': gelir '+tlR(x.gel)+' TL, gider '+tlR(x.gid)+' TL')+'"><em>'+gdAyAd(x.m,1).replace(/ 20\d\d/,'')+'</em><span class="cu '+(n>=0?'art':'eks')+'"><i style="width:'+(Math.abs(n)*50/mxN).toFixed(1)+'%"></i></span><b class="'+(n>=0?'iyi':'kotu')+'">'+(n>=0?'+':'−')+anTl(Math.abs(n))+'</b></div>'; }).join('')+'</div></div></div>';
   el.innerHTML=h; }
 
 $('vIst').addEventListener('click',e=>{ const b=e.target.closest('[data-an]'); if(!b) return; const [bol,k]=b.dataset.an.split(':'); anSec[bol]=anSec[bol]===k?'':k; if(bol==='tah') anTahCiz(); else anGidCiz(); });
@@ -4043,13 +4043,16 @@ function sadeMenu(){
     L.forEach(e=>{ const a=s?e.dataset.tz===sec:acikMi(e.dataset.tz,ilkAcik(e.dataset.tz)); e.classList.toggle('ac',a); q(e,':scope>.tz-b').setAttribute('aria-expanded',a); }); });
   // the screen name stands in the top row; the same name under it is not written twice (Sade)
   const adlar=()=>W.querySelectorAll('.gd-ust h2,.ihead h2').forEach(h=>h.classList.toggle('ayni',m(h)===T('sbT')));
+  // Sade: the cards of these two screens stand open at first, can be closed, and what is closed stays closed (karar 925); Klasik keeps its own memory
+  const genis=matchMedia('(min-width:900px)'), acikEv=e=>SADE()&&!!e.closest(genis.matches?'#vOzet,#vTal':'#vOzet');
+  const evler=()=>W.querySelectorAll('#vOzet .tz,#vTal .tz').forEach(e=>{ const id=e.dataset.tz, a=acikEv(e)?acikMi('y:'+id,true):acikMi(id,ilkAcik(id)||e.contains(document.getElementById('otLst'))); if(e.classList.contains('ac')!==a){ e.classList.toggle('ac',a); q(e,':scope>.tz-b').setAttribute('aria-expanded',a); } });
   const kur=()=>{ cumle(); sorular(); adlar();
     W.querySelectorAll('#vOzet .gb3>.kart,#vTal .kart,#gelIc .kart:not(details),#gdIc .kart:not(details)').forEach(kart);
-    gruplar();
+    gruplar(); evler();
     W.querySelectorAll('#vGid details.gd-acil,#vGid details.gd-altd').forEach(kutu); W.querySelectorAll('#vHat .adm').forEach(adim);
     W.querySelectorAll('#vHat>.sub').forEach(bilgi);
     W.querySelectorAll('.ot-s[data-id]').forEach(e=>e.classList.toggle('ac',!!D['t:'+e.dataset.id])); };
-  const cevir=(el,id,b)=>{ const a=!el.classList.contains('ac'), g=el.matches('.sg>.tz,.sg>.gd-2>.tz')&&el.closest('.sg').id; if(g){ D['s:'+GR.find(x=>x[1]===g)[0]]=a?id:''; yaz(); gruplar(); if(a) dispatchEvent(new Event('resize')); return; } el.classList.toggle('ac',a); D[id]=a; yaz(); if(b) b.setAttribute('aria-expanded',a); if(a) dispatchEvent(new Event('resize')); };
+  const cevir=(el,id,b)=>{ const a=!el.classList.contains('ac'), g=el.matches('.sg>.tz,.sg>.gd-2>.tz')&&el.closest('.sg').id; if(g){ D['s:'+GR.find(x=>x[1]===g)[0]]=a?id:''; yaz(); gruplar(); if(a) dispatchEvent(new Event('resize')); return; } el.classList.toggle('ac',a); D[(el.matches('.tz')&&acikEv(el)?'y:':'')+id]=a; yaz(); if(b) b.setAttribute('aria-expanded',a); if(a) dispatchEvent(new Event('resize')); };
   const bas=e=>{ const t=e.target; if(!t.closest) return; const b=t.closest('.tz-b'); if(b&&t.closest('a')) return; if(b) return cevir(b.parentElement,b.parentElement.dataset.tz,b)||true;
     if(t.closest('button,a,input,select,textarea,label,pre')) return; const s=t.closest('summary'); if(s&&s.parentElement.dataset.tzk){ D[s.parentElement.dataset.tzk]=!s.parentElement.open; yaz(); return; }
     const c=t.closest('.adm>.tar,.adm>.ic,.adm>.tz-o'); if(c){ cevir(c.parentElement,c.parentElement.dataset.tz,q(c.parentElement,'.ic')); return true; }
@@ -4059,7 +4062,7 @@ function sadeMenu(){
   W.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-ga="alt-hepsi"]')) setTimeout(()=>{ W.querySelectorAll('#gdIc details[data-tzk]').forEach(d=>{ D[d.dataset.tzk]=d.open; }); yaz(); },0); });
   W.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.tz-b,.adm>.ic')&&bas(e)) e.preventDefault(); });
   let is=false; const calis=()=>{ if(is) return; is=true; try{ kur(); }catch(e){ console.error('temiz',e); } G.takeRecords(); is=false; };
-  const G=new MutationObserver(calis); G.observe(W,{childList:true,subtree:true,characterData:true}); new MutationObserver(calis).observe(document.documentElement,{attributes:true,attributeFilter:['data-sade']}); calis(); })();
+  const G=new MutationObserver(calis); G.observe(W,{childList:true,subtree:true,characterData:true}); new MutationObserver(calis).observe(document.documentElement,{attributes:true,attributeFilter:['data-sade']}); genis.addEventListener('change',calis); calis(); })();
 /*GD-JS-END*/
 /*OT-JS*/
 /* Ödeme Talimatları (Modül 7). Durum: talimat/durum {dur, f:{firmaId:{d,gun,dt,kt,s4,banka,atla,hata,ht}}}; çekimler: talimat/cekim-YYYY-MM {l:{k:{f,t,tu,d,n}}}.

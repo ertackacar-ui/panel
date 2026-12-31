@@ -96,11 +96,11 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=238"></script>
+<script src="moduller.js?v=239"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=238">
+<link rel="stylesheet" href="kalip.css?v=239">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -2029,8 +2029,8 @@ function hatSecCiz(){ const D=[...document.querySelectorAll('details.kat')], g=h
 let hatOnce=false;
 $('hatSec').addEventListener('click',e=>{ const b=e.target.closest('[data-hsec]'); if(!b) return; hatK=b.dataset.hsec; try{ localStorage.setItem('tHatSec',hatK); }catch(x){} hatSecCiz(); });
 matchMedia('(min-width:900px)').addEventListener('change',()=>{ if(loaded) hatSecCiz(); });
-let skOnce=false; // the cards of Genel Bakış stand open in Sade; Klasik gets its own remembered state back
-function skAc(){ const g=yanMi(); if(!g&&!skOnce) return; let ac=[]; try{ ac=JSON.parse(localStorage.getItem('ozetKart')||'[]')||[]; }catch(e){} document.querySelectorAll('details.sk').forEach(d=>{ const a=g||ac.includes(d.dataset.sk); if(d.open!==a) d.open=a; }); skOnce=g; }
+let skOnce=false; // the cards of Genel Bakış stand open in Sade until the person closes one, and that stays closed (karar 925); Klasik gets its own remembered state back
+function skAc(){ const g=yanMi(); if(!g&&!skOnce) return; let ac=[]; try{ ac=JSON.parse(localStorage.getItem(g?'tSkKapali':'ozetKart')||'[]')||[]; }catch(e){} document.querySelectorAll('details.sk').forEach(d=>{ const a=ac.includes(d.dataset.sk)!==g; if(d.open!==a) d.open=a; }); skOnce=g; }
 function katSay(){ const s=(...k)=>new Set(k.flatMap(x=>KSAY[x]||[])).size, set=(id,n)=>{ const e=$('kat_'+id); if(!e) return; e.textContent=n||''; e.classList.toggle('sifir',!n); e.title=n?n+' firma bekliyor':''; };
   let nac=0; try{ nac=nacDevBekleyen().length+aktListe().filter(f=>!aktGitti(f)).length; }catch(e){}
   set('nac',nac); set('bil',s('bil','ret')); set('onay',s('edv','eo')); set('evrak',s('kim','ikm','tel')); set('kis',s('uy','km','am'));
@@ -2041,7 +2041,7 @@ function katSay(){ const s=(...k)=>new Set(k.flatMap(x=>KSAY[x]||[])).size, set=
   yaz('evrak',[x(n('kim'),'kimlik'),x(n('ikm'),'ikametgah'),x(n('tel'),'telefonu eksik')]); yaz('kis',[x(n('uy'),'uyarı'),x(n('km'),'kısıtlandı mesajı'),x(n('am'),'açıldı mesajı'),x(all().filter(f=>f.kd==='acilacak').length,'açılacak')]);
   const sm=Object.values(SMSQ).filter(v=>v&&v.durum==='bekliyor').length; set('sms',sm); yaz('sms',[x(sm,'SMS bekliyor')]); }
 { let ac=[]; try{ ac=JSON.parse(localStorage.getItem('ozetKart')||'[]'); }catch(e){} const D=[...document.querySelectorAll('details.sk')];
-  D.forEach(d=>{ d.open=ac.includes(d.dataset.sk); d.addEventListener('toggle',()=>{ if(yanMi()) return; try{ localStorage.setItem('ozetKart',JSON.stringify(D.filter(x=>x.open).map(x=>x.dataset.sk))); }catch(e){} }); }); }
+  D.forEach(d=>{ d.open=ac.includes(d.dataset.sk); d.addEventListener('toggle',()=>{ if(yanMi()){ if(skOnce) try{ localStorage.setItem('tSkKapali',JSON.stringify(D.filter(x=>!x.open).map(x=>x.dataset.sk))); }catch(e){} return; } try{ localStorage.setItem('ozetKart',JSON.stringify(D.filter(x=>x.open).map(x=>x.dataset.sk))); }catch(e){} }); }); }
 const KAT=new Set((()=>{ try{ return JSON.parse(localStorage.getItem('hatKat')||'[]'); }catch(e){ return []; } })());
 document.querySelectorAll('details.kat').forEach(d=>{ if(KAT.has(d.dataset.kat)) d.open=true; d.addEventListener('toggle',()=>{ if(hatGenis()) return; d.open?KAT.add(d.dataset.kat):KAT.delete(d.dataset.kat); try{ localStorage.setItem('hatKat',JSON.stringify([...KAT])); }catch(e){} }); });
 function nacCiz(){ const el=$('nacAdm'); if(!el) return;
