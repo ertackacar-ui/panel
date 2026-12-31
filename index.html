@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#0f1535">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
 <script>/* Klasik / Sade (decision 882) */ window.dsGorunum = (y) => { try { if (y) localStorage.setItem('dsGorunum', y); document.documentElement.toggleAttribute('data-sade', localStorage.getItem('dsGorunum') === 'sade'); } catch {} }; dsGorunum(); addEventListener('storage', (e) => { if (e.key === 'dsGorunum') dsGorunum(); });</script>
-<link rel="stylesheet" href="kalip.css?v=222">
-<script src="adlar.js?v=222" defer></script>
+<link rel="stylesheet" href="kalip.css?v=223">
+<script src="adlar.js?v=223" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -106,7 +106,7 @@
   /* Omnichannel has no side menu and a taller top bar (approved layout, 23 Dec 2026): Geri sits in that bar; a drawer open in the page dims it too */
   @media (min-width: 900px) { body[data-mod="omni"]:not(.bugunAcik) #dsGeri { top: 21px; left: 24px; height: 40px; padding: 8px 18px 8px 12px; font-weight: 500; font-size: 14px; box-shadow: none; } }
   body.omniPerde:not(.bugunAcik) #dsGeri { opacity: .3; pointer-events: none; }
-  body.geriVar .b-ic { padding-top: 68px; }
+  body.geriVar .b-ic { padding-top: 68px; } @media (min-width: 900px) { body.geriVar #bugun::before { content: ""; display: block; position: sticky; top: 0; z-index: 4; height: 58px; margin-bottom: -58px; background: var(--zemin); pointer-events: none; } }
   .b-tb { display: none; }
   /* One sign-in for the whole panel, in the top page so that phones and password managers can fill it (decision 529) */
   #giris { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; overflow-y: auto; background: #0f1535; font: 16px/1.4 "Google Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -337,7 +337,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 222;
+  const SURUM = 223;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);

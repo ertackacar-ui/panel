@@ -385,8 +385,12 @@
     }
     addEventListener('storage', (e) => { if (e.key === 'menuDar') uygula(); });
   };
-  // narrow menu: a row without a title tells its name on hover
-  document.addEventListener('mouseover', (e) => { const n = e.target.closest && e.target.closest('.side .nv:not([title])'); if (n) n.title = (n.querySelector('span') || n).textContent.trim(); });
+  // folded menu: a row tells its name on hover. The open menu already shows the names, so there (and where the page draws its own name window, #fy) the
+  // browser's yellow tip is taken off: it stayed behind over the rows above (owner, 31 Dec 2026, decision 894)
+  document.addEventListener('mouseover', (e) => {
+    const n = e.target.closest && e.target.closest('.side .nv'); if (!n) return; const ad = (n.querySelector('span') || n).textContent.trim();
+    if (document.querySelector('.app.dar') && !document.getElementById('fy')) { if (!n.title) n.title = n.dataset.t || ad; } else if (n.title) { n.dataset.t = n.title; if (!ad) n.setAttribute('aria-label', n.title); n.removeAttribute('title'); }
+  }, true);
   // An open firm card always has a "← Geri" button at its top, as Portföy's cards do (owner, 14 Dec 2026).
   // Tahsilat and Numara Taşıma open a card in place (.row.acik) and redraw their lists, so the button is put back after every redraw.
   const kartGeri = () => {

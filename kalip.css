@@ -377,14 +377,14 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 
 /* ==================== SADE: the second look (owner, 30 Dec 2026, decision 882) ====================
    One program, two looks. "Klasik" is everything above and stays as it is; every rule below starts with :root[data-sade], which moduller.js and
-   ana.html set from localStorage "dsGorunum". Since 31 Dec 2026 (decision 886) it follows Şirket Özeti and the examples the owner sent: cream ground, white
+   ana.html set from localStorage "dsGorunum". Since 31 Dec 2026 (decision 886) it follows Şirket Özeti and the examples the owner sent: white ground (cream until decision 893), white
    cards with a soft shadow, a black main button, thin-edged white second buttons, one clearly chosen row in the menu, colour only in icons, charts and
    labels. Change Sade only here. */
 :root[data-sade] {
-  --bg: #F6F6EE !important; --zemin: #F6F6EE !important; --surface: #FFFFFF !important; --line: #E4E3DA !important; --fg: #111113 !important; --muted: #5F5F66 !important; --quiet: #6A6A71 !important; --idle-soft: #EFEEE5 !important;
-  --a-yuz: #FFFFFF !important; --a-yazi: #111113 !important; --a-soluk: #5F5F66 !important; --a-sessiz: #6A6A71 !important; --a-cizgi: #E4E3DA !important; --a-yumusak: #EFEEE5 !important;
+  --bg: #FFFFFF !important; --zemin: #FFFFFF !important; --surface: #FFFFFF !important; --line: #E4E6EF !important; --fg: #111113 !important; --muted: #5F5F66 !important; --quiet: #6A6A71 !important; --idle-soft: #F1F3FA !important;
+  --a-yuz: #FFFFFF !important; --a-yazi: #111113 !important; --a-soluk: #5F5F66 !important; --a-sessiz: #6A6A71 !important; --a-cizgi: #E4E6EF !important; --a-yumusak: #F1F3FA !important;
   --send: #3A54D6 !important; --send-fg: #FFFFFF !important; --send-soft: #ECEFFE !important; --tk1: #4361EE !important; --tk2: #9B5DE5 !important; --vurgu: #4361EE !important; --bar: #3A54D6 !important; --bar-soft: #ECEFFE !important;
-  --gecis: linear-gradient(180deg, #3A3A3C, #0E0E10) !important; --gecis-fg: #FFFFFF !important; --s-gol: 0 1px 2px rgb(17 17 19 / .05), 0 10px 24px -14px rgb(17 17 19 / .18); --s-sec: rgb(17 17 19 / .075); --s-kn: #DDDCD2; --ds-r: 18px; --ds-rk: 12px; --s-git: cubic-bezier(.23, 1, .32, 1); --s-tasi: cubic-bezier(.77, 0, .175, 1);
+  --gecis: linear-gradient(100deg, #3D5AF1, #8B45E0) !important; --gecis-fg: #FFFFFF !important; --s-gol: 0 0 0 1px #E6E8F1, 0 12px 26px -18px rgb(47 62 140 / .3); --s-sec: linear-gradient(90deg, rgb(67 97 238 / .15), rgb(155 93 229 / .08)); --s-kn: #D9DCEA; --ds-r: 18px; --ds-rk: 12px; --s-git: cubic-bezier(.23, 1, .32, 1); --s-tasi: cubic-bezier(.77, 0, .175, 1);
 }
 :root[data-sade]:is([data-theme="dark"], [data-koyu]) {
   --bg: #0F1C2E !important; --zemin: #0F1C2E !important; --surface: #182942 !important; --line: #26395A !important; --fg: #F4F6FB !important; --muted: #B6C2D6 !important; --quiet: #A9B6CB !important; --idle-soft: #203351 !important;
@@ -392,6 +392,18 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
   --send: #9AA8FF !important; --send-fg: #0F1C2E !important; --send-soft: #263A66 !important; --tk1: #9AA8FF !important; --tk2: #9AA8FF !important; --vurgu: #9AA8FF !important; --bar: #9AA8FF !important; --bar-soft: #263A66 !important;
   --gecis: linear-gradient(180deg, #FFFFFF, #D9E0EC) !important; --gecis-fg: #0F1C2E !important; --s-gol: none; --s-sec: rgb(255 255 255 / .1); --s-kn: #34496D;
 }
+:root[data-sade]:is([data-theme="dark"], [data-koyu]) #sbGdBek { color: var(--bg); }
+/* day (owner, 31 Dec 2026, decision 893): a plain white ground, coloured by the Electric Dream palette at a middle level: menu icons, the chosen row, the main
+   button, small bars, a thin line of light and a faint wash on the number strip. The night keeps its navy ("bizim mavimiz"): do not change it. */
+:root[data-sade]:not([data-theme="dark"], [data-koyu]) .app .side :is(.md-grp a.nv:nth-of-type(-n+4), .sb-nav > .nv):nth-of-type(5n+1) svg { color: #0E8FBF !important; }
+:root[data-sade]:not([data-theme="dark"], [data-koyu]) .app .side :is(.md-grp a.nv:nth-of-type(-n+4), .sb-nav > .nv):nth-of-type(5n+2) svg { color: #4361EE !important; }
+:root[data-sade]:not([data-theme="dark"], [data-koyu]) .app .side :is(.md-grp a.nv:nth-of-type(-n+4), .sb-nav > .nv):nth-of-type(5n+3) svg { color: #9B5DE5 !important; }
+:root[data-sade]:not([data-theme="dark"], [data-koyu]) .app .side :is(.md-grp a.nv:nth-of-type(-n+4), .sb-nav > .nv):nth-of-type(5n+4) svg { color: #D9429C !important; }
+:root[data-sade]:not([data-theme="dark"], [data-koyu]) .app .side :is(.md-grp a.nv:nth-of-type(-n+4), .sb-nav > .nv):nth-of-type(5n+5) svg { color: #0B9C84 !important; }
+:root[data-sade]:not([data-theme="dark"], [data-koyu]) .wrap .ds-serit:not(.ds-serit .ds-serit), :root[data-sade]:not([data-theme="dark"], [data-koyu]) #bugun .gn-dort { position: relative; }
+:root[data-sade]:not([data-theme="dark"], [data-koyu]) .wrap .ds-serit:not(.kart .ds-serit)::before, :root[data-sade]:not([data-theme="dark"], [data-koyu]) #bugun .gn-dort::before { content: ""; position: absolute; z-index: 1; top: 0; left: 22px; right: 22px; height: 2px; border-radius: 2px; pointer-events: none; background: linear-gradient(90deg, transparent, #00F5D4 8%, #00BBF9 28%, #4361EE 50%, #9B5DE5 72%, #F15BB5 92%, transparent); opacity: .85; }
+:root[data-sade]:not([data-theme="dark"], [data-koyu]) .wrap .ds-serit:not(.kart .ds-serit), :root[data-sade]:not([data-theme="dark"], [data-koyu]) #bugun .gn-dort { background: linear-gradient(100deg, rgb(0 187 249 / .085), rgb(67 97 238 / .06) 45%, rgb(155 93 229 / .07) 75%, rgb(241 91 181 / .075)), #FFFFFF !important; }
+:root[data-sade]:not([data-theme="dark"], [data-koyu]) button[data-ds-tamam]::after { color: #FFFFFF; }
 /* side menu: no ground of its own; ONE filled row, the open screen; the module it belongs to is only written in the full ink, with its coloured icon */
 :root[data-sade] .app .side { background: var(--bg) !important; border: 0 !important; box-shadow: none !important; }
 :root[data-sade] .side :is(.nv, .md-grp a.nv) { border-radius: 12px !important; color: var(--muted) !important; font-weight: 500 !important; background: none !important; transition: background .16s, color .16s; }
@@ -429,6 +441,17 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 :root[data-sade] .wrap :is(.ds-bolum, .list, .pf-tw) :is(.ds-bolum, .list, .ds-serit) { box-shadow: none !important; }
 :root[data-sade] .ds-serit > .ds-kutu::after { display: none; }
 :root[data-sade] :is(.list > .row, .gd-liste > .gd-r, .ds-liste > .ds-satir) { background: var(--surface) !important; }
+/* the box under the pointer opens up a little, on every screen; only the innermost one (owner, 31 Dec 2026, decision 895) */
+:root[data-sade] { --s-parla: #F4F6FF; --s-kutu: rgb(255 255 255 / .78); } :root[data-sade]:is([data-theme="dark"], [data-koyu]) { --s-parla: #1F3352; --s-kutu: #1F3352; }
+:root[data-sade] :is(.wrap, #bugun) :is(.ds-bolum, .ds-ozet, .lsum, .list, .gd-liste, .ds-liste, .gn-k, .row, .gd-r, .ds-satir, tbody td) { transition: background-color .18s; }
+:root[data-sade] .ds-serit > .ds-kutu::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: var(--ds-r); background: transparent; pointer-events: none; transition: background-color .18s; }
+:root[data-sade] .ds-serit > .ds-kutu { isolation: isolate; border-color: var(--line) !important; }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-sade] :is(.wrap, #bugun) :is(.ds-bolum, .ds-ozet, .lsum, .list, .gd-liste, .ds-liste, .gn-k, .list > .row, .gd-liste > .gd-r, .ds-liste > .ds-satir):not(.ds-serit):hover:not(:has(:is(.ds-bolum, .ds-ozet, .lsum, .list, .gd-liste, .ds-liste, .ds-serit, .list > .row, .gd-liste > .gd-r, .ds-liste > .ds-satir, tbody tr):hover)) { background-color: var(--s-parla) !important; }
+  :root[data-sade] .wrap tbody tr:hover > td { background-color: var(--s-parla); }
+  :root[data-sade] .ds-serit > .ds-kutu:not([aria-pressed="true"]):hover { background: none; } :root[data-sade] .ds-serit > .ds-kutu:not([aria-pressed="true"]):hover::before { background: var(--s-kutu); }
+  :root[data-sade] #bugun .gn button.gn-t.gn-t:hover { background: var(--s-kutu); }
+}
 /* controls */
 :root[data-sade] .ds-dugme { min-height: 40px; border-radius: 12px; padding: 0 16px; border: 1px solid var(--s-kn); background: var(--surface); color: var(--fg); font-weight: 500; box-shadow: 0 1px 1px rgb(17 17 19 / .04); transition: border-color .16s, background .16s, filter .16s, transform .14s var(--s-git); }
 :root[data-sade] .ds-dugme:not(.ana, .sade, .tehlike):hover { border-color: var(--quiet); background: var(--surface); }
@@ -504,6 +527,28 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 @media (max-width: 899px) { :root[data-sade] #bugun .b-yeni, :root[data-sade] #bugun .b-yeni > .b-yan { gap: 16px; } :root[data-sade] #bugun .b-yeni .b-bas { padding: 16px 16px 8px; flex-wrap: wrap; gap: 0 10px; } :root[data-sade] #bugun .b-yeni .b-bas:has(.ds-bag) small { order: 3; flex-basis: 100%; } :root[data-sade] #bugun .b-yeni :is(.b-sat, .b-pl li, .b-yok) { padding-left: 16px; padding-right: 16px; }
   :root[data-sade] #bugun .b-yeni :is(.b-sat + .b-sat, .b-saat + .b-saat, .b-pl li + li)::before { left: 16px; right: 16px; } :root[data-sade] #bugun .b-yeni .b-suz { margin: 0 16px 4px; } :root[data-sade] #bugun .b-yeni .b-saat > time { padding: 8px 16px 0; } :root[data-sade] #bugun .b-yeni .b-o { padding: 5px 16px; } :root[data-sade] #bugun .b-yeni .b-plan form { padding: 0 16px 10px; } }
 @media (max-width: 899px) { :root[data-sade] #bugun .b-ust h1 { font-size: 32px; } :root[data-sade] #bugunIc { gap: 18px; } :root[data-sade] #bugun .b-cumle { font-size: 16px; line-height: 25px; } :root[data-sade] .mhead .mod.mod.mod { font-size: 20px !important; } :root[data-sade] .pf-fh { padding: 18px 16px !important; } }
+:root[data-sade] .wrap .tkv button.g.cok :is(.n, .f) { color: var(--fg) !important; }
+/* Tahsilat's Genel Bakış (decision 892): numbers, then what is to do beside the balance, then debtors beside the spread and the last payments; always open */
+:root:not([data-sade]) :is(.gb-mini, .gb-is), .as-ozet .gb-mini { display: none !important; }
+:root[data-sade] { --e0: #00F5D4; --e1: #00BBF9; --e2: #4361EE; --e3: #9B5DE5; --e4: #F15BB5; --s-cubuk: #D9D9DC; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) { --e2: #6E88FF; --e3: #B07CF0; --s-cubuk: #3A4F70; }
+:root[data-sade] #vOzet.gb-ev:not([hidden]) { display: grid !important; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 20px !important; align-items: stretch; } :root[data-sade] .wrap.wrap #vOzet.gb-ev > * { margin-top: 0; }
+:root[data-sade] #vOzet.gb-ev > * { grid-column: 1 / -1; } :root[data-sade] #vOzet.gb-ev > .gb3 { display: contents !important; }
+:root[data-sade] #tzCumle#tzCumle { grid-column: 1 / span 12; align-self: center; font-size: 16px; line-height: 25px; } :root[data-sade] #araKart#araKart { grid-column: 13 / -1; align-self: center; position: relative; }
+:root[data-sade] #araS:not(:empty) { position: absolute; z-index: 5; right: 0; width: min(560px, 90vw); max-height: 60vh; overflow: auto; border-color: transparent; border-radius: 18px; box-shadow: 0 2px 6px rgba(17, 17, 19, .06), 0 18px 44px -14px rgba(17, 17, 19, .32); } :root[data-sade] #araQ { border-color: transparent; border-radius: 14px; box-shadow: var(--s-gol); }
+:root[data-sade] #vOzet.gb-ev .ds-serit.ds-serit { border-radius: 22px !important; } :root[data-sade] #vOzet.gb-ev .ds-kutu { padding: 20px 22px; display: flex; flex-direction: column; } :root[data-sade] #vOzet.gb-ev .ds-kutu > b:not(.uz) { font-size: 30px; line-height: 38px; } :root[data-sade] #vOzet.gb-ev .ds-kutu > b.uz { font-size: clamp(22px, 2.1vw, 30px); line-height: 38px; }
+.gb-mini { display: flex; align-items: flex-end; gap: 3px; height: 36px; margin-top: auto; padding-top: 14px; box-sizing: content-box; } .gb-mini:empty { display: none; } .gb-mini i { flex: 1; min-height: 2px; background: var(--s-cubuk); border-radius: 3px 3px 0 0; } .gb-mini { --r: var(--e1); } :is(#gbMg, #gbMh).gb-mini { --r: var(--e2); } :root[data-sade]:not([data-theme="dark"], [data-koyu]) .gb-mini i { background: color-mix(in srgb, var(--r) 40%, var(--surface)); } :root[data-sade] .gb-mini.gb-mini i:last-child { background: var(--r); }
+:root[data-sade] #vOzet.gb-ev .kart.kart { border-radius: 22px !important; min-width: 0; } :root[data-sade] #gbHat { grid-column: 1 / span 11; order: 1; } :root[data-sade] .gb-ev #istBas > .kart:has(#gTrend) { grid-column: 12 / -1; order: 2; }
+:root[data-sade] .gb-ev #istBas > .kart:has(#gTop) { grid-column: 1 / span 10; grid-row: span 2; order: 3; } :root[data-sade] #vOzet.gb-ev .kart:has(#seg) { grid-column: 11 / -1; order: 4; } :root[data-sade] #vOzet.gb-ev .kart:has(#gbOd) { grid-column: 11 / -1 !important; order: 5; }
+:root[data-sade] #vOzet.gb-ev .tz > .tz-ic { display: flex !important; flex-direction: column; gap: 14px; padding: 4px 22px 22px !important; } :root[data-sade] #vOzet.gb-ev .tz-b { cursor: default; pointer-events: none; background: none !important; padding: 20px 22px 12px !important; grid-template-columns: minmax(0, 1fr) auto; } :root[data-sade] #vOzet.gb-ev .tz-o { display: none; } :root[data-sade] #vOzet.gb-ev .tz-b h3.h3, :root[data-sade] .wrap.wrap.wrap #vOzet.gb-ev .tz-b h3 { font-size: 19px; line-height: 26px; font-weight: 700; }
+:root[data-sade] #gbHatT { display: none; } :root[data-sade] .gb-ev .tz { display: flex; flex-direction: column; } :root[data-sade] .gb-ev .tz > .tz-ic { flex: 1; } :root[data-sade] #vOzet.gb-ev .gl > .r { border-radius: 10px; }
+.gb-f { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 7px 10px; margin: 0 -10px; border-radius: 10px; cursor: pointer; font-size: 14px; line-height: 20px; } .gb-f b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .gb-f span { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 500; }
+.gb-f i { grid-column: 1 / -1; height: 6px; border-radius: 3px; position: relative; overflow: hidden; background: linear-gradient(90deg, var(--e0), var(--e1) 25%, var(--e2) 50%, var(--e3) 75%, var(--e4)); } .gb-f i::after { content: ""; position: absolute; inset: 0 -1px 0 var(--p); background: var(--line); } :root[data-sade] #gTop#gTop { display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
+@media (hover: hover) and (pointer: fine) { .gb-f:hover { background: var(--s-sec); } }
+.gb-svg { display: block; width: 100%; overflow: visible; } .gb-svg text { font: 400 12px "Google Sans", sans-serif; fill: var(--muted); font-variant-numeric: tabular-nums; } .gb-svg line { stroke: var(--line); } .gb-n :is(line, circle) { opacity: 0; transition: opacity .14s; pointer-events: none; } .gb-n line { stroke: var(--quiet); stroke-dasharray: 3 4; } .gb-n circle { fill: var(--e2); stroke: var(--surface); stroke-width: 2; } .gb-n.son circle { opacity: 1; fill: var(--e4); } .gb-n:hover :is(line, circle) { opacity: 1; }
+@media (max-width: 1240px) { :root[data-sade] #vOzet.gb-ev > *, :root[data-sade] #vOzet.gb-ev .kart.kart.kart, :root[data-sade] #vOzet.gb-ev .kart.kart:has(#gbOd), :root[data-sade] #tzCumle#tzCumle, :root[data-sade] #araKart#araKart { grid-column: 1 / -1 !important; grid-row: auto !important; } :root[data-sade] #vOzet.gb-ev .ds-serit { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 899px) { :root[data-sade] #vOzet.gb-ev:not([hidden]) { gap: 16px !important; } :root[data-sade] #vOzet.gb-ev .ds-kutu { padding: 16px; } :root[data-sade] #vOzet.gb-ev .ds-kutu > b.b, :root[data-sade] #vOzet.gb-ev .ds-kutu > b:is(.uz, :not(.uz)) { font-size: 21px; line-height: 30px; } :root[data-sade] #vOzet.gb-ev .tz > .tz-ic { padding: 4px 16px 18px !important; } :root[data-sade] #vOzet.gb-ev .tz-b { padding: 18px 16px 10px !important; } }
+@media (prefers-reduced-motion: no-preference) { .gb-can .gb-mini i { animation: gbY .42s cubic-bezier(.23, 1, .32, 1) backwards; transform-origin: 50% 100%; } .gb-can .gb-yol { animation: gbX .9s cubic-bezier(.35, 0, .15, 1) backwards; } .gb-can .gb-f i { animation: gbX .62s cubic-bezier(.23, 1, .32, 1) .14s backwards; } }
+@keyframes gbY { from { transform: scaleY(0); } } @keyframes gbX { from { clip-path: inset(-20px 100% -20px 0); } to { clip-path: inset(-20px 0 -20px 0); } }
 /* Omnichannel */
 :root[data-sade] .wrap :is(.o-pan, .o-kut, .o-sk) { border-color: transparent !important; border-radius: 18px !important; background: var(--surface) !important; box-shadow: var(--s-gol) !important; }
 :root[data-sade] .o-sat.o-sat { border-radius: 12px; } :root[data-sade] .o-sat.sel.sel { border-color: transparent; background: var(--send-soft) !important; }
@@ -515,6 +560,11 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 /* the switch itself: a button in the top bar, on the phone a row in the menu */
 .ds-gor { margin-right: 4px; }
 @media (max-width: 899px) { .mhead .ds-gor { display: none; } }
+/* the top row stays in place with its own ground, so the Geri button never stands over the text that scrolls by (owner, 31 Dec 2026, decision 894); both looks. Omnichannel has its own fixed top row */
+@media (min-width: 900px) {
+  html:has(.wrap > .mhead):not(:has(.o-pan)) { scroll-padding-top: 66px; }
+  .wrap:not(:has(.o-pan)) > .mhead.mhead { position: sticky; top: 14px; z-index: 14; } .wrap:not(:has(.o-pan)) > .mhead.mhead::before { content: ""; position: absolute; z-index: -1; inset: -14px -24px -8px; background: var(--bg); pointer-events: none; }
+}
 @media (min-width: 900px) { .side .ds-gor2 { display: none !important; } }
 
 /* ==================== İşler: Sıra and Pano (decision 883) ====================
