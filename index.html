@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#0f1535">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
 <script>/* Klasik / Sade (decision 882) */ window.dsGorunum = (y) => { try { if (y) localStorage.setItem('dsGorunum', y); document.documentElement.toggleAttribute('data-sade', localStorage.getItem('dsGorunum') === 'sade'); } catch {} }; dsGorunum(); addEventListener('storage', (e) => { if (e.key === 'dsGorunum') dsGorunum(); });</script>
-<link rel="stylesheet" href="kalip.css?v=241">
-<script src="adlar.js?v=241" defer></script>
+<link rel="stylesheet" href="kalip.css?v=242">
+<script src="adlar.js?v=242" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -339,7 +339,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 241;
+  const SURUM = 242;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -741,9 +741,20 @@
           '<input type="date" aria-label="Tarih Seç" data-ntarih value="' + esc(x.tarih) + '"></div></div>') +
         '<div class="n-alt"><button class="ds-dugme ana kucuk">Kaydet</button><button type="button" class="ds-dugme sade tehlike kucuk" data-nsil="' + esc(x.id) + '">Sil</button></div></form>' : '') + '</li>';
   };
+  // ---- the notebook's calendar (decision 932): a month with its work days; the pressed day lists its work and takes a new entry ----
+  let tkAy = '', tkGun = '';
+  const takvim = (g) => {
+    if (!tkGun) tkGun = g; if (!tkAy) tkAy = tkGun.slice(0, 7); const [y, m] = tkAy.split('-').map(Number), son = new Date(y, m, 0).getDate(), bos = (new Date(y, m - 1, 1).getDay() + 6) % 7, is = (planlar || []).filter((x) => x.tur !== 'not'), iki = (n) => String(n).padStart(2, '0');
+    const ad = (t) => gunTR(new Date(t + 'T12:00:00+03:00'), { day: 'numeric', month: 'long', weekday: 'long' }), ayAd = gunTR(new Date(tkAy + '-15T12:00:00+03:00'), { month: 'long', year: 'numeric' }), buAy = is.filter((x) => x.tarih.startsWith(tkAy) && x.durum !== 'tamam').length;
+    const gun = Array.from({ length: son }, (_, i) => { const t = tkAy + '-' + iki(i + 1), L = is.filter((x) => x.tarih === t), a = L.filter((x) => x.durum !== 'tamam'); return '<button type="button" data-tkgun="' + t + '" class="' + (t === g ? 'bugun ' : '') + (a.length ? (t < g ? 'gec' : 'var') : L.length ? 'bit' : '') + '" aria-pressed="' + (t === tkGun) + '" aria-label="' + ad(t) + (a.length ? ', ' + a.length + ' iş' : '') + '"><span>' + (i + 1) + '</span>' + (L.length ? '<i aria-hidden="true">' + (a.length > 1 ? a.length : '') + '</i>' : '') + '</button>'; }).join('');
+    const L = is.filter((x) => x.tarih === tkGun).sort((a, b) => (a.durum === 'tamam') - (b.durum === 'tamam')), et = (x) => x.durum === 'tamam' ? ['ok', 'Tamamlandı'] : x.durum === 'bekliyor' ? ['bek', x.bekleyen || 'Cevap Bekleniyor'] : x.tarih < g ? ['gec', gunFark(g, x.tarih) + ' Gün Gecikti'] : null;
+    return '<section class="gn-k"><div class="gn-b"><div><h2>Takvim</h2><p>' + ayAd + ', ' + (buAy ? buAy + ' iş bekliyor' : 'bekleyen iş yok') + '</p></div></div><div class="tk"><div class="tk-ay"><div class="tk-ust"><button type="button" class="ds-simge cerceve" data-tkay="-1" aria-label="Önceki Ay"><i class="sol"></i></button><b>' + ayAd + '</b><button type="button" class="ds-simge cerceve" data-tkay="1" aria-label="Sonraki Ay"><i></i></button></div><div class="tk-g">' + ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'].map((x) => '<small>' + x + '</small>').join('') + '<em></em>'.repeat(bos) + gun + '</div></div>' +
+      '<div class="tk-l"><h3>' + (tkGun === g ? 'Bugün, ' : tkGun === gunEkle(g, 1) ? 'Yarın, ' : '') + ad(tkGun) + '</h3>' + (L.length ? '<ul>' + L.map((x) => { const e = et(x); return '<li class="tk-r' + (x.durum === 'tamam' ? ' tamam' : '') + '"><input type="checkbox" data-plan="' + esc(x.id) + '"' + (x.durum === 'tamam' ? ' checked' : '') + ' aria-label="Tamamlandı"><span>' + esc(x.metin) + '</span>' + (e ? '<span class="n-et ' + e[0] + '">' + esc(e[1]) + '</span>' : '') + '</li>'; }).join('') + '</ul>' : '<p class="tk-yok">Bu güne yazılmış iş yok.</p>') +
+      (tkGun < g ? '' : '<form class="tk-f" id="takForm"><input type="text" id="takYeni" maxlength="2000" placeholder="Bu Güne İş Yazın" aria-label="Bu Güne İş Yazın"><button class="ds-dugme ana">Ekle</button></form>') + '</div></div></section>';
+  };
   let nYok = false;   // the drawing file did not come: the old layout is shown
   const notBoya = () => {
-    const ic = $a('bugunIc'), g = bugunS(), G = nGrup(g), kutu = $a('notYeni'), yazilan = kutu ? [kutu.value, document.activeElement === kutu] : null;
+    const ic = $a('bugunIc'), g = bugunS(), G = nGrup(g), kutu = $a('notYeni'), tkK = $a('takYeni'), tkY = tkK ? [tkK.value, document.activeElement === tkK] : null, yazilan = kutu ? [kutu.value, document.activeElement === kutu] : null;
     const bol = (k, ad, a, sinif) => a.length ? '<div class="n-g ' + (sinif || '') + '"><h2>' + ad + '</h2><small>' + a.length + '</small></div><ul class="n-l">' + a.map((x) => nSatir(x, g)).join('') + '</ul>' : '';
     const goster = (k) => nSuz === 'hepsi' || nSuz === k || (nSuz === 'bugun' && k === 'gec');
     const cumle = planlar == null ? 'Notlar okunuyor…' : !(G.gec.length + G.bugun.length + G.bek.length) ? 'Bugün için bekleyen iş yok. Aklınızdakini aşağıya yazın; gününü seçin, gerisini defter hatırlatır.' :
@@ -762,10 +773,10 @@
         T.map(([k, a, n, alt]) => '<button type="button" class="gn-t" data-nsuz="' + (f === k ? 'hepsi' : k) + '" aria-pressed="' + (f === k) + '"><span>' + a + '</span><strong>' + n + '</strong><small>' + alt + '</small></button>').join('') + '</section>' +
         '<div class="gn-iki"><section class="gn-k gn-g"><div class="gn-b"><div><h2>' + (f === 'hepsi' ? 'Yapılacaklar' : AD[f]) + '</h2><p>' + (f === 'hepsi' ? 'Önce geciken, sonra bugünün işleri' : 'Yalnız bu başlık gösteriliyor') + '</p></div>' + (f === 'hepsi' ? '' : '<button type="button" class="gn-git" data-nsuz="hepsi">Hepsini Göster</button>') + '</div>' + (is || '<p class="gn-bos">' + (f === 'hepsi' ? 'Bekleyen iş yok. İlk işinizi yandan yazın.' : 'Bu başlıkta kayıt yok.') + '</p>') + '</section>' +
         '<div class="n-sag"><section class="gn-k"><div class="gn-b"><div><h2>Yeni Kayıt</h2><p>Gününü seçin, gerisini defter hatırlatır</p></div></div><form class="n-ekle" id="notForm"><div class="ust"><input type="text" id="notYeni" maxlength="2000" placeholder="' + (nTur === 'not' ? 'Aklınızdaki notu yazın' : 'Ne yapılacak?') + '" aria-label="Yeni Kayıt"><button class="ds-dugme ana">Ekle</button></div>' +
-        '<div class="n-sec">' + cip('data-nyt', 'is', 'İş', nTur === 'is') + cip('data-nyt', 'not', 'Not', nTur === 'not') + (nTur === 'not' ? '' : '<span class="ayr" aria-hidden="true"></span>' + cip('data-nyg', 'bugun', 'Bugün', nGun === 'bugun') + cip('data-nyg', 'yarin', 'Yarın', nGun === 'yarin') + cip('data-nyg', 'pzt', 'Pazartesi', nGun === 'pzt') + '<input type="date" id="notTarih" aria-label="Başka Bir Gün" min="' + g + '" value="' + (nGun === 'tarih' ? esc(nTarih) : '') + '">') + '</div></form></section>' +
+        '<div class="n-sec">' + cip('data-nyt', 'is', 'İş', nTur === 'is') + cip('data-nyt', 'not', 'Not', nTur === 'not') + (nTur === 'not' ? '' : '<span class="ayr" aria-hidden="true"></span>' + cip('data-nyg', 'bugun', 'Bugün', nGun === 'bugun') + cip('data-nyg', 'yarin', 'Yarın', nGun === 'yarin') + cip('data-nyg', 'pzt', 'Pazartesi', nGun === 'pzt') + '<input type="date" id="notTarih" aria-label="Başka Bir Gün" min="' + g + '" value="' + (nGun === 'tarih' ? esc(nTarih) : '') + '">') + '</div></form></section>' + takvim(g) +
         '<section class="gn-k"><div class="gn-b"><div><h2>Notlar</h2><p>' + (G.not.length ? G.not.length + ' not duruyor' : 'Günü olmayan kayıtlar burada durur') + '</p></div></div>' + (G.not.length ? '<ul class="n-l">' + G.not.map((x) => nSatir(x, g)).join('') + '</ul>' : '') + '</section>' +
         (G.tamam.length ? '<section class="gn-k"><details class="n-tm"' + (acT ? ' open' : '') + '><summary><h2>Tamamlananlar</h2><em>' + G.tamam.length + '</em></summary><ul class="n-l">' + G.tamam.map((x) => nSatir(x, g)).join('') + '</ul></details></section>' : '') + '</div></div></div>');
-      $a('bIpucu').hidden = true; const y2 = $a('notYeni'); if (y2 && yazilan) { y2.value = yazilan[0]; if (yazilan[1]) y2.focus(); } return;
+      $a('bIpucu').hidden = true; const t2 = $a('takYeni'); if (t2 && tkY) { t2.value = tkY[0]; if (tkY[1]) t2.focus(); } const y2 = $a('notYeni'); if (y2 && yazilan) { y2.value = yazilan[0]; if (yazilan[1]) y2.focus(); } return;
     }
     ic.innerHTML = '<div class="n-ic"><header class="b-ust"><div><h1>Not Defterim</h1><p class="b-cumle">' + cumle + '</p></div></header>' +
       '<form class="ds-bolum n-ekle b-k" id="notForm"><div class="ust"><input type="text" id="notYeni" maxlength="2000" placeholder="' + (nTur === 'not' ? 'Aklınızdaki notu yazın' : 'Ne yapılacak? Örnek: Örnek firmayı ara, teklifi sor') + '" aria-label="Yeni Kayıt"><button class="ds-dugme ana">Ekle</button></div>' +
@@ -799,7 +810,7 @@
     const tok = jeton(); if (!tok || Date.now() - sonEsitleme < 12e4) return; sonEsitleme = Date.now();
     try { const r = await fetch(SUPA + '/functions/v1/omnichannel-eposta', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + tok }, body: '{}' }); const j = await r.json(); if (j.yeni > 0) { for (const f of document.querySelectorAll('iframe')) try { f.contentWindow.dsZil && f.contentWindow.dsZil('omni'); } catch {} if (document.body.classList.contains('bugunAcik')) bugunCiz(true); } } catch {}
   };
-  setInterval(() => { if (!document.body.classList.contains('bugunAcik') || document.hidden) return; if (ekran === 'genel') genelCiz(true); else if (ekran !== 'not') { bugunCiz(true); epostaEsitle(); } else if (!document.activeElement.closest('#notForm, .n-ac')) notCiz(); }, 18e4);
+  setInterval(() => { if (!document.body.classList.contains('bugunAcik') || document.hidden) return; if (ekran === 'genel') genelCiz(true); else if (ekran !== 'not') { bugunCiz(true); epostaEsitle(); } else if (!document.activeElement.closest('#notForm, .n-ac, #takForm')) notCiz(); }, 18e4);
   // Not signed in: the module's sign-in form must stay in sight, so Bugün waits and opens by itself after the sign-in (owner's phone, 19 Dec 2026)
   let girisBekle = null;
   addEventListener('storage', (e) => { if (girisBekle && /^sb-.*-auth-token$/.test(e.key || '') && e.newValue) { const h = girisBekle; girisBekle = null; setTimeout(() => window.dsBugun(true, h), 400); } });
@@ -809,7 +820,7 @@
   $a('bugunIc').addEventListener('pointermove', (e) => { const k = e.target.closest('.b-k'); if (!k) return; const q = k.getBoundingClientRect(); k.style.setProperty('--mx', Math.round(e.clientX - q.left) + 'px'); k.style.setProperty('--my', Math.round(e.clientY - q.top) + 'px'); }, { passive: true });
   $a('bugunIc').addEventListener('pointerover', ipucu); $a('bugunIc').addEventListener('focusin', ipucu); $a('bugunIc').addEventListener('pointerleave', () => { $a('bIpucu').hidden = true; });
   // Sade (karar 928): every card of Bugün, Not Defterim and Şirket Özeti is a line across the page: heading left, its answer right, closed until pressed; only the lists one works in stand open. Remembered per screen
-  { let KP = {}; try { KP = JSON.parse(localStorage.getItem('kartAcik') || '{}') || {}; } catch {} const ic = $a('bugunIc'), KS = '.gn-k, .b-k', ILK = /^(Sizi Bekleyenler|Yapılacaklar|Yeni Kayıt)$/, bas = (k) => { const h = k.firstElementChild; return h && h.matches('.gn-b, .b-bas') ? h : null; };
+  { let KP = {}; try { KP = JSON.parse(localStorage.getItem('kartAcik') || '{}') || {}; } catch {} const ic = $a('bugunIc'), KS = '.gn-k, .b-k', ILK = /^(Sizi Bekleyenler|Yapılacaklar|Yeni Kayıt|Takvim)$/, bas = (k) => { const h = k.firstElementChild; return h && h.matches('.gn-b, .b-bas') ? h : null; };
     const oku = (e) => (!e ? '' : window.dsGozOku ? window.dsGozOku(e) : e.textContent).replace(/\s+/g, ' ').trim(), baslik = (k) => oku(k.querySelector('h2')), ad = (k) => ekran + ':' + baslik(k), acikMi = (k) => { const n = ad(k); return n in KP ? !!KP[n] : ILK.test(baslik(k)); };
     // the answer at the right: [figure, what it is], read from the card itself
     const say = (k, s) => k.querySelectorAll(s).length, TL = /(-?−?[\d.]+(?:,\d+)? ?(?:TL|₺))/, cevap = (k) => { const h = baslik(k), p = oku(k.querySelector('.gn-b p')), s = oku(k.querySelector('.b-bas > small')); let m;
@@ -865,6 +876,8 @@
     const b = (s) => e.target.closest('[' + s + ']'), sat = e.target.closest('[data-nduz]'), sid = sat && sat.dataset.nduz;
     let n;
     if ((n = b('data-nsuz'))) { nSuz = n.dataset.nsuz; notBoya(); return; }
+    if ((n = b('data-tkgun'))) { tkGun = n.dataset.tkgun; notBoya(); const s = document.querySelector('[data-tkgun="' + tkGun + '"]'); if (s) s.focus({ preventScroll: true }); return; }
+    if ((n = b('data-tkay'))) { const d = new Date(tkAy + '-15T12:00:00+03:00'); d.setMonth(d.getMonth() + +n.dataset.tkay); tkAy = d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' }).slice(0, 7); const by = bugunS(); tkGun = by.startsWith(tkAy) ? by : tkAy + '-01'; const yon = n.dataset.tkay; notBoya(); const s = document.querySelector('[data-tkay="' + yon + '"]'); if (s) s.focus({ preventScroll: true }); return; }
     if ((n = b('data-nyg'))) { nGun = n.dataset.nyg; notBoya(); $a('notYeni').focus(); return; }
     if ((n = b('data-nyt'))) { nTur = n.dataset.nyt; notBoya(); $a('notYeni').focus(); return; }
     if ((n = b('data-nac'))) { nAcik = nAcik === n.dataset.nac ? null : n.dataset.nac; notBoya(); return; }
@@ -872,7 +885,7 @@
     if ((n = b('data-nbek'))) { nAcik = null; planYaz(sid, { durum: 'bekliyor', bekleyen: n.dataset.nbek }); return; }
     if ((n = b('data-ngun'))) { nAcik = null; planYaz(sid, { tarih: n.dataset.ngun }); return; }
     if ((n = b('data-nsil'))) { nAcik = null; planIstek('?id=eq.' + n.dataset.nsil, { method: 'DELETE' }).then(planOku).then(() => bugunBoya()); return; }
-    if (e.target.closest('#notForm, .n-ac')) return;
+    if (e.target.closest('#notForm, .n-ac, #takForm')) return;
     const ps = e.target.closest('[data-plansil]'); if (ps) { planIstek('?id=eq.' + ps.dataset.plansil, { method: 'DELETE' }).then(planOku).then(bugunBoya); return; }
     if (e.target.closest('[data-plan], #planForm')) return;
     const y = e.target.closest('[data-y]'); if (y) { // open that conversation in Omnichannel
@@ -887,6 +900,9 @@
     planIstek('?id=eq.' + c.dataset.plan, { method: 'PATCH', body: JSON.stringify({ bitti: c.checked, bitis: c.checked ? new Date().toISOString() : null }) }).then(planOku).then(bugunBoya);
   });
   $a('bugunIc').addEventListener('submit', async (e) => {
+    if (e.target.id === 'takForm') { e.preventDefault(); const k = $a('takYeni'), m = k.value.trim(); if (!m) return;
+      const r = await planIstek('', { method: 'POST', body: JSON.stringify({ metin: m, tur: 'is', tarih: tkGun }) }); if (!r.ok) { k.value = ''; k.placeholder = 'Kaydedilemedi. Biraz sonra yeniden deneyin.'; return; }
+      k.value = ''; await planOku(); notBoya(); if ($a('takYeni')) $a('takYeni').focus(); return; }
     if (e.target.id === 'notForm') { e.preventDefault();
       const m = $a('notYeni').value.trim(), g = bugunS(); if (!m) return;
       const r = await planIstek('', { method: 'POST', body: JSON.stringify({ metin: m, tur: nTur, tarih: nGun === 'yarin' ? gunEkle(g, 1) : nGun === 'pzt' ? pzt(g) : nGun === 'tarih' && nTarih ? nTarih : g }) });
