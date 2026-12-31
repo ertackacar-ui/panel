@@ -10,8 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=232">
-<script src="moduller.js?v=232"></script>
+<link rel="stylesheet" href="kalip.css?v=233">
+<script src="moduller.js?v=233"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1698,7 +1698,7 @@ async function yukle(hafif) {
 function ciz() {
   document.documentElement.dataset.rol = S.rol || '';
   if (S.rol === 'muhasebe' && String(S.v).startsWith('satis-')) S.v = 'ozet';   // accounting sees no Satış (owner, 13 Dec 2026)
-  $$('.nv[data-v]').forEach((b) => b.setAttribute('aria-current', b.dataset.v === (S.v === 'firma' ? 'musteri' : S.v)));
+  $$('.nv[data-v]').forEach((b) => b.setAttribute('aria-current', b.dataset.v === ({ firma: 'musteri', is: 'isler' }[S.v] || S.v)));
   $('#sub').textContent = S.ad; $('#nvM').textContent = aktif().length || ''; $('#nvC').textContent = S.cihaz.length || '';
   $('#nvE').textContent = aktif().filter((m) => eksikHepsi(m).length).length || '';
   $('#modAd').textContent = MOD[S.v] || 'Portföy';

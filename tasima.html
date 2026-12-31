@@ -96,11 +96,11 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=232"></script>
+<script src="moduller.js?v=233"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=232">
+<link rel="stylesheet" href="kalip.css?v=233">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -1090,7 +1090,7 @@ const AIT='DİJİTAL SANTRAL\'E AİT', KURYE='DİJİTAL KURYE', aitDurum=d=>d===
 const upNo=n=>n.a==='tasinacak'&&n.durum==='UPLOAD'&&!!n.no;
 const SEC={op:['NAC TELEKOM','CAN TELEKOM','TÜRK TELEKOM','SOFT TELEKOM','TÜRKNET'],islem:['İŞLEM BEKLİYOR','E-DEVLET ONAYI','AKTİVASYON İŞLEMİ','TAMAMLANDI','DEVİR','YENİ TESİS','İPTAL'],durum:['NUMARA TAŞIMA İÇİN EVRAKLAR DÜZENLENECEK','KİMLİK GÖNDERİLECEK','İŞLEM TAMAMLANMADI','TAŞIMA RED ALDI',KURYE,'E-DEVLET ONAYI EKSİK','UPLOAD','TARİH BEKLENİYOR VE ŞİFRE BEKLENİYOR','DEVİR YAPILACAK','DEVİR İÇİN E-DEVLET ONAYI VERİLECEK','DEVİR İÇİN FATURA EKSİK','DEVİR ONAYLANDI','DEVİR YOK','YENİ TESİS ONAYLANDI',AIT,'İPTAL']};
 const SEC_AD={op:'Operatör',islem:'İşlem',durum:'Durum'};
-const baslikHarf=v=>OPAD[v]||String(v).toLocaleLowerCase('tr-TR').replace(/(^|[\s-])(\S)/g,(m,a,b)=>a+b.toLocaleUpperCase('tr-TR')).replace(/^E-devlet/,'e-Devlet').replace(/ E-devlet/,' e-Devlet');
+const baslikHarf=v=>OPAD[v]||String(v).toLocaleLowerCase('tr-TR').replace(/(^|[\s-])(\S)/g,(m,a,b)=>a+b.toLocaleUpperCase('tr-TR')).replace(/(^| )E-Devlet/gi,'$1e-Devlet').replace(/ (Ve|İle|Ya Da) /g,m=>m.toLocaleLowerCase('tr-TR'));
 function secKutu(f,n,alan){ const p=(BEKLEYEN[f.id]||{})[n.k]||{}; const v=alan in p?p[alan]:(n[alan]||''); const ops=[...new Set([...SEC[alan],...(SEC_VERI[alan]||[]),v].filter(Boolean))];
   return '<label class="ned">'+SEC_AD[alan]+'<select data-ned="'+alan+'" data-fid="'+esc(f.id)+'" data-k="'+esc(n.k)+'"><option value="">(Boş)</option>'+ops.map(o=>'<option value="'+esc(o)+'"'+(o===v?' selected':'')+'>'+esc(baslikHarf(o))+'</option>').join('')+'</select></label>'; }
 const SEC_VERI={};

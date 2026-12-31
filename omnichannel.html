@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dijital Santral Omnichannel </title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=232">
+<link rel="stylesheet" href="kalip.css?v=233">
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.OMNI_CANLI=true</script>
@@ -947,7 +947,8 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 #ekGor img{display:block;max-width:100%;max-height:76vh;margin:0 auto;border-radius:8px}
 .o-yz{flex:none;display:flex;flex-direction:column;margin:8px 22px 22px;border:1px solid var(--line);border-radius:12px}
 .o-yz:focus-within{border-color:var(--send)}
-.o-yz textarea:is(:focus,:not(:placeholder-shown)){min-height:120px!important}
+/* the box keeps one height and grows only with what is written: it used to jump every time it got or lost the cursor (decision 915) */
+.o-yz textarea{min-height:76px!important;field-sizing:content}
 @media (prefers-reduced-motion:reduce){.o-yz textarea{transition:none!important}}
 .o-yu{display:flex;align-items:center;gap:14px;min-width:0;height:42px;padding:0 10px 0 16px;border-bottom:1px solid var(--line)}
 .o-yu .kn{display:inline-flex;align-items:center;gap:9px;flex:none;color:var(--send);font:500 14px/20px var(--sans);white-space:nowrap}
@@ -1135,10 +1136,19 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 
 /* Sade, desktop: the same menu stands beside Omnichannel too (decision 901) */
 @media (min-width:900px){:root[data-sade]:not(.ds-ustte) .app.app{grid-template-columns:var(--yan) minmax(0,1fr)}:root[data-sade]:not(.ds-ustte) .app.app:not(.mAcik) .side{display:flex}:root[data-sade] .app .mhead>#mMenu{display:none!important}}
+/* one arrow per list (decision 915): the shared list arrow is switched off where the design already draws one; "Şablon" gets its own room */
+.o-kuy::picker-icon{display:none!important}
+.o-ar select#hazirSec{width:auto!important;padding:0 20px 0 0!important;position:relative}
+.o-ar select#hazirSec::picker-icon{right:4px}
+.o-bag .o-sel{flex:1;min-width:0;margin:0}
+.o-cg details>summary{display:flex;align-items:center;justify-content:space-between;list-style:none}
+.o-cg details>summary::-webkit-details-marker{display:none}
+.o-cg details>summary::after{content:"";flex:none;width:7px;height:7px;margin:-3px 5px 0 0;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.o-cg details[open]>summary::after{margin-top:3px;transform:rotate(225deg)}
 
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=232" defer></script>
+<script src="moduller.js?v=233" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1807,7 +1817,7 @@ function cekCiz(s){ const el=$('cek'), ac=!!cekTur&&(cekTur==='filtre'||!!s);
 }
 const isKarti=(s,x)=>{ const bitti=x.durum!=='acik'; return `<div class="o-sk"><div class="u"><span>${bitti?'Tamamlandı':x.bende?'Sıra Sizde':'Sıra: '+$e(x.kim||'Atanmadı')}</span><span>${bitti?x.toplam:Math.min(x.n+1,x.toplam)} / ${x.toplam}</span></div><h3>${$e(x.ad)}</h3>${bitti?'':`<div class="m"><span>${IC.liste}${$e(x.adim)}</span></div>`}<div class="o-cb6" aria-hidden="true">${Array.from({length:x.toplam},(_,n)=>`<i class="${n<x.n?'b':n===x.n&&!bitti?'s':''}"></i>`).join('')}</div>
     <div class="o-sira" style="margin-top:14px"><button class="o-btn kucuk main" data-a="iskart" data-is="${x.id}">İş Kartını Aç</button>${bitti?'':`<button class="o-btn kucuk" data-a="ismesaj" data-is="${x.id}">Müşteriye Hazır Mesaj</button>`}${x.bagli?'':`<button class="o-btn kucuk" data-a="isbagla" data-is="${x.id}">Bu Maile Bağla</button>`}</div></div>`; };
-const bagKutu=()=>`<div class="o-bag"><input class="o-in" id="bagIn" list="firmaL" placeholder="Firma adını yazıp seçin…" aria-label="Firma Adı"><button class="o-btn kucuk" data-a="bagla">Bağla</button><datalist id="firmaL">${Object.keys(FADN).map(x=>`<option value="${$e(x).replace(/"/g,'&quot;')}">`).join('')}</datalist></div>`;
+const bagKutu=()=>`<div class="o-bag"><select class="o-sel" id="bagIn" aria-label="Firma"><option value="">Firma Seçin</option>${Object.keys(FADN).sort((a,b)=>a.localeCompare(b,'tr')).map(x=>`<option value="${$e(x).replace(/"/g,'&quot;')}">${$e(x)}</option>`).join('')}</select><button class="o-btn kucuk" data-a="bagla">Bağla</button></div>`;
 function cekAdim(s,bas){ const b=isBil(s), L=b?b.L:[], yap=turYap(s), sb=yap.is&&ISB&&ISB.sablon.find(x=>x.kod===yap.is), izinli=ROLLER[rol][1], tk=takip(s), adL=(s.adim||[]).filter(x=>!x.bitti), i0=isOf(s);
   return bas('İş',$e(ad(s))+' / '+$e(konuAd(s)))+`<div class="o-cg">
     ${!ISB&&PB()?'<p class="o-z" style="margin:0">İşler okunuyor…</p>':''}${L.map(x=>isKarti(s,x)).join('')}
@@ -2118,7 +2128,8 @@ function notKaydet(s,t){ const m={t:Date.now(),k:'not',m:t,z:'Şimdi',kim:CANLI?
 function ekle(s,m){ s.msgs.push(m); }
 document.addEventListener('click',ev=>{
   const op=document.querySelector('.o-menu.ac'); if(op&&!ev.target.closest('.o-menu')) op.classList.remove('ac');
-  const b=ev.target.closest('[data-adsil],[data-kn],[data-ku],[data-du],[data-akt],[data-ert],[data-oz],[data-hedef],[data-mod],[data-adim],[data-i],[data-a],[data-h]'); if(!b) return;
+  // button[data-mod], not [data-mod]: the panel writes data-mod on <html>, so every press on an empty spot or a list counted as "write a reply", redrew the page and threw the cursor into the reply box (decision 915)
+  const b=ev.target.closest('[data-adsil],[data-kn],[data-ku],[data-du],[data-akt],[data-ert],[data-oz],[data-hedef],button[data-mod],[data-adim],[data-i],[data-a],[data-h]'); if(!b) return;
   if(b.dataset.adsil!==undefined){ const x=S[sec]; if(b.dataset.adsil==='hepsi'&&!confirm('Bitmemiş adımların hepsi kaldırılsın mı?')) return; adimSil(x,a=>b.dataset.adsil==='hepsi'||String(a.id)===b.dataset.adsil).then(ok=>{ if(ok) adimSonra(x); }); return; }
   if(b.dataset.adim!==undefined){ adimBitir(S[sec],b.dataset.adim); return; }
   if(b.dataset.hedef!==undefined){ sec=+b.dataset.hedef; ciz(); return; }
@@ -2130,7 +2141,7 @@ document.addEventListener('click',ev=>{
   if(b.dataset.ku!==undefined){ kutu=b.dataset.ku; if(dur==='md') dur='bekleyen'; ciz(); return; }
   if(b.dataset.akt){ const x=S[sec]; x.kt=b.dataset.akt; ekle(x,{k:'sis',m:KUTU_AD[x.kt]+' birimine aktarıldı',z:'Şimdi'}); ciz(); bildir(KUTU_AD[x.kt]+' birimine aktarıldı (deneme)'); return; }
   if(b.dataset.kn!==undefined){ kanal=b.dataset.kn; ciz(); return; }
-  if(b.dataset.i!==undefined){ sec=+b.dataset.i; S[sec].ok=0; acik=true; ciz(); return; }
+  if(b.dataset.i!==undefined){ sec=+b.dataset.i; S[sec].ok=0; { const x=S[sec]; kapaliM.delete(x.id+':'+x.msgs.indexOf(disMsg(x).pop())); }   /* a press on the row always shows its newest mail open (decision 915) */ acik=true; ciz(); return; }
   const s=S[sec];
   const a=b.dataset.a;
   if(a==='geri'){ acik=false; ciz(); return; }
@@ -2146,7 +2157,7 @@ document.addEventListener('click',ev=>{
   if(a==='gecmis'){ gecmisGoster(s); return; }
   if(a==='acil'){ menuKapat(); const y=!(s.t&&s.t.acil); takipYaz(s,{acil:y}); bildir(y?'Acil olarak işaretlendi':'Acil işareti kaldırıldı'); return; }
   if(a==='md'){ const y=!mdMi(s); takipYaz(s,{musteri_degil:y}); bildir(y?'Müşteri değil olarak ayrıldı':'Müşteri olarak geri alındı'); return; }
-  if(a==='bagla'){ const n=$('bagIn').value.trim(); if(!(n in FADN)) return bildir('Listeden bir firma seçin.'); BAG[s.kisi]=n; takipYaz(s,{firma_id:FADN[n]}); bildir('Bu adres '+n+' firmasına bağlandı'); return; }
+  if(a==='bagla'){ const n=$('bagIn').value.trim(); if(!(n in FADN)){ $('bagIn').focus(); return bildir('Önce firmayı seçin.'); } BAG[s.kisi]=n; takipYaz(s,{firma_id:FADN[n]}); bildir('Bu adres '+n+' firmasına bağlandı'); return; }
   if(a==='tamam'){ menuKapat(); takipYaz(s,{durum:'tamam'}); bildir('Tamamlandı olarak işaretlendi'); return; }
   if(a==='yusuf'){ gEk=null; anFa=null; menuKapat(); const son=[...s.msgs].reverse().find(m=>m.k==='in')||{m:''};
     $('gKonu').value=(ad(s)+' – '+turu(s)).slice(0,190);

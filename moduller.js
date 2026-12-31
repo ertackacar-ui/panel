@@ -604,6 +604,7 @@
   const adlarYukle = () => { if (document.getElementById('ds-adlar')) return; const s = document.createElement('script'); s.id = 'ds-adlar'; s.src = 'adlar.js?v=' + ((document.currentScript && document.currentScript.src.split('v=')[1]) || (document.querySelector('script[src*="moduller.js"]') || { src: '' }).src.split('v=')[1] || '0'); document.head.appendChild(s); };
   // A long drop-down (30 or more choices, in practice the firm lists) opens with a search box (decision 908, owner: "Firma seçemiyorum"; 374 names could only
   // be scrolled). The select itself stays: it shows the choice, it is what the form sends, and it gets 'input' and 'change' as if picked by hand.
+  let kisaAc = null;   // the same list without its search box, for a field that has no room under it (decision 914)
   const uzunListe = () => { let kap = null, sel = null, L = [], ne = 0, ilk = null;
     const duz = (s) => s.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, ''), uzun = (s) => s && !s.disabled && !s.multiple && s.options.length >= 30;
     const kapat = (odak) => { if (!kap) return; const s = sel; kap.remove(); kap = sel = null; s.removeAttribute('aria-expanded'); if (odak) s.focus({ preventScroll: true }); };
@@ -612,14 +613,16 @@
     const ciz = () => { const q = duz(kap.firstChild.value).split(/\s+/).filter(Boolean), k = kap.lastChild; L = [...sel.options].filter((o) => !o.disabled && (q.length ? o.value && q.every((w) => duz(o.textContent).includes(w)) : true)); let g = null; k.replaceChildren();
       for (const o of L) { const u = o.parentElement.label; if (u && u !== g) { g = u; k.append(Object.assign(document.createElement('small'), { textContent: u })); }
         const b = Object.assign(document.createElement('button'), { type: 'button', textContent: o.textContent.trim() }); b.setAttribute('role', 'option'); b.setAttribute('aria-selected', o.selected); b.tabIndex = -1; k.append(b); }
-      if (!L.length) k.append(Object.assign(document.createElement('p'), { textContent: 'Bu adla kayıt bulunamadı.' })); k.scrollTop = 0; isaret(q.length ? 0 : L.findIndex((o) => o.selected)); };
+      if (!L.length) k.append(Object.assign(document.createElement('p'), { textContent: 'Bu adla kayıt bulunamadı.' })); k.scrollTop = 0; isaret(q.length ? 0 : L.findIndex((o) => o.selected));
+      const ust = k.getBoundingClientRect().top, b = k.scrollTop > 0 && [...k.querySelectorAll('[role=option]')].find((x) => x.getBoundingClientRect().bottom > ust + 1); if (b && b.getBoundingClientRect().top < ust) k.scrollTop += b.getBoundingClientRect().bottom - ust; };   // starts on a whole row
     const ac = (s, harf = '') => { kapat(); sel = s; kap = document.createElement('div'); kap.className = 'ds-uzun'; kap.setAttribute('popover', 'manual');
-      const a = Object.assign(document.createElement('input'), { type: 'search', placeholder: 'Aramak için yazın', autocomplete: 'off', value: harf }); a.setAttribute('aria-label', 'Listede Ara'); const k = document.createElement('div'); k.setAttribute('role', 'listbox'); kap.append(a, k);
+      const a = Object.assign(document.createElement('input'), { type: 'search', placeholder: 'Aramak için yazın', autocomplete: 'off', value: harf }); a.setAttribute('aria-label', 'Listede Ara'); if (!uzun(s)) { kap.classList.add('kisa'); a.readOnly = true; a.setAttribute('aria-label', 'Seçenekler'); } const k = document.createElement('div'); k.setAttribute('role', 'listbox'); kap.append(a, k);
       (s.closest('dialog') || document.body).append(kap); s.setAttribute('aria-expanded', 'true'); const r = s.getBoundingClientRect(), alt = innerHeight - r.bottom - 12, ust = r.top - 12, yukari = alt < 240 && ust > alt, en = Math.min(Math.max(r.width, 300), innerWidth - 24);
       Object.assign(kap.style, { left: Math.max(12, Math.min(r.left, innerWidth - en - 12)) + 'px', width: en + 'px', maxHeight: Math.min(380, yukari ? ust : alt) + 'px', top: yukari ? 'auto' : r.bottom + 4 + 'px', bottom: yukari ? innerHeight - r.top + 4 + 'px' : 'auto' });
       kap.showPopover(); ciz(); a.focus({ preventScroll: true });
       a.oninput = ciz; kap.addEventListener('click', (e) => { e.stopPropagation(); const b = e.target.closest('[role=option]'); if (b) sec(L[[...kap.querySelectorAll('[role=option]')].indexOf(b)]); });
       kap.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); isaret(ne + (e.key === 'ArrowDown' ? 1 : -1)); } else if (e.key === 'Enter') { e.preventDefault(); sec(L[ne]); } else if (e.key === 'Escape') { e.preventDefault(); kapat(true); } else if (e.key === 'Tab') kapat(true); }); };
+    kisaAc = ac;
     const hedef = (e) => { const s = e.target.closest && e.target.closest('select'); return uzun(s) ? s : null; };
     document.addEventListener('mousedown', (e) => { if (kap && !kap.contains(e.target)) { const s = sel; kapat(); if (e.target.closest && e.target.closest('select') === s) { e.preventDefault(); e.stopImmediatePropagation(); return; } } const s = e.button === 0 && hedef(e); if (s) { e.preventDefault(); e.stopImmediatePropagation(); ac(s); } }, true);
     document.addEventListener('touchstart', (e) => { ilk = hedef(e) ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { capture: true, passive: true });
@@ -628,12 +631,18 @@
     addEventListener('resize', () => { if (kap && innerWidth > 899) kapat(); }); document.addEventListener('scroll', (e) => { if (kap && !kap.contains(e.target) && innerWidth > 899) kapat(); }, true); document.addEventListener('close', () => kapat(), true); };
   // A list near the end of the screen has no room to open downwards (decision 860): scroll first, then open it, so it never runs up over the card.
   const listeYeri = () => { if (!CSS.supports('appearance', 'base-select')) return;
+    // Esc on an open list closes the list only, not the window behind it
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.querySelector('select:open')) e.stopImmediatePropagation(); }, true);
     document.addEventListener('mousedown', (e) => { const s = e.button === 0 && e.target.closest && e.target.closest('select'); if (!s || s.disabled || s.matches(':open') || getComputedStyle(s).appearance !== 'base-select') return;
-      const gerek = Math.min(300, s.options.length * 36 + 24) - (innerHeight - s.getBoundingClientRect().bottom); if (gerek <= 0) return;
-      let k = s.parentElement; while (k && !(k.scrollHeight - k.clientHeight - k.scrollTop > 1 && /auto|scroll/.test(getComputedStyle(k).overflowY))) k = k.parentElement;
-      k = k || document.scrollingElement; if (k.scrollHeight - k.clientHeight - k.scrollTop < 2) return;
+      const gerek = Math.min(300, s.options.length * 36 + 24) - (innerHeight - s.getBoundingClientRect().bottom), cok = s.options.length > 8 && kisaAc;
+      if (gerek <= 0) { if (cok) { e.preventDefault(); e.stopImmediatePropagation(); kisaAc(s); } return; }   // more choices than fit: ours, which starts on a whole row
+      // look for room only inside what the field stands in: behind a window (fixed, or a dialog) the page may scroll, but the field does not move with it
+      let k = s.parentElement, sabit = false; while (k && !(k.scrollHeight - k.clientHeight - k.scrollTop > 1 && /auto|scroll/.test(getComputedStyle(k).overflowY))) { if (getComputedStyle(k).position === 'fixed' || k.localName === 'dialog') { sabit = true; k = null; break; } k = k.parentElement; }
+      if (sabit) { if (kisaAc) { e.preventDefault(); e.stopImmediatePropagation(); kisaAc(s); } return; } k = k || document.scrollingElement;
+      // the page cannot move far enough: Chrome would lay a cut list over the field, so ours opens on the side that has room (decision 914)
+      if (k.scrollHeight - k.clientHeight - k.scrollTop < gerek && kisaAc) { e.preventDefault(); e.stopImmediatePropagation(); return kisaAc(s); }
       e.preventDefault(); k.scrollBy({ top: gerek, behavior: 'instant' }); s.focus({ preventScroll: true });
-      document.addEventListener('mouseup', () => setTimeout(() => { try { s.showPicker(); } catch (x) {} }, 0), { once: true, capture: true }); }, true); };
+      document.addEventListener('mouseup', () => setTimeout(() => { try { if (cok) kisaAc(s); else s.showPicker(); } catch (x) {} }, 0), { once: true, capture: true }); }, true); };
   // Phone text size (decision 867): every 12 / 13 / 14 / 16 px in the page's rules becomes a name whose value kalip.css sets, larger on the phone.
   // Buttons, chips, tabs, menus and labels grow a little less than text. A line height given in px grows with its text; the computer sees no change.
   const telefonBoyu = () => { const AD = { 12: 'y12', 13: 'y13', 14: 'y14', 16: 'y16' }, DUG = /ds-dugme|ds-cip|ds-sekme|ds-etiket|\.pill|\.pf-et|\.o-rz|\.n-et|button|\.btn|select|\.nv\b|\.tog\b/;

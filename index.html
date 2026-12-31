@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#0f1535">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
 <script>/* Klasik / Sade (decision 882) */ window.dsGorunum = (y) => { try { if (y) localStorage.setItem('dsGorunum', y); document.documentElement.toggleAttribute('data-sade', localStorage.getItem('dsGorunum') === 'sade'); } catch {} }; dsGorunum(); addEventListener('storage', (e) => { if (e.key === 'dsGorunum') dsGorunum(); });</script>
-<link rel="stylesheet" href="kalip.css?v=232">
-<script src="adlar.js?v=232" defer></script>
+<link rel="stylesheet" href="kalip.css?v=233">
+<script src="adlar.js?v=233" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -339,7 +339,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 232;
+  const SURUM = 233;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -741,6 +741,7 @@
           '<input type="date" aria-label="Tarih Seç" data-ntarih value="' + esc(x.tarih) + '"></div></div>') +
         '<div class="n-alt"><button class="ds-dugme ana kucuk">Kaydet</button><button type="button" class="ds-dugme sade tehlike kucuk" data-nsil="' + esc(x.id) + '">Sil</button></div></form>' : '') + '</li>';
   };
+  let nYok = false;   // the drawing file did not come: the old layout is shown
   const notBoya = () => {
     const ic = $a('bugunIc'), g = bugunS(), G = nGrup(g), kutu = $a('notYeni'), yazilan = kutu ? [kutu.value, document.activeElement === kutu] : null;
     const bol = (k, ad, a, sinif) => a.length ? '<div class="n-g ' + (sinif || '') + '"><h2>' + ad + '</h2><small>' + a.length + '</small></div><ul class="n-l">' + a.map((x) => nSatir(x, g)).join('') + '</ul>' : '';
@@ -750,6 +751,22 @@
     const liste = planlar == null ? '' : (goster('gec') ? bol('gec', 'Geciken', G.gec, 'gec') : '') + (goster('bugun') ? bol('bugun', 'Bugün', G.bugun) : '') + (goster('bek') ? bol('bek', 'Cevap Bekleniyor', G.bek, 'bek') : '') +
       (goster('yak') ? bol('yak', 'Yaklaşanlar', G.yak) : '') + (goster('not') ? bol('not', 'Notlar', G.not) : '') +
       (nSuz === 'tamam' ? bol('tamam', 'Tamamlananlar', G.tamam) : nSuz === 'hepsi' && G.tamam.length ? '<details class="n-s"><summary class="n-g"><h2>Tamamlananlar</h2><small>' + G.tamam.length + '</small></summary><ul class="n-l">' + G.tamam.map((x) => nSatir(x, g)).join('') + '</ul></details>' : '');
+    // Sade (decision 916): the same order as Şirket Özeti: four figures (a press filters the list), then the work beside the new entry, the notes and what is done
+    if (!window.dsGenel && !nYok && document.documentElement.hasAttribute('data-sade')) { genelYuk().catch(() => { nYok = true; }).then(() => { if (ekran === 'not') notBoya(); }); return; }
+    if (window.dsGenel && document.documentElement.hasAttribute('data-sade')) {
+      const f = ['bugun', 'gec', 'bek', 'yak'].includes(nSuz) ? nSuz : 'hepsi', eski = (a) => Math.max(0, ...a.map((x) => gunFark(g, x.tarih))), ilk = G.yak.map((x) => x.tarih).sort()[0];
+      const T = [['bugun', 'Bugün', G.bugun.length, G.bugun.length ? 'bugün yapılacak' : 'yeni iş yok'], ['gec', 'Geciken', G.gec.length, G.gec.length ? 'en eskisi <b>' + eski(G.gec) + ' gün</b> gecikti' : 'geciken iş yok'], ['bek', 'Cevap Bekleniyor', G.bek.length, G.bek.length ? (eski(G.bek) ? 'en uzunu <b>' + eski(G.bek) + ' gündür</b> bekliyor' : 'bugün beklemeye alındı') : 'beklenen cevap yok'], ['yak', 'Yaklaşan', G.yak.length, ilk ? 'ilki <b>' + gunAd(ilk, g) + '</b>' : 'ileri tarihli iş yok']];
+      const AD = { bugun: 'Bugün', gec: 'Geciken', bek: 'Cevap Bekleniyor', yak: 'Yaklaşanlar' }, is = ['gec', 'bugun', 'bek', 'yak'].filter((k) => f === 'hepsi' || f === k).map((k) => bol(k, AD[k], G[k], k)).join('');
+      const acT = ic.querySelector('.n-tm[open]');
+      ic.innerHTML = '<header class="b-ust"><div><h1>Not Defterim</h1><p class="b-cumle">' + cumle + '</p></div></header>' + (planlar == null ? '' : '<div class="gn n-yeni"><section class="gn-dort" aria-label="Defterin Sayıları">' +
+        T.map(([k, a, n, alt]) => '<button type="button" class="gn-t" data-nsuz="' + (f === k ? 'hepsi' : k) + '" aria-pressed="' + (f === k) + '"><span>' + a + '</span><strong>' + n + '</strong><small>' + alt + '</small></button>').join('') + '</section>' +
+        '<div class="gn-iki"><section class="gn-k gn-g"><div class="gn-b"><div><h2>' + (f === 'hepsi' ? 'Yapılacaklar' : AD[f]) + '</h2><p>' + (f === 'hepsi' ? 'Önce geciken, sonra bugünün işleri' : 'Yalnız bu başlık gösteriliyor') + '</p></div>' + (f === 'hepsi' ? '' : '<button type="button" class="gn-git" data-nsuz="hepsi">Hepsini Göster</button>') + '</div>' + (is || '<p class="gn-bos">' + (f === 'hepsi' ? 'Bekleyen iş yok. İlk işinizi yandan yazın.' : 'Bu başlıkta kayıt yok.') + '</p>') + '</section>' +
+        '<div class="n-sag"><section class="gn-k"><div class="gn-b"><div><h2>Yeni Kayıt</h2><p>Gününü seçin, gerisini defter hatırlatır</p></div></div><form class="n-ekle" id="notForm"><div class="ust"><input type="text" id="notYeni" maxlength="2000" placeholder="' + (nTur === 'not' ? 'Aklınızdaki notu yazın' : 'Ne yapılacak?') + '" aria-label="Yeni Kayıt"><button class="ds-dugme ana">Ekle</button></div>' +
+        '<div class="n-sec">' + cip('data-nyt', 'is', 'İş', nTur === 'is') + cip('data-nyt', 'not', 'Not', nTur === 'not') + (nTur === 'not' ? '' : '<span class="ayr" aria-hidden="true"></span>' + cip('data-nyg', 'bugun', 'Bugün', nGun === 'bugun') + cip('data-nyg', 'yarin', 'Yarın', nGun === 'yarin') + cip('data-nyg', 'pzt', 'Pazartesi', nGun === 'pzt') + '<input type="date" id="notTarih" aria-label="Başka Bir Gün" min="' + g + '" value="' + (nGun === 'tarih' ? esc(nTarih) : '') + '">') + '</div></form></section>' +
+        '<section class="gn-k"><div class="gn-b"><div><h2>Notlar</h2><p>' + (G.not.length ? G.not.length + ' not duruyor' : 'Günü olmayan kayıtlar burada durur') + '</p></div></div>' + (G.not.length ? '<ul class="n-l">' + G.not.map((x) => nSatir(x, g)).join('') + '</ul>' : '') + '</section>' +
+        (G.tamam.length ? '<section class="gn-k"><details class="n-tm"' + (acT ? ' open' : '') + '><summary><h2>Tamamlananlar</h2><em>' + G.tamam.length + '</em></summary><ul class="n-l">' + G.tamam.map((x) => nSatir(x, g)).join('') + '</ul></details></section>' : '') + '</div></div></div>');
+      $a('bIpucu').hidden = true; const y2 = $a('notYeni'); if (y2 && yazilan) { y2.value = yazilan[0]; if (yazilan[1]) y2.focus(); } return;
+    }
     ic.innerHTML = '<div class="n-ic"><header class="b-ust"><div><h1>Not Defterim</h1><p class="b-cumle">' + cumle + '</p></div></header>' +
       '<form class="ds-bolum n-ekle b-k" id="notForm"><div class="ust"><input type="text" id="notYeni" maxlength="2000" placeholder="' + (nTur === 'not' ? 'Aklınızdaki notu yazın' : 'Ne yapılacak? Örnek: Örnek firmayı ara, teklifi sor') + '" aria-label="Yeni Kayıt"><button class="ds-dugme ana">Ekle</button></div>' +
       '<div class="n-sec">' + cip('data-nyg', 'bugun', 'Bugün', nGun === 'bugun') + cip('data-nyg', 'yarin', 'Yarın', nGun === 'yarin') + cip('data-nyg', 'pzt', 'Pazartesi', nGun === 'pzt') + '<input type="date" id="notTarih" aria-label="Başka Bir Gün" min="' + g + '" value="' + (nGun === 'tarih' ? esc(nTarih) : '') + '">' +
