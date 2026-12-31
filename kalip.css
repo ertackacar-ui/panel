@@ -665,7 +665,7 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 :root[data-sade] .wrap :is(.list > .row, .gd-liste > .gd-r, .ds-liste > .ds-satir) { box-shadow: 0 -1px 0 var(--line); }
 :root[data-sade] .side .sf .gt-n { display: none; }
 :root[data-sade] .side .sf-g.ilk { margin-top: 0; padding-top: 4px; border-top: 0; }
-:root[data-sade] .side :is(.sf.ds-sifir, .sb-g:has(> .ds-sifir)) { display: none !important; }
+:root[data-sade] .side .sf.ds-sifir > em { font-weight: 400; } :root[data-sade] .side .sf > em { opacity: 1; }
 :root[data-sade] .side .sb-act { border-top: 1px solid var(--s-yanc); }
 @media (min-width: 900px) {
   :root[data-sade] .app.app .side { padding-bottom: 0 !important; } :root[data-sade] .app.app .side .sb-act { position: sticky; bottom: 0; z-index: 2; background: var(--s-yan); margin: auto -10px 0; padding: 8px 10px 12px; }
@@ -698,33 +698,6 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
   :root[data-sade] .app.mAcik:is(.fAcik, .lAcik, .gAcik, .hAcik, .oAcik) .side .sb-nav:has(:is(.sb-f, .sb-gd) .sf:is([aria-pressed="true"], .on))::before { opacity: 0; }
 }
 @media (prefers-reduced-motion: no-preference) { :root[data-sade] .app .side :is(.sb-f, .sb-gd, .sb-s, .sb-alt, .sb-ge) { transition: opacity .18s ease-out; @starting-style { opacity: 0; } } }
-/* ---- the menu in two parts (owner, 31 Dec 2026, decision 899; example: x.com/yasirahmadnoori): the whole company and the modules on a rail with small names, the open
-   module's own rows beside it. Desktop only; folded (logo) it is the old narrow column, on Bugün, Not Defterim, Şirket Özeti and Asistan only the rail is left.
-   Portföy and Satış share a page: each shows its own rows. Hidden rows stay laid out (visibility), because the shell opens screens by pressing them. */
-.ds-mad { display: none; }
-:root[data-sade] { --s-ray: #EBEDF8; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) { --s-ray: #060E19; }
-@media (min-width: 900px) {
-  :root[data-sade] .app.app:not(.dar) { --yan: 300px !important; } :root[data-sade] .app.app:not(.dar) { transition: none !important; }
-  :root[data-sade].ds-ustte .app.app:not(.dar) { --yan: 80px !important; }
-  :root[data-sade] .app.app:not(.dar) .side { padding: 0 10px 0 90px !important; }
-  :root[data-sade] .app.app:not(.dar) .side .sb-brand { top: 0; margin: 0 -10px 0 -90px !important; height: 62px !important; min-height: 62px !important; }
-  :root[data-sade] .app.app:not(.dar) .side .md-grp { position: fixed; left: 0; top: 62px; bottom: 0; width: 80px; box-sizing: border-box; padding: 8px 4px; gap: 2px !important; display: flex; flex-direction: column; overflow: hidden auto; scrollbar-width: none; background: var(--s-ray); border-top: 1px solid var(--s-yanc); border-right: 1px solid var(--s-yanc); border-radius: 0 14px 0 0; }
-  :root[data-sade] .app.app:not(.dar) .side .md-grp a.nv.nv.nv { flex: none; flex-direction: column; justify-content: center; align-items: center; gap: 4px !important; width: 100%; height: auto; min-height: 52px !important; padding: 6px 2px !important; border-radius: 12px !important; white-space: normal; text-align: center; }
-  :root[data-sade] .app.app:not(.dar) .side .md-grp a.nv > span { flex: none !important; width: 100%; white-space: normal !important; overflow: visible !important; font-size: 11px; line-height: 13px; letter-spacing: -.01em; }
-  :root[data-sade] .app.app:not(.dar) .side .md-grp a.nv.nv.nv svg { width: 20px; height: 20px; }
-  :root[data-sade] .app.app:not(.dar) .side .md-grp a.nv.ds-on.ds-on { background: var(--s-sec) !important; }
-  :root[data-sade] .app.app:not(.dar) .side .md-grp a.nv:hover { background: var(--s-ac) !important; }
-  :root[data-sade] .app.app:not(.dar) .side .md-grp a.nv { position: relative; } :root[data-sade] .app.app:not(.dar) .side .md-grp a.nv.ds-yeni::after { position: absolute; top: 7px; right: 22px; margin: 0; }
-  :root[data-sade] .app.app:not(.dar) .side .md-grp > .sb-grp.sb-grp { flex: none; height: 13px; margin: 0 14px; padding: 0; font-size: 0; background-position: 0 6px; } :root[data-sade] .app.app:not(.dar) .side .md-grp > .sb-grp ~ .sb-grp { display: none; }
-  :root[data-sade] .app:not(.dar) .side .ds-mad { display: block; padding: 2px 0 8px 12px; font-size: 18px; line-height: 26px; font-weight: 700; letter-spacing: -.01em; color: var(--fg); }
-  :root[data-sade] .app.app:not(.dar) .side .sb-brand img.lg.lg.lg { top: 19px; } :root[data-sade] .app.app:not(.dar) .side .sb-brand img.sm.sm.sm { top: 15px; }
-  /* only the rail */
-  :root[data-sade].ds-ustte .app.app:not(.dar) .side { overflow: hidden !important; border-right: 0 !important; padding: 0 !important; } :root[data-sade].ds-ustte .app:not(.dar) .side :is(.sb-nav, .sb-act) { visibility: hidden; } :root[data-sade].ds-ustte .app:not(.dar) .side .md-grp { visibility: visible; }
-  :root[data-sade].ds-ustte .app.app:not(.dar) .side .sb-brand { margin: 0 !important; }
-  :root[data-sade].ds-ustte .app.app:not(.dar) .side .sb-brand img.lg.lg.lg { opacity: 0 !important; } :root[data-sade].ds-ustte .app.app:not(.dar) .side .sb-brand img.sm.sm.sm { opacity: 1 !important; }
-  /* Portföy and Satış: one page, two modules */
-  :root[data-sade][data-mod="portfoy"] .app:not(.dar) .side :is(#sbSatis, .sb-nav > .nv[data-v^="satis-"]), :root[data-sade][data-mod="satis"] .app:not(.dar) .side .sb-nav > :is(.sb-grp, .nv:not([data-v^="satis-"]), .sb-f) { position: absolute !important; visibility: hidden !important; pointer-events: none; }
-}
 /* ---- Müşteriler and the firm card in Sade (owner, 31 Dec 2026, decision 900): services in words instead of 13 columns of dots; the card's four groups are tiles and the
    chosen one's sections stand open side by side. On the phone the list is one block per firm and the card keeps its closed sections. */
 .pf-gb { display: none; }
@@ -765,3 +738,80 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 /* the top row fits a narrow desktop window in both looks: the exchange rates give way first, then a long title is shortened; the settings button never leaves the window */
 @media (min-width: 900px) and (max-width: 1099px) { .app .mhead > .sag .kur { display: none !important; } :root[data-sade] .app .mhead > .mod.mod.mod { font-size: 23px !important; } }
 @media (min-width: 900px) { .app .mhead > .mod { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .app .mhead > .sag { flex: none; } }
+
+/* ---- ONE MENU, the same on every screen (owner, 31 Dec 2026, decision 901; example: x.com/maheshflowcub). It replaces the two-part menu of 899.
+   One quiet column: grey icons, one line between the company's screens and the modules, the open module's own screens under its name, the chosen row white and raised,
+   the closing rows at the bottom. The rows stay where they are in the page; only their order is given here (.md-grp is display: contents). */
+:root[data-sade] { --s-yan: #F5F6FA; --s-hap: #fff; --s-hapg: 0 0 0 1px rgb(17 24 39 / .08), 0 1px 3px rgb(17 24 39 / .10); }
+:root[data-sade]:is([data-theme="dark"], [data-koyu]) { --s-yan: #0B1626; --s-hap: #1E2D45; --s-hapg: 0 0 0 1px rgb(255 255 255 / .08), 0 1px 3px rgb(0 0 0 / .4); }
+:root[data-sade] .app:not(.dar) .side .sb-nav { display: flex; flex-direction: column; }
+:root[data-sade] .app:not(.dar) .side .sb-nav.sb-nav.sb-nav::before { display: none; }
+:root[data-sade] .app:not(.dar) .side .md-grp { display: contents; }
+:root[data-sade] .app:not(.dar) .side .md-grp > a { order: 1; } :root[data-sade] .app:not(.dar) .side .md-grp > .sb-grp { order: 2; } :root[data-sade] .app:not(.dar) .side .md-grp > .sb-grp ~ .sb-grp { display: none !important; }
+:root[data-sade] .app:not(.dar) .side .md-grp > a:nth-of-type(5) { order: 10; } :root[data-sade] .app:not(.dar) .side .md-grp > a:nth-of-type(6) { order: 20; } :root[data-sade] .app:not(.dar) .side .md-grp > a:nth-of-type(7) { order: 30; } :root[data-sade] .app:not(.dar) .side .md-grp > a:nth-of-type(8) { order: 40; } :root[data-sade] .app:not(.dar) .side .md-grp > a:nth-of-type(9) { order: 50; }
+:root[data-sade] .app:not(.dar) .side .sb-nav > :not(.md-grp) { order: 11; } :root[data-sade][data-mod="satis"] .app:not(.dar) .side .sb-nav > :not(.md-grp) { order: 21; } :root[data-sade][data-mod="tahsilat"] .app:not(.dar) .side .sb-nav > :not(.md-grp) { order: 31; } :root[data-sade][data-mod="tasima"] .app:not(.dar) .side .sb-nav > :not(.md-grp) { order: 41; } :root[data-sade][data-mod="omni"] .app:not(.dar) .side .sb-nav > :not(.md-grp) { order: 51; }
+/* rows that do not belong to the open screen stay laid out but unseen: the shell opens screens by pressing them */
+:root[data-sade].ds-ustte .app:not(.dar) .side .sb-nav > :not(.md-grp), :root[data-sade][data-mod="portfoy"] .app:not(.dar) .side :is(#sbSatis, .sb-nav > .nv[data-v^="satis-"]), :root[data-sade][data-mod="satis"] .app:not(.dar) .side .sb-nav > :is(.nv:not([data-v^="satis-"]), .sb-f), :root[data-sade][data-mod="omni"] .app:not(.dar) .side .sb-nav > .nv:not([data-k="Talepler"]), :root[data-sade] .app:not(.dar) .side .sb-nav > .sb-grp { position: absolute !important; visibility: hidden !important; pointer-events: none; }
+/* a row */
+:root[data-sade] .app:not(.dar) .side.side .sb-nav .nv.nv.nv, :root[data-sade] .app:not(.dar) .side.side .sb-act .nv.nv.nv { flex: none; border-radius: 10px !important; font-size: 14px; line-height: 20px; font-weight: 500 !important; letter-spacing: 0; color: var(--muted) !important; background: none !important; box-shadow: none !important; }
+:root[data-sade]:root:root .app.app .side.side .nv.nv.nv svg { color: var(--quiet) !important; }
+:root[data-sade] .app:not(.dar) .side.side .sb-nav > .nv.nv.nv { width: auto !important; align-self: stretch; margin: 0 0 0 21px !important; padding-left: 14px !important; } :root[data-sade] .app:not(.dar) .side .sb-nav > .nv > svg:first-child { display: none; }
+:root[data-sade] .app:not(.dar) .side.side .md-grp > a.nv.nv.ds-on { color: var(--fg) !important; font-weight: 700 !important; } :root[data-sade]:root:root .app.app .side.side .md-grp > a.nv.nv.ds-on svg { color: var(--send) !important; }
+:root[data-sade].ds-ustte .app:not(.dar) .side.side .md-grp > a.nv.nv.ds-on, :root[data-sade]:not(.ds-ustte) .app:not(.dar) .side.side .sb-nav > .nv.nv.nv[aria-current="true"] { background: var(--s-hap) !important; box-shadow: var(--s-hapg) !important; color: var(--fg) !important; font-weight: 700 !important; }
+@media (hover: hover) and (pointer: fine) { :root[data-sade] .app:not(.dar) .side.side .nv.nv.nv:not([aria-current="true"]):hover { background: var(--s-ac) !important; color: var(--fg) !important; } }
+:root[data-sade] .side .md-grp > a:nth-of-type(n+5)::before { content: ""; order: 9; box-sizing: border-box; flex: none; width: 7px; height: 7px; margin: 0 5px 0 auto; border: solid var(--quiet); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform .18s ease-out; } :root[data-sade] .app.dar .side .md-grp > a::before { display: none; }
+:root[data-sade]:not(.ds-ustte) .side .md-grp > a.ds-on::before { transform: rotate(45deg); translate: 0 -2px; } :root[data-sade] .app:not(.dar) .side .md-grp a.nv.ds-yeni::after { margin: 0; }
+:root[data-sade] .app:not(.dar) .side .md-grp > .sb-grp.sb-grp { height: 17px; margin: 0; padding: 0; font-size: 0; border: 0; background: linear-gradient(var(--s-yanc), var(--s-yanc)) 0 8px / 100% 1px no-repeat; }
+/* the open screen's list: one step further in, held by a line, no frame */
+:root[data-sade] .app.app:not(.dar) .side .sb-nav > .nv + :is(.sb-f, .sb-gd), :root[data-sade] .app.app:not(.dar) .side .sb-nav > :is(.sb-f, .sb-gd) { margin: 2px 0 6px 35px !important; padding: 0 0 0 8px !important; border: 0; border-left: 1px solid var(--s-yanc); border-radius: 0; background: none; }
+:root[data-sade] .app:not(.dar) .side.side .sf.sf { padding-left: 8px !important; padding-right: 8px !important; font-size: 13px; line-height: 18px; white-space: normal; text-align: left; border-radius: 8px; } :root[data-sade] .app:not(.dar) .side.side .sf.sf > span { min-width: 0; white-space: normal; overflow: visible; }
+:root[data-sade] .app:not(.dar) .side.side .sf.sf:is([aria-pressed="true"], .on) { background: var(--s-ac) !important; }
+:root[data-sade] .app:not(.dar) .side.side :is(.sb-s, .sb-alt, .sb-ge) { margin-left: 8px; padding-left: 4px; }
+:root[data-sade] .side #pfTema::after, :root[data-sade] .side #tema::after { content: ""; box-sizing: border-box; flex: none; width: 32px; height: 18px; margin-left: auto; border-radius: 9px; border: 1px solid var(--s-yanc); background: radial-gradient(circle at 8px 50%, var(--quiet) 5px, transparent 5.6px) var(--s-hap); } :root[data-sade][data-theme="dark"] .side :is(#pfTema, #tema)::after { background: radial-gradient(circle at 22px 50%, #fff 5px, transparent 5.6px) var(--e2); border-color: transparent; } :root[data-sade] .app.dar .side :is(#pfTema, #tema)::after { display: none; }
+@media (min-width: 900px) {
+  :root[data-sade] .app.app:not(.dar) { --yan: 264px !important; }
+  :root[data-sade] .app.app:not(.dar) .side { padding: 0 12px !important; gap: 0 !important; }
+  :root[data-sade] .app.app:not(.dar) .side .sb-brand { top: 0; margin: 0 -12px 10px !important; height: 63px !important; min-height: 63px !important; border-bottom: 1px solid var(--s-yanc); }
+  :root[data-sade] .app.app:not(.dar) .side .sb-brand img.lg.lg.lg { left: 22px !important; translate: none; top: 19px; }
+  :root[data-sade] .app.app:not(.dar) .side .sb-brand::after { content: ""; position: absolute; right: 12px; top: 16px; width: 30px; height: 30px; border-radius: 9px; box-shadow: var(--s-hapg); background: linear-gradient(45deg, transparent 0) var(--s-hap); }
+  :root[data-sade] .app.app:not(.dar) .side .sb-brand::before { content: ""; position: absolute; z-index: 1; right: 22px; top: 27px; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 0 1.5px 1.5px; transform: rotate(45deg); }
+  :root[data-sade] .app.app:not(.dar) .side.side .nv.nv.nv { height: 32px; min-height: 32px !important; } :root[data-sade] .app.app:not(.dar) .side.side .sb-nav > .nv.nv.nv { height: 29px; min-height: 29px !important; }
+  :root[data-sade] .app.app:not(.dar) .side .sb-nav { gap: 1px !important; padding-bottom: 12px; }
+  :root[data-sade] .app.app:not(.dar) .side .sb-act { margin: auto -12px 0; padding: 8px 12px 12px; gap: 2px !important; }
+  :root[data-sade] .app .side .sb-act.sb-act :is(#tema, #pfTema) { display: flex !important; }
+  :root[data-sade].ds-ustte .app .side .sb-act.sb-act > :not(#tema, #pfTema, #cikis, #dsCikisBtn) { display: none !important; }
+  /* the page: every screen starts in the same place */
+  :root[data-sade] #bugun .b-tb { display: block; position: fixed; z-index: 6; top: 11px; right: 24px; height: auto; padding: 0; border: 0; background: none; } :root[data-sade] #bugun .b-tb > :not(#bTema) { display: none; } :root[data-sade] #bugun #bTema { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--a-yazi); cursor: pointer; } :root[data-sade] #bugun #bTema:hover { background: var(--s-sec); } :root[data-sade] #bTema svg { width: 20px; height: 20px; } :root[data-koyu] #bTema .ay, :root:not([data-koyu]) #bTema .gunes { display: none; }
+  :root[data-sade] #bugun :is(.b-ust, .gn-ust) h1 { position: fixed; z-index: 5; top: 16px; left: calc(var(--sol, 264px) + 24px + var(--geriEn, 0px)); }
+  :root[data-sade] #bugun::before { height: 63px !important; margin-bottom: -63px !important; } :root[data-sade] body .b-ic.b-ic { padding: 72px 24px 48px; } :root[data-sade] #bugun .n-ic { max-width: none; }
+}
+/* ---- ONE SCALE (decision 901): page name 24, number in a tile 24, title of a card or a section 16, text 14, second line 13. No drawn-in letters. */
+:root[data-sade] :is(.mhead .mod.mod.mod, #bugun .b-ust h1, #bugun .gn h1, .pf-fh h1) { font-size: 24px !important; line-height: 32px !important; font-weight: 700 !important; letter-spacing: 0 !important; }
+:root[data-sade] :is(.gn-t strong, .ds-serit > .ds-kutu > b:not(.uz), #vOzet.gb-ev .ds-kutu > b:not(.uz)) { font-size: 24px !important; line-height: 32px !important; letter-spacing: 0 !important; }
+:root[data-sade] :is(#bugun .b-bas h2, #bugun .b-para h2, #bugun .gn h2, .wrap .ds-bas, #vOzet.gb-ev .tz-b > b, .wrap h2.ds-bas, #v .pf-pano h2) { font-size: 16px !important; line-height: 24px !important; font-weight: 700 !important; letter-spacing: 0 !important; }
+:root[data-sade] #bugun :is(.b-cumle, .gn-ust p, .gn button, .b-sat, .b-sat b, .b-sat em, .gn-b p) { font-size: 14px; line-height: 20px; letter-spacing: 0; }
+@media (max-width: 899px) { :root[data-sade] :is(.mhead .mod.mod.mod, #yok #yok) { font-size: 17px !important; line-height: 48px !important; } :root[data-sade] .wrap.wrap .ds-serit.ds-alti { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+/* what the scale check found (olcu.mjs) */
+:root[data-sade] .wrap.wrap :is(.hero > .top > b, .gd-kasa > .top > b, .gd-kasa > span > b, .ds-kutu > b.uz, .lsum .lv > b, .so-h > b, .adm > .tar > b, .tz-c) { font-size: 24px !important; line-height: 32px !important; letter-spacing: 0 !important; } :root[data-sade] .wrap.wrap :is(.lsum .lv > b, .so-h > b, .tz-c, .gd-kasa > span > b) { font-size: 16px !important; line-height: 24px !important; }
+:root[data-sade] .wrap.wrap :is(h2.bolum, h2.baslik, .gd-ust > h2, .ot-ust > h2, .tz-b > h3, .o-eb h2, .o-eb h2 > span, .o-gb h2, .bt > h2 > span:first-child, .pf-dk > strong) { font-size: 16px !important; line-height: 24px !important; font-weight: 700 !important; letter-spacing: 0 !important; }
+:root[data-sade] #bugun :is(.gn-ls b, .gn-ls span, .gn-bl dd) { font-size: 14px; line-height: 20px; }
+:root[data-sade] .pf-av.buyuk { font-size: 16px; }
+@media (max-width: 899px) { :root[data-sade] .wrap.wrap .ds-kutu > b.uz { font-size: min(21px, 12.5cqi) !important; line-height: 30px !important; } }
+/* the theme row says one thing everywhere, its switch says whether it is on */
+:root[data-sade] .side #tema :is(.t-gun) { display: none !important; } :root[data-sade] .side #tema .t-gece { display: inline-flex !important; }
+@media (min-width: 900px) {
+  :root[data-sade] .wrap #vAsis .ds-serit.ds-serit, :root[data-sade] .wrap .as-ozet .ds-serit.ds-serit { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  /* Omnichannel: the same top row as the others */
+  :root[data-sade][data-mod="omni"]:not(.ds-ustte) .app .mhead.mhead { height: 63px; min-height: 63px; } :root[data-sade][data-mod="omni"] .app .mhead.mhead > .sag { margin-left: auto; } :root[data-sade][data-mod="omni"] .app .mhead > .o-marka { display: none !important; }
+  /* Numara Taşıma breathes: taller rows, wider tiles, the parts further apart */
+  :root[data-sade][data-mod="tasima"] .wrap.wrap #list > .row:not(.acik) > .rh { padding-top: 17px; padding-bottom: 17px; } :root[data-sade][data-mod="tasima"] .wrap.wrap .ds-kutu { padding: 18px 20px; } :root[data-sade][data-mod="tasima"] .wrap.wrap #vOzet:not([hidden]) { gap: 20px; }
+}
+:root[data-sade] .side #temaYaz { font-size: 0 !important; } :root[data-sade] .side #temaYaz::before { content: "Gece Modu"; font-size: 14px; }
+/* an opened firm is a card of its own inside the list, so it does not run into the rows around it */
+:root[data-sade] .wrap.wrap .list > .row.acik { margin: 10px; border-radius: 16px !important; background: var(--s-parla) !important; box-shadow: 0 0 0 1.5px var(--e2), 0 10px 26px rgb(15 23 42 / .10) !important; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) .wrap.wrap .list > .row.acik { box-shadow: 0 0 0 1.5px var(--e2), 0 12px 30px rgb(0 0 0 / .35) !important; }
+@media (max-width: 899px) { :root[data-sade] .wrap.wrap .list > .row.acik { margin: 8px; } }
+/* numbers end in one column and arrows stand in one column, whatever the depth of the row */
+:root[data-sade] .app:not(.dar) .side.side .sf.sf { padding-right: 10px !important; } :root[data-sade] .app:not(.dar) .side.side .sf.sf > em { margin-right: 16px !important; } :root[data-sade] .app:not(.dar) .side.side .sf.sf:has(> :is(.ok, .ok2)) > em { margin-right: 0 !important; } :root[data-sade] .app:not(.dar) .side.side .sf.sf > :is(.ok, .ok2) { margin: 0 0 0 8px !important; } :root[data-sade] .app:not(.dar) .side.side .sb-nav > .nv.nv > .ok { margin: 0 0 0 8px !important; } :root[data-sade] .app:not(.dar) .side.side .sb-nav > .nv.nv { padding-right: 10px !important; gap: 0 !important; } :root[data-sade] .app:not(.dar) .side.side .sb-nav > .nv.nv > em { margin-left: auto !important; margin-right: 0 !important; } :root[data-sade] .app:not(.dar) .side.side .sb-nav > .nv.nv:not(:has(> .ok)) > em { margin-right: 16px !important; }
+:root[data-sade] .app:not(.dar) .side.side .sf.sf { gap: 0 !important; } :root[data-sade] .app:not(.dar) .side.side .sf.sf > span { padding-right: 8px; }
+:root[data-sade] .app:not(.dar) .side.side .sb-gd .sf.sf > em { padding-right: 0 !important; } :root[data-sade] .app:not(.dar) .side.side .sb-gd :is(div, #sbGdBek) { padding-right: 0; }
+:root[data-sade] .side #sbGdBek { background: none; color: var(--bad); font-size: 13px; font-weight: 700; }

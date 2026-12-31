@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#0f1535">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
 <script>/* Klasik / Sade (decision 882) */ window.dsGorunum = (y) => { try { if (y) localStorage.setItem('dsGorunum', y); document.documentElement.toggleAttribute('data-sade', localStorage.getItem('dsGorunum') === 'sade'); } catch {} }; dsGorunum(); addEventListener('storage', (e) => { if (e.key === 'dsGorunum') dsGorunum(); });</script>
-<link rel="stylesheet" href="kalip.css?v=226">
-<script src="adlar.js?v=226" defer></script>
+<link rel="stylesheet" href="kalip.css?v=227">
+<script src="adlar.js?v=227" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -105,6 +105,7 @@
   #dsGeri span { font-weight: 400; color: var(--a-soluk); } #dsGeri:hover { border-color: var(--vurgu); } #dsGeri:focus-visible { outline: 2px solid #896eef; outline-offset: 2px; } #dsGeri[hidden] { display: none; }
   /* Omnichannel has no side menu and a taller top bar (approved layout, 23 Dec 2026): Geri sits in that bar; a drawer open in the page dims it too */
   @media (min-width: 900px) { body[data-mod="omni"]:not(.bugunAcik) #dsGeri { top: 21px; left: 24px; height: 40px; padding: 8px 18px 8px 12px; font-weight: 500; font-size: 14px; box-shadow: none; } }
+  @media (min-width: 900px) { :root[data-sade] body[data-mod="omni"]:not(.bugunAcik) #dsGeri { left: calc(var(--sol, 264px) + 20px); top: 14px; height: 36px; padding: 8px 16px 8px 12px; } }
   @media (min-width: 900px) { body.omniMenu[data-mod="omni"]:not(.bugunAcik) #dsGeri { visibility: hidden; } }
   body.omniPerde:not(.bugunAcik) #dsGeri { opacity: .3; pointer-events: none; }
   body.geriVar .b-ic { padding-top: 68px; } @media (min-width: 900px) { body.geriVar #bugun::before { content: ""; display: block; position: sticky; top: 0; z-index: 4; height: 58px; margin-bottom: -58px; background: var(--zemin); pointer-events: none; } }
@@ -338,7 +339,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 226;
+  const SURUM = 227;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -404,7 +405,7 @@
     let det = '', dAd = ''; try { det = bugunMu() ? '' : acik.contentWindow.dsDetay(); dAd = det === 'kart' && acik.contentWindow.dsDetayAd ? acik.contentWindow.dsDetayAd() : ''; } catch {}   // a page may name where its Geri leads (Omnichannel's e-mail view)
     const son = iz[iz.length - 1], yazi = det === 'form' ? '' : dAd ? dAd : det === 'pencere' ? 'Kapat' : det || (son && son.d) ? 'Listeye Dön' : son ? 'Geri' + (son.k === (simdi() || {}).k ? '' : '|' + (YER[son.k] || '')) : omniMu() ? 'Geri' : ''; // no module name when Geri stays inside the module shown beside it; Omnichannel always has Geri (its menu is closed)
     if (geriD.dataset.y === yazi) return; geriD.dataset.y = yazi; geriD.hidden = !yazi; document.body.classList.toggle('geriVar', !!yazi);
-    const [a, b] = yazi.split('|'); geriD.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' + a + (b ? '<span>' + b + '</span>' : '');
+    const [a, b] = yazi.split('|'); geriD.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' + a + (b ? '<span>' + b + '</span>' : ''); document.body.style.setProperty('--geriEn', (yazi && geriD.offsetWidth ? geriD.offsetWidth + 14 : 0) + 'px');   // the screen's name stands beside it
   };
   // came here from a list window: go straight back to that list, not first to the closed card
   const detayKapat = () => { try { const s = iz[iz.length - 1]; return !bugunMu() && !(s && s.d && acik.contentWindow.dsDetay() === 'kart') && acik.contentWindow.dsDetayKapat(); } catch { return false; } };

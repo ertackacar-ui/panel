@@ -138,7 +138,7 @@
         ? '<span class="nv" style="opacity:.55;cursor:default" title="' + m.ad + ': hazırlanıyor">' + ic(m.i) + '<span>' + m.ad + '</span><em>Yakında</em></span>'
         : '<a class="nv"' + (m.yonetici ? ' data-yon' + (rolYon() ? '' : ' hidden') : '') + ' data-md="' + k + '" href="' + m.href + '" title="' + m.ad + '" style="text-decoration:none' + '' + '"' + (m.yeni ? ' target="_blank" rel="noopener"' : '') + '>' + ic(m.i) + '<span>' + m.ad + '</span></a>')).join('') +
       '<div class="sb-grp" aria-hidden="true">' + ({ portfoy: 'Portföy', tasima: 'Numara Taşıma', omni: 'Omnichannel' }[sayfa] || 'Tahsilat') + '</div>';
-    nav.prepend(kutu); { const mad = document.createElement('div'); mad.className = 'ds-mad'; mad.setAttribute('aria-hidden', 'true'); kutu.after(mad); }   // Sade's two-part menu: the open module's name over its own rows (decision 899)
+    nav.prepend(kutu);
     // A link to a screen of the page we are already on switches the screen instead of reloading.
     kutu.addEventListener('click', (e) => {
       const a = e.target.closest('a[data-md]'), m = a && MOD[a.dataset.md];
@@ -516,7 +516,7 @@
     const k = bugunAcik || simdiki();
     document.querySelectorAll('.md-grp a[data-md]').forEach((a) => { const ac = MOD[a.dataset.md].k === k; a.classList.toggle('ds-on', ac); if (ac && a.classList.contains('ds-yeni')) a.classList.remove('ds-yeni'); }); // a remove() that changes nothing still counts as a mutation and would call this again without end
     if (document.documentElement.classList.contains('ds-ustte') !== (k === 'bugun' || k === 'not' || k === 'genel' || k === 'asistan')) document.documentElement.classList.toggle('ds-ustte');
-    const mod = document.querySelector('.mhead .mod'), md = simdiki(), mad = document.querySelector('.ds-mad'); if (document.documentElement.dataset.mod !== md) document.documentElement.dataset.mod = md; if (mad && mad.textContent !== AD[md]) mad.textContent = AD[md];
+    const mod = document.querySelector('.mhead .mod'), md = simdiki(); if (document.documentElement.dataset.mod !== md) document.documentElement.dataset.mod = md;
     if (mod && (k === 'asistan' || (sayfa === 'tahsilat' && mod.textContent === 'Asistan'))) { const ad = AD[k]; if (mod.textContent !== ad) mod.textContent = ad; }
     if (mod && ['portfoy', 'tasima'].includes(sayfa)) { const ad = window.dsEkranAdi() || AD[simdiki()]; if (mod.textContent !== ad) mod.textContent = ad; }
     if (kabuk && !bugunAcik && window.frameElement && window.frameElement.classList.contains('acik')) {
