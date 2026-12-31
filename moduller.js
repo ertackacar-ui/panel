@@ -416,7 +416,7 @@
   // browser's yellow tip is taken off: it stayed behind over the rows above (owner, 31 Dec 2026, decision 894)
   document.addEventListener('mouseover', (e) => {
     const n = e.target.closest && e.target.closest('.side .nv'); if (!n) return; const ad = (n.querySelector('span') || n).textContent.trim();
-    if (document.querySelector('.app.dar') && !document.getElementById('fy')) { if (!n.title) n.title = n.dataset.t || ad; } else if (n.title) { n.dataset.t = n.title; if (!ad) n.setAttribute('aria-label', n.title); n.removeAttribute('title'); }
+    if (n.title) { n.dataset.t = n.title; if (!ad) n.setAttribute('aria-label', n.title); n.removeAttribute('title'); }
   }, true);
   // An open firm card always has a "← Geri" button at its top, as Portföy's cards do (owner, 14 Dec 2026).
   // Tahsilat and Numara Taşıma open a card in place (.row.acik) and redraw their lists, so the button is put back after every redraw.
@@ -604,6 +604,18 @@
   const adlarYukle = () => { if (document.getElementById('ds-adlar')) return; const s = document.createElement('script'); s.id = 'ds-adlar'; s.src = 'adlar.js?v=' + ((document.currentScript && document.currentScript.src.split('v=')[1]) || (document.querySelector('script[src*="moduller.js"]') || { src: '' }).src.split('v=')[1] || '0'); document.head.appendChild(s); };
   // A long drop-down (30 or more choices, in practice the firm lists) opens with a search box (decision 908, owner: "Firma seçemiyorum"; 374 names could only
   // be scrolled). The select itself stays: it shows the choice, it is what the form sends, and it gets 'input' and 'change' as if picked by hand.
+  // The folded menu shows icons only: the name stands beside the icon at once, on hover, on a press and with the keyboard (owner, 31 Dec 2026, decision 918).
+  // It is drawn in the shell, because Bugün and the other shell screens lie over this page to the right of the menu.
+  const menuAdi = () => { let e = null, son = null; const gizle = () => { if (e) e.remove(); e = son = null; };
+    const goster = (n) => { const app = document.querySelector('.app'); if (!n || !app || !app.classList.contains('dar') || app.classList.contains('mAcik') || innerWidth < 900 || (n.dataset.fy && document.querySelector('#' + n.dataset.fy + ' .sf') && !document.documentElement.classList.contains('ds-ustte'))) return gizle(); if (n === son && e && e.isConnected) return; gizle(); son = n;
+      let D = document, dx = 0, dy = 0; try { if (window.frameElement) { const r = window.frameElement.getBoundingClientRect(); D = parent.document; dx = r.left; dy = r.top; } } catch (x) { D = document; }
+      const duz = (x) => { const c = x.cloneNode(true); c.querySelectorAll('em, svg, .ok, img').forEach((y) => y.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); }, ad = duz(n) || n.getAttribute('aria-label') || n.dataset.t || '', ust = n.closest('.sb-nav') && document.querySelector('.md-grp > a.nv.ds-on'), sayi = (n.querySelector('em') || {}).textContent || ''; if (!ad) return;
+      e = D.createElement('div'); e.className = 'ds-adi'; e.setAttribute('aria-hidden', 'true'); const b = D.createElement('b'); b.textContent = ad; if (ust && !document.documentElement.classList.contains('ds-ustte')) { const k = D.createElement('span'); k.textContent = duz(ust); e.append(k); } e.append(b); if (/^\d+$/.test(sayi.trim()) && +sayi) { const m = D.createElement('i'); m.textContent = sayi.trim(); e.append(m); }
+      Object.assign(e.style, { position: 'fixed', zIndex: 2147483000, pointerEvents: 'none', display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 12px', borderRadius: '10px', background: '#0F1C2E', color: '#fff', border: '1px solid rgb(255 255 255 / .16)', boxShadow: '0 8px 24px rgb(15 28 46 / .28)', font: '500 14px/20px "Google Sans", sans-serif', whiteSpace: 'nowrap' }); const k = e.querySelector('span'); if (k) k.style.color = '#B6C2D6'; b.style.fontWeight = 700; const m = e.querySelector('i'); if (m) Object.assign(m.style, { fontStyle: 'normal', color: '#B6C2D6' });
+      D.body.append(e); const r = n.getBoundingClientRect(); e.style.left = dx + r.right + 10 + 'px'; e.style.top = dy + r.top + r.height / 2 - e.offsetHeight / 2 + 'px'; };
+    const bul = (x) => x && x.closest && x.closest('.side .nv, .side .ds-kisi');
+    document.addEventListener('mouseover', (x) => goster(bul(x.target))); document.addEventListener('pointerdown', (x) => { const n = bul(x.target); if (n) goster(n); }, true); document.addEventListener('focusin', (x) => { const n = bul(x.target); if (n && n.matches(':focus-visible')) goster(n); else if (!n) gizle(); });
+    document.documentElement.addEventListener('mouseleave', gizle); document.addEventListener('scroll', gizle, true); addEventListener('blur', gizle); addEventListener('resize', gizle); new MutationObserver(() => { const app = document.querySelector('.app'); if (e && (!app || !app.classList.contains('dar'))) gizle(); }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] }); };
   let kisaAc = null;   // the same list without its search box, for a field that has no room under it (decision 914)
   const uzunListe = () => { let kap = null, sel = null, L = [], ne = 0, ilk = null;
     const duz = (s) => s.toLocaleLowerCase('tr-TR').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, ''), uzun = (s) => s && !s.disabled && !s.multiple && s.options.length >= 30;
@@ -651,6 +663,6 @@
         else if (!f && h && +h[1] >= 16 && +h[1] <= 24) k.style.setProperty('line-height', `max(${h[1]}px, var(--ysat, 0px))`, k.style.getPropertyPriority('line-height')); }
       if (k.cssRules && k.cssRules.length) yuru(k.cssRules); } };
     for (const s of document.styleSheets) try { yuru(s.cssRules); } catch {} };
-  const basla = () => { uzunListe(); listeYeri(); ayIsareti(); kur(); gorDugme(); ustGrup(); kisiCiz(); gorunum(); document.head.appendChild(st3); adlarYukle(); harfKur(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); telefonBoyu(); if (document.readyState !== 'complete') addEventListener('load', telefonBoyu, { once: true }); };
+  const basla = () => { uzunListe(); listeYeri(); menuAdi(); ayIsareti(); kur(); gorDugme(); ustGrup(); kisiCiz(); gorunum(); document.head.appendChild(st3); adlarYukle(); harfKur(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); telefonBoyu(); if (document.readyState !== 'complete') addEventListener('load', telefonBoyu, { once: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();

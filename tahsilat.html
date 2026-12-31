@@ -96,12 +96,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=233"></script>
+<script src="moduller.js?v=234"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=233">
+<link rel="stylesheet" href="kalip.css?v=234">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -3821,13 +3821,14 @@ function araCiz(){ const q=$('araQ').value.trim(), L=araBul(q);
     const ad=nv.dataset.t||(nv.querySelector('span')||{}).textContent||'', kap=SUB[nv.dataset.v]&&$(SUB[nv.dataset.v]); let h='<b class="fy-b">'+esc(ad)+'</b>';
     if(kap){ const r=(b)=>{ const e=(b.querySelector('em')||{}).textContent||''; return '<button type="button" class="fy-r'+(b.getAttribute('aria-pressed')==='true'?' on':'')+'" data-fi="'+KP.push(b)+'"><span>'+esc((b.querySelector('span')||b).textContent)+'</span>'+(e?'<em>'+esc(e)+'</em>':'')+'</button>'; }; KP.length=0;
       [...kap.querySelectorAll('.sf')].forEach(b=>{ if(b.classList.contains('sf-g')) h+='<i class="fy-g">'+esc((b.querySelector('span')||b).textContent)+'</i>'; else h+=r(b); }); }
+    if(!kap||!kap.querySelector('.sf')){ if(fy) fy.hidden=true; return; }   // a plain row is named by menuAdi() in moduller.js (decision 918)
     if(!fy){ fy=document.createElement('div'); fy.id='fy'; document.body.appendChild(fy); fy.addEventListener('mouseenter',()=>clearTimeout(kpt)); fy.addEventListener('mouseleave',kapat);
       fy.addEventListener('click',e=>{ const b=e.target.closest('[data-fi]'); if(!b) return; const o=KP[b.dataset.fi-1]; fy.hidden=true; if(o) o.click(); }); }
     fy.innerHTML=h; fy.hidden=false; const R=nv.getBoundingClientRect(); fy.style.left=(R.right+8)+'px'; fy.style.top='0px';
     const H=fy.offsetHeight; fy.style.top=Math.max(8,Math.min(R.top+R.height/2-22,innerHeight-H-8))+'px'; }
   const KP=[];
   function kapat(){ clearTimeout(kpt); kpt=setTimeout(()=>{ if(fy) fy.hidden=true; if(kaynak&&kaynak.dataset.t) kaynak.title=kaynak.dataset.t; },180); }
-  document.querySelectorAll('.side .nv').forEach(n=>{ n.addEventListener('mouseenter',()=>ac(n)); n.addEventListener('focus',()=>ac(n)); n.addEventListener('mouseleave',kapat); n.addEventListener('blur',kapat); n.addEventListener('click',()=>{ if(fy) fy.hidden=true; }); });
+  document.querySelectorAll('.side .nv').forEach(n=>{ if(SUB[n.dataset.v]) n.dataset.fy=SUB[n.dataset.v]; n.addEventListener('mouseenter',()=>ac(n)); n.addEventListener('focus',()=>ac(n)); n.addEventListener('mouseleave',kapat); n.addEventListener('blur',kapat); n.addEventListener('click',()=>{ if(fy) fy.hidden=true; }); });
 }
 /* VPN kısıtlama: firma sahibi firmaları listeye alır, seçili firmalar tek WhatsApp mesajıyla VPN sorumlusuna (Ayarlar: vpnTel) gider.
    Veri kartta: m.vpn = { d: 'kisilacak' | 'kisildi' | 'acilacak' | '', t, y: { d, t } }  (y = VPN sorumlusuna gönderildi). Ödeme gelince (borç 0) kısıtlanacak/kısıtlanan firma Açılacaklar'a düşer. */
