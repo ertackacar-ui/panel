@@ -1124,3 +1124,21 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
   :root[data-sade] #bugun .gn-dort > .gn-t.gn-t > span { font-size: var(--y14, 14px); line-height: 24px; }
   :root[data-sade] .wrap.wrap input#araQ#araQ, :root[data-sade] #bugun #takYeni#takYeni, :root[data-sade] #bugun .n-yeni .n-ekle .ust input#notYeni#notYeni { height: 44px !important; min-height: 44px; font-size: var(--y14, 16px) !important; }
 }
+/* ==== The owner's palette (1 Jan 2027, decision 937): every ground, accent and chart colour of Sade is one of the named colours below; greys between them are mixed from navy and white.
+   Day: plain white page (owner: "beyaz yap"), white cards with a clear edge and a soft shadow, white menu, navy ink. Night: the navy family, unchanged page. Lighter inks for small text at night stay, the palette's blue is too dark to read there. ==== */
+:root[data-sade] {
+  --cream: #FDFAF3; --cream-brand: #FCF9F2; --white: #FFFFFF; --powder-white: #FAEAEA;
+  --navy: #0F1C2E; --navy-night: #0E1B2E; --navy-deep: #101A33; --navy-card: #182942;
+  --brand-blue: #5170FF; --gradient-blue: #5470FE; --gradient-purple: #A66CE6; --gradient-pink: #FF66C4;
+  --turquoise: #00F5D4; --cyan: #00BBF9; --royal-blue: #4361EE; --purple: #9B5DE5; --pink: #F15BB5;
+  --gradient-brand: linear-gradient(90deg, #5470FE 0%, #A66CE6 50%, #FF66C4 100%); --gradient-electric-dream: linear-gradient(180deg, #00F5D4 0%, #00BBF9 25%, #4361EE 50%, #9B5DE5 75%, #F15BB5 100%);
+}
+:root[data-sade]:root:root:root:root:root:not([data-theme="dark"], [data-koyu]) {
+  --bg: var(--white) !important; --zemin: var(--white) !important; --fg: var(--navy) !important; --a-yazi: var(--navy) !important; --line: #E1E5EE !important; --a-cizgi: #E1E5EE !important; --idle-soft: #F2F4F9 !important; --a-yumusak: #F2F4F9 !important;
+  --gecis: linear-gradient(100deg, var(--royal-blue) 25%, #6E60EA) !important; --s-gol: 0 0 0 1px #E1E5EE, 0 12px 26px -18px rgb(15 28 46 / .28); --s-kn: #D9DEE9; --s-yanc: #E1E5EE; --s-parla: #F5F7FD; --s-cubuk: #D5DAE5; --s-mn: var(--navy);
+  --s-zem: none;
+}
+@media (min-width: 900px) { :root[data-sade]:root:root:root:root:root:not([data-theme="dark"], [data-koyu]) :is(body:not(:has(> iframe)), #bugun), :root[data-sade]:root:root:root:root:root:not([data-theme="dark"], [data-koyu]) .wrap:not(:has(.o-pan)) > .mhead.mhead::before, :root[data-sade]:root:root:root:root:root:not([data-theme="dark"], [data-koyu]) #bugun::before { background-color: var(--white) !important; } }
+@media (max-width: 899px) { :root[data-sade]:root:root:root:root:root:not([data-theme="dark"], [data-koyu]) :is(body:not(:has(> iframe)), #bugun) { background-image: none !important; background-color: var(--white) !important; } :root[data-sade]:root:root:root:root:root:not([data-theme="dark"], [data-koyu]) :is(.mhead.mhead, .b-tb) { background: var(--white) !important; } }
+:root[data-sade]:root:root:root:root:root:is([data-theme="dark"], [data-koyu]) { --e2: var(--brand-blue); --e3: var(--gradient-purple); --tk1: var(--cyan) !important; --tk2: var(--gradient-purple) !important; --vurgu: var(--cyan) !important; --s-yan: var(--navy-card); --s-ky: var(--navy-card); }
+:root[data-sade]:root:root:root:root:root:is([data-theme="dark"], [data-koyu]) #vTal#vTal button.onr { color: var(--send) !important; }
