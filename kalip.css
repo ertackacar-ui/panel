@@ -555,11 +555,6 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 :root[data-sade] :is(.gd-ust, .ihead) h2.ayni { display: none; }
 @media (max-width: 899px) { .wrap.wrap .tkv.tkv .g .t { font-size: 12px !important; letter-spacing: -.02em !important; } }
 @media (min-width: 1100px) {
-  /* Hatırlatma: the four steps of the month in one line */
-  :root[data-sade] .wrap #tkKart.adimlar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-  :root[data-sade] .wrap.wrap #tkKart > .adm.adm { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 18px 20px; position: relative; } :root[data-sade] #tkKart .tar.tar { display: flex; flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 6px; width: auto; text-align: left; } :root[data-sade] #tkKart .tar b { font-size: 28px; line-height: 34px; }
-  :root[data-sade] #tkKart .bs { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; } :root[data-sade] #tkKart .tz-o.tz-o { position: absolute; right: 20px; top: 28px; } :root[data-sade] #tkKart .bt.bt { width: 100%; min-width: 0; margin-top: auto; flex-wrap: wrap; justify-content: flex-start; } :root[data-sade] #tkKart .bt:not(:has(.ana)) { display: none; } :root[data-sade] #tkKart .ac > .bt.bt { display: flex; }
-  :root[data-sade] .wrap.wrap #tkKart > .adm.on { box-shadow: inset 0 0 0 1.5px var(--e2), var(--s-gol); background: var(--s-sec); } :root[data-sade] #tkKart pre { white-space: pre-wrap; margin: 0; max-height: none !important; border: 0; border-radius: 12px; background: var(--idle-soft); padding: 12px 14px; } :root[data-sade] .wrap #tkKart.adimlar:has(pre:not([hidden])) { align-items: start; }
   /* Takvim: the chosen day beside the calendar */
   :root[data-sade] .wrap #tkvKart:not(.bosay) { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 12px 24px; } :root[data-sade] #tkvKart:not(.bosay) > * { grid-column: 1; }
   :root[data-sade] #tkvKart:not(.bosay) > #tkvGun { grid-column: 2; grid-row: 1 / span 3; height: 0; min-height: 100%; overflow: auto; box-sizing: border-box; padding: 14px 18px; border-radius: 16px; background: var(--idle-soft); }
@@ -832,7 +827,7 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 @media (max-width: 899px) { :root[data-sade]:not([data-theme="dark"], [data-koyu]) :is(body:not(:has(> iframe)), #bugun) { background-image: linear-gradient(180deg, #ECEFFE, rgb(236 239 254 / 0) 420px) !important; } :root[data-sade]:not([data-theme="dark"], [data-koyu]) :is(.mhead.mhead, .b-tb) { background: #ECEFFE !important; } }
 @media (min-width: 900px) { :root[data-sade]:not([data-theme="dark"], [data-koyu]) .app .wrap:not(:has(.o-pan)) > .mhead.mhead::before { background-attachment: scroll !important; background-size: 100vw 100vh !important; background-position: calc(-1 * var(--yan, 264px)) 0 !important; background-repeat: no-repeat !important; } } /* a sticky strip does not follow "fixed": the same ground, moved by hand */
 /* the menu reads clearly: full ink, a module that holds screens is bold */
-:root[data-sade] { --s-mn: #161D31; --s-mi: #3F4A68; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) { --s-mn: #DCE4F1; --s-mi: #B6C2D6; }
+:root[data-sade] { --s-mn: #161D31; --s-mi: #3F4A68; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) { --s-mn: #F1F5FB; --s-mi: #FFFFFF; }
 :root[data-sade]:root .app .side.side :is(.sb-nav, .sb-act) .nv.nv.nv, :root[data-sade]:root .app .side.side .sf.sf.sf { color: var(--s-mn) !important; }
 :root[data-sade]:root:root:root .app.app .side.side .nv.nv.nv:not(.ds-on) svg { color: var(--s-mi) !important; }
 :root[data-sade]:root .app .side.side .md-grp > a.nv.nv.nv:nth-of-type(n+5) { font-weight: 700 !important; color: var(--fg) !important; }
@@ -878,7 +873,7 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 
 /* ==== the menu on one grid, and "where am I" (owner, 31 Dec 2026, decision 913): the logo stands in the middle of its box; every row has the same width, every text begins at 52px, every
    arrow is the same size in the same column. The open screen, and the row under the pointer, are filled (":is(.app, #_)" lends the weight of an id: the open list's title rule carries one): the logo's gradient at night, the dark of "santral" by day. ==== */
-:root[data-sade] { --s-dolu: #0F1C2E; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) { --s-dolu: linear-gradient(90deg, #4660F0, #8B4FDB 55%, #C23F8B); }
+:root[data-sade] { --s-dolu: #0F1C2E; } :root[data-sade]:is([data-theme="dark"], [data-koyu]) { --s-dolu: #4361EE; }   /* plain, no gradient (owner, 1 Jan 2027) */
 :root[data-sade]:root:root:root :is(.app, #_):not(.dar) .side.side .sb-nav > .nv.nv.nv { margin-left: 0 !important; padding-left: 40px !important; }
 :root[data-sade]:root:root:root :is(.app, #_):not(.dar) .side.side .sb-nav > :is(.sb-f, .sb-gd) { margin-left: 42px !important; }
 :root[data-sade]:root:root:root :is(.app, #_):not(.dar) .side.side .sf.sf.sf { padding-right: 14px !important; }
@@ -1173,3 +1168,85 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 :root:root:root:root:is([data-theme="dark"], [data-koyu]) .app.app .side.side .md-grp a.nv.nv.nv[style] svg { color: var(--ik, var(--quiet)) !important; }
 /* labels: a clear ground and light ink, as readable as by day */
 :root:root:root:root:root:root:is([data-theme="dark"], [data-koyu]) { --e-d: 30%; --e-dolgu-s: 30%; }
+/* ==== ONE LAYOUT (decision 975, moduller/EKRAN-STANDARDI.md; owner, 1 Jan 2027: "hep her bir ekran aynı olmalı") ====
+   Four patterns: overview, list, card at the right, form window. What a screen shows is its own; how it stands is only here. */
+/* the list */
+.wrap.wrap .ds-tl.ds-tl { border: 0; border-radius: var(--ds-r, 18px); background: var(--surface); box-shadow: var(--s-gol); overflow: hidden; }
+.wrap.wrap .ds-tl .tbl { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; }
+.wrap.wrap .ds-tl thead th { position: static; height: 40px; padding: 0 12px; text-align: left; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); background: none; border-bottom: 1px solid var(--line); }
+.wrap.wrap .ds-tl thead th:nth-child(1) { width: 32%; padding-left: 64px; } .wrap.wrap .ds-tl thead th:nth-child(2) { width: 22%; } .wrap.wrap .ds-tl thead th:nth-child(4) { width: 17%; } .wrap.wrap .ds-tl thead th.okh { width: 44px; } .wrap.wrap .ds-tl :is(th, td).n { text-align: right; }
+.wrap.wrap .ds-tl tbody td { box-sizing: border-box; height: 60px; padding: 9px 12px; border: 0; vertical-align: middle; white-space: normal; overflow-wrap: anywhere; font-size: 14px; line-height: 20px; color: var(--fg); background: none; }
+.wrap.wrap .ds-tl tbody tr + tr > td { border-top: 1px solid var(--line); }
+.wrap.wrap .ds-tl tbody tr:is([data-m], [data-c], [data-iskart], [data-saday], [data-steklif], [data-ssv], [data-surun], [data-orac], [data-git], [data-kmpf]) { cursor: pointer; } .wrap.wrap .ds-tl tbody tr:is([data-m], [data-c], [data-iskart], [data-saday], [data-steklif], [data-ssv], [data-surun], [data-orac], [data-git], [data-kmpf]):hover > td { background: var(--s-parla); }
+.wrap.wrap .ds-tl td.fa { position: relative; min-width: 0; padding-left: 64px; } .ds-tl td.fa > .pf-av { position: absolute; left: 18px; top: 50%; translate: 0 -50%; } .pf-av.pf-av { width: 34px; height: 34px; border-radius: 10px; font-size: 12px; }
+.ds-tl td.fa > span:last-child { display: block; min-width: 0; } .ds-tl td.fa b { font-weight: 700; } .ds-tl .pf-alt, .ds-tl td small { display: block; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--muted); } .ds-tl td.te small { display: inline; } .ds-tl .gec { color: var(--bad) !important; font-weight: 500; }
+.ds-tl td.tb b { font-weight: 500; } .ds-tl td.tb .pf-yol { margin-top: 6px; max-width: 220px; } .ds-tl td.ay b { font-weight: 700; font-variant-numeric: tabular-nums; } .ds-tl td.okh { padding-left: 0 !important; }
+.ds-tl td.okh .ok { display: block; width: 8px; height: 8px; margin: 0 4px 0 auto; border: solid var(--quiet); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.wrap.wrap .ds-tl .ds-tlg > td { height: 44px; padding: 10px 18px; background: var(--idle-soft); } .ds-tlg > td > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; } .ds-tlg :is(b, .ds-bag) { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--fg); text-align: left; } .ds-tlg .ds-dugme { margin-left: auto; }
+.wrap.wrap .ds-tl td.empty { height: 88px; text-align: center; color: var(--muted); }
+.ds-bolum .ds-tl.ds-tl.ds-tl { box-shadow: none; border-radius: 0; background: none; } .ds-bolum .ds-tl .tbl thead th:first-child { padding-left: 46px !important; } .ds-bolum .ds-tl td.fa { padding-left: 46px !important; } .ds-bolum .ds-tl td.fa > .pf-av { left: 0; }
+@media (max-width: 899px) {
+  .ds-tl.ds-tl :is(.tbl, tbody) { display: block; width: 100%; } .ds-tl.ds-tl thead { display: none; }
+  .wrap.wrap .ds-tl tbody tr { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 16px; align-items: start; } .wrap.wrap .ds-tl tbody tr + tr { border-top: 1px solid var(--line); }
+  .wrap.wrap .ds-tl tbody td.td, .wrap.wrap .ds-tl tbody td { display: block; height: auto; padding: 0 !important; border: 0 !important; min-width: 0; }
+  .wrap.wrap .ds-tl td.fa { display: contents; } .ds-tl td.fa > .pf-av { position: static; translate: none; grid-row: 1 / span 2; } .ds-tl td.fa > span:last-child { grid-column: 2; }
+  .wrap.wrap .ds-tl td.ay { grid-column: 3; grid-row: 1; max-width: 42vw; } .wrap.wrap .ds-tl td:is(.te, .tb) { grid-column: 2 / -1; } .wrap.wrap .ds-tl td:is(.te, .tb):not(:empty) { padding-top: 6px !important; } .ds-tl td:is(.te, .tb):empty, .ds-tl td.okh { display: none !important; }
+  .wrap.wrap .ds-tl tbody tr.ds-tlg { display: block; padding: 10px 16px; background: var(--idle-soft); } .wrap.wrap .ds-tl tr.bos { display: block; } .wrap.wrap .ds-tl td.empty { padding: 24px 0 !important; }
+}
+/* the filter row: one height, the main button always last at the right */
+.wrap.wrap .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0; } .wrap.wrap .bar > #q { flex: 1 1 260px; min-width: 0; } .wrap.wrap .bar:not(:has(> #q)) > .ds-dugme:first-of-type { margin-left: auto; }
+@media (max-width: 899px) { .wrap.wrap .bar > #q { flex: 1 0 100%; } .wrap.wrap .bar > select { flex: 1 1 40%; width: auto !important; min-width: 0; } .wrap.wrap .bar > .ds-dugme { flex: 1 1 auto; margin-left: 0 !important; } }
+/* the card: always from the right, one width, one inner order */
+@media (min-width: 900px) {
+  #v .pf-yan.pf-yan, :root[data-sade] .wrap.wrap #list > .ny > .row.acik { width: min(760px, calc(100vw - 80px)); }
+  #v .pf-yan.pf-yan { padding: 0 28px 28px; background: var(--s-parla, var(--surface)); } #v .pf-yan > .pf-geri { display: none; }
+  #v .pf-yan > :not(.pf-yk, .pf-geri) { margin-top: 16px; }
+  dialog.ds-yan[id][id][id] { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(760px, calc(100vw - 80px)); height: 100dvh; max-height: none; border: 0; border-left: 1px solid var(--line); border-radius: 0; box-shadow: -24px 0 70px rgb(15 28 46 / .22); animation: pf-yan .3s cubic-bezier(.23, 1, .32, 1); background: var(--s-parla, var(--surface)); }
+  dialog.ds-yan[id][id] > .dlg { min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 20px 28px 0; } dialog.ds-yan[id][id] > .dlg > :last-child { margin: auto -28px 0 !important; padding: 12px 28px; background: inherit; } dialog.ds-yan[id][id] > .dlg > h3:first-of-type { font-size: 20px !important; line-height: 28px; }
+  #v .pf-yan .pf-fh { margin-top: 0 !important; } #v .pf-yan .pf-fh.pf-fh { padding: 20px 56px 16px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none !important; background: none !important; }
+  #v .pf-yan .pf-fh h1 { font-size: 20px; line-height: 28px; font-weight: 700; } #v .pf-yan .pf-fh .pf-av.buyuk { width: 48px; height: 48px; border-radius: 14px; font-size: 16px; }
+  #v .pf-yan .pf-fh .ust { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; } #v .pf-yan .pf-fh .pf-ak { justify-content: flex-start; flex-wrap: wrap; gap: 8px; margin-right: -56px; } #v .pf-yan .pf-fh .pf-ak .ds-dugme { min-height: 34px; padding: 0 12px; font-size: 13px; } #v .pf-yan .pf-fh .pf-ak .ana { order: -1; }
+  #v .pf-yan .ds-serit.pf-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } #v#v .pf-yan .ds-serit .ds-kutu > b { font-size: 16px !important; line-height: 24px; letter-spacing: 0; white-space: normal; }
+  #v .pf-yan > .pf-yk.pf-yk { position: sticky; float: right; top: 16px; right: auto; margin: 16px 0 -56px; z-index: 5; }
+}
+:is(dialog[id][id], #v .pf-yan) .ds-serit { box-shadow: var(--s-gol); }
+@media (prefers-reduced-motion: reduce) { dialog.ds-yan { animation: none !important; } }
+.ds-gor, .ds-gor2, #bGor { display: none !important; }
+.tek { white-space: nowrap; }
+/* the same row for the lists that are not tables (Tahsilat, Numara Taşıma) */
+.wrap.wrap#_, #list > .ds-srb { box-sizing: border-box; }
+.ds-srb, #list .row > .ds-sr.ds-sr { display: grid; grid-template-columns: 32% 22% minmax(0, 1fr) 17% 44px; align-items: center; }
+.ds-srb { height: 40px; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); } .ds-srb > span { padding: 0 12px; } .ds-srb > :first-child { padding-left: 64px; } .ds-srb > :nth-child(4) { text-align: right; }
+:root[data-sade] .wrap.wrap #list#list > .row:not(.acik) { display: block; padding: 0 !important; }
+:root[data-sade] .wrap.wrap #list#list > .row > .ds-sr.ds-sr.ds-sr { position: relative; width: 100%; min-height: 60px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: left; font: inherit; color: var(--fg); cursor: pointer; }
+@media (hover: hover) { :root[data-sade] .wrap.wrap #list#list > .row > .ds-sr.ds-sr.ds-sr:hover { background: var(--s-parla); } }
+#list#list .ds-sr > span:not(.pf-av, .ok) { display: block; min-width: 0; margin: 0; padding: 9px 12px; overflow-wrap: anywhere; font-size: 14px; line-height: 20px; text-align: left; } #list#list .ds-sr > .s1 { padding-left: 64px; } #list#list .ds-sr > .s4 { text-align: right; } #list#list .ds-sr > .s2 { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+#list#list .ds-sr > .pf-av { position: absolute; left: 18px; top: 50%; translate: 0 -50%; }
+#list#list .ds-sr h2.h2, #list#list .ds-sr h2 { display: inline; margin: 0; font-size: 14px !important; line-height: 20px !important; font-weight: 700; white-space: normal; } #list#list .ds-sr :is(small, .sonl) { display: block; margin: 0; padding: 0; border: 0; font-size: 13px; line-height: 18px; font-weight: 400; color: var(--muted); white-space: normal; } #list#list .ds-sr .sonl :is(svg, .hed) { display: none; } #list#list .ds-sr .sonl b { font-weight: 500; color: var(--fg); } #list#list .ds-sr .s4 b { font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#list#list .ds-sr > .ok { position: static; display: block; width: 8px; height: 8px; margin: 0 20px 0 auto; padding: 0; border: solid var(--quiet); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+@media (max-width: 899px) { .ds-srb { display: none; } #list .row > .ds-sr.ds-sr { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 2px 12px; } :root[data-sade] .wrap.wrap #list#list > .row > .ds-sr.ds-sr.ds-sr { padding: 14px 16px; align-items: start; } #list#list .ds-sr > span:not(.pf-av, .ok) { padding: 0; } #list#list .ds-sr > .pf-av { position: static; translate: none; grid-row: 1 / span 2; } #list#list .ds-sr > .s1 { grid-column: 2; padding: 0; } #list#list .ds-sr > .s4 { grid-column: 3; grid-row: 1; } #list#list .ds-sr > :is(.s2, .s3) { grid-column: 2 / -1; padding-top: 6px; } #list#list .ds-sr > .s2:empty, #list#list .ds-sr > .ok { display: none; } .wrap.wrap .ds-tl .ds-tlg > td { height: auto !important; } }
+.para-in { color: var(--good); } .lsum-od .odf { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .lsum-od .odm { margin-left: auto; font-size: 13px; color: var(--muted); }
+/* initials and the icons of the stream are one form */
+#bugun :is(.b-har, .b-ik).b-har.b-har, #bugun .b-ik.b-ik { width: 34px; height: 34px; border-radius: 10px; font-size: 12px; color: var(--vurgu) !important; background: color-mix(in srgb, var(--vurgu) 14%, transparent) !important; }
+#bugun .b-har.b-har { width: 34px; height: 34px; border-radius: 10px; font-size: 12px; color: var(--vurgu) !important; background: color-mix(in srgb, var(--vurgu) 14%, transparent) !important; }
+/* overviews: one column */
+:root[data-sade][data-mod="tasima"] .wrap.wrap #vIst#vIst:not([hidden]) { display: flex !important; flex-direction: column; gap: 16px !important; } :root[data-sade][data-mod="tasima"] .wrap.wrap #vIst#vIst > #iKart { display: flex; flex-direction: column; gap: 16px; }
+.ds-bolum > .ic > .ds-serit.ds-serit { box-shadow: none; }
+/* the card window: its buttons stay at the foot, the cross at the top */
+@media (min-width: 900px) { dialog.ds-yan[id][id][id][id] { border-radius: 0 !important; padding: 0 !important; } dialog.ds-yan[id][id][id] > .dlg { min-height: 100% !important; max-width: none !important; width: auto !important; margin: 0 !important; } dialog.ds-yan[id][id][id] > .dlg > :last-child { position: sticky; bottom: 0; margin: auto -28px 0 !important; border-top: 1px solid var(--line); background: var(--s-parla, var(--surface)); } dialog.ds-yan[id][id] > .ds-yk { position: absolute; right: 20px; top: 14px; z-index: 6; font-size: 24px; } }
+@media (max-width: 899px) { dialog > .ds-yk { display: none; } }
+:root #list#list .ds-sr.ds-sr > .s1.s1.s1 { padding-left: 64px; } :root #list#list .ds-sr.ds-sr > .s4.s4.s4 { text-align: right; } :root #list#list .ds-sr.ds-sr > .s2 .pill { white-space: nowrap; }
+@media (max-width: 899px) { :root #list#list .ds-sr.ds-sr > .s1.s1.s1 { padding-left: 0; } }
+:root[data-sade][data-mod="tasima"] .wrap.wrap #vIst#vIst > #iKart { align-items: stretch; width: 100%; } #iKart > * { width: 100%; box-sizing: border-box; }
+@media (min-width: 900px) { :root #v#v .pf-yan .pf-fh.pf-fh { padding: 20px 56px 16px 0 !important; margin: 0 !important; } :root #v#v .pf-yan .pf-fh .ust { padding: 0 !important; } :root #v#v .pf-yan .pf-fh + * { margin-top: 16px; } }
+.pf-av.pf-av.pf-av { display: grid; place-items: center; flex: none; line-height: 16px; font-weight: 700; letter-spacing: 0; color: var(--send); background: var(--send-soft); }
+@media (max-width: 899px) { #v .pf-yan > :not(.pf-yk, .pf-geri) + :not(.pf-yk, .pf-geri) { margin-top: 16px; } #v .pf-yan .pf-fh .pf-av.buyuk { width: 48px; height: 48px; border-radius: 14px; }
+  :root #vList#vList #chips, :root #vList#vList #fBtn { display: none !important; } :root #vList#vList .bar > select:not([hidden]) { display: block !important; } }
+:root #vList#vList .ds-serit > .ds-kutu.ds-kutu > span { color: var(--muted) !important; }
+:root:root .wrap.wrap.wrap .ds-tl :is(td.fa > span > b, td.ay > b, .ds-tlg b), :root:root .wrap.wrap.wrap #list .ds-sr :is(h2, .s4 > b) { font-weight: 700 !important; }
+:root:root .wrap.wrap #list#list .row > .ds-sr.ds-sr.ds-sr { gap: 0; } @media (max-width: 899px) { :root:root .wrap.wrap #list#list .row > .ds-sr.ds-sr.ds-sr { gap: 2px 12px; } }
+@media (min-width: 900px) { #v#v .pf-yan.pf-yan:has(> .pf-yeni) { padding-bottom: 0; } #v#v .pf-yan > .pf-yeni { min-height: calc(100vh - 16px); } }
+/* night: every icon of the menu is white (owner, 1 Jan 2027: "çok silik") */
+:root[data-sade]:is([data-theme="dark"], [data-koyu]):root:root:root:root:root:root :is(.app, #_) .side.side :is(.nv, a.nv).nv.nv svg { color: #FFFFFF !important; opacity: 1 !important; }
+/* figures inside a card are plain; the coloured strip is only at the top of a screen */
+:root:root[data-sade] .wrap.wrap .ds-bolum > .ic > .ds-serit.ds-serit.ds-serit { background: none !important; border: 0 !important; } .ds-bolum > .ic > .ds-serit.ds-serit::before { display: none !important; }

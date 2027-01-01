@@ -103,12 +103,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=257"></script>
+<script src="moduller.js?v=258"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=257">
+<link rel="stylesheet" href="kalip.css?v=258">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -1580,7 +1580,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   </div>
 
   <div id="vList" style="display:flex;flex-direction:column;gap:16px" hidden>
-  <div class="lsum" id="lSum" aria-live="polite"></div>
+  <section class="ds-serit ds-dort" id="lSum" aria-live="polite"></section>
   <div class="bar">
     <input type="search" id="q" placeholder="Firma Adı ya da Telefon Ara" autocomplete="off"><button class="ds-dugme" type="button" id="fBtn" aria-expanded="false" aria-controls="sirala">Sırala<i aria-hidden="true"></i></button>
     <select id="sirala" aria-label="Sıralama" style="font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px">
@@ -1591,7 +1591,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
     <select id="fSuz" aria-label="Süzgeç" style="font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px"></select>
     <select id="sektor" aria-label="Sektör" style="font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px">
       <option value="">Tüm Sektörler</option><option value="Eksper">Eksper</option><option value="Sigorta">Sigorta</option><option value="Yapay Zekâ">Yapay Zekâ</option><option value="Diğer">Diğer</option><option value="Bilinmiyor">Bilinmeyen</option>
-    </select>
+    </select><button type="button" id="xlsBtn" class="ds-dugme" title="Bu listedeki firmaları ve tüm ödemeleri Excel dosyası olarak indir">Excel'e Aktar</button>
     <div class="chips" id="chips">
       <button class="ds-cip" data-f="hazir" aria-pressed="true">Gönderilebilir</button>
       <button class="ds-cip" data-f="hepsi" aria-pressed="false">Hepsi</button>
@@ -1611,6 +1611,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
       <button class="ds-cip" data-f="vergi" aria-pressed="false">Vergi Bilgisi Eksik</button>
       
     </div>
+  <div id="odF" class="lsum-od" hidden></div>
   </div>
   <div class="list" id="list"><div class="empty">Müşteri listesi yükleniyor…</div></div>
   </div>
@@ -1875,11 +1876,11 @@ function render(){ sbT();
   const skSec=$('sektor').value; document.querySelectorAll('[data-sc]').forEach(el=>{ const n=ms.filter(m=>fOk(m,el.dataset.sc,t,hb)).length; el.textContent=n; const b=el.closest('.sf'); if(b){ const k=el.dataset.sc, sec=k.startsWith('sk:')?k==='sk:'+skSec:k===filtre; b.hidden=!n&&!sec&&k!=='hepsi'; } }); document.querySelectorAll('[data-gs]').forEach(d=>{ const b=document.querySelector('.sf-g[data-g="'+d.dataset.gs+'"]'); if(b&&d.dataset.gs!=='sektor') b.hidden=![...d.querySelectorAll('.sf')].some(x=>!x.hidden); }); $('nvCnt').textContent=ms.length;
   suzCiz();
   { const skv=$('sektor').value, ad=((document.querySelector('.sf[data-sf="'+filtre+'"] span')||{}).textContent||'Liste')+(skv?' · '+$('sektor').selectedOptions[0].textContent:''), q=$('q').value.trim(), tb=rows.reduce((s,m)=>s+(Number(m.borc)>0?Number(m.borc):0),0), nb=rows.filter(m=>Number(m.borc)>0).length;
-    let h='<span class="lf">'+esc(ad)+(q?' · "'+esc(q)+'" araması':'')+'</span><span class="lv"><small>Firma</small><b>'+rows.length+'</b></span><span class="lv"><small>Toplam Borç ('+nb+' borçlu)</small><b>'+tl(tb)+' TL</b></span><span class="lc">'+rows.length+' Firma · '+tl(tb)+' TL</span>';
-    if(filtre.startsWith('od')){ const to=rows.reduce((s,m)=>s+(m.odeme&&Number(m.odeme.tutar)>0?Number(m.odeme.tutar):0),0); h+='<span class="lv"><small>Tahsil Edilen</small><b style="color:var(--good)">'+tl(to)+' TL</b></span>'; }
-    if(skv){ const nO=rows0.filter(borclu).length, nD=rows0.length-nO, ay=t.slice(0,7), ids=new Set(rows0.map(m=>m.id)), ev=tahsilatlar(ms).filter(e=>String(e.t).slice(0,7)===ay&&ids.has(e.id)), tA=ev.reduce((s,e)=>s+Number(e.tutar),0), nA=new Set(ev.map(e=>e.id)).size;
-      h+='<div class="odf" role="group" aria-label="Ödeme Durumu">'+[['','Tümü',rows0.length],['odemedi','Ödemeyen (Borcu Var)',nO],['odedi','Ödeyen (Borcu Yok)',nD]].map(x=>'<button class="ds-dugme" type="button" data-odf="'+x[0]+'" aria-pressed="'+(odF===x[0])+'">'+x[1]+'<b>'+x[2]+'</b></button>').join('')+'<span class="odm">Bu Ay Tahsil Edilen: <b>'+nA+' firma · '+tl(tA)+' TL</b></span></div>'; }
-    h+='<button type="button" id="xlsBtn" class="ds-dugme" title="Bu listedeki firmaları ve tüm ödemeleri Excel dosyası olarak indir">Excel\'e Aktar</button>'; $('lSum').innerHTML=h; }
+    const t4=(a,b,c)=>'<div class="ds-kutu"><span>'+a+'</span><b>'+b+'</b><small>'+c+'</small></div>', ay0=t.slice(0,7), id0=new Set(rows.map(m=>m.id)), ev0=tahsilatlar(ms).filter(e=>String(e.t).slice(0,7)===ay0&&id0.has(e.id)), eks=rows.filter(m=>m.d==='link'||m.d==='numara').length;
+    let h=t4(esc(ad)+(q?' · "'+esc(q)+'"':''),rows.length,'bu listede')+t4('Toplam Borç',tl(tb)+' TL',nb+' borçlu firma')+t4('Bu Ay Tahsil Edilen','<span class="para-in">'+tl(ev0.reduce((s,e)=>s+Number(e.tutar),0))+' TL</span>',new Set(ev0.map(e=>e.id)).size+' firma')+t4('Mesaj Gönderilemeyen',eks,'linki ya da numarası eksik');
+    let odH=''; if(skv){ const nO=rows0.filter(borclu).length, nD=rows0.length-nO, ay=t.slice(0,7), ids=new Set(rows0.map(m=>m.id)), ev=tahsilatlar(ms).filter(e=>String(e.t).slice(0,7)===ay&&ids.has(e.id)), tA=ev.reduce((s,e)=>s+Number(e.tutar),0), nA=new Set(ev.map(e=>e.id)).size;
+      odH='<div class="odf" role="group" aria-label="Ödeme Durumu">'+[['','Tümü',rows0.length],['odemedi','Ödemeyen (Borcu Var)',nO],['odedi','Ödeyen (Borcu Yok)',nD]].map(x=>'<button class="ds-dugme" type="button" data-odf="'+x[0]+'" aria-pressed="'+(odF===x[0])+'">'+x[1]+'<b>'+x[2]+'</b></button>').join('')+'<span class="odm">Bu Ay Tahsil Edilen: <b>'+nA+' firma · '+tl(tA)+' TL</b></span></div>'; }
+    $('lSum').innerHTML=h; $('odF').innerHTML=odH; $('odF').hidden=!odH; }
   const sr=$('sirala').value; if(filtre==='soz') rows.sort((a,b)=>sozT(a).localeCompare(sozT(b))); else if(filtre.startsWith('od')) rows.sort((a,b)=>String(b.odeme.t).localeCompare(String(a.odeme.t))); else if(sr!=='ad') rows.sort((a,b)=>{ const x=Number(a.borc)||0,y=Number(b.borc)||0; return (sr==='borcAzalan'?y-x:x-y)||String(a.ad).localeCompare(String(b.ad),'tr'); });
   LSON={rows,ad:((document.querySelector('.sf[data-sf="'+filtre+'"] span')||{}).textContent||'Liste')};
   const yanda=yanMi(), satirCiz=(m,yan)=>{ const formda=!yanda||yan; // a closed row draws its hidden buttons too: a form belongs to the window only
@@ -1894,9 +1895,11 @@ function render(){ sbT();
       if(m.d!=='hazir'&&!tsk) return '<span class="miss">'+lab+'<span class="mono">'+esc(n)+'</span></span>';
       return '<a class="send" target="dswa" rel="noopener" data-id="'+esc(m.id)+'" data-k="'+k+'" href="'+esc(waUrl(n,txt))+'">'+lab+(tsk?' Teşekkür':' Gönder')+'<span>+'+esc(n)+'</span></a>'; }).join('');
     const ac=yan||(!yanda&&acik.has(m.id));
+    // closed: the one row of every list (decision 975): initials, name, labels, last message, debt, arrow
+    if(!ac) return '<div class="row'+(yanda&&acik.has(m.id)?' secili':'')+'"><div class="rh ds-sr" data-ac="'+esc(m.id)+'" role="button" tabindex="0" aria-expanded="false"><span class="pf-av" aria-hidden="true">'+esc(basH(m.ad))+'</span><span class="s1"><h2>'+esc(m.ad)+'</h2><small>'+esc([m.sektor||'',m.kisi||''].filter(Boolean).join(' · ')||'Sektör Yazılmadı')+'</small></span><span class="s2">'+rozet(m,false).replace(/^<div class="meta">|<\/div>$/g,'')+'</span><span class="s3">'+sonSatir(m)+'</span><span class="s4 amt"><b>'+tl(m.borc)+' TL</b><small>'+(Number(m.borc)>0?'Açık Borç':'Borç Yok')+'</small></span><span class="ok" aria-hidden="true"></span></div></div>';
     return '<div class="row'+(ac?' acik':yanda&&acik.has(m.id)?' secili':'')+'"'+(ac?'':' data-bh="'+esc(basH(m.ad))+'"')+'>'+(yan?yanBas(m):'<div class="rh" data-ac="'+esc(m.id)+'" role="button" tabindex="0" aria-expanded="'+ac+'"><h2>'+esc(m.ad)+'</h2><div class="amt">'+tl(m.borc)+'<small>TL</small></div><span class="ok" aria-hidden="true"></span></div>')+rozet(m,ac)+(yan?yolCiz(m)+eksikCiz(m):'')+sonSatir(m)+(ac?fatDetay(m):'')+
       '<div class="sends">'+(m.barter?'<span class="miss">Barter<span>Bu firmaya hiçbir mesaj gönderilmez</span></span>':sends+smsBtn+mailBtn)+'<button class="ds-bag" data-edit="'+esc(m.id)+'">Düzenle / Mesajı Gör</button>'+(m.odeme&&Number(m.odeme.tutar)>0&&m.odeme.t?(formda&&geriId===m.id?'<span class="miss bad">Emin misiniz?<span>'+tl(m.odeme.tutar)+' TL borca geri eklenecek</span></span><button type="button" data-odegeriok="'+esc(m.id)+'" class="ds-dugme ana" style="padding:5px 10px;font-size:var(--y12)">Evet, Geri Al</button><button class="ds-dugme" type="button" data-odegerino="1" style="padding:5px 10px;font-size:var(--y12)">Vazgeç</button>':'<button class="ds-dugme" type="button" data-odegeri="'+esc(m.id)+'" style="padding:5px 10px;font-size:var(--y12)">Ödemeyi Geri Al</button>'):'')+(Number(m.borc)>0?(formda&&odeId===m.id?'<span class="miss">Ödenen Tutar<span>Borç '+tl(m.borc)+' TL · eksik ya da fazla ödendiyse tutarı değiştirin</span></span><input type="text" inputmode="decimal" class="odetut" data-odetut="'+esc(m.id)+'" value="'+esc(ODETUT[m.id]!=null?ODETUT[m.id]:String(m.borc).replace('.',','))+'" aria-label="Ödenen Tutar" style="width:110px;padding:5px 8px;font:inherit;font-size:var(--y13);border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)"><input type="date" class="odetar" data-odetar="'+esc(m.id)+'" value="'+esc(ODETAR[m.id]||bugun())+'" max="'+bugun()+'" aria-label="Ödeme Tarihi" title="Para daha önce yattıysa o günü seçin" style="padding:4px 6px;font:inherit;font-size:var(--y13);border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)"><button data-odeok="'+esc(m.id)+'" data-y="eft" class="ds-dugme ana" style="padding:5px 10px;font-size:var(--y12)">EFT / Havale ile Ödedi</button><button data-odeok="'+esc(m.id)+'" data-y="kk" class="ds-dugme ana" style="padding:5px 10px;font-size:var(--y12)">Kredi Kartıyla Ödedi</button><button class="ds-dugme" data-odeno="1" style="padding:5px 10px;font-size:var(--y12)">Vazgeç</button>':'<button class="ds-dugme" data-ode="'+esc(m.id)+'" style="padding:5px 10px;font-size:var(--y12)">Ödendi</button>'):'')+sozBtn(m,formda)+hatBtn(m)+'</div></div>'; };
-  let html=rows.length?rows.map(m=>satirCiz(m,false)).join(''):'<div class="empty">'+(ms.length?'Bu filtreye uyan müşteri yok.':'Henüz müşteri yok. "Yeni müşteri" ile ekleyin.')+'</div>';
+  let html=rows.length?'<div class="ds-srb" aria-hidden="true"><span>Firma</span><span>Durum</span><span>Son Mesaj</span><span>Borç</span><span></span></div>'+rows.map(m=>satirCiz(m,false)).join(''):'<div class="empty">'+(ms.length?'Bu filtreye uyan müşteri yok.':'Henüz müşteri yok. "Yeni müşteri" ile ekleyin.')+'</div>';
   // Sade: the open firm in a window at the right (decision 903); it stays open when a change takes the firm out of the filter
   const ym=yanda&&acik.size?ms.find(m=>acik.has(m.id)):null, eski=document.querySelector('#list .ny .row'), yer=eski&&ym&&yanId===ym.id?eski.scrollTop:-1;
   if(ym) html+='<div class="ny'+(yer<0?' gir':'')+'" role="dialog" aria-modal="true" aria-label="'+esc(ym.ad)+'"><div class="ny-perde"></div>'+satirCiz(ym,true)+'</div>';
@@ -2012,7 +2015,7 @@ function emlKur(s){ $('eMails').innerHTML=''; const a=String(s||'').trim().split
 $('eMailEkle').onclick=()=>{ emlSatir('').querySelector('input').focus(); };
 $('eMails').addEventListener('click',e=>{ const b=e.target.closest('.eml button'); if(!b) return; const r=b.parentElement; if($('eMails').children.length>1) r.remove(); else r.querySelector('input').value=''; prev(); });
 $('eMails').addEventListener('input',e=>{ const i=e.target; if(i.tagName==='INPUT') i.classList.toggle('hata',!!i.value.trim()&&!mailOk(i.value.trim())); });
-$('lSum').addEventListener('click',e=>{ if(e.target.closest('#xlsBtn')){ excelAktar(); return; } const b=e.target.closest('[data-odf]'); if(!b) return; odF=b.dataset.odf; render(); });
+$('xlsBtn').addEventListener('click',()=>excelAktar()); $('odF').addEventListener('click',e=>{ const b=e.target.closest('[data-odf]'); if(!b) return; odF=b.dataset.odf; render(); });
 $('eCancel').onclick=()=>$('dEdit').close();
 $('eCopy').onclick=()=>{ const t=$('ePrev').textContent; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Mesaj kopyalandı')).catch(()=>{ const r=document.createRange(); r.selectNodeContents($('ePrev')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast('Metin seçildi, kopyalayın'); }); };
 $('btnYeni').onclick=()=>openEdit(null);
@@ -2098,7 +2101,8 @@ const kisa=n=>gizli?'•••':n>=1e6?(n/1e6).toLocaleString('tr-TR',{maximumFr
 function blRow(ad,oran,deger,tip){ return '<span class="n" title="'+esc(ad)+'">'+esc(ad)+'</span><span class="t" data-tip="'+esc(tip||ad+': '+deger)+'"><i style="width:'+Math.max(0,Math.min(100,oran*100)).toFixed(1)+'%"></i></span><span class="v">'+esc(deger)+'</span>'; }
 // Genel Bakış in the Sade look (decision 892): the same figures as Klasik, small bars in the tiles, the balance as an area from zero, clickable debtors
 const gbSade=()=>document.documentElement.hasAttribute('data-sade'), gbTepe=m=>{ if(!(m>0)) return 1; const u=10**Math.floor(Math.log10(m)); return [1,1.5,2,3,4,5,6,8,10].map(x=>x*u).find(x=>x>=m*1.02)||12*u; };
-function gbSadeCiz(ms,top,o){ if(!gbSade()) return false;
+let gbSon=null, gbEn=0; new ResizeObserver(()=>{ const w=$('gTrend').clientWidth; if(gbSon&&w&&Math.abs(w-gbEn)>1) gbSadeCiz(...gbSon); }).observe($('gTrend'));
+function gbSadeCiz(ms,top,o){ if(!gbSade()) return false; gbSon=[ms,top,o]; gbEn=$('gTrend').clientWidth;
   const mini=(id,L)=>{ const m=Math.max(1,...L); $(id).innerHTML=L.length>2?L.map(v=>'<i style="height:'+Math.max(3,v/m*100).toFixed(1)+'%"></i>').join(''):''; }, G={}; tahsilatlar(ms).forEach(e=>{ const k=String(e.t).slice(0,10); G[k]=(G[k]||0)+Number(e.tutar); });
   const ks=Object.keys(gunluk).sort().slice(-60); mini('gbMa',ks.slice(-14).map(k=>Number(gunluk[k].top)||0)); mini('gbMg',Array.from({length:14},(_,i)=>G[gun(o.t+'T12:00',i-13)]||0));
   mini('gbMh',Array.from({length:8},(_,i)=>{ const a=gun(o.hb+'T12:00',(i-7)*7), b=gun(a+'T12:00',7); return Object.entries(G).reduce((s,[k,v])=>s+(k>=a&&k<b?v:0),0); }));

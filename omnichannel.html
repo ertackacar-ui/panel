@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dijital Santral Omnichannel </title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=257">
+<link rel="stylesheet" href="kalip.css?v=258">
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.OMNI_CANLI=true</script>
@@ -1196,9 +1196,14 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 #anDlg .o-tus>.t{background:color-mix(in srgb,var(--ab) 24%,var(--surface));color:color-mix(in srgb,var(--ab) 60%,var(--fg))}
 .o-hatl.o-hatl{border:1px solid var(--line)!important;border-left:4px solid var(--warn)!important}
 
+/* narrow window (decision 975): the customer's name on its own line, the buttons under it, never over it */
+@media (min-width: 900px) and (max-width: 1340px) { .o-gb.o-gb.o-gb { display: flex !important; flex-wrap: wrap !important; height: auto !important; gap: 8px; padding-top: 14px; padding-bottom: 10px; } .o-gb.o-gb > .bt { flex: 1 1 100% !important; min-width: 0; } .o-gb.o-gb .br .o-btn span { display: inline; font-size: 14px; } .o-gb.o-gb > :is(button, a, .ds-dugme, .ds-simge) { position: static !important; flex: 0 0 auto !important; width: auto; } }
+/* the link to the customer's other open topics goes to the next line instead of being cut */
+.o-gb.o-gb p:has(.o-lnk) { white-space: normal; }
+
 </style>
 <style>.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=257" defer></script>
+<script src="moduller.js?v=258" defer></script>
 </head>
 <body>
 <div class="app" id="app">

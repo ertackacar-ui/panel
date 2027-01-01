@@ -12,15 +12,17 @@
     if (n < 2) { location.replace('index.html?y=' + Date.now() + '#' + k + (k === 'omni' && /^#eposta=/.test(location.hash) ? '/' + location.hash.slice(1) : '')); return; } // at most twice per tab, never a loop; Omnichannel's e-mail address is carried over
   }
   // Klasik / Sade (decision 882): one choice for the whole panel, kept in this browser; the look itself is the last part of kalip.css.
-  const sadeKoy = () => { let s = false; try { s = localStorage.getItem('dsGorunum') === 'sade'; } catch {} document.documentElement.toggleAttribute('data-sade', s); };
+  const sadeKoy = () => document.documentElement.setAttribute('data-sade', '');   // one look (decision 975); Klasik is gone
   const sadeMi = () => document.documentElement.hasAttribute('data-sade');
+  // A window opened from a row of a list is that row's card: it stands at the right like the firm and the job (decision 975). Windows opened by a button (new, edit, confirm) stay in the middle.
+  let satirda = 0; document.addEventListener('click', (e) => { const s = e.target.closest && e.target.closest('.wrap .ds-tl tbody tr:not(.ds-tlg), .wrap [data-dskart]'); satirda = s && !e.target.closest('button, a, input, select') ? Date.now() : 0; }, true);
+  { const ac = HTMLDialogElement.prototype.showModal; HTMLDialogElement.prototype.showModal = function () { this.classList.toggle('ds-yan', Date.now() - satirda < 1500); satirda = 0; if (this.classList.contains('ds-yan') && !this.querySelector(':scope > .ds-yk')) { const x = document.createElement('button'); x.type = 'button'; x.className = 'ds-simge ds-yk'; x.setAttribute('aria-label', 'Kapat'); x.textContent = '×'; x.autofocus = true; x.onclick = () => this.close(); this.append(x); } return ac.call(this); };
+    document.addEventListener('click', (e) => { if (e.target.matches && e.target.matches('dialog.ds-yan[open]') && e.clientX < e.target.getBoundingClientRect().left) e.target.close(); }); }
   const gorYaz = () => document.querySelectorAll('.ds-gor, .ds-gor2 span').forEach((e) => { e.textContent = sadeMi() ? 'Klasik Görünüm' : 'Sade Görünüm'; });
   sadeKoy(); addEventListener('storage', (e) => { if (e.key === 'dsGorunum') { sadeKoy(); gorYaz(); } });
   const gorDegis = () => { try { localStorage.setItem('dsGorunum', sadeMi() ? 'klasik' : 'sade'); } catch {} sadeKoy(); gorYaz(); try { kabuk && kabuk.dsGorunum(); } catch {} };
   const gorDugme = () => {
     const sag = document.querySelector('.mhead .sag'), act = document.querySelector('.sb-act'), yap = (sinif, ic) => { const b = document.createElement('button'); b.type = 'button'; b.className = sinif; b.innerHTML = ic; b.onclick = gorDegis; return b; };
-    if (sag && !sag.querySelector('.ds-gor')) sag.prepend(yap('ds-dugme kucuk ds-gor', ''));
-    if (act && !act.querySelector('.ds-gor2')) act.prepend(yap('nv ds-gor2', ic('<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18"/>') + '<span></span>'));
     gorYaz();
     // Sade only: the part that was just opened or changed to comes in softly. Tied to the click, so a data refresh never moves the screen.
     document.addEventListener('click', (e) => { if (!sadeMi() || matchMedia('(prefers-reduced-motion:reduce)').matches || !e.target.closest) return;
@@ -517,7 +519,7 @@
     const eski = { ...sonYer, y: sonY };
     izT = setTimeout(() => { izT = 0; const yeni = nerede(); const ayni = yeni.k === eski.k && yeni.v === eski.v && yeni.s === eski.s; sonYer = yeni; sonY = scrollY; if (!ayni) try { kabuk.dsIz(window.frameElement, eski); } catch {} }, 60);
   };
-  const detay = () => document.querySelector('dialog[open]') || [...document.querySelectorAll('.pf-geri, .row.acik > .ds-geri')].find((b) => b.offsetParent);
+  const detay = () => document.querySelector('dialog[open]') || [...document.querySelectorAll('.pf-geri, .row.acik > .ds-geri')].find((b) => b.offsetParent || b.closest('.pf-yan'));
   window.dsNerede = () => ({ ...nerede(), y: scrollY });
   window.dsDetay = () => { const d = detay(); return d ? (d.tagName === 'DIALOG' ? (d.id === 'dListe' ? 'pencere' : 'form') : 'kart') : ''; };
   // a form window is never closed from outside: what was typed in it would be lost
@@ -531,7 +533,7 @@
   let altiSira = 0; const altiKutu = () => { if (altiSira) return; altiSira = requestAnimationFrame(() => { altiSira = 0;
     document.querySelectorAll('.wrap .ds-serit:not(.an-bant)').forEach((g) => { let n = 0; for (const c of g.children) if (!c.hidden) n++; g.classList.toggle('ds-alti', n === 6); }); }); };
   // Sade: the top row says the screen, not only its module ("Portföy" stood over every one of its screens; owner, 31 Dec 2026, decision 898). The module's first screen keeps the module's name.
-  window.dsEkranAdi = () => { if (!document.documentElement.hasAttribute('data-sade') || !['portfoy', 'tasima'].includes(sayfa)) return ''; if (document.querySelector('#v > .pf-fh, #v > * > .pf-fh')) return 'Firma Kartı'; if (document.querySelector('#v .pf-tek')) return 'İş Kartı';
+  window.dsEkranAdi = () => { if (!document.documentElement.hasAttribute('data-sade') || !['portfoy', 'tasima'].includes(sayfa)) return ''; if (innerWidth < 900 && document.querySelector('#v .pf-yan')) return document.querySelector('#v .pf-yan').getAttribute('aria-label');
     const n = document.querySelector('.sb-nav > .nv[aria-current=true]'); return !n || n.dataset.v === 'ozet' ? '' : n.querySelector('span').textContent.trim(); };
   let sonSec = null;
   const isaretle = () => {

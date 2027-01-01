@@ -30,7 +30,12 @@ function dsAdYaz(s) {
 function dsAdGerek(s) { return /[A-ZÇĞİÖŞÜ]{2,}|[A-ZÇĞİÖŞÜ][iı][A-ZÇĞİÖŞÜ]/.test(s); }
 function dsAdKur(kok) {
   const atla = (e) => !e || e.closest('script,style,textarea,code,pre,kbd,svg,.sb-brand,[contenteditable],[data-ham]');
-  const isle = (n) => { if (n.nodeType === 3) { const s = n.nodeValue; if (s.length > 3 && dsAdGerek(s) && !atla(n.parentElement)) { const y = dsAdYaz(s); if (y !== s) n.nodeValue = y; } return; }
+  // money is written one way on every screen (decision 975): "78.340 ₺", the kuruş only when there are any. Not in the inbox: what a customer wrote stays as written.
+  const PARA = /(\d[\d.]*|•••)(,\d{2})? ?(?:TL|₺)(?![A-Za-zçğıöşüÇĞİÖŞÜ])/g, posta = /omnichannel\.html$/.test(location.pathname);
+  const paraYaz = (n) => { const s = n.nodeValue, e = n.parentElement; if (posta || !/TL|₺|,\d\d$/.test(s) || atla(e) || e.closest('.prev,.n-m,#asCev,option')) return;
+    let y = s.replace(/₺ ?TL(?![A-Za-zçğıöşü])/g, '₺').replace(PARA, (m, a, b) => a + (b && b !== ',00' ? b : '') + ' ₺'); if (s.trim() === 'TL' && /[\d•]\s*$/.test(n.parentElement.previousSibling?.nodeValue || n.previousSibling?.nodeValue || '')) y = ' ₺';
+    if (/^-?\d[\d.]*,\d\d$/.test(s.trim()) && e.matches('.ds-kutu > b')) y = s.trim().replace(/,00$/, '') + ' ₺'; if (y !== s) n.nodeValue = y; };
+  const isle = (n) => { if (n.nodeType === 3) { paraYaz(n); const s = n.nodeValue; if (s.length > 3 && dsAdGerek(s) && !atla(n.parentElement)) { const y = dsAdYaz(s); if (y !== s) n.nodeValue = y; } return; }
     if (n.nodeType !== 1 || atla(n)) return; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let t; const L = []; while ((t = w.nextNode())) L.push(t); L.forEach(isle); };
   let sira = 0; const bekleyen = new Set();
   const calis = () => { sira = 0; const L = [...bekleyen]; bekleyen.clear(); for (const n of L) if (n.isConnected) isle(n); };
