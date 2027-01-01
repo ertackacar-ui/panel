@@ -19,6 +19,19 @@
   { const ac = HTMLDialogElement.prototype.showModal; HTMLDialogElement.prototype.showModal = function () { this.classList.toggle('ds-yan', Date.now() - satirda < 1500); satirda = 0; if (this.classList.contains('ds-yan') && !this.querySelector(':scope > .ds-yk')) { const x = document.createElement('button'); x.type = 'button'; x.className = 'ds-simge ds-yk'; x.setAttribute('aria-label', 'Kapat'); x.textContent = '×'; x.autofocus = true; x.onclick = () => this.close(); this.append(x); } return ac.call(this); };
     document.addEventListener('click', (e) => { if (e.target.matches && e.target.matches('dialog.ds-yan[open]') && e.clientX < e.target.getBoundingClientRect().left) e.target.close(); }); }
   const gorYaz = () => document.querySelectorAll('.ds-gor, .ds-gor2 span').forEach((e) => { e.textContent = sadeMi() ? 'Klasik Görünüm' : 'Sade Görünüm'; });
+  // Tema 1 / Tema 2 (owner, 2 Jan 2027, decision 976): one choice for the whole panel, kept in this browser. Tema 2 is the last part of kalip.css;
+  // it has the product chooser under the logo, the open module's screens under its name and its own Bugün (dsGenel.bugun2).
+  const tema2Mi = () => { try { return localStorage.getItem('dsTema2') === '1'; } catch { return false; } };
+  const tema2Koy = () => { document.documentElement.toggleAttribute('data-tema2', tema2Mi()); const b = document.getElementById('dsTema2'); if (b) { b.querySelector('span').textContent = tema2Mi() ? 'Tema 1’e Dön' : 'Tema 2’yi Dene'; b.title = b.querySelector('span').textContent; } };
+  tema2Koy(); addEventListener('storage', (e) => { if (e.key === 'dsTema2') tema2Koy(); });
+  // The products. Until a product has its own management screens it says so and cannot be chosen; "Hepsi" comes with the second product.
+  const URUN = [['Dijital Santral', 'Santral, Ses, VPN, Cihaz', '#4361EE', '<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>', 1], ['Dijital Eksper', 'Hazırlanıyor', '#9B5DE5', '<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>'], ['Dijital Agent', 'Hazırlanıyor', '#D9429C', '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>']];
+  const tema2Kur = () => { const mk = document.querySelector('.side .sb-brand'), act = document.querySelector('.sb-act'); if (!mk || document.querySelector('.t2-us')) return;
+    const yuz = (u) => '<i style="--ur:' + u[2] + '" aria-hidden="true">' + ic(u[3]) + '</i><span><b data-ham>' + u[0] + '</b><small>' + u[1] + '</small></span>';
+    const k = document.createElement('div'); k.className = 't2-us'; k.innerHTML = '<button type="button" class="t2-ub" aria-expanded="false" aria-haspopup="true" title="Ürün Seç">' + yuz(URUN[0]) + '<u aria-hidden="true"></u></button><div class="t2-ul" hidden>' + URUN.map((u) => '<button type="button"' + (u[4] ? ' aria-current="true"' : ' disabled') + '>' + yuz(u) + '</button>').join('') + '</div>'; mk.after(k);
+    const b = k.firstChild, l = k.lastChild, ac = (a) => { l.hidden = !a; b.setAttribute('aria-expanded', a); }; b.onclick = () => ac(l.hidden); l.onclick = (e) => { if (e.target.closest('button:not(:disabled)')) { ac(false); b.focus(); } };
+    document.addEventListener('click', (e) => { if (!l.hidden && !k.contains(e.target)) ac(false); }); addEventListener('blur', () => ac(false)); k.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !l.hidden) { e.stopPropagation(); ac(false); b.focus(); } });
+    if (act) { const t = document.createElement('button'); t.type = 'button'; t.id = 'dsTema2'; t.className = 'nv'; t.innerHTML = ic('<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M13 9h4M13 13h4"/>') + '<span></span>'; t.onclick = () => { try { localStorage.setItem('dsTema2', tema2Mi() ? '0' : '1'); } catch {} tema2Koy(); }; act.insertBefore(t, act.querySelector('#dsCikisBtn, #cikis, .ds-kisi')); tema2Koy(); } };
   sadeKoy(); addEventListener('storage', (e) => { if (e.key === 'dsGorunum') { sadeKoy(); gorYaz(); } });
   const gorDegis = () => { try { localStorage.setItem('dsGorunum', sadeMi() ? 'klasik' : 'sade'); } catch {} sadeKoy(); gorYaz(); try { kabuk && kabuk.dsGorunum(); } catch {} };
   const gorDugme = () => {
@@ -68,7 +81,7 @@
     { ad: 'Omnichannel', k: 'omni', sayfa: 'omni', href: 'omnichannel.html', i: '<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.5A8 8 0 1 1 21 12z"/>' },
   ];
   // the page's own Asistan row is hidden (one Asistan at the top) but still opens its screen
-  const ac = (v) => { const b = document.querySelector('.nv[data-v="' + v + '"]'); if (b && (b.offsetParent || v === 'asistan')) { b.click(); return true; } };
+  const ac = (v) => { const b = document.querySelector('.nv[data-v="' + v + '"]'); if (b && (b.offsetParent || v === 'asistan' || (innerWidth < 900 && !b.hidden && b.style.display !== 'none'))) { b.click(); return true; } };
   const ac2 = (v) => { if (ac(v)) return; let n = 0; const t = setInterval(() => { if (ac(v) || ++n > 60) clearInterval(t); }, 250); };
   window.dsAc = ac2; // the shell opens a screen of this page (Satış) through this
 
@@ -669,6 +682,6 @@
         else if (!f && h && +h[1] >= 16 && +h[1] <= 24) k.style.setProperty('line-height', `max(${h[1]}px, var(--ysat, 0px))`, k.style.getPropertyPriority('line-height')); }
       if (k.cssRules && k.cssRules.length) yuru(k.cssRules); } };
     for (const s of document.styleSheets) try { yuru(s.cssRules); } catch {} };
-  const basla = () => { uzunListe(); listeYeri(); menuAdi(); ayIsareti(); kur(); gorDugme(); ustGrup(); kisiCiz(); gorunum(); document.head.appendChild(st3); adlarYukle(); harfKur(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); telefonBoyu(); if (document.readyState !== 'complete') addEventListener('load', telefonBoyu, { once: true }); };
+  const basla = () => { uzunListe(); listeYeri(); menuAdi(); ayIsareti(); kur(); tema2Kur(); gorDugme(); ustGrup(); kisiCiz(); gorunum(); document.head.appendChild(st3); adlarYukle(); harfKur(); altiKutu(); { const w = document.querySelector('.wrap'); if (w) new MutationObserver(altiKutu).observe(w, { childList: true, subtree: true }); } altYazi(); geriYeri(); menuDar(); izle(); altButonlar(); setTimeout(altButonlar, 1500); if (sayfa !== 'portfoy') kartGeri(); if (sayfa === 'tahsilat') tumModuller(); telefonBoyu(); if (document.readyState !== 'complete') addEventListener('load', telefonBoyu, { once: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla); else basla();
 })();

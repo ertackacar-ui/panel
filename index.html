@@ -11,9 +11,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0f1535">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<script>/* one look (decision 975) */ window.dsGorunum = () => document.documentElement.setAttribute('data-sade', ''); dsGorunum();</script>
-<link rel="stylesheet" href="kalip.css?v=258">
-<script src="adlar.js?v=258" defer></script>
+<script>/* one look (decision 975) */ window.dsGorunum = () => document.documentElement.setAttribute('data-sade', ''); dsGorunum(); window.dsTema2 = () => { try { document.documentElement.toggleAttribute('data-tema2', localStorage.getItem('dsTema2') === '1'); } catch {} }; dsTema2();</script>
+<link rel="stylesheet" href="kalip.css?v=259">
+<script src="adlar.js?v=259" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -339,7 +339,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 258;
+  const SURUM = 259;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -671,17 +671,31 @@
       alacak: gorur ? pr.alacak : null, borclu: pr.borclu, ay: gorur && pr.ay_tahsilat != null ? [Number(pr.ay_tahsilat || 0), Number(pr.ay_gider || 0)] : null, is: benim.length, isGec: benim.filter((x) => x.gun > 2).length,
       mail: mail ? mail.bekleyen_n : null, mailEski: b.length ? once(b.reduce((a, x) => new Date(x.z) < new Date(a) ? x.z : a, b[0].z)) : '', liste, dahaHTML: daha ? '<div class="gn-dh">' + daha + '</div>' : '' }, { para, gizli, esc, acik: acikG }, bOyna); bOyna = false;
   };
+  // ---- Tema 2's Bugün (decision 976): figures, a wall of the open jobs (one column a job, one block a step), what is next, who waits, money of six months ----
+  let isV = null, yilV = null, yilZ = 0; const tema2 = () => document.documentElement.hasAttribute('data-tema2');
+  const isOku = async () => { const g = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' }) + 'T00:00:00+03:00'; // open jobs and the ones closed today, with the reader's own rights
+    try { const r = await fetch(SUPA + '/rest/v1/portfoy_is?select=id,baslik,durum,olusturma,portfoy_musteri(ad),portfoy_is_adim(sira,baslik,durum)&or=(durum.eq.acik,kapanis.gte.' + encodeURIComponent(g) + ')&order=olusturma.asc', { headers: { apikey: ANAH, authorization: 'Bearer ' + jeton() } }); if (r.ok) isV = await r.json(); } catch {} };
+  const yilOku = async () => { if (localStorage.getItem('dsRol') !== 'yonetici' || Date.now() - yilZ < 6e5) return; yilZ = Date.now(); // only the manager is answered; asked again after ten minutes
+    try { const r = await fetch(SUPA + '/rest/v1/rpc/panel_genel', { method: 'POST', headers: { 'content-type': 'application/json', apikey: ANAH, authorization: 'Bearer ' + jeton() }, body: JSON.stringify({ p_donem: 'yil' }) }); const j = r.ok ? await r.json() : null; if (j && j.seri) { yilV = j.seri.slice(-6); if (ekran === 'bugun' && bugunMu() && tema2()) bugunBoya(); } } catch { yilZ = 0; } };
+  const ust2Kur = (rows, mail, par) => { const seri = (akisV && akisV.seri) || [], d = durum || {}, pr = d.para || {}, od = rows.filter((x) => x.tur === 'odeme'), gorur = seri.some((x) => x.n) || pr.ay_tahsilat != null, bek = new Map((d.bekleyen || []).map((x) => [[x.firma, x.is, x.adim].join('|'), x]));
+    const isler = (isV || []).map((i) => { const A = (i.portfoy_is_adim || []).slice().sort((a, b) => a.sira - b.sira), s = A.find((a) => a.durum === 'bekliyor'), f = i.portfoy_musteri && i.portfoy_musteri.ad, x = s && i.durum === 'acik' ? bek.get([f, i.baslik, s.baslik].join('|')) : null, bit = i.durum !== 'acik' || !s;
+      return { id: i.id, ad: i.baslik, firma: f || '', hal: bit ? 'y' : x && x.benim ? 's' : 'm', kim: bit ? 'Bitti' : x && x.benim ? 'Sizi Bekliyor' : x ? x.kisi : 'Sürüyor', gun: x ? x.gun : 0, adim: A.map((a) => [a.baslik, a.durum !== 'bekliyor' ? 'y' : a === s ? (x && x.benim ? 's' : 'm') : 'b']) }; }).sort((a, b) => 'smy'.indexOf(a.hal) - 'smy'.indexOf(b.hal) || b.gun - a.gun);
+    const L = par.L2.slice().sort((x, y) => x[0] - y[0]).map((x) => x[1]), benim = (d.bekleyen || []).filter((x) => x.benim).length, tk = (d.teklifler || []).filter((x) => !x.onay), bu = new Date(Date.now() + 7 * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+    window.dsGenel.bugun2($a('bUst'), { gorur, giren: od.reduce((s, x) => s + Number(x.tutar || 0), 0), odeme: od.length, bosPara: { bugun: 'Bugün henüz ödeme gelmedi', dun: 'Dün ödeme gelmedi', hafta: 'Son yedi günde ödeme gelmedi' }[aralik], donem: { bugun: 'Bugün Gelen Para', dun: 'Dün Gelen Para', hafta: 'Yedi Günde Gelen Para' }[aralik],
+      alacak: gorur ? pr.alacak : null, borclu: pr.borclu, is: benim, mail: mail ? mail.bekleyen_n : null, teklif: tk.length, teklifBu: tk.filter((x) => x.gecerlilik && x.gecerlilik <= bu).length, isler: isV && isler, sirada: L.filter((h) => !h.includes('data-y="')), posta: L.filter((h) => h.includes('data-y="')), fazla: par.fazla,
+      ay: yilV ? yilV.map((x) => [gunTR(new Date(x.g + 'T12:00:00+03:00'), { month: 'short' }), Number(x.giren || 0)]) : null, seri: gorur ? seri.map((x) => [gunTR(new Date(x.g + 'T12:00:00+03:00'), { day: 'numeric' }), Number(x.giren || 0)]) : [] }, { para, gizli, esc, acik: acikG }, bOyna); bOyna = false; };
   const bugunBoya = () => {
     if (ekran === 'not') return notBoya();
     if (ekran === 'genel') return genelBoya();
     const ic = $a('bugunIc'), [b1, b2] = sinir(), rows = olaylar || [], mail = akisV && akisV.mail, kutu = $a('planYeni');
     const [plan, yan, par] = olaylar ? yanKur(mail) : [], yeniD = !!(olaylar && window.dsGenel && document.documentElement.hasAttribute('data-sade'));
     const yazilan = kutu ? [kutu.value, document.activeElement === kutu] : null; // a redraw must not eat a half-written plan
-    const tarih = aralik === 'hafta' ? gunTR(b1, { day: 'numeric', month: 'long' }) + ' – ' + gunTR(new Date(b2 - 1), { day: 'numeric', month: 'long' }) : gunTR(b1, { day: 'numeric', month: 'long', weekday: 'long' });
-    ic.innerHTML = '<header class="b-ust"><div><h1>' + esc(tarih) + '</h1><p class="b-cumle">' + (hata ? 'Günün bilgileri okunamadı. Sayfayı yenileyip yeniden deneyin.' : olaylar ? cumleKur(rows, mail) : 'Günün bilgileri okunuyor…') + '</p></div><div class="b-sag"><button type="button" class="ds-dugme kucuk" data-gor>' + (document.documentElement.hasAttribute('data-sade') ? 'Klasik Görünüm' : 'Sade Görünüm') + '</button>' + (sonOkuma ? '<small>Güncellendi ' + saat(sonOkuma) + '</small>' : '') +
-      '<div class="b-sec" role="group" aria-label="Dönem">' + [['bugun', 'Bugün'], ['dun', 'Dün'], ['hafta', 'Son 7 Gün']].map(([k, a]) => '<button type="button" data-ar="' + k + '" aria-pressed="' + (k === aralik) + '">' + a + '</button>').join('') + '</div></div></header>' +
-      (yeniD ? '<div class="gn" id="bUst" style="--acil:var(--uyari)"></div><div class="b-uc b-yeni"><div class="b-yan">' + mailKur(mail) + plan + '</div><div class="b-yan">' + akisKur(rows, mail) + par.ekipK + par.stok + '</div></div>' : olaylar ? paraKur(rows) + '<div class="b-uc"><div class="b-yan">' + mailKur(mail) + plan + '</div>' + akisKur(rows, mail) + yan + '</div>' : '');
-    if (yeniD) ustKur(rows, mail, par);
+    const tarih = aralik === 'hafta' ? gunTR(b1, { day: 'numeric', month: 'long' }) + ' – ' + gunTR(new Date(b2 - 1), { day: 'numeric', month: 'long' }) : gunTR(b1, { day: 'numeric', month: 'long', weekday: 'long' }), t2 = yeniD && tema2();
+    const ara2 = $a('t2Ara'), araY = ara2 ? [ara2.value, document.activeElement === ara2] : null;
+    ic.innerHTML = '<header class="b-ust"><div><h1>' + (t2 ? 'Bugün' : esc(tarih)) + '</h1><p class="b-cumle">' + (t2 ? '<b>' + esc(tarih) + '</b> · ' : '') + (hata ? 'Günün bilgileri okunamadı. Sayfayı yenileyip yeniden deneyin.' : olaylar ? cumleKur(rows, mail) : 'Günün bilgileri okunuyor…') + '</p></div><div class="b-sag">' + (sonOkuma ? '<small>Güncellendi ' + saat(sonOkuma) + '</small>' : '') +
+      '<div class="b-sec" role="group" aria-label="Dönem">' + [['bugun', 'Bugün'], ['dun', 'Dün'], ['hafta', 'Son 7 Gün']].map(([k, a]) => '<button type="button" data-ar="' + k + '" aria-pressed="' + (k === aralik) + '">' + a + '</button>').join('') + '</div>' + (t2 ? '<form id="t2F" role="search"><input type="search" id="t2Ara" placeholder="Firma ya da Numara Ara" aria-label="Firma ya da Numara Ara"></form><button type="button" class="ds-dugme ana" data-t2yeni>Yeni İş Aç</button>' : '') + '</div></header>' +
+      (yeniD ? '<div class="gn' + (t2 ? ' t2' : '') + '" id="bUst" style="--acil:var(--uyari)"></div><div class="b-uc b-yeni"><div class="b-yan">' + mailKur(mail) + plan + '</div><div class="b-yan">' + akisKur(rows, mail) + par.ekipK + par.stok + '</div></div>' : olaylar ? paraKur(rows) + '<div class="b-uc"><div class="b-yan">' + mailKur(mail) + plan + '</div>' + akisKur(rows, mail) + yan + '</div>' : '');
+    if (yeniD) { if (t2) { ust2Kur(rows, mail, par); yilOku(); if (!isV) isOku().then(() => { if (isV && ekran === 'bugun' && tema2()) bugunBoya(); }); if (araY && $a('t2Ara')) { $a('t2Ara').value = araY[0]; if (araY[1]) $a('t2Ara').focus(); } } else ustKur(rows, mail, par); }
     $a('bIpucu').hidden = true;
     const y = $a('planYeni'); if (y && yazilan) { y.value = yazilan[0]; if (yazilan[1]) y.focus(); }
   };
@@ -798,7 +812,7 @@
     const don = { p_bas: b1.toISOString(), p_bit: b2.toISOString() };
     try {
       if (!tok) throw 0;
-      const [o, a, d] = await Promise.all([al('panel_olaylar', don), al('panel_akis', don).catch(() => null), al('panel_durum', {}).catch(() => null), planOku(), document.documentElement.hasAttribute('data-sade') ? genelYuk().catch(() => null) : null]);
+      const [o, a, d] = await Promise.all([al('panel_olaylar', don), al('panel_akis', don).catch(() => null), al('panel_durum', {}).catch(() => null), planOku(), document.documentElement.hasAttribute('data-sade') ? genelYuk().catch(() => null) : null, tema2() ? isOku() : null]);
       if (ben !== istekNo) return; // the period was changed meanwhile
       olaylar = o; akisV = a; durum = d; sonOkuma = new Date(); hata = false;
     } catch { if (ben !== istekNo || sessiz) return; hata = true; olaylar = null; }
@@ -872,6 +886,8 @@
     const gd = e.target.closest('[data-gnd]'); if (gd) { if (gd.dataset.gnd !== gDon) { gDon = gd.dataset.gnd; genelCiz(); } return; }
     const gy = e.target.closest('[data-gny]'); if (gy) { window.dsGenel.yuzde(gy.dataset.gny === '1'); return; }
     if (e.target.closest('[data-gnr]')) { window.dsGenel.rapor(() => print()); return; }
+    const ti = e.target.closest('[data-t2is]'); if (ti) { window.dsIsGit('dsIsKart', ti.dataset.t2is); return; }
+    if (e.target.closest('[data-t2yeni]')) { window.dsIsGit('dsIsAc', {}); return; }
     if (e.target.closest('[data-not]')) { window.dsBugun(true, 'not'); return; }
     const b = (s) => e.target.closest('[' + s + ']'), sat = e.target.closest('[data-nduz]'), sid = sat && sat.dataset.nduz;
     let n;
@@ -890,7 +906,6 @@
     if (e.target.closest('[data-plan], #planForm')) return;
     const y = e.target.closest('[data-y]'); if (y) { // open that conversation in Omnichannel
       window.dsGec('omni').then(() => { try { cerceve['omnichannel.html'].contentWindow.dsYazismaAc(y.dataset.y); } catch {} }); return; }
-    if (e.target.closest('[data-gor]')) { window.dsGorunum(document.documentElement.hasAttribute('data-sade') ? 'klasik' : 'sade'); return bugunBoya(); }
     const g = e.target.closest('[data-git]'); if (g) window.dsGec(g.dataset.git).then(() => { if (g.dataset.ek) try { acik.contentWindow.dsAc(g.dataset.ek); } catch {} });
   });
   $a('bugunIc').addEventListener('change', (e) => {
@@ -899,7 +914,11 @@
     const c = e.target.closest('[data-plan]'); if (!c) return;
     planIstek('?id=eq.' + c.dataset.plan, { method: 'PATCH', body: JSON.stringify({ bitti: c.checked, bitis: c.checked ? new Date().toISOString() : null }) }).then(planOku).then(bugunBoya);
   });
+  addEventListener('storage', (e) => { if (e.key !== 'dsTema2') return; window.dsTema2(); bEn = 0; if (bugunMu() && ekran === 'bugun') { bOyna = true; bugunBoya(); } });
   $a('bugunIc').addEventListener('submit', async (e) => {
+    if (e.target.id === 't2F') { e.preventDefault(); const q = $a('t2Ara').value.trim(); if (!q) return; await window.dsGec('portfoy'); const w = cerceve['portfoy.html'].contentWindow;
+      for (let n = 0; n < 60 && !w.Portfoy?.S?.musteri?.length; n++) await new Promise((r) => setTimeout(r, 200)); w.dsAc('musteri');
+      for (let n = 0; n < 20; n++) { const k = w.document.querySelector('#vList #q, #v #q'); if (k && /Yetkili/.test(k.placeholder)) { k.value = q; k.dispatchEvent(new w.Event('input', { bubbles: true })); k.focus(); break; } await new Promise((r) => setTimeout(r, 100)); } return; }
     if (e.target.id === 'takForm') { e.preventDefault(); const k = $a('takYeni'), m = k.value.trim(); if (!m) return;
       const r = await planIstek('', { method: 'POST', body: JSON.stringify({ metin: m, tur: 'is', tarih: tkGun }) }); if (!r.ok) { k.value = ''; k.placeholder = 'Kaydedilemedi. Biraz sonra yeniden deneyin.'; return; }
       k.value = ''; await planOku(); notBoya(); if ($a('takYeni')) $a('takYeni').focus(); return; }
