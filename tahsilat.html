@@ -16,7 +16,7 @@
 <script>/* kart.js: the one mail template (decision 702), the same file the server sends with */
 // The one place the company mail design lives (decision 702): used by the server when sending and by every screen for the
 // preview (the builds inject this file into the pages, without the "export" words). One template for every mail the panel sends:
-// cream card, blue "KIND · SUBJECT" label, big navy title, brand line, white boxes, blue-framed total, "Saygılarımızla," + card.
+// white card (owner, 1 Jan 2027, decision 961: no cream any more), a small line icon beside the label and the section titles, blue "KIND · SUBJECT" label, big navy title, brand line, white boxes, blue-framed total, "Saygılarımızla," + card.
 // Text marks: "@ Kind · Subject" label and "# Title" (top of the text), "## Section", "- item", "1. item",
 // "Label :: value" rows, "= Label :: value" total, "> info box", "! request box", **bold**, ==blue bold==, [text](https://…) button.
 const KART_ESC = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -34,7 +34,14 @@ const KART_SERIT = (() => {
   for (let i = 0; i < n; i++) s += `<td bgcolor="#${a.map((x, k) => Math.round(x + (b[k] - x) * i / (n - 1)).toString(16).padStart(2, "0")).join("").toUpperCase()}" height="5" style="height:5px;font-size:0;line-height:0">&nbsp;</td>`;
   return `<table data-serit cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;max-width:620px;margin:0 0 18px"><tr>${s}</tr></table>`;
 })();
-const KART_KUTU = (ic, renk) => `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:separate;margin:0 0 14px"><tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border:1px solid #EEE9DD;border-left:4px solid ${renk};border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.65;color:#101A33">${ic}</td></tr></table>`;
+const KART_KUTU = (ic, renk) => `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:separate;margin:0 0 14px"><tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border:1px solid #E3E8F2;border-left:4px solid ${renk};border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.65;color:#101A33">${ic}</td></tr></table>`;
+
+// The small icons (decision 961): 48 px PNGs on the panel site, shown at 16 px. The words choose the icon, so no mail text has to name one; a picture a
+// mail program does not load leaves nothing behind (empty alt). First match wins.
+const KART_SIMGE = [["mesaj", /sms|mesaj|whatsapp/], ["odeme", /ödeme|fatura|tutar|ücret|fiyat|borç|tahsil|toplam|iban|vade/], ["kargo", /kargo|cihaz|teslim|sevk|takip no|adres/], ["kalkan", /vpn|şifre|güven/], ["ses", /anons|seslendir|sesli|stt/], ["destek", /arıza|destek|sorun|yardım/],
+  ["belge", /evrak|belge|teklif|sözleşme|form|devir|devr|iptal|madde|başvuru/], ["takvim", /geçerlilik|tarih|saat|süre|randevu|eğitim|özet/], ["telefon", /numara|hat(lar|tı|t)?(?![a-zçğıöşü])|santral|dahili|telefon|operatör|paket/], ["onay", /onay|tamam|hazır|açıl/]];
+const kartSimge = (s, yedek) => { const t = String(s || "").toLocaleLowerCase("tr"), ad = KART_SIMGE.find(([, r]) => r.test(t))?.[0] || yedek;
+  return ad ? `<img src="https://ertackacar-ui.github.io/panel/imza/simge/${ad}.png" width="16" height="16" alt="" style="border:0;width:16px;height:16px;vertical-align:-3px;margin-right:7px">` : ""; };
 
 // A mail whose text has no "@" / "#" lines takes its label and title from here: the same rule on the server and in every preview.
 const kartOn = (konu, tur) => ({ etiket: tur || "BİLGİ", baslik: String(konu || "").replace(/^\s*(\[GÖREV\]\s*)?(?:(?:re|ynt|fwd?|ilt)\s*:\s*)*/i, "").trim() });
@@ -62,17 +69,17 @@ function kartHtml(metin, imzaSrc, on) {
   for (let i = 0; i < lines.length;) {
     const k = kind(lines[i]);
     if (!k) { i++; continue; }
-    if (k === "h") { out += `<p style="margin:18px 0 6px;font-size:15px;font-weight:700;color:#0E1B4D">${KART_INLINE(lines[i].slice(3))}</p>`; i++; continue; }
+    if (k === "h") { out += `<p style="margin:18px 0 6px;font-size:15px;font-weight:700;color:#0E1B4D">${kartSimge(lines[i], "bilgi")}${KART_INLINE(lines[i].slice(3))}</p>`; i++; continue; }
     const block = [];
     while (i < lines.length && kind(lines[i]) === k) block.push(lines[i++]);
     if (k === "p") out += `<p style="margin:0 0 12px">${block.map(KART_INLINE).join("<br>")}</p>`;
     else if (k === "bi" || k === "bu") out += KART_KUTU(block.map((l) => KART_INLINE(l.slice(2))).join("<br>"), k === "bi" ? "#5470FE" : "#FF66C4");
     else if (k === "tb") {
-      // plain rows: white cells with a thin cream border; a total row: its own box with a blue frame (never white text on a dark row)
+      // plain rows: white cells with a thin grey border; a total row: its own box with a blue frame (never white text on a dark row)
       let rows = ""; const bitir = () => { if (rows) out += `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;margin:4px 0 14px;font-size:14px">${rows}</table>`; rows = ""; };
       for (const l of block) {
         const total = /^= /.test(l), [a, ...b] = l.replace(/^= /, "").split(" :: "), v = KART_INLINE(b.join(" :: "));
-        if (!total) { rows += `<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;padding:8px 12px;border:1px solid #EEE9DD">${KART_INLINE(a)}</td><td bgcolor="#FFFFFF" align="right" style="background:#FFFFFF;padding:8px 12px;border:1px solid #EEE9DD">${v}</td></tr>`; continue; }
+        if (!total) { rows += `<tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;padding:8px 12px;border:1px solid #E3E8F2">${KART_INLINE(a)}</td><td bgcolor="#FFFFFF" align="right" style="background:#FFFFFF;padding:8px 12px;border:1px solid #E3E8F2">${v}</td></tr>`; continue; }
         bitir();
         out += `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:separate;margin:4px 0 14px"><tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border:2px solid #5470FE;border-radius:10px;padding:12px 16px;font-size:15px;font-weight:700;color:#0E1B4D">${KART_INLINE(a)}</td><td bgcolor="#FFFFFF" align="right" style="background:#FFFFFF;border:2px solid #5470FE;border-left:0;border-radius:0 10px 10px 0;padding:12px 16px;font-size:20px;font-weight:700;color:#0E1B4D;white-space:nowrap">${v}</td></tr></table>`;
       }
@@ -81,12 +88,12 @@ function kartHtml(metin, imzaSrc, on) {
     else out += `<${k} style="margin:0 0 12px;padding-left:22px">${block.map((l) => `<li style="margin:2px 0">${KART_INLINE(l.replace(/^(- |\d+\. )/, ""))}</li>`).join("")}</${k}>`;
   }
   const ad = on?.imzaAd || KART_AD;
-  const bas = (etiket ? `<div style="font-size:12px;letter-spacing:1.5px;font-weight:700;color:#5470FE">${KART_ESC(etiket)}</div>` : "")
+  const bas = (etiket ? `<div style="font-size:12px;letter-spacing:1.5px;font-weight:700;color:#5470FE">${kartSimge(etiket.split(" · ")[0]) || kartSimge(baslik, "bilgi")}${KART_ESC(etiket)}</div>` : "")
     + (baslik ? `<div style="font-size:21px;font-weight:700;color:#0E1B4D;line-height:1.3;margin:2px 0 10px">${KART_ESC(baslik)}</div>` : "") + KART_SERIT;
   const alt = `<p style="margin:14px 0 0">Saygılarımızla,</p>` + (imzaSrc
     ? `<img src="${imzaSrc}" width="480" height="240" alt="${KART_ESC(ad)}" style="display:block;border:0;margin-top:14px;max-width:100%;height:auto">`
     : `<p style="margin:14px 0 0"><b>${KART_ESC(ad)}</b><br>info@dijitalsantral.com · www.dijitalsantral.com · +90 216 213 00 05</p>`);
-  return `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;max-width:680px"><tr><td bgcolor="#FFFDF8" style="background:#FFFDF8;border:1px solid #EEE9DD;border-radius:14px;padding:24px 28px 26px;font-family:'Google Sans',Roboto,Arial,sans-serif;font-size:14px;line-height:1.65;color:#101A33">${bas}${out}${alt}</td></tr></table>`;
+  return `<table cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;max-width:680px"><tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border:1px solid #E3E8F2;border-radius:14px;padding:24px 28px 26px;font-family:'Google Sans',Roboto,Arial,sans-serif;font-size:14px;line-height:1.65;color:#101A33">${bas}${out}${alt}</td></tr></table>`;
 }
 
 // Plain-text version for mail programs that show no design.
@@ -96,12 +103,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=250"></script>
+<script src="moduller.js?v=251"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=250">
+<link rel="stylesheet" href="kalip.css?v=251">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{

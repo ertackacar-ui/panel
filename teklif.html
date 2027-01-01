@@ -85,7 +85,7 @@ button:disabled{opacity:.55;cursor:default}
   const el = (tag, yazi, sinif) => { const e = document.createElement(tag); if (yazi !== undefined) e.textContent = yazi; if (sinif) e.className = sinif; return e; };
   const durum = (baslik, metin) => { $('durum').replaceChildren(el('b', baslik), metin || ''); $('durum').hidden = false; $('teklif').hidden = true; $('alt').hidden = true; };
   let yeni = false; const devam = () => location.replace('bilgi.html?k=' + k);
-  const onaylandi = (o) => { $('onayla').hidden = true; $('kim').textContent = `${o.ad} · ${o.zaman}. Teşekkür ederiz; kurulum için sizinle iletişime geçeceğiz.`; $('tamam').hidden = false; $('alt').hidden = false; };
+  const onaylandi = (o) => { $('onayla').hidden = true; $('kim').textContent = `${o.ad} · ${o.zaman}. Teşekkür ederiz; sonraki adım için sizinle iletişime geçeceğiz.`; $('tamam').hidden = false; $('alt').hidden = false; };
   // No price on this page (decision 778): the figures are in the PDF, which the customer opens first; only then does the approval
   // part appear. The PDF comes from the server by the same key, drawn from the copy that was sent.
   const PDF = 'https://iktdtvkcvxstjqcpoqyl.supabase.co/functions/v1/satis-teklif?k=';
