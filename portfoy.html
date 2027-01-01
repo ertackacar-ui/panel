@@ -10,8 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=248">
-<script src="moduller.js?v=248"></script>
+<link rel="stylesheet" href="kalip.css?v=249">
+<script src="moduller.js?v=249"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2632,7 +2632,7 @@ const Isler = (() => {
     TSM = { t: Date.now(), f }; return f; };
   const TSB = new Set(['TAMAMLANDI', 'YENİ TESİS', 'DEVİR']);   // the number works on our side
   const tasimaFirma = (m, L) => { const duz = (x) => String(x || '').toLocaleUpperCase('tr').replace(/\s+/g, ' ').trim(), rak = (x) => String(x || '').replace(/\D/g, ''), ad = duz(m.ad), un = duz(m.unvan);
-    return (rak(m.vergi_no).length >= 10 && L.find((x) => rak(x.vkn) === rak(m.vergi_no))) || (m.musteri_no && L.find((x) => String(x.musteriNo || '') === String(m.musteri_no))) || L.find((x) => [duz(x.ad), ...Object.values(x.nums || {}).map((n) => duz(n?.yasal))].some((y) => y && (y === ad || y === un))); };
+    return L.find((x) => x.pf && x.pf === m.id) || (rak(m.vergi_no).length >= 10 && L.find((x) => rak(x.vkn) === rak(m.vergi_no))) || (m.musteri_no && L.find((x) => String(x.musteriNo || '') === String(m.musteri_no))) || L.find((x) => [duz(x.ad), ...Object.values(x.nums || {}).map((n) => duz(n?.yasal))].some((y) => y && (y === ad || y === un))); };
   async function tasimaBilgi(m) {
     const f = tasimaFirma(m, await tasimaKayitlari());
     if (!f) return { kayit: false, nums: [] };
@@ -2783,7 +2783,7 @@ const Isler = (() => {
           if (!b) return bolum('bekle', 'Numaralar', 'taşıma bilgisi okunamadı', dg, '');
           if (!b.kayit && yon() && yf(i.id)?.cevap?.numaralar?.length && !yf(i.id).tasima) return bolum('bekle', 'Numaralar', `müşteri ${yf(i.id).cevap.numaralar.length} numara yazdı; Numara Taşıma kaydı henüz açılmadı`, '<button type="button" class="ds-dugme ana" data-ytasima="">Kaydı Formdan Aç</button>', frmListe(yf(i.id).cevap.numaralar.map((x) => [telYaz(x.no), [x.operator || 'Operatör yazılmadı', x.sahip].filter(Boolean).join(' · ')])));
           if (!b.kayit) return bolum('eksik', 'Numaralar', 'bu firma için Numara Taşıma\'da kayıt yok', dg, '<p class="pf-bos">Numara Taşıma\'da Yeni Müşteri ile kaydı açın ve taşınacak numaraları yazın.</p>');
-          const red = N.filter((n) => n.red).length; return bolum(b.bitti ? 'tamam' : red || !N.length ? 'eksik' : 'bekle', 'Numaralar', !N.length ? 'taşınacak numara yazılmamış' : red ? `${red} numara red aldı; abonelik bilgisini firmayla kontrol edin` : b.bitti ? `${N.length} numaranın hepsi taşındı` : `${N.length} numaradan ${kalan} tanesi bekliyor`, dg,
+          const red = N.filter((n) => n.red).length; return bolum(b.bitti ? 'tamam' : red || !N.length ? 'eksik' : 'bekle', 'Numaralar', !N.length ? 'kayıt hazır, taşınacak numara yazılmamış' : red ? `${red} numara red aldı; abonelik bilgisini firmayla kontrol edin` : b.bitti ? `${N.length} numaranın hepsi taşındı` : `${N.length} numaradan ${kalan} tanesi bekliyor`, dg,
             N.length ? `<div class="pf-chl">${N.map((n) => `<div><span class="im">${ik('telefon')}</span><span class="ad"><b>${telYaz(n.no)}</b><small><span>${esc(harf(n.op) || 'Operatör Yok')}</span>${n.durum ? `<span>${esc(harf(n.durum))}</span>` : ''}${n.tarih ? `<span>${esc(n.tarih)}</span>` : ''}</small></span><span class="dg"><span class="pf-et ${n.red ? 'kotu' : n.bitti ? 'iyi' : 'uyari'}">${n.red ? 'Taşıma Red Aldı' : n.bitti ? 'Taşındı' : esc(harf(n.islem) || 'Bekliyor')}</span></span></div>`).join('')}</div>` : ''); })() : ''}
       ${kd.hata ? `<div class="pf-khata">${esc(kd.hata)}${yon() && ak && kd.eksikAdim === ak.id ? ` <button class="ds-dugme" data-eksikle="${ak.id}">Eksikle Devam Et</button>` : ''}</div>` : ''}
         <div class="alt"><span class="kim"><span class="et">Sorumlu</span>${sorAl(ak)}<small>${ak.sorumlu === benId() ? '' : ak.goruldu ? `Gördü ${saat(ak.goruldu)}` : 'Henüz görmedi'}${gonderildi(ak) ? ' Mesaj Gönderildi ✓' : ''}</small></span><span class="dg">
@@ -4359,7 +4359,7 @@ const Isler = (() => {
       if (k.dataset.kargoyaz) return kargoYaz(k.dataset.kargoyaz, true);
       if (k.dataset.tasimaac != null) { const m = S.musteri.find((x) => x.id === S.is.find((i) => i.id === S.kid)?.musteri_id);
         (async () => { try { await parent.dsGec('tasima'); const w = [...parent.document.querySelectorAll('iframe')].find((f) => /tasima/.test(f.getAttribute('src') || ''))?.contentWindow;
-          if (m && w?.dsFirmaAc && !await w.dsFirmaAc({ ad: m.ad, unvan: m.unvan, vkn: m.vergi_no, no: m.musteri_no })) uyar(`${m.ad} için Numara Taşıma'da kayıt yok. Yeni Müşteri ile açın.`); } catch { uyar('Sol menüden Numara Taşıma\'yı açın.'); } })(); return; }
+          if (m && w?.dsFirmaAc && !await w.dsFirmaAc({ id: m.id, ad: m.ad, unvan: m.unvan, vkn: m.vergi_no, no: m.musteri_no })) uyar(`${m.ad} için Numara Taşıma'da kayıt yok. Yeni Müşteri ile açın.`); } catch { uyar('Sol menüden Numara Taşıma\'yı açın.'); } })(); return; }
       if (k.dataset.iskart) return kartAc(k.dataset.iskart);
       if (k.dataset.isgeri != null) { S.v = S.geriIs && S.geriIs !== 'is' ? S.geriIs : 'isler'; return ciz(); }
       if (k.dataset.knot != null) { S.kk.notAcik = !S.kk.notAcik; ciz(); return $('#kNot')?.focus(); }
