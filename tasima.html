@@ -96,11 +96,11 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=244"></script>
+<script src="moduller.js?v=245"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=244">
+<link rel="stylesheet" href="kalip.css?v=245">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -416,6 +416,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .num .no{cursor:copy} .num .no:hover{text-decoration:underline dotted}
 #kisL h4{margin:10px 0 4px} .kisr{display:flex!important;flex-direction:row!important;gap:10px;align-items:center;font-size:14px;color:var(--fg);padding:4px 0;border-bottom:1px solid var(--line)} .kisr input{width:auto;flex:none;margin:0} .kisr .a{flex:1;font-weight:600;min-width:0} .kisr .s{font-size:12px;color:var(--muted)} .kisgon{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .kalt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
 .hl-wrap{display:flex;flex-direction:column} .hl-wrap:empty{display:none!important} .hl-r{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:13px} .hl-r:last-child{border-bottom:0} .hl-r .ad{flex:1 1 200px;min-width:0;font-weight:600;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .hl-r .ad:hover{color:var(--send)} .hl-r .dur{font-size:12px;color:var(--muted);white-space:nowrap} .hl-r .dur.ok2{color:var(--ok)} .hl-r .dur.bek{color:var(--warn,#b45309);white-space:normal} .hl-r .send{padding:4px 10px;font-size:12px}
+.hl-r.hr{display:grid;grid-template-columns:minmax(0,1fr) 288px 196px;gap:4px 24px;align-items:center;padding:12px 0} .hr-k{min-width:0} .hl-r.hr .ad,.hl-r.hr label span{white-space:normal;overflow:visible;overflow-wrap:anywhere;font-size:14px;line-height:20px;font-weight:600} .hl-r.hr .ad{display:inline} .hl-r.hr label{align-items:flex-start}
+.hr small{display:block;font-size:13px;line-height:18px;color:var(--muted);font-weight:400} .hr .no{font-variant-numeric:tabular-nums} .hr .no span{white-space:nowrap} .hr small.kt{color:var(--bad)!important} .hr small.uy{color:var(--warn)!important} .hr label~small{margin-left:26px} .hr-d b{display:block;font-size:14px;line-height:20px;font-weight:500;font-variant-numeric:tabular-nums} .hr-b{display:flex;justify-content:flex-end;gap:8px;text-align:right} .hr-b:empty{display:none}
+@media (min-width:900px) and (max-width:1320px){ .hl-r.hr{grid-template-columns:minmax(0,1fr) 206px 190px;gap:4px 16px} }
+@media (max-width:899px){ .hl-r.hr{grid-template-columns:minmax(0,1fr);gap:6px} .hr-b{justify-content:flex-start} .hr-b button{flex:0 1 50%;min-height:40px} }
 @media (max-width:560px){ .hl-r{padding:9px 2px} .hl-r .ad{flex:1 1 100%;white-space:normal} .hl-r .ad+.dur{flex:1 1 100%} .hl-r{gap:6px} .hl-r .send,.hl-r button{padding:7px 8px;font-size:12px;flex:1 1 0;justify-content:center;text-align:center} .hl-r a.send{flex:1 1 100%} .hl-r button{white-space:nowrap} }
 #eYap{width:100%;font:12px/1.4 ui-monospace,Menlo,monospace;white-space:pre;overflow:auto}
 .row-head .ok{flex:none;width:18px;color:var(--muted);font-size:14px}
@@ -1695,9 +1699,9 @@ function kisMesaj(tur){ const L=kisSecili(tur), tar=new Date().toLocaleDateStrin
   return bas+'\n\n'+L.map((f,i)=>(i+1)+'. '+baslikAd(f)+' – '+f.nums.filter(n=>n.a!=='iptal').map(n=>fmtNo(n.no)).join(', ')).join('\n'); }
 // Kısıtlı firmayı tutan numaralar: evrakı eksik ya da e-Devlet onayı bekleyen (bunlar bitince firma Açılacaklar'a geçer)
 function kisBekleyen(f){ if(f.kd!=='kisitlanacak'&&f.kd!=='kisitli') return ''; const b=f.nums.filter(n=>n.a!=='iptal'&&(EVRAK.includes(n.durum)||n.edvt));
-  return b.length?'<span class="dur bek" title="Bu numaraların durumu değişince firma Açılacaklar\'a geçer">Bekleyen: '+b.map(n=>esc(fmtNo(n.no))+' ('+esc(n.durum||'')+')').join(', ')+'</span>':''; }
+  return b.length?'<small class="uy" title="Bu numaraların durumu değişince firma Açılacaklar\'a geçer">Bekleyen: '+b.map(n=>esc(fmtNo(n.no))+' ('+esc(n.durum||'')+')').join(', ')+'</small>':''; }
 function kisCiz(){ const fs=all(), K=fs.filter(f=>f.kd==='kisitlanacak'||f.kd==='kisitli'), A=fs.filter(f=>f.kd==='acilacak');
-  const sat=f=>{ const sec=KSEL[f.id]!=null?KSEL[f.id]:!kisGitti(f); return '<div class="hl-r"><label><input type="checkbox" data-ksel="'+esc(f.id)+'"'+(sec?' checked':'')+'><span>'+esc(baslikAd(f))+'</span></label>'+kisBekleyen(f)+'<span class="dur'+(f.kis.y?' ok2':'')+'">'+(f.kis.y?'Teknik Desteğe Bildirildi '+esc(trh(f.kis.y.t)):'Bildirilmedi')+'</span>'+(f.kd==='kisitli'?'<button type="button" class="ds-dugme kucuk" data-kis="acilacak" data-fid="'+esc(f.id)+'">Hattı Açılacak</button>':'')+(f.kd!=='kisitlanacak'?'<button type="button" class="ds-dugme kucuk" data-kis="acildi" data-fid="'+esc(f.id)+'">Hat Açıldı</button>':'')+'</div>'; };
+  const sat=f=>{ const sec=KSEL[f.id]!=null?KSEL[f.id]:!kisGitti(f); return hatSatir('<label><input type="checkbox" data-ksel="'+esc(f.id)+'"'+(sec?' checked':'')+'><span>'+esc(baslikAd(f))+'</span></label>'+kisBekleyen(f),'<b>'+(f.kis.y?'Teknik Desteğe Bildirildi':'Bildirilmedi')+'</b>'+(f.kis.y?'<small>'+esc(trh(f.kis.y.t))+'</small>':''),(f.kd==='kisitli'?'<button type="button" class="ds-dugme kucuk" data-kis="acilacak" data-fid="'+esc(f.id)+'">Hattı Açılacak</button>':'')+(f.kd!=='kisitlanacak'?'<button type="button" class="ds-dugme kucuk" data-kis="acildi" data-fid="'+esc(f.id)+'">Hat Açıldı</button>':'')); };
   $('kisL').innerHTML=hlGrup('k_ed','Kısıtlanacaklar',K.filter(f=>f.kd==='kisitlanacak'),sat)+hlGrup('k_li','Kısıtlılar',K.filter(f=>f.kd==='kisitli'),sat)+hlGrup('k_ac','Açılacaklar',A,sat);
   const tel=telNorm(teknikTel), ok=tel&&tel!=='X';
   [['kisGonK','kisitlanacak'],['kisGonA','acilacak']].forEach(([id,tur])=>{ const n=kisSecili(tur).length, el=$(id); el.hidden=!(tur==='acilacak'?A.length:K.length);
@@ -1759,7 +1763,7 @@ document.addEventListener('click',e=>{ const a=e.target.closest('[data-kurye]');
 function aktMesaj(){ const L=aktSecili();
   return 'Merhaba,\n\nAşağıdaki firmaların aktivasyon işlemlerini tamamlayıp numara taşıma işlemlerini başlatabilirsiniz:\n\n'+L.map((f,i)=>(i+1)+'. '+baslikAd(f)+' – '+f.nums.filter(aktNo).map(n=>fmtNo(n.no)).join(', ')).join('\n')+'\n\nTeşekkürler,\nDijital Santral'; }
 function aktCiz(){ const L=aktListe(), S=aktSecili(), tel=telNorm(nacTel), ok=tel&&tel!=='X';
-  const sat=f=>{ const sec=!!ASEL[f.id], ns=f.nums.filter(aktNo); return '<div class="hl-r"><label><input type="checkbox" data-asel="'+esc(f.id)+'"'+(sec?' checked':'')+'><span>'+esc(baslikAd(f))+'</span></label><span class="dur">'+ns.length+' numara</span><span class="dur'+(aktGitti(f)?' ok2':'')+'">'+(aktGitti(f)?'NAC\'a Bildirildi '+esc(trh(f.akb.t)):'Bildirilmedi')+'</span></div>'; };
+  const sat=f=>{ const sec=!!ASEL[f.id], ns=f.nums.filter(aktNo); return hatSatir('<label><input type="checkbox" data-asel="'+esc(f.id)+'"'+(sec?' checked':'')+'><span>'+esc(baslikAd(f))+'</span></label>','<b>'+(aktGitti(f)?'NAC\'a Bildirildi':'Bildirilmedi')+'</b>'+(aktGitti(f)?'<small>'+esc(trh(f.akb.t))+'</small>':''),'<small>'+ns.length+' numara</small>'); };
   $('aktL').innerHTML=hlGrup('a_bil','Bildirilmedi',L.filter(f=>!aktGitti(f)),sat)+hlGrup('a_git','NAC\'a Bildirildi',L.filter(aktGitti),sat);
   const el=$('aktGon'); el.href=ok&&S.length?waUrl(tel,encodeURIComponent(aktMesaj())):'#'; el.target=ok&&S.length?'_blank':''; el.textContent='NAC\'a Gönder ('+S.length+')'; el.title='İşaretli firmaları NAC Telekom\'a WhatsApp ile gönder';
   { const b=L.filter(f=>!aktGitti(f)).length; $('aktN').textContent=(L.length?[b?b+' firma bildirilmedi':'',L.length-b?L.length-b+' firma bildirildi':''].filter(Boolean).join(' · '):'Aktivasyon bekleyen firma yok')+(ok?'':' · NAC numarası Ayarlar\'da girilmedi'); ['aktGon','aktGor','aktKop'].forEach(id=>$(id).hidden=!L.length); }
@@ -2008,16 +2012,15 @@ function nacGeri(id){ const k=NAC[id]; if(!k||k.geri) return;
   k.d.forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:x.eski}}}})); (k.r||[]).forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:x.eski}}}})); k.geri=new Date().toLocaleString('sv-SE').slice(0,16); nacYaz(id,k); render(); }
 function nacDevir(id){ const k=NAC[id]; if(!k||k.devir) return; k.d.forEach(x=>write(x.cid,{f:{[x.fid]:{nums:{[x.k]:{durum:'DEVİR ONAYLANDI',yasal:DS_YASAL}}}}})); k.devir=new Date().toLocaleString('sv-SE').slice(0,16); nacYaz(id,k); render(); }
 function nacFirma(k){ const f=k.d[0]&&find(k.d[0].fid); return f?baslikAd(f):(k.ad||'Bilinmeyen firma'); }
-const nacEdvYazi=k=>k.d.length&&k.d.every(x=>x.adim===1)?'e-Devlet 1. onay geldi (1/2) → ikinci onay bekleniyor':'e-Devlet onayı tamam (2/2) → Tarih ve Şifre Bekleniyor';
-function nacSatir([id,k]){ const nos=k.d.map(x=>fmtNo(x.no)).join(', ')||k.k.map(x=>x.no?fmtNo(x.no):'').filter(Boolean).join(', ');
-  const ne=k.tur==='tas'?'NAC\'a taşındı'+(k.zaman?' · '+trhS(k.zaman):'')+' → Devir Yapılacak':nacEdvYazi(k);
-  const fid=k.d[0]&&k.d[0].fid;
-  return '<div class="hl-r"><span class="ad"'+(fid?' data-mus="'+esc(fid)+'" role="button" tabindex="0"':'')+'>'+esc(nacFirma(k))+'</span><span class="dur">'+esc(nos)+'</span><span class="dur">'+esc(trh(k.t))+'</span>'+
-    ((k.r||[]).length&&!k.geri?'<span class="dur" style="color:var(--bad);font-weight:700">Taşıma Red Aldı: '+esc(k.r.map(x=>fmtNo(x.no)).join(', '))+'</span>':'')+
-    (k.k.length?'<span class="dur" style="color:var(--warn)">'+esc(k.k.map(x=>(x.no?fmtNo(x.no)+': ':'')+x.neden).join(' · '))+'</span>':'')+
-    (k.d.length?'<span class="dur'+(k.geri?'':' ok2')+'">'+esc(k.geri?'Geri alındı '+trh(k.geri):ne)+'</span>':'')+
-    (k.tur==='tas'&&k.d.length&&!k.geri?(k.devir?'<span class="dur ok2">Devir onaylandı '+esc(trh(k.devir))+'</span>':'<button type="button" class="ds-dugme kucuk ana" data-ndevir="'+esc(id)+'">Devri Onayla</button>'):'')+
-    (k.d.length&&!k.geri&&!k.devir?'<button type="button" class="ds-dugme kucuk" data-ngeri="'+esc(id)+'">Geri Al</button>':'')+(k.d.length&&k.geri?'<button type="button" class="ds-dugme kucuk" data-nyeni="'+esc(id)+'">Yeniden İşle</button>':'')+'</div>'; }
+// A reminder row has three columns: who (name, numbers, what is wrong), what happened and when, what can be done (decision 938)
+const hatSatir=(kim,ne,dug)=>'<div class="hl-r hr"><div class="hr-k">'+kim+'</div><div class="hr-d">'+ne+'</div><div class="hr-b">'+dug+'</div></div>';
+function nacSatir([id,k],son){ const nos=k.d.map(x=>'<span>'+esc(fmtNo(x.no))+'</span>').join(', '), fid=k.d[0]&&k.d[0].fid, tas=k.tur==='tas', ikinci=k.d.length&&k.d.every(x=>x.adim===1);
+  const ne=!k.d.length?['Kontrol Edilecek','']:k.geri?['Geri Alındı '+trh(k.geri),'']:tas?['NAC\'a Taşındı '+(k.zaman?trhS(k.zaman):''),k.devir?'Devir onaylandı '+trh(k.devir):son?'Devir onayı bekliyor':'']:ikinci?['e-Devlet Onayı 1/2','İkinci onay bekleniyor']:['e-Devlet Onayı Tamam','Tarih ve Şifre Bekleniyor'];
+  return hatSatir('<span class="ad"'+(fid?' data-mus="'+esc(fid)+'" role="button" tabindex="0"':'')+'>'+esc(nacFirma(k))+'</span>'+(nos?'<small class="no">'+nos+'</small>':'')+
+      ((k.r||[]).length&&!k.geri?'<small class="kt">Taşıma Red Aldı: '+esc(k.r.map(x=>fmtNo(x.no)).join(', '))+'</small>':'')+(k.k.length?'<small class="uy">'+esc(k.k.map(x=>(x.no?fmtNo(x.no)+': ':'')+x.neden).join(' · '))+'</small>':''),
+    '<b>'+esc(ne[0].trim())+'</b><small>'+esc([ne[1],'Posta '+trh(k.t)].filter(Boolean).join(' · '))+'</small>',
+    (k.d.length&&!k.geri&&!k.devir?'<button type="button" class="ds-dugme kucuk sade" data-ngeri="'+esc(id)+'">Geri Al</button>':'')+(k.d.length&&k.geri?'<button type="button" class="ds-dugme kucuk" data-nyeni="'+esc(id)+'">Yeniden İşle</button>':'')+
+    (tas&&k.d.length&&!k.geri&&!k.devir&&!son?'<button type="button" class="ds-dugme kucuk" data-ndevir="'+esc(id)+'">Devri Onayla</button>':'')); }
 // Hatırlatma kategorileri: açılır-kapanır, açık olanlar hatırlanır (karar 184)
 let skOnce=false; // the cards of Genel Bakış are closed lines in Sade too (karar 928); what is open there is remembered apart; Klasik gets its own remembered state back
 function skAc(){ const g=yanMi(); if(!g&&!skOnce) return; let ac=[]; try{ ac=JSON.parse(localStorage.getItem(g?'tSkAcik':'ozetKart')||'[]')||[]; }catch(e){} document.querySelectorAll('details.sk').forEach(d=>{ const a=ac.includes(d.dataset.sk); if(d.open!==a) d.open=a; }); skOnce=g; }
@@ -2037,12 +2040,12 @@ document.querySelectorAll('details.kat').forEach(d=>{ if(KAT.has(d.dataset.kat))
 function nacCiz(){ const el=$('nacAdm'); if(!el) return;
   const L=Object.entries(NAC).filter(([,k])=>k&&k.durum!=='yok').sort((a,b)=>String(b[1].t).localeCompare(String(a[1].t)));
   const dv0=new Set(nacDevBekleyen()), dev=L.filter(([,k])=>dv0.has(k)), kon=L.filter(([,k])=>k.k.length&&!k.gizle), son=L.slice(0,40);
-  const sat=x=>nacSatir(x);
+  const sat=x=>nacSatir(x), satS=x=>nacSatir(x,dv0.has(x[1]));
   el.innerHTML='<div class="ds-bolum adm"><div class="tar"><b>'+IKON.nac+'</b><span>NAC Postası</span></div><div class="ic"><div class="bs"><b>NAC Telekom Postaları</b><span class="pill p-devir">Otomatik</span></div>'+
     '<div class="ac">NAC postaları Gmail\'den okunur, numaraya işlenir. e-Devlet için iki onay postası gerekir. Devri sen onaylarsın.</div>'+
     '<div class="sy">'+esc(nacDurum)+(nacSon?' · son kontrol '+new Date(nacSon).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}):'')+(dev.length?' · '+dev.length+' devir onayı bekliyor':'')+(kon.length?' · '+kon.length+' kontrol edilecek':'')+'</div></div>'+
     '<div class="bt"><button type="button" class="ds-dugme ana" id="nacBtn"'+(nacCalisiyor?' disabled':'')+'>'+(nacCalisiyor?'Kontrol Ediliyor…':'Şimdi Kontrol Et')+'</button></div>'+
-    '<div class="hl-wrap">'+hlGrup('n_dev','Devir Onayı Bekleyenler',dev,sat)+hlGrup('n_kon','Kontrol Edilecekler',kon,sat)+hlGrup('n_son','Son İşlenen Postalar',son,sat)+'</div></div>';
+    '<div class="hl-wrap">'+hlGrup('n_dev','Devir Onayı Bekleyenler',dev,sat)+hlGrup('n_kon','Kontrol Edilecekler',kon,sat)+hlGrup('n_son','Son İşlenen Postalar',son,satS)+'</div></div>';
   const b=$('nacBtn'); if(b) b.onclick=()=>nacKontrol(true); }
 $('nacAdm').addEventListener('click',e=>{ const g=e.target.closest('[data-ngeri]'), d=e.target.closest('[data-ndevir]'), y=e.target.closest('[data-nyeni]'); if(y){ e.stopPropagation(); nacYeniden(y.dataset.nyeni); } else if(g){ e.stopPropagation(); nacGeri(g.dataset.ngeri); } else if(d){ e.stopPropagation(); nacDevir(d.dataset.ndevir); } },true);
 // Eksik e-Devlet onayı: bir numara onaylı, diğeri hâlâ onay bekliyor
