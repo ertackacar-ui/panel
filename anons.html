@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Anons Formu · Dijital Santral</title>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
+<style>
+/* The announcement form a customer opens from the mail (decision 955). No login: the key in the link is the pass.
+   The texts come from anons-metin.js, the file Omnichannel voices from, so what is approved here is what is read.
+   Everything from the server is written as text, never as HTML. Look: the offer page (teklif.html). */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:24px;color:#15223B;background:#FFFAEF;display:flex;flex-direction:column}
+header{flex:none;padding:14px 24px;border-bottom:1px solid #EEE9DD;background:#FFFAEF}
+header img{display:block;height:26px;width:auto}
+main{flex:1;min-height:0;overflow-y:auto;padding:24px}
+article{max-width:820px;margin:0 auto}
+.durum{margin:12vh auto 0;padding:24px 16px;text-align:center;max-width:480px;color:#455671}
+.durum b{display:block;font-size:20px;line-height:28px;font-weight:700;color:#15223B;margin-bottom:6px}
+.ust{margin:0;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.6px;color:#6045B4}
+h1{margin:2px 0 4px;font-size:28px;line-height:36px;font-weight:700;overflow-wrap:anywhere}
+#bilgi{margin:0 0 12px;font-size:14px;line-height:20px;color:#455671}
+.serit{height:5px;border-radius:3px;background:linear-gradient(90deg,#5470FE,#FF66C4);margin:0 0 20px}
+.uyari{margin:0 0 20px;padding:12px 16px;border:1px solid #E6C77A;border-left:4px solid #8a5a00;border-radius:10px;background:#fbf0d6;font-size:14px;line-height:20px}
+h2{margin:24px 0 8px;font-size:16px;line-height:24px;font-weight:700}
+section p{margin:0 0 8px}
+.soluk{font-size:13px;line-height:18px;color:#596985}
+.ac{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:10px;background:#101A33;color:#fff;font-size:16px;font-weight:700;text-decoration:none}.ac:focus-visible{outline:3px solid #B9A6FF;outline-offset:2px}
+.kutu{margin:0;padding:12px 16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff;font-size:14px;line-height:20px;font-weight:700}
+form{display:flex;flex-direction:column;gap:24px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin:0 0 4px;font-size:16px;line-height:24px;font-weight:700}
+.ip{margin:0 0 10px;font-size:14px;line-height:20px;color:#455671}
+label.al{display:block;font-size:13px;line-height:18px;color:#455671}
+input[type=text],textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;font:inherit;font-size:16px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;color:inherit}
+input[type=text]{height:44px} .bs{letter-spacing:.5px;font-weight:500}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pk label{position:relative;display:flex;flex-direction:column;padding:10px 12px;border:1px solid #EEE9DD;border-radius:10px;background:#fff;cursor:pointer}
+.pk input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pk b{font-size:16px;line-height:24px;font-weight:700;font-variant-numeric:tabular-nums} .pk span{font-size:14px;line-height:20px;color:#455671;font-variant-numeric:tabular-nums}
+.pk label:has(:checked){border-color:#6045B4;box-shadow:inset 0 0 0 1px #6045B4;background:#F3EFFC} .pk label:has(:focus-visible){outline:3px solid #6045B4;outline-offset:2px}
+.ik{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.tel{border:1px solid #EEE9DD;border-radius:16px;background:#fff;padding:12px 14px} .tel b{display:block;font-size:14px;line-height:20px;font-weight:700;overflow-wrap:anywhere} .tel p{margin:6px 0 0;padding:10px 12px;border-radius:4px 14px 14px 14px;background:#EEF1F6;font-size:14px;line-height:20px} .tel small{display:block;margin-top:6px;font-size:13px;color:#596985}
+.eks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 16px}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #6045B4;outline-offset:2px}
+button{align-self:flex-start;height:48px;padding:0 24px;border:0;border-radius:10px;background:linear-gradient(90deg,#896eef,#cb6ad8);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:default} button.sade{height:44px;padding:0 16px;background:#fff;border:1px solid #cfc8b8;color:#15223B;font-weight:500}
+.onay{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff;font-size:16px;line-height:24px;font-weight:500;cursor:pointer}.onay input{flex:none;width:24px;height:24px;margin:0;accent-color:#6045B4}.onay:has(:checked){border-color:#6045B4;box-shadow:inset 0 0 0 1px #6045B4;background:#F3EFFC}
+.hata{margin:0;font-size:14px;line-height:20px;color:#B3261E;font-weight:500}
+.tamam{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff}
+.tamam i{flex:none;width:34px;height:34px;border-radius:50%;background:#12805c;display:grid;place-items:center}
+.tamam i::before{content:"";width:14px;height:8px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-2px)}
+.tamam b{display:block;font-size:16px;line-height:24px} .tamam p{margin:0;font-size:14px;line-height:20px;color:#455671;overflow-wrap:anywhere}
+.al.g{margin-top:12px}select,input[type=time],input[type=tel],input[type=email]{display:block;width:100%;height:44px;margin-top:4px;padding:0 12px;font:inherit;font-size:16px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;color:inherit}
+select:focus-visible,summary:focus-visible{outline:3px solid #6045B4;outline-offset:2px}
+.dort{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.evet{border:0}.evet .pk{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}
+.metin{margin:0 0 12px;padding:12px 16px;border:1px solid #EEE9DD;border-radius:10px;background:#fff}.metin b{display:block;font-size:14px;line-height:20px}.metin small{font-size:13px;line-height:18px;color:#596985;font-weight:400}
+.metin textarea{min-height:96px;resize:vertical;line-height:24px}
+details{margin:0 0 12px;border:1px solid #EEE9DD;border-radius:10px;background:#fff}summary{padding:12px 16px;font-size:14px;line-height:20px;font-weight:700;cursor:pointer}details>div{padding:0 16px 4px}details .metin{border:0;padding:0}
+.tusr{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end;margin-bottom:8px}.tusr i{font-style:normal;font-weight:700;height:44px;display:grid;place-items:center;border-radius:10px;background:#F3EFFC;color:#6045B4}
+[hidden]{display:none!important}
+@media (max-width:640px){header{padding:12px 16px} main{padding:16px} h1{font-size:22px;line-height:30px} .pk{grid-template-columns:repeat(2,minmax(0,1fr))} .ik,.eks,.sec{grid-template-columns:minmax(0,1fr)} .dort{grid-template-columns:repeat(2,minmax(0,1fr))} button{width:100%}}
+</style>
+</head>
+<body>
+<header><img src="logo-lacivert.png" alt="Dijital Santral" width="208" height="26"></header>
+<main>
+  <div class="durum" id="durum"><b>Form Yükleniyor…</b></div>
+  <article id="sayfa" hidden>
+    <p class="ust">Anons Formu</p>
+    <h1 id="firma"></h1>
+    <p id="bilgi"></p>
+    <div class="serit"></div>
+    <div class="tamam" id="tamam" role="status" hidden><i aria-hidden="true"></i><span><b id="tb"></b><p id="tp"></p></span></div>
+    <form id="form" novalidate hidden>
+      <fieldset><legend>1. Firmanız</legend><p class="ip">Arayana "… hoş geldiniz" derken bu ad okunur.</p>
+        <label class="al">Anonsta Okunacak Firma Adı<input type="text" id="ad" maxlength="120" autocomplete="organization"></label></fieldset>
+      <fieldset><legend>2. Çalışma Saatleriniz</legend><p class="ip">Hafta içi saatlerinizi yazın. Öğle arası vermiyorsanız iki kutuda da "Yok" seçin.</p>
+        <div class="dort"><label class="al">Mesai Başlangıcı<select id="bas" data-saat="09:00"></select></label><label class="al">Mesai Bitişi<select id="bit" data-saat="18:00"></select></label><label class="al">Öğle Arası Başlangıcı<select id="og1" data-saat="12:00"></select></label><label class="al">Öğle Arası Bitişi<select id="og2" data-saat="13:00"></select></label></div>
+        <div class="iki"><label class="al g">Cumartesi Çalışıyor musunuz?<select id="cmt"><option value="">Hayır</option><option value="evet">Evet</option></select></label><label class="al g" id="cmtS" hidden>Cumartesi Saatleri<input type="text" id="cmtT" maxlength="40" placeholder="09:00 - 13:00"></label></div></fieldset>
+      <fieldset id="ilt" class="evet"><legend>3. Telefon ve E-posta Okunsun mu?</legend><p class="ip">İsterseniz anonslarda "belgelerinizi şu numaraya gönderebilirsiniz" deriz. İstemezseniz hiçbir anonsta numara ve adres okunmaz.</p>
+        <div class="iki"><div><label class="al">WhatsApp Numarası<select id="telS"><option value="">Okunmasın</option><option value="evet">Okunsun</option></select></label><input type="tel" id="tel" maxlength="40" placeholder="0500 000 00 00" aria-label="Okunacak WhatsApp Numarası" hidden></div>
+        <div><label class="al">E-posta Adresi<select id="mailS"><option value="">Okunmasın</option><option value="evet">Okunsun</option></select></label><input type="email" id="mail" maxlength="120" placeholder="info@firmaniz.com" aria-label="Okunacak E-posta Adresi" hidden></div></div></fieldset>
+      <fieldset><legend><span class="no">4</span>. Hangi Anonsları İstiyorsunuz?</legend><p class="ip">İstemediklerinizin işaretini kaldırın.</p><div class="sec" id="sec"></div></fieldset>
+      <fieldset><legend><span class="no">5</span>. Tuşlama ve Yönlendirme</legend><p class="ip">Zorunlu değil. "Muhasebe için 1'i tuşlayınız" gibi bir menü istiyorsanız doldurun.</p><div id="tus"></div>
+        <label class="al g">Tuşlamayan Arayan Hangi Dahiliye Düşsün?<input type="text" id="op" maxlength="120" placeholder="Örnek: 101, 102"></label>
+        <label class="al g">Mesai Dışında Arayan Ne Duysun?<select id="disiS"><option value="">Yalnız anonsu duysun</option><option value="evet">Bir cep telefonuna bağlansın</option></select></label><input type="tel" id="disi" maxlength="40" placeholder="Bağlanacak cep telefonu" aria-label="Mesai Dışında Bağlanacak Cep Telefonu" hidden></fieldset>
+      <fieldset><legend><span class="no">6</span>. Anons Metinleriniz</legend><p class="ip">Arayan tam olarak bunları duyacak. Beğenmediğiniz yeri doğrudan değiştirebilirsiniz.</p><div id="metinler"></div>
+        <label class="al">Notunuz (Zorunlu Değil)<textarea id="not" rows="3" maxlength="1000"></textarea></label></fieldset>
+      <label class="onay"><input type="checkbox" id="onay"><span>Yukarıdaki metinleri okudum, bu şekilde seslendirilmesini onaylıyorum.</span></label>
+      <p class="hata" role="alert" hidden></p><button>Onayla ve Gönder</button>
+    </form>
+    <section><h2>Destek</h2><p class="kutu">info@dijitalsantral.com</p></section>
+  </article>
+</main>
+<script src="anons-metin.js?v=1"></script>
+<script>
+(() => {
+  const k = new URLSearchParams(location.search).get('k') || '', API = 'https://iktdtvkcvxstjqcpoqyl.supabase.co/functions/v1/anons-form', YAZ = 'info@dijitalsantral.com adresine yazabilir ya da e-postamızı yanıtlayabilirsiniz.';
+  const $ = (id) => document.getElementById(id), el = (tag, yazi) => { const e = document.createElement(tag); if (yazi !== undefined) e.textContent = yazi; return e; }, v = (id) => $(id).value.replace(/\s+/g, ' ').trim();
+  const durum = (b, m) => { $('durum').replaceChildren(el('b', b), m || ''); $('durum').hidden = false; $('sayfa').hidden = true; };
+  const bitti = (b, m) => { $('tb').textContent = b; $('tp').textContent = m; $('tamam').hidden = false; $('form').hidden = true; $('bilgi').textContent = ''; document.querySelector('main').scrollTop = 0; };
+  let sek = 'diger'; const elle = {};   // elle: the texts the customer changed by hand; an answer changed later never overwrites them
+  // "ÖRNEK SİGORTA EKSPERTİZ HİZMETLERİ LİMİTED ŞİRKETİ" -> "Örnek Sigorta Ekspertiz": the name an announcement says
+  const kisaAd = (f) => { const t = f.replace(/\s+(anonim|limited|ltd|a\.?ş|şirketi|şti|ticaret|sanayi|hizmetleri|hİzmetlerİ)(?=[\s.]|$).*$/iu, '').trim(); return (t || f).split(/\s+/).map((w) => w.charAt(0).toLocaleUpperCase('tr') + w.slice(1).toLocaleLowerCase('tr')).join(' ').slice(0, 120); };
+  const TATIL_K = (x) => x.startsWith('tatil-'), ACIK = { karsilama: 'Telefon açılınca ilk duyulan', 'ogle-arasi': 'Öğle arasında arayan duyar', 'mesai-disi': 'Akşam ve sabah erken arayan duyar', 'hafta-sonu': 'Cumartesi ve Pazar arayan duyar', 'yogunluk-veya-cevapsiz': 'Bütün hatlar doluyken arayan duyar', tatil: 'Dokuz bayram ve resmî tatilin her biri için' };
+  const tuslar = () => [...document.querySelectorAll('.tusr')].map((r) => [...r.querySelectorAll('input')].map((x) => x.value.replace(/\s+/g, ' ').trim())).filter((x) => x[0]);
+  const tusMetni = () => { const L = tuslar().map(([a], i) => (i ? trKucuk(a.charAt(0)) + a.slice(1) : trBuyuk1(a)) + ' için ' + EK[i + 1]); return L.length ? L.join(', ') + ' tuşlayınız. ' : ''; };
+  const deger = () => ({ ham: true, sek, oku: anOkunus(sek, v('ad')) || 'Firmamıza', dosya: 'x', ilt: v('telS') && v('mailS') ? '' : v('telS') ? 'wa' : v('mailS') ? 'mail' : 'yok', wa: v('tel'), mail: v('mail'), bas: saatYazi($('bas').value) || 'dokuz', ogle: saatYazi($('og1').value) + ' ile ' + saatYazi($('og2').value), hi: $('bas').value + ' - ' + $('bit').value, il: '', kay: '', tus: tusMetni() });
+  const secili = () => new Set([...document.querySelectorAll('#sec input:checked')].map((x) => x.value)), ogleVar = () => !!($('og1').value && $('og2').value);
+  const liste = () => { const s = secili(); return anSablon(deger()).filter((x) => (TATIL_K(x.k) ? s.has('tatil') : s.has(x.k)) && (x.k !== 'ogle-arasi' || ogleVar())); };
+  function metinCiz() { const acik = !!document.querySelector('#metinler details[open]'), L = liste(), kutu = (x) => { const d = el('div'), b = el('b', x.ad), t = el('textarea'); d.className = 'metin'; t.rows = 4; t.maxLength = 1000; t.dataset.k = x.k; t.setAttribute('aria-label', x.ad + ' Anonsu'); t.value = elle[x.k] ?? x.metin; d.append(b, t); return d; };
+    const T = L.filter((x) => TATIL_K(x.k)), det = el('details'), ic = el('div'); det.append(el('summary', `Bayram ve Resmî Tatiller (${T.length} Anons)`), ic); ic.append(...T.map(kutu)); det.open = acik;
+    $('metinler').replaceChildren(...L.filter((x) => !TATIL_K(x.k)).map(kutu), ...(T.length ? [det] : [])); }
+  function goster() { for (const [s, a] of [['telS', 'tel'], ['mailS', 'mail'], ['disiS', 'disi'], ['cmt', 'cmtS']]) $(a).hidden = !$(s).value; }
+  function ciz(d) {
+    $('firma').textContent = d.firma || 'Anonslarınız'; $('durum').hidden = true; $('sayfa').hidden = false;
+    if (d.asama === 'tamam') return bitti('Formunuz Alındı', 'Onayladığınız anonsları seslendirip santralinize yükleyeceğiz. Değişiklik için ' + YAZ);
+    if (d.asama !== 'form') return durum('Formun Süresi Doldu', 'Yeni bir bağlantı için ' + YAZ);
+    sek = d.sektor === 'eksper' ? 'eksper' : 'diger'; $('bilgi').textContent = 'Birkaç soruyu yanıtlayın, metinleri kontrol edip onaylayın. Seslendirmeyi biz yaparız.'; $('ad').value = kisaAd(d.firma || '');
+    if (sek !== 'eksper') { $('ilt').hidden = true; document.querySelectorAll('.no').forEach((x, i) => { x.textContent = i + 3; }); }   // the other sectors' texts never read a number or an address
+    const V = anSablon({ ...deger(), ilt: 'yok' }).filter((x) => !TATIL_K(x.k)).map((x) => [x.k, x.ad]); V.push(['tatil', 'Bayram ve Resmî Tatiller']);
+    $('sec').replaceChildren(...V.map(([a, ad]) => { const l = el('label'), i = el('input'), s = el('span', ad); l.className = 'onay'; i.type = 'checkbox'; i.value = a; i.checked = true; s.append(document.createElement('br'), Object.assign(el('small', ACIK[a]), { className: 'soluk' })); l.append(i, s); return l; }));
+    $('tus').replaceChildren(...[1, 2, 3, 4].map((n) => { const r = el('div'); r.className = 'tusr'; const y = (b, p) => { const l = el('label', b), i = el('input'); l.className = 'al'; i.type = 'text'; i.maxLength = 80; i.placeholder = p; i.setAttribute('aria-label', n + ' Tuşu: ' + b); l.append(i); return l; }; r.append(el('i', String(n)), y('Bölüm', n === 1 ? 'Örnek: Hasar dosyaları' : ''), y('Çalacak Dahililer', n === 1 ? '101, 102' : '')); return r; }));
+    // quarter hours in a list: a time box would show AM / PM on a computer set to English
+    document.querySelectorAll('[data-saat]').forEach((x) => { const S = Array.from({ length: 72 }, (_, i) => String(6 + (i >> 2)).padStart(2, '0') + ':' + String((i % 4) * 15).padStart(2, '0')); x.replaceChildren(...(x.id.startsWith('og') ? [new Option('Yok', '')] : []), ...S.map((t) => new Option(t, t))); x.value = x.dataset.saat; });
+    goster(); metinCiz(); $('form').hidden = false;
+  }
+  $('form').addEventListener('input', (ev) => { const t = ev.target; if (t.dataset.k) { elle[t.dataset.k] = t.value; $('onay').checked = false; return; } if (['not', 'onay', 'op', 'disi'].includes(t.id)) return; goster(); metinCiz(); $('onay').checked = false; });
+  const HATA = { closed: 'Bu form daha önce gönderilmiş ya da süresi dolmuş. Değişiklik için ' + YAZ, invalid: 'Bilgiler kabul edilmedi. Metinlerin boş ya da çok uzun olmadığını kontrol edip yeniden deneyin.' };
+  $('form').addEventListener('submit', async (ev) => { ev.preventDefault(); const h = $('form').querySelector('.hata'), b = $('form').querySelector('button'), n = (x, alan) => { h.textContent = x; h.hidden = false; alan?.focus(); };
+    const M = [...document.querySelectorAll('[data-k]')];
+    if (v('ad').length < 2) return n('Anonsta okunacak firma adını yazın.', $('ad')); if (!$('bas').value || !$('bit').value) return n('Mesai başlangıcını ve bitişini yazın.', $('bas'));
+    if (!!$('og1').value !== !!$('og2').value) return n('Öğle arasının iki saatini de seçin ya da ikisinde de "Yok" seçin.', $('og1'));
+    if (v('telS') && v('tel').replace(/\D/g, '').length < 10) return n('Okunacak WhatsApp numarasını yazın ya da "Okunmasın" seçin.', $('tel')); if (v('mailS') && !/^\S+@\S+\.\S+$/.test(v('mail'))) return n('Okunacak e-posta adresini yazın ya da "Okunmasın" seçin.', $('mail'));
+    if (v('cmt') && !v('cmtT')) return n('Cumartesi saatlerinizi yazın.', $('cmtT')); if (v('disiS') && v('disi').replace(/\D/g, '').length < 10) return n('Mesai dışında bağlanacak cep telefonunu yazın.', $('disi'));
+    if (!M.length) return n('En az bir anons seçin.', document.querySelector('#sec input')); const kisa = M.find((x) => x.value.trim().length < 10); if (kisa) { const d = kisa.closest('details'); if (d) d.open = true; return n('Bu anonsun metni boş. Metni yazın ya da yukarıdan işaretini kaldırın.', kisa); }
+    if (!$('onay').checked) return n('Metinleri okuyup onay kutusunu işaretleyin.', $('onay'));
+    h.hidden = true; b.disabled = true; b.textContent = 'Gönderiliyor…';
+    const veri = { k, sek, ad: v('ad'), bas: $('bas').value, bit: $('bit').value, ogle: ogleVar() ? [$('og1').value, $('og2').value] : [], cmt: v('cmt') ? v('cmtT') : '', tel: v('telS') ? v('tel') : '', mail: v('mailS') ? v('mail') : '', tus: tuslar(), op: v('op'), disi: v('disiS') ? v('disi') : '', not: $('not').value.trim(), an: M.map((x) => [x.dataset.k, x.value.replace(/\s+/g, ' ').trim()]), onay: true };
+    try { const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(veri) }), d = await r.json().catch(() => ({})); if (!r.ok || !d.ok) throw new Error(d.code || 'x'); ciz({ firma: $('firma').textContent, asama: 'tamam' }); }
+    catch (e) { b.disabled = false; b.textContent = 'Onayla ve Gönder'; n(HATA[e.message] || 'Gönderilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.'); } });
+  if (!/^[0-9a-f]{48}$/.test(k)) return durum('Bağlantı Geçersiz', 'Lütfen e-postadaki düğmeye yeniden tıklayın ya da ' + YAZ);
+  fetch(API + '?k=' + k).then((r) => r.ok ? r.json() : Promise.reject(r.status)).then(ciz).catch((e) => durum(e === 404 ? 'Form Bulunamadı' : 'Form Açılamadı', e === 404 ? 'Bu bağlantı artık geçerli değil. Bize ' + YAZ : 'İnternet bağlantınızı kontrol edip sayfayı yenileyin.'));
+})();
+</script>
+</body>
+</html>

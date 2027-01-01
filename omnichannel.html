@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dijital Santral Omnichannel </title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=249">
+<link rel="stylesheet" href="kalip.css?v=250">
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.OMNI_CANLI=true</script>
@@ -1150,9 +1150,18 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-cg details>summary::after{content:"";flex:none;width:7px;height:7px;margin:-3px 5px 0 0;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .o-cg details[open]>summary::after{margin-top:3px;transform:rotate(225deg)}
 
+/* a customer who did not answer, a filled-in form (decisions 955, 956) */
+.o-hat{display:flex;align-items:center;gap:8px;margin:0 16px 8px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;background:var(--surface)}
+.o-hat.iyi{border-left-color:var(--tk1)}
+.o-hat>span{flex:1;min-width:0}.o-hat b{display:block;font-size:14px;line-height:20px;font-weight:700}.o-hat small{display:block;font-size:13px;line-height:18px;color:var(--muted)}
+.o-hatl{display:flex;align-items:center;gap:8px;width:calc(100% - 24px);margin:0 12px 8px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;background:var(--surface);color:inherit;font:inherit;font-size:14px;line-height:20px;text-align:left;cursor:pointer}
+.o-hatl span{flex:1;min-width:0}.o-hatl b{font-weight:700}.o-hatl svg{flex:none;width:16px;height:16px}
+.o-hatl:focus-visible{outline:2px solid var(--send);outline-offset:2px}
+@media (max-width:899px){.o-hat{flex-wrap:wrap;margin:0 12px 8px}.o-hat>span{flex-basis:100%}.o-hat .o-btn{flex:1;justify-content:center;padding:0 8px;white-space:nowrap;font-size:14px}.o-gb .bt{min-width:0;overflow:hidden}.o-gb .bt h2 .o-rz{max-width:100%;overflow:hidden;text-overflow:ellipsis}}
+
 </style>
 <style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=249" defer></script>
+<script src="moduller.js?v=250" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1202,6 +1211,7 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
       <label>Firma Adı<input class="o-in" id="anFirma" placeholder="Örn. Örnek"></label>
       <label>Anonsta Okunuşu<input class="o-in" id="anOku"></label>
       <label>Dosya Adı Öneki<input class="o-in" id="anDosya"></label>
+      <label class="an-eks">Anonsta Okunacak İletişim<select class="o-in" id="anIlt"><option value="">WhatsApp ve E-posta</option><option value="wa">Yalnız WhatsApp</option><option value="mail">Yalnız E-posta</option><option value="yok">Hiçbiri Okunmasın</option></select></label>
       <label class="an-eks">WhatsApp Numarası<input class="o-in" id="anWa" placeholder="0500 000 00 00"></label>
       <label class="an-eks">E-posta Adresi<input class="o-in" id="anMail" placeholder="info@firma.com"></label>
     </div></section>
@@ -1417,8 +1427,7 @@ const FORMLAR={
   'Kurulum Randevusu':'Sayın {Hitap},\n\nKurulumunuz için uygun olduğunuz zamanı öğrenmek isteriz.\n\n= Önerdiğimiz Zaman :: {Gün}, {Saat}\n\nBu saatte cihazların yanında bir kişinin olması ve internetin açık olması yeterlidir. Size uygun değilse başka bir saat yazabilirsiniz.'+SON,
   'Santraliniz Hazır':'Sayın {Hitap},\n\nNumaranız taşındı, santraliniz çalışıyor.\n\nPanel bilgileriniz, dahili ve çağrı sırası değişiklikleri ile teknik sorularınız için ==0850 515 0404== WhatsApp destek hattımıza yazabilirsiniz (hafta içi 09:00–18:00).'+SON},
  'Anons ve Taşıma':{
-  'Anons Bilgilerini İste':'Sayın {Hitap},\n\nAnonsunuzu hazırlayabilmemiz için şu bilgileri yazmanızı rica ederiz:\n\n1. Anonsta okunacak firma adı\n2. Çalışma saatleriniz (hafta içi, Cumartesi, Pazar)\n3. Öğle arası başlangıç ve bitiş saati\n4. Hangi tuşa basılınca hangi bölüm ve hangi dahililer çalacak\n5. Kimse açmazsa arama nereye gitsin\n\nBilgiler gelince anonsunuzu seslendirip santralinize yükleyeceğiz.'+SON,
-  'Anons Değişikliği: Tam Metni İste':'Sayın {Hitap},\n\nAnonsunuzu baştan seslendireceğimiz için okunmasını istediğiniz **metnin tamamını** yazmanızı rica ederiz.\n\nŞunları da eklerseniz tek seferde tamamlarız:\n\n1. Hangi anons değişecek: karşılama, mesai dışı ya da öğle arası\n2. Çalışma saatleri okunacaksa hafta içi ve Cumartesi saatleriniz\n3. Mesai dışında arayan anons mu duysun, bir cep telefonuna mı bağlansın'+SON,
+  'Anons Formu Gönder':'Sayın {Hitap},\n\nAnonslarınızı tam istediğiniz gibi hazırlamak için kısa bir form hazırladık.\n\nFormda okunacak firma adını, çalışma saatlerinizi ve **telefon numaranızın ya da e-posta adresinizin okunup okunmayacağını** seçersiniz. Anons metinleri karşınıza gelir; isterseniz değiştirir, sonra onaylarsınız.\n\n[Anons Formunu Aç]({ANONS_FORMU})\n\nOnayladığınız metinleri seslendirip santralinize yükleyeceğiz.'+SON,
   'Anonslarınız Hazır':'Sayın {Hitap},\n\nAnonslarınız hazır, ses dosyaları **ektedir**.\n\nDinleyip uygun olup olmadığını bu e-postaya yazmanızı rica ederiz. Onayınızdan sonra santralinize yükleyeceğiz.'+SON,
   'Anons Yüklendi':'Sayın {Hitap},\n\nYeni anonsunuz santralinize yüklendi.\n\nHattınızı arayıp tuşları denemenizi rica ederiz. Düzeltilecek bir yer olursa bu e-postayı yanıtlamanız yeterlidir.'+SON,
   'e-Devlet Onayı Bekleniyor':'Sayın {Hitap},\n\n**{Numara}** numaralı hattınızın taşınması için ==e-Devlet onayınız== bekleniyor.\n\nYetkili kişinin e-Devlet\'e girip bekleyen başvuruyu onaylaması gerekir. Onay verilmeden taşıma tamamlanamaz.\n\nTakıldığınız yerde bizi arayabilirsiniz; onayı birlikte verelim.'+SON,
@@ -1439,10 +1448,14 @@ const FORMLAR={
   'Arıza Giderildi':'Sayın {Hitap},\n\nBildirdiğiniz sorunu giderdik. Kontrol edip bize yazarsanız kaydı kapatacağız.\n\nSorun sürüyorsa bu e-postayı yanıtlamanız yeterlidir.'+SON},
  'Genel':{
   'Teşekkür':'Sayın {Hitap},\n\nBilgi için teşekkür ederiz.'+SON,
+  'Cevabınızı Bekliyoruz':'Sayın {Hitap},\n\n**{Konu}** konusunda size {Tarih} tarihinde yazmıştık; henüz yanıtınızı alamadık.\n\nİşleminize devam edebilmemiz için cevabınızı bekliyoruz. Bu e-postayı yanıtlamanız yeterlidir.\n\nSormak istediğiniz bir şey varsa yazın, hemen yardımcı olalım.'+SON,
+  'Evrak ve Bilgi Hatırlatma':'Sayın {Hitap},\n\n**{Konu}** için sizden istediğimiz evrak ve bilgiler henüz bize ulaşmadı. {Tarih} tarihli e-postamızda listesi yazıyor.\n\nTamamlandığında işleminize hemen devam edeceğiz. Elinizde hazır olanları şimdiden gönderebilirsiniz.\n\nHazırlarken zorlandığınız bir belge varsa yazın, yardımcı olalım.'+SON,
+  'Anons Formu Hatırlatma':'Sayın {Hitap},\n\n{Tarih} tarihinde gönderdiğimiz **anons formu** sizi bekliyor.\n\nBirkaç dakikada doldurabilirsiniz; onayınızdan sonra anonslarınızı seslendirip santralinize yükleyeceğiz.\n\n[Anons Formunu Aç]({ANONS_FORMU})'+SON,
+  'Son Hatırlatma':'Sayın {Hitap},\n\n**{Konu}** konusunda size birkaç kez yazdık, ancak yanıtınızı alamadık.\n\nSizi meşgul etmemek için bu konuyu şimdilik beklemeye alıyoruz. Devam etmek istediğinizde bu e-postayı yanıtlamanız yeterlidir; kaldığımız yerden sürdürürüz.'+SON,
   'Bilgi Bekliyoruz':'Sayın {Hitap},\n\nTalebinizi tamamlayabilmemiz için şu bilgiyi bekliyoruz:\n\n- **{Beklenen Bilgi}**\n\nBu e-postaya yazmanız yeterlidir.'+SON}};
 // the forms that fit what the customer asked for; the rest follow by group
 const FORM_ONER={'Toplu SMS':['Toplu SMS Talebi Alındı'],'VPN Şifresi':['VPN Şifresi Talebi Alındı'],'VPN Entegrasyon':['VPN Entegrasyon Talebi Alındı'],'VPN Ekleme':['VPN Talebi Alındı'],'Hat İptali':['Hat İptal Talebi Alındı'],'Hat Devri':['Hat Devri Talebi Alındı'],
- 'Anons Değişikliği':['Anons Değişikliği: Tam Metni İste','Anons Bilgilerini İste','Anonslarınız Hazır','Anons Yüklendi'],'Firma Bilgisi':['Firma Bilgisi Değişikliği Alındı','Fatura Bilgisi Güncellendi'],'Arıza':['Arızayı Aldık','Uzaktan Bağlantı Randevusu','Arıza Giderildi'],
+ 'Anons Değişikliği':['Anons Formu Gönder','Anonslarınız Hazır','Anons Yüklendi'],'Firma Bilgisi':['Firma Bilgisi Değişikliği Alındı','Fatura Bilgisi Güncellendi'],'Arıza':['Arızayı Aldık','Uzaktan Bağlantı Randevusu','Arıza Giderildi'],
  'Santral Kurulumu':['Evrak ve Teslimat Bilgisi İste','Kurulum Randevusu','Santraliniz Hazır'],'Numara Taşıma':['Evraklar Alındı','Eksik Evrak','e-Devlet Onayı Bekleniyor','Taşıma Tarihi ve Test Bilgisi'],'Cihaz Talebi':['Yeni Cihaz: Bilgi İste','Teklifiniz Hazırlanıyor'],
  Fatura:['Faturanız Ektedir','Muhasebeye İletildi','Ödeme Alındı'],Teklif:['Teklif İçin Bilgi','Teklifiniz Hazırlanıyor','Teklif Hatırlatma','Teklif Değişikliği Alındı'],'Çözüm Ortağı':['Teşekkür','Bilgi Bekliyoruz'],'Diğer':['Talebinizi Aldık','Bilgi Bekliyoruz']};
 const formMetni=ad=>{ for(const g of Object.values(FORMLAR)) if(g[ad]) return g[ad]; return ''; };
@@ -1450,12 +1463,20 @@ const formSecenek=(t,is)=>{ const o=x=>`<option>${x}</option>`, on=FORM_ONER[t]|
 const ALAN=/\{([^{}\n]{2,40})\}/g;
 const alanlar=t=>[...new Set([...t.matchAll(ALAN)].map(m=>m[1]))];
 const hitapsiz=t=>t.replace(/Sayın \{Hitap\},/g,'Merhaba,');   // no name given: a plain greeting
+const hatForm=s=>{ const t=turu(s); return hatKac(s)>=2?'Son Hatırlatma':s.af&&!s.af.doldurma?'Anons Formu Hatırlatma':t==='Teklif'||/teklif/i.test(konuAd(s))?'Teklif Hatırlatma':['Numara Taşıma','Santral Kurulumu'].includes(t)?'Evrak ve Bilgi Hatırlatma':'Cevabınızı Bekliyoruz'; };
+function fmBilinen(s){ if(!s) return {}; const g=s.msgs.filter(m=>m.k==='out'), m=g[g.length-1], h=[...g].reverse().map(x=>/Sayın\s+([^,\n{}]{2,40}?(?:Bey|Hanım))\s*,/.exec(x.m||'')).find(Boolean), t=m&&m.t?new Date(m.t).toLocaleDateString('tr-TR',{day:'numeric',month:'long'}):'', k=konuAd(s);
+  return {Hitap:h?h[1]:'',Konu:k==='Konu yok'?'':k,Tarih:t,'Teklif Tarihi':t}; }
+// {ANONS_FORMU} becomes the link of this conversation's form; asked from the server only when that form is chosen
+async function fmMetinAl(ad){ const t=formMetni(ad); if(!t.includes('{ANONS_FORMU}')) return t; const s=S[sec]; if(!s) return '';
+  if(!CANLI) return t.replace('{ANONS_FORMU}','https://ertackacar-ui.github.io/panel/anons.html?k='+'0'.repeat(48));
+  const fa=s.f||BAG[s.kisi]||'', {data,error}=await sb.rpc('omni_anons_link',{p_yazisma:String(s.id),p_firma:fa,p_vkn:(FIRMA[fa]||{}).vkn||''}); if(error||!/^[0-9a-f]{48}$/.test(data||'')){ bildir('Form bağlantısı hazırlanamadı. Yeniden deneyin.'); return ''; }
+  s.af={yazisma:s.id,cevap:null,doldurma:null,olusturma:new Date().toISOString()}; return t.replace('{ANONS_FORMU}','https://ertackacar-ui.github.io/panel/anons.html?k='+data); }
 let fmTpl='', yEk={id:'',d:[]};
 const fmDeger=()=>Object.fromEntries([...document.querySelectorAll('#fmAlan input')].map(i=>[i.dataset.alan,i.value.trim()]));
 function fmOnizle(){ const d=$('fmOn'); (d.shadowRoot||d.attachShadow({mode:'open'})).innerHTML=kartHtml(hitapsiz($('fmMetin').value)||' ','imza/operasyon.png',kartOn(((S[sec]&&S[sec].msgs||[]).find(x=>x.kn)||{}).kn||'','YANIT')); } // shadow root: the panel's own styles (night mode etc.) must not touch the mail
 function fmDoldur(){ const v=fmDeger(); $('fmMetin').value=fmTpl.replace(ALAN,(h,a)=>v[a]||h); fmOnizle(); }
-function fmAlanCiz(){ const oto={}; $('fmAlan').innerHTML=alanlar(fmTpl).map(a=>`<label>${$e(a)}${a==='Hitap'?' (örn. Ayşe Hanım ya da Ahmet Bey)':''}<input class="o-in" data-alan="${$e(a)}" value="${$e(oto[a]||'')}"></label>`).join(''); }
-function fmAc(ad){ $('fmSec').innerHTML='<option value="">Form Seç…</option>'+formSecenek(turu(S[sec])); $('fmSec').value=ad||''; fmTpl=ad?formMetni(ad):$('yanit').value; fmAlanCiz(); fmDoldur(); $('fmDlg').showModal(); }
+function fmAlanCiz(){ const oto=fmBilinen(S[sec]); $('fmAlan').innerHTML=alanlar(fmTpl).map(a=>`<label>${$e(a)}${a==='Hitap'?' (örn. Ayşe Hanım ya da Ahmet Bey)':''}<input class="o-in" data-alan="${$e(a)}" value="${$e(oto[a]||'')}"></label>`).join(''); }
+async function fmAc(ad){ const mt=ad?await fmMetinAl(ad):$('yanit').value; if(ad&&!mt) return; $('fmSec').innerHTML='<option value="">Form Seç…</option>'+formSecenek(turu(S[sec])); $('fmSec').value=ad||''; fmTpl=mt; fmAlanCiz(); fmDoldur(); if(!$('fmDlg').open) $('fmDlg').showModal(); }
 function ekCiz(){ const l=$('ekL'); if(l) l.innerHTML=yEk.id===S[sec].id?yEk.d.map((x,i)=>`<button class="o-btn kucuk" data-eksil="${i}" title="Kaldır">📎 ${$e(x.ad)} ✕</button>`).join(''):''; }
 const EK_TUR=/\.(pdf|png|jpe?g|wav|mp3|docx|xlsx)$/i;
 async function ekEkle(dosyalar){ const id=S[sec].id; if(yEk.id!==id) yEk={id,d:[]};
@@ -1465,7 +1486,7 @@ async function ekEkle(dosyalar){ const id=S[sec].id; if(yEk.id!==id) yEk={id,d:[
     if(yEk.id===id) yEk.d.push({ad:f.name,boy:f.size,veri}); }
   ekCiz(); }
 document.addEventListener('input',ev=>{ if(ev.target.closest('#fmAlan')) fmDoldur(); else if(ev.target.id==='fmMetin'){ fmTpl=ev.target.value; fmOnizle(); } });
-document.addEventListener('change',ev=>{ if(ev.target.id==='fmSec'&&ev.target.value){ fmTpl=formMetni(ev.target.value); fmAlanCiz(); fmDoldur(); } else if(ev.target.id==='fmMetin') fmAlanCiz(); else if(ev.target.id==='ekSec'){ ekEkle([...ev.target.files]); ev.target.value=''; } });
+document.addEventListener('change',ev=>{ if(ev.target.id==='fmSec'&&ev.target.value){ fmMetinAl(ev.target.value).then(t=>{ if(t){ fmTpl=t; fmAlanCiz(); fmDoldur(); } }); } else if(ev.target.id==='fmMetin') fmAlanCiz(); else if(ev.target.id==='ekSec'){ ekEkle([...ev.target.files]); ev.target.value=''; } });
 // Kalın / Mavi wrap the selected words, Başlık / Liste mark the selected lines
 function bicimle(m){ const e=$('fmMetin'), v=e.value; let a=e.selectionStart, b=e.selectionEnd, y;
   if(m.length===2&&m!=='- '){ if(a===b) return bildir('Önce metinden bir yer seçin.'); y=m+v.slice(a,b).trim()+m; }
@@ -1534,20 +1555,22 @@ let sec=0, kanal='', kutu='', rol='yonetici';
 // ---------- Takip: her yazışma kimde bekliyor, ne kadar zamandır, türü, notu ----------
 // who has to act now, in words a newcomer understands (owner, 16 Dec 2026)
 const KIMDE={biz:'Sizden Cevap Bekliyor',yusuf:'Teknik Ekip Bakıyor',hasan:'VPN Ekibi Bakıyor',muhasebe:'Muhasebe Bakıyor',entegrasyon:'Entegrasyon Ekibi Bakıyor',musteri:'Müşteriden Cevap Bekleniyor',tamam:'Tamamlandı'};
-const DURUMLAR=[['bekleyen','Cevap Bekleyen'],['musteri','Müşteriden Beklenen'],['tamam','Biten İşler'],['','Hepsi']];
+const DURUMLAR=[['bekleyen','Cevap Bekleyen'],['musteri','Müşteriden Beklenen'],['hat','Hatırlatılacaklar'],['tamam','Biten İşler'],['','Hepsi']];
 let ara='';
 const araUyar=s=>!ara||(ad(s)+' '+(s.kim||'')+' '+(s.kisi||'')+' '+s.msgs.map(m=>m.kn||'').join(' ')).toLocaleLowerCase('tr').includes(ara.toLocaleLowerCase('tr'));
 // What a customer asks for (decision 868): name, the words that give it away, and what is done about it: a job of Portföy (is), Satış, or nothing to open (yok).
 const TUR=[
+ ['DS STT',/\b(?:stt|tts)\b|speech|sesli yönlendirme|(?:adını|ismini) söyle/i,{satis:1,urun:'stt',is:'stt'}],   // voice routing (decision 957): an offer first; the job opens when it is approved
  ['Toplu SMS',/\bsms\b|toplu mesaj/i,{is:'toplu_sms'}],
  ['VPN Şifresi',/vpn[\s\S]{0,80}(şifre|parola)|(şifre|parola)[\s\S]{0,80}vpn/i,{is:'sifre_talebi'}],
+ ['VPN Arızası',/vpn[\s\S]{0,120}(?:çalışm|bağlanam|bağlanm[ıi]yor|girem|girilm|kopuyor|koptu|arıza|hata ver)|(?:çalışmıyor|bağlanam|giremi|kopuyor)[\s\S]{0,60}vpn/i,{is:'vpn_arizasi',ariza:1}],
  ['VPN Entegrasyon',/e?xperio|entegrasyon/i,{is:'vpn_entegrasyon'}],
  ['VPN Ekleme',/\bvpn\b/i,{is:'vpn_ekleme'}],
  ['Hat İptali',/(hat|numara|abonelik)[\s\S]{0,60}iptal|iptal[\s\S]{0,40}(hat|numara|abonelik)/i,{is:'hat_iptali'}],
  ['Hat Devri',/devir|devret|devral/i,{is:'hat_devri'}],
  ['Anons Değişikliği',/anons|telesekreter|karşılama mesaj|tuşla|seslendirme/i,{is:'anons_degisikligi'}],
  ['Firma Bilgisi',/[uü]nvan|vergi (no|numara)|şirket\S* (ad|isim|tür)|mail adres\S* değiş/i,{is:'firma_guncelleme'}],
- ['Arıza',/çalışmıyor|çalışmadı|arıza|kesinti|kesildi|kopuyor|çalmıyor|ses gelm|aranam|ulaşılam|düşmüyor|beklemede kal/i,{yok:'Arıza için iş açılmaz; Yusuf Şahin 0850 destek hattından bakıyor. İsterseniz Ayrıntılar\'dan Teknik Destek\'e aktarın.'}],
+ ['Arıza',/çalışmıyor|çalışmadı|arıza|kesinti|kesildi|kopuyor|çalmıyor|ses gelm|aranam|ulaşılam|düşmüyor|beklemede kal/i,{is:'santral_arizasi',ariza:1}],
  ['Santral Kurulumu',/santral\S* kur|kurulum/i,{is:'santral'}],
  ['Numara Taşıma',/taşıma|taşın|evrak|imza sirk|vergi levha/i,{yok:'Numara taşıma, Numara Taşıma ekranından yürür. Yeni müşterinin taşıması Santral Kurulumu işinin içindedir.'}],
  ['Cihaz Talebi',/cihaz|kulaklık|masa telefon|yealink|gigaset/i,{satis:1}],
@@ -1575,7 +1598,14 @@ const git=s=>{ const f=FIRMA[s.f||BAG[s.kisi]], n=f&&f.tel; return n?`<span clas
 const acilMi=s=>!!(s.t&&s.t.acil)&&kimde(s)!=='tamam';
 const ertMi=s=>{ const t=s.t||{}; return !!t.ertele&&new Date(t.ertele).getTime()>Date.now()&&(s.sonGelen||0)<=new Date(t.guncelleme||0).getTime(); }; // a new customer mail wakes it up
 const bizde=s=>!['musteri','tamam'].includes(kimde(s))&&!ertMi(s);
-const durumUyar=(s,d=dur)=>d==='md'?mdMi(s):!mdMi(s)&&(d===''||(d==='bekleyen'?bizde(s):kimde(s)===d));
+// Customers who did not answer us (decision 956): we wrote last, 3 to 30 days ago, and asked something. Machines, our own team and solution partners are
+// left out; so is what was closed or put off by hand. Nothing is sent by itself: the strip in the conversation prepares the mail, the owner sends it.
+const HAT_SORU=/\?|rica ed|bekliyoruz|onayınız|teklif|anons formu/i, gunSay=t=>Math.floor((Date.now()-t)/864e5);
+const hatMi=s=>{ const l=s.msgs.filter(m=>m.k==='in'||m.k==='out'), m=l[l.length-1], t=s.t||{}; if(!m||m.k!=='out'||mdMi(s)||otoMu(s)||ertMi(s)) return false;
+  if(t.durum&&t.durum!=='musteri'||ORTAK.test(s.kisi||'')||/@dijitalsantral\.com$/i.test(s.kisi||'')||s.af&&s.af.doldurma) return false;
+  const g=gunSay(s.son||Date.now()); return g>=3&&g<=30&&HAT_SORU.test(temiz(m.m||'').split(/\n\s*>/)[0].replace(/Bir sorunuz[^.?]*[.?]/gi,'')); };
+const hatKac=s=>{ let n=0; const l=s.msgs.filter(m=>m.k==='in'||m.k==='out'); for(let i=l.length-1;i>=0&&l[i].k==='out';i--) n++; return Math.max(0,n-1); };   // mails of ours since the customer's last one, the first not counted
+const durumUyar=(s,d=dur)=>d==='md'?mdMi(s):!mdMi(s)&&(d===''||(d==='bekleyen'?bizde(s):d==='hat'?hatMi(s):kimde(s)===d));
 const para=n=>new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0}).format(n||0)+' TL';
 const detAcik=new Set(); // which parts of the customer column are open; kept over redraws
 const telGoster=t=>{ const m=String(t).match(/^90(\d{3})(\d{3})(\d{2})(\d{2})$/); return m?`0${m[1]} ${m[2]} ${m[3]} ${m[4]}`:'+'+t; };
@@ -1753,6 +1783,7 @@ function ciz0(){
     <label class="o-ara">${IC.ara}<span class="o-gizli">Ara</span><input class="o-ari" id="ara" type="search" placeholder="Firma, kişi veya konu ara" value="${$e(ara).replace(/"/g,'&quot;')}"></label>
     <div class="o-kn" role="group" aria-label="Kanallar">${kanallar}</div>
     <div class="o-suz">${cip.map(([q,l])=>`<button data-fsil="${q}" title="Bu Filtreyi Kaldır">${$e(l)} ✕</button>`).join('')}${cip.length>1?'<button class="t" data-fsil="hepsi">Temizle</button>':''}</div>
+    ${dur==='bekleyen'&&!ara&&dsay('hat')?`<button class="o-hatl" data-du="hat"><span><b>${dsay('hat')} müşteri</b> yazdığımıza cevap vermedi</span>${IC.sag}</button>`:''}
     <div class="o-sl">${satirlar||`<div class="o-bos">${bosYazi}</div>`}</div>`;
   $('grid').classList.toggle('acik',acik);
   if(!s){ $('sohbet').innerHTML='<div class="o-bos">Soldan bir konu seçin.</div>'; $('epv').innerHTML=gorunum==='eposta'?'<div class="o-bos">Açılacak e-posta yok.</div>':''; cekCiz(null); return; }
@@ -1765,12 +1796,16 @@ const islemMenu=s=>{ const saatI=IK('<circle cx="12" cy="12" r="8"/><path d="M12
 // Sales link (decision 797): Satış opens the lead window filled from this topic; nothing is stored until it is saved there. A sender who is
 // already a customer gets the offer form, one who is already a lead gets that lead's card.
 // one button for the next sensible thing: the open job, a new job, or Satış
-const isBtn=s=>{ const i=isOf(s), y=turYap(s), b=isBil(s); if(i&&i.durum==='acik') return `<button class="o-btn" data-a="iskart" title="${$e(i.ad)}">${IC.liste}<span>İş Kartını Aç</span></button>`; if(y.is&&(b&&b.mid||y.is==='santral')) return `<button class="o-btn main" data-a="isac" title="${$e(turu(s))}">${IC.liste}<span>İş Aç</span></button>`; return turu(s)==='Çözüm Ortağı'?'':firsatBtn(s); };
+// another open job of the same firm never hides a new fault or a DS STT request (decision 958)
+const isBtn=s=>{ const i=isOf(s), y=turYap(s), b=isBil(s); if(i&&i.durum==='acik'&&!(!i.bagli&&(y.ariza||y.urun)&&i.sablon!==y.is)) return `<button class="o-btn" data-a="iskart" title="${$e(i.ad)}">${IC.liste}<span>İş Kartını Aç</span></button>`; if(y.ariza&&!(b&&b.mid)) return `<button class="o-btn main" data-cek="adim">${IC.liste}<span>Arıza Aç</span></button>`; if(y.is&&!y.satis&&(b&&b.mid||y.is==='santral')) return `<button class="o-btn main" data-a="isac" title="${$e(turu(s))}">${IC.liste}<span>${y.ariza?'Arıza Aç':'İş Aç'}</span></button>`; return turu(s)==='Çözüm Ortağı'?'':firsatBtn(s); };
 const satisBilgi=s=>{ const g=disMsg(s).filter(m=>m.k==='in'), m=g[g.length-1], fi=s.f||BAG[s.kisi]||'', fk=FIRMA[fi]||{}, ep=/@/.test(s.kisi||'')&&!/^@/.test(s.kisi), no=String(s.kisi||'').replace(/\D/g,'');
-  return {kim:s.kim===s.kisi?'':s.kim||'',eposta:ep?s.kisi:'',telefon:!ep&&no.length>=10?s.kisi:'',firma:fi,vkn:fk.vkn||'',
+  return {kim:s.kim===s.kisi?'':s.kim||'',eposta:ep?s.kisi:'',telefon:!ep&&no.length>=10?s.kisi:'',firma:fi,vkn:fk.vkn||'',urun:turYap(s).urun||'',
     kaynak:{'E-Posta':'eposta','WhatsApp':'whatsapp','Web Formu':'web'}[s.c]||'diger',konu:konuAd(s),metin:m?String(m.m).split(/\n\s*>|\n[-_]{2,}|\n.{0,80}(tarihinde|wrote:|yazdı:)/)[0].replace(/\s+/g,' ').trim().slice(0,300):''}; };
 const firsatBtn=(s,ik)=>`<button class="o-btn" data-a="firsat" title="Satış'ta Aday Olarak Aç">${ik||IC.canta}<span>Satışa Aktar</span></button>`;
 
+// What the conversation waits for, above the reply: the filled-in announcement form, or a customer who did not answer
+const serit=s=>{ if(s.af&&s.af.doldurma&&kimde(s)!=='tamam'&&!(s.sonYon==='out'&&(s.son||0)>new Date(s.af.doldurma).getTime())) return `<div class="o-hat iyi"><span><b>Müşteri Anons Formunu Doldurdu</b><small>${gunAd(s.af.doldurma)} · ${((s.af.cevap||{}).an||[]).length} metin onaylandı</small></span><button class="o-btn main" data-a="anForm">Formu Aç</button></div>`;
+  if(!hatMi(s)) return ''; const n=hatKac(s); return `<div class="o-hat"><span><b>${gunSay(s.son)} Gündür Cevap Yok</b><small>${n?n+' kez daha yazıldı · '+(n>1?'telefonla aramak daha iyi olabilir':'bir kez daha hatırlatabilirsiniz'):'Müşteriye hatırlatma gönderebilirsiniz'}</small></span><button class="o-btn" data-a="hatBirak">Artık Beklemiyorum</button><button class="o-btn main" data-a="hatHazirla">Hatırlatma Hazırla</button></div>`; };
 function sohbetCiz(s){
   const k=kimde(s), konu=konuAd(s), digerAcik=grupOf(s).filter(x=>x!==s&&kimde(x)!=='tamam').length, is=isOf(s), isN=is&&is.durum==='acik', tk=takip(s), sk=s.c, not=yazMod==='not';
   let gun='';
@@ -1783,11 +1818,11 @@ function sohbetCiz(s){
   parca('soUst',`<div class="o-gb"><button class="o-ikb o-geri" data-a="geri" aria-label="Listeye Dön" title="Listeye Dön">${IC.sol}</button><div class="bt"><h2><span>${$e(ad(s))}</span><span class="o-rz ${DURUM_RENK[k]||''}">${KIMDE[k]}</span></h2><p>${$e(konu)}${mdMi(s)?' · Müşteri Değil':''}${digerAcik?` · <button class="o-lnk" data-cek="ayrinti">${digerAcik} Açık Konu Daha</button>`:''}</p></div>
     <div class="br">${isBtn(s)}<button class="o-btn" data-cek="ayrinti" title="Ayrıntılar">${IC.panel}<span>Ayrıntılar</span></button><button class="o-ikb o-genis" data-v="eposta" title="Geniş Göster" aria-label="Geniş Göster">${IC.genis}</button>${islemMenu(s)}</div></div>
     <div class="o-oz5"><div><span class="et">${IC.kisi}Sorumlu</span><strong>${$e(sorumlu(s))}</strong></div>
-      <div class="akt"><span class="et">${IC.liste}${is?$e(is.ad)+(is.toplam?` ${Math.min(is.n+1,is.toplam)} / ${is.toplam}`:''):'İş'}</span><strong>${is?isN?$e(is.adim):'İş Tamamlandı':turYap(s).is?'Açılmadı · '+$e(turu(s)):'Açılmadı'}</strong></div>
+      <div class="akt"><span class="et">${IC.liste}${is?$e(is.ad)+(is.toplam?` ${Math.min(is.n+1,is.toplam)} / ${is.toplam}`:''):'İş'}</span><strong>${is?isN?$e(is.bek||is.adim):'İş Tamamlandı':turYap(s).is?'Açılmadı · '+$e(turu(s)):'Açılmadı'}</strong></div>
       <div class="${tk.gec?'gec':''}"><span class="et">${IC.takvim}Sonraki Takip</span><strong>${tk.yazi}</strong></div>
       <div><button class="o-lnk" data-cek="adim">${is?'İşi Gör':'İş Seç'}${IC.sag}</button></div></div>`);
   akisYaz(s,akis);
-  parca('soAlt',`<div class="o-yz ${not?'notm':''}"><div class="o-yu"><span class="kn">${not?IC.kilit:kIk(sk)}${not?'İç Not':KAD[sk]||$e(sk)}</span><span class="al">${not?'Yalnızca ekip görür, müşteriye gitmez':$e(sk==='E-Posta'?gonderen(s)+' → '+alici(s):s.kim||s.kisi||'')}</span><button class="o-icb" data-mod="${not?'yanit':'not'}" aria-pressed="${not}">${IC.kilit}İç Not</button></div>
+  parca('soAlt',serit(s)+`<div class="o-yz ${not?'notm':''}"><div class="o-yu"><span class="kn">${not?IC.kilit:kIk(sk)}${not?'İç Not':KAD[sk]||$e(sk)}</span><span class="al">${not?'Yalnızca ekip görür, müşteriye gitmez':$e(sk==='E-Posta'?gonderen(s)+' → '+alici(s):s.kim||s.kisi||'')}</span><button class="o-icb" data-mod="${not?'yanit':'not'}" aria-pressed="${not}">${IC.kilit}İç Not</button></div>
       <textarea class="o-yt" id="yanit" rows="1" aria-label="${not?'İç Not':'Yanıt'}" placeholder="${not?'Ekibe notunuzu yazın…':yazilamaz?KAD[sk]+' kaydına yanıt gönderilmez. İç not yazabilirsiniz.':bagli?'Yanıtınızı yazın…':KAD[sk]+' üzerinden yanıt henüz bağlı değil. İç not yazabilirsiniz.'}"></textarea>
       <div class="o-ya">${not?'':`<label class="o-ar" title="Dosya Ekle">${IC.atac}<span class="o-gizli">Dosya Ekle</span><input type="file" id="ekSec" multiple accept=".pdf,.png,.jpg,.jpeg,.wav,.mp3,.docx,.xlsx" hidden></label><label class="o-ar" title="Şablon Seç">${IC.dosya}<select id="hazirSec" aria-label="Şablon"><option value="">Şablon</option>${formSecenek(turu(s),isOf(s))}</select></label><button class="o-ar" data-fm="ac">${IC.ara}Ön İzle</button><span id="ekL"></span>`}<button class="o-btn main" data-a="gonder">${IC.gonder}${not?'Notu Kaydet':'Gönder'}</button></div></div>`);
 }
@@ -1803,7 +1838,7 @@ function epCiz(s){
   parca('epUst',`<div class="o-eb"><button class="o-btn pf-geri" data-v="kutu">${IC.sol}<span>Omnichannel</span></button><h2>${$e(konuAd(s))}</h2>${firsatBtn(s)}<button class="o-btn" data-cek="ayrinti">${IC.panel}<span>Ayrıntılar</span></button><button class="o-ikb o-genis" data-v="kutu" title="Listeyle Göster" aria-label="Listeyle Göster">${IC.dar}</button>${islemMenu(s)}</div>
     <div class="o-eo"><span>${IC.bina}<span><b>${$e(ad(s))}</b></span></span><span>${IC.kisi}<span>${$e(sorumlu(s))}</span></span><span>${IC.liste}<span>${isOf(s)?$e(isOf(s).ad+(isOf(s).adim?' · '+isOf(s).adim:'')):'İş Açılmadı'}</span></span><span class="${tk.gec?'gec':''}">${IC.takvim}<span>Takip: ${tk.yazi}</span></span><button class="o-lnk" data-cek="adim">İşi Gör ${IC.sag}</button></div>`);
   akisYaz(s,s.msgs.map((m,i)=>m.k==='in'||m.k==='out'?iletiKart(s,m,i):'').join(''));
-  parca('epAlt',yaz?`<div class="o-ey"><h3>${IC.yanit}Yanıtla</h3><span id="tasI" ${TASLAK.has(tKey(s.id,'yanit'))?'':'hidden'}>${IC.kalem}Taslak</span></div>
+  parca('epAlt',yaz?serit(s)+`<div class="o-ey"><h3>${IC.yanit}Yanıtla</h3><span id="tasI" ${TASLAK.has(tKey(s.id,'yanit'))?'':'hidden'}>${IC.kalem}Taslak</span></div>
     <div class="o-ef"><div class="o-fr"><span>Kime</span><span>${$e(alici(s))}</span></div><div class="o-fr"><span>Kimden</span><span>${$e(gonderen(s))}</span></div>
       <textarea class="o-yt" id="yanit" rows="4" aria-label="Yanıt" placeholder="Yanıtınızı yazın…"></textarea>
       <div class="o-ea"><label class="o-ar">${IC.atac}Dosya Ekle<input type="file" id="ekSec" multiple accept=".pdf,.png,.jpg,.jpeg,.wav,.mp3,.docx,.xlsx" hidden></label><label class="o-ar" title="Şablon Seç">${IC.dosya}<select id="hazirSec" aria-label="Şablon"><option value="">Şablon</option>${formSecenek(turu(s),isOf(s))}</select></label><span id="ekL"></span>
@@ -1819,7 +1854,7 @@ function cekCiz(s){ const el=$('cek'), ac=!!cekTur&&(cekTur==='filtre'||!!s);
   el.innerHTML=cekTur==='adim'?cekAdim(s,bas):cekTur==='ayrinti'?cekAyrinti(s,bas):cekFiltre(bas);
   el.querySelectorAll('details[data-det]').forEach(d=>{ d.open=detAcik.has(d.dataset.det); d.ontoggle=()=>detAcik[d.open?'add':'delete'](d.dataset.det); });
 }
-const isKarti=(s,x)=>{ const bitti=x.durum!=='acik'; return `<div class="o-sk"><div class="u"><span>${bitti?'Tamamlandı':x.bende?'Sıra Sizde':'Sıra: '+$e(x.kim||'Atanmadı')}</span><span>${bitti?x.toplam:Math.min(x.n+1,x.toplam)} / ${x.toplam}</span></div><h3>${$e(x.ad)}</h3>${bitti?'':`<div class="m"><span>${IC.liste}${$e(x.adim)}</span></div>`}<div class="o-cb6" aria-hidden="true">${Array.from({length:x.toplam},(_,n)=>`<i class="${n<x.n?'b':n===x.n&&!bitti?'s':''}"></i>`).join('')}</div>
+const isKarti=(s,x)=>{ const bitti=x.durum!=='acik'; return `<div class="o-sk"><div class="u"><span>${bitti?'Tamamlandı':x.bende?'Sıra Sizde':'Sıra: '+$e(x.kim||'Atanmadı')}</span><span>${bitti?x.toplam:Math.min(x.n+1,x.toplam)} / ${x.toplam}</span></div><h3>${$e(x.ad)}</h3>${bitti?'':`<div class="m"><span>${IC.liste}${$e(x.bek||x.adim)}</span></div>`}<div class="o-cb6" aria-hidden="true">${Array.from({length:x.toplam},(_,n)=>`<i class="${n<x.n?'b':n===x.n&&!bitti?'s':''}"></i>`).join('')}</div>
     <div class="o-sira" style="margin-top:14px"><button class="o-btn kucuk main" data-a="iskart" data-is="${x.id}">İş Kartını Aç</button>${bitti?'':`<button class="o-btn kucuk" data-a="ismesaj" data-is="${x.id}">Müşteriye Hazır Mesaj</button>`}${x.bagli?'':`<button class="o-btn kucuk" data-a="isbagla" data-is="${x.id}">Bu Maile Bağla</button>`}</div></div>`; };
 const bagKutu=()=>`<div class="o-bag"><select class="o-sel" id="bagIn" aria-label="Firma"><option value="">Firma Seçin</option>${Object.keys(FADN).sort((a,b)=>a.localeCompare(b,'tr')).map(x=>`<option value="${$e(x).replace(/"/g,'&quot;')}">${$e(x)}</option>`).join('')}</select><button class="o-btn kucuk" data-a="bagla">Bağla</button></div>`;
 function cekAdim(s,bas){ const b=isBil(s), L=b?b.L:[], yap=turYap(s), sb=yap.is&&ISB&&ISB.sablon.find(x=>x.kod===yap.is), izinli=ROLLER[rol][1], tk=takip(s), adL=(s.adim||[]).filter(x=>!x.bitti), i0=isOf(s);
@@ -1828,9 +1863,9 @@ function cekAdim(s,bas){ const b=isBil(s), L=b?b.L:[], yap=turYap(s), sb=yap.is&
     ${cekAlt==='sorumlu'?`<div class="o-kut"><h4>Sorumlu Birim</h4>${izinli===null?`<select class="o-sel" style="width:100%" id="tkKutu" aria-label="Sorumlu Birim">${Object.entries(KUTU_AD).map(([q,v])=>`<option value="${q}" ${q===s.kt?'selected':''}>${v}</option>`).join('')}</select><p class="o-z" style="margin:10px 0 0">Konu seçilen birimin listesine geçer. Adımın kimde olduğu, adımın kendi biriminden gelir.</p>`:'<p class="o-z" style="margin:0">Birimi yalnız yönetici değiştirir.</p>'}</div>`:''}
     ${cekAlt==='takip'?`<div class="o-kut"><h4>Takip Tarihi</h4><div class="o-sira">${[[1,'Yarın'],[3,'3 Gün Sonra'],[7,'1 Hafta Sonra']].map(([g,l])=>`<button class="o-btn kucuk" data-ert="${g}">${l}</button>`).join('')}${s.t&&s.t.ertele?'<button class="o-btn kucuk" data-ert="0">Takibi Kaldır</button>':''}</div><div class="o-sira" style="margin-top:10px"><input class="o-in" style="flex:1;min-width:200px" type="datetime-local" id="takipIn" aria-label="Takip Tarihi ve Saati"><button class="o-btn kucuk" data-a="takipKaydet">Kaydet</button></div><p class="o-z" style="margin:10px 0 0">Konu o güne kadar Cevap Bekleyen listesinden çıkar; müşteri yeniden yazarsa geri gelir. Müşteriye kendiliğinden mesaj gitmez.</p></div>`:''}
     <div class="o-kut"><h4>${L.length?'Başka Bir Talep mi?':'Müşteri Ne İstiyor?'}</h4><label class="o-alan">Talep<select class="o-sel" id="tkTur">${TURLER.map(x=>`<option ${x===turu(s)?'selected':''}>${x}</option>`).join('')}</select></label>
-      ${yap.yok?`<p class="o-z" style="margin:10px 0 0">${yap.yok}</p>`:yap.satis?`<p class="o-z" style="margin:10px 0 12px">Fiyat gerektiren talepler Satış'tan yürür: müşterimizse teklif formu, yeni kişiyse aday kartı açılır.</p>${firsatBtn(s)}`
+      ${yap.yok?`<p class="o-z" style="margin:10px 0 0">${yap.yok}</p>`:yap.satis?`<p class="o-z" style="margin:10px 0 12px">Fiyat gerektiren talepler Satış'tan yürür: müşterimizse teklif formu, yeni kişiyse aday kartı açılır.</p><div class="o-sira">${firsatBtn(s)}${yap.is&&b&&b.mid?'<button class="o-btn" data-a="isac">Teklifsiz İş Aç</button>':''}</div>`
         :!(b&&b.mid)&&yap.is!=='santral'?`<p class="o-z" style="margin:10px 0 12px">Bu adres hiçbir firmanın kartında yok. Önce firmasını seçin; bir daha sorulmaz.</p>${bagKutu()}`
-        :`${sb?`<ol class="o-adm">${sb.adimlar.map(a=>`<li>${$e(a)}</li>`).join('')}</ol>`:''}<div class="o-sira" style="margin-top:12px"><button class="o-btn main" data-a="isac">İş Aç</button></div><p class="o-z" style="margin:10px 0 0">${b&&b.firma?$e(b.firma)+' için açılır. ':''}Müşteriye kendiliğinden mesaj gitmez.</p>`}</div>
+        :`${sb?`<ol class="o-adm">${sb.adimlar.map(a=>`<li>${$e(a)}</li>`).join('')}</ol>`:''}<div class="o-sira" style="margin-top:12px"><button class="o-btn main" data-a="isac">İş Aç</button></div><p class="o-z" style="margin:10px 0 0">${b&&b.firma?$e(b.firma)+' için açılır. ':''}${yap.ariza?'Müşterinin yazdığı, teknik ekibin iş kartına tam metin olarak geçer; ekibin yazdığı durum bu yazışmada görünür. ':''}Müşteriye kendiliğinden mesaj gitmez.</p>`}</div>
     ${adL.length?`<details data-det="adduz"><summary>Eski Adım Listesi (${adL.length})</summary><p class="o-z" style="margin:0 0 8px">Omnichannel'ın eski adımları. İşler artık İşler ekranında yürüyor.</p>${adL.map(a=>`<div class="o-kv"><span>${$e(a.baslik)}</span><button class="o-btn kucuk" data-adsil="${a.id}">Kaldır</button></div>`).join('')}<div class="o-sira" style="margin-top:10px"><button class="o-btn kucuk" data-adsil="hepsi">Hepsini Kaldır</button></div></details>`:''}
   </div><div class="o-ca"><button class="o-btn" data-alt="sorumlu" aria-expanded="${cekAlt==='sorumlu'}">${IC.kisi}Birim Değiştir</button><button class="o-btn" data-alt="takip" aria-expanded="${cekAlt==='takip'}">${IC.takvim}Takip Tarihi</button>${i0&&i0.durum==='acik'?`<button class="o-btn main" data-a="iskart">${IC.ileri}İş Kartını Aç</button>`:''}</div>`; }
 function cekAyrinti(s,bas){ const fad=s.f||BAG[s.kisi], fk=FIRMA[fad], k=kimde(s), mdS=mdMi(s), izinli=ROLLER[rol][1], grup=grupOf(s), mailS=disMsg(s).length, gm=gmLink(s);
@@ -1971,6 +2006,8 @@ async function ekAc(m,no,adi){ if(!CANLI) return bildir('Deneme ekranında ek a�
 document.addEventListener('click',ev=>{ const b=ev.target.closest&&ev.target.closest('[data-ek]'); if(b){ ekAc(S[sec].msgs[+b.dataset.mi],b.dataset.ek,b.dataset.ead); return; } if(ev.target.closest&&ev.target.closest('[data-ekkapat]')){ $('ekDlg').close(); $('ekGor').innerHTML=''; } });
 
 // ---------- Anons Formu (şablonlar: moduller/omnichannel/anons/) ----------
+// The announcement texts, in one place: Omnichannel's Anons Formu and the form a customer fills in (anons.html) read the same file, so what the
+// customer approves is what is voiced. Templates: moduller/omnichannel/anons/. The publish copies this file next to anons.html.
 const EK={1:"1'i",2:"2'yi",3:"3'ü",4:"4'ü"};
 const TATIL=[['yilbasi','Yılbaşı','Yeni yılınızı kutlar; sağlık, mutluluk ve huzur dileriz.','Yılbaşı tatili'],
  ['23-nisan','23 Nisan','23 Nisan Ulusal Egemenlik ve Çocuk Bayramımız kutlu olsun.','Resmî tatil'],
@@ -1989,16 +2026,18 @@ function epOku(e){ const [y,a]=trKucuk(e).replace(/[çğıöşü]/g,c=>({ç:'c',
 const sesli=t=>t.replace(EP_RE,epOku);
 function anSablon(v){ // v: form values -> [{k,ad,dosya,metin}]
   const E=v.sek==='eksper', H=v.oku+' hoş geldiniz.';
-  const il=v.il||`Talep ve belgelerinizi ${v.wa} numaralı WhatsApp hattımıza veya ${v.mail} e-posta adresimize gönderebilirsiniz.`;
+  // v.ilt: which contact details are read: '' both, 'wa', 'mail', or 'yok' none (decision 955: an office did not want its own phone and address read, three times)
+  const W=`${v.wa} numaralı WhatsApp hattımıza`, P=`${v.mail} e-posta adresimize`, kanal={yok:'',wa:W,mail:P}[v.ilt]??`${W} veya ${P}`;
+  const il=v.il||(kanal&&`Talep ve belgelerinizi ${kanal} gönderebilirsiniz.`), bil=t=>il?`Bildirimleriniz ${t} en kısa sürede size dönüş yapılacaktır.`:'';
   const son='Anlayışınız için teşekkür eder, iyi günler dileriz.';
-  const kap=E?`İlk iş günü sabah saat ${v.bas}${/[eiöü][^aıoueiöü]*$/i.test(v.bas)?'den':'dan'} itibaren bize telefonla ulaşabilirsiniz. ${il} Bildirimleriniz ilk iş gününde değerlendirilerek en kısa sürede size dönüş yapılacaktır. ${son}`:`Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`;
+  const kap=E?`İlk iş günü sabah saat ${v.bas}${/[eiöü][^aıoueiöü]*$/i.test(v.bas)?'den':'dan'} itibaren bize telefonla ulaşabilirsiniz. ${il} ${bil('ilk iş gününde değerlendirilerek')} ${son}`:`Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`;
   const L=[['karsilama','Karşılama',E?`${H} ${v.kay||'Görüşmelerimiz hizmet kalitesinin artırılması amacıyla kayıt altına alınmaktadır.'} ${il} ${v.tus}Operatöre bağlanmak için lütfen bekleyiniz.`:`${H} Kalite standartlarımız gereği görüşmelerimiz kayıt altına alınmaktadır. Dahili numarayı biliyorsanız lütfen tuşlayınız. ${v.tus}Operatöre bağlanmak için lütfen bekleyiniz.`]];
-  if(E) L.push(['ogle-arasi','Öğle Arası',`${H} Şu anda öğle arasındayız. Öğle aramız saat ${v.ogle} arasındadır. ${il} Bildirimleriniz öğle arası sonrasında değerlendirilerek en kısa sürede size dönüş yapılacaktır. ${son}`]);
-  L.push(['mesai-disi','Mesai Dışı',E?`${H} Şu anda mesai saatlerimizin dışındayız. Hafta içi sabah saat ${v.bas}${/[eiöü][^aıoueiöü]*$/i.test(v.bas)?'den':'dan'} itibaren bize telefonla ulaşabilirsiniz. ${il} Bildirimleriniz bir sonraki mesai başlangıcında değerlendirmeye alınarak en kısa sürede size dönüş yapılacaktır. ${son}`:`${H} Şu anda mesai saatlerimizin dışındayız. Mesai saatlerimiz hafta içi ${v.hi} arasındadır. Hafta sonları hizmet verilememektedir. Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`]);
-  L.push(['hafta-sonu','Hafta Sonu',E?`${H} Hafta sonu tatili nedeniyle şu anda mesai saatlerimizin dışındayız. ${il} Bildirimleriniz ilk iş gününde değerlendirilerek en kısa sürede size dönüş yapılacaktır. ${son}`:`${H} Hafta sonu tatili nedeniyle şu anda mesai saatlerimizin dışındayız. ${kap}`]);
-  L.push(['yogunluk-veya-cevapsiz','Yoğunluk / Cevapsız',`Yoğunluk sebebiyle şu anda çağrınıza yanıt veremiyoruz. Aradığınız dahililerimiz meşguldür. ${E?(v.il||`Talep ve belgelerinizi ${v.wa} numaralı WhatsApp hattımıza veya ${v.mail} e-posta adresimize de gönderebilirsiniz.`)+' ':''}En kısa sürede size dönüş yapılacaktır. Anlayışınız için teşekkür ederiz.`]);
+  if(E) L.push(['ogle-arasi','Öğle Arası',`${H} Şu anda öğle arasındayız. Öğle aramız saat ${v.ogle} arasındadır. ${il} ${bil('öğle arası sonrasında değerlendirilerek')} ${son}`]);
+  L.push(['mesai-disi','Mesai Dışı',E?`${H} Şu anda mesai saatlerimizin dışındayız. Hafta içi sabah saat ${v.bas}${/[eiöü][^aıoueiöü]*$/i.test(v.bas)?'den':'dan'} itibaren bize telefonla ulaşabilirsiniz. ${il} ${bil('bir sonraki mesai başlangıcında değerlendirmeye alınarak')} ${son}`:`${H} Şu anda mesai saatlerimizin dışındayız. Mesai saatlerimiz hafta içi ${v.hi} arasındadır. Hafta sonları hizmet verilememektedir. Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`]);
+  L.push(['hafta-sonu','Hafta Sonu',E?`${H} Hafta sonu tatili nedeniyle şu anda mesai saatlerimizin dışındayız. ${il} ${bil('ilk iş gününde değerlendirilerek')} ${son}`:`${H} Hafta sonu tatili nedeniyle şu anda mesai saatlerimizin dışındayız. ${kap}`]);
+  L.push(['yogunluk-veya-cevapsiz','Yoğunluk / Cevapsız',`Yoğunluk sebebiyle şu anda çağrınıza yanıt veremiyoruz. Aradığınız dahililerimiz meşguldür. ${E&&(v.il||kanal)?(v.il||`Talep ve belgelerinizi ${kanal} de gönderebilirsiniz.`)+' ':''}En kısa sürede size dönüş yapılacaktır. Anlayışınız için teşekkür ederiz.`]);
   for(const [k,a,c,n] of TATIL) L.push(['tatil-'+k,a,`${H} ${c} ${n} nedeniyle şu anda mesai saatlerimizin dışındayız. ${kap}`]);
-  return L.map(([k,a,m])=>({k,ad:a,dosya:`${tire(v.dosya)}-${k}.wav`,metin:sesli(m.replace(/\s+/g,' ').trim())}));
+  return L.map(([k,a,m])=>({k,ad:a,dosya:`${tire(v.dosya)}-${k}.wav`,metin:(v.ham?(x=>x):sesli)(m.replace(/\s+/g,' ').trim())}));
 }
 const trKucuk=s=>s.toLocaleLowerCase('tr'), trBuyuk1=s=>s.charAt(0).toLocaleUpperCase('tr')+s.slice(1);
 const slug=s=>trKucuk(s).replace(/[çğıöşü]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'}[c])).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''), tire=s=>String(s||'').replace(/_/g,'-');   // tire: names saved before 18 Dec 2026 carried underscores
@@ -2006,6 +2045,11 @@ function yonelme(ad){ const w=ad.trim(); if(!w) return ''; const sesli=(w.match(
   const a='aıou'.includes(sesli)?'a':'e', son=w.slice(-1).toLocaleLowerCase('tr');
   if(/[aeıioöuü]/.test(son)) return w+"'"+(/(si|sı|su|sü|ri|rı|ti|tı|zi|ği|ğı|ğu|ğü|ni|nı)$/i.test(w)?'n':'y')+a;
   return w+"'"+a; }
+// 09:30 -> "dokuz otuz", the way an hour is read in an announcement
+const SAYI=['sıfır','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz','on','on bir','on iki','on üç','on dört','on beş','on altı','on yedi','on sekiz','on dokuz','yirmi','yirmi bir','yirmi iki','yirmi üç'];
+const saatYazi=t=>{ const [h,d]=String(t||'').split(':').map(Number), on=['','on','yirmi','otuz','kırk','elli'][Math.floor((d||0)/10)]||'', b=(d||0)%10; return SAYI[h]===undefined?'':[SAYI[h],on,b?SAYI[b]:''].filter(Boolean).join(' '); };
+const anOkunus=(sek,f)=>!f?'':sek==='eksper'?f+(/eksper/i.test(f)?' Hizmetlerine':' Sigorta Ekspertiz Hizmetlerine'):yonelme(f);
+
 const CALMA={donerek:['Dönerek (Adil)','Her yeni çağrı sıradaki dahiliden başlar; çağrılar herkese eşit dağılır.'],sirayla:['Sırayla','Her çağrı hep ilk yazılan dahiliden başlar; cevap vermezse ya da meşgulse sıradakine geçer.'],karisik:['Karışık','Her çağrıda dahililer rastgele bir sırayla çalar.'],hepsi:['Hepsi Birden','Yazılan bütün dahililer aynı anda çalar; ilk açan görüşür.']};
 const calmaSec=(c,ek)=>`<label><span>Çalma Şekli</span><select class="o-in an-c" ${ek}><option value="">Seçilmedi</option>${Object.entries(CALMA).map(([k,[a,i]])=>`<option value="${k}" title="${$e(i)}" ${c===k?'selected':''}>${a}</option>`).join('')}</select></label><div class="an-ci">${c&&CALMA[c]?$e(CALMA[c][1]):''}</div>`;
 // only the name belongs in "Menü Adı": a typed "… için biri" / "… için 1'i tuşlayınız" is dropped, the sentence adds those itself
@@ -2013,18 +2057,20 @@ const tusAd=b=>String(b||'').trim().replace(/\s+için(\s.*)?$/i,'').replace(/[.,
 function anDeger(){ const tus=[1,2,3,4].map(n=>[n,tusAd((document.querySelector(`.an-b[data-n="${n}"]`)||{}).value),(document.querySelector(`.an-d[data-n="${n}"]`)||{}).value||'',(document.querySelector(`.an-c[data-n="${n}"]`)||{}).value||'']).filter(r=>r[1].trim());
   const ts=tus.map(([n,b],i)=>(i?trKucuk(b.trim().charAt(0))+b.trim().slice(1):b.trim())+' için '+EK[n]).join(', ');
   return {sek:$('anSek').value,firma:$('anFirma').value.trim(),oku:$('anOku').value.trim()||'Firmamıza',dosya:$('anDosya').value.trim()||'firma',
-    wa:$('anWa').value.trim(),mail:$('anMail').value.trim(),bas:$('anBas9').value.trim()||'dokuz',ogle:$('anOgle').value.trim(),hi:$('anHi').value.trim(),il:$('anIl').value.trim(),kay:$('anKay').value.trim(),saat:$('anSaat').value.trim(),dah:parseInt($('anDah').value,10)||'',
+    ilt:$('anIlt').value,wa:$('anWa').value.trim(),mail:$('anMail').value.trim(),bas:$('anBas9').value.trim()||'dokuz',ogle:$('anOgle').value.trim(),hi:$('anHi').value.trim(),il:$('anIl').value.trim(),kay:$('anKay').value.trim(),saat:$('anSaat').value.trim(),dah:parseInt($('anDah').value,10)||'',
     tus:ts?trBuyuk1(ts)+' tuşlayınız. ':'',tusl:tus,op:($('anOp')||{}).value||'',opc:($('anOpC')||{}).value||'',sec:[...document.querySelectorAll('#anSec input:checked')].map(i=>i.value)}; }
 function anTusCiz(t){ t=t||{}; $('anTus').innerHTML=[1,2,3,4].map(n=>`<div class="o-tus"><div class="t">${n}</div><label><span>Menü Adı</span><input class="o-in an-b" data-n="${n}" value="${$e((t[n]||['',''])[0])}" placeholder="${n===1?'Örn. Değer kaybı dosyaları':'Boşsa okunmaz'}"></label><label><span>Dahililer ya da Cep Telefonu</span><input class="o-in an-d" data-n="${n}" value="${$e((t[n]||['',''])[1])}"></label>${calmaSec((t[n]||[])[2]||'',`data-n="${n}"`)}</div>`).join('')
   +`<div class="o-tus"><div class="t">Op</div><label><span>Menü Adı</span><input class="o-in" disabled value="Tuşlanmazsa: Operatör"></label><label><span>Dahililer ya da Cep Telefonu</span><input class="o-in" id="anOp" value="${$e(t.op||'')}"></label>${calmaSec(t.opc||'','id="anOpC"')}</div>`; }
 function anSecCiz(sec){ const v=anDeger(), L=anSablon(v); $('anSec').innerHTML=L.map(x=>`<label><input type="checkbox" value="${x.k}" ${!sec||sec.includes(x.k)?'checked':''}>${x.ad}</label>`).join(''); }
+// anMo: the texts the customer approved in the form, by kind (decision 955); they are read as they are instead of the template
+let anMo={};
 function anMetin(){ const v=anDeger(); $('anDlg').dataset.sek=v.sek;
   const L=anSablon(v).filter(x=>v.sec.includes(x.k));
-  $('anMetinler').innerHTML=L.map(x=>`<div class="o-an"><h3>${x.ad}<small>${$e(x.dosya)}</small></h3><textarea class="o-ta an-m" data-k="${x.k}">${$e(x.metin)}</textarea></div>`).join(''); $('anMetSay').textContent=L.length+' metin';
+  $('anMetinler').innerHTML=L.map(x=>`<div class="o-an"><h3>${x.ad}${anMo[x.k]?' <span class="o-rz e-yesil">Müşteri Onayladı</span>':''}<small>${$e(x.dosya)}</small></h3><textarea class="o-ta an-m" data-k="${x.k}">${$e(anMo[x.k]?sesli(anMo[x.k]):x.metin)}</textarea></div>`).join(''); $('anMetSay').textContent=L.length+' metin';
   anSakla(); }
 // anFa: the form was opened for a firm straight from its Portföy job card, not from the conversation in view (decision 558)
 let anFa=null, anIs=null; const anAd=()=>anFa!=null?anFa:(S[sec]?ad(S[sec])||'':''), anAnahtar=()=>'anons:'+anAd();
-function anNesne(){ const v=anDeger(); return {sek:v.sek,firma:v.firma,oku:$('anOku').value,dosya:$('anDosya').value,wa:v.wa,mail:v.mail,bas:v.bas,ogle:v.ogle,hi:v.hi,il:v.il,kay:v.kay,saat:v.saat,dah:v.dah,sec:v.sec,op:v.op,opc:v.opc,tus:Object.fromEntries(v.tusl.map(([n,b,d,c])=>[n,c?[b,d,c]:[b,d]])),an:anListe(v)}; }
+function anNesne(){ const v=anDeger(); return {sek:v.sek,firma:v.firma,oku:$('anOku').value,dosya:$('anDosya').value,ilt:v.ilt,wa:v.wa,mail:v.mail,bas:v.bas,ogle:v.ogle,hi:v.hi,il:v.il,kay:v.kay,saat:v.saat,dah:v.dah,sec:v.sec,op:v.op,opc:v.opc,...(Object.keys(anMo).length?{mo:anMo}:{}),tus:Object.fromEntries(v.tusl.map(([n,b,d,c])=>[n,c?[b,d,c]:[b,d]])),an:anListe(v)}; }
 // [name, file, text] of every chosen announcement, as it reads in the form now; left out when it would not fit the firm record
 function anListe(v){ const L=anSablon(v), A=[...document.querySelectorAll('.an-m')].map(m=>{ const x=L.find(y=>y.k===m.dataset.k); return x?[x.ad,x.dosya,m.value.trim()]:null; }).filter(Boolean); return JSON.stringify(A).length<15000?A:[]; }
 let anPf=null, anYazT=0, anYazF=null;
@@ -2079,26 +2125,36 @@ function anSektor(o,sektor,fa){ if(sektor!=='eksper'||o.sek==='eksper') return o
 function anDoldur(k){ const fa=anAd();
   $('anSek').value=k.sek||(/eksper/i.test(fa+' '+((FIRMA[fa]||{}).d||''))?'eksper':'diger');
   $('anFirma').value=k.firma||($('anSek').value==='eksper'?anKisa(fa):fa); $('anOku').value=k.oku||''; $('anDosya').value=tire(k.dosya);
-  for(const [i,f,d] of [['anWa','wa',''],['anMail','mail',''],['anBas9','bas','dokuz'],['anOgle','ogle','on iki otuz ile on üç otuz'],['anHi','hi','09:00 - 17:00'],['anIl','il',''],['anKay','kay',''],['anSaat','saat',''],['anDah','dah','']]) $(i).value=k[f]||d;
+  anMo=k.mo||{};
+  for(const [i,f,d] of [['anIlt','ilt',''],['anWa','wa',''],['anMail','mail',''],['anBas9','bas','dokuz'],['anOgle','ogle','on iki otuz ile on üç otuz'],['anHi','hi','09:00 - 17:00'],['anIl','il',''],['anKay','kay',''],['anSaat','saat',''],['anDah','dah','']]) $(i).value=k[f]||d;
   anTusCiz(Object.assign({op:k.op,opc:k.opc},k.tus||{})); anOtomatik(!k.oku,!k.dosya); anSecCiz(k.sec&&k.sec.map(tire)); anMetin(); }
+// The customer's answers in the words of this form. Hours, Saturday, after-hours wish and the note go to the rule that Yusuf gets.
+let anGelen=null;
+function anFormdan(c){ const t=c.ogle||[], cmt=c.cmt?'Cumartesi '+c.cmt:'Cumartesi çalışılmıyor', sek=c.sek==='eksper'?'eksper':'diger';
+  return {sek,firma:sek==='eksper'?c.ad.replace(/\s+(sigorta\s+)?eksper.*$/i,'')||c.ad:c.ad,oku:anOkunus(sek,c.ad),ilt:c.tel&&c.mail?'':c.tel?'wa':c.mail?'mail':'yok',wa:c.tel||'',mail:c.mail||'',il:'',kay:'',bas:saatYazi(c.bas)||'dokuz',ogle:t[0]&&t[1]?saatYazi(t[0])+' ile '+saatYazi(t[1]):'',hi:(c.bas||'')+' - '+(c.bit||''),
+    saat:[`Hafta içi ${c.bas} - ${c.bit}`,t[0]&&t[1]?`öğle arası ${t[0]} - ${t[1]}`:'öğle arası yok',cmt,'Pazar ve resmî tatiller çalışılmıyor'].join(', ')+'.'+(c.disi?'\nMesai dışında çağrı şu numaraya bağlanacak: '+c.disi:'')+(c.not?'\nMüşterinin notu: '+c.not:''),
+    tus:Object.fromEntries((c.tus||[]).slice(0,4).map((x,i)=>[i+1,[String(x[0]||''),String(x[1]||'')]])),op:c.op||'',sec:(c.an||[]).map(x=>x[0]),mo:Object.fromEntries((c.an||[]).map(x=>[x[0],String(x[1]||'')]))}; }
+function anFormAc(s){ const f=s.af; if(!f||!f.cevap) return; anGelen=anFormdan(f.cevap); anAc(null,f.musteri_id||null); }
 function anAc(firma,id,is){ anFa=firma||null; anIs=is||null; let k={}; try{ k=JSON.parse(localStorage.getItem(anAnahtar())||'{}'); }catch(e){}
   const fa=anAd(); $('anBas').textContent='Anons Formu: '+fa; anPf=null; anSesD=null; $('anSes').innerHTML='';
   $('anDurum').textContent=CANLI?'Portföy firma kaydı aranıyor…':'Formu doldurun; metinler şablondan kendiliğinden oluşur.';
-  anDoldur(k); const yb=document.querySelector('#anDlg [data-a="anYusuf"]'); if(yb) yb.textContent=anIs?'Kaydet ve Karta Dön':'Yusuf\'a Görev Hazırla';   // from a job card the one message goes out from the card (decision 614)
+  anDoldur(anGelen?{...k,...anGelen}:k); if(anGelen) $('anDurum').textContent='Müşterinin doldurduğu form yerleştirildi. Metinleri okuyup İrem ile okutabilirsiniz.'; const yb=document.querySelector('#anDlg [data-a="anYusuf"]'); if(yb) yb.textContent=anIs?'Kaydet ve Karta Dön':'Yusuf\'a Görev Hazırla';   // from a job card the one message goes out from the card (decision 614)
   $('anDlg').showModal(); if(CANLI) id?anPfYukle(id,fa):anPortfoy(fa); }
 window.dsAnonsAc=(firma,id,is)=>{ document.querySelectorAll('dialog[open]').forEach(d=>d.close()); anAc(firma,id,is); };
 // opened from a job card: closing the form (or the task window after it) goes back to that card and refreshes it
 async function anDon(){ if(anFa==null||$('anDlg').open||$('gDlg').open) return; anFa=null; if(anYazF){ clearTimeout(anYazT); try{ await anYazF(); }catch(e){} }   // the card must reload what was just typed
   try{ parent.dsAnonsBitti(); }catch(e){} }
+setTimeout(()=>$('anDlg')&&$('anDlg').addEventListener('close',()=>{ anGelen=null; }));
 setTimeout(()=>['anDlg','gDlg'].forEach(i=>$(i)&&$(i).addEventListener('close',()=>setTimeout(anDon,50))));
 async function anPortfoy(fa){ const f=FIRMA[fa]||{};
   const {data:id,error}=await sb.rpc('portfoy_musteri_bul',{p_vkn:f.vkn||'',p_ad:fa});
-  if(error||!id){ $('anDurum').textContent='Portföy\'de eşleşen firma bulunamadı; bilgiler yalnız bu bilgisayarda saklanır.'; return; }
+  if(error||!id){ $('anDurum').textContent=(anGelen?'Müşterinin doldurduğu form yerleştirildi. ':'')+'Portföy\'de eşleşen firma bulunamadı; bilgiler yalnız bu bilgisayarda saklanır.'; return; }
   return anPfYukle(id,fa); }
 async function anPfYukle(id,fa){
   const {data}=await sb.from('portfoy_musteri').select('anons_ayar,sektor').eq('id',id).maybeSingle();
   if(anAd()!==fa) return; anPf=id; anSon(id,fa);
   const sk=(data||{}).sektor;
+  if(anGelen){ anDoldur({...(data&&data.anons_ayar||{}),...anGelen}); $('anDurum').textContent='Müşterinin doldurduğu form yerleştirildi ve firma kaydına yazıldı. Metinleri okuyup İrem ile okutabilirsiniz.'; return; }
   if(data&&data.anons_ayar&&Object.keys(data.anons_ayar).length){ anDoldur(anSektor(data.anons_ayar,sk,fa)); $('anDurum').textContent='Bilgiler Portföy firma kaydından geldi; değişiklikler oraya kaydedilir.'; }
   else { if(sk==='eksper'&&$('anSek').value!=='eksper') anDoldur(anSektor(anNesne(),sk,fa)); $('anDurum').textContent='Portföy firma kaydı bulundu; doldurdukça oraya kaydedilir.'; } }
 // the firm's voiced announcements kept in Portföy (decision 612): shown again whenever the form opens, newest first
@@ -2118,7 +2174,7 @@ async function anSil(b){ const id=b.dataset.id, L=[...document.querySelectorAll(
     anSesD=null; if(anPf===pf) await anSon(pf,fa,true); bildir(data.length>1?data.length+' anons silindi.':'Anons silindi.');
   }catch(e){ b.disabled=false; bildir('Silinemedi. Bağlantıyı kontrol edip yeniden deneyin.'); } }
 function anOtomatik(oku,dosya){ const s=$('anSek').value, f=$('anFirma').value.trim();
-  if(oku) $('anOku').value=f?(s==='eksper'?f+' Sigorta Ekspertiz Hizmetlerine':yonelme(f)):'';
+  if(oku) $('anOku').value=anOkunus(s,f);
   if(dosya) $('anDosya').value=anDosyaAd(s,f); }
 document.addEventListener('input',ev=>{ if(ev.target.id==='yanit'&&ev.target.value==='/'&&$('hazirSec')){ ev.target.value=''; const h=$('hazirSec'); h.focus(); try{ h.showPicker(); }catch(e){} return; }
   if(ev.target.id==='ara'){ ara=ev.target.value; ciz(); const a=$('ara'); a.focus(); a.setSelectionRange(ara.length,ara.length); return; }
@@ -2154,6 +2210,9 @@ document.addEventListener('click',ev=>{
   if(a==='aday'){ const n=prompt('Firma adı (deneme):','Yeni Aday Firma'); if(!n) return; s.f=n; FIRMA[n]={y:'—',d:'Satış: Tanışma',n:'0 hat'}; ekle(s,{k:'sis',m:'Satış hattında müşteri adayı açıldı',z:'Şimdi'}); ciz(); bildir('Satış hattında kart açıldı (deneme)'); return; }
   if(a==='gonder'){ const t=$('yanit').value.trim(); if(!t){bildir('Önce bir cevap yazın.');return;} if(alanlar(t).length) return bildir('Doldurulmamış alan var: '+alanlar(t).join(', ')); $('yanit').value=''; ekle(s,{k:'out',m:t,z:'Şimdi',t:Date.now()}); s.z='Şimdi'; s.sonYon='out'; s.son=Date.now(); ciz(); bildir('Cevap gönderildi (deneme, gerçekte gitmedi)'); return; }
   if(a==='anons'){ menuKapat(); anAc(); return; }
+  if(a==='anForm'){ anFormAc(s); return; }
+  if(a==='hatHazirla'){ fmAc(hatForm(s)); return; }
+  if(a==='hatBirak'){ takipYaz(s,{durum:'tamam'}); bildir('Cevap beklenmiyor olarak kapatıldı; müşteri yazarsa yeniden listeye gelir.'); return; }
   if(a==='anKapat'){ $('anDlg').close(); return; }
   if(a==='anOkut'){ anOkut(b); return; } if(a==='anSil'){ anSil(b); return; }
   if(a==='anYusuf'){ if(anIs){ anSakla(); $('anDlg').close(); return; } anGorev(); return; }
@@ -2228,6 +2287,8 @@ async function canliYukle(){
     s.son=t; s.z=zaman(r.alinma); s.msgs.push({t,id:r.kanal==='eposta'?r.harici_id:'',k:r.yon==='gelen'?'in':'out',kn:r.konu||'',m:r.metin||'(Metin yok, yalnız ek)',z:zaman(r.alinma),ek:r.ekler||[]}); }
   const {data:notlar}=await sb.from('omni_not').select('yazisma,metin,yazan_ad,zaman').order('zaman',{ascending:true});
   for(const n of (notlar||[])){ const x=g.get(n.yazisma); if(x) x.msgs.push({t:new Date(n.zaman).getTime(),k:'not',m:n.metin,z:zaman(n.zaman),kim:n.yazan_ad||''}); }
+  const {data:formlar}=await sb.from('omni_anons_form').select('id,yazisma,musteri_id,firma,sektor,cevap,olusturma,doldurma').order('olusturma',{ascending:true});
+  for(const f of (formlar||[])){ const x=g.get(f.yazisma); if(x) x.af=f; }   // the newest one of a conversation
   const {data:adimlar}=await sb.from('omni_adim').select('id,yazisma,sira,baslik,kime,bitti').order('sira',{ascending:true});
   for(const a of (adimlar||[])){ const x=g.get(a.yazisma); if(x) (x.adim=x.adim||[]).push(a); }
   for(const x of g.values()){ x.msgs.sort((a,b)=>(a.t||0)-(b.t||0)); if(x.t&&x.t.kutu) x.kt=x.t.kutu; }

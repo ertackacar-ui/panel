@@ -1154,3 +1154,5 @@ button[data-ds-tamam] { position: relative; } button[data-ds-tamam]::after { con
 
 /* ==== One tone per meaning on every screen (owner, 1 Jan 2027, decision 941: "renkler bütün panellerde uyumlu olmalı"): status text takes the same red, green and amber as the labels; before this there were three reds ==== */
 :root[data-sade]:root:root:root:root:root { --bad: var(--er-y) !important; --uyari: var(--er-y) !important; --good: var(--ey-y) !important; --ok: var(--ey-y) !important; --warn: var(--es-y) !important; --bad-soft: color-mix(in srgb, var(--er) 12%, var(--surface)) !important; }
+/* A written fault (decision 958): the customer's words and the technician's answer, as they were typed. */
+.pf-arz { margin: 0; white-space: pre-line; overflow-wrap: anywhere; font-size: 16px; line-height: 24px; max-height: 340px; overflow: auto; }
