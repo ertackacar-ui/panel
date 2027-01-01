@@ -10,8 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=242">
-<script src="moduller.js?v=242"></script>
+<link rel="stylesheet" href="kalip.css?v=243">
+<script src="moduller.js?v=243"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1420,6 +1420,7 @@ dialog.pf-genis{width:min(860px,calc(100vw - 24px))}
     <button class="nv" data-v="satis-ozet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Satış Özeti</span></button>
     <button class="nv" data-v="satis-aday"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg><span>Adaylar</span></button>
     <button class="nv" data-v="satis-teklif"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Teklifler</span></button>
+    <button class="nv" data-v="satis-kampanya"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.5 9a4 4 0 0 1 0 6M7 14v5h3"/></svg><span>Kampanyalar</span></button>
     <button class="nv" data-v="satis-sevkiyat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span>Sevkiyat</span></button>
     <button class="nv" data-v="satis-urun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-8 8-9-9V4h7z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg><span>Ürünler ve Fiyatlar</span></button>
   </nav>
@@ -1464,6 +1465,7 @@ const api = (() => {
     degistir: async (t, m, patch) => ok(await eq(sb.from(t).update(patch), m).select().maybeSingle()),
     yaz: async (t, row, onConflict) => ok(await sb.from(t).upsert(row, { onConflict }).select().single()),
     topluYaz: async (t, rows, onConflict) => ok(await sb.from(t).upsert(rows, { onConflict })),
+    topluEkle: async (t, rows) => ok(await sb.from(t).insert(rows)),   // new rows only
     sil: async (t, m) => ok(await eq(sb.from(t).delete(), m)),
     rpc: async (fn, args) => ok(await sb.rpc(fn, args)),
     // Job and firm files: private bucket (sunucu/011). Never overwrite (there is no update policy); delete is owner only.
@@ -5018,6 +5020,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
       if (aranacak(a)) { const g = -gunFark(a.sonraki_tarih); ekle(g > 0 ? 1 : 2, a.ad, a.sonraki_adim || 'Arayın', g > 0 ? `${g} Gün Geçti` : 'Bugün', g > 0 ? 'e-kirmizi' : 'e-sari', ac, kim); }
       else if (!a.sonraki_tarih && !son.some((t) => t.aday_id === a.id)) ekle(6, a.ad, 'Sonraki adımı ve tarihini yazın', 'Adım Yok', '', ac, kim); }
     for (const s of D.satis_sevkiyat.filter((s) => sevkDurum(s) === 'hazirlaniyor')) ekle(4, P.S.musteri.find((m) => m.id === s.musteri_id)?.ad || 'Müşteri', 'Cihazı kargoya verin', 'Sevkiyat', 'e-mor', `data-ssv="${s.id}"`);
+    for (const y of window.Kampanya?.yapilacak() || []) ekle(y.gec ? 1 : 2, y.ad, y.is, y.et, y.renk, `data-kmpf="${y.id}"`);   // campaigns (Modül 8)
     const gorulen = new Set();
     return L.sort((a, b) => a.o - b.o).filter((y) => !y.kim || (!gorulen.has(y.kim) && gorulen.add(y.kim)));
   }
@@ -5125,10 +5128,13 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
   const ac = (k) => { const u = Math.min(k.ucretsiz || 0, k.adet); return u <= 0 ? [k] : u >= k.adet ? [{ ...k, indirim: 100 }] : [{ ...k, adet: k.adet - u }, { ...k, adet: u, indirim: 100 }]; };
   const topla = (L) => { const out = []; for (const k of L) { const c = cihazMi(k.urun_id), v = c && out.find((x) => x.urun_id === k.urun_id), uc = c && k.indirim >= 100 ? k.adet : 0;
     if (v) { v.adet += k.adet; v.ucretsiz += uc; if (!uc) v.indirim = k.indirim; } else out.push({ ...k, ucretsiz: uc, indirim: uc ? 0 : k.indirim }); } return out; };
-  function teklifYaz({ aday_id, musteri_id, onceki }) {
+  // rented VPN device (decision 779): the smallest user package, the device and its setup
+  const kiralikVpn = () => { const U = D.satis_urun.filter((u) => u.aktif && fiyat(u.id)?.fiyat != null), kira = (k) => U.find((u) => u.kategori === k && /kiral[ıi]k/i.test(u.ad));
+    return [U.find((u) => u.kategori === 'vpn' && /\b5 kullan/i.test(`${u.ad} ${u.birim}`)), kira('vpn'), kira('kurulum')].filter(Boolean).map((u) => ({ urun_id: u.id, adet: 1, ucretsiz: 0, indirim: 0, ek: false })); };
+  function teklifYaz({ aday_id, musteri_id, onceki, hazir }) {   // hazir: a campaign's offer, its lines already in the form
     const o = onceki && D.satis_teklif.find((x) => x.id === onceki);
-    let st = { aday_id: o?.aday_id || aday_id || null, musteri_id: o?.musteri_id || musteri_id || null, otomatik_odeme: o?.otomatik_odeme ?? true, kur: o?.kur || piyasaKuru(), gecerlilik: gun15(), sablon: o ? o.sablon : 'Yeni Müşteri Kurulumu', not_metni: o?.not_metni || '', ucretsiz_ay: o?.ucretsiz_ay || 0, taksit: o?.taksit || 0, fatura: o?.fatura || 'aylik', yillik_indirim: Number(o?.yillik_indirim) || 0,
-      kalem: o ? topla(satirlar(o).map((k) => ({ urun_id: k.urun_id, adet: k.adet, indirim: k.indirim, ek: !!k.ek }))) : [],
+    let st = { aday_id: o?.aday_id || aday_id || null, musteri_id: o?.musteri_id || musteri_id || null, otomatik_odeme: o?.otomatik_odeme ?? true, kur: o?.kur || piyasaKuru(), gecerlilik: gun15(), sablon: o ? o.sablon : hazir ? 'VPN Kurulumu' : 'Yeni Müşteri Kurulumu', not_metni: o?.not_metni || '', ucretsiz_ay: o?.ucretsiz_ay || 0, taksit: o?.taksit || 0, fatura: o?.fatura || 'aylik', yillik_indirim: Number(o?.yillik_indirim) || 0,
+      kalem: o ? topla(satirlar(o).map((k) => ({ urun_id: k.urun_id, adet: k.adet, indirim: k.indirim, ek: !!k.ek }))) : hazir === 'kiralik_vpn' ? kiralikVpn() : [],
       // Lines carried over from the previous version: an offer the customer has seen keeps its price, a draft takes today's list price;
       // the owner can switch either way (decision 790; the server does what guncel_fiyat says).
       guncel: o?.durum === 'taslak',
@@ -5569,6 +5575,207 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th{background:#D0B0F0
   // The customer's link of an offer, also after it was approved: the new customer's form opens with it (decision 873)
   const bilgiLink = async (id) => { if (!yuklu) await yukle(); const t = D.satis_teklif.find((x) => x.id === id); return t ? P.api.teklifLink(t.id, window.TeklifPdf.veri(pdfGirdi(t))) : ''; };
   window.Satis = { D, aktar, bilgiLink, onayliTeklifler, gonderimBolumu, isTeklifi, satirlar, teklifKart, teklifYaz, mukerrer, teklifToplam, teklifKalem, teklifAdi, durumu, TDUR, ASAMA, bugun, tarih, git, sec, gunOnce, yukle, tazele, tl, para, esc, KAT, PER, KDV, fiyat, yon, parali, rol, uyar, hata, hataMetni, pencere, kaydet, alt, sayi, bekle, menuGoster };
+})();
+
+// Kampanyalar (Modül 8, 1 Jan 2027): a service offered to our own customers, firm by firm: mail, answer, call, offer.
+// Nothing leaves by itself: the owner presses Gönder in the sending window. Server: moduller/satis/sunucu/020_kampanya.sql.
+(() => {
+  const P = window.Portfoy, X = window.Satis, { esc, tarih, git, uyar, hataMetni, bugun, yon } = X;
+  // the shared sending-window look (kalip.css .ds-gonder) sits on the dialog itself, which every window uses: on for a list, off again at closing
+  const pencere = (html, kur, liste) => X.pencere(html, (d) => { d.oncancel = null; d.classList.toggle('ds-gonder', !!liste); if (liste) d.addEventListener('close', () => d.classList.remove('ds-gonder'), { once: true }); kur(d); });
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const tr = (s) => String(s ?? '').toLocaleLowerCase('tr').replace(/ı/g, 'i'), adYaz = (x) => (window.dsAdYaz || ((y) => y))(x);
+  const K = { k: [], f: [], kayit: [], ret: [], dr: new Map(), mersis: '' };
+  const HIZMET = { vpn: 'VPN', santral: 'Santral', ses: 'Ses Paketi', internet: 'İnternet', sms: 'Toplu SMS', entegrasyon: 'Entegrasyon', cagri_merkezi: 'Çağrı Merkezi', ngn: '444' };
+  const HDR = { dusunuyor: 'Düşünüyor', yok: 'Yok', baska: 'Başka Sağlayıcı', bilinmiyor: 'Bilinmiyor' }, SEK = { eksper: 'Eksper', sigorta: 'Sigorta', diger: 'Diğer Sektör', ai: 'AI' };
+  const NEDEN = { fiyat: 'Fiyat', gerek_yok: 'İhtiyacı Yok', rakip: 'Başka Sağlayıcı', sonra: 'Şimdi Değil', diger: 'Diğer' };
+  const NE = { gitti: 'Mail gönderildi', ilgileniyor: 'İlgileniyor', ulasilamadi: 'Ulaşılamadı', sonra: 'Sonra aranacak', olmadi: 'İlgilenmiyor', ret: 'Tanıtım istemiyor' };
+  // the wording of a ready campaign; the owner can change all of it in the form
+  const HAZIR = { kiralik_vpn: { ad: 'Kiralık VPN Cihazı', hizmet: 'vpn', teklif_hazir: 'kiralik_vpn', durum: ['dusunuyor'], sektor: 'eksper', konu: 'Uzaktan Çalışmak Artık Çok Kolay: Kiralık VPN Cihazı',
+    metin: 'Sayın {FIRMA},\n\nBazı ekranlar yalnızca ofisinizin sabit IP adresinden açılıyor. Çalışanınız evdeyken ya da sahadayken bu ekranlara giremediğinde iş, ofise dönünceye kadar bekliyor.\n\nDijital VPN ile ekibiniz bulunduğu yerden tek tuşla ofisin bağlantısını kullanır. Artık bunun için cihaz satın almanız da gerekmiyor: VPN cihazını kiralıyoruz.\n\n## Nasıl Çalışır?\n- Cihazı biz göndeririz, kurulumunu biz yaparız.\n- Çalışanınız evden ya da sahadan tek tuşla bağlanır.\n- 5, 10 ve 20 kullanıcılı paketlerden size uyanı seçersiniz.\n- Hizmet bittiğinde cihazı kutusunda geri verirsiniz.\n\nKaç kişinin uzaktan çalışacağını bu e-postayı yanıtlayarak yazmanız yeterli; size özel teklifinizi hazırlayalım.' } };
+  const UNVAN = 'Dijital Santral Ticaret Limited Şirketi';
+  // the law's two lines are added here, not in the text, so that no campaign can go without them
+  const mailYaz = (k, ad, mersis) => { const a = adYaz(kartFirma(ad));
+    return `@ BİLGİLENDİRME · ${a}\n# ${k.konu}\n${k.metin.trim().replaceAll('{FIRMA}', a)}\n\n## Bilgi\nBu tür bilgilendirmeleri almak istemiyorsanız bu e-postayı "istemiyorum" yazarak yanıtlamanız yeterlidir.\n${UNVAN} · MERSİS No: ${mersis || '–'}`; };
+
+  let yuklu = false, isi = null;
+  const yukle = () => (isi ||= (async () => {
+    const [k, f, kayit, ret, dr, ay] = await Promise.all([...['satis_kampanya', 'satis_kampanya_firma', 'satis_kampanya_kayit', 'satis_ret'].map((t) => P.api.hepsi(t)), P.api.rpc('satis_kampanya_durum', {}), P.api.bul('portfoy_ayar', { anahtar: 'kampanya_ayar' }, 'anahtar', 1).catch(() => [])]);
+    Object.assign(K, { k, f, kayit, ret, dr: new Map((dr || []).map((x) => [x.id, x])), mersis: ay?.[0]?.deger?.mersis || '' }); yuklu = true;
+  })().finally(() => { isi = null; }));
+  const tazele = async () => { await Promise.all([yukle(), X.yukle()]); P.ciz(); };
+  let hataV = '';
+  const ekran = X.bekle(() => { if (!yon()) return '<div class="note">Bu bölümü görme yetkiniz yok.</div>';
+    if (hataV) return `<div class="note">${esc(hataV)}</div>`;
+    if (!yuklu) { yukle().catch((e) => { hataV = 'Kampanyalar açılamadı. ' + hataMetni(e); }).then(() => P.ciz()); return '<div class="ds-bolum pf-kart">Yükleniyor…</div>'; }
+    const k = K.k.find((x) => x.id === P.S.s_kid); return k ? kart(k) : liste(); });
+
+  const firma = (f) => P.S.musteri.find((m) => m.id === f.musteri_id), firmalar = (k) => K.f.filter((f) => f.kampanya_id === k.id && firma(f));
+  const adresler = (mid) => [...new Set(P.S.iletisim.filter((x) => x.musteri_id === mid && x.tur === 'eposta').map((x) => String(x.deger || '').trim()).filter((x) => /^[^\s@<>,;]+@[^\s@<>,;]+\.[a-z]{2,}$/i.test(x)))];
+  const telefonlar = (mid) => P.S.iletisim.filter((x) => x.musteri_id === mid && x.tur !== 'eposta').sort((a, b) => ['cep', 'whatsapp', 'sabit'].indexOf(a.tur) - ['cep', 'whatsapp', 'sabit'].indexOf(b.tur));
+  const telYaz = (n) => { const d = String(n || ''); return d.length === 12 ? `0${d.slice(2, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)} ${d.slice(10)}` : d; };
+  // where a firm stands: [group, label, label colour, what to do next]
+  function yer(f) {
+    const d = K.dr.get(f.id) || {}, t = d.teklif_durum, gec = f.sonraki_tarih && f.sonraki_tarih < bugun();
+    if (f.durum === 'ret') return ['kapandi', 'Tanıtım İstemiyor', '', ''];
+    if (t === 'onaylandi') return ['kazanildi', 'Kazanıldı', 'e-yesil', ''];
+    if (f.durum === 'gonderiliyor') return ['bekliyor', 'Kontrol Edin', 'e-kirmizi', 'Mailin gidip gitmediğini işaretleyin'];
+    if (f.durum === 'olmadi') return ['kapandi', NEDEN[f.neden] || 'Olmadı', '', ''];
+    if (t === 'taslak') return ['gorusme', 'Teklif Hazır', 'e-mor', 'Teklifi gönderin'];
+    if (t === 'gonderildi') return ['gorusme', 'Teklif Verildi', 'e-yesil', 'Teklifin cevabı bekleniyor'];
+    if (d.aranacak) return ['aranacak', gec ? 'Gecikti' : 'Aranacak', gec ? 'e-kirmizi' : 'e-sari', 'Arayın'];
+    if (f.durum === 'ilgileniyor') return ['gorusme', 'İlgileniyor', 'e-yesil', `${tarih(f.sonraki_tarih)} günü arayın`];
+    if (d.cevap) return ['gorusme', 'Cevap Geldi', 'e-sari', 'Cevabını okuyun'];
+    if (f.durum === 'gonderildi') return ['bekleme', 'Cevap Bekleniyor', '', f.sonraki_tarih ? `${tarih(f.sonraki_tarih)} günü arayın` : ''];
+    return ['bekliyor', 'Mail Gönderilecek', 'e-mor', adresler(f.musteri_id).length ? 'Maili gönderin' : 'E-posta adresi yok, arayın'];
+  }
+  const GR = { hepsi: 'Bütün Firmalar', bekliyor: 'Mail Gönderilecek', bekleme: 'Cevap Bekleniyor', aranacak: 'Aranacak', gorusme: 'Görüşülüyor', kazanildi: 'Kazanıldı', kapandi: 'Kapandı' };
+  const say = (L) => { const o = Object.fromEntries(Object.keys(GR).map((g) => [g, 0])); for (const f of L) { o.hepsi++; o[yer(f)[0]]++; } return o; };
+  const kutu = (k, ad, n, alt, f) => `<button type="button" class="ds-kutu" aria-pressed="${f === k}" ${git({ v: 'satis-kampanya', s_kf: f === k ? 'hepsi' : k, q: P.S.q || '' })}><span>${ad}</span><b class="${k === 'aranacak' && n ? 'bekle' : ''}">${n}</b><small>${alt}</small></button>`;
+  const hucre = (ad, alt, tl) => `<td class="fa"><span class="pf-av" aria-hidden="true">${esc(ad.trim().split(/\s+/).slice(0, 2).map((x) => x[0]).join('').toLocaleUpperCase('tr'))}</span><span><b>${esc(ad)}</b><span class="pf-alt">${alt}</span><span class="pf-tl">${tl || ''}</span></span></td>`;
+
+  function liste() {
+    const L = [...K.k].sort((a, b) => (a.durum === 'kapali') - (b.durum === 'kapali') || String(b.olusturma).localeCompare(String(a.olusturma))), acik = L.filter((k) => k.durum === 'acik');
+    const T = say(acik.flatMap(firmalar)), c = (ad, n, alt, bek) => `<div class="ds-kutu"><span>${ad}</span><b class="${bek && n ? 'bekle' : ''}">${n}</b><small>${alt}</small></div>`;
+    return `<section class="ds-serit pf-4">${c('Açık Kampanya', acik.length, `${T.hepsi} firma`)}${c('Bugün Aranacak', T.aranacak, 'cevap vermeyenler', 1)}${c('Görüşülüyor', T.gorusme, 'cevap veren, ilgilenen, teklif alan')}${c('Kazanıldı', T.kazanildi, 'teklifi onaylanan')}</section>
+      <div class="pf-bolum"><div class="kmp-bas"><h2 class="bolum">Kampanyalar<small>${L.length} kampanya</small></h2><button type="button" class="ds-dugme ana" data-kmpyeni>Yeni Kampanya</button></div>
+      <div class="pf-tw pf-ml sl"><table class="tbl"><thead><tr><th>Kampanya</th><th class="dr">Durum</th><th class="n">Firma</th><th class="n">Aranacak</th><th class="n">Kazanıldı</th></tr></thead><tbody>${L.map((k) => { const s = say(firmalar(k)); return `<tr ${git({ v: 'satis-kampanya', s_kid: k.id, s_kf: 'hepsi' })}>${hucre(k.ad, HIZMET[k.hizmet], `${s.hepsi} firma · ${s.aranacak} aranacak · ${s.kazanildi} kazanıldı`)}
+        <td class="dr"><span class="pf-et ${k.durum === 'kapali' ? '' : s.aranacak ? 'e-sari' : s.bekliyor ? 'e-mor' : 'e-yesil'}">${k.durum === 'kapali' ? 'Kapalı' : s.aranacak ? 'Aranacak Var' : s.bekliyor ? 'Mail Gönderilecek' : 'Sürüyor'}</span></td><td class="n yk">${s.hepsi}</td><td class="n yk">${s.aranacak}</td><td class="n yk">${s.kazanildi}</td></tr>`; }).join('') || '<tr><td colspan="5" class="empty">Henüz kampanya yok.</td></tr>'}</tbody></table></div></div>${STIL}`;
+  }
+  const STIL = `<style>.kmp-bas{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}.kmp-bas .bolum{margin:0}.kmp-dg{display:flex;gap:8px;flex-wrap:wrap}
+    .kmp-sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 16px}.dlg .kmp-sec label,.dlg label.kmp-tik{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:var(--y14);line-height:20px;min-height:32px;color:var(--fg)}.dlg :is(.kmp-sec,.kmp-tik) input{width:18px;height:18px;min-height:0;margin:0;flex:none}
+    .kmp-ge{border-top:1px solid var(--line);padding:8px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:var(--y14);line-height:20px}.kmp-ge small{color:var(--muted);font-size:var(--y13)}.kmp-ge p{grid-column:1/-1;margin:0;color:var(--muted);font-size:var(--y13);overflow-wrap:anywhere}</style>`;
+
+  function kart(k) {
+    const F = firmalar(k), s = say(F), f = GR[P.S.s_kf] ? P.S.s_kf : 'hepsi', q = tr(P.S.q).trim(), SIRA = ['aranacak', 'gorusme', 'bekliyor', 'bekleme', 'kazanildi', 'kapandi'];
+    const r = F.map((x) => [x, yer(x), firma(x)]).filter(([, y, m]) => (f === 'hepsi' || y[0] === f) && (!q || tr(m.ad).includes(q) || tr(adYaz(m.ad)).includes(q))).sort((a, b) => SIRA.indexOf(a[1][0]) - SIRA.indexOf(b[1][0]) || a[2].ad.localeCompare(b[2].ad, 'tr'));
+    const gidecek = F.filter((x) => x.durum === 'bekliyor' && adresler(x.musteri_id).length).length, acik = k.durum === 'acik';
+    return `<button type="button" class="pf-geri link" ${git({ v: 'satis-kampanya', s_kid: '' })}>← Kampanyalar</button>
+      <div class="kmp-bas"><h2 class="bolum">${esc(k.ad)}<small>${HIZMET[k.hizmet]} · ${acik ? `mailden ${k.arama_gun} gün sonra aranır` : 'kapalı'}</small></h2><div class="kmp-dg">
+        <button type="button" class="ds-dugme" data-kmpduz>Düzenle</button>${acik ? `<button type="button" class="ds-dugme" data-kmpekle>Firma Ekle</button>${gidecek ? `<button type="button" class="ds-dugme ana" data-kmpgon>Mail Gönder</button>` : ''}` : ''}</div></div>
+      <section class="ds-serit ds-alti pf-issay">${kutu('bekliyor', 'Mail Gönderilecek', s.bekliyor, 'sırada', f)}${kutu('bekleme', 'Cevap Bekleniyor', s.bekleme, 'mail gitti', f)}${kutu('aranacak', 'Aranacak', s.aranacak, 'cevap gelmedi', f)}${kutu('gorusme', 'Görüşülüyor', s.gorusme, 'cevap ya da teklif var', f)}${kutu('kazanildi', 'Kazanıldı', s.kazanildi, 'teklif onaylandı', f)}${kutu('kapandi', 'Kapandı', s.kapandi, 'olmadı ya da istemedi', f)}</section>
+      <div class="bar sl-bar"><input type="search" id="q" placeholder="Firma Ara" value="${esc(P.S.q)}"><select class="pf-in" data-ssuz="s_kf" aria-label="Firma Süzgeci">${Object.entries(GR).map(([g, l]) => `<option value="${g}" ${f === g ? 'selected' : ''}>${l} · ${s[g]}</option>`).join('')}</select></div>
+      <div class="pf-bolum"><h2 class="bolum">${GR[f]}<small>${r.length} firma</small></h2><div class="pf-tw pf-ml sl"><table class="tbl"><thead><tr><th>Firma</th><th class="dr">Durum</th><th>Sonraki Adım</th><th class="se">Son Hareket</th></tr></thead><tbody>${r.map(([x, y, m]) => { const son = kayitlar(x)[0];
+        return `<tr data-kmpf="${x.id}" style="cursor:pointer">${hucre(m.ad, [SEK[m.sektor], m.il].filter(Boolean).map(esc).join(' · '), son ? `${NE[son.ne] || ''} ${tarih(son.zaman)}` : '')}<td class="dr"><span class="pf-et ${y[2]}">${y[1]}</span></td><td class="hi${y[3] ? '' : ' yk'}">${esc(y[3] || '–')}</td><td class="se">${son ? `${NE[son.ne] || ''}<span class="pf-alt">${tarih(son.zaman)}</span>` : '–'}</td></tr>`; }).join('') || `<tr><td colspan="4" class="empty">${F.length ? 'Bu süzgeçte firma yok.' : 'Bu kampanyada henüz firma yok. Firma Ekle ile seçin.'}</td></tr>`}</tbody></table></div></div>${STIL}`;
+  }
+  const kayitlar = (f) => K.kayit.filter((x) => x.kfirma_id === f.id).sort((a, b) => String(b.zaman).localeCompare(String(a.zaman)));
+  const hataYaz = (d, t) => { const n = $('#kHata', d); if (n) { n.textContent = t; n.hidden = !t; } };
+
+  // ---- new campaign / edit ----
+  function yaz(k) {
+    const h = k || HAZIR.kiralik_vpn;
+    pencere(`<form class="dlg" id="fKmp"><h3>${k ? 'Kampanyayı Düzenle' : 'Yeni Kampanya'}</h3>
+      ${k ? '' : `<label>Hazır Metin<select id="kmHazir"><option value="kiralik_vpn">Kiralık VPN Cihazı</option><option value="">Boş Başla</option></select></label>`}
+      <div class="pf-g3"><label>Kampanya Adı<input name="ad" required minlength="3" maxlength="80" value="${esc(h.ad)}"></label><label>Hizmet${k ? `<input value="${HIZMET[k.hizmet]}" disabled>` : X.sec('hizmet', HIZMET, h.hizmet)}</label><label>Kaç Gün Sonra Aransın<input name="arama_gun" type="number" min="1" max="30" required value="${k?.arama_gun || 3}"></label></div>
+      <label>Mail Konusu<input name="konu" required minlength="3" maxlength="160" value="${esc(h.konu)}" ${k && firmalar(k).some((f) => f.mail_zaman) ? 'readonly title="Mail gönderildikten sonra konu değişmez; cevaplar bu konuyla bulunur."' : ''}></label>
+      <label>Mail Metni<textarea name="metin" rows="12" required minlength="20" maxlength="8000">${esc(h.metin)}</textarea></label>
+      <span style="color:var(--muted);font-size:var(--y13)">{FIRMA} yerine firmanın adı yazılır. Listeden çıkma cümlesi ve şirket bilgileri sona eklenir.</span>
+      <div class="note" id="kHata" hidden></div><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">${k ? `<button type="button" class="ds-dugme sade ${k.durum === 'acik' ? 'tehlike' : ''}" id="kmDurum">${!firmalar(k).some((f) => f.durum !== 'bekliyor') ? 'Sil' : k.durum === 'acik' ? 'Kampanyayı Kapat' : 'Yeniden Aç'}</button><span style="flex:1"></span>` : ''}<button type="button" class="ds-dugme" id="kKapat">Kapat</button><button class="ds-dugme ana">${k ? 'Kaydet' : 'Kaydet ve Firma Seç'}</button></div></form>`, (d) => {
+      const fr = $('#fKmp', d);
+      if (!k) $('#kmHazir', d).onchange = (e) => { const x = HAZIR[e.target.value] || { ad: '', hizmet: 'vpn', konu: '', metin: 'Sayın {FIRMA},\n\n' }; for (const a of ['ad', 'hizmet', 'konu', 'metin']) fr.elements[a].value = x[a]; };
+      if (k) $('#kmDurum', d).onclick = async (e) => { const b = e.currentTarget, sil = b.textContent === 'Sil';
+        if (sil && !b.dataset.emin) { b.dataset.emin = 1; b.textContent = 'Silinsin mi?'; return; }
+        b.disabled = true; try { if (sil || b.dataset.emin) { await P.api.sil('satis_kampanya', { id: k.id }); P.S.s_kid = ''; } else await P.api.degistir('satis_kampanya', { id: k.id }, { durum: k.durum === 'acik' ? 'kapali' : 'acik' }); await tazele(); d.close(); } catch (x) { b.disabled = false; hataYaz(d, hataMetni(x)); } };
+      fr.onsubmit = async (e) => { e.preventDefault(); const v = Object.fromEntries(new FormData(fr)), b = $('button.ana', fr); b.disabled = true;
+        const o = { ad: v.ad.trim(), konu: v.konu.trim(), metin: v.metin.trim(), arama_gun: Math.round(Number(v.arama_gun)) };
+        try { const hz = !k && HAZIR[$('#kmHazir', d).value], y = k ? (await P.api.degistir('satis_kampanya', { id: k.id }, o), k) : await P.api.ekle('satis_kampanya', { ...o, hizmet: v.hizmet, teklif_hazir: hz && hz.hizmet === v.hizmet ? hz.teklif_hazir : null });
+          P.S.s_kid = y.id; P.S.s_kf = 'hepsi'; P.S.q = ''; await tazele(); if (k) { d.close(); uyar('Kampanya kaydedildi.', true); } else ekleAc(K.k.find((x) => x.id === y.id), hz || null);
+        } catch (x) { b.disabled = false; hataYaz(d, hataMetni(x)); } };
+    });
+  }
+
+  // ---- who is in it: our own active customers only, by their state for this service ----
+  const hzDurum = (mid, tur) => P.S.hizmet.find((h) => h.musteri_id === mid && h.tur === tur)?.durum || 'bilinmiyor';
+  function ekleAc(k, hz) {
+    const var_ = new Set(K.f.filter((f) => f.kampanya_id === k.id).map((f) => f.musteri_id)), ret = new Set(K.ret.map((r) => r.musteri_id));
+    const A = P.S.musteri.filter((m) => m.durum === 'aktif' && !var_.has(m.id) && !ret.has(m.id) && hzDurum(m.id, k.hizmet) !== 'var').map((m) => ({ m, d: hzDurum(m.id, k.hizmet), e: adresler(m.id)[0] })), cik = new Set();
+    pencere(`<div class="dlg"><h3>Firma Ekle</h3><div><div style="color:var(--muted);font-size:var(--y13);margin-bottom:4px">${HIZMET[k.hizmet]} Durumu</div><div class="kmp-sec" id="kmD">${Object.entries(HDR).map(([x, l]) => `<label><input type="checkbox" value="${x}" ${(hz?.durum || ['dusunuyor']).includes(x) ? 'checked' : ''}>${l} · <span data-n="${x}"></span></label>`).join('')}</div></div>
+      <div class="pf-g2"><label>Sektör<select id="kmS"><option value="">Bütün Sektörler</option>${Object.entries(SEK).map(([x, l]) => `<option value="${x}" ${hz?.sektor === x ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label>Ara<input type="search" id="kmQ" placeholder="Firma Adı"></label></div>
+      <div class="tlist" id="kmL"></div><div class="note" id="kHata" hidden></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap"><span style="flex:1;color:var(--muted);font-size:var(--y13)">${ret.size ? `Tanıtım istemeyen ${ret.size} firma listede yok.` : ''}</span><button type="button" class="ds-dugme" id="kKapat">Kapat</button><button type="button" class="ds-dugme ana" id="kmE"></button></div></div>`, (d) => {
+      const sec = () => { const DS = $$('#kmD input:checked', d).map((x) => x.value), s = $('#kmS', d).value; return A.filter((x) => DS.includes(x.d) && (!s || x.m.sektor === s)); };
+      const ciz = () => { const s = $('#kmS', d).value, q = tr($('#kmQ', d).value).trim(), L = sec(), n = L.filter((x) => !cik.has(x.m.id)).length;
+        $$('[data-n]', d).forEach((e) => { e.textContent = A.filter((x) => x.d === e.dataset.n && (!s || x.m.sektor === s)).length; });
+        $('#kmL', d).innerHTML = L.filter((x) => !q || tr(x.m.ad).includes(q)).map((x) => `<label><input type="checkbox" value="${x.m.id}" ${cik.has(x.m.id) ? '' : 'checked'}><span class="ta">${esc(x.m.ad)}<span class="td">${[SEK[x.m.sektor], x.m.il].filter(Boolean).map(esc).join(' · ')}${x.e ? '' : ' <span class="pf-et e-kirmizi">E-posta Yok</span>'}</span></span><span class="tt"><span class="pf-et">${HDR[x.d]}</span></span></label>`).join('') || '<div class="empty" style="padding:14px">Bu seçimde firma yok.</div>';
+        const b = $('#kmE', d); b.textContent = n ? `${n} Firmayı Ekle` : 'Firma Ekle'; b.disabled = !n; };
+      d.oninput = d.onchange = (e) => { if (e.target.closest('#kmL')) { e.target.checked ? cik.delete(e.target.value) : cik.add(e.target.value); if (e.type === 'input') return; const y = $('#kmL', d).scrollTop; ciz(); $('#kmL', d).scrollTop = y; } else ciz(); };
+      $('#kmE', d).onclick = async (e) => { const b = e.currentTarget; b.disabled = true; try { await P.api.topluEkle('satis_kampanya_firma', sec().filter((x) => !cik.has(x.m.id)).map((x) => ({ kampanya_id: k.id, musteri_id: x.m.id }))); await tazele(); d.close(); uyar('Firmalar kampanyaya eklendi. Mail henüz gönderilmedi.', true); } catch (x) { hataYaz(d, hataMetni(x)); b.disabled = false; } };
+      ciz();
+    }, true);
+  }
+
+  // ---- sending: the owner picks, looks at the mail and presses; the firms go one after another ----
+  function gonderAc(k) {
+    const L = firmalar(k).filter((f) => f.durum === 'bekliyor').map((f) => ({ f, m: firma(f), a: adresler(f.musteri_id) })).sort((x, y) => !x.a.length - !y.a.length || x.m.ad.localeCompare(y.m.ad, 'tr')), ilk = L.find((x) => x.a.length);
+    let gidiyor = false, dur = false;
+    pencere(`<div class="dlg"><h3>Mail Gönder</h3><div class="tust"><span style="flex:1;color:var(--muted);font-size:var(--y13)">${esc(k.konu)}</span><label class="kmp-tik"><input type="checkbox" id="kgH" checked>Hepsi</label></div>
+      <div class="tlist" id="kgL">${L.map((x) => `<label data-id="${x.f.id}"><input type="checkbox" value="${x.f.id}" ${x.a.length ? 'checked' : 'disabled'}><span class="ta">${esc(x.m.ad)}<span class="td">${x.a.length ? esc(x.a[0]) : 'Kartta e-posta adresi yok'}</span></span><span class="tt" data-so></span></label>`).join('')}</div>
+      <details class="tornek"><summary>Maili Gör</summary><div class="pf-krt" id="kgO" data-ham></div></details>
+      <div class="pf-g2"><label>MERSİS No<input id="kgM" inputmode="numeric" maxlength="20" value="${esc(K.mersis)}" placeholder="16 rakam"></label></div>
+      <label class="kmp-tik"><input type="checkbox" id="kgI">Bu adreslerin İYS ret kaydını kontrol ettim</label>
+      <div class="note" id="kHata" hidden></div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ds-dugme" id="kgK">Kapat</button><button type="button" class="ds-dugme ana" id="kgG"></button></div></div>`, (d) => {
+      const secili = () => $$('#kgL input:checked', d).map((x) => L.find((y) => y.f.id === x.value)), m16 = () => $('#kgM', d).value.replace(/\D/g, ''), b = $('#kgG', d);
+      const onizle = () => { if (ilk) $('#kgO', d).innerHTML = kartHtml(mailYaz(k, (secili()[0] || ilk).m.ad, m16()), 'imza/operasyon.png'); };
+      const ciz = () => { const n = secili().length; b.textContent = n ? `${n} Firmaya Gönder` : 'Gönder'; b.disabled = !n; onizle(); };
+      d.onchange = (e) => { if (gidiyor) return; if (e.target.id === 'kgH') $$('#kgL input:not(:disabled)', d).forEach((x) => { x.checked = e.target.checked; }); ciz(); };
+      const kapat = () => { if (gidiyor) { dur = true; $('#kgK', d).textContent = 'Durduruluyor…'; } else { d.oncancel = null; d.close(); } };
+      $('#kgK', d).onclick = kapat; d.oncancel = (e) => { e.preventDefault(); kapat(); };
+      b.onclick = async () => { hataYaz(d, ''); const S = secili(), mersis = m16();
+        if (mersis.length !== 16) return hataYaz(d, 'MERSİS numaranızı yazın (16 rakam). Tanıtım mailinde bulunması gerekir.');
+        if (!$('#kgI', d).checked) return hataYaz(d, 'Önce İYS ret kaydını kontrol edip kutuyu işaretleyin.');
+        gidiyor = true; b.disabled = true; $('.tornek', d).open = false; $$('input', d).forEach((x) => { x.disabled = true; }); $('#kgK', d).textContent = 'Durdur'; let giden = 0, sebep = '';
+        if (mersis !== K.mersis) await P.api.yaz('portfoy_ayar', { anahtar: 'kampanya_ayar', deger: { mersis } }, 'anahtar').then(() => { K.mersis = mersis; }).catch(() => {});
+        const ara = S.length > 15 ? window.KMP_ARA ?? 3500 : 0;   // the server takes 20 mails a minute
+        for (const x of S) { if (dur) break; b.textContent = `Gönderiliyor ${giden + 1} / ${S.length}`; const so = $(`[data-id="${x.f.id}"] [data-so]`, d), et = (t, r) => { so.innerHTML = `<span class="pf-et ${r}">${t}</span>`; }, bas = Date.now();
+          try { await P.api.rpc('satis_kampanya_isle', { p_id: x.f.id, p_ne: 'hazirla', p_kime: x.a[0] }); } catch (e) { et('Atlandı', 'e-sari'); sebep = `${x.m.ad}: ${hataMetni(e)}`; continue; }
+          try { await P.api.yeniMail(x.m.id, x.a[0], k.konu, mailYaz(k, x.m.ad, mersis)); }
+          catch (e) { const belli = Isler.mailHata[e?.message];   // a known refusal: the mail has surely not left
+            if (belli) { await P.api.rpc('satis_kampanya_isle', { p_id: x.f.id, p_ne: 'gitmedi' }).catch(() => {}); et('Gitmedi', 'e-kirmizi'); sebep = belli; } else { et('Kontrol Edin', 'e-kirmizi'); sebep = `${x.m.ad} için mailin gidip gitmediği anlaşılamadı. Gönderilmiş Postalar'a bakıp firmanın kartında işaretleyin.`; } break; }
+          giden++; et('Gönderildi', 'e-yesil');
+          try { await P.api.rpc('satis_kampanya_isle', { p_id: x.f.id, p_ne: 'gitti' }); } catch { et('Kontrol Edin', 'e-kirmizi'); sebep = `${x.m.ad} maili gönderildi ama işaretlenemedi. Firmanın kartında "Mail Gitti" deyin.`; break; }
+          const kal = ara - (Date.now() - bas); if (kal > 0 && x !== S.at(-1)) await new Promise((r) => setTimeout(r, kal)); }
+        gidiyor = false; await tazele().catch(() => {}); $('#kgK', d).textContent = 'Kapat'; b.hidden = true; hataYaz(d, sebep ? sebep + (giden ? ` ${giden} mail gönderildi.` : '') : dur ? `Durduruldu. ${giden} mail gönderildi.` : ''); $('#kHata', d).scrollIntoView({ block: 'center' });
+        if (!sebep && !dur) { d.oncancel = null; d.close(); uyar(`${giden} firmaya mail gönderildi.`, true); } };
+      ciz();
+    }, true);
+  }
+
+  // ---- one firm: what happened, what the call gave ----
+  function firmaAc(id) {
+    const f = K.f.find((x) => x.id === id), k = f && K.k.find((x) => x.id === f.kampanya_id), m = f && firma(f); if (!m) return;
+    const y = yer(f), ana = P.S.kisi.find((x) => x.musteri_id === m.id && x.ana) || P.S.kisi.find((x) => x.musteri_id === m.id), T = telefonlar(m.id), d0 = K.dr.get(id) || {}, kontrol = f.durum === 'gonderiliyor', ret = f.durum === 'ret', G = kayitlar(f);
+    pencere(`<div class="dlg"><h3>${esc(m.ad)}</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pf-et ${y[2]}">${y[1]}</span><span style="color:var(--muted);font-size:var(--y13)">${esc(k.ad)}${ana ? ' · ' + esc(ana.ad) : ''}</span></div>
+      <section class="ds-bolum dizi"><h4>İletişim</h4>${T.slice(0, 3).map((t) => `<div class="pf-sat"><span class="tel">${telYaz(t.deger)}</span><a class="ds-dugme" href="tel:+${esc(t.deger)}">Ara</a></div>`).join('') || '<span style="color:var(--muted)">Telefon kayıtlı değil.</span>'}<div class="pf-sat"><span>${esc(f.kime || adresler(m.id)[0] || 'E-posta adresi yok')}</span><button type="button" class="ds-dugme" id="kfK">Firma Kartı</button></div></section>
+      ${kontrol ? `<section class="ds-bolum dizi"><h4>Mail Gitti mi?</h4><span style="color:var(--muted)">Gmail'de Gönderilmiş Postalar'a bakın. Orada varsa "Mail Gitti" deyin; firmaya ikinci kez mail gitmez.</span><div class="kmp-dg"><button type="button" class="ds-dugme ana" data-kn="gitti">Mail Gitti</button><button type="button" class="ds-dugme" data-kn="gitmedi">Gitmedi</button></div></section>`
+      : ret ? '<div class="note">Bu firma tanıtım istemiyor; hiçbir kampanyaya eklenmez.</div>'
+      : `<section class="ds-bolum dizi"><h4>Görüşme Sonucu</h4><label>Not<textarea id="kfN" rows="2" maxlength="1000" placeholder="Kaç kişi uzaktan çalışacak, interneti hangi firmadan…"></textarea></label>
+        <div class="pf-g2"><label>Yeniden Aranacağı Gün<input type="date" id="kfT" min="${bugun()}"></label><label>İlgilenmiyorsa Nedeni${X.sec('neden', NEDEN, f.neden || '', 'Seçin')}</label></div>
+        <div class="kmp-dg"><button type="button" class="ds-dugme" data-kn="ilgileniyor">İlgileniyor</button><button type="button" class="ds-dugme" data-kn="ulasilamadi">Ulaşılamadı</button><button type="button" class="ds-dugme" data-kn="sonra">Sonra Aransın</button><button type="button" class="ds-dugme" data-kn="olmadi">İlgilenmiyor</button><button type="button" class="ds-dugme sade tehlike" data-kn="ret">Tanıtım İstemiyor</button></div></section>`}
+      ${G.length ? `<section class="ds-bolum dizi" style="gap:0"><h4 style="margin-bottom:8px">Geçmiş</h4>${G.map((x) => `<div class="kmp-ge"><span>${NE[x.ne] || esc(x.ne)}</span><small>${new Date(x.zaman).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</small>${x.not_metni ? `<p>${esc(x.not_metni)}</p>` : ''}</div>`).join('')}</section>` : ''}
+      <div class="note" id="kHata" hidden></div><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">${f.durum === 'bekliyor' ? '<button type="button" class="ds-dugme sade tehlike" id="kfC">Kampanyadan Çıkar</button><span style="flex:1"></span>' : ''}<button type="button" class="ds-dugme" id="kKapat">Kapat</button>${ret || kontrol ? '' : d0.teklif_id ? '<button type="button" class="ds-dugme ana" id="kfTA">Teklifi Aç</button>' : '<button type="button" class="ds-dugme ana" id="kfTY">Teklif Hazırla</button>'}</div></div>`, (d) => {
+      const isle = async (b, fn, son) => { hataYaz(d, ''); b.disabled = true; try { await fn(); await tazele(); d.close(); uyar(son, true); } catch (e) { b.disabled = false; hataYaz(d, hataMetni(e)); } };
+      $$('[data-kn]', d).forEach((b) => { b.onclick = () => { const ne = b.dataset.kn, not = $('#kfN', d)?.value.trim(), gun = $('#kfT', d)?.value, nd = $('[name=neden]', d)?.value;
+        if (ne === 'sonra' && !(gun > bugun())) return hataYaz(d, 'Aranacağı günü seçin.'); if (ne === 'olmadi' && !nd) return hataYaz(d, 'İlgilenmeme nedenini seçin.');
+        if (ne === 'ret' && !b.dataset.emin) { b.dataset.emin = 1; b.textContent = 'Bütün Kampanyalardan Çıksın mı?'; return; }
+        isle(b, () => P.api.rpc('satis_kampanya_isle', { p_id: id, p_ne: ne, p_not: not || null, p_tarih: ['ilgileniyor', 'ulasilamadi', 'sonra'].includes(ne) && gun ? gun : null, p_neden: ne === 'olmadi' ? nd : null }), 'Kaydedildi.'); }; });
+      $('#kfK', d).onclick = () => { d.close(); Object.assign(P.S, { v: 'firma', fid: m.id, geri: 'satis-kampanya' }); P.ciz(); scrollTo(0, 0); };
+      if ($('#kfC', d)) $('#kfC', d).onclick = (e) => isle(e.currentTarget, () => P.api.sil('satis_kampanya_firma', { id }), 'Firma kampanyadan çıkarıldı.');
+      if ($('#kfTA', d)) $('#kfTA', d).onclick = () => X.teklifKart(d0.teklif_id);
+      if ($('#kfTY', d)) $('#kfTY', d).onclick = () => X.teklifYaz({ musteri_id: m.id, hazir: k.teklif_hazir });
+    });
+  }
+
+  document.addEventListener('click', (e) => { if (!yon() || e.target.closest('dialog')) return; const k = K.k.find((x) => x.id === P.S.s_kid), b = (s) => e.target.closest(s);
+    if (b('[data-kmpyeni]')) return yaz(null); if (b('[data-kmpf]')) return firmaAc(b('[data-kmpf]').dataset.kmpf); if (!k) return;
+    if (b('[data-kmpduz]')) return yaz(k); if (b('[data-kmpekle]')) return ekleAc(k); if (b('[data-kmpgon]')) return gonderAc(k); });
+  // the menu row opens the list; going back (the shell presses the row itself) returns to the campaign that was open
+  document.addEventListener('click', (e) => { if (e.isTrusted && e.target.closest('.nv[data-v="satis-kampanya"]')) P.S.s_kid = ''; }, true);
+  P.gorunumEkle('satis-kampanya', ekran, 'Satış');
+  // rows for "Bugün Yapılacaklar" on the Satış summary; null until the campaigns are read once
+  const yapilacak = () => { if (!yon()) return []; if (!yuklu) { if (!hataV) yukle().then(() => P.ciz()).catch((e) => { hataV = 'Kampanyalar açılamadı. ' + hataMetni(e); }); return []; }
+    return K.f.map((f) => { const k = K.k.find((x) => x.id === f.kampanya_id), m = firma(f); if (!k || !m || k.durum !== 'acik') return null; const y = yer(f);
+      return y[0] === 'aranacak' || ['Cevap Geldi', 'Kontrol Edin'].includes(y[1]) ? { id: f.id, ad: m.ad, is: `${k.ad} kampanyası: ${y[3].charAt(0).toLocaleLowerCase('tr') + y[3].slice(1)}`, et: y[1], renk: y[2], gec: y[1] === 'Gecikti' } : null; }).filter(Boolean); };
+  window.Kampanya = { K, yer, yukle, tazele, yapilacak, mailYaz };
 })();
 
 </script>
