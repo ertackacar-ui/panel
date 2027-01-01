@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dijital Santral Omnichannel </title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=251">
+<link rel="stylesheet" href="kalip.css?v=252">
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.OMNI_CANLI=true</script>
@@ -1159,9 +1159,46 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 .o-hatl:focus-visible{outline:2px solid var(--send);outline-offset:2px}
 @media (max-width:899px){.o-hat{flex-wrap:wrap;margin:0 12px 8px}.o-hat>span{flex-basis:100%}.o-hat .o-btn{flex:1;justify-content:center;padding:0 8px;white-space:nowrap;font-size:14px}.o-gb .bt{min-width:0;overflow:hidden}.o-gb .bt h2 .o-rz{max-width:100%;overflow:hidden;text-overflow:ellipsis}}
 
+/* ---- the ready answer above the reply (decision 963) ---- */
+.o-hzr{--hz:var(--tk4,#9b5de5);display:flex;flex-direction:column;gap:8px;margin:8px 22px 0;padding:10px 14px;border:1px solid color-mix(in srgb,var(--hz) 38%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--hz) 9%,var(--surface))}
+.o-epi .o-hzr{margin:0 0 12px}.o-hzr+.o-yz{margin-top:10px}
+.o-hzb{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;min-width:0}.o-hzb>svg{flex:none;width:20px;height:20px;color:color-mix(in srgb,var(--hz) 76%,var(--fg))}
+.o-hzb>span{flex:1 1 160px;min-width:0}.o-hzb b{display:block;font-size:14px;line-height:20px;font-weight:700}.o-hzb small{display:block;font-size:13px;line-height:18px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.o-hze{margin:0;padding:0 0 0 30px;font-size:13px;line-height:20px;color:var(--es-y,var(--warn));list-style:none}.o-hze li::before{content:"Kontrol edin: ";font-weight:500}
+.o-hzd{display:flex;flex-wrap:wrap;gap:6px}.o-hzd button{height:32px;padding:0 12px;border:1px solid var(--line)!important;border-radius:999px;background:var(--surface);color:var(--fg);font:500 13px/18px var(--sans);cursor:pointer;white-space:nowrap}
+.o-hzd button:hover{border-color:var(--hz)!important}.o-hzf .mor{border-color:color-mix(in srgb,var(--hz) 55%,var(--line));color:color-mix(in srgb,var(--hz) 66%,var(--fg))}
+.o-hzd button:focus-visible{outline:2px solid var(--send);outline-offset:2px}
+.o-hzf{display:flex;gap:8px;margin:0}.o-hzf .o-in{flex:1;min-width:0;height:40px}.o-hzf .o-btn{flex:none}
+.o-hzk>div{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.o-hzk>div:first-child{border-top:0}.o-hzk span{flex:1;min-width:0}
+.o-hzr.bek .o-hzb>svg{animation:hzd 1.2s ease-in-out infinite}@keyframes hzd{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.o-hzr.bek .o-hzb>svg{animation:none}}
+/* the customer's mail always keeps its room above the draft; what does not fit below scrolls */
+.o-gor{overflow-y:auto}.o-gor>#soUst{flex:none}.o-gor>.o-zc{flex:1 0 auto;height:0;min-height:250px;overflow-y:auto}.o-gor>#soAlt{flex:none}
+@media (min-width:900px){.o-hzr~.o-yz textarea{max-height:max(120px,calc(100dvh - 750px))!important}}   /* Gönder stays in sight; a long draft scrolls in its box */
+@media (max-width:899px){.o-gor>.o-zc{min-height:44dvh}.o-hzr{margin:8px 12px 0}.o-hzd{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.o-hzd button{height:40px}.o-hzf{flex-wrap:wrap}.o-hzf .o-in{flex:1 1 60%;font-size:16px}}
+/* ---- three parts of the working day in the Anons Formu (decision 965) ---- */
+.an-og{display:flex;flex-direction:column;gap:4px;min-width:0}.an-og>span{font-size:13px;line-height:18px;color:var(--muted)}.an-og>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* ---- each channel its own colour (decision 966); who wrote stays blue and purple inside the conversation ---- */
+:root{--c-eposta:#4361ee;--c-whatsapp:#0e8fa8;--c-instagram:#d9429c;--c-web:#0284c7;--c-telefon:#9b5de5}
+:root:is([data-theme="dark"],[data-koyu]){--c-eposta:#8fa2ff;--c-whatsapp:#3fd0dc;--c-instagram:#ff86cb;--c-web:#5cc8ff;--c-telefon:#c39bf7}
+[data-kc="eposta"]{--kc:var(--c-eposta)}[data-kc="whatsapp"]{--kc:var(--c-whatsapp)}[data-kc="instagram"]{--kc:var(--c-instagram)}[data-kc="web"]{--kc:var(--c-web)}[data-kc="telefon"]{--kc:var(--c-telefon)}
+.o-kb[data-kc]:not([data-kc="tum"])>svg{color:var(--kc)}
+.o-sat[data-kc]>.o-ki{background:color-mix(in srgb,var(--kc,var(--kr)) 20%,var(--surface));color:var(--kc,var(--kr))}
+/* Genel Bakış: the strip and the bars take the palette; red stays for what is late */
+.o-ozg>.o-oz{--oz:var(--c-eposta);border-color:color-mix(in srgb,var(--oz) 34%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--oz) 17%,var(--surface)),var(--surface) 72%)}
+.o-ozg>.o-oz:nth-child(2){--oz:var(--c-instagram)}.o-ozg>.o-oz:nth-child(3){--oz:var(--er-y,var(--bad))}.o-ozg>.o-oz:nth-child(4){--oz:var(--c-telefon)}.o-ozg>.o-oz:nth-child(5){--oz:var(--c-web)}.o-ozg>.o-oz:nth-child(6){--oz:var(--c-whatsapp)}
+.o-cz i{background:var(--c-eposta)}.o-box2+.o-box2 .o-cz i{background:var(--c-telefon)}
+#ozet .o-uz{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:10px 2px}#ozet h3+.o-uz{border-top:0!important}#ozet .o-uz:hover{background:var(--idle-soft)!important}
+#ozet{padding-top:12px}
+/* the Anons Formu: each part has its own colour on its edge and title */
+#anDlg .o-db>.ds-bolum{--ab:var(--c-eposta);border-color:color-mix(in srgb,var(--ab) 36%,var(--line))!important;background:linear-gradient(180deg,color-mix(in srgb,var(--ab) 13%,var(--surface)),var(--surface) 96px)!important}
+#anDlg .o-db>.ds-bolum:nth-of-type(2){--ab:var(--c-whatsapp)}#anDlg .o-db>.ds-bolum:nth-of-type(3){--ab:var(--c-instagram)}#anDlg .o-db>.ds-bolum:nth-of-type(4){--ab:var(--c-telefon)}#anDlg .o-db>.ds-bolum:nth-of-type(5){--ab:var(--c-web)}
+#anDlg .o-db>.ds-bolum>b,#anDlg .o-db>.ds-bolum>summary>b{color:color-mix(in srgb,var(--ab) 72%,var(--fg))}
+#anDlg .o-tus>.t{background:color-mix(in srgb,var(--ab) 24%,var(--surface));color:color-mix(in srgb,var(--ab) 60%,var(--fg))}
+.o-hatl.o-hatl{border:1px solid var(--line)!important;border-left:4px solid var(--warn)!important}
+
 </style>
-<style>.sb-nav>.nv[data-k]:not([data-k="Talepler"]),.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=251" defer></script>
+<style>.sb-act #btnYeni{display:none!important}</style>
+<script src="moduller.js?v=252" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1177,13 +1214,12 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
   </div>
   <div class="rule"></div>
   <nav class="sb-nav">
-    <button class="nv" data-k="Asistan" title="Asistan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg><span>Asistan</span></button>
     <button class="nv" data-k="Özet" title="Genel Bakış"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Genel Bakış</span></button>
-    <button class="nv" data-k="Müşteri" title="Müşteriler"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg><span>Müşteriler</span></button>
     <button class="nv" data-k="Talepler" title="Gelen Kutusu" aria-current="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg><span>Gelen Kutusu</span><em id="nvTalep"></em></button>
-    <button class="nv" data-k="Hatırlat" title="Hatırlatma"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span>Hatırlatma</span></button>
-    <button class="nv" data-k="İstatistik" title="İstatistik"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>İstatistik</span></button>
-    <button class="nv" data-k="Takvim" title="Takvim"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Takvim</span></button>
+    <button class="nv" data-k="musteri" title="Beklediklerimiz"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Beklediklerimiz</span><em id="nvMus"></em></button>
+    <button class="nv" data-k="hat" title="Hatırlatılacaklar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span>Hatırlatılacaklar</span><em id="nvHat"></em></button>
+    <button class="nv" data-k="tamam" title="Biten İşler"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg><span>Biten İşler</span></button>
+    <button class="nv" data-k="hepsi" title="Bütün Yazışmalar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Bütün Yazışmalar</span></button>
   </nav>
   <div class="sb-act">
     <button id="btnYeni" class="nv" data-k="Yeni" title="Yeni Müşteri"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.5 3.4-5.5 6.5-5.5 1.4 0 2.6.4 3.6 1.1"/><path d="M19 14v6M16 17h6"/></svg><span>Yeni Müşteri</span></button>
@@ -1216,9 +1252,10 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
       <label class="an-eks">E-posta Adresi<input class="o-in" id="anMail" placeholder="info@firma.com"></label>
     </div></section>
     <section class="ds-bolum dizi"><b>Çalışma Saatleri</b><div class="o-dg">
-      <label class="an-eks">Mesai Başlangıcı (Yazıyla)<input class="o-in" id="anBas9" value="dokuz"></label>
-      <label class="an-eks">Öğle Arası (Yazıyla)<input class="o-in" id="anOgle" value="on iki otuz ile on üç otuz"></label>
-      <label class="an-dig">Hafta İçi Mesai Saatleri<input class="o-in" id="anHi" value="09:00 - 17:00"></label>
+      <label>Mesai Başlangıcı<select class="o-in" id="anS1"></select></label>
+      <div class="an-og"><span>Öğle Arası</span><div><select class="o-in" id="anO1" aria-label="Öğle Arası Başlangıcı"></select><select class="o-in" id="anO2" aria-label="Öğle Arası Bitişi"></select></div></div>
+      <label>Mesai Bitişi<select class="o-in" id="anS2"></select></label>
+      <input type="hidden" id="anBas9"><input type="hidden" id="anOgle"><input type="hidden" id="anBit9"><input type="hidden" id="anHi">
       <label title="Bu kadar görüşme doluysa sonraki arayan yoğunluk anonsunu duyar">Dahili (Cihaz) Sayısı<input class="o-in" id="anDah" type="number" min="1" max="200" placeholder="Doluysa yoğunluk anonsu"></label>
     </div>
     <label>Çalma Kuralı (Anonsta Okunmaz, Yusuf'a Gider)<textarea class="o-ta" id="anSaat" rows="2" placeholder="Örn. Hafta içi 09:00 - 18:00, öğle arası 12:30 - 13:30, Pazar ve resmi tatiller çalmaz"></textarea></label></section>
@@ -1275,15 +1312,18 @@ try{ const t=localStorage.getItem('tema'); if(t==='light'||t==='dark') temaUygul
 temaIsaret(); mq.addEventListener&&mq.addEventListener('change',temaIsaret);
 ['tema','tema2'].forEach(i=>$(i).onclick=()=>{ const y=koyuMu()?'light':'dark'; temaUygula(y); try{ localStorage.setItem('tema',y); }catch(e){} });
 let gorunum='kutu';
+const MENU_DUR={Talepler:'bekleyen',musteri:'musteri',hat:'hat',tamam:'tamam',hepsi:''};   // the rows under Omnichannel are the queues of the list (decision 964)
 // Three views of the one page: 'kutu' the two columns, 'eposta' the wide e-mail view of the chosen topic, 'ozet' Genel Bakış.
 // The e-mail view has its own address (#eposta=<topic id>), so it can be opened directly and Geri brings the list back as it was.
 function gorunumSec(g){ gorunum=g;
   $('ozet').hidden=g!=='ozet'; $('grid').hidden=g!=='kutu'; $('epv').hidden=g!=='eposta';
-  document.querySelector('.ph h1').textContent=g==='ozet'?'Genel Bakış':'Gelen Kutusu';
   document.querySelector('.mhead .mod').textContent=g==='eposta'?'E-posta':'Omnichannel';
-  document.querySelectorAll('.side .nv[data-k]').forEach(b=>b.setAttribute('aria-current',b.dataset.k===(g==='ozet'?'Özet':'Talepler')));
   if($('app').classList.contains('mAcik')) mMenu(false);
   adresYaz(); ciz(); }
+// the menu row and the page name follow the queue, wherever it was chosen (menu, drop-down, strip)
+function menuIs(){ const a=gorunum==='ozet'?'Özet':Object.keys(MENU_DUR).find(k=>MENU_DUR[k]===dur)||''; let ad='Gelen Kutusu';
+  document.querySelectorAll('.side .sb-nav>.nv[data-k]').forEach(b=>{ const v=String(b.dataset.k===a); if(b.getAttribute('aria-current')!==v) b.setAttribute('aria-current',v); if(v==='true') ad=b.title; });
+  const h=document.querySelector('.ph h1'); if(h.textContent!==ad) h.textContent=ad; for(const [i,d] of [['nvMus','musteri'],['nvHat','hat']]){ const n=String(dsay(d)||''); if($(i).textContent!==n) $(i).textContent=n; } }
 function adresYaz(){ const h=gorunum==='eposta'&&S[sec]?'#eposta='+encodeURIComponent(S[sec].id):'';
   try{ if(location.hash!==h) history.replaceState(null,'',location.pathname+location.search+h); }catch(e){}
   try{ if(parent!==window&&parent.dsOmniAdres) parent.dsOmniAdres(h.slice(1)); }catch(e){} }
@@ -1293,7 +1333,7 @@ window.dsYazismaAc=async id=>{ for(let n=0;n<40;n++){ const i=S.findIndex(x=>Str
 window.dsDetayAd=()=>gorunum==='eposta'?'Omnichannel':'';
 setTimeout(()=>{ const m=location.hash.match(/^#eposta=(.+)$/); if(m) window.dsEpostaAc(decodeURIComponent(m[1])); });
 
-document.querySelectorAll('.side .nv[data-k]').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.k==='Özet') gorunumSec('ozet'); else if(b.dataset.k==='Talepler') gorunumSec('kutu'); else bildir(b.title+' ekranı kendi modülünde açılır.'); }));
+document.querySelectorAll('.side .nv[data-k]').forEach(b=>b.addEventListener('click',()=>{ const k=b.dataset.k; if(k==='Özet') return gorunumSec('ozet'); if(!(k in MENU_DUR)) return bildir(b.title+' ekranı kendi modülünde açılır.'); dur=MENU_DUR[k]; ara=''; kutu=''; kanal=''; ilkK=''; turF=''; kis=''; acik=false; sec=S.findIndex(gor); gorunumSec('kutu'); }));
 $('ayar2').onclick=()=>bildir('Ayarlar ekranı sonraki adımda.');
 
 // ---------- Gelen Kutusu (örnek veri: gerçek müşteri değildir) ----------
@@ -1557,6 +1597,15 @@ const S=[
  {k:'in',kn:'Anons güncelleme',m:'Karşılama anonsumuz ekteki metne göre güncellensin.',z:'8 Aralık'},
  {k:'out',kn:'Re: Anons güncelleme',m:'Yeni anonsunuz yüklendi. Arayıp kontrol etmenizi rica ederiz.',z:'8 Aralık'}]}
 ];
+// The test page has no server: a made-up draft in the shape of omnichannel-cevap, so the reply box can be tried. The live page never calls it.
+async function hzDeneme(s,istek,once){ await new Promise(r=>setTimeout(r,350)); const t=turu(s), M={
+  Teklif:['Merhaba,\n\nTalebinizi aldık. Şube listenizi inceledik, teklifinizi hazırlayıp bugün e-posta ile iletiyoruz. Numara taşıma ile aylık hizmetleri ayrı kalemlerde göreceksiniz.\n\nSorunuz olursa bu maile yazabilirsiniz.','Teklifi bugün e-posta ile istiyor',['Teklif bugün yetişir mi?']],
+  'Arıza':['Merhaba,\n\nYaşadığınız sorunu teknik ekibimize ilettik. Kontrol edip size bilgi vereceğiz.\n\nİncelemeyi hızlandırmak için şunları yazar mısınız?\n- Hangi dahililerde oluyor?\n- Sorun ne zaman başladı?','Dahililer bu sabahtan beri çalmıyor',['Arıza işi açıldı mı?']],
+  Fatura:['Merhaba,\n\nFaturanızı kontrol ediyoruz. Ayrıntısını aynı gün içinde size iletiriz.','Fatura tutarını soruyor',['Açık borç panelde yazmıyor']]};
+  const [c,o,e]=M[t]||['Merhaba,\n\nTalebinizi aldık. Kontrol edip size bilgi vereceğiz.','Kısa bir bilgi istiyor',[]];
+  if(!istek) return {ok:true,son:s.sonGelen,veri:{tur:t,ozet:o,cevap:c,eksik:e}};
+  const f=/fatura/i.test(istek), y=f?M.Fatura[0]:/kısa/i.test(istek)?'Merhaba,\n\nTalebinizi aldık, bugün dönüş yapacağız.':String(once).trim()+'\n\n('+istek+')';
+  return {ok:true,son:s.sonGelen,veri:{tur:f?'Fatura':t,ozet:f?M.Fatura[1]:o,cevap:y,eksik:f?M.Fatura[2]:[]}}; }
 
 let sec=0, kanal='', kutu='', rol='yonetici';
 // ---------- Takip: her yazışma kimde bekliyor, ne kadar zamandır, türü, notu ----------
@@ -1595,6 +1644,7 @@ const kimde=s=>{ const t=s.t||{}; const eski=['musteri','tamam'].includes(t.duru
 const mdMi=s=>!!((s.t&&s.t.musteri_degil)||MD.has(s.kisi));
 // only what the customer wrote counts: our own mail quoted under a reply names many things nobody asked for
 const turu=s=>{ const e=s.t&&s.t.tur; if(e&&(e!=='Diğer'||s.turE)) return ESKI_TUR[e]||(TURLER.includes(e)?e:'Diğer'); if(ORTAK.test(s.kisi||'')) return 'Çözüm Ortağı';
+  if(s.hz&&s.hz.tur!=='Diğer'&&TURLER.includes(s.hz.tur)&&hzTaze(s)) return s.hz.tur;   // what the ready answer understood from the whole mail
   const y=s.msgs.filter(m=>m.k==='in').map(m=>{ const x=temiz(m.m||''), a=ALINTI.exec(x); return (m.kn||'')+' '+(a&&a.index>20?x.slice(0,a.index):x); }).join('\n'); return (TUR.find(([,r])=>r&&r.test(y))||['Diğer'])[0]; };
 const bekle=s=>{ const d=Date.now()-(s.son||Date.now()), g=Math.floor(d/864e5), h=Math.floor(d/36e5); return g>0?g+' gün':h>0?h+' sa':Math.max(1,Math.floor(d/6e4))+' dk'; };
 const gecikti=s=>bizde(s)&&Date.now()-(s.son||Date.now())>864e5;
@@ -1762,7 +1812,7 @@ function taslakAl(){ const y=$('yanit'); if(!y||!cizKim) return; if(y.value) TAS
 let cekTur='', cekAlt='', cekAcan='';
 function ciz(){ taslakAl();
   const sl=document.querySelector('.o-sl'), ly=sl?sl.scrollTop:0, zc=$('msgs'), eski=cizKim, zy=zc?zc.scrollTop:0, sayi0=zc?zc.querySelectorAll('.o-ml').length:0, cg=document.querySelector('.o-cg'), cy=cg?cg.scrollTop:0, od=document.activeElement&&document.activeElement.id;
-  ciz0(); if(CANLI) canliSus(); cizKim=S[sec]?S[sec].id:''; cizMod=yazMod; if(gorunum==='ozet') ozetCiz();
+  ciz0(); if(CANLI) canliSus(); cizKim=S[sec]?S[sec].id:''; cizMod=yazMod; if(gorunum==='ozet') ozetCiz(); else if(S[sec]&&eski!==cizKim||HZ.kim!==cizKim+acik){ HZ.kim=cizKim+acik; setTimeout(()=>S[sec]&&hzAc(S[sec])); }
   const y=$('yanit'); if(y){ const v=TASLAK.get(tKey(cizKim,yazMod))||''; if(y.value!==v) y.value=v; if(y.value.length>300) y.rows=8; }
   if(S[sec]&&$('ekL')) ekCiz();
   const sl2=document.querySelector('.o-sl'); if(sl2) sl2.scrollTop=ly;
@@ -1773,7 +1823,7 @@ function ciz(){ taslakAl();
 function ciz0(){
   if(!S[sec]||(gorunum!=='eposta'&&!gor(S[sec]))) sec=S.findIndex(gor);
   const oku=dsay('bekleyen'), izinli=ROLLER[rol][1], s=S[sec];
-  $('nvTalep').textContent=oku||''; $('phS').textContent=oku+' konu sizde bekliyor';
+  $('nvTalep').textContent=oku||''; menuIs(); $('phS').textContent=oku+' konu sizde bekliyor';
   const ben=CANLI?(ROLLER.canli||[''])[0]:'Ertaç'; $('benAd').textContent=ben; $('benAv').textContent=basHarf(ben);
   $('marka').textContent=gorunum==='eposta'&&s?konuAd(s):'Dijital Santral';
   // the list: one row per topic
@@ -1782,8 +1832,8 @@ function ciz0(){
   const sira=S.map((x,i)=>i).filter(i=>gor(S[i])).sort((a,b)=>acilMi(S[b])-acilMi(S[a]));
   const satirlar=sira.map(i=>{ const x=S[i], k=kimde(x), son=disMsg(x).pop()||{m:''}, sk=sonKanal(x), konu=konuAd(x), biz=son.k==='out';
     const alt=[(dur===''||ara||kis)?KIMDE[k]:'',ertMi(x)?'Takip '+gunAd(x.t.ertele):''].filter(Boolean).join(' · ');
-    return `<button class="o-sat ${biz?'biz':'mus'} ${i===sec?'sel':''}" data-i="${i}" ${i===sec?'aria-current="true"':''}><span class="o-ki" title="${KAD[sk]||sk}: ${biz?'son mesajı biz yazdık':'son mesajı müşteri yazdı'}">${kIk(sk)}</span><b>${$e(ad(x))}</b><time>${x.z}</time><span class="on">${$e(konu!=='Konu yok'?konu:KAD[sk]||'')}</span><span class="oz">${biz?'<i>Biz:</i> ':''}${$e(ozetM(son))}</span>${acilMi(x)||x.kt!=='info'||etk(x).length||alt||isOf(x)?`<span class="alt">${isOf(x)&&isOf(x).durum==='acik'?`<span class="o-rz e-sari">${$e(isOf(x).ad)}</span>`:''}${acilMi(x)?'<span class="o-rz pem">Acil</span>':''}${x.kt!=='info'?`<span class="o-rz ${KUTU_RENK[x.kt]||''}">${KUTU_AD[x.kt]||'Genel'}</span>`:''}${etPill(x)}<span>${$e(alt)}</span></span>`:''}${gecikti(x)?'<i class="o-nk gec" title="Bir günden fazla bekliyor"></i><span class="o-gizli">Bir günden fazla bekliyor</span>':x.ok?'<i class="o-nk" title="Okunmadı"></i><span class="o-gizli">Okunmadı</span>':''}</button>`; }).join('');
-  const kanallar=KANAL5.map(([q,l,ik])=>{ const v=!q||kanalVar(q), n=v?sayi(q):0, y=v?(q?l:'Bütün Kanallar'):l+': henüz bağlı değil'; return `<button class="o-kb ${v?'':'yok'}" aria-pressed="${kanal===q}" data-kn="${q}" title="${y}" aria-label="${y}${n?', '+n+' konu':''}">${IC[ik]}${n?`<em>${n}</em>`:''}</button>`; }).join('');
+    return `<button data-kc="${KIK[sk]||''}" class="o-sat ${biz?'biz':'mus'} ${i===sec?'sel':''}" data-i="${i}" ${i===sec?'aria-current="true"':''}><span class="o-ki" title="${KAD[sk]||sk}: ${biz?'son mesajı biz yazdık':'son mesajı müşteri yazdı'}">${kIk(sk)}</span><b>${$e(ad(x))}</b><time>${x.z}</time><span class="on">${$e(konu!=='Konu yok'?konu:KAD[sk]||'')}</span><span class="oz">${biz?'<i>Biz:</i> ':''}${$e(ozetM(son))}</span>${acilMi(x)||x.kt!=='info'||etk(x).length||alt||isOf(x)?`<span class="alt">${isOf(x)&&isOf(x).durum==='acik'?`<span class="o-rz e-sari">${$e(isOf(x).ad)}</span>`:''}${acilMi(x)?'<span class="o-rz pem">Acil</span>':''}${x.kt!=='info'?`<span class="o-rz ${KUTU_RENK[x.kt]||''}">${KUTU_AD[x.kt]||'Genel'}</span>`:''}${etPill(x)}<span>${$e(alt)}</span></span>`:''}${gecikti(x)?'<i class="o-nk gec" title="Bir günden fazla bekliyor"></i><span class="o-gizli">Bir günden fazla bekliyor</span>':x.ok?'<i class="o-nk" title="Okunmadı"></i><span class="o-gizli">Okunmadı</span>':''}</button>`; }).join('');
+  const kanallar=KANAL5.map(([q,l,ik])=>{ const v=!q||kanalVar(q), n=v?sayi(q):0, y=v?(q?l:'Bütün Kanallar'):l+': henüz bağlı değil'; return `<button class="o-kb ${v?'':'yok'}" aria-pressed="${kanal===q}" data-kn="${q}" data-kc="${ik}" title="${y}" aria-label="${y}${n?', '+n+' konu':''}">${IC[ik]}${n?`<em>${n}</em>`:''}</button>`; }).join('');
   const yeni=`<div class="o-menu" id="ymenu"><button class="o-ikb" data-a="ymenu" aria-haspopup="true" title="Yeni" aria-label="Yeni">${IC.arti}</button><div><button data-a="anons">${KONU_IK.Anons}Anons Formu Aç</button>${s?`<button data-a="yusuf">${SIMGE.destek}Teknik Ekibe Görev Gönder</button>`:''}</div></div>`;
   const bosYazi=kanal&&!kanalVar(kanal)?`${KAD[kanal]} henüz bağlı değil. Bağlantı kurulunca bu kanaldan gelen konular burada görünür.`:ara?'Aramaya uyan konu yok.':'Burada konu yok.';
   $('liste').innerHTML=`<div class="o-lb"><span class="o-kuyw"><select class="o-kuy" id="kuySec" aria-label="Kuyruk">${[...DURUMLAR,['md','Müşteri Değil']].map(([q,l])=>`<option value="${q}" ${q===dur?'selected':''}>${l} (${dsay(q)})</option>`).join('')}</select>${IC.asagi}</span>${yeni}<button class="o-ikb" data-cek="filtre" title="Filtreler" aria-label="Filtreler${nF?', '+nF+' filtre açık':''}">${IC.ayar}${nF?`<em>${nF}</em>`:''}</button></div>
@@ -1829,7 +1879,7 @@ function sohbetCiz(s){
       <div class="${tk.gec?'gec':''}"><span class="et">${IC.takvim}Sonraki Takip</span><strong>${tk.yazi}</strong></div>
       <div><button class="o-lnk" data-cek="adim">${is?'İşi Gör':'İş Seç'}${IC.sag}</button></div></div>`);
   akisYaz(s,akis);
-  parca('soAlt',serit(s)+`<div class="o-yz ${not?'notm':''}"><div class="o-yu"><span class="kn">${not?IC.kilit:kIk(sk)}${not?'İç Not':KAD[sk]||$e(sk)}</span><span class="al">${not?'Yalnızca ekip görür, müşteriye gitmez':$e(sk==='E-Posta'?gonderen(s)+' → '+alici(s):s.kim||s.kisi||'')}</span><button class="o-icb" data-mod="${not?'yanit':'not'}" aria-pressed="${not}">${IC.kilit}İç Not</button></div>
+  parca('soAlt',serit(s)+hzSerit(s)+`<div class="o-yz ${not?'notm':''}"><div class="o-yu"><span class="kn">${not?IC.kilit:kIk(sk)}${not?'İç Not':KAD[sk]||$e(sk)}</span><span class="al">${not?'Yalnızca ekip görür, müşteriye gitmez':$e(sk==='E-Posta'?gonderen(s)+' → '+alici(s):s.kim||s.kisi||'')}</span><button class="o-icb" data-mod="${not?'yanit':'not'}" aria-pressed="${not}">${IC.kilit}İç Not</button></div>
       <textarea class="o-yt" id="yanit" rows="1" aria-label="${not?'İç Not':'Yanıt'}" placeholder="${not?'Ekibe notunuzu yazın…':yazilamaz?KAD[sk]+' kaydına yanıt gönderilmez. İç not yazabilirsiniz.':bagli?'Yanıtınızı yazın…':KAD[sk]+' üzerinden yanıt henüz bağlı değil. İç not yazabilirsiniz.'}"></textarea>
       <div class="o-ya">${not?'':`<label class="o-ar" title="Dosya Ekle">${IC.atac}<span class="o-gizli">Dosya Ekle</span><input type="file" id="ekSec" multiple accept=".pdf,.png,.jpg,.jpeg,.wav,.mp3,.docx,.xlsx" hidden></label><label class="o-ar" title="Şablon Seç">${IC.dosya}<select id="hazirSec" aria-label="Şablon"><option value="">Şablon</option>${formSecenek(turu(s),isOf(s))}</select></label><button class="o-ar" data-fm="ac">${IC.ara}Ön İzle</button><span id="ekL"></span>`}<button class="o-btn main" data-a="gonder">${IC.gonder}${not?'Notu Kaydet':'Gönder'}</button></div></div>`);
 }
@@ -1845,7 +1895,7 @@ function epCiz(s){
   parca('epUst',`<div class="o-eb"><button class="o-btn pf-geri" data-v="kutu">${IC.sol}<span>Omnichannel</span></button><h2>${$e(konuAd(s))}</h2>${firsatBtn(s)}<button class="o-btn" data-cek="ayrinti">${IC.panel}<span>Ayrıntılar</span></button><button class="o-ikb o-genis" data-v="kutu" title="Listeyle Göster" aria-label="Listeyle Göster">${IC.dar}</button>${islemMenu(s)}</div>
     <div class="o-eo"><span>${IC.bina}<span><b>${$e(ad(s))}</b></span></span><span>${IC.kisi}<span>${$e(sorumlu(s))}</span></span><span>${IC.liste}<span>${isOf(s)?$e(isOf(s).ad+(isOf(s).adim?' · '+isOf(s).adim:'')):'İş Açılmadı'}</span></span><span class="${tk.gec?'gec':''}">${IC.takvim}<span>Takip: ${tk.yazi}</span></span><button class="o-lnk" data-cek="adim">İşi Gör ${IC.sag}</button></div>`);
   akisYaz(s,s.msgs.map((m,i)=>m.k==='in'||m.k==='out'?iletiKart(s,m,i):'').join(''));
-  parca('epAlt',yaz?serit(s)+`<div class="o-ey"><h3>${IC.yanit}Yanıtla</h3><span id="tasI" ${TASLAK.has(tKey(s.id,'yanit'))?'':'hidden'}>${IC.kalem}Taslak</span></div>
+  parca('epAlt',yaz?serit(s)+hzSerit(s)+`<div class="o-ey"><h3>${IC.yanit}Yanıtla</h3><span id="tasI" ${TASLAK.has(tKey(s.id,'yanit'))?'':'hidden'}>${IC.kalem}Taslak</span></div>
     <div class="o-ef"><div class="o-fr"><span>Kime</span><span>${$e(alici(s))}</span></div><div class="o-fr"><span>Kimden</span><span>${$e(gonderen(s))}</span></div>
       <textarea class="o-yt" id="yanit" rows="4" aria-label="Yanıt" placeholder="Yanıtınızı yazın…"></textarea>
       <div class="o-ea"><label class="o-ar">${IC.atac}Dosya Ekle<input type="file" id="ekSec" multiple accept=".pdf,.png,.jpg,.jpeg,.wav,.mp3,.docx,.xlsx" hidden></label><label class="o-ar" title="Şablon Seç">${IC.dosya}<select id="hazirSec" aria-label="Şablon"><option value="">Şablon</option>${formSecenek(turu(s),isOf(s))}</select></label><span id="ekL"></span>
@@ -1937,6 +1987,54 @@ document.addEventListener('keydown',ev=>{
   if(ev.key==='Enter'&&(ev.metaKey||ev.ctrlKey)&&ev.target.id==='yanit'){ const g=document.querySelector('[data-a="gonder"]'); if(g) g.click(); return; }
   if(ev.key==='Tab'&&cekTur){ const f=[...$('cek').querySelectorAll('button,select,input,a[href],summary,textarea')].filter(e=>e.offsetParent); if(!f.length) return;   // keyboard stays inside the open drawer
     if(!$('cek').contains(document.activeElement)){ ev.preventDefault(); f[0].focus(); } else if(ev.shiftKey&&document.activeElement===f[0]){ ev.preventDefault(); f[f.length-1].focus(); } else if(!ev.shiftKey&&document.activeElement===f[f.length-1]){ ev.preventDefault(); f[0].focus(); } } });
+
+// ---------- Hazır Cevap (decision 963): a draft for the customer's last mail, written by the server function omnichannel-cevap ----------
+// The draft is put into the empty reply box; the owner edits it, asks for a change in the line above it, or takes the earlier one back. Nothing is sent from here.
+const HZ={bekle:'',hata:new Map(),denen:new Set(),konan:new Set(),gec:new Map(),ist:new Map(),kural:[],bagli:true};
+const HZ_YILDIZ=IK('<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4M17 17h4"/>');
+const HZ_DUGME=[['Kısalt','Daha kısa yaz.'],['Daha Resmî','Daha resmî bir dille yaz.'],['Daha Samimi','Daha samimi bir dille yaz.']];
+const HZ_KOD={not_connected:'Yapay zekâ anahtarı henüz girilmedi.',needs_reauth:'Yapay zekâ anahtarı çalışmıyor. Anahtarı yenileyin.',no_credit:'Yapay zekâ bakiyesi bitti. Claude Console\'dan bakiye yükleyin.',rate_limited:'Kısa sürede çok istek gönderildi. Birkaç dakika sonra deneyin.',refused:'Bu mail için taslak yazılamadı. Cevabı kendiniz yazın.'};
+const hzSon=s=>{ const l=disMsg(s).filter(m=>m.k==='in'||m.k==='out'); return l[l.length-1]; };
+const hzMi=s=>!!s&&!mdMi(s)&&!otoMu(s)&&kimde(s)!=='tamam'&&(hzSon(s)||{}).k==='in'&&(!CANLI||(s.c==='E-Posta'&&/^[0-9a-f]+$/.test(s.id)));
+const hzTaze=s=>!!(s.hz&&s.hz.son>=(s.sonGelen||0)), hzAn=s=>s.id+'|'+(s.sonGelen||0);
+function hzMetin(s){ const y=$('yanit'); return cizKim===s.id&&cizMod==='yanit'&&y?y.value:TASLAK.get(tKey(s.id,'yanit'))||''; }
+function hzKoy(s,t){ const y=$('yanit'); if(cizKim===s.id&&cizMod==='yanit'&&y) y.value=t; TASLAK.set(tKey(s.id,'yanit'),t); HZ.konan.add(hzAn(s)); }
+// called when a conversation is opened by hand: a kept draft is put in place, a missing or stale one is asked for once
+function hzAc(s){ if(!acik||yazMod!=='yanit'||!hzMi(s)) return; if(hzTaze(s)){ if(!HZ.konan.has(hzAn(s))&&!hzMetin(s).trim()){ hzKoy(s,s.hz.cevap); ciz(); sonIleti(); } return; }
+  if(HZ.bagli&&!HZ.bekle&&!HZ.denen.has(hzAn(s))) hzIste(s); }
+async function hzIste(s,istek){ if(HZ.bekle) return; const once=hzMetin(s); HZ.denen.add(hzAn(s)); HZ.hata.delete(s.id); HZ.bekle=s.id; ciz();
+  let r; try{ r=CANLI?(await sb.functions.invoke('omnichannel-cevap',{body:{yazisma:s.id,firma:FADN[s.f||BAG[s.kisi]]||'',musteri:(isBil(s)||{}).mid||'',tur:s.t&&s.t.tur||'',...(istek?{istek,onceki:once}:{})}})).data:await hzDeneme(s,istek,once); }catch(e){ r=null; }
+  HZ.bekle=''; if(!hzMi(s)) return ciz();   // answered or closed meanwhile: nothing is put into the box
+  if(!r||!r.ok||!r.veri||!r.veri.cevap){ if(r&&r.code==='not_connected') HZ.bagli=false; HZ.hata.set(s.id,HZ_KOD[r&&r.code]||'Taslak hazırlanamadı. Bağlantıyı kontrol edip yeniden deneyin.'); return ciz(); }
+  const simdi=hzMetin(s); s.hz={...r.veri,son:Math.max(new Date(r.son).getTime(),0)};
+  if(istek){ if(simdi.trim()) HZ.gec.set(s.id,[...(HZ.gec.get(s.id)||[]),simdi].slice(-10)); HZ.ist.set(s.id,istek); hzKoy(s,s.hz.cevap); if(s.t&&s.t.tur&&s.t.tur!==s.hz.tur) takipYaz(s,{tur:s.hz.tur},true); }
+  else if(!simdi.trim()) hzKoy(s,s.hz.cevap);   // what was typed meanwhile is never overwritten
+  ciz(); if(S[sec]===s) sonIleti(); }
+const hzSerit=s=>{ if(!hzMi(s)||yazMod==='not') return ''; const h=HZ.hata.get(s.id), bek=HZ.bekle===s.id, g=(HZ.gec.get(s.id)||[]).length, ist=HZ.ist.get(s.id), t=hzTaze(s);
+  const bas=(b,a,d='')=>`<div class="o-hzb">${HZ_YILDIZ}<span><b>${b}</b>${a?`<small>${a}</small>`:''}</span>${d}</div>`;
+  if(bek) return `<div class="o-hzr bek" role="status">${bas(t?'Cevap Değiştiriliyor…':'Cevap Hazırlanıyor…','Birkaç saniye sürer')}</div>`;
+  if(h) return `<div class="o-hzr">${bas('Hazır Cevap Yok',$e(h),'<button class="o-btn" data-hz="yaz">Yeniden Dene</button>')}</div>`;
+  if(!t) return `<div class="o-hzr">${bas('Hazır Cevap','Müşterinin son mailine göre taslak yazılır','<button class="o-btn" data-hz="yaz">Cevap Hazırla</button>')}</div>`;
+  return `<div class="o-hzr">${bas('Hazır Cevap · '+$e(s.hz.tur),$e(s.hz.ozet),`<div class="o-hzd">${HZ_DUGME.map(([a,i])=>`<button data-hz="ist" data-ist="${i}">${a}</button>`).join('')}<button data-hz="bastan">Baştan Yaz</button>${g?'<button data-hz="geri">Öncekine Dön</button>':''}</div>`)}
+    ${s.hz.eksik&&s.hz.eksik.length?`<ul class="o-hze" aria-label="Göndermeden Önce Bakın">${s.hz.eksik.map(x=>`<li>${$e(x)}</li>`).join('')}</ul>`:''}
+    <form class="o-hzf" data-hzf><input id="hzIst" class="o-in" maxlength="400" autocomplete="off" aria-label="Neyi Değiştirelim?" placeholder="Neyi değiştirelim? Örn. Cuma'ya kadar hallederiz de"><button class="o-btn" type="submit">Değiştir</button>${ist&&!HZ_DUGME.some(x=>x[1]===ist)&&!HZ.kural.some(k=>k.metin===ist)?'<button type="button" class="o-btn mor" data-hz="hep" title="'+$e(ist).replace(/"/g,'&quot;')+'">Bundan Sonra Böyle Yaz</button>':''}<button type="button" class="o-ikb" data-hz="kural" title="Kalıcı İstekleriniz" aria-label="Kalıcı İstekleriniz">${IC.ayar}</button></form></div>`; };
+async function hzKuralEkle(m){ m=String(m||'').trim().slice(0,300); if(m.length<3||HZ.kural.some(k=>k.metin===m)) return false;
+  if(CANLI){ const {data,error}=await sb.from('omni_cevap_kural').insert({metin:m}).select('id,metin').single(); if(error){ bildir('İstek kaydedilemedi.'); return false; } HZ.kural.push(data); } else HZ.kural.push({id:Date.now(),metin:m});
+  return true; }
+function hzPencere(){ let d=$('hzDlg'); if(!d){ d=document.createElement('dialog'); d.id='hzDlg'; d.className='o-dlg'; document.body.appendChild(d); }
+  d.innerHTML=`<div class="o-dh"><h2>Kalıcı İstekleriniz</h2></div><div class="o-db"><div class="o-not">Bütün hazır cevaplar bunlara uyar.</div>${HZ.kural.length?`<div class="o-hzk">${HZ.kural.map(k=>`<div><span>${$e(k.metin)}</span><button class="o-btn" data-hz="kuralSil" data-id="${k.id}">Sil</button></div>`).join('')}</div>`:'<div class="o-z">Henüz kalıcı istek yok.</div>'}<form class="o-hzf" data-hzk><input class="o-in" id="hzKural" maxlength="300" autocomplete="off" aria-label="Yeni İstek" placeholder="Örn. Müşteriye her zaman siz diye yaz"><button class="o-btn" type="submit">Ekle</button></form></div><div class="o-df"><button class="o-btn main" data-hz="kuralKapat">Kapat</button></div>`;
+  if(!d.open) d.showModal(); }
+document.addEventListener('click',ev=>{ const b=ev.target.closest('[data-hz]'); if(!b) return; ev.stopPropagation(); const s=S[sec], a=b.dataset.hz;
+  if(a==='kural') return hzPencere(); if(a==='kuralKapat') return $('hzDlg').close();
+  if(a==='kuralSil'){ const id=b.dataset.id, bit=()=>{ HZ.kural=HZ.kural.filter(k=>String(k.id)!==id); hzPencere(); ciz(); }; if(!CANLI) return bit(); b.disabled=true; sb.from('omni_cevap_kural').delete().eq('id',id).then(({error})=>{ if(error){ b.disabled=false; bildir('Silinemedi.'); } else bit(); }); return; }
+  if(!s) return; if(a==='yaz'){ HZ.bagli=true; return hzIste(s); } if(a==='ist') return hzMetin(s).trim()?hzIste(s,b.dataset.ist):bildir('Önce değiştirilecek bir cevap olmalı.');
+  if(a==='bastan'){ const t=hzMetin(s); if(t.trim()) HZ.gec.set(s.id,[...(HZ.gec.get(s.id)||[]),t].slice(-10)); hzKoy(s,''); return hzIste(s); }
+  if(a==='geri'){ const l=HZ.gec.get(s.id)||[], t=l.pop(); if(t){ hzKoy(s,t); ciz(); } return; }
+  if(a==='hep'){ hzKuralEkle(HZ.ist.get(s.id)).then(ok=>{ if(ok){ bildir('Kaydedildi. Bundan sonraki cevaplar buna uyar.'); ciz(); } }); } },true);
+document.addEventListener('submit',ev=>{ const f=ev.target; if(f.matches('[data-hzf]')){ ev.preventDefault(); const t=$('hzIst').value.trim(); if(!t) return bildir('Ne değişsin, kısaca yazın.'); if(!hzMetin(S[sec]).trim()) return bildir('Önce değiştirilecek bir cevap olmalı.'); $('hzIst').blur(); hzIste(S[sec],t); }
+  else if(f.matches('[data-hzk]')){ ev.preventDefault(); hzKuralEkle($('hzKural').value).then(ok=>{ if(ok){ hzPencere(); ciz(); } }); } });
+async function hzYukle(g){ const [{data:c},{data:k}]=await Promise.all([sb.from('omni_cevap').select('yazisma,son,veri'),sb.from('omni_cevap_kural').select('id,metin').order('id',{ascending:true})]);
+  for(const x of (c||[])){ const s=g.get(x.yazisma); if(s) s.hz={...x.veri,son:new Date(x.son).getTime()}; } HZ.kural=k||[]; }
 
 // ---------- Mails as they were written (decision 837) ----------
 // A mail is a card: a blue band when the customer wrote it, a purple one when we did. A click on the band opens and closes it in place,
@@ -2040,7 +2138,7 @@ function anSablon(v){ // v: form values -> [{k,ad,dosya,metin}]
   const kap=E?`İlk iş günü sabah saat ${v.bas}${/[eiöü][^aıoueiöü]*$/i.test(v.bas)?'den':'dan'} itibaren bize telefonla ulaşabilirsiniz. ${il} ${bil('ilk iş gününde değerlendirilerek')} ${son}`:`Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`;
   const L=[['karsilama','Karşılama',E?`${H} ${v.kay||'Görüşmelerimiz hizmet kalitesinin artırılması amacıyla kayıt altına alınmaktadır.'} ${il} ${v.tus}Operatöre bağlanmak için lütfen bekleyiniz.`:`${H} Kalite standartlarımız gereği görüşmelerimiz kayıt altına alınmaktadır. Dahili numarayı biliyorsanız lütfen tuşlayınız. ${v.tus}Operatöre bağlanmak için lütfen bekleyiniz.`]];
   if(E) L.push(['ogle-arasi','Öğle Arası',`${H} Şu anda öğle arasındayız. Öğle aramız saat ${v.ogle} arasındadır. ${il} ${bil('öğle arası sonrasında değerlendirilerek')} ${son}`]);
-  L.push(['mesai-disi','Mesai Dışı',E?`${H} Şu anda mesai saatlerimizin dışındayız. Hafta içi sabah saat ${v.bas}${/[eiöü][^aıoueiöü]*$/i.test(v.bas)?'den':'dan'} itibaren bize telefonla ulaşabilirsiniz. ${il} ${bil('bir sonraki mesai başlangıcında değerlendirmeye alınarak')} ${son}`:`${H} Şu anda mesai saatlerimizin dışındayız. Mesai saatlerimiz hafta içi ${v.hi} arasındadır. Hafta sonları hizmet verilememektedir. Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`]);
+  L.push(['mesai-disi','Mesai Dışı',E?`${H} Şu anda mesai saatlerimizin dışındayız. ${v.bit?`Hafta içi saat ${v.bas} ile ${v.bit} arasında`:`Hafta içi sabah saat ${v.bas}${/[eiöü][^aıoueiöü]*$/i.test(v.bas)?'den':'dan'} itibaren`} bize telefonla ulaşabilirsiniz. ${il} ${bil('bir sonraki mesai başlangıcında değerlendirmeye alınarak')} ${son}`:`${H} Şu anda mesai saatlerimizin dışındayız. Mesai saatlerimiz hafta içi ${v.hi} arasındadır. Hafta sonları hizmet verilememektedir. Talepleriniz için mesai saatlerimiz dâhilinde bize ulaşabilirsiniz. ${son}`]);
   L.push(['hafta-sonu','Hafta Sonu',E?`${H} Hafta sonu tatili nedeniyle şu anda mesai saatlerimizin dışındayız. ${il} ${bil('ilk iş gününde değerlendirilerek')} ${son}`:`${H} Hafta sonu tatili nedeniyle şu anda mesai saatlerimizin dışındayız. ${kap}`]);
   L.push(['yogunluk-veya-cevapsiz','Yoğunluk / Cevapsız',`Yoğunluk sebebiyle şu anda çağrınıza yanıt veremiyoruz. Aradığınız dahililerimiz meşguldür. ${E&&(v.il||kanal)?(v.il||`Talep ve belgelerinizi ${kanal} de gönderebilirsiniz.`)+' ':''}En kısa sürede size dönüş yapılacaktır. Anlayışınız için teşekkür ederiz.`]);
   for(const [k,a,c,n] of TATIL) L.push(['tatil-'+k,a,`${H} ${c} ${n} nedeniyle şu anda mesai saatlerimizin dışındayız. ${kap}`]);
@@ -2064,7 +2162,7 @@ const tusAd=b=>String(b||'').trim().replace(/\s+için(\s.*)?$/i,'').replace(/[.,
 function anDeger(){ const tus=[1,2,3,4].map(n=>[n,tusAd((document.querySelector(`.an-b[data-n="${n}"]`)||{}).value),(document.querySelector(`.an-d[data-n="${n}"]`)||{}).value||'',(document.querySelector(`.an-c[data-n="${n}"]`)||{}).value||'']).filter(r=>r[1].trim());
   const ts=tus.map(([n,b],i)=>(i?trKucuk(b.trim().charAt(0))+b.trim().slice(1):b.trim())+' için '+EK[n]).join(', ');
   return {sek:$('anSek').value,firma:$('anFirma').value.trim(),oku:$('anOku').value.trim()||'Firmamıza',dosya:$('anDosya').value.trim()||'firma',
-    ilt:$('anIlt').value,wa:$('anWa').value.trim(),mail:$('anMail').value.trim(),bas:$('anBas9').value.trim()||'dokuz',ogle:$('anOgle').value.trim(),hi:$('anHi').value.trim(),il:$('anIl').value.trim(),kay:$('anKay').value.trim(),saat:$('anSaat').value.trim(),dah:parseInt($('anDah').value,10)||'',
+    ilt:$('anIlt').value,wa:$('anWa').value.trim(),mail:$('anMail').value.trim(),bas:$('anBas9').value.trim()||'dokuz',ogle:$('anOgle').value.trim(),bit:$('anBit9').value.trim(),hi:$('anHi').value.trim(),il:$('anIl').value.trim(),kay:$('anKay').value.trim(),saat:$('anSaat').value.trim(),dah:parseInt($('anDah').value,10)||'',
     tus:ts?trBuyuk1(ts)+' tuşlayınız. ':'',tusl:tus,op:($('anOp')||{}).value||'',opc:($('anOpC')||{}).value||'',sec:[...document.querySelectorAll('#anSec input:checked')].map(i=>i.value)}; }
 function anTusCiz(t){ t=t||{}; $('anTus').innerHTML=[1,2,3,4].map(n=>`<div class="o-tus"><div class="t">${n}</div><label><span>Menü Adı</span><input class="o-in an-b" data-n="${n}" value="${$e((t[n]||['',''])[0])}" placeholder="${n===1?'Örn. Değer kaybı dosyaları':'Boşsa okunmaz'}"></label><label><span>Dahililer ya da Cep Telefonu</span><input class="o-in an-d" data-n="${n}" value="${$e((t[n]||['',''])[1])}"></label>${calmaSec((t[n]||[])[2]||'',`data-n="${n}"`)}</div>`).join('')
   +`<div class="o-tus"><div class="t">Op</div><label><span>Menü Adı</span><input class="o-in" disabled value="Tuşlanmazsa: Operatör"></label><label><span>Dahililer ya da Cep Telefonu</span><input class="o-in" id="anOp" value="${$e(t.op||'')}"></label>${calmaSec(t.opc||'','id="anOpC"')}</div>`; }
@@ -2077,7 +2175,7 @@ function anMetin(){ const v=anDeger(); $('anDlg').dataset.sek=v.sek;
   anSakla(); }
 // anFa: the form was opened for a firm straight from its Portföy job card, not from the conversation in view (decision 558)
 let anFa=null, anIs=null; const anAd=()=>anFa!=null?anFa:(S[sec]?ad(S[sec])||'':''), anAnahtar=()=>'anons:'+anAd();
-function anNesne(){ const v=anDeger(); return {sek:v.sek,firma:v.firma,oku:$('anOku').value,dosya:$('anDosya').value,ilt:v.ilt,wa:v.wa,mail:v.mail,bas:v.bas,ogle:v.ogle,hi:v.hi,il:v.il,kay:v.kay,saat:v.saat,dah:v.dah,sec:v.sec,op:v.op,opc:v.opc,...(Object.keys(anMo).length?{mo:anMo}:{}),tus:Object.fromEntries(v.tusl.map(([n,b,d,c])=>[n,c?[b,d,c]:[b,d]])),an:anListe(v)}; }
+function anNesne(){ const v=anDeger(); return {sek:v.sek,firma:v.firma,oku:$('anOku').value,dosya:$('anDosya').value,ilt:v.ilt,wa:v.wa,mail:v.mail,bas:v.bas,ogle:v.ogle,bit:v.bit,hi:v.hi,il:v.il,kay:v.kay,saat:v.saat,dah:v.dah,sec:v.sec,op:v.op,opc:v.opc,...(Object.keys(anMo).length?{mo:anMo}:{}),tus:Object.fromEntries(v.tusl.map(([n,b,d,c])=>[n,c?[b,d,c]:[b,d]])),an:anListe(v)}; }
 // [name, file, text] of every chosen announcement, as it reads in the form now; left out when it would not fit the firm record
 function anListe(v){ const L=anSablon(v), A=[...document.querySelectorAll('.an-m')].map(m=>{ const x=L.find(y=>y.k===m.dataset.k); return x?[x.ad,x.dosya,m.value.trim()]:null; }).filter(Boolean); return JSON.stringify(A).length<15000?A:[]; }
 let anPf=null, anYazT=0, anYazF=null;
@@ -2088,7 +2186,7 @@ let anSesD=null, gEk=null; // last voicing {klasor,dosyalar,imza}; files to atta
 const anImza=()=>JSON.stringify([...document.querySelectorAll('.an-m')].map(m=>[m.dataset.k,m.value.trim()]));
 // A text that would be read with a hole in it ("belgelerinizi … numaralı WhatsApp hattımıza"): the empty box is marked and nothing is read or sent (owner, 27 Dec 2026, decision 832).
 // The texts themselves are looked at, so a firm with its own sentence, or a text typed by hand, does not need the two boxes.
-const AN_BOS=[['anWa',/(belgelerinizi|mize)\s+numaralı WhatsApp/i,'WhatsApp numarası'],['anMail',/(hattımıza|veya|ya da)\s+e-posta adresimize/i,'e-posta adresi']];
+const AN_BOS=[['anS2',/Mesai saatlerimiz hafta içi\s+arasındadır/i,'mesai saatleri'],['anO1',/Öğle aramız saat\s+arasındadır/i,'öğle arası'],['anWa',/(belgelerinizi|mize)\s+numaralı WhatsApp/i,'WhatsApp numarası'],['anMail',/(hattımıza|veya|ya da)\s+e-posta adresimize/i,'e-posta adresi']];
 function anBosluk(){ const m=[...document.querySelectorAll('.an-m')].map(x=>x.value).join('\n'), L=AN_BOS.filter(([i,r])=>!$(i).value.trim()&&r.test(m));
   AN_BOS.forEach(([i])=>$(i).removeAttribute('aria-invalid')); if(!L.length) return false;
   L.forEach(([i])=>$(i).setAttribute('aria-invalid','true')); $(L[0][0]).focus(); $(L[0][0]).scrollIntoView({block:'center'});
@@ -2129,16 +2227,28 @@ function anSektor(o,sektor,fa){ if(sektor!=='eksper'||o.sek==='eksper') return o
   const f=o.firma||'', ay=(a,b)=>trKucuk(a||'')===trKucuk(b||''), d=anSablon({sek:'diger',oku:'',dosya:'',tus:'',bas:'',hi:''}).map(x=>x.k), s=o.sec&&o.sec.map(tire), n={...o,sek:'eksper'};
   if(!f||ay(f,fa)) n.firma=''; if(!o.oku||ay(o.oku,yonelme(f))) n.oku=''; if(!o.dosya||tire(o.dosya)===anDosyaAd('diger',f)) n.dosya='';
   if(!s||d.every(k=>s.includes(k))) n.sec=undefined; return n; }
+// The three parts of the working day (owner, 1 Jan 2027, decision 965): start, lunch, end. They are chosen as hours; the words İrem reads and the rule that
+// Yusuf gets are made from them. A record saved before may hold an hour in words the list does not know: it stays as it is until an hour is chosen.
+const AN_SAAT=Array.from({length:72},(_,i)=>{ const d=360+i*15; return String(Math.floor(d/60)).padStart(2,'0')+':'+String(d%60).padStart(2,'0'); });
+const saatCoz=t=>{ const x=trKucuk(String(t||'')).trim().replace(/\s*buçuk$/,' otuz'); return /^\d\d:\d\d$/.test(x)?x:x?AN_SAAT.find(a=>saatYazi(a)===x)||'':''; };
+const anSec1=(i,v)=>{ $(i).innerHTML='<option value="">Seçilmedi</option>'+(v&&!AN_SAAT.includes(v)?[v,...AN_SAAT]:AN_SAAT).map(a=>`<option ${a===v?'selected':''}>${a}</option>`).join(''); };
+let anKural='';
+const anKuralYaz=()=>{ const a=$('anS1').value, b=$('anS2').value, c=$('anO1').value, d=$('anO2').value; return a&&b?`Hafta içi ${a} - ${b}, ${c&&d?`öğle arası ${c} - ${d}`:'öğle arası yok'}.`:''; };
+function anSaatAc(){ const h=($('anHi').value.match(/\d\d:\d\d/g)||[]), dig=$('anSek').value!=='eksper', o=$('anOgle').value.split(/\s+ile\s+/);
+  anSec1('anS1',dig&&!$('anBit9').value?h[0]||'':saatCoz($('anBas9').value)); anSec1('anS2',saatCoz($('anBit9').value)||(dig?h[1]||'':'')); anSec1('anO1',saatCoz(o[0])); anSec1('anO2',saatCoz(o[1])); anKural=anKuralYaz(); }
+function anSaatYaz(){ const a=$('anS1').value, b=$('anS2').value, c=$('anO1').value, d=$('anO2').value; if(a) $('anBas9').value=saatYazi(a); $('anBit9').value=saatYazi(b); $('anOgle').value=c&&d?saatYazi(c)+' ile '+saatYazi(d):''; $('anHi').value=a&&b?a+' - '+b:'';
+  const k=anKuralYaz(), e=$('anSaat'); if(!e.value.trim()||e.value.trim()===anKural) e.value=k; anKural=k; }
 function anDoldur(k){ const fa=anAd();
   $('anSek').value=k.sek||(/eksper/i.test(fa+' '+((FIRMA[fa]||{}).d||''))?'eksper':'diger');
   $('anFirma').value=k.firma||($('anSek').value==='eksper'?anKisa(fa):fa); $('anOku').value=k.oku||''; $('anDosya').value=tire(k.dosya);
   anMo=k.mo||{};
-  for(const [i,f,d] of [['anIlt','ilt',''],['anWa','wa',''],['anMail','mail',''],['anBas9','bas','dokuz'],['anOgle','ogle','on iki otuz ile on üç otuz'],['anHi','hi','09:00 - 17:00'],['anIl','il',''],['anKay','kay',''],['anSaat','saat',''],['anDah','dah','']]) $(i).value=k[f]||d;
+  for(const [i,f,d] of [['anIlt','ilt',''],['anWa','wa',''],['anMail','mail',''],['anBas9','bas','dokuz'],['anOgle','ogle','on iki otuz ile on üç otuz'],['anBit9','bit',''],['anHi','hi','09:00 - 17:00'],['anIl','il',''],['anKay','kay',''],['anSaat','saat',''],['anDah','dah','']]) $(i).value=k[f]||d;
+  anSaatAc();
   anTusCiz(Object.assign({op:k.op,opc:k.opc},k.tus||{})); anOtomatik(!k.oku,!k.dosya); anSecCiz(k.sec&&k.sec.map(tire)); anMetin(); }
 // The customer's answers in the words of this form. Hours, Saturday, after-hours wish and the note go to the rule that Yusuf gets.
 let anGelen=null;
 function anFormdan(c){ const t=c.ogle||[], cmt=c.cmt?'Cumartesi '+c.cmt:'Cumartesi çalışılmıyor', sek=c.sek==='eksper'?'eksper':'diger';
-  return {sek,firma:sek==='eksper'?c.ad.replace(/\s+(sigorta\s+)?eksper.*$/i,'')||c.ad:c.ad,oku:anOkunus(sek,c.ad),ilt:c.tel&&c.mail?'':c.tel?'wa':c.mail?'mail':'yok',wa:c.tel||'',mail:c.mail||'',il:'',kay:'',bas:saatYazi(c.bas)||'dokuz',ogle:t[0]&&t[1]?saatYazi(t[0])+' ile '+saatYazi(t[1]):'',hi:(c.bas||'')+' - '+(c.bit||''),
+  return {sek,firma:sek==='eksper'?c.ad.replace(/\s+(sigorta\s+)?eksper.*$/i,'')||c.ad:c.ad,oku:anOkunus(sek,c.ad),ilt:c.tel&&c.mail?'':c.tel?'wa':c.mail?'mail':'yok',wa:c.tel||'',mail:c.mail||'',il:'',kay:'',bas:saatYazi(c.bas)||'dokuz',ogle:t[0]&&t[1]?saatYazi(t[0])+' ile '+saatYazi(t[1]):'',bit:saatYazi(c.bit),hi:(c.bas||'')+' - '+(c.bit||''),
     saat:[`Hafta içi ${c.bas} - ${c.bit}`,t[0]&&t[1]?`öğle arası ${t[0]} - ${t[1]}`:'öğle arası yok',cmt,'Pazar ve resmî tatiller çalışılmıyor'].join(', ')+'.'+(c.disi?'\nMesai dışında çağrı şu numaraya bağlanacak: '+c.disi:'')+(c.not?'\nMüşterinin notu: '+c.not:''),
     tus:Object.fromEntries((c.tus||[]).slice(0,4).map((x,i)=>[i+1,[String(x[0]||''),String(x[1]||'')]])),op:c.op||'',sec:(c.an||[]).map(x=>x[0]),mo:Object.fromEntries((c.an||[]).map(x=>[x[0],String(x[1]||'')]))}; }
 function anFormAc(s){ const f=s.af; if(!f||!f.cevap) return; anGelen=anFormdan(f.cevap); anAc(null,f.musteri_id||null); }
@@ -2185,7 +2295,7 @@ function anOtomatik(oku,dosya){ const s=$('anSek').value, f=$('anFirma').value.t
   if(dosya) $('anDosya').value=anDosyaAd(s,f); }
 document.addEventListener('input',ev=>{ if(ev.target.id==='yanit'&&ev.target.value==='/'&&$('hazirSec')){ ev.target.value=''; const h=$('hazirSec'); h.focus(); try{ h.showPicker(); }catch(e){} return; }
   if(ev.target.id==='ara'){ ara=ev.target.value; ciz(); const a=$('ara'); a.focus(); a.setSelectionRange(ara.length,ara.length); return; }
-  if(ev.target.closest('#anDlg')){ const id=ev.target.id; ev.target.removeAttribute('aria-invalid'); if(id==='anFirma'||id==='anSek') anOtomatik(true,true); if(ev.target.classList.contains('an-m')) return anSakla(); if(id==='anSek') anSecCiz();
+  if(ev.target.closest('#anDlg')){ const id=ev.target.id; ev.target.removeAttribute('aria-invalid'); if(/^an[SO][12]$/.test(id)) anSaatYaz(); if(id==='anFirma'||id==='anSek') anOtomatik(true,true); if(ev.target.classList.contains('an-m')) return anSakla(); if(id==='anSek') anSecCiz();
     if(ev.target.classList.contains('an-c')){ const i=ev.target.closest('.o-tus').querySelector('.an-ci'); i.textContent=(CALMA[ev.target.value]||['',''])[1]; }
     anMetin(); } });
 let acik=false, yazMod='yanit';
@@ -2298,6 +2408,7 @@ async function canliYukle(){
   for(const f of (formlar||[])){ const x=g.get(f.yazisma); if(x) x.af=f; }   // the newest one of a conversation
   const {data:adimlar}=await sb.from('omni_adim').select('id,yazisma,sira,baslik,kime,bitti').order('sira',{ascending:true});
   for(const a of (adimlar||[])){ const x=g.get(a.yazisma); if(x) (x.adim=x.adim||[]).push(a); }
+  await hzYukle(g);
   for(const x of g.values()){ x.msgs.sort((a,b)=>(a.t||0)-(b.t||0)); if(x.t&&x.t.kutu) x.kt=x.t.kutu; }
   const secili=S[sec]&&S[sec].id;
   S.length=0; S.push(...[...g.values()].sort((a,b)=>b.son-a.son));
