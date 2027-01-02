@@ -10,8 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=269">
-<script src="moduller.js?v=269"></script>
+<link rel="stylesheet" href="kalip.css?v=270">
+<script src="moduller.js?v=270"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -1813,7 +1813,6 @@ function ozet() {
 
   ${para() ? `${AD('Para Nerede?', `Yalnız yönetici ve muhasebe görür`)}
     <section class="ds-serit pf-4">
-      ${k('Aylık Toplam', tl(gelir), `firma başına ${tl(a.length ? gelir / a.length : null)}`)}
       ${k('Aylık Kâr', a.some((m) => maliyetli(m.id)) ? tl(a.filter((m) => maliyetli(m.id)).reduce((x, m) => x + aylik(m.id) - maliyet(m.id), 0)) : '–', `${say((m) => maliyetli(m.id))} firmada maliyet girili`, { v: 'firsat', fl: 'kar' })}
       ${k('Zarar Edilen Firma', zarar, 'geliri maliyetinin altında', { v: 'firsat', fl: 'kar' })}
       ${k('Fiyatı Eskiyen', say(eskimis), 'bir yıldır güncellenmedi', { v: 'firsat', fl: 'zam' })}

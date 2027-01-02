@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#0f1535">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
 <script>/* one look (decision 975) */ window.dsGorunum = () => document.documentElement.setAttribute('data-sade', ''); dsGorunum(); window.dsTema2 = () => { try { document.documentElement.toggleAttribute('data-tema2', localStorage.getItem('dsTema2') === '1'); } catch {} }; dsTema2();</script>
-<link rel="stylesheet" href="kalip.css?v=269">
-<script src="adlar.js?v=269" defer></script>
+<link rel="stylesheet" href="kalip.css?v=270">
+<script src="adlar.js?v=270" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -339,7 +339,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 269;
+  const SURUM = 270;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -621,6 +621,7 @@
     const sat = [...g.values()].slice(0, 12).map((m) => { const [a, s] = KIMDE[m.kimde] || KIMDE.biz, ad = m.firma || m.kim, d = new Date(m.z);
       return '<button type="button" class="b-sat b-m" data-y="' + esc(m.y) + '"><span class="b-har" aria-hidden="true">' + esc(harf(ad)) + '</span><span class="b-m1"><b class="b-tek">' + esc(ad) + '</b>' + (m.kac > 1 ? '<small class="b-alt">' + m.kac + ' e-posta</small>' : '') + '<time>' + (aralik === 'hafta' ? gunTR(d, { day: 'numeric', month: 'short' }) + ' ' : '') + saat(d) + '</time></span>' +
         '<span class="b-m2 b-tek">' + esc(konuT(m.konu)) + '</span><span class="b-m3"><span class="b-tek">' + esc(m.metin || 'Metin yok, yalnız ek var') + '</span><span class="b-du ' + (m.acil ? 'biz' : s) + '">' + (m.acil ? 'Acil · ' : '') + a + '</span></span></button>'; }).join('');
+    if (document.documentElement.hasAttribute('data-tema2')) return '';   // Cevap Bekleyenler and the inbox say it
     return '<section class="ds-bolum b-k"><div class="b-bas"><h2>Gelen E-postalar</h2>' + (g.size ? '<small>' + g.size + ' yazışma</small>' : '') + '<button type="button" class="ds-bag" data-git="omni">Gelen Kutusunu Aç</button></div>' +
       (sat || '<p class="b-yok">' + { bugun: 'Bugün müşterilerden yeni e-posta gelmedi.', dun: 'Dün müşterilerden e-posta gelmedi.', hafta: 'Son yedi günde müşterilerden e-posta gelmedi.' }[aralik] + '</p>') + '</section>';
   };
@@ -652,7 +653,7 @@
     const b = (mail && mail.bekleyen) || []; b.forEach((x) => ekle('data-y="' + esc(x.y) + '"', x.firma || x.kim, konuT(x.konu), (x.acil ? 'Acil · ' : '') + once(x.z), x.acil || Date.now() - new Date(x.z) > 864e5));
     const fazla = mail ? mail.bekleyen_n - b.length : 0, dig = {}; (d.bekleyen || []).filter((x) => !x.benim).forEach((x) => { (dig[x.kisi] = dig[x.kisi] || []).push(x); });
     const ekip = Object.entries(dig).map(([k, a]) => '<button type="button" class="b-sat b-w" data-git="portfoy"><b class="b-tek">' + esc(k) + '</b><em>' + a.length + ' iş</em><small class="b-tek">' + esc(a.slice(0, 2).map((x) => (x.firma ? x.firma + ': ' : '') + x.adim).join(' · ')) + '</small></button>').join('');
-    const ekipK = ekip ? '<section class="ds-bolum b-k"><div class="b-bas"><h2>Ekipte Bekleyen İşler</h2></div>' + ekip + '</section>' : '';
+    const ekipK = ekip ? '<section class="ds-bolum b-k tekrar"><div class="b-bas"><h2>Ekipte Bekleyen İşler</h2></div>' + ekip + '</section>' : '';
     const st = d.stok || {}, kendi = (planlar || []).filter((x) => x.tur !== 'not' && (x.durum === 'tamam' ? new Date(x.bitis) >= new Date(gunStr + 'T00:00:00+03:00') : x.tarih <= gunStr)).map((x) => '<li class="' + (x.bitti ? 'bitti' : '') + '"><input type="checkbox" data-plan="' + esc(x.id) + '"' + (x.bitti ? ' checked' : '') + ' aria-label="Tamamlandı"><span>' + esc(x.metin) + '</span><small>' + (x.durum === 'bekliyor' ? esc(x.bekleyen || 'Cevap Bekleniyor') + ' ' : x.tarih < gunStr && !x.bitti ? 'Önceki Günden ' : '') + '<button type="button" class="ds-bag tehlike" data-plansil="' + esc(x.id) + '">Sil</button></small></li>').join('');
     return ['<section class="ds-bolum b-k b-plan"><div class="b-bas"><h2>Not Defterim</h2><small>Bugün</small><button type="button" class="ds-bag" data-not>Tümünü Aç</button></div><form id="planForm"><input type="text" id="planYeni" maxlength="300" placeholder="Bugün ne yapacaksınız?" aria-label="Yeni Plan"><button class="ds-dugme ana">Ekle</button></form>' + (kendi ? '<ul class="b-pl">' + kendi + '</ul>' : '') + '</section>',
       '<div class="b-yan"><section class="ds-bolum b-k"><div class="b-bas"><h2>Sizi Bekleyenler</h2></div>' + (l.join('') || '<p class="b-yok">Bekleyen e-posta, iş ya da teklif yok.</p>') +
@@ -692,7 +693,7 @@
     const yazilan = kutu ? [kutu.value, document.activeElement === kutu] : null; // a redraw must not eat a half-written plan
     const tarih = aralik === 'hafta' ? gunTR(b1, { day: 'numeric', month: 'long' }) + ' – ' + gunTR(new Date(b2 - 1), { day: 'numeric', month: 'long' }) : gunTR(b1, { day: 'numeric', month: 'long', weekday: 'long' }), t2 = yeniD && tema2();
     const ara2 = $a('t2Ara'), araY = ara2 ? [ara2.value, document.activeElement === ara2] : null;
-    ic.innerHTML = '<header class="b-ust"><div><h1>' + (t2 ? 'Bugün' : esc(tarih)) + '</h1><p class="b-cumle">' + (t2 ? '<b>' + esc(tarih) + '</b> · ' : '') + (hata ? 'Günün bilgileri okunamadı. Sayfayı yenileyip yeniden deneyin.' : olaylar ? cumleKur(rows, mail) : 'Günün bilgileri okunuyor…') + '</p></div><div class="b-sag">' + (sonOkuma ? '<small>Güncellendi ' + saat(sonOkuma) + '</small>' : '') +
+    ic.innerHTML = '<header class="b-ust"><div><h1>' + (t2 ? 'Bugün' : esc(tarih)) + '</h1><p class="b-cumle">' + (t2 ? '<b>' + esc(tarih) + '</b>' + (hata ? ' · ' : '') : '') + (hata ? 'Günün bilgileri okunamadı. Sayfayı yenileyip yeniden deneyin.' : olaylar ? t2 ? '' : cumleKur(rows, mail) : 'Günün bilgileri okunuyor…') + '</p></div><div class="b-sag">' + (sonOkuma ? '<small>Güncellendi ' + saat(sonOkuma) + '</small>' : '') +
       '<div class="b-sec" role="group" aria-label="Dönem">' + [['bugun', 'Bugün'], ['dun', 'Dün'], ['hafta', 'Son 7 Gün']].map(([k, a]) => '<button type="button" data-ar="' + k + '" aria-pressed="' + (k === aralik) + '">' + a + '</button>').join('') + '</div>' + (t2 ? '<form id="t2F" role="search"><input type="search" id="t2Ara" placeholder="Firma ya da Numara Ara" aria-label="Firma ya da Numara Ara"></form><button type="button" class="ds-dugme ana" data-t2yeni>Yeni İş Aç</button>' : '') + '</div></header>' +
       (yeniD ? '<div class="gn' + (t2 ? ' t2' : '') + '" id="bUst" style="--acil:var(--uyari)"></div><div class="b-uc b-yeni"><div class="b-yan">' + mailKur(mail) + plan + '</div><div class="b-yan">' + akisKur(rows, mail) + par.ekipK + par.stok + '</div></div>' : olaylar ? paraKur(rows) + '<div class="b-uc"><div class="b-yan">' + mailKur(mail) + plan + '</div>' + akisKur(rows, mail) + yan + '</div>' : '');
     if (yeniD) { if (t2) { ust2Kur(rows, mail, par); yilOku(); if (!isV) isOku().then(() => { if (isV && ekran === 'bugun' && tema2()) bugunBoya(); }); if (araY && $a('t2Ara')) { $a('t2Ara').value = araY[0]; if (araY[1]) $a('t2Ara').focus(); } } else ustKur(rows, mail, par); }
@@ -783,7 +784,7 @@
       const T = [['bugun', 'Bugün', G.bugun.length, G.bugun.length ? 'bugün yapılacak' : 'yeni iş yok'], ['gec', 'Geciken', G.gec.length, G.gec.length ? 'en eskisi <b>' + eski(G.gec) + ' gün</b> gecikti' : 'geciken iş yok'], ['bek', 'Cevap Bekleniyor', G.bek.length, G.bek.length ? (eski(G.bek) ? 'en uzunu <b>' + eski(G.bek) + ' gündür</b> bekliyor' : 'bugün beklemeye alındı') : 'beklenen cevap yok'], ['yak', 'Yaklaşan', G.yak.length, ilk ? 'ilki <b>' + gunAd(ilk, g) + '</b>' : 'ileri tarihli iş yok']];
       const AD = { bugun: 'Bugün', gec: 'Geciken', bek: 'Cevap Bekleniyor', yak: 'Yaklaşanlar' }, is = ['gec', 'bugun', 'bek', 'yak'].filter((k) => f === 'hepsi' || f === k).map((k) => bol(k, AD[k], G[k], k)).join('');
       const acT = ic.querySelector('.n-tm[open]');
-      ic.innerHTML = '<header class="b-ust"><div><h1>Not Defterim</h1><p class="b-cumle">' + cumle + '</p></div></header>' + (planlar == null ? '' : '<div class="gn n-yeni"><section class="gn-dort" aria-label="Defterin Sayıları">' +
+      ic.innerHTML = '<header class="b-ust"><div><h1>Not Defterim</h1><p class="b-cumle">' + (planlar && G.gec.length + G.bugun.length + G.bek.length ? '' : cumle) + '</p></div></header>' + (planlar == null ? '' : '<div class="gn n-yeni"><section class="gn-dort" aria-label="Defterin Sayıları">' +
         T.map(([k, a, n, alt]) => '<button type="button" class="gn-t" data-nsuz="' + (f === k ? 'hepsi' : k) + '" aria-pressed="' + (f === k) + '"><span>' + a + '</span><strong>' + n + '</strong><small>' + alt + '</small></button>').join('') + '</section>' +
         '<div class="gn-iki"><section class="gn-k gn-g"><div class="gn-b"><div><h2>' + (f === 'hepsi' ? 'Yapılacaklar' : AD[f]) + '</h2><p>' + (f === 'hepsi' ? 'Önce geciken, sonra bugünün işleri' : 'Yalnız bu başlık gösteriliyor') + '</p></div>' + (f === 'hepsi' ? '' : '<button type="button" class="gn-git" data-nsuz="hepsi">Hepsini Göster</button>') + '</div>' + (is || '<p class="gn-bos">' + (f === 'hepsi' ? 'Bekleyen iş yok. İlk işinizi yandan yazın.' : 'Bu başlıkta kayıt yok.') + '</p>') + '</section>' +
         '<div class="n-sag"><section class="gn-k"><div class="gn-b"><div><h2>Yeni Kayıt</h2><p>Gününü seçin, gerisini defter hatırlatır</p></div></div><form class="n-ekle" id="notForm"><div class="ust"><input type="text" id="notYeni" maxlength="2000" placeholder="' + (nTur === 'not' ? 'Aklınızdaki notu yazın' : 'Ne yapılacak?') + '" aria-label="Yeni Kayıt"><button class="ds-dugme ana">Ekle</button></div>' +
