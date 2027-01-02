@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Dijital Santral</title>
+<title>Dijital CRM</title>
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="icon" type="image/png" href="icon-192-navy.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-navy.png">
@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#0f1535">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
 <script>/* one look (decision 975) */ window.dsGorunum = () => document.documentElement.setAttribute('data-sade', ''); dsGorunum(); window.dsTema2 = () => { try { document.documentElement.toggleAttribute('data-tema2', localStorage.getItem('dsTema2') === '1'); } catch {} }; dsTema2();</script>
-<link rel="stylesheet" href="kalip.css?v=262">
-<script src="adlar.js?v=262" defer></script>
+<link rel="stylesheet" href="kalip.css?v=263">
+<script src="adlar.js?v=263" defer></script>
 <!-- One frame per module (decision 444). A module is loaded once and kept open, so switching never reloads a page.
      The side menu inside each module (moduller.js) calls dsGec() here instead of navigating. -->
 <style>
@@ -339,7 +339,7 @@
   // Version of everything published together. build_web.py writes the same number to surum.json;
   // a browser holding an older copy of this shell reloads itself once, and every module page is asked for by version,
   // so nobody keeps seeing an old screen after a publish.
-  const SURUM = 262;
+  const SURUM = 263;
   // A page that stays open (the panel on the phone's home screen stays open for days) asks again when it comes back
   // to the front and every five minutes. It never reloads by itself then, a half-written form would be lost: it shows a bar.
   const yenile = () => location.replace('index.html?y=' + Date.now() + location.hash);
@@ -441,7 +441,7 @@
     if (document.body.classList.contains('bugunAcik') && window.dsBugun) window.dsBugun(false);
     const m = MOD[anahtar] || MOD.tahsilat, sayfa = m[0];
     history.replaceState(null, '', '#' + (MOD[anahtar] ? anahtar : 'tahsilat'));
-    document.title = m[1] + ' · Dijital Santral';
+    document.title = m[1] + ' · Dijital CRM';
     const f = yukle(sayfa, m[1]), ben = ++bekleyen;
     if (!f.dataset.hazir) {
       // Keep the current module on screen until the new one is ready: no blank page in between.
@@ -872,7 +872,7 @@
     document.body.classList.toggle('bugunAcik', ac);
     try { acik && acik.contentWindow.dsBugunIsaret && acik.contentWindow.dsBugunIsaret(ac, ekran); } catch {}
     if (!ac) return;
-    history.replaceState(null, '', '#' + ekran); document.title = YER[ekran] + ' · Dijital Santral'; $a('bAd').textContent = YER[ekran];
+    history.replaceState(null, '', '#' + ekran); document.title = YER[ekran] + ' · Dijital CRM'; $a('bAd').textContent = YER[ekran];
     window.dsSol(); window.dsGeriCiz();
     if (ekran === 'not') { notCiz(); return; }
     if (ekran === 'genel') { genelCiz(); return; }

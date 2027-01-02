@@ -25,7 +25,7 @@
   const tema2Koy = () => { document.documentElement.toggleAttribute('data-tema2', tema2Mi()); const b = document.getElementById('dsTema2'); if (b) { b.querySelector('span').textContent = tema2Mi() ? 'Tema 1’e Dön' : 'Tema 2’yi Dene'; b.title = b.querySelector('span').textContent; } };
   tema2Koy(); addEventListener('storage', (e) => { if (e.key === 'dsTema2') tema2Koy(); });
   // The products. Until a product has its own management screens it says so and cannot be chosen; "Hepsi" comes with the second product.
-  const URUN = [['Dijital Santral', 'Santral, Ses, VPN, Cihaz', '#4361EE', '<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>', 1], ['Dijital Eksper', 'Hazırlanıyor', '#9B5DE5', '<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>'], ['Dijital Agent', 'Hazırlanıyor', '#D9429C', '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>']];
+  const URUN = [['Dijital CRM', 'Müşteri, Satış, Tahsilat', '#4361EE', '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>', 1], ['Dijital Santral', 'Hazırlanıyor', '#0E9F7E', '<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'], ['Dijital Eksper', 'Hazırlanıyor', '#9B5DE5', '<path d="M6 3h8l4 4v14H6zM14 3v4h4"/>'], ['Dijital Agent', 'Hazırlanıyor', '#D9429C', '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>']];
   // THE WALL of Tema 2 (decision 977): columns of small blocks, one block a thing (a firm, a device, a step). Every module draws its own with this; Tema 1 hides it.
   // K: [{ ad, alt, ton, git (attributes of the column), kare: [[tone, text, attributes]], dip, tam (blocks fill the column) }] · tones: y done, m running, s waits for you, a amber, k late, b not started
   window.dsDuvar = (bas, alt, K, lej, sinif) => { const e = (x) => String(x ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';'), AD = { y: 'Bitti', m: 'Sürüyor', s: 'Sizi Bekliyor', a: 'Bekliyor', k: 'Gecikti', b: 'Başlamadı' }, H = 150;
@@ -568,7 +568,7 @@
     if (sec && sec !== sonSec && alt && matchMedia('(min-width:900px)').matches && sec.offsetHeight) { sonSec = sec; const fark = sec.getBoundingClientRect().bottom + 12 - alt.getBoundingClientRect().top; if (fark > 0) sd.scrollTop += fark; }
     if (kabuk && !bugunAcik && window.frameElement && window.frameElement.classList.contains('acik')) {
       if (kabuk.location.hash !== '#' + k && !(k === 'omni' && kabuk.location.hash.startsWith('#omni/'))) kabuk.history.replaceState(null, '', '#' + k);
-      kabuk.document.title = AD[k] + ' · Dijital Santral';
+      kabuk.document.title = AD[k] + ' · Dijital CRM';
     }
   };
   // Open a module inside this page: when another module's screen is showing here (Satış in Portföy, Asistan in Tahsilat),
