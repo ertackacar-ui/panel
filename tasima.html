@@ -103,11 +103,11 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=261"></script>
+<script src="moduller.js?v=262"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=261">
+<link rel="stylesheet" href="kalip.css?v=262">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -886,6 +886,7 @@ details.hk>summary:hover{background:var(--idle-soft)}
   </div>
 
   <div id="vHat" style="display:flex;flex-direction:column;gap:16px" hidden>
+    <div class="ds-bolum t2-hepsi">Bekleyen mesaj yok.</div>
     <details class="ds-bolum kart hk kat" data-kat="nac"><summary><span class="hk-t"><b>NAC Telekom</b><small id="kt_nac"></small></span><em class="hk-n sifir" id="kat_nac"></em><span class="ok" aria-hidden="true"></span></summary>
       <div class="hk-ic">
     <div class="adimlar" id="nacAdm"></div>
@@ -1409,7 +1410,7 @@ let durSec='', durAra='', durHtml='';
 const DUR={'NAC TELEKOM':['NAC Telekom',n=>n.op==='NAC TELEKOM'],'CAN TELEKOM':['Can Telekom',n=>n.op==='CAN TELEKOM'],DS:['Dijital Santral',n=>!!(n.ds||n.dev)],t_sif:['Tarih ve Şifre Bekleyen',n=>n.a!=='iptal'&&n.durum===SIFRE],devir:['Devredilecek',n=>!!n.devh],edvd:['Devir Onayı Bekleyen',n=>!!n.edvd],fatura:['Devir Faturası Bekleyen',n=>!!n.fat],iptal:['İptal',n=>n.a==='iptal']};
 const numEt=n=>n.a==='iptal'?'İptal':n.durum===RED?'Taşıma Red Aldı':n.fat?'Devir Faturası':n.edvd?'Devir Onayı':n.edvt?'Taşıma Onayı':n.kim?'Kimlik':n.ds?'Dijital Santral\'e Ait':n.dev?'Devredilecek':n.a==='nac'?'NAC\'ta':n.a==='kalacak'?'Can\'da Kalacak':'Taşınacak';
 function durAc(k){ durSec=durSec===k?'':k; durAra=''; render(); if(durSec) $('detay').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); }
-$('t2Adim').addEventListener('click',e=>{ const b=e.target.closest('[data-t2mus]'); if(b) musteriAc(b.dataset.t2mus); });
+$('t2Adim').addEventListener('click',e=>{ const b=e.target.closest('[data-t2mus]'), g=e.target.closest('[data-t2git]'); if(b) musteriAc(b.dataset.t2mus); else if(g){ opTemiz(); filtreSec(g.dataset.t2git); } });
 $('durum').addEventListener('click',e=>{ const b=e.target.closest('.ds-kutu'); if(b) durAc(b.dataset.op||b.dataset.f); });
 function durSuz(){ const q=nz(durAra), qd=durAra.replace(/\D/g,''); let g=0; document.querySelectorAll('#durL .r').forEach(x=>{ const m=!durAra.trim()||nz(x.dataset.ara).includes(q)||(qd.length>3&&x.dataset.no.includes(qd.replace(/^0/,''))); x.hidden=!m; if(m) g++; }); $('durYok').hidden=g>0; }
 function durCiz(fs){ const dt=$('detay'); document.querySelectorAll('#durum .ds-kutu').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.op||b.dataset.f)===durSec));
@@ -1450,9 +1451,9 @@ const satirG=(f,alt,sag)=>'<div class="r" data-mus="'+esc(f.id)+'" role="button"
 function numaraY(n){ return n+' Numara'; }
 const sonMsj=f=>f.son?'Son mesaj '+trh(f.son.t):'Mesaj gitmedi';
 function panoCiz(fs,o){ try{ kisCiz(); }catch(e){} try{ aktCiz(); }catch(e){} const {c,cf,gNac,gTas,oran}=o, tum=fs.reduce((a,f)=>a+f.nums.length,0);
-  if(window.dsDuvar){ const TN={red:'k',kim:'s',edvt:'s',sif:'a',akt:'m',tas:'m',fat:'a',edvd:'s',devh:'a',ds:'y',nac:'y'}, KISA={kim:'Kimlik',edvt:'e-Devlet Onayı',sif:'Tarih ve Şifre',akt:'Aktivasyon',fat:'Devir Faturası',edvd:'Devir Onayı',red:'Ret Aldı',ds:'Dijital Santral'}, SR=['tas','red','kim','edvt','sif','akt','nac','fat','edvd','devh','ds'], K={};
+  if(window.dsDuvar){ const GIT={tas:'tasinacak',edvt:'edvt',kim:'kimlik',sif:'t_sif',edvd:'edvd',fat:'fatura',devh:'devir',nac:'nac'}, TN={kalacak:'b',red:'k',kim:'s',edvt:'s',sif:'a',akt:'m',tas:'m',fat:'a',edvd:'s',devh:'a',ds:'y',nac:'y'}, KISA={kalacak:'Can Telekom\'da Kalacak',kim:'Kimlik',edvt:'e-Devlet Onayı',sif:'Tarih ve Şifre',akt:'Aktivasyon',fat:'Devir Faturası',edvd:'Devir Onayı',red:'Ret Aldı',ds:'Dijital Santral'}, SR=['tas','red','kim','edvt','sif','akt','nac','fat','edvd','devh','ds','kalacak'], K={};
     fs.forEach(f=>f.nums.forEach(n=>{ const r=SIRA.find(([k])=>numUy(n,k)); if(r&&TN[r[0]]) (K[r[0]]=K[r[0]]||[]).push([f,n]); }));
-    const h=window.dsDuvar('Numaralar Hangi Adımda?','Her kare bir numara; kareye basınca firma açılır',SR.filter(k=>K[k]||['tas','edvt','akt','nac'].includes(k)).map(k=>{ const L=K[k]||[]; return {ad:KISA[k]||SIRA.find(x=>x[0]===k)[1],alt:L.length+' numara',ton:TN[k],kare:L.map(([f,n])=>[TN[k],baslikAd(f)+' · '+fmtNo(n.no),'data-t2mus="'+esc(f.id)+'"']),dip:new Set(L.map(x=>x[0].id)).size+' firma'}; }),[['m','İşlemde'],['s','Onay Bekliyor'],['a','Bilgi Bekliyor'],['k','Ret'],['y','Taşındı']]); if($('t2Adim').dsH!==h){ $('t2Adim').dsH=h; $('t2Adim').innerHTML=h; } }
+    const h=window.dsDuvar('Numaralar Hangi Adımda?','Her kare bir numara; kareye basınca firma açılır',SR.filter(k=>K[k]||['tas','edvt','akt','nac'].includes(k)).map(k=>{ const L=K[k]||[]; return {ad:KISA[k]||SIRA.find(x=>x[0]===k)[1],alt:L.length+' numara',ton:TN[k],git:GIT[k]&&L.length?'data-t2git="'+GIT[k]+'"':'',kare:L.map(([f,n])=>[TN[k],baslikAd(f)+' · '+fmtNo(n.no),'data-t2mus="'+esc(f.id)+'"']),dip:new Set(L.map(x=>x[0].id)).size+' firma'}; }),[['m','İşlemde'],['s','Onay Bekliyor'],['a','Bilgi Bekliyor'],['k','Ret'],['y','Taşındı']]); if($('t2Adim').dsH!==h){ $('t2Adim').dsH=h; $('t2Adim').innerHTML=h; } }
   $('kTop').textContent=fs.length; $('kTopN').textContent=numaraY(tum);
   $('kNac').textContent=fs.filter(f=>f.nums.some(n=>n.a==='nac')).length; $('kNacN').textContent=numaraY(gNac);
   $('kTas').textContent=fs.filter(f=>f.nums.some(n=>n.a==='tasinacak')).length; const tasOp={}; fs.forEach(f=>f.nums.forEach(n=>{ if(n.a==='tasinacak'){ const k=OPAD[n.op]||n.op||'Operatör Yok'; tasOp[k]=(tasOp[k]||0)+1; } }));
@@ -2045,7 +2046,7 @@ function katSay(){ const s=(...k)=>new Set(k.flatMap(x=>KSAY[x]||[])).size, set=
   let nac=0; try{ nac=nacDevBekleyen().length+aktListe().filter(f=>!aktGitti(f)).length; }catch(e){}
   set('nac',nac); set('bil',s('bil','ret')); set('onay',s('edv','eo')); set('evrak',s('kim','ikm','tel')); set('kis',s('uy','km','am'));
   // What waits, written under each closed heading
-  const n=k=>(KSAY[k]||[]).length, g=k=>HLIST[k]?HLIST[k].liste.length-n(k):0, yaz=(id,L)=>{ const e=$('kt_'+id); if(e) e.textContent=L.filter(Boolean).join(' · ')||'Bekleyen yok'; }, x=(s,ad)=>s?s+' '+ad:'';
+  const n=k=>(KSAY[k]||[]).length, g=k=>HLIST[k]?HLIST[k].liste.length-n(k):0, yaz=(id,L)=>{ const e=$('kt_'+id), d=L.filter(Boolean).join(' · '); if(e){ e.textContent=d||'Bekleyen yok'; const k=e.closest('.kat'); if(k) k.classList.toggle('t2-bos',!d); } }, x=(s,ad)=>s?s+' '+ad:'';
   let dv=0, kn=0, ak=0; try{ dv=nacDevBekleyen().length; kn=Object.values(NAC).filter(k=>k&&k.durum!=='yok'&&k.k.length&&!k.gizle).length; ak=aktListe().filter(f=>!aktGitti(f)).length; }catch(e){}
   yaz('nac',[x(dv,'devir onayı'),x(kn,'kontrol edilecek posta'),x(ak,'aktivasyon bildirimi')]); yaz('bil',[x(n('ret'),'ret bilgisi'),x(n('bil'),'firma bekliyor'),x(g('bil'),'firmaya gönderildi')]); yaz('onay',[x(n('edv'),'e-Devlet onayı'),x(n('eo'),'eksik onay')]);
   yaz('evrak',[x(n('kim'),'kimlik'),x(n('ikm'),'ikametgah'),x(n('tel'),'telefonu eksik')]); yaz('kis',[x(n('uy'),'uyarı'),x(n('km'),'kısıtlandı mesajı'),x(n('am'),'açıldı mesajı'),x(all().filter(f=>f.kd==='acilacak').length,'açılacak')]);

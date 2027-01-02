@@ -10,8 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=261">
-<script src="moduller.js?v=261"></script>
+<link rel="stylesheet" href="kalip.css?v=262">
+<script src="moduller.js?v=262"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2039,7 +2039,7 @@ function firma() {
       <h1>${esc(m.ad)}</h1>
       <div class="kim"><span class="pf-et ${m.durum === 'aktif' ? 'iyi' : 'kotu'}">${m.durum === 'aktif' ? 'Aktif' : 'Pasif'}</span><span>${[no(m), SK[m.sektor], m.il ? esc(m.il) + (m.ilce ? ' / ' + esc(m.ilce) : '') : '', yil != null ? (yil < 1 ? 'Bu yıl müşteri oldu' : yil + ' yıllık müşteri') : ''].filter(Boolean).join(' · ')}</span></div>
       <div class="kim">${kisiler[0] ? `<span><b>${esc(kisiler[0].ad)}</b>${kisiler[0].gorev ? ' · ' + esc(kisiler[0].gorev) : ''}</span>` : `<span>${yok} Yetkili</span>`}${cep ? `<span>${telYaz(cep.deger)}</span>` : ''}${mail ? `<span>${esc(mail.deger)}</span>` : ''}</div></div></div>
-    <div class="pf-ak">${cep ? `<a class="ds-dugme" href="tel:+${esc(cep.deger)}">Ara</a>` : ''}${wa ? `<a class="ds-dugme" href="https://wa.me/${esc(wa.deger)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${mail ? `<a class="ds-dugme" href="mailto:${esc(mail.deger)}">E-posta</a>` : ''}${para() && /^https:\/\//.test(m.parasut_url || '') ? `<a class="ds-dugme" href="${esc(m.parasut_url)}" target="_blank" rel="noopener">Paraşüt</a>` : ''}${(S.rol === 'muhasebe' ? [] : KD).map((fn) => { try { return fn(m) || ''; } catch { return ''; } }).join('')}${S.rol !== 'vpn' ? `<button class="ds-dugme ana" data-duz="${id}">Düzenle</button>` : ''}</div></div>
+    <div class="pf-ak">${cep ? `<a class="ds-dugme" href="tel:+${esc(cep.deger)}">Ara</a>` : ''}${wa ? `<a class="ds-dugme" href="https://wa.me/${esc(wa.deger)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${mail ? `<a class="ds-dugme" href="mailto:${esc(mail.deger)}">E-posta</a>` : ''}${para() && /^https:\/\//.test(m.parasut_url || '') ? `<a class="ds-dugme" href="${esc(m.parasut_url)}" target="_blank" rel="noopener">Paraşüt</a>` : ''}${(S.rol === 'muhasebe' ? [] : KD).map((fn) => { try { return fn(m) || ''; } catch { return ''; } }).join('')}${S.rol !== 'vpn' ? `<button class="ds-dugme ana" data-duz="${id}">Düzenle</button>` : ''}<button type="button" class="ds-dugme t2-dg" data-t2dg>Diğer</button></div></div>
     <div class="et">${uy.map(([c, x]) => `<span class="pf-et ${c}">${esc(x)}</span>`).join('')}</div></div>
 
   <section class="ds-serit pf-4">
@@ -2305,7 +2305,7 @@ document.addEventListener('click', (e) => { const k = e.target.closest('[data-cy
 document.addEventListener('change', (e) => { const b = e.target.closest('[data-adsecs]'); if (!b) return; e.stopPropagation(); if (!b.value) return; const i = b.closest('.pf-mfs')?.querySelector('[data-omodel]') || b.closest('form, .dlg')?.querySelector('[name=model], #cbM'); if (i) { i.value = b.value; i.dispatchEvent(new Event('change', { bubbles: true })); i.focus(); } });
 document.addEventListener('click', (e) => {
   const srb = e.target.closest('th[data-sr]'); if (srb && !srb.closest('dialog')) { const k = srb.dataset.sr; S.sr = S.sr && S.sr.k === k ? (S.sr.y > 0 ? { k, y: -1 } : null) : { k, y: 1 }; return ciz(); }
-  const t = e.target.closest('[data-cata],[data-csil],[data-sngoster],[data-snduz],[data-duz],[data-cekle],[data-notekle],[data-sek],#lsXls,#btnYeni2,[data-v],[data-git],[data-m],[data-c],[data-ck],[data-ek],[data-kf],[data-bes],[data-bat],#cYeni,#cFoto,#btnYeni'); if (!t || t.closest('dialog')) return;
+  const t = e.target.closest('[data-t2dg],[data-cata],[data-csil],[data-sngoster],[data-snduz],[data-duz],[data-cekle],[data-notekle],[data-sek],#lsXls,#btnYeni2,[data-v],[data-git],[data-m],[data-c],[data-ck],[data-ek],[data-kf],[data-bes],[data-bat],#cYeni,#cFoto,#btnYeni'); if (!t || t.closest('dialog')) return;
   if (t.id === 'lsXls') return excel();
   if (t.dataset.cata) return Isler.stokAta(t.dataset.cata);
   if (t.dataset.csil) return cihazSil(t.dataset.csil);
@@ -2316,6 +2316,7 @@ document.addEventListener('click', (e) => {
   if (t.dataset.bat != null) return bekleyen(Number(t.dataset.bat), true).catch(hata);
   if (t.dataset.kf) { S.kf = t.dataset.kf; return ciz(); }
   if (t.id === 'btnYeni' || t.id === 'btnYeni2') return kart(null);
+  if (t.dataset.t2dg != null) return t.parentElement.classList.add('ac');
   if (t.dataset.sngoster) return santralGoster(t.dataset.sngoster);
   if (t.dataset.snduz) return santralDuzenle(t.dataset.snduz);
   if (t.dataset.duz) return kart(t.dataset.duz);
