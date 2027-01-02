@@ -103,12 +103,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=267"></script>
+<script src="moduller.js?v=268"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=267">
+<link rel="stylesheet" href="kalip.css?v=268">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -4124,7 +4124,7 @@ function kgIst(){ const v=$('vIst'); if(!v||v.hidden||!loaded||!window.dsKare) r
 /* Faturası Kesilecekler (decision 985): sold and not invoiced yet. A list of its own: the amount never goes into a firm's debt, which comes from Paraşüt once the invoice is cut. */
 let KS=null, ksAl=0, ksHata=''; BOLUM.kesilecek='Faturası Kesilecekler';
 const KSD={suruyor:['İş Sürüyor','y','İş sırası gelince fatura kesilir'],kesilecek:['Fatura Kesilecek','s','Sırası geldi, faturası yok'],bekliyor:['Ödeme Bekleniyor','m','Fatura kesildi, ödenmedi'],yenileme:['Yenileme Yaklaşıyor','a','Yıllık sözleşmesi bitiyor']};
-async function ksGetir(zorla){ if(!window.dsKesilecek||(!zorla&&Date.now()-ksAl<12e4)) return; ksAl=Date.now(); try{ KS=await window.dsKesilecek(); ksHata=''; ksYillik(); if(gorunum==='ozet') render(); }catch(e){ ksHata=e&&e.code==='permission_denied'?'Bu listeyi yalnız yönetici ve muhasebe görür.':'Liste alınamadı. Biraz sonra yeniden deneyin.'; } ksCiz(); }
+async function ksGetir(zorla){ if(!window.dsKesilecek||(!zorla&&Date.now()-ksAl<2e4)) return; ksAl=Date.now(); try{ KS=await window.dsKesilecek(); ksHata=''; ksYillik(); if(gorunum==='ozet') render(); }catch(e){ ksHata=e&&e.code==='permission_denied'?'Bu listeyi yalnız yönetici ve muhasebe görür.':'Liste alınamadı. Biraz sonra yeniden deneyin.'; } ksCiz(); }
 // A firm that bought for a year is marked "Yıllık" once per offer, so a mark changed by hand afterwards stays.
 function ksYillik(){ if(!loaded||!KS) return; (KS.yillik||[]).forEach(y=>{ const m=all().find(x=>y.vkn&&y.vkn.length>=10&&vNo(x)===y.vkn)||all().find(x=>nz(x.ad)===nz(y.ad)); if(m&&(m.gelirTur||{}).tkl!==y.id) write(m.cid,{m:{[m.id]:{gelirTur:{tur:'yillik',tkl:y.id}}}}); }); }
 // the sentence on Genel Bakış: what is not invoiced yet, apart from the debt
@@ -4140,6 +4140,7 @@ function ksCiz(){ const v=$('vKes'); if(!v||v.hidden) return; const L=(KS&&KS.sa
   $('ksL').innerHTML=!KS?'<div class="empty" style="padding:28px;text-align:center">'+(ksHata||'Liste yükleniyor…')+'</div>':'<table class="tbl"><thead><tr><th>Firma</th><th>Ne Satıldı</th><th>Ne Zamandır</th><th class="n">Tutar (KDV Dahil)</th><th class="okh"></th></tr></thead><tbody>'+(L.length?['kesilecek','bekliyor','yenileme','suruyor'].map(k=>{ const l=L.filter(x=>x.durum===k); return l.length?'<tr class="ds-tlg"><td colspan="5"><div><b>'+KSD[k][0]+'</b><span>'+KSD[k][2]+'</span></div></td></tr>'+l.map(x=>sat(x,k)).join(''):''; }).join(''):'<tr class="bos"><td colspan="5" class="empty">Faturası kesilecek iş yok.</td></tr>')+'</tbody></table>'; }
 $('vKes').addEventListener('click',async e=>{ const b=e.target.closest('[data-kst]'); if(b){ b.disabled=true; const k=b.dataset.kst; try{ await window.dsKesildi(k); await ksGetir(true); toast('Listeden çıkarıldı','Geri Al',async()=>{ await window.dsKesildi(k,true); ksGetir(true); }); }catch(x){ b.disabled=false; toast('Kaydedilemedi'); } return; }
   const r=e.target.closest('[data-ksis]'); if(r) try{ window.parent.dsIsGit('dsIsKart',r.dataset.ksis); }catch(x){} });
+addEventListener('focus',()=>{ if(loaded&&gorunum==='kesilecek') ksGetir(Date.now()-ksAl>3e3); }); // an amount just written on a job card shows at once
 $('vKes').addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.matches('tr[data-ksis]')) e.target.click(); });
 { const _rk2=render; render=function(){ _rk2.apply(this,arguments); if(!loaded) return; if(gorunum==='kesilecek') ksCiz(); ksGetir(); }; }
 /*OT-JS*/
