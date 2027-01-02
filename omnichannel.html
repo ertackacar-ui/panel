@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dijital Santral Omnichannel </title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=263">
+<link rel="stylesheet" href="kalip.css?v=264">
 <meta name="robots" content="noindex,nofollow">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>window.OMNI_CANLI=true</script>
@@ -1201,9 +1201,41 @@ dialog.o-dlg::backdrop{background:rgba(0,0,0,.45)}
 /* the link to the customer's other open topics goes to the next line instead of being cut */
 .o-gb.o-gb p:has(.o-lnk) { white-space: normal; }
 
+/* ---------- TEMA 2 (decision 982): the inbox is one calm sheet. List and conversation share a frame, rows are cut by day, messages are not boxed, and nothing is said twice. Tema 1 keeps the earlier look ---------- */
+.t2-av{display:none}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-ana{gap:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-ana>.o-pan{border:0!important;border-radius:0!important;box-shadow:none!important;background:none}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-kn .yok,:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-kn.tek{display:none}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-kn .o-kb{flex:0 1 48px}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-sl{padding:0 8px 12px}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .t2-gr{padding:14px 12px 6px;font:500 13px/18px var(--sans);color:var(--muted)}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-sat.o-sat{padding:10px 12px}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-sat.o-sat::before{display:none}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-sat.o-sat>.o-ki{position:relative;overflow:visible;border-radius:10px;background:var(--idle-soft);color:var(--muted)}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-sat .t2-av{display:block;font:500 13px/18px var(--sans);color:var(--fg)}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-sat>.o-ki>.o-i{display:none}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-sat:not([data-kc="eposta"])>.o-ki>.o-i{display:block;box-sizing:content-box;position:absolute;right:-5px;bottom:-5px;width:12px;height:12px;padding:3px;border-radius:50%;background:var(--surface);color:var(--kc,var(--kr))}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-gb{border-bottom:0;padding-bottom:6px}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-oz5{padding:0 24px 12px;gap:4px 18px;font-size:13px;color:var(--muted)}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-oz5 .et .o-i,:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-oz5>.bos{display:none}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-oz5 strong.x,:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-oz5 strong{font-weight:500!important}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-ml.o-ml{margin:0 0 4px;border:0!important;border-radius:12px;background:none;box-shadow:none}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-ml.o-ml.biz{background:color-mix(in srgb,var(--send) 7%,var(--surface))}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-ml.o-ml>.o-mlb{background:none!important;border:0!important}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-ml .u em{display:none}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-ml.o-ml>.o-mlg{border:0;background:none;padding-top:0;padding-left:62px}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-gor .o-hzr{margin-bottom:0;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;background:color-mix(in srgb,var(--hz) 6%,var(--surface))}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-gor .o-hzr+.o-yz{margin-top:0;border-radius:0 0 14px 14px}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-hzr.bos small{display:none}
+@media (min-width:900px){:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-ana>.o-lst{border-right:1px solid var(--line)!important} :root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-hatl.o-hatl{display:none}}
+@media (max-width:899px){:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-oz5{padding:0 16px 10px} :root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-ml.o-ml>.o-mlg{padding-left:16px}}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-eo{border:0!important;background:none!important;box-shadow:none!important;padding-left:0;padding-right:0;min-height:0;color:var(--muted)} :root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-eo>.bos{display:none}
+:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-ef textarea{field-sizing:content;max-height:46vh}
+@media (max-width:899px){:root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-gb.o-gb .bt{flex:1 1 calc(100% - 52px)} :root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-gb.o-gb .br{flex:1 1 100%;padding-left:44px;justify-content:flex-start} :root:root:root[data-tema2]:is(:root,#_#_#_) .wrap .o-gb.o-gb .br>.o-menu{margin-left:auto}}
+
 </style>
 <style>.sb-act #btnYeni{display:none!important}</style>
-<script src="moduller.js?v=263" defer></script>
+<script src="moduller.js?v=264" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -1825,6 +1857,11 @@ function ciz(){ taslakAl();
   const c2=document.querySelector('.o-cg'); if(c2) c2.scrollTop=cy;
   if(od&&od!=='ara'&&$(od)&&document.activeElement!==$(od)) $(od).focus(); }
 
+// Tema 2 (decision 982): the list is cut by day, an urgent topic stands first
+const t2Mi=()=>document.documentElement.hasAttribute('data-tema2');
+const T2S=['Acil','Bugün','Dün','Bu Hafta','Daha Eski'];
+const t2Grup=x=>{ if(acilMi(x)) return 'Acil'; const t=(disMsg(x).pop()||{}).t||x.son; if(!t) return 'Daha Eski'; const g=new Date(); g.setHours(0,0,0,0); return t>=+g?'Bugün':t>=g-864e5?'Dün':t>=g-6*864e5?'Bu Hafta':'Daha Eski'; };
+new MutationObserver(()=>{ if(S.length) ciz(); }).observe(document.documentElement,{attributes:true,attributeFilter:['data-tema2']});
 function ciz0(){
   if(!S[sec]||(gorunum!=='eposta'&&!gor(S[sec]))) sec=S.findIndex(gor);
   const oku=dsay('bekleyen'), izinli=ROLLER[rol][1], s=S[sec];
@@ -1834,16 +1871,16 @@ function ciz0(){
   // the list: one row per topic
   const nF=[kutu,ilkK,turF,kis].filter(Boolean).length;
   const cip=[kutu&&['kutu','Birim: '+KUTU_AD[kutu]],ilkK&&['ilk','İlk Temas: '+KAD[ilkK]],turF&&['tur','Tür: '+turF],kis&&['kis',KISA[kis][0]]].filter(Boolean);
-  const sira=S.map((x,i)=>i).filter(i=>gor(S[i])).sort((a,b)=>acilMi(S[b])-acilMi(S[a]));
-  const satirlar=sira.map(i=>{ const x=S[i], k=kimde(x), son=disMsg(x).pop()||{m:''}, sk=sonKanal(x), konu=konuAd(x), biz=son.k==='out';
+  const sira=S.map((x,i)=>i).filter(i=>gor(S[i])).sort((a,b)=>acilMi(S[b])-acilMi(S[a])||(t2Mi()?T2S.indexOf(t2Grup(S[a]))-T2S.indexOf(t2Grup(S[b])):0));
+  let t2g=''; const satirlar=sira.map(i=>{ const x=S[i], t2b=t2Mi()?t2Grup(x):'', t2h=t2b&&t2b!==t2g?`<div class="t2-gr">${t2b}</div>`:''; t2g=t2b; const k=kimde(x), son=disMsg(x).pop()||{m:''}, sk=sonKanal(x), konu=konuAd(x), biz=son.k==='out';
     const alt=[(dur===''||ara||kis)?KIMDE[k]:'',ertMi(x)?'Takip '+gunAd(x.t.ertele):''].filter(Boolean).join(' · ');
-    return `<button data-kc="${KIK[sk]||''}" class="o-sat ${biz?'biz':'mus'} ${i===sec?'sel':''}" data-i="${i}" ${i===sec?'aria-current="true"':''}><span class="o-ki" title="${KAD[sk]||sk}: ${biz?'son mesajı biz yazdık':'son mesajı müşteri yazdı'}">${kIk(sk)}</span><b>${$e(ad(x))}</b><time>${x.z}</time><span class="on">${$e(konu!=='Konu yok'?konu:KAD[sk]||'')}</span><span class="oz">${biz?'<i>Biz:</i> ':''}${$e(ozetM(son))}</span>${acilMi(x)||x.kt!=='info'||etk(x).length||alt||isOf(x)?`<span class="alt">${isOf(x)&&isOf(x).durum==='acik'?`<span class="o-rz e-sari">${$e(isOf(x).ad)}</span>`:''}${acilMi(x)?'<span class="o-rz pem">Acil</span>':''}${x.kt!=='info'?`<span class="o-rz ${KUTU_RENK[x.kt]||''}">${KUTU_AD[x.kt]||'Genel'}</span>`:''}${etPill(x)}<span>${$e(alt)}</span></span>`:''}${gecikti(x)?'<i class="o-nk gec" title="Bir günden fazla bekliyor"></i><span class="o-gizli">Bir günden fazla bekliyor</span>':x.ok?'<i class="o-nk" title="Okunmadı"></i><span class="o-gizli">Okunmadı</span>':''}</button>`; }).join('');
+    return t2h+`<button data-kc="${KIK[sk]||''}" class="o-sat ${biz?'biz':'mus'} ${i===sec?'sel':''}" data-i="${i}" ${i===sec?'aria-current="true"':''}><span class="o-ki" title="${KAD[sk]||sk}: ${biz?'son mesajı biz yazdık':'son mesajı müşteri yazdı'}"><span class="t2-av" aria-hidden="true">${$e(basHarf(ad(x)))}</span>${kIk(sk)}</span><b>${$e(ad(x))}</b><time>${x.z}</time><span class="on">${$e(konu!=='Konu yok'?konu:KAD[sk]||'')}</span><span class="oz">${biz?'<i>Biz:</i> ':''}${$e(ozetM(son))}</span>${acilMi(x)||x.kt!=='info'||etk(x).length||alt||isOf(x)?`<span class="alt">${isOf(x)&&isOf(x).durum==='acik'?`<span class="o-rz e-sari">${$e(isOf(x).ad)}</span>`:''}${acilMi(x)?'<span class="o-rz pem">Acil</span>':''}${x.kt!=='info'?`<span class="o-rz ${KUTU_RENK[x.kt]||''}">${KUTU_AD[x.kt]||'Genel'}</span>`:''}${etPill(x)}<span>${$e(alt)}</span></span>`:''}${gecikti(x)?'<i class="o-nk gec" title="Bir günden fazla bekliyor"></i><span class="o-gizli">Bir günden fazla bekliyor</span>':x.ok?'<i class="o-nk" title="Okunmadı"></i><span class="o-gizli">Okunmadı</span>':''}</button>`; }).join('');
   const kanallar=KANAL5.map(([q,l,ik])=>{ const v=!q||kanalVar(q), n=v?sayi(q):0, y=v?(q?l:'Bütün Kanallar'):l+': henüz bağlı değil'; return `<button class="o-kb ${v?'':'yok'}" aria-pressed="${kanal===q}" data-kn="${q}" data-kc="${ik}" title="${y}" aria-label="${y}${n?', '+n+' konu':''}">${IC[ik]}${n?`<em>${n}</em>`:''}</button>`; }).join('');
   const yeni=`<div class="o-menu" id="ymenu"><button class="o-ikb" data-a="ymenu" aria-haspopup="true" title="Yeni" aria-label="Yeni">${IC.arti}</button><div><button data-a="anons">${KONU_IK.Anons}Anons Formu Aç</button>${s?`<button data-a="yusuf">${SIMGE.destek}Teknik Ekibe Görev Gönder</button>`:''}</div></div>`;
   const bosYazi=kanal&&!kanalVar(kanal)?`${KAD[kanal]} henüz bağlı değil. Bağlantı kurulunca bu kanaldan gelen konular burada görünür.`:ara?'Aramaya uyan konu yok.':'Burada konu yok.';
   $('liste').innerHTML=`<div class="o-lb"><span class="o-kuyw"><select class="o-kuy" id="kuySec" aria-label="Kuyruk">${[...DURUMLAR,['md','Müşteri Değil']].map(([q,l])=>`<option value="${q}" ${q===dur?'selected':''}>${l} (${dsay(q)})</option>`).join('')}</select>${IC.asagi}</span>${yeni}<button class="o-ikb" data-cek="filtre" title="Filtreler" aria-label="Filtreler${nF?', '+nF+' filtre açık':''}">${IC.ayar}${nF?`<em>${nF}</em>`:''}</button></div>
     <label class="o-ara">${IC.ara}<span class="o-gizli">Ara</span><input class="o-ari" id="ara" type="search" placeholder="Firma, kişi veya konu ara" value="${$e(ara).replace(/"/g,'&quot;')}"></label>
-    <div class="o-kn" role="group" aria-label="Kanallar">${kanallar}</div>
+    <div class="o-kn ${KANAL5.filter(([q])=>q&&kanalVar(q)).length<2?'tek':''}" role="group" aria-label="Kanallar">${kanallar}</div>
     <div class="o-suz">${cip.map(([q,l])=>`<button data-fsil="${q}" title="Bu Filtreyi Kaldır">${$e(l)} ✕</button>`).join('')}${cip.length>1?'<button class="t" data-fsil="hepsi">Temizle</button>':''}</div>
     ${dur==='bekleyen'&&!ara&&dsay('hat')?`<button class="o-hatl" data-du="hat"><span><b>${dsay('hat')} müşteri</b> yazdığımıza cevap vermedi</span>${IC.sag}</button>`:''}
     <div class="o-sl">${satirlar||`<div class="o-bos">${bosYazi}</div>`}</div>`;
@@ -1879,9 +1916,9 @@ function sohbetCiz(s){
   if(!$('soUst')) $('sohbet').innerHTML='<div id="soUst"></div><div class="o-zc" id="msgs"></div><div id="soAlt"></div>';
   parca('soUst',`<div class="o-gb"><button class="o-ikb o-geri" data-a="geri" aria-label="Listeye Dön" title="Listeye Dön">${IC.sol}</button><div class="bt"><h2><span>${$e(ad(s))}</span><span class="o-rz ${DURUM_RENK[k]||''}">${KIMDE[k]}</span></h2><p>${$e(konu)}${mdMi(s)?' · Müşteri Değil':''}${digerAcik?` · <button class="o-lnk" data-cek="ayrinti">${digerAcik} Açık Konu Daha</button>`:''}</p></div>
     <div class="br">${isBtn(s)}<button class="o-btn" data-cek="ayrinti" title="Ayrıntılar">${IC.panel}<span>Ayrıntılar</span></button><button class="o-ikb o-genis" data-v="eposta" title="Geniş Göster" aria-label="Geniş Göster">${IC.genis}</button>${islemMenu(s)}</div></div>
-    <div class="o-oz5"><div><span class="et">${IC.kisi}Sorumlu</span><strong>${$e(sorumlu(s))}</strong></div>
+    <div class="o-oz5"><div class="${isOf(s)||s.kt!=='info'?'':'bos'}"><span class="et">${IC.kisi}Sorumlu</span><strong>${$e(sorumlu(s))}</strong></div>
       <div class="akt"><span class="et">${IC.liste}${is?$e(is.ad)+(is.toplam?` ${Math.min(is.n+1,is.toplam)} / ${is.toplam}`:''):'İş'}</span><strong>${is?isN?$e(is.bek||is.adim):'İş Tamamlandı':turYap(s).is?'Açılmadı · '+$e(turu(s)):'Açılmadı'}</strong></div>
-      <div class="${tk.gec?'gec':''}"><span class="et">${IC.takvim}Sonraki Takip</span><strong>${tk.yazi}</strong></div>
+      <div class="${tk.gec?'gec':tk.yazi==='Tarih Yok'?'bos':''}"><span class="et">${IC.takvim}Sonraki Takip</span><strong>${tk.yazi}</strong></div>
       <div><button class="o-lnk" data-cek="adim">${is?'İşi Gör':'İş Seç'}${IC.sag}</button></div></div>`);
   akisYaz(s,akis);
   parca('soAlt',serit(s)+hzSerit(s)+`<div class="o-yz ${not?'notm':''}"><div class="o-yu"><span class="kn">${not?IC.kilit:kIk(sk)}${not?'İç Not':KAD[sk]||$e(sk)}</span><span class="al">${not?'Yalnızca ekip görür, müşteriye gitmez':$e(sk==='E-Posta'?gonderen(s)+' → '+alici(s):s.kim||s.kisi||'')}</span><button class="o-icb" data-mod="${not?'yanit':'not'}" aria-pressed="${not}">${IC.kilit}İç Not</button></div>
@@ -1898,7 +1935,7 @@ function epCiz(s){
   const adL=s.adim||[], adB=adL.filter(x=>x.bitti).length, adS=adL.find(x=>!x.bitti), tk=takip(s), yaz=!['Telefon','Web Formu'].includes(s.c);
   if(!$('epUst')) $('epv').innerHTML='<div class="o-epi"><div id="epUst"></div><div class="o-epm" id="msgs"></div><div id="epAlt"></div></div>';
   parca('epUst',`<div class="o-eb"><button class="o-btn pf-geri" data-v="kutu">${IC.sol}<span>Omnichannel</span></button><h2>${$e(konuAd(s))}</h2>${firsatBtn(s)}<button class="o-btn" data-cek="ayrinti">${IC.panel}<span>Ayrıntılar</span></button><button class="o-ikb o-genis" data-v="kutu" title="Listeyle Göster" aria-label="Listeyle Göster">${IC.dar}</button>${islemMenu(s)}</div>
-    <div class="o-eo"><span>${IC.bina}<span><b>${$e(ad(s))}</b></span></span><span>${IC.kisi}<span>${$e(sorumlu(s))}</span></span><span>${IC.liste}<span>${isOf(s)?$e(isOf(s).ad+(isOf(s).adim?' · '+isOf(s).adim:'')):'İş Açılmadı'}</span></span><span class="${tk.gec?'gec':''}">${IC.takvim}<span>Takip: ${tk.yazi}</span></span><button class="o-lnk" data-cek="adim">İşi Gör ${IC.sag}</button></div>`);
+    <div class="o-eo"><span>${IC.bina}<span><b>${$e(ad(s))}</b></span></span><span>${IC.kisi}<span>${$e(sorumlu(s))}</span></span><span>${IC.liste}<span>${isOf(s)?$e(isOf(s).ad+(isOf(s).adim?' · '+isOf(s).adim:'')):'İş Açılmadı'}</span></span><span class="${tk.gec?'gec':tk.yazi==='Tarih Yok'?'bos':''}">${IC.takvim}<span>Takip: ${tk.yazi}</span></span><button class="o-lnk" data-cek="adim">İşi Gör ${IC.sag}</button></div>`);
   akisYaz(s,s.msgs.map((m,i)=>m.k==='in'||m.k==='out'?iletiKart(s,m,i):'').join(''));
   parca('epAlt',yaz?serit(s)+hzSerit(s)+`<div class="o-ey"><h3>${IC.yanit}Yanıtla</h3><span id="tasI" ${TASLAK.has(tKey(s.id,'yanit'))?'':'hidden'}>${IC.kalem}Taslak</span></div>
     <div class="o-ef"><div class="o-fr"><span>Kime</span><span>${$e(alici(s))}</span></div><div class="o-fr"><span>Kimden</span><span>${$e(gonderen(s))}</span></div>
@@ -2019,7 +2056,7 @@ const hzSerit=s=>{ if(!hzMi(s)||yazMod==='not') return ''; const h=HZ.hata.get(s
   const bas=(b,a,d='')=>`<div class="o-hzb">${HZ_YILDIZ}<span><b>${b}</b>${a?`<small>${a}</small>`:''}</span>${d}</div>`;
   if(bek) return `<div class="o-hzr bek" role="status">${bas(t?'Cevap Değiştiriliyor…':'Cevap Hazırlanıyor…','Birkaç saniye sürer')}</div>`;
   if(h) return `<div class="o-hzr">${bas('Hazır Cevap Yok',$e(h),'<button class="o-btn" data-hz="yaz">Yeniden Dene</button>')}</div>`;
-  if(!t) return `<div class="o-hzr">${bas('Hazır Cevap','Müşterinin son mailine göre taslak yazılır','<button class="o-btn" data-hz="yaz">Cevap Hazırla</button>')}</div>`;
+  if(!t) return `<div class="o-hzr bos">${bas('Hazır Cevap','Müşterinin son mailine göre taslak yazılır','<button class="o-btn" data-hz="yaz">Cevap Hazırla</button>')}</div>`;
   return `<div class="o-hzr">${bas('Hazır Cevap · '+$e(s.hz.tur),$e(s.hz.ozet),`<div class="o-hzd">${HZ_DUGME.map(([a,i])=>`<button data-hz="ist" data-ist="${i}">${a}</button>`).join('')}<button data-hz="bastan">Baştan Yaz</button>${g?'<button data-hz="geri">Öncekine Dön</button>':''}</div>`)}
     ${s.hz.eksik&&s.hz.eksik.length?`<ul class="o-hze" aria-label="Göndermeden Önce Bakın">${s.hz.eksik.map(x=>`<li>${$e(x)}</li>`).join('')}</ul>`:''}
     <form class="o-hzf" data-hzf><input id="hzIst" class="o-in" maxlength="400" autocomplete="off" aria-label="Neyi Değiştirelim?" placeholder="Neyi değiştirelim? Örn. Cuma'ya kadar hallederiz de"><button class="o-btn" type="submit">Değiştir</button>${ist&&!HZ_DUGME.some(x=>x[1]===ist)&&!HZ.kural.some(k=>k.metin===ist)?'<button type="button" class="o-btn mor" data-hz="hep" title="'+$e(ist).replace(/"/g,'&quot;')+'">Bundan Sonra Böyle Yaz</button>':''}<button type="button" class="o-ikb" data-hz="kural" title="Kalıcı İstekleriniz" aria-label="Kalıcı İstekleriniz">${IC.ayar}</button></form></div>`; };
