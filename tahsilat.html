@@ -103,12 +103,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=268"></script>
+<script src="moduller.js?v=269"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=268">
+<link rel="stylesheet" href="kalip.css?v=269">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -2964,7 +2964,7 @@ function gdKasaGun(ym){ const bu=ym===gdBugunYm(), son=bu?new Date().getDate():n
     const R=gdSatirlar(ym).filter(r=>(r.k==='deniz'||r.k==='nakit')&&r.kl!=='kaptan'&&r.t.slice(0,10)===g); G.push({g,v:k.top,gir:R.filter(r=>r.tu>0).reduce((s,r)=>s+r.tu,0),cik:R.filter(r=>r.tu<0).reduce((s,r)=>s-r.tu,0)}); }
   return G; }
 function gdKasaCizgi(G,as){ if(G.length<2) return '<div class="bos2">Seyir çizgisi ayın ikinci gününden itibaren çizilir.</div>';
-  const W=640,H=210,L=54,R=74,T=14,B=24, vs=G.map(x=>x.v), mn=Math.min(as,...vs), mx=Math.max(as,...vs), pad=(mx-mn)*0.12||mx*0.05||1, lo=mn-pad, hi=mx+pad;
+  const W=document.documentElement.hasAttribute('data-tema2')&&innerWidth>899?Math.max(560,Math.min(1500,innerWidth-340)):640,H=210,L=54,R=74,T=14,B=24, vs=G.map(x=>x.v), mn=Math.min(as,...vs), mx=Math.max(as,...vs), pad=(mx-mn)*0.12||mx*0.05||1, lo=mn-pad, hi=mx+pad;
   const X=i=>L+(W-L-R)*i/(G.length-1), Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo)), pts=vs.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' '), mi=vs.indexOf(Math.min(...vs)), kisaT=v=>Math.abs(v)>=1e6?(v/1e6).toLocaleString('tr-TR',{maximumFractionDigits:2})+' M':Math.round(v/1000)+' B';
   return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Gün gün kasa">'+
     [lo+(hi-lo)*0.15,(lo+hi)/2,hi-(hi-lo)*0.15].map(v=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+kisaT(v)+'</text>').join('')+
