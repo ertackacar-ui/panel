@@ -50,6 +50,9 @@
     put(name, { id: row.id, veri: row.veri, surum: row.surum });
     if (cols[name]) load(name); if (supheli && cols.gider) load('gider');   // its invoice list, queue and the doubtful list changed too
   };
+  // Decision 985: what is sold and not invoiced yet; read from the jobs and offers, never written into a firm's debt.
+  window.dsKesilecek = async () => { const { data, error } = await sb.rpc('tahsilat_kesilecek'); if (error) throw fail(error); return data; };
+  window.dsKesildi = async (k, geri) => { const { error } = await sb.rpc('tahsilat_kesildi_yaz', { p_k: k, p_geri: !!geri }); if (error) throw fail(error); };
   const db = {
     collection: (name) => ({ onSnapshot: (cb, err) => {
       const c = col(name), sub = [cb, err]; c.subs.add(sub); if (c.loaded) setTimeout(() => fire(c));

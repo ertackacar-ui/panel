@@ -12,7 +12,7 @@
 <!-- claude.ai's page wrapper supplies these base styles; the panel relies on them -->
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="bridge.js?v=25"></script>
+<script src="bridge.js?v=26"></script>
 <script>/* kart.js: the one mail template (decision 702), the same file the server sends with */
 // The one place the company mail design lives (decision 702): used by the server when sending and by every screen for the
 // preview (the builds inject this file into the pages, without the "export" words). One template for every mail the panel sends:
@@ -103,11 +103,11 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=266"></script>
+<script src="moduller.js?v=267"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=266">
+<link rel="stylesheet" href="kalip.css?v=267">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -1453,7 +1453,7 @@ const sonMsj=f=>f.son?'Son mesaj '+trh(f.son.t):'Mesaj gitmedi';
 function panoCiz(fs,o){ try{ kisCiz(); }catch(e){} try{ aktCiz(); }catch(e){} const {c,cf,gNac,gTas,oran}=o, tum=fs.reduce((a,f)=>a+f.nums.length,0);
   if(window.dsDuvar){ const GIT={tas:'tasinacak',edvt:'edvt',kim:'kimlik',sif:'t_sif',edvd:'edvd',fat:'fatura',devh:'devir',nac:'nac'}, TN={kalacak:'b',red:'k',kim:'s',edvt:'s',sif:'a',akt:'m',tas:'m',fat:'a',edvd:'s',devh:'a',ds:'y',nac:'y'}, KISA={kalacak:'Can Telekom\'da Kalacak',kim:'Kimlik',edvt:'e-Devlet Onayı',sif:'Tarih ve Şifre',akt:'Aktivasyon',fat:'Devir Faturası',edvd:'Devir Onayı',red:'Ret Aldı',ds:'Dijital Santral'}, SR=['tas','red','kim','edvt','sif','akt','nac','fat','edvd','devh','ds','kalacak'], K={};
     fs.forEach(f=>f.nums.forEach(n=>{ const r=SIRA.find(([k])=>numUy(n,k)); if(r&&TN[r[0]]) (K[r[0]]=K[r[0]]||[]).push([f,n]); }));
-    const h=window.dsDuvar('Numaralar Hangi Adımda?','Her kare bir numara; kareye basınca firma açılır',SR.filter(k=>K[k]||['tas','edvt','akt','nac'].includes(k)).map(k=>{ const L=K[k]||[]; return {ad:KISA[k]||SIRA.find(x=>x[0]===k)[1],alt:L.length+' numara',ton:TN[k],git:GIT[k]&&L.length?'data-t2git="'+GIT[k]+'"':'',kare:L.map(([f,n])=>[TN[k],baslikAd(f)+' · '+fmtNo(n.no),'data-t2mus="'+esc(f.id)+'"']),dip:new Set(L.map(x=>x[0].id)).size+' firma'}; }),[['m','İşlemde'],['s','Onay Bekliyor'],['a','Bilgi Bekliyor'],['k','Ret'],['y','Taşındı']]); if($('t2Adim').dsH!==h){ $('t2Adim').dsH=h; $('t2Adim').innerHTML=h; } }
+    let h=window.dsDuvar('Numaralar Hangi Adımda?','Her kare bir numara; kareye basınca firma açılır',SR.filter(k=>K[k]||['tas','edvt','akt','nac'].includes(k)).map(k=>{ const L=K[k]||[]; return {ad:KISA[k]||SIRA.find(x=>x[0]===k)[1],alt:L.length+' numara',ton:TN[k],git:GIT[k]&&L.length?'data-t2git="'+GIT[k]+'"':'',kare:L.map(([f,n])=>[TN[k],baslikAd(f)+' · '+fmtNo(n.no),'data-t2mus="'+esc(f.id)+'"']),dip:new Set(L.map(x=>x[0].id)).size+' firma'}; }),[['m','İşlemde'],['s','Onay Bekliyor'],['a','Bilgi Bekliyor'],['k','Ret'],['y','Taşındı']]); { const TL=fs.flatMap(f=>f.nums.filter(n=>n.a==='nac'&&/^\d{4}-\d\d-\d\d/.test(n.tarih||'')).map(n=>({t:String(n.tarih).slice(0,10),v:1,s:n.tip==='B'?'s':'m'}))); if(window.dsKare&&TL.length) h+=window.dsKare({id:'tasinan',bas:'NAC Telekom\'a Taşınan Numaralar',seri:{n:{ad:'Numara',lej:[['m','Kurumsal'],['s','Bireysel']],L:TL}}}); } if($('t2Adim').dsH!==h){ $('t2Adim').dsH=h; $('t2Adim').innerHTML=h; } }
   $('kTop').textContent=fs.length; $('kTopN').textContent=numaraY(tum);
   $('kNac').textContent=fs.filter(f=>f.nums.some(n=>n.a==='nac')).length; $('kNacN').textContent=numaraY(gNac);
   $('kTas').textContent=fs.filter(f=>f.nums.some(n=>n.a==='tasinacak')).length; const tasOp={}; fs.forEach(f=>f.nums.forEach(n=>{ if(n.a==='tasinacak'){ const k=OPAD[n.op]||n.op||'Operatör Yok'; tasOp[k]=(tasOp[k]||0)+1; } }));

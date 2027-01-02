@@ -12,7 +12,7 @@
 <!-- claude.ai's page wrapper supplies these base styles; the panel relies on them -->
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="bridge.js?v=25"></script>
+<script src="bridge.js?v=26"></script>
 <script>/* kart.js: the one mail template (decision 702), the same file the server sends with */
 // The one place the company mail design lives (decision 702): used by the server when sending and by every screen for the
 // preview (the builds inject this file into the pages, without the "export" words). One template for every mail the panel sends:
@@ -103,12 +103,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=266"></script>
+<script src="moduller.js?v=267"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=266">
+<link rel="stylesheet" href="kalip.css?v=267">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -1363,6 +1363,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
     <button class="nv" data-v="hatirlatma" data-k="Hatırlat" title="Hatırlatma"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span>Hatırlatma</span><em id="nvHat"></em></button>
     <button class="nv" data-v="istatistik" data-k="İstatistik" title="İstatistik"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>İstatistik</span></button>
     <button class="nv" data-v="takvim" data-k="Takvim" title="Tahsilat Takvimi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 13h2M14 13h2M8 17h2"/></svg><span>Takvim</span></button>
+    <button class="nv" data-v="kesilecek" data-k="Faturası Kesilecekler" title="Faturası Kesilecekler"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h4"/></svg><span>Faturası Kesilecekler</span></button>
 <!--OT-NAV-->
     <button class="nv" data-v="talimat" data-k="Ödeme Talimatları" title="Ödeme Talimatları"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h3"/><path d="M15 15l1.5 1.5L19 14"/></svg><span>Ödeme Talimatları</span></button>
 <!--OT-NAV-END-->
@@ -1523,6 +1524,11 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   <div class="ds-bolum kart" id="tkvKart"><h3>Tahsilat Takvimi<small id="tkvAlt">Güne dokunun, o gün ödeyen firmalar görünsün</small></h3>
     <div class="tkv-bas"><button class="ds-simge kucuk cerceve" type="button" id="tkvOnce" aria-label="Önceki Ay">‹</button><b id="tkvAy"></b><button class="ds-simge kucuk cerceve" type="button" id="tkvSonra" aria-label="Sonraki Ay">›</button><span id="tkvTop"></span></div>
     <div class="tkv" id="tkvGrid"></div><div id="tkvGun"></div></div>
+  </div>
+  <div id="vKes" style="display:flex;flex-direction:column;gap:16px" hidden>
+    <div id="t2Kes" class="t2-yerine"></div>
+    <section class="ds-serit" id="ksSerit"></section>
+    <div class="ds-tl" id="ksL"></div>
   </div>
 <!--OT-VIEW-->
   <div id="vTal" style="display:flex;flex-direction:column;gap:16px" hidden>
@@ -2156,7 +2162,7 @@ function istat(ms,o){
     '<text x="'+(X(vs.length-1)+8)+'" y="'+(Y(vs[vs.length-1])+4)+'" style="fill:var(--fg);font-weight:700">'+kisa(vs[vs.length-1])+'</text>'+
     '<text x="'+L+'" y="'+(H-5)+'">'+ks[0].slice(8)+'.'+ks[0].slice(5,7)+'</text><text x="'+(W-R)+'" y="'+(H-5)+'" text-anchor="end">'+ks[ks.length-1].slice(8)+'.'+ks[ks.length-1].slice(5,7)+'</text></svg>'; }
 let gorunum='ozet';
-const GOR={ozet:'vOzet',musteri:'vList',hatirlatma:'vHat',asistan:'vAsis',istatistik:'vIst',takvim:'vTkv',gelir:'vGel',gider:'vGid',hareket:'vGid',kz:'vGid',kasa:'vGid',butce:'vGid'};
+const GOR={kesilecek:'vKes',ozet:'vOzet',musteri:'vList',hatirlatma:'vHat',asistan:'vAsis',istatistik:'vIst',takvim:'vTkv',gelir:'vGel',gider:'vGid',hareket:'vGid',kz:'vGid',kasa:'vGid',butce:'vGid'};
 function goster(v){ const deg=gorunum!==v; gorunum=v; for(const id of new Set(Object.values(GOR))) $(id).hidden=GOR[v]!==id; if(deg) window.scrollTo(0,0); if(deg&&v==='ozet') gbCan(); document.querySelectorAll('.nv[data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v)); try{ localStorage.setItem('gorunum',v); }catch(e){} render(); }
 // the menu's filters in one drop-down beside the search box, so they are at hand when the menu is folded (decisions 534 and 922: no rows of buttons above a list)
 function suzCiz(){ const s=$('fSuz'); if(!s||document.activeElement===s) return; const op=b=>{ const f=b.dataset.sf; return f.startsWith('sk:')||b.hidden&&f!==filtre?'':'<option value="'+esc(f)+'"'+(f===filtre?' selected':'')+'>'+esc(b.querySelector('span').textContent)+' · '+b.querySelector('em').textContent+'</option>'; };
@@ -3599,7 +3605,7 @@ function istOzCiz(){ const v=$('vIst'); if(!v||v.hidden||!loaded) return; if(!gd
       // Ödeme Bildirimi WhatsApp'tan açılınca firma bu ay bildirildi sayılır (toplu listeden düşer)
       const w=e.target.closest('[data-iow]'), m=w&&find(w.dataset.iow); if(m){ const t=new Date().toLocaleString('sv-SE'); write(m.cid,{m:{[m.id]:{asama:{[aktifAdim().A.ay]:{fb:{t,k:'wa'}}},son:{t,k:'wa',n:kanalNo(m)}}}}); toast(m.ad.slice(0,40)+': Ödeme Bildirimi açıldı.'); } }); }
   const kutu=(ad,deger,alt,renk,git)=>'<'+(git?'button type="button" data-iog="'+git+'"':'div')+' class="ds-kutu"><span>'+ad+'</span><b'+(renk?' style="color:var(--'+renk+')"':'')+'>'+deger+'</b><em>'+alt+'</em></'+(git?'button':'div')+'>';
-  const bas=(b,a)=>'<h3 class="io-h">'+b+'<small>'+a+'</small></h3>';
+  const bas=(b,a)=>'<h3 class="io-h'+(b==='İş Büyüyor mu?'?' isb':'')+'">'+b+'<small>'+a+'</small></h3>';
   const kimKutu=(k,ad,deger,alt,renk)=>'<button type="button" data-iol="'+k+'" aria-expanded="'+(ioKim===k)+'" title="Firmaları Göster" class="ds-kutu'+(ioKim===k?' sec':'')+'"><span>'+ad+'</span><b'+(renk?' style="color:var(--'+renk+')"':'')+'>'+deger+'</b><em>'+alt+'</em></button>';
   let h='';
   if(gdYuklu&&GDA.devir){ const x=ybTahmin();
@@ -4082,7 +4088,7 @@ function sadeMenu(){
   // Genel Bakış: one sentence that answers "where do we stand"
   const cumle=()=>{ const v=document.getElementById('vOzet'); if(!v) return; let p=document.getElementById('tzCumle'); if(!p){ p=document.createElement('p'); p.id='tzCumle'; p.className='tz-cumle'; const a=document.getElementById('araKart'); a?a.before(p):v.prepend(p); }
     const n=parseInt(T('sTopN'))||0, b=parseInt(T('sOdBN'))||0, hf=parseInt(T('sOdHN'))||0, bk=parseInt(T('kBek'))||0; if(T('sTop')==='–') return;
-    const h=(n?'<b>'+n+' firmadan '+esc(T('sTop'))+' TL</b> alacağınız var. ':'Açık alacağınız yok. ')+(b?'Bugün <b>'+b+' firma '+esc(T('sOdB'))+' TL</b> ödedi':'Bugün henüz ödeme işlenmedi')+(hf>b?', bu hafta toplam <b>'+esc(T('sOdH'))+' TL</b> geldi':'')+'.'+(bk?' Hatırlatma bekleyen <b>'+bk+' firma</b> var.':'');
+    const h=(n?'<b>'+n+' firmadan '+esc(T('sTop'))+' TL</b> alacağınız var. ':'Açık alacağınız yok. ')+(b?'Bugün <b>'+b+' firma '+esc(T('sOdB'))+' TL</b> ödedi':'Bugün henüz ödeme işlenmedi')+(hf>b?', bu hafta toplam <b>'+esc(T('sOdH'))+' TL</b> geldi':'')+'.'+(bk?' Hatırlatma bekleyen <b>'+bk+' firma</b> var.':'')+(window.ksCumle?window.ksCumle():'');
     if(p.dataset.h!==h){ p.dataset.h=h; p.innerHTML=h; } };
   // the screen name stands in the top row; the same name under it is not written twice (Sade)
   const adlar=()=>W.querySelectorAll('.gd-ust h2,.ihead h2').forEach(h=>h.classList.toggle('ayni',m(h)===T('sbT')));
@@ -4106,6 +4112,36 @@ function sadeMenu(){
   let is=false; const calis=()=>{ if(is) return; is=true; try{ kur(); }catch(e){ console.error('temiz',e); } G.takeRecords(); is=false; };
   const G=new MutationObserver(calis); G.observe(W,{childList:true,subtree:true,characterData:true}); new MutationObserver(calis).observe(document.documentElement,{attributes:true,attributeFilter:['data-sade']}); calis(); })();
 /*GD-JS-END*/
+/* İstatistik in Tema 2 (decision 987): four figures and the square chart. Money in: payments recorded in the panel. Money out: what left the accounts, only for who may see the expenses. */
+function kgIst(){ const v=$('vIst'); if(!v||v.hidden||!loaded||!window.dsKare) return; let el=$('t2Ist'); if(!el){ el=document.createElement('div'); el.id='t2Ist'; el.className='t2-yerine'; v.querySelector('.ihead').after(el); }
+  const ms=all(), L=tahsilatlar(ms).map(e=>({t:String(e.t).slice(0,10),v:Number(e.tutar)||0,s:e.yontem==='eft'?'m':e.yontem==='kk'?'s':'y'})), gv=gdYuklu&&GDA.devir, G=[]; if(gv) for(let m=gdAyEkle(gdBugunYm(),-11);m<=gdBugunYm();m=gdAyEkle(m,1)) if(m>=GD_BAS_AY) ybKalemler(m).forEach(x=>{ const s={santral:'m',banka:'a',aile:'s'}[x.kova]; if(s&&x.t&&x.v>0) G.push({t:String(x.t).slice(0,10),v:x.v,s}); });
+  const bu=gdBugunYm(), gc=gdAyEkle(bu,-1), g=new Date().toLocaleDateString('sv-SE').slice(8,10), ay=(A,m,s)=>A.filter(x=>x.t.slice(0,7)===m&&(!s||x.t.slice(8,10)<=g)).reduce((t,x)=>t+x.v,0), haf=A=>Array.from({length:9},(_,i)=>{ const b=new Date(Date.now()-(8-i)*6048e5).toLocaleDateString('sv-SE'), a=new Date(Date.now()-(9-i)*6048e5).toLocaleDateString('sv-SE'); return A.filter(x=>x.t>a&&x.t<=b).reduce((t,x)=>t+x.v,0); });
+  const br=ms.filter(m=>Number(m.borc)>0&&!m.barter), T=n=>ybTl(n)+' TL', gz=n=>gizli?'••••':T(n), kar=[{ad:'Bu Ay Gelen',deger:gz(ay(L,bu)),mini:haf(L),alt:'Geçen ay bugüne kadar '+gz(ay(L,gc,1))}]; if(gv) kar.push({ad:'Bu Ay Giden',deger:gz(ay(G,bu)),mini:haf(G),alt:'Geçen ay bugüne kadar '+gz(ay(G,gc,1))});
+  kar.push({ad:'Açık Alacak',deger:gz(br.reduce((t,m)=>t+Number(m.borc),0)),alt:br.length+' firma ödemedi'}); if(gv) kar.push({ad:'Kasada Olan',deger:gz(ybTahmin().kasa),alt:'Banka, vadeli ve nakit'});
+  const seri={gel:{ad:'Gelen',lej:[['m','EFT / Havale'],['s','Kredi Kartı'],['y','Diğer']],L}}; if(G.length) seri.gid={ad:'Giden',lej:[['m','İşletme'],['a','Kart ve Kredi'],['s','Aile']],L:G};
+  const h=window.dsKareKart(kar)+window.dsKare({id:'para',bas:'Para Takibi',para:1,gizli,seri}); if(el.dsH!==h){ el.dsH=h; el.innerHTML=h; } }
+{ const _rk3=render; render=function(){ _rk3.apply(this,arguments); if(gorunum==='istatistik') kgIst(); }; }
+/* Faturası Kesilecekler (decision 985): sold and not invoiced yet. A list of its own: the amount never goes into a firm's debt, which comes from Paraşüt once the invoice is cut. */
+let KS=null, ksAl=0, ksHata=''; BOLUM.kesilecek='Faturası Kesilecekler';
+const KSD={suruyor:['İş Sürüyor','y','İş sırası gelince fatura kesilir'],kesilecek:['Fatura Kesilecek','s','Sırası geldi, faturası yok'],bekliyor:['Ödeme Bekleniyor','m','Fatura kesildi, ödenmedi'],yenileme:['Yenileme Yaklaşıyor','a','Yıllık sözleşmesi bitiyor']};
+async function ksGetir(zorla){ if(!window.dsKesilecek||(!zorla&&Date.now()-ksAl<12e4)) return; ksAl=Date.now(); try{ KS=await window.dsKesilecek(); ksHata=''; ksYillik(); if(gorunum==='ozet') render(); }catch(e){ ksHata=e&&e.code==='permission_denied'?'Bu listeyi yalnız yönetici ve muhasebe görür.':'Liste alınamadı. Biraz sonra yeniden deneyin.'; } ksCiz(); }
+// A firm that bought for a year is marked "Yıllık" once per offer, so a mark changed by hand afterwards stays.
+function ksYillik(){ if(!loaded||!KS) return; (KS.yillik||[]).forEach(y=>{ const m=all().find(x=>y.vkn&&y.vkn.length>=10&&vNo(x)===y.vkn)||all().find(x=>nz(x.ad)===nz(y.ad)); if(m&&(m.gelirTur||{}).tkl!==y.id) write(m.cid,{m:{[m.id]:{gelirTur:{tur:'yillik',tkl:y.id}}}}); }); }
+// the sentence on Genel Bakış: what is not invoiced yet, apart from the debt
+window.ksCumle=()=>{ const k=((KS&&KS.satir)||[]).filter(x=>x.durum==='kesilecek'), t=k.reduce((a,x)=>a+(Number(x.tutar)||0),0); return k.length?' Ayrıca <b>'+k.length+' işin</b> faturası kesilecek'+(t?' (<b>'+esc(tl(t))+' TL</b>)':'')+'.':''; };
+const ksGun=t=>Math.floor((new Date(new Date().toDateString())-new Date(new Date(t).toDateString()))/864e5), ksTr=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
+const ksNe=x=>{ const g=ksGun(x.t); return x.durum==='yenileme'?(g<0?-g+' gün sonra bitiyor':g?g+' gün önce bitti':'bugün bitiyor'):x.durum==='bekliyor'?(x.vade?'son ödeme '+ksTr(x.vade):'fatura kesildi'):x.durum==='suruyor'?'':x.odendi?'ödendi, faturası kesilmedi':x.taslak?'taslağı hazır':g>0?g+' gündür bekliyor':'bugün'; };
+function ksCiz(){ const v=$('vKes'); if(!v||v.hidden) return; const L=(KS&&KS.satir)||[], G=Object.keys(KSD).map(k=>[k,L.filter(x=>x.durum===k)]).filter(([k,l])=>l.length||k==='kesilecek'||k==='bekliyor'), top=l=>l.reduce((s,x)=>s+(Number(x.tutar)||0),0);
+  const h=KS&&window.dsDuvar?window.dsDuvar('Satılan İşin Parası Nerede?','Her kare bir iş; bu tutarlar borç toplamına eklenmez',G.map(([k,l])=>({ad:KSD[k][0],alt:l.length+(k==='yenileme'?' firma':' iş'),ton:KSD[k][1],kare:l.map(x=>[KSD[k][1],x.ad]),dip:top(l)?tl(top(l))+' TL':''}))):'';
+  if($('t2Kes').dsH!==h){ $('t2Kes').dsH=h; $('t2Kes').innerHTML=h; }
+  $('ksSerit').innerHTML=G.map(([k,l])=>'<div class="ds-kutu"><span>'+KSD[k][0]+'</span><b>'+(top(l)?tl(top(l))+' TL':l.length)+'</b><em>'+l.length+(k==='yenileme'?' firma':' iş')+'</em></div>').join('');
+  const bh=x=>esc(String(x.ad||'').replace(/[^\p{L} ]/gu,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join(''));
+  const sat=(x,k)=>'<tr'+(x.is_id?' data-ksis="'+esc(x.is_id)+'" tabindex="0"':'')+'><td class="fa"><span class="pf-av" aria-hidden="true">'+bh(x)+'</span><span><b>'+esc(x.ad)+'</b><small>'+esc(x.is_ad||'')+'</small></span></td><td class="tb">'+(esc(x.ne||'')||'<small>Yazılmamış</small>')+'</td><td class="te">'+(ksNe(x)?'<span'+(k==='kesilecek'&&ksGun(x.t)>7?' class="gec"':'')+'>'+ksNe(x)+'</span>':'')+(x.no?'<small style="display:block" data-ham>'+esc(x.no)+'</small>':'')+'</td><td class="ay n"><b>'+(x.tutar?tl(x.tutar)+' TL':x.eski?tl(x.eski)+' TL':'Tutar Yok')+'</b>'+(x.eski?'<small>geçen yılın tutarı</small>':x.taksit?'<small>'+x.taksit+' taksit</small>':'')+(x.is_id?'':'<button type="button" class="ds-dugme kucuk" data-kst="'+esc(x.k)+'">'+(k==='yenileme'?'Yenilendi':'Faturası Kesildi')+'</button>')+'</td><td class="okh">'+(x.is_id?'<i class="ok" aria-hidden="true"></i>':'')+'</td></tr>';
+  $('ksL').innerHTML=!KS?'<div class="empty" style="padding:28px;text-align:center">'+(ksHata||'Liste yükleniyor…')+'</div>':'<table class="tbl"><thead><tr><th>Firma</th><th>Ne Satıldı</th><th>Ne Zamandır</th><th class="n">Tutar (KDV Dahil)</th><th class="okh"></th></tr></thead><tbody>'+(L.length?['kesilecek','bekliyor','yenileme','suruyor'].map(k=>{ const l=L.filter(x=>x.durum===k); return l.length?'<tr class="ds-tlg"><td colspan="5"><div><b>'+KSD[k][0]+'</b><span>'+KSD[k][2]+'</span></div></td></tr>'+l.map(x=>sat(x,k)).join(''):''; }).join(''):'<tr class="bos"><td colspan="5" class="empty">Faturası kesilecek iş yok.</td></tr>')+'</tbody></table>'; }
+$('vKes').addEventListener('click',async e=>{ const b=e.target.closest('[data-kst]'); if(b){ b.disabled=true; const k=b.dataset.kst; try{ await window.dsKesildi(k); await ksGetir(true); toast('Listeden çıkarıldı','Geri Al',async()=>{ await window.dsKesildi(k,true); ksGetir(true); }); }catch(x){ b.disabled=false; toast('Kaydedilemedi'); } return; }
+  const r=e.target.closest('[data-ksis]'); if(r) try{ window.parent.dsIsGit('dsIsKart',r.dataset.ksis); }catch(x){} });
+$('vKes').addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.matches('tr[data-ksis]')) e.target.click(); });
+{ const _rk2=render; render=function(){ _rk2.apply(this,arguments); if(!loaded) return; if(gorunum==='kesilecek') ksCiz(); ksGetir(); }; }
 /*OT-JS*/
 /* Ödeme Talimatları (Modül 7). Durum: talimat/durum {dur, f:{firmaId:{d,gun,dt,kt,s4,banka,atla,hata,ht}}}; çekimler: talimat/cekim-YYYY-MM {l:{k:{f,t,tu,d,n}}}.
    d: bekliyor | kart | eft | hata | cik  (kayıt yoksa "davet gönderilecek"). Kart anahtarları burada YOK; yalnız sunucudaki kilitli tabloda durur. */

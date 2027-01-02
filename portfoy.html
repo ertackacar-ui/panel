@@ -10,8 +10,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2">
 <link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=266">
-<script src="moduller.js?v=266"></script>
+<link rel="stylesheet" href="kalip.css?v=267">
+<script src="moduller.js?v=267"></script>
 <title>DS Portföy</title>
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
@@ -2605,7 +2605,7 @@ const Isler = (() => {
     const G = HG, siz = G[0][1], gec = siz.filter((i) => gunSay(i) > 2).length, dg = G.slice(1), pano = duzen() === 'pano', kap = S.is.filter((i) => i.durum !== 'acik').sort((a, b) => String(b.olusturma).localeCompare(String(a.olusturma)));
     if (S.dzk !== 'hepsi' && !G.some(([k]) => k === S.dzk)) S.dzk = 'siz'; const GS = S.dzt ? G.filter(([k]) => TK[S.dzt](k)) : G, sec = S.dzt ? '' : S.dzk || 'siz', L = S.dzt ? GS.flatMap(([k, l]) => l.map((i) => [i, k])) : sec === 'hepsi' ? G.flatMap(([k, l]) => l.map((i) => [i, k])) : G.find(([k]) => k === sec)[1].map((i) => [i, sec]);
     const satir = (i, k) => { const ad = adimlar(i.id), ak = aktifAdim(i.id), n = gunSay(i); return { oz: `data-iskart="${i.id}"`, ad: isFirma(i), alt: esc(i.baslik), et: `${i.durum === 'acik' && n > 2 && k === 'siz' ? '<span class="pf-et e-kirmizi">Gecikti</span> ' : ''}${rozetler(i, null).trim()}`, bilgi: `<b>${esc(neYap(i, k))}</b>${dzYol(i)}`, sayi: i.durum === 'acik' ? (n ? n + ' gündür' : 'Bugün') : gunKisa(ad.map((a) => a.tamamlanma).filter(Boolean).sort().pop() || i.olusturma), sayiAlt: `Adım ${ak?.sira || ad.length} / ${ad.length}` }; };
-    const sirali = G.flatMap(([k, l]) => l.map((i) => [i, k])), duvar = sirali.length ? window.dsDuvar('İşler Nerede Duruyor?', 'Her sütun bir iş, her kare bir adım', sirali.map(([i, k]) => { const ad = adimlar(i.id), ak = aktifAdim(i.id), s = k === 'siz', n = gunSay(i); return { tam: 1, ad: i.baslik, alt: esc(isFirma(i)), ton: s ? 's' : 'm', git: `data-iskart="${i.id}"`, kare: ad.map((x) => [x.durum !== 'bekliyor' ? 'y' : x === ak ? (s ? 's' : 'm') : 'b', x.baslik]), dip: esc(cvYeni(i) ? 'Cevap Geldi' : s ? (n > 2 ? `Sizde · ${n} gündür` : 'Sizi Bekliyor') : grAd(k)) }; }), [['y'], ['m'], ['s'], ['b']]) : '';
+    const sirali = G.flatMap(([k, l]) => l.map((i) => [i, k])), duvar = sirali.length ? window.dsDuvar('İşler Nerede Duruyor?', 'Her sütun bir iş, her kare bir adım', sirali.map(([i, k]) => { const ad = adimlar(i.id), ak = aktifAdim(i.id), s = k === 'siz', n = gunSay(i); return { tam: 1, ad: i.baslik, alt: esc(isFirma(i)), ton: s ? 's' : 'm', git: `data-iskart="${i.id}"`, kare: ad.map((x) => [x.durum !== 'bekliyor' ? 'y' : x === ak ? (s ? 's' : 'm') : 'b', x.baslik]), dip: esc(cvYeni(i) ? 'Cevap Geldi' : s ? (n > 2 ? `Sizde · ${n} gündür` : 'Sizi Bekliyor') : grAd(k)) }; }), [['y'], ['m'], ['s'], ['b']], 'kareli') : '';
     return `${sayilar(HG, kap)}${duvar}
     <div class="bar"><select class="pf-in" id="isKim" style="width:auto" aria-label="Kimde">${[['', 'Bütün Açık İşler', acik().length], ...G.map(([k, l]) => [k, grAd(k), l.length])].map(([k, l, n]) => `<option value="${esc(k)}" ${(S.isKim || '') === k ? 'selected' : ''}>${esc(l)} · ${n}</option>`).join('')}</select>${S.rol !== 'vpn' ? `${yon() ? '<button type="button" class="ds-dugme" data-kurac="">Yeni Kurulum</button>' : ''}<button type="button" class="ds-dugme ana" data-isac="">İş Aç</button>` : ''}</div>
     ${tekListe(['Firma', 'Durum', 'Şimdi Ne Oluyor', 'Ne Zamandır'], GS.filter(([k, l]) => l.length && (!S.isKim || S.isKim === k)).flatMap(([k, l]) => [{ grup: grAd(k), say: l.length + ' iş' }, ...l.map((i) => satir(i, k))]), 'Burada bekleyen iş yok.')}
