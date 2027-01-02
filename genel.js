@@ -6,7 +6,7 @@
   const GUN = `--ink: #111113; --gri: #5C5C61; --cz: #E9E9EB; --sl: #D9D9DC; --ust: #fff; --ana: linear-gradient(180deg, #3A3A3C, #0E0E10); --iki: #8E8E94; --e0: #00F5D4; --e1: #00BBF9; --e2: #4361EE; --e3: #9B5DE5; --e4: #F15BB5; --acil: #C4271B; --ed: linear-gradient(90deg, #00F5D4, #00BBF9 25%, #4361EE 50%, #9B5DE5 75%, #F15BB5); --gl: 0 1px 2px rgba(17,17,19,.05), 0 10px 24px -14px rgba(17,17,19,.18);`;
   const CSS = `
   #bugun .gn { ${GUN} color: var(--ink); display: grid; gap: 20px; font-size: 15px; line-height: 1.45; }
-  :root[data-koyu] #bugun .gn { --ink: #F4F6FB; --gri: #B6C2D6; --cz: #2A3E60; --sl: #3A4F70; --ust: #0F1C2E; --ana: linear-gradient(180deg, #fff, #D9E0EC); --iki: #8FA0BC; --e2: #6E88FF; --e3: #B07CF0; --acil: #FF8A80; --gl: none; }
+  :root[data-koyu] #bugun .gn { --ink: #F4F6FB; --gri: #B6C2D6; --cz: #2A3E60; --sl: #3A4F70; --ust: #0F1C2E; --ana: linear-gradient(180deg, #fff, #D9E0EC); --iki: #00F5D4; --e0: #00F5D4; --e1: #00F5D4; --e2: #9B5DE5; --e3: #F15BB5; --e4: #FFB3DF; --acil: #FF8A80; --gl: none; }
   :root[data-sade]:not([data-koyu]) #bugun .gn { --cz: #E6E8F1; --ana: linear-gradient(100deg, #3D5AF1, #8B45E0); --gl: 0 0 0 1px #E6E8F1, 0 12px 26px -18px rgba(47,62,140,.3); } :root[data-sade]:not([data-koyu]) #bugun .gn-m i:not(:last-child) { background: color-mix(in srgb, var(--r) 40%, #fff); }
   #bugun .gn :is(p, h1, h2, dl, dd) { margin: 0; } #bugun .gn svg { display: block; }
   .gn-ust { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; } #bugun .gn h1 { font-size: 40px; line-height: 1.08; font-weight: 700; letter-spacing: -.026em; } .gn-ust p { color: var(--gri); font-size: 16px; margin-top: 8px !important; }

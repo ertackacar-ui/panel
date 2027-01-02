@@ -37,6 +37,8 @@
     if (b && /TL|₺|•/.test(b[2])) return { ...x, by: b[2], kucuk: b[1], em: dip };
     if (c) return { ...x, by: c[1], kucuk: c[2], em: dip };
     return { ...x, by: (x.kare || []).length || '–', kucuk: alt, em: dip }; };
+  /* a tile says what it is: the browser's own hint only covered the amount */
+  document.addEventListener('mouseover', (e) => { const k = e.target.closest && e.target.closest('.ds-kutu[title], .t2-st[title], [data-kpi][title]'); if (k) k.removeAttribute('title'); }, true);
   window.dsDuvar = (bas, alt, K, lej, sinif) => { const e = kac, AD = { y: 'Bitti', m: 'Sürüyor', s: 'Sizi Bekliyor', a: 'Bekliyor', k: 'Gecikti', b: 'Başlamadı' }, H = 150, kareli = /\bkareli\b/.test(sinif || ''), dar = /\bt2-dar\b/.test(sinif || ''); DV[bas] = [bas, alt, K, lej, sinif];
     const kareKol = (x) => { const hep = x.kare || [], L = hep.length > 60 ? hep.slice(0, 59) : hep, n = L.length + (hep.length > L.length ? 1 : 0), yan = x.tam || n <= 5 ? 1 : n <= 14 ? 2 : n <= 30 ? 3 : 5, sat = Math.ceil(n / yan) || 1, h = Math.floor(Math.min(x.tam ? 200 : 34, (H - 4 * (sat - 1)) / sat));
       return '<div class="t2-st ' + (x.ton || 'm') + '"' + (x.git ? ' role="button" tabindex="0" ' + x.git : '') + '><b>' + e(x.ad) + '</b><small>' + (x.alt || '') + '</small><div class="t2-kr" style="--yan:' + yan + ';--h:' + h + 'px">' + L.map(([t, ad, oz]) => '<i class="' + t + '" title="' + e(ad) + '"' + (oz ? ' role="button" ' + oz : '') + '></i>').join('') + (hep.length > L.length ? '<i class="fz">+' + (hep.length - L.length) + '</i>' : '') + (n ? '' : '<u>Yok</u>') + '</div>' + (x.dip ? '<em>' + x.dip + '</em>' : '') + '</div>'; };
