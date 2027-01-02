@@ -103,12 +103,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=264"></script>
+<script src="moduller.js?v=265"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=264">
+<link rel="stylesheet" href="kalip.css?v=265">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -1528,9 +1528,10 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
   <div id="vTal" style="display:flex;flex-direction:column;gap:16px" hidden>
     <div class="ot-ust"><h2>Ödeme Talimatları</h2><span class="sub" id="otAlt"></span>
       <button type="button" class="ds-dugme" id="otDur"></button></div>
-    <div class="ot-not"><div class="ot-uyari" id="otDnm" hidden>Hazırlık Aşaması: iyzico henüz bağlı değil. Çekim günü seçebilir, EFT talimatlı firmaları işaretleyebilirsiniz; davet gönderilmez, karttan para çekilmez.</div>
+    <div class="ot-not"><div class="ot-uyari" id="otDnm" hidden><span class="t2-fazla">Hazırlık Aşaması: iyzico henüz bağlı değil. Çekim günü seçebilir, EFT talimatlı firmaları işaretleyebilirsiniz; davet gönderilmez, karttan para çekilmez.</span><span class="t2-tek">iyzico bağlı değil: davet gönderilmez, para çekilmez.</span></div>
     <div class="ot-uyari kotu" id="otDurNot" hidden>Tüm çekimler durduruldu. Yeniden başlatana kadar hiçbir karttan para çekilmez.</div>
     <div class="ot-uyari" id="otBayat" hidden></div></div>
+    <div id="t2Tal" class="t2-yerine"></div>
     <section class="ds-serit ot-kpi" id="otKpi"></section>
     <div class="ds-bolum kart"><h3 id="otBas"></h3>
       <input class="ot-ara" id="otAra" type="search" placeholder="Firma Ara" aria-label="Firma Ara">
@@ -2584,6 +2585,11 @@ function asOzetCiz(){ const el=$('asOzet'); if(!el||gorunum!=='asistan') return;
     bol(gunNo>15?'Ayın 15\'ini Geçenler':'Bu Ay Henüz Ödemeyenler',gunNo>15?'Borçlu olup bu ay hâlâ ödemeyenler, borca göre':'Borçlu olup bu ay ödemeyenler; ayın 15\'inden sonra bu liste "15\'ini Geçenler" olur',Z.carpi,r=>'Borç '+asTl(r.borc)+' TL'+(r.n?' · son '+N+' ayda '+r.g15+' kez 15\'ini geçti':' · geçmişi yok'),'Borçlu olup bu ay ödemeyen yok.',tB(Z.carpi))+
     bol('Yıllık ya da Toplu Ödeyenler','Olağan aylığının çok üstünde ödeyenler',Z.toplu,r=>'En büyük ödeme '+asTl(r.mx)+' TL · '+asAySay(r,N)+' ödedi','Toplu ödeyen yok.',asTl(Z.toplu.reduce((s,r)=>s+r.mx,0))+' TL')+
     bol('Ödeme Geçmişi Olmayanlar','Adına ödeme bulunamayan firmalar',Z.gecmisYok,r=>r.borc>0?'Borç '+asTl(r.borc)+' TL':'Borcu yok','Bütün firmaların geçmişi var.',tB(Z.gecmisYok));
+  // Tema 2 (decision 983): what to do now in one line each, and a wall of the same lists; both open the list under them
+  const ALT=[['Geciktirenler','k',Z.geciktiren,tB],['İlk 10 Günde Ödeyenler','m',Z.ilk10L,tO],['En Düzenli Ödeyenler','y',Z.enDuzenli,tO],['Yıllık Ödeme Teklif Edilecekler','s',Z.yillik,tO],['Kredi Kartı Ödeme Talimatı Alınacaklar','a',Z.talimat,tO],[gunNo>15?'Ayın 15\'ini Geçenler':'Bu Ay Henüz Ödemeyenler',gunNo>15?'k':'a',Z.carpi,tB],['Yıllık ya da Toplu Ödeyenler','m',Z.toplu,null],['Ödeme Geçmişi Olmayanlar','b',Z.gecmisYok,null]], KS={'Yıllık Ödeme Teklif Edilecekler':'Yıllık Teklif','Kredi Kartı Ödeme Talimatı Alınacaklar':'Kart Talimatı Al','Bu Ay Henüz Ödemeyenler':'Bu Ay Ödemeyen','Yıllık ya da Toplu Ödeyenler':'Toplu Ödeyenler','Ödeme Geçmişi Olmayanlar':'Geçmişi Yok','İlk 10 Günde Ödeyenler':'İlk 10 Günde','En Düzenli Ödeyenler':'En Düzenli'};
+  const yp=(a,L,t,liste)=>L.length?'<li><button type="button" data-t2ask="'+esc(liste)+'"><b>'+a+'</b><span>'+L.length+' firma · '+t+'</span></button></li>':'', iG=iBek.length&&gunNo>10?iBek:[];
+  const yol=yp('Geciktirenleri Arayın',Z.geciktiren,tB(Z.geciktiren),'Geciktirenler')+yp(gunNo>15?'Ayın 15\'ini Geçenleri Arayın':'İlk 10 Günde Ödeyip Bu Ay Gecikenleri Arayın',gunNo>15?Z.carpi:iG,gunNo>15?tB(Z.carpi):tO(iG),gunNo>15?'Ayın 15\'ini Geçenler':'İlk 10 Günde Ödeyenler')+yp('Kart Talimatı İsteyin',Z.talimat,tO(Z.talimat),'Kredi Kartı Ödeme Talimatı Alınacaklar')+yp('Yıllık Peşin Ödeme Teklif Edin',Z.yillik,tO(Z.yillik),'Yıllık Ödeme Teklif Edilecekler');
+  if(window.dsDuvar) h+=(yol?'<section class="ds-bolum t2-yerine t2-yol"><h2>Sırada Ne Var?</h2><ol>'+yol+'</ol></section>':'')+'<div class="t2-yerine t2-ask">'+window.dsDuvar('Firmalar Nasıl Ödüyor?','Her kare bir firma; sütuna basınca listesi açılır',ALT.map(([a,t,L,f])=>({ad:KS[a]||a,alt:L.length+' firma',ton:t,git:'data-t2ask="'+esc(a)+'"',kare:L.map(r=>[t,r.m.ad]),dip:f&&L.length?f(L):''})))+'</div>';
   el.innerHTML=h; if(gbSade()&&innerWidth>899){ const D=[...el.querySelectorAll('details[data-ask]')], a=D.find(x=>x.open)||D[0]; D.forEach(x=>{ x.open=x===a; x.name='asAl'; }); }   // Sade: tiles side by side, the chosen one opens under them (decision 916)
   el.querySelectorAll('details[data-ask]').forEach(d=>d.addEventListener('toggle',()=>{ let L=[]; try{ L=JSON.parse(localStorage.getItem('asAcik')||'[]'); }catch(e){} L=L.filter(x=>x!==d.dataset.ask); if(d.open) L.push(d.dataset.ask); try{ localStorage.setItem('asAcik',JSON.stringify(L)); }catch(e){} })); }
 // Kimin Adına Ödedi: dökümde firmasıyla eşleşmeyen gönderenler (crm/es.b). Onaylanınca ödemeleri firmanın geçmişine (crm/oh) eklenir, eşleşme crm/es.a'da kalır.
@@ -2603,6 +2609,8 @@ async function esEsle(k,id,yazi){ const u=(ES.b||{})[k]; if(!u) return;
       if(OH.bas) await db.doc('crm/oh').update({f:{[id]:yeni}}); else await db.doc('crm/oh').set({t:bugun(),bas:'2026-06',son:bugun(),f:{[id]:yeni}}); OH=Object.assign({},OH,{f:Object.assign({},OH.f||{},{[id]:Object.assign(eski,yeni)})}); }
     const b=Object.assign({},ES.b); delete b[k]; const a=Object.assign({},ES.a,{[k]:id}); await db.doc('crm/es').set({b,a}); ES={b,a};
     toast(id==='-'?'Müşteri değil olarak işaretlendi':'Eşleştirildi'); asOzetCiz(); }catch(e){ toast('Kaydedilemedi'); } }
+function asT2Sec(a){ const D=[...document.querySelectorAll('#asOzet details[data-ask]')], d=D.find(x=>x.dataset.ask===a); if(!d) return; D.forEach(x=>{ if(x!==d) x.open=false; }); d.open=true; d.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-t2ask]'); if(t) asT2Sec(t.dataset.t2ask); });
 function asFirmaAc(id){ goster('musteri'); filtreSec('hepsi'); setTimeout(()=>{ const e=document.querySelector('[data-ac="'+id+'"]'); if(!e) return; if(!acik.has(id)) e.click(); setTimeout(()=>{ const x=document.querySelector('[data-ac="'+id+'"]'); if(x) x.scrollIntoView({block:'center'}); },60); },60); }
 function asOzetMetin(){ if(!OH.bas) return 'ÖDEME ALIŞKANLIKLARI: geçmiş yüklenmedi.'; const Z=ohAnaliz(), N=Z.N; if(N<3) return 'ÖDEME ALIŞKANLIKLARI: yeterli ay yok.';
   const L=(a,f)=>a.slice(0,30).map(f).join('\n')||'(yok)';
@@ -4122,18 +4130,20 @@ function otKontrol(m){ const r=OT.f[m.id]||{}, b=Number(m.borc)||0; if(b<=0) ret
 function otCiz(){ const v=$('vTal'); if(!v||v.hidden) return; const ms=all().filter(m=>!m.barter&&!(otD(m)==='davet'&&hatD(m)==='kapandi')), bagli=!otDeneme||otOniz, say={davet:0,bekliyor:0,kart:0,eft:0,hata:0,cik:0}, bt={...say}; ms.forEach(m=>{ say[otD(m)]++; bt[otD(m)]+=Math.max(0,Number(m.borc)||0); });
   $('otDnm').hidden=!otDeneme; $('otDurNot').hidden=!OT.dur; $('otDur').hidden=!OT.dur&&!ms.some(m=>['kart','hata'].includes(otD(m))); $('otYakAlt').textContent=bagli?'Sunucu bu günlerde kendiliğinden çeker; aşağıdaki liste bilgi içindir':'iyzico bağlanınca çekimler bu günlerde yapılacak'; $('otDur').textContent=OT.dur?'Çekimleri Yeniden Başlat':'Tüm Çekimleri Durdur';
   const gun=typeof borcGuncel==='string'&&borcGuncel?Math.floor((Date.now()-new Date(borcGuncel.replace(' ','T')).getTime())/864e5):null, by=$('otBayat');
-  by.hidden=!(gun>3); if(gun>3) by.textContent='Borç bilgisi '+gun+' gündür güncellenmedi. 3 günden eski bilgiyle kart çekilmez; önce borçları güncelleyin.';
+  by.hidden=!(gun>3); if(gun>3) by.innerHTML='Borç bilgisi '+gun+' gündür güncellenmedi<span class="t2-fazla">. 3 günden eski bilgiyle kart çekilmez; önce borçları güncelleyin.</span>';
   const sn=otSonraki(), kartli=ms.filter(m=>['kart','hata'].includes(otD(m)));
   { const ay=Object.values((OTC['cekim-'+bugun().slice(0,7)]||{}).l||{}), ok=ay.filter(x=>x.d==='ok'), ht=ay.filter(x=>x.d!=='ok'), top=l=>tl(l.reduce((t,x)=>t+(Number(x.tu)||0),0));
     $('otAlt').textContent=(kartli.length?'Sonraki Çekim Günü: '+otTr(sn):'Henüz kart talimatı yok')+(ay.length?' · Bu Ay: '+ok.length+' Çekim '+top(ok)+' TL'+(ht.length?', '+ht.length+' Çekilemedi '+top(ht)+' TL':''):''); }
+  $('otAlt').classList.toggle('t2-fazla',!kartli.length);
   if(otTab==='cik'&&!say.cik) otTab='davet';
+  if(window.dsDuvar){ const h=window.dsDuvar('Kim Nasıl Ödüyor?','Her kare bir firma; sütuna basınca listesi açılır',[['davet','s'],['bekliyor','a'],['kart','y'],['eft','m'],['hata','k']].map(([k,t])=>({ad:OT_AD[k],alt:say[k]+' firma',ton:t,git:'data-ot="'+k+'" aria-pressed="'+(k===otTab)+'"',kare:ms.filter(m=>otD(m)===k).map(m=>[t,m.ad]),dip:say[k]?tl(bt[k])+' TL':''}))); if($('t2Tal').dsH!==h){ $('t2Tal').dsH=h; $('t2Tal').innerHTML=h; } }
   $('otKpi').innerHTML=['davet','bekliyor','kart','eft','hata'].map(k=>'<button type="button" class="ds-kutu" data-ot="'+k+'" aria-pressed="'+(k===otTab)+'"><span>'+OT_AD[k]+'</span><b>'+say[k]+'</b><em class="ot-y">'+(say[k]?tl(bt[k])+' TL':'firma yok')+'</em></button>').join(''); $('otSg').textContent=otTab==='davet'||otTab==='kart'?'Çekim Günü':'';
-  $('otBas').innerHTML=esc(OT_AD[otTab])+'<small>'+({davet:bagli?'Talimatı olmayan firmalar':'Talimatı olmayan firmalar',bekliyor:'Davet gitti, kart henüz kaydedilmedi',kart:'Kartı iyzico\'da kayıtlı; borcu çekim gününde kendiliğinden çekilir',eft:'Bankasına düzenli ödeme talimatı verdiğini söyleyenler',hata:'Son çekimi başarısız; sonraki çekim gününde yeniden denenir',cik:'Davet listesinden çıkardıklarınız'})[otTab]+(say.cik&&otTab!=='cik'?' · <a href="#" data-ot="cik">Çıkarılanlar ('+say.cik+')</a>':'')+'</small>';
+  $('otBas').innerHTML=esc(OT_AD[otTab])+'<small><span class="t2-fazla">'+({davet:bagli?'Talimatı olmayan firmalar':'Talimatı olmayan firmalar',bekliyor:'Davet gitti, kart henüz kaydedilmedi',kart:'Kartı iyzico\'da kayıtlı; borcu çekim gününde kendiliğinden çekilir',eft:'Bankasına düzenli ödeme talimatı verdiğini söyleyenler',hata:'Son çekimi başarısız; sonraki çekim gününde yeniden denenir',cik:'Davet listesinden çıkardıklarınız'})[otTab]+(say.cik&&otTab!=='cik'?' · ':'')+'</span>'+(say.cik&&otTab!=='cik'?'<a href="#" data-ot="cik">Çıkarılanlar ('+say.cik+')</a>':'')+'</small>';
   const q=nz($('otAra').value), L=ms.filter(m=>otD(m)===otTab&&(!q||nz(m.ad).includes(q))).map(m=>(m._al=otAl(m),m)).sort((a,b)=>otTab==='davet'&&(b._al.kart>0)-(a._al.kart>0)||(Number(b.borc)||0)-(Number(a.borc)||0));
   const gunSec=(m,r)=>'<span class="ot-gun" role="group" aria-label="Çekim Günü">'+OT_GUN.map(g=>'<button type="button" data-oa="gun" data-g="'+g+'" aria-pressed="'+(r.gun===g)+'"'+(!r.gun&&m._al.oneri===g?' class="onr" title="Önerilen Gün"':'')+'>'+g+'</button>').join('')+'</span>';
   const dg=(a,ad,ek)=>'<button type="button" class="ds-dugme kucuk'+(ek===' primary'?' ana':ek||'')+'" data-oa="'+a+'">'+ad+'</button>';
   $('otLst').innerHTML=L.slice(0,150).map(m=>{ const r=OT.f[m.id]||{}, b=Number(m.borc)||0; let alt='', d='';
-    if(otTab==='davet'){ alt=(r.gun?'Çekim Günü: '+otGunAd(r.gun):m._al.n?'Öneri: '+otGunAd(m._al.oneri)+' (genelde ayın '+m._al.gun+'. günü ödüyor)':'Çekim Günü Seçilmedi')+(m._al.kart?' <span class="pill p-hazir">Kartla Ödüyor</span>':''); d=(bagli&&r.gun&&b>0?dg('davet','Davet Gönder',' primary'):'')+dg('eft','EFT Talimatlı')+dg('cik','Listeden Çıkar'); }
+    if(otTab==='davet'){ alt=(r.gun?'Çekim Günü: '+otGunAd(r.gun):m._al.n?'<span class="t2-fazla">Öneri: '+otGunAd(m._al.oneri)+' (</span>genelde ayın '+m._al.gun+'. günü ödüyor<span class="t2-fazla">)</span>':'Çekim Günü Seçilmedi')+(m._al.kart?' <span class="pill p-hazir">Kartla Ödüyor</span>':''); d=(bagli&&r.gun&&b>0?dg('davet','Davet Gönder',' primary'):'')+dg('eft','EFT Talimatlı')+dg('cik','Listeden Çıkar'); }
     else if(otTab==='bekliyor'){ alt='Davet: '+otTr(r.dt)+' · '+otGunAd(r.gun); d=(bagli&&b>0&&hatD(m)!=='kapandi'?dg('davet','Tekrar Gönder'):'')+dg('iptal','İptal Et')+(otOniz?dg('sayfa','Müşterinin Göreceği Sayfa'):'')+(otOniz?dg('dnmKart','Deneme: Kart Kaydedildi',' ot-dnm'):''); }
     else if(otTab==='kart'){ alt=esc(r.banka||'Kart')+' •••• '+esc(r.s4||'')+' · Sonraki Çekim: '+otTr(otSonraki(r.gun))+(r.atla===bugun().slice(0,7)?' · Bu Ay Çekilmeyecek':''); d=(b>0||r.atla===bugun().slice(0,7)?dg('atla',r.atla===bugun().slice(0,7)?'Bu Ay Çek':'Bu Ay Çekme'):'')+dg('durdur','Talimatı Durdur')+(otOniz?dg('dnmHata','Deneme: Çekilemedi',' ot-dnm'):''); }
     else if(otTab==='eft'){ alt='Bankadan düzenli ödeme'; d=dg('iptal','Kaldır'); }
@@ -4145,7 +4155,9 @@ function otCiz(){ const v=$('vTal'); if(!v||v.hidden) return; const ms=all().fil
   $('otYak').innerHTML=Object.keys(G).sort().slice(0,3).map(t=>{ const l=G[t], top=l.reduce((s,m)=>s+(otKontrol(m)[0]==='hazir'?Number(m.borc)||0:0),0);
     const bt=new Date(t); bt.setDate(bt.getDate()-3); const bs=bt.toLocaleDateString('sv-SE');
     return '<div class="ot-grp">'+otTr(t)+' <span><i class="ot-n">· </i>'+l.length+' firma · çekilecek '+tl(top)+' TL · Müşteriye Bilgi Mesajı: '+otTr(bs)+(bs<=bugun()?' (Gönderildi Sayılır)':'')+'</span></div><div class="ot-lst">'+l.map(m=>{ const k=otKontrol(m); return '<div class="ot-s"><div class="ad"><b>'+esc(m.ad)+'</b><span>'+(otD(m)==='hata'?'Yeniden Deneme':otGunAd((OT.f[m.id]||{}).gun))+'</span></div><div class="tu">'+tl(m.borc)+' TL</div><span class="pill p-'+k[0]+'">'+k[1]+'</span><span></span></div>'; }).join('')+'</div>'; }).join('')||'<div class="ot-bos">Kart talimatı olan firma yok.</div>';
+  $('otYak').closest('.ds-bolum').classList.toggle('t2-bos',!Object.keys(G).length);
   const S=[]; for(const d of Object.values(OTC)) for(const x of Object.values(d.l||{})) S.push(x); S.sort((a,b)=>String(b.t).localeCompare(String(a.t)));
+  $('otSon').closest('.ds-bolum').classList.toggle('t2-bos',!S.length);
   $('otSon').innerHTML=S.slice(0,30).map(x=>{ const m=find(x.f); return '<div class="ot-s"><div class="ad"><b>'+esc(m?m.ad:'Silinmiş Firma')+'</b><span>'+otTr(x.t)+(x.n?' · '+esc(x.n):'')+'</span></div><div class="tu">'+tl(x.tu)+' TL</div><span class="pill p-'+(x.d==='ok'?'on':'link')+'">'+(x.d==='ok'?'Çekildi':'Çekilemedi')+'</span><span></span></div>'; }).join('')||'<div class="ot-bos">Henüz çekim yapılmadı.</div>';
 }
 function otGecmis(m,r){ const L=[], al=m._al||otAl(m); if(r.dt) L.push([r.dt,'Davet Gönderildi']); if(r.kt) L.push([r.kt,'Kart Kaydedildi'+(r.s4?' (•••• '+esc(r.s4)+')':'')]);
