@@ -103,11 +103,11 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=259"></script>
+<script src="moduller.js?v=260"></script>
 <title>Dijital Santral Numara Taşıma Paneli</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=259">
+<link rel="stylesheet" href="kalip.css?v=260">
 <style>
 /* Yerleşim: üstte ilerleme ve sayaç şeridi, altında aranabilir tek sütun firma listesi; her firmanın altında numaraları. Düzenleme ayrı pencerede. Tahsilat paneliyle aynı görsel dil. */
 :root{
@@ -836,6 +836,7 @@ details.hk>summary:hover{background:var(--idle-soft)}
     <button class="ds-kutu" data-nav="hatirlatma"><span>Bugün Mesaj</span><b id="kMes">–</b><em>Firma</em></button>
   </section>
 
+  <div id="t2Adim" class="t2-yerine"></div>
   <div class="d-kart"><h2 class="baslik">Güncel Durum</h2>
   <div class="ds-serit durum" id="durum">
     <button class="ds-kutu opbtn" data-op="NAC TELEKOM" aria-pressed="false"><span>NAC Telekom</span><b id="oNac">–</b><em id="oNacN"></em></button>
@@ -1408,6 +1409,7 @@ let durSec='', durAra='', durHtml='';
 const DUR={'NAC TELEKOM':['NAC Telekom',n=>n.op==='NAC TELEKOM'],'CAN TELEKOM':['Can Telekom',n=>n.op==='CAN TELEKOM'],DS:['Dijital Santral',n=>!!(n.ds||n.dev)],t_sif:['Tarih ve Şifre Bekleyen',n=>n.a!=='iptal'&&n.durum===SIFRE],devir:['Devredilecek',n=>!!n.devh],edvd:['Devir Onayı Bekleyen',n=>!!n.edvd],fatura:['Devir Faturası Bekleyen',n=>!!n.fat],iptal:['İptal',n=>n.a==='iptal']};
 const numEt=n=>n.a==='iptal'?'İptal':n.durum===RED?'Taşıma Red Aldı':n.fat?'Devir Faturası':n.edvd?'Devir Onayı':n.edvt?'Taşıma Onayı':n.kim?'Kimlik':n.ds?'Dijital Santral\'e Ait':n.dev?'Devredilecek':n.a==='nac'?'NAC\'ta':n.a==='kalacak'?'Can\'da Kalacak':'Taşınacak';
 function durAc(k){ durSec=durSec===k?'':k; durAra=''; render(); if(durSec) $('detay').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); }
+$('t2Adim').addEventListener('click',e=>{ const b=e.target.closest('[data-t2mus]'); if(b) musteriAc(b.dataset.t2mus); });
 $('durum').addEventListener('click',e=>{ const b=e.target.closest('.ds-kutu'); if(b) durAc(b.dataset.op||b.dataset.f); });
 function durSuz(){ const q=nz(durAra), qd=durAra.replace(/\D/g,''); let g=0; document.querySelectorAll('#durL .r').forEach(x=>{ const m=!durAra.trim()||nz(x.dataset.ara).includes(q)||(qd.length>3&&x.dataset.no.includes(qd.replace(/^0/,''))); x.hidden=!m; if(m) g++; }); $('durYok').hidden=g>0; }
 function durCiz(fs){ const dt=$('detay'); document.querySelectorAll('#durum .ds-kutu').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.op||b.dataset.f)===durSec));
@@ -1448,6 +1450,9 @@ const satirG=(f,alt,sag)=>'<div class="r" data-mus="'+esc(f.id)+'" role="button"
 function numaraY(n){ return n+' Numara'; }
 const sonMsj=f=>f.son?'Son mesaj '+trh(f.son.t):'Mesaj gitmedi';
 function panoCiz(fs,o){ try{ kisCiz(); }catch(e){} try{ aktCiz(); }catch(e){} const {c,cf,gNac,gTas,oran}=o, tum=fs.reduce((a,f)=>a+f.nums.length,0);
+  if(window.dsDuvar){ const TN={red:'k',kim:'s',edvt:'s',sif:'a',akt:'m',tas:'m',fat:'a',edvd:'s',devh:'a',ds:'y',nac:'y'}, KISA={kim:'Kimlik',edvt:'e-Devlet Onayı',sif:'Tarih ve Şifre',akt:'Aktivasyon',fat:'Devir Faturası',edvd:'Devir Onayı',red:'Ret Aldı',ds:'Dijital Santral'}, SR=['tas','red','kim','edvt','sif','akt','nac','fat','edvd','devh','ds'], K={};
+    fs.forEach(f=>f.nums.forEach(n=>{ const r=SIRA.find(([k])=>numUy(n,k)); if(r&&TN[r[0]]) (K[r[0]]=K[r[0]]||[]).push([f,n]); }));
+    const h=window.dsDuvar('Numaralar Hangi Adımda?','Her kare bir numara; kareye basınca firma açılır',SR.filter(k=>K[k]||['tas','edvt','akt','nac'].includes(k)).map(k=>{ const L=K[k]||[]; return {ad:KISA[k]||SIRA.find(x=>x[0]===k)[1],alt:L.length+' numara',ton:TN[k],kare:L.map(([f,n])=>[TN[k],baslikAd(f)+' · '+fmtNo(n.no),'data-t2mus="'+esc(f.id)+'"']),dip:new Set(L.map(x=>x[0].id)).size+' firma'}; }),[['m','İşlemde'],['s','Onay Bekliyor'],['a','Bilgi Bekliyor'],['k','Ret'],['y','Taşındı']]); if($('t2Adim').dsH!==h){ $('t2Adim').dsH=h; $('t2Adim').innerHTML=h; } }
   $('kTop').textContent=fs.length; $('kTopN').textContent=numaraY(tum);
   $('kNac').textContent=fs.filter(f=>f.nums.some(n=>n.a==='nac')).length; $('kNacN').textContent=numaraY(gNac);
   $('kTas').textContent=fs.filter(f=>f.nums.some(n=>n.a==='tasinacak')).length; const tasOp={}; fs.forEach(f=>f.nums.forEach(n=>{ if(n.a==='tasinacak'){ const k=OPAD[n.op]||n.op||'Operatör Yok'; tasOp[k]=(tasOp[k]||0)+1; } }));

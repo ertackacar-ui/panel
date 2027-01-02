@@ -103,12 +103,12 @@ function kartMetin(metin, on) {
     `\n\nSaygılarımızla,\n${on?.imzaAd || KART_AD}\ninfo@dijitalsantral.com\nwww.dijitalsantral.com\n+90 216 213 00 05`;
 }
 </script>
-<script src="moduller.js?v=259"></script>
+<script src="moduller.js?v=260"></script>
 
 <title>DS Tahsilat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Regular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Medium.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/GoogleSans-Bold.woff2"><link rel="stylesheet" href="fonts/google-sans.css">
-<link rel="stylesheet" href="kalip.css?v=259">
+<link rel="stylesheet" href="kalip.css?v=260">
 <style>
 /* Yerleşim: üstte özet şeridi, altında aranabilir tek sütun müşteri listesi; düzenleme ayrı pencerede. */
 :root{
@@ -1401,6 +1401,7 @@ details.tz-not{font-size:12px;color:var(--muted)} details.tz-not summary{cursor:
     <div class="ds-kutu" style="display:none" data-kpi="kis" role="button" tabindex="0" title="Hattı kısıtlı firmaları gör"><span>Kısıtlı</span><b id="kKis">–</b><em id="kKisN"></em></div>
   </section>
 
+  <div id="t2Yas" class="t2-yerine"></div>
   <div class="gb3">
     <div class="ds-bolum kart s2">
       <h3>Alacağın Dağılımı<small>Borçlu firmalar, mesaj gönderilebilirliğe göre</small></h3>
@@ -2108,7 +2109,7 @@ function gbSadeCiz(ms,top,o){ if(!gbSade()) return false; gbSon=[ms,top,o]; gbEn
   mini('gbMh',Array.from({length:8},(_,i)=>{ const a=gun(o.hb+'T12:00',(i-7)*7), b=gun(a+'T12:00',7); return Object.entries(G).reduce((s,[k,v])=>s+(k>=a&&k<b?v:0),0); }));
   $('gTop').innerHTML=top.length?top.map(m=>'<div class="gb-f" data-mus="'+esc(m.id)+'" role="button" tabindex="0"><b>'+esc(m.ad)+'</b><span>'+tl(m.borc)+'</span><i style="--p:'+(m.borc/top[0].borc*100).toFixed(1)+'%"></i></div>').join(''):'<div class="bos">Borçlu firma yok.</div>';
   if(ks.length<2){ $('gTrend').innerHTML='<div class="bos">Grafik ikinci günün kaydıyla çizilir.</div>'; return true; }
-  const W=Math.max(240,$('gTrend').clientWidth||560), H=innerWidth<900?200:236, L=50, B=28, T=12, vs=ks.map(k=>Number(gunluk[k].top)||0), m=gbTepe(Math.max(...vs)), n=vs.length, gz=ks.map(k=>Date.parse(k+'T12:00Z')), X=i=>L+8+(gz[i]-gz[0])/(gz[n-1]-gz[0])*(W-L-16), Yk=v=>T+(H-B-T)*(1-v/m), yol=vs.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Yk(v).toFixed(1)).join(''), gn=k=>new Date(k+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'short'}), sol=i=>i?(X(i-1)+X(i))/2:L, sag=i=>i<n-1?(X(i)+X(i+1))/2:W, et=new Set(); for(let i=n-1,s=1e9;i>=0;i--) if(s-X(i)>=84){ et.add(i); s=X(i); }
+  const W=Math.max(240,$('gTrend').clientWidth||560), H=innerWidth<900?200:document.documentElement.hasAttribute('data-tema2')?430:236, L=50, B=28, T=12, vs=ks.map(k=>Number(gunluk[k].top)||0), m=gbTepe(Math.max(...vs)), n=vs.length, gz=ks.map(k=>Date.parse(k+'T12:00Z')), X=i=>L+8+(gz[i]-gz[0])/(gz[n-1]-gz[0])*(W-L-16), Yk=v=>T+(H-B-T)*(1-v/m), yol=vs.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Yk(v).toFixed(1)).join(''), gn=k=>new Date(k+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'short'}), sol=i=>i?(X(i-1)+X(i))/2:L, sag=i=>i<n-1?(X(i)+X(i+1))/2:W, et=new Set(); for(let i=n-1,s=1e9;i>=0;i--) if(s-X(i)>=84){ et.add(i); s=X(i); }
   $('gTrend').innerHTML='<svg class="gb-svg" viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="Toplam alacağın günlük seyri"><defs><linearGradient id="gbEd" gradientUnits="userSpaceOnUse" x1="'+L+'" x2="'+W+'" y1="0" y2="0">'+[0,1,2,3,4].map(i=>'<stop offset="'+i/4+'" stop-color="var(--e'+i+')"/>').join('')+'</linearGradient><linearGradient id="gbSn" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="gbMs"><rect width="'+W+'" height="'+H+'" fill="url(#gbSn)"/></mask></defs>'+
     [0,.25,.5,.75,1].map(p=>'<line x1="'+L+'" x2="'+W+'" y1="'+Yk(m*p)+'" y2="'+Yk(m*p)+'"/><text x="'+(L-8)+'" y="'+(Yk(m*p)+4)+'" text-anchor="end">'+kisa(m*p)+'</text>').join('')+
     '<g class="gb-yol"><path d="'+yol+'L'+X(n-1)+','+Yk(0)+'L'+X(0)+','+Yk(0)+'Z" fill="url(#gbEd)" mask="url(#gbMs)"/><path d="'+yol+'" fill="none" stroke="url(#gbEd)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>'+
@@ -2481,6 +2482,8 @@ function tkvCiz(ms){ if(!$('tkvGrid')) return; const bug=bugun(); if(!TKV.ay) TK
   const L=(TKV.gun&&G[TKV.gun])||[];
   $('tkvGun').innerHTML=TKV.gun?'<h3 style="margin:8px 0 4px;font-size:var(--y14)">'+new Date(TKV.gun+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})+' · '+(L.length?L.length+' ödeme, '+tl(L.reduce((a,e)=>a+Number(e.tutar),0))+' TL':'ödeme yok')+'</h3><div class="gl">'+L.slice().sort((a,b)=>String(b.t).localeCompare(String(a.t))).map(e=>'<div class="r" data-mus="'+esc(e.id)+'"><span class="a">'+esc(e.ad||(find(e.id)||{}).ad||'')+'</span><span class="s">'+esc(String(e.t).slice(11,16))+' · '+esc(YOL[e.yontem]||(e.k==='parasut'?'Kredi Kartı (Paraşüt)':'Yöntem Girilmemiş'))+(!e.yontem&&e._eid?'</span><span class="s" style="display:flex;gap:6px"><button class="ds-dugme" type="button" data-yfix="eft" data-did="'+esc(e._did)+'" data-eid="'+esc(e._eid)+'" data-id="'+esc(e.id)+'" data-t="'+esc(e.t)+'" style="padding:1px 8px;font-size:11px">EFT</button><button class="ds-dugme" type="button" data-yfix="kk" data-did="'+esc(e._did)+'" data-eid="'+esc(e._eid)+'" data-id="'+esc(e.id)+'" data-t="'+esc(e.t)+'" style="padding:1px 8px;font-size:11px">Kredi Kartı</button>':'')+(e.kismi?' · Kısmi':'')+'</span><span class="v">'+tl(e.tutar)+'</span></div>').join('')+'</div>':''; }
 function gbCiz(ms,o){ if(!$('vTkv').hidden) tkvCiz(ms); if($('vOzet').hidden) return;
+  if(window.dsDuvar){ const br=ms.filter(m=>Number(m.borc)>0), G=[['Günü Gelmedi','m',g=>g!=null&&g<=0],['1–15 Gün Geçti','a',g=>g>0&&g<=15],['16–30 Gün Geçti','s',g=>g>15&&g<=30],['30 Günü Geçti','k',g=>g>30],['Vadesi Bilinmiyor','b',g=>g==null]], gun=m=>{ let L=fatAcik(m)?(m.fatura.f||[]).map(x=>x[0]):[]; if(!L.length) L=fdListe(m).filter(f=>f.v&&!/iade/i.test(f.tur||'')&&Number(f.top)-Number(f.od||0)>=1).map(f=>f.v); return L.length?Math.max(...L.map(fatGun)):null; }, V=br.map(m=>[m,gun(m)]).sort((a,b)=>b[0].borc-a[0].borc);
+    const h=window.dsDuvar('Alacak Kaç Gündür Bekliyor?','Her kare bir firma; kareye basınca firma açılır',G.map(([ad,t,f])=>{ const L=V.filter(x=>f(x[1])), top=L.reduce((a,x)=>a+Number(x[0].borc),0); return {ad,alt:L.length+' firma',ton:t,kare:L.map(([m])=>[t,m.ad+' · '+tl(m.borc)+' TL','data-t2mus="'+esc(m.id)+'"']),dip:L.length?tl(top)+' TL':''}; }).filter((x,i)=>i<4||x.kare.length)); if($('t2Yas').dsH!==h){ $('t2Yas').dsH=h; $('t2Yas').innerHTML=h; } }
   const {A,akt}=aktifAdim(); $('gbAdim').innerHTML=$('tkAdim').innerHTML; $('gbGun').textContent=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'});
   const Y=[];
   if(akt){ const n=adimHedef(ms,akt.sid,A.ay).filter(x=>!x.neden).length; if(n) Y.push(['var(--send)',akt.ad+': '+n+' firmaya gönderilmedi','Gönder',()=>topAc('adim')]); }
@@ -2672,6 +2675,7 @@ function listeCiz(){ const q=nz($('lAra').value), r=LST.rows.filter(x=>!q||nz(x.
 $('lAra').addEventListener('input',listeCiz);
 $('lKapat').onclick=()=>$('dListe').close();
 $('lListe').addEventListener('click',e=>{ const r=e.target.closest('[data-mus]'); if(r){ $('dListe').close(); musteriAc(r.dataset.mus); } });
+$('t2Yas').addEventListener('click',e=>{ const b=e.target.closest('[data-t2mus]'); if(b) asFirmaAc(b.dataset.t2mus); });
 $('vOzet').addEventListener('click',e=>{ const k=e.target.closest('[data-kpi]'); if(!k) return; if(k.dataset.kpi==='kis'){ filtreSec('hatX'); return; } kpiListe(k.dataset.kpi); });
 $('vOzet').addEventListener('keydown',e=>{ const k=e.target.closest&&e.target.closest('[data-kpi]'); if(k&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); kpiListe(k.dataset.kpi); } else if(e.target.matches&&e.target.matches('.gb-f')&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); musteriAc(e.target.dataset.mus); } });
 
